@@ -1,6 +1,105 @@
 {
-  "updated": "2026-12-25T01:12:31Z",
+  "updated": "2026-12-25T01:33:19Z",
   "articles": [
+    {
+      "outlet": "the-west-australian",
+      "outletName": "The West Australian",
+      "title": "Trailer confirms Sam Neill's posthumous Zelda role",
+      "link": "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+      "published": "2026-12-25T01:30:46Z",
+      "section": "Entertainment",
+      "summary": "Sam Neill's final film role - as King Rhoam in The Legend Of Zelda movie - has been confirmed by the release of the trailer.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
+      "outlet": "canberra-times",
+      "outletName": "The Canberra Times",
+      "title": "Where to see the best sunsets near Canberra this summer",
+      "link": "https://www.canberratimes.com.au/story/9413001/where-to-watch-the-sunset-in-and-around-canberra-this-summer?src=rss",
+      "published": "2026-12-25T01:30:00Z",
+      "section": "News",
+      "summary": "Added bonus? You won't have to jostle for the best view.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
+      "outlet": "the-age",
+      "outletName": "The Age",
+      "title": "Family pleads for help to bring son home after Gunnamatta Beach tragedy",
+      "link": "https://www.theage.com.au/national/victoria/family-pleads-for-help-to-bring-son-home-after-gunnamatta-beach-tragedy-20261225-p61or1.html",
+      "published": "2026-12-25T01:21:22Z",
+      "section": "National / Victoria",
+      "summary": "Shehbaz Singh, 20, from Tarneit, died after getting into difficulty in dangerous waters.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
+      "outlet": "smh",
+      "outletName": "The Sydney Morning Herald",
+      "title": "Family pleads for help to bring son home after Gunnamatta Beach tragedy",
+      "link": "https://www.smh.com.au/national/victoria/family-pleads-for-help-to-bring-son-home-after-gunnamatta-beach-tragedy-20261225-p61or1.html",
+      "published": "2026-12-25T01:21:22Z",
+      "section": "National / Victoria",
+      "summary": "Shehbaz Singh, 20, from Tarneit, died after getting into difficulty in dangerous waters.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
+      "outlet": "the-age",
+      "outletName": "The Age",
+      "title": "Christmas means a new chew toy and a visit from Santa Paws for homeless dogs and cats",
+      "link": "https://www.theage.com.au/national/victoria/christmas-means-a-new-chew-toy-and-a-visit-from-santa-paws-for-homeless-dogs-and-cats-20261225-p61oh5.html",
+      "published": "2026-12-25T01:16:06Z",
+      "section": "National / Victoria",
+      "summary": "As families across the city gathered to unwrap their gifts on Christmas morning, a team of volunteers delivered a special gift to rescue dogs in North Melbourne.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
+      "outlet": "smh",
+      "outletName": "The Sydney Morning Herald",
+      "title": "Christmas means a new chew toy and a visit from Santa Paws for homeless dogs and cats",
+      "link": "https://www.smh.com.au/national/victoria/christmas-means-a-new-chew-toy-and-a-visit-from-santa-paws-for-homeless-dogs-and-cats-20261225-p61oh5.html",
+      "published": "2026-12-25T01:16:06Z",
+      "section": "National / Victoria",
+      "summary": "As families across the city gathered to unwrap their gifts on Christmas morning, a team of volunteers delivered a special gift to rescue dogs in North Melbourne.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
+      "outlet": "the-age",
+      "outletName": "The Age",
+      "title": "Deputy mayor elected to Redland council’s big chair",
+      "link": "https://www.theage.com.au/national/queensland/deputy-mayor-elected-to-redland-council-s-big-chair-20261225-p61orj.html",
+      "published": "2026-12-25T01:14:51Z",
+      "section": "National / Queensland",
+      "summary": "Former deputy mayor Julie Talty has pipped businesswoman Melissa Millar to replace former mayor Jos Mitchell, who resigned in October citing a culture of intimidation.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
+      "outlet": "smh",
+      "outletName": "The Sydney Morning Herald",
+      "title": "Deputy mayor elected to Redland council’s big chair",
+      "link": "https://www.smh.com.au/national/queensland/deputy-mayor-elected-to-redland-council-s-big-chair-20261225-p61orj.html",
+      "published": "2026-12-25T01:14:51Z",
+      "section": "National / Queensland",
+      "summary": "Former deputy mayor Julie Talty has pipped businesswoman Melissa Millar to replace former mayor Jos Mitchell, who resigned in October citing a culture of intimidation.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
+      "outlet": "the-west-australian",
+      "outletName": "The West Australian",
+      "title": "Ex-social media star Paul suffers another brutal defeat",
+      "link": "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+      "published": "2026-12-25T01:12:44Z",
+      "section": "Sport",
+      "summary": "Jake Paul has suffered a stunning knockout loss to Cedric Doumbe in their cruiserweight contest in Dubai.",
+      "source": "direct",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
     {
       "outlet": "the-age",
       "outletName": "The Age",
@@ -205,7 +304,7 @@
       "title": "Christmas in the dark: thousands lose power as overnight winds tear down trees",
       "link": "https://www.canberratimes.com.au/story/9414061/christmas-day-winds-cut-power-to-up-to-7000-homes-in-canberra?src=rss",
       "published": "2026-12-24T23:35:08Z",
-      "section": "Christmas Day Winds Cut Power To Up To 7000 Homes In Canberr",
+      "section": "News",
       "summary": "Thousands lose power as wild winds down trees ahead of storm front",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -579,7 +678,7 @@
       "title": "She's a cheerful soul, so Biff is happy to Waltz with death at 84",
       "link": "https://www.canberratimes.com.au/story/9388986/biff-ward-canberra-activist-on-why-we-must-discuss-death?src=rss",
       "published": "2026-12-24T18:30:00Z",
-      "section": "Biff Ward Canberra Activist On Why We Must Discuss Death",
+      "section": "News",
       "summary": "In fact, she believes we might be keeping people alive too long.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -590,7 +689,7 @@
       "title": "She normally takes her kids to visit Grandma for Christmas. This year she can't afford it",
       "link": "https://www.canberratimes.com.au/story/9405508/cost-of-living-forces-christmas-cutbacks-for-canberrans?src=rss",
       "published": "2026-12-24T18:30:00Z",
-      "section": "Cost Of Living Forces Christmas Cutbacks For Canberrans",
+      "section": "News",
       "summary": "Inside the daily battle facing families as Christmas arrives.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -645,7 +744,7 @@
       "title": "'Major concern': thousands of school violence reports as budget cuts loom",
       "link": "https://www.canberratimes.com.au/story/9413869/act-schools-record-rise-in-violence-and-staff-impact-reports?src=rss",
       "published": "2026-12-24T18:30:00Z",
-      "section": "Act Schools Record Rise In Violence And Staff Impact Reports",
+      "section": "News",
       "summary": "Redacted Work Health and Safety reports show thousands of violent incidents.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -788,7 +887,7 @@
       "title": "People are upset about our Lake Burley Griffin development proposal. This is what I want them to know",
       "link": "https://www.canberratimes.com.au/story/9413861/john-gasson-yarramundi-village-proposal-of-affordable-homes?src=rss",
       "published": "2026-12-24T18:00:00Z",
-      "section": "John Gasson Yarramundi Village Proposal Of Affordable Homes",
+      "section": "News",
       "summary": "This plan isn't about 'building a nicer boatshed' on the lake.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -1179,6 +1278,17 @@
       "firstSeen": "2026-12-25T01:12:25Z"
     },
     {
+      "outlet": "herald-sun",
+      "outletName": "Herald Sun",
+      "title": "Supre issues apology, payment details of up to 32k customers breached",
+      "link": "https://www.heraldsun.com.au/business/economy/retail/supre-issues-apology-payment-details-of-up-to-32k-customers-breached/news-story/cb8432af226b09e3eb7f7b0efeb1f680",
+      "published": "2026-12-24T14:57:00Z",
+      "section": "Business",
+      "summary": "Fashion retailer Supré has apologised to its customers after they detected “unauthorised activity” on their website on Thursday.",
+      "source": "bing",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
       "outlet": "the-west-australian",
       "outletName": "The West Australian",
       "title": "Ukraine, Russia trade blame as Christmas truce begins",
@@ -1344,6 +1454,17 @@
       "firstSeen": "2026-12-25T01:12:25Z"
     },
     {
+      "outlet": "mercury",
+      "outletName": "The Mercury",
+      "title": "‘Christmas magic’: Nurses go extra mile for young patients at Royal Hobart Hospital",
+      "link": "https://www.themercury.com.au/news/tasmania/christmas-magic-nurses-go-extra-mile-for-young-patients-at-royal-hobart-hospital/news-story/432b8b1a0a999a5b226ead8fa4352c2f",
+      "published": "2026-12-24T14:18:00Z",
+      "section": "News",
+      "summary": "While many Tasmanians celebrated Christmas it was work as usual for hospital workers — with most going “that extra mile” to bring cheer to patients.",
+      "source": "bing",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
       "outlet": "advertiser",
       "outletName": "The Advertiser",
       "title": "Creative Framing in Findon destroyed by suspicious fire for second time in 10 days",
@@ -1397,6 +1518,17 @@
       "summary": "From capsized supermaxis to shredded sails and shock jury penalties, eight decades of the Sydney to Hobart yacht race have proved one brutal truth - being the pre-race favourite is often the most ...",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z"
+    },
+    {
+      "outlet": "herald-sun",
+      "outletName": "Herald Sun",
+      "title": "Police hunt silver ute driver after ‘nightmare’ Dereel bushfire destroys homes south of Ballarat",
+      "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/police-hunt-silver-ute-driver-after-nightmare-dereel-bushfire-destroys-homes-south-of-ballarat/news-story/e2a832dc5e3ddfab86420563cd739ecf",
+      "published": "2026-12-24T14:01:00Z",
+      "section": "Truecrimeaustralia",
+      "summary": "A silver ute remains a key line of inquiry for police investigating the Dereel bushfire which destroyed several homes south of Ballarat.",
+      "source": "bing",
+      "firstSeen": "2026-12-25T01:33:11Z"
     },
     {
       "outlet": "guardian-au",
@@ -1674,6 +1806,17 @@
       "firstSeen": "2026-12-25T01:12:25Z"
     },
     {
+      "outlet": "mercury",
+      "outletName": "The Mercury",
+      "title": "Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery",
+      "link": "https://www.themercury.com.au/sport/boxing-mma/jake-paul-horror-show-as-he-is-koed-by-own-fighter-after-ringwalk-mockery/news-story/9c7c41f4f4030fa20df3ed2c69e8a4ea",
+      "published": "2026-12-24T13:01:00Z",
+      "section": "Sport",
+      "summary": "Jake Paul was mocked and brutally knocked out cold by his own fighter as his Christmas comeback turned into a nightmare.",
+      "source": "bing",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
       "outlet": "guardian-au",
       "outletName": "Guardian Australia",
       "title": "‘A weird lost format’: inside the UK’s last dedicated cassette shop",
@@ -1872,6 +2015,17 @@
       "firstSeen": "2026-12-25T01:12:25Z"
     },
     {
+      "outlet": "advertiser",
+      "outletName": "The Advertiser",
+      "title": "Thousands without power as storms batter NSW; Thredbo gets a snowy white Christmas",
+      "link": "https://www.adelaidenow.com.au/news/nsw/thousands-of-homes-without-power-as-heavy-rain-damaging-winds-and-flash-flooding-threaten-sydney-and-nsw-coast-on-christmas-day/news-story/fd1c5eca8fee3122a0356229141c47ad",
+      "published": "2026-12-24T11:49:00Z",
+      "section": "News",
+      "summary": "Thousands of households remain without power and multiple weather warnings are in place as a slow-moving low-pressure system threatens to bring more wild weather to NSW throughout a chilly Christmas .",
+      "source": "bing",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
       "outlet": "herald-sun",
       "outletName": "Herald Sun",
       "title": "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day",
@@ -2013,6 +2167,17 @@
       "summary": "Police have released fresh CCTV footage and a call for public assistance after the alleged “execution-style” shooting of underworld figure Jason Buhach at a western Sydney pub.",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z"
+    },
+    {
+      "outlet": "daily-telegraph",
+      "outletName": "The Daily Telegraph",
+      "title": "‘Things will get worse: Experts warn Anthony Albanese faces major cyber crisis’",
+      "link": "https://www.dailytelegraph.com.au/news/nsw/things-will-get-worse-experts-warn-anthony-albanese-faces-major-cyber-crisis/news-story/aa64b319a7d00c3735d1a5b1e7c143d0",
+      "published": "2026-12-24T10:00:00Z",
+      "section": "News",
+      "summary": "As Labor farewells a year plagued by a war in the Middle East, a fuel crisis, and stubborn inflation, Anthony Albanese is set to face his Covid moment, as Australians are warned that things “will get ",
+      "source": "bing",
+      "firstSeen": "2026-12-25T01:33:11Z"
     },
     {
       "outlet": "mercury",
@@ -2647,7 +2812,7 @@
       "title": "Christmas Eve shoppers evacuated from Canberra shopping centre",
       "link": "https://www.canberratimes.com.au/story/9414010/canberra-centre-fire-alarm-prompts-christmas-eve-evacuation?src=rss",
       "published": "2026-12-24T05:51:47Z",
-      "section": "Canberra Centre Fire Alarm Prompts Christmas Eve Evacuation",
+      "section": "News",
       "summary": "Other buildings in Canberra's CBD were also evacuated.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -2691,7 +2856,7 @@
       "title": "Confidential patient information accessed in hospital cyber security breach",
       "link": "https://www.canberratimes.com.au/story/9414013/canberra-patients-to-be-contacted-after-medical-imaging-breach?src=rss",
       "published": "2026-12-24T05:28:31Z",
-      "section": "Canberra Patients To Be Contacted After Medical Imaging Brea",
+      "section": "News",
       "summary": "Hackers accessed 'personal and clinical information' gathered over six-year period.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3021,7 +3186,7 @@
       "title": "Man accused of repeatedly raping woman he met on dating app and filming alleged assaults",
       "link": "https://www.canberratimes.com.au/story/9413818/abdul-basit-imdad-face-act-magistrates-court-over-rape-allegations?src=rss",
       "published": "2026-12-24T03:17:38Z",
-      "section": "Abdul Basit Imdad Face Act Magistrates Court Over Rape Alleg",
+      "section": "News",
       "summary": "They allegedly met on a dating app before she went to his house.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3362,7 +3527,7 @@
       "title": "Christmas snow, tropical rain and a New Year's chill: brace for another wild week of weather",
       "link": "https://www.canberratimes.com.au/story/9413890/rare-christmas-eve-snow-falls-across-the-snowy-mountains?src=rss",
       "published": "2026-12-24T00:27:02Z",
-      "section": "Rare Christmas Eve Snow Falls Across The Snowy Mountains",
+      "section": "News",
       "summary": "White Christmas in the Snowies, first festive snowfall in 20 years.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3500,6 +3665,17 @@
       "firstSeen": "2026-12-25T01:12:25Z"
     },
     {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Taylor demands answers on cyber outages as Labor shutters websites for holidays",
+      "link": "https://www.theaustralian.com.au/nation/albanese-urges-kindness-in-christmas-message-as-government-websites-shutter/news-story/67aabe507769f0c3f577d2d9631ce650",
+      "published": "2026-12-23T22:00:00Z",
+      "section": "Nation",
+      "summary": "Anthony Albanese says the nation has “so much to look forward to” this Christmas and called on Australians to look out for each other, as dozens of non-essential government websites shutter amid the .",
+      "source": "bing",
+      "firstSeen": "2026-12-25T01:33:11Z"
+    },
+    {
       "outlet": "guardian-au",
       "outletName": "Guardian Australia",
       "title": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
@@ -3549,7 +3725,7 @@
       "title": "Two federal departments are meant to grow - so why are they paying staff to leave?",
       "link": "https://www.canberratimes.com.au/story/9413333/climate-change-agriculture-and-industry-hit-with-fresh-redundancy-wave?src=rss",
       "published": "2026-12-23T18:30:00Z",
-      "section": "Climate Change Agriculture And Industry Hit With Fresh Redun",
+      "section": "News",
       "summary": "Why these growing departments are paying staff to leave.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3560,7 +3736,7 @@
       "title": "Specialists accused of queue-jumping for private patients as 5000 wait",
       "link": "https://www.canberratimes.com.au/story/9413560/canberra-hospital-specialist-doctors-accused-of-poaching-patients?src=rss",
       "published": "2026-12-23T18:30:00Z",
-      "section": "Canberra Hospital Specialist Doctors Accused Of Poaching Pat",
+      "section": "News",
       "summary": "Shocking findings reveal public patients were pushed aside.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3571,7 +3747,7 @@
       "title": "Public servants warned of sudden return to offices - and it's not about productivity",
       "link": "https://www.canberratimes.com.au/story/9413683/cyber-attacks-could-send-federal-staff-back-to-the-office?src=rss",
       "published": "2026-12-23T18:30:00Z",
-      "section": "Cyber Attacks Could Send Federal Staff Back To The Office",
+      "section": "News",
       "summary": "A new threat coming for public servants' work-from-home deals.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3582,7 +3758,7 @@
       "title": "How a Canberra teacher with a master's degree ended up homeless",
       "link": "https://www.canberratimes.com.au/story/9410299/canberra-homelessness-services-face-pressure-as-demand-grows?src=rss",
       "published": "2026-12-23T18:30:00Z",
-      "section": "Canberra Homelessness Services Face Pressure As Demand Grows",
+      "section": "News",
       "summary": "She went from a happy marriage to couch surfing.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3593,7 +3769,7 @@
       "title": "Every Canberran has passed through this town. Residents argue it's worth a stay",
       "link": "https://www.canberratimes.com.au/story/9407611/things-to-do-in-braidwood-museum-stays-tours-and-crepes?src=rss",
       "published": "2026-12-23T18:30:00Z",
-      "section": "Things To Do In Braidwood Museum Stays Tours And Crepes",
+      "section": "News",
       "summary": "Fancy a night at the museum? Or a lunch of French food?",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3604,7 +3780,7 @@
       "title": "Christmas a time to thank the helpers",
       "link": "https://www.canberratimes.com.au/story/9413122/canberras-christmas-spirit-is-a-reminder-to-look-out-for-others?src=rss",
       "published": "2026-12-23T18:30:00Z",
-      "section": "Canberras Christmas Spirit Is A Reminder To Look Out For Oth",
+      "section": "News",
       "summary": "It is uncomfortable that this area of need occurs in such a prosperous city.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3615,7 +3791,7 @@
       "title": "'It's an idiotic proposal': critics take aim at lakeside housing plan",
       "link": "https://www.canberratimes.com.au/story/9413585/canberras-4800-home-lakeside-plan-faces-grassland-concerns?src=rss",
       "published": "2026-12-23T18:30:00Z",
-      "section": "Canberras 4800 Home Lakeside Plan Faces Grassland Concerns",
+      "section": "News",
       "summary": "The three legal hurdles standing in the way of a lakeside housing plan.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3670,7 +3846,7 @@
       "title": "How to avoid the costly mistake apartment owners make with new defects",
       "link": "https://www.canberratimes.com.au/story/9412837/building-defects-in-off-the-plan-homes-what-are-your-rights?src=rss",
       "published": "2026-12-23T16:00:00Z",
-      "section": "Building Defects In Off The Plan Homes What Are Your Rights",
+      "section": "News",
       "summary": "Our six-year-old home has building defects. What are our rights?",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3835,7 +4011,7 @@
       "title": "Incoming Marist College headmaster steps down before 2027 start",
       "link": "https://www.canberratimes.com.au/story/9413672/marist-college-canberra-to-start-new-headmaster-search-in-2027?src=rss",
       "published": "2026-12-23T04:59:50Z",
-      "section": "Marist College Canberra To Start New Headmaster Search In 20",
+      "section": "News",
       "summary": "Catholic boys school on hunt for permanent headmaster.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -3857,7 +4033,7 @@
       "title": "Group allegedly stole car from house while children slept before fiery police chase",
       "link": "https://www.canberratimes.com.au/story/9413447/two-men-face-act-magistrates-court-over-alleged-police-chase-in-canberra?src=rss",
       "published": "2026-12-23T02:39:04Z",
-      "section": "Two Men Face Act Magistrates Court Over Alleged Police Chase",
+      "section": "News",
       "summary": "Two men allegedly involved in the chase applied for bail in court.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
@@ -4180,112 +4356,15 @@
       "summary": "As you get older, you are more likely both to fall and to be injured as a result. But from plyometrics to tai chi, there are simple, effective steps you can take to protect yourself It’s funny, the sc",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "canberra-times",
-      "outletName": "The Canberra Times",
-      "title": "Too ashamed to say G'day. The loss of a tooth shakes me to the core",
-      "link": "https://www.canberratimes.com.au/story/9400972/what-losing-a-front-tooth-taught-me-about-the-cost-of-dental-care?src=rss",
-      "published": "2026-12-01T17:30:00Z",
-      "section": "What Losing A Front Tooth Taught Me About The Cost Of Dental",
-      "summary": "At least I can afford to have it fixed, unlike many Australians.",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Sign up for the Saved for Sunday newsletter, Guardian Australia’s lifestyle and culture email",
-      "link": "https://www.theguardian.com/lifeandstyle/2026/sep/25/saved-for-sunday-newsletter-email-signup-subscribe-guardian-australia-lifestyle-culture",
-      "published": "2026-09-26T21:55:59Z",
-      "section": "Newsletter sign-up",
-      "summary": "A free email from Guardian Australia’s culture and lifestyle desks, featuring the stories we can’t stop talking about and tips for what to watch, read and cook for the week ahead Continue reading...",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "‘Patients’ who pay $200,000 to be frozen after death are waiting to be reborn in an Australian shed",
-      "link": "https://www.theguardian.com/australia-news/2026/sep/11/inside-australia-cryonics-facility-holbrook-nsw-frozen-bodies",
-      "published": "2026-09-10T15:00:40Z",
-      "section": "Cryonics",
-      "summary": "Exclusive : Southern Cryonics operates out of a shed in Holbrook in rural NSW. Experts say reanimation is ‘a dream’ but true believers are willing to pay for a second chance at life Follow our Austral",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Sign up for the Politics, really newsletter: a free email from Guardian Australia",
-      "link": "https://www.theguardian.com/australia-news/2026/aug/28/politics-really-newsletter-guardian-australia-free-best-daily-auspol-email-subscribe",
-      "published": "2026-08-28T04:59:48Z",
-      "section": "Newsletter sign-up",
-      "summary": "Our political team brings you up to speed on the stories that really matter and what they mean for you Continue reading...",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "A job that changed me: At the one-hour photo lab, customers were determined to immortalise their genitals on 35mm",
-      "link": "https://www.theguardian.com/lifeandstyle/2026/jul/20/a-job-that-changed-me-one-hour-photo-lab",
-      "published": "2026-07-20T15:00:45Z",
-      "section": "Australian lifestyle",
-      "summary": "Along with an unexpectedly comprehensive understanding of local penises, my time at Rabbit Photo let me see locals’ lives captured in 35mm film Read more in this series here I didn’t apply for a job a",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Unit owners are wresting back control of their stratas: ‘If I don’t do it, the building will fall into the street’",
-      "link": "https://www.theguardian.com/australia-news/2026/jun/28/unit-owners-stratas-australia",
-      "published": "2026-06-27T20:00:14Z",
-      "section": "Housing",
-      "summary": "Amid high costs and low confidence in the industry, some owner-occupiers are taking on Australia’s commercialised strata system Follow our Australia news live blog for latest updates Get our breaking ",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "‘It’s a test of courage wearing a hot-pink cheongsam’: How I learned to wear my grandma’s heirlooms",
-      "link": "https://www.theguardian.com/fashion/ng-interactive/2026/apr/11/fashion-hot-pink-cheongsam-grandma-heirloom",
-      "published": "2026-04-11T20:00:02Z",
-      "section": "Australian fashion",
-      "summary": "My grandma is 89, her clothes are from 1960s Hong Kong, and now they’re mine. How can I give them another life and wear them with pride? An explosion of fabric sits at my feet. Heavy coats sit in stac",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Sign up for the Morning Mail newsletter, a free daily news email from Guardian Australia",
-      "link": "https://www.theguardian.com/australia-news/2022/sep/23/morning-mail-newsletter-best-daily-news-email-guardian-australia-free-sign-up-inbox-subscribe",
-      "published": "2022-09-25T11:56:29Z",
-      "section": "Newsletter sign-up",
-      "summary": "Start your day with this curated news roundup, straight to your email inbox. Sign up now to get the Morning Mail newsletter straight to your email inbox before 7am every weekday. See the latest Mornin",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Sign up for Five Great Reads, Guardian Australia’s email newsletter of the week’s best stories",
-      "link": "https://www.theguardian.com/australia-news/2021/dec/21/sign-up-for-five-great-reads-guardian-australias-wrap-of-our-best-summer-stories",
-      "published": "2021-12-21T02:02:08Z",
-      "section": "Australia news",
-      "summary": "We do the heavy lifting for you and find five of the most interesting, entertaining, and thoughtful reads. Sign up and receive it in your inbox every weekend. Want more? Find all our Guardian Australi",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z"
     }
   ],
   "lastRun": {
-    "at": "2026-12-25T01:12:25Z",
-    "finished": "2026-12-25T01:12:31Z",
-    "new": 389,
-    "total": 389,
+    "at": "2026-12-25T01:33:11Z",
+    "finished": "2026-12-25T01:33:19Z",
+    "new": 16,
+    "pruned": 9,
+    "sectionsFixed": 19,
+    "total": 396,
     "outlets": 12,
     "perFeed": [
       {
@@ -4293,100 +4372,100 @@
         "name": "Guardian Australia",
         "type": "direct",
         "items": 125,
-        "new": 125
+        "new": 0
       },
       {
         "outlet": "canberra-times",
         "name": "The Canberra Times",
         "type": "direct",
         "items": 20,
-        "new": 20
+        "new": 1
       },
       {
         "outlet": "the-age",
         "name": "The Age",
         "type": "direct",
         "items": 20,
-        "new": 20
+        "new": 3
       },
       {
         "outlet": "smh",
         "name": "The Sydney Morning Herald",
         "type": "direct",
         "items": 20,
-        "new": 20
+        "new": 3
       },
       {
         "outlet": "afr",
         "name": "Australian Financial Review",
         "type": "direct",
         "items": 20,
-        "new": 20
+        "new": 0
       },
       {
         "outlet": "the-west-australian",
         "name": "The West Australian",
         "type": "direct",
         "items": 100,
-        "new": 100
+        "new": 2
       },
       {
         "outlet": "the-australian",
         "name": "The Australian",
         "type": "bing",
         "items": 14,
-        "new": 14
+        "new": 1
       },
       {
         "outlet": "herald-sun",
         "name": "Herald Sun",
         "type": "bing",
         "items": 14,
-        "new": 14
+        "new": 2
       },
       {
         "outlet": "daily-telegraph",
         "name": "The Daily Telegraph",
         "type": "bing",
         "items": 14,
-        "new": 14
+        "new": 1
       },
       {
         "outlet": "courier-mail",
         "name": "The Courier-Mail",
         "type": "bing",
-        "items": 14,
-        "new": 14
+        "items": 0,
+        "new": 0
       },
       {
         "outlet": "advertiser",
         "name": "The Advertiser",
         "type": "bing",
         "items": 14,
-        "new": 14
+        "new": 1
       },
       {
         "outlet": "mercury",
         "name": "The Mercury",
         "type": "bing",
         "items": 14,
-        "new": 14
+        "new": 2
       }
     ],
     "errors": []
   },
   "outletCounts": {
-    "the-age": 20,
-    "smh": 20,
-    "guardian-au": 125,
-    "afr": 20,
-    "the-west-australian": 100,
+    "the-west-australian": 102,
     "canberra-times": 20,
-    "the-australian": 14,
-    "daily-telegraph": 14,
+    "the-age": 23,
+    "smh": 23,
+    "guardian-au": 117,
+    "afr": 20,
+    "the-australian": 15,
+    "daily-telegraph": 15,
     "courier-mail": 14,
-    "mercury": 14,
-    "herald-sun": 14,
-    "advertiser": 14
+    "herald-sun": 16,
+    "mercury": 16,
+    "advertiser": 15
   }
 }
