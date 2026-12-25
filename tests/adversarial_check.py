@@ -380,7 +380,7 @@ APP_INIT_PROBE_SCRIPT = r"""
 const fs = require('fs'), vm = require('vm');
 let src = fs.readFileSync('docs/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '\n');
 const els = {};
-function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', addEventListener() {}, style: {} }); }
+function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, style: {} }); }
 const calls = [];
 let mode = 'ok';
 let payloads = {};
@@ -411,6 +411,71 @@ function r9Payloads() {
   data['index.json'].outletCounts = { 'herald-sun': 1, 'the-age': 1 };
   return data;
 }
+function r11Article(series, index, outlet, title, baseIso) {
+  const published = new Date(Date.parse(baseIso) - index * 60000).toISOString().replace('.000Z', 'Z');
+  const isAge = outlet === 'the-age';
+  return {
+    outlet, outletName: isAge ? 'The Age' : 'Herald Sun',
+    title: `${title} ${index}`,
+    link: `https://www.${isAge ? 'theage.com.au/national' : 'heraldsun.com.au/news'}/r11-${series}-${index}/news-story/a`,
+    published, firstSeen: published, section: 'News', sectionRaw: 'news', sectionSource: 'url',
+    summary: '', summarySource: 'none', source: 'bing',
+  };
+}
+function r11Outlets() {
+  return { outlets: [
+    { id: 'herald-sun', name: 'Herald Sun', label: 'Leans right', whyLabel: 'Herald note.' },
+    { id: 'the-age', name: 'The Age', label: 'Leans left', whyLabel: 'Age note.' },
+  ] };
+}
+function r11Health() {
+  return { status: 'ok', healthy: 2, total: 2, outlets: [
+    { outlet: 'herald-sun', name: 'Herald Sun', status: 'ok', healthy: true, issues: [], noNew24h: false },
+    { outlet: 'the-age', name: 'The Age', status: 'ok', healthy: true, issues: [], noNew24h: false },
+  ] };
+}
+function r11TwoPayloads() {
+  const newest = [];
+  for (let i = 0; i < 70; i += 1) newest.push(r11Article('n', i, 'herald-sun', 'Herald newest', '2026-12-25T12:00:00Z'));
+  const older = [];
+  for (let i = 0; i < 40; i += 1) older.push(r11Article('o', i, 'the-age', 'Shared Age older', '2026-11-20T12:00:00Z'));
+  return {
+    'index.json': { version: 2, updated: '2026-12-25T12:05:00Z', total: 110, outletCounts: { 'herald-sun': 70, 'the-age': 40 }, shards: [
+      { month: '2026-12', part: 1, file: 'stories/2026-12.json', count: 70 },
+      { month: '2026-11', part: 1, file: 'stories/2026-11.json', count: 40 },
+    ] },
+    'stories/2026-12.json': { month: '2026-12', part: 1, count: 70, articles: newest },
+    'stories/2026-11.json': { month: '2026-11', part: 1, count: 40, articles: older },
+    'outlets.json': r11Outlets(),
+    'health.json': r11Health(),
+  };
+}
+function r11Payloads() {
+  const newest = [];
+  for (let i = 0; i < 70; i += 1) newest.push(r11Article('n', i, 'herald-sun', 'Herald newest', '2026-12-25T12:00:00Z'));
+  const mid = [];
+  for (let i = 0; i < 50; i += 1) {
+    const outlet = i < 45 ? 'the-age' : 'herald-sun';
+    mid.push(r11Article('m', i, outlet, outlet === 'the-age' ? 'Shared Age mid' : 'Herald mid', '2026-11-20T12:00:00Z'));
+  }
+  const old = [];
+  for (let i = 0; i < 40; i += 1) {
+    const outlet = i < 35 ? 'the-age' : 'herald-sun';
+    old.push(r11Article('o', i, outlet, outlet === 'the-age' ? 'Shared Age old' : 'Herald old', '2026-10-15T12:00:00Z'));
+  }
+  return {
+    'index.json': { version: 2, updated: '2026-12-25T12:05:00Z', total: 160, outletCounts: { 'herald-sun': 80, 'the-age': 80 }, shards: [
+      { month: '2026-12', part: 1, file: 'stories/2026-12.json', count: 70 },
+      { month: '2026-11', part: 1, file: 'stories/2026-11.json', count: 50 },
+      { month: '2026-10', part: 1, file: 'stories/2026-10.json', count: 40 },
+    ] },
+    'stories/2026-12.json': { month: '2026-12', part: 1, count: 70, articles: newest },
+    'stories/2026-11.json': { month: '2026-11', part: 1, count: 50, articles: mid },
+    'stories/2026-10.json': { month: '2026-10', part: 1, count: 40, articles: old },
+    'outlets.json': r11Outlets(),
+    'health.json': r11Health(),
+  };
+}
 function mockFetch(url, options) {
   calls.push({ url, cache: options && options.cache });
   const path = String(url).split('?')[0].replace(/^.*?data\//, '');
@@ -421,6 +486,7 @@ function mockFetch(url, options) {
   if ((ctx.__mode || mode) === 'newest404' && path === 'stories/2026-12.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
   if ((ctx.__mode || mode) === 'newestbadjson' && path === 'stories/2026-12.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
   if ((ctx.__mode || mode) === 'older404' && path === 'stories/2026-11.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if ((ctx.__mode || mode) === 'r11partial' && path === 'stories/2026-10.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
   if ((ctx.__mode || mode) === 'health404' && path === 'health.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
   if ((ctx.__mode || mode) === 'healthbadjson' && path === 'health.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
   if ((ctx.__mode || mode) === 'healthreject' && path === 'health.json') return Promise.reject(new TypeError('Failed to fetch'));
@@ -434,7 +500,7 @@ vm.runInContext(src + '\n;globalThis.__api = { init, state, loadNextShard, loadA
 const api = ctx.__api;
 (async () => {
   const out = {};
-  const read = () => ({ feed: els.feed.innerHTML, header: els.headerMeta.textContent, statusCls: els.feedStatus.className, statusText: els.feedStatus.textContent, resultCount: (els.resultCount || {}).textContent || '', cards: (els.feed.innerHTML.match(/<article class="/g) || []).length, hasLoadOlder: els.feed.innerHTML.includes('id="loadOlder"'), hasLoadMore: els.feed.innerHTML.includes('id="loadMore"') });
+  const read = () => ({ feed: els.feed.innerHTML, header: els.headerMeta.textContent, statusCls: els.feedStatus.className, statusText: els.feedStatus.textContent, resultCount: (els.resultCount || {}).textContent || '', cards: (els.feed.innerHTML.match(/<article class="/g) || []).length, hasLoadOlder: els.feed.innerHTML.includes('id="loadOlder"'), hasLoadMore: els.feed.innerHTML.includes('id="loadMore"'), showMoreLeft: ((els.feed.innerHTML.match(/Show more articles \((\d+) left\)/) || [])[1] || '') });
   const reset = () => { els.feed.innerHTML = ''; els.headerMeta.textContent = ''; els.feedStatus.textContent = ''; els.feedStatus.className = ''; if (els.resultCount) els.resultCount.textContent = ''; delete ctx.__mode; };
   mode = 'blocked'; payloads = basePayloads(); await api.init(); out.blocked = read();
   reset(); mode = 'index404'; await api.init(); out.notFound = read();
@@ -498,6 +564,48 @@ const api = ctx.__api;
   out.r9AllRetry = { loading: api.state.loadingAll, error: api.state.allError, loadedShards: api.state.loadedShards, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', titles: api.state.articles.map((a) => a.title) };
   await api.setSearchQuery('no-such-story-xyz');
   out.r9SearchEmpty = { loading: api.state.loadingAll, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', loadedShards: api.state.loadedShards };
+  reset(); mode = 'ok'; payloads = r11TwoPayloads(); calls.length = 0; await api.init();
+  out.r11TwoFirst = read();
+  els.loadMore._listeners.click();
+  out.r11TwoAfterShowMore = read();
+  await api.loadNextShard();
+  out.r11TwoAfterOlder = read();
+  reset(); mode = 'ok'; payloads = r11Payloads(); calls.length = 0; await api.init();
+  out.r11ThreeFirst = read();
+  els.loadMore._listeners.click();
+  out.r11ThreeAfterShowMore = read();
+  await api.loadNextShard();
+  out.r11ThreeAfterOlderOne = read();
+  await api.loadNextShard();
+  out.r11ThreeAfterOlderTwo = read();
+  reset(); mode = 'ok'; payloads = r11Payloads(); calls.length = 0; await api.init();
+  const r11FilterPromise = api.setOutletFilter('the-age');
+  out.r11FilterDuring = { ...read(), loading: api.state.loadingAll, loadedShards: api.state.loadedShards };
+  await r11FilterPromise;
+  out.r11FilterAfter = { ...read(), loading: api.state.loadingAll, loadedShards: api.state.loadedShards };
+  reset(); mode = 'ok'; payloads = r11Payloads(); calls.length = 0; await api.init();
+  const r11SearchPromise = api.setSearchQuery('Shared');
+  out.r11SearchDuring = { ...read(), loading: api.state.loadingAll, loadedShards: api.state.loadedShards };
+  await r11SearchPromise;
+  out.r11SearchAfter = { ...read(), loading: api.state.loadingAll, loadedShards: api.state.loadedShards };
+  reset(); api.setMode('r11partial'); payloads = r11Payloads(); calls.length = 0; await api.init();
+  await api.setOutletFilter('herald-sun');
+  out.r11PartialFail = { ...read(), loading: api.state.loadingAll, error: api.state.allError, loadedShards: api.state.loadedShards };
+  els.loadMore._listeners.click();
+  out.r11PartialAfterShowMore = read();
+  api.setMode('ok');
+  await api.loadAllRemainingShards();
+  out.r11PartialRetry = { ...read(), loading: api.state.loadingAll, error: api.state.allError, loadedShards: api.state.loadedShards };
+  reset(); mode = 'ok'; payloads = r11Payloads(); calls.length = 0; await api.init();
+  els.loadMore._listeners.click();
+  await api.loadNextShard();
+  out.r11OlderLoaded = read();
+  api.setMode('r11partial');
+  await api.loadNextShard();
+  out.r11OlderFail = { ...read(), error: api.state.olderError, loadedShards: api.state.loadedShards };
+  api.setMode('ok');
+  await api.loadNextShard();
+  out.r11OlderRetry = { ...read(), error: api.state.olderError, loadedShards: api.state.loadedShards };
   console.log(JSON.stringify(out));
 })().catch((error) => console.log(JSON.stringify({ _error: error && error.stack || String(error) })));
 """
@@ -4187,7 +4295,7 @@ raise SystemExit(rc)
         trim = probe.get("worstCaseTrim", {})
         check(
             "worst-case trim above 5000 logs once per render and is deterministic",
-            trim.get("matched") == 5001 and trim.get("resultCount") == "480 shown"
+            trim.get("matched") == 5001 and trim.get("resultCount") == "60 shown"
             and trim.get("cards") == 60 and trim.get("capped") == 480
             and "(420 left)" in (trim.get("leftText") or "")
             and trim.get("warnCount") == 1
@@ -4948,6 +5056,114 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
             and "No articles match these filters." in r9_search_empty.get("feed", "")
             and "Loading older stories" not in r9_search_empty.get("feed", ""),
             str(r9_search_empty),
+        )
+        r11_two_first = init_probe.get("r11TwoFirst", {})
+        r11_two_show = init_probe.get("r11TwoAfterShowMore", {})
+        r11_two_older = init_probe.get("r11TwoAfterOlder", {})
+        check(
+            "two shards: Show more and Load older keep shown count equal to rendered cards",
+            r11_two_first.get("cards") == 60
+            and r11_two_first.get("resultCount") == "60 shown in loaded stories of 110 total"
+            and r11_two_first.get("showMoreLeft") == "10"
+            and r11_two_first.get("hasLoadMore") is True and r11_two_first.get("hasLoadOlder") is False
+            and r11_two_show.get("cards") == 70
+            and r11_two_show.get("resultCount") == "70 shown in loaded stories of 110 total"
+            and r11_two_show.get("showMoreLeft") == ""
+            and r11_two_show.get("hasLoadMore") is False and r11_two_show.get("hasLoadOlder") is True
+            and r11_two_older.get("cards") == 110
+            and r11_two_older.get("resultCount") == "110 shown of 110 total"
+            and r11_two_older.get("hasLoadMore") is False and r11_two_older.get("hasLoadOlder") is False
+            and "Shared Age older 39" in r11_two_older.get("feed", ""),
+            str([r11_two_first, r11_two_show, r11_two_older]),
+        )
+        r11_three_first = init_probe.get("r11ThreeFirst", {})
+        r11_three_show = init_probe.get("r11ThreeAfterShowMore", {})
+        r11_three_one = init_probe.get("r11ThreeAfterOlderOne", {})
+        r11_three_two = init_probe.get("r11ThreeAfterOlderTwo", {})
+        check(
+            "three shards: Show more and each Load older show every loaded card with a matching count",
+            r11_three_first.get("cards") == 60
+            and r11_three_first.get("resultCount") == "60 shown in loaded stories of 160 total"
+            and r11_three_show.get("cards") == 70
+            and r11_three_show.get("resultCount") == "70 shown in loaded stories of 160 total"
+            and r11_three_show.get("hasLoadOlder") is True
+            and r11_three_one.get("cards") == 120
+            and r11_three_one.get("resultCount") == "120 shown in loaded stories of 160 total"
+            and r11_three_one.get("hasLoadMore") is False and r11_three_one.get("hasLoadOlder") is True
+            and r11_three_two.get("cards") == 160
+            and r11_three_two.get("resultCount") == "160 shown of 160 total"
+            and r11_three_two.get("hasLoadMore") is False and r11_three_two.get("hasLoadOlder") is False
+            and "Herald old 39" in r11_three_two.get("feed", ""),
+            str([r11_three_first, r11_three_show, r11_three_one, r11_three_two]),
+        )
+        r11_filter_during = init_probe.get("r11FilterDuring", {})
+        r11_filter_after = init_probe.get("r11FilterAfter", {})
+        check(
+            "filter that loads older shards shows every match and the count matches the cards",
+            r11_filter_during.get("loading") is True
+            and "Loading older stories" in r11_filter_during.get("feed", "")
+            and r11_filter_during.get("cards") == 0
+            and r11_filter_during.get("resultCount") == "0 shown in loaded stories of 160 total"
+            and r11_filter_after.get("loading") is False and r11_filter_after.get("loadedShards") == 3
+            and r11_filter_after.get("cards") == 80
+            and r11_filter_after.get("resultCount") == "80 shown of 160 total"
+            and r11_filter_after.get("hasLoadMore") is False and r11_filter_after.get("hasLoadOlder") is False
+            and "Shared Age old 34" in r11_filter_after.get("feed", ""),
+            str([r11_filter_during, r11_filter_after]),
+        )
+        r11_search_during = init_probe.get("r11SearchDuring", {})
+        r11_search_after = init_probe.get("r11SearchAfter", {})
+        check(
+            "search that loads older shards shows every match and the count matches the cards",
+            r11_search_during.get("loading") is True
+            and "Loading older stories" in r11_search_during.get("feed", "")
+            and r11_search_during.get("cards") == 0
+            and r11_search_during.get("resultCount") == "0 shown in loaded stories of 160 total"
+            and r11_search_after.get("loading") is False and r11_search_after.get("loadedShards") == 3
+            and r11_search_after.get("cards") == 80
+            and r11_search_after.get("resultCount") == "80 shown of 160 total"
+            and r11_search_after.get("hasLoadMore") is False,
+            str([r11_search_during, r11_search_after]),
+        )
+        r11_partial_fail = init_probe.get("r11PartialFail", {})
+        r11_partial_show = init_probe.get("r11PartialAfterShowMore", {})
+        r11_partial_retry = init_probe.get("r11PartialRetry", {})
+        check(
+            "partly failed older-shard load keeps shown count, cards and retry labels in agreement",
+            r11_partial_fail.get("loading") is False and bool(r11_partial_fail.get("error"))
+            and r11_partial_fail.get("loadedShards") == 1
+            and r11_partial_fail.get("cards") == 60
+            and r11_partial_fail.get("resultCount") == "60 shown in loaded stories of 160 total"
+            and r11_partial_fail.get("showMoreLeft") == "10"
+            and "Older stories could not load. Try again." in r11_partial_fail.get("feed", "")
+            and 'id="loadAllRetry"' in r11_partial_fail.get("feed", "")
+            and r11_partial_show.get("cards") == 70
+            and r11_partial_show.get("resultCount") == "70 shown in loaded stories of 160 total"
+            and r11_partial_show.get("showMoreLeft") == "" and r11_partial_show.get("hasLoadMore") is False
+            and r11_partial_retry.get("loading") is False and r11_partial_retry.get("error") == ""
+            and r11_partial_retry.get("loadedShards") == 3
+            and r11_partial_retry.get("cards") == 80
+            and r11_partial_retry.get("resultCount") == "80 shown of 160 total"
+            and r11_partial_retry.get("hasLoadMore") is False,
+            str([r11_partial_fail, r11_partial_show, r11_partial_retry]),
+        )
+        r11_older_loaded = init_probe.get("r11OlderLoaded", {})
+        r11_older_fail = init_probe.get("r11OlderFail", {})
+        r11_older_retry = init_probe.get("r11OlderRetry", {})
+        check(
+            "Load older failure keeps all loaded cards and count, then retry shows the last shard",
+            r11_older_loaded.get("cards") == 120
+            and r11_older_loaded.get("resultCount") == "120 shown in loaded stories of 160 total"
+            and r11_older_fail.get("loadedShards") == 2 and bool(r11_older_fail.get("error"))
+            and r11_older_fail.get("cards") == 120
+            and r11_older_fail.get("resultCount") == "120 shown in loaded stories of 160 total"
+            and "The older stories could not load. Try again later." in r11_older_fail.get("feed", "")
+            and r11_older_fail.get("hasLoadOlder") is True
+            and r11_older_retry.get("loadedShards") == 3 and r11_older_retry.get("error") == ""
+            and r11_older_retry.get("cards") == 160
+            and r11_older_retry.get("resultCount") == "160 shown of 160 total"
+            and "Herald old 39" in r11_older_retry.get("feed", ""),
+            str([r11_older_loaded, r11_older_fail, r11_older_retry]),
         )
 
     check(

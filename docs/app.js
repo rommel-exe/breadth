@@ -364,12 +364,12 @@ function cappedStories(list) {
   return ordered.filter((_, index) => keep.has(index));
 }
 
-function resultCountText(list) {
-  if (state.totalStories == null) return `${list.length} shown`;
+function resultCountText(shownCount) {
+  if (state.totalStories == null) return `${shownCount} shown`;
   if (state.loadedShards < state.shards.length) {
-    return `${list.length} shown in loaded stories of ${state.totalStories} total`;
+    return `${shownCount} shown in loaded stories of ${state.totalStories} total`;
   }
-  return `${list.length} shown of ${state.totalStories} total`;
+  return `${shownCount} shown of ${state.totalStories} total`;
 }
 
 function bindLoadAllRetry() {
@@ -388,7 +388,8 @@ function renderFeed() {
   if (trimmed) {
     console.warn(`Breadth worst-case trim fired: ${matches.length} stories matched, showing ${list.length} (limit ${FEED_CAP}, input over ${WORST_CASE_STORY_LIMIT})`);
   }
-  $("resultCount").textContent = resultCountText(list);
+  const shown = list.slice(0, state.visible);
+  $("resultCount").textContent = resultCountText(shown.length);
   const loadingNote = state.loadingAll
     ? `<p class="loading-older" role="status">Loading older stories to check every saved story...</p>`
     : "";
@@ -401,7 +402,6 @@ function renderFeed() {
     bindLoadAllRetry();
     return;
   }
-  const shown = list.slice(0, state.visible);
   let html = loadingNote + shown.map((article, index) => {
     const info = outletInfo(article.outlet);
     const label = info.label || "Unrated";
@@ -589,7 +589,7 @@ async function loadNextShard() {
     if (!data || !Array.isArray(data.articles)) throw new Error("older shard has an unexpected shape");
     mergeShardArticles(data);
     state.loadedShards += 1;
-    state.visible += 60;
+    state.visible = Math.max(state.visible, filteredArticles().length);
     state.loadingOlder = false;
     state.olderError = "";
     renderStats({ updated: state.updated });
@@ -628,6 +628,7 @@ async function loadAllRemainingShards() {
     state.loadedShards = state.shards.length;
     state.loadingAll = false;
     state.allError = "";
+    state.visible = Math.max(state.visible, filteredArticles().length);
     renderStats({ updated: state.updated });
     renderChips();
     renderFeed();
