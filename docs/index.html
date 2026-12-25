@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breadth | Australian news, side by side</title>
+  <meta name="description" content="Breadth collects live headlines from Australian news outlets so you can see what each one covers.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <a class="brand" href="./">Breadth</a>
+        <p class="tagline">Australian news, side by side.</p>
+      </div>
+      <div class="header-meta" id="headerMeta">Loading feed...</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Today's headlines, across the country.</h1>
+        <p>Live headlines from 12 Australian outlets. Every article links to the publisher. Bias labels use the Breadth method and research listed below.</p>
+      </div>
+      <div class="stats" id="stats" aria-label="Feed statistics"></div>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <div class="search-row">
+        <label class="sr-only" for="search">Search headlines</label>
+        <input id="search" type="search" placeholder="Search headlines and summaries..." autocomplete="off">
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="chips" id="outletChips" aria-label="Filter by outlet"></div>
+      <div class="chips label-chips" id="labelChips" aria-label="Filter by bias label"></div>
+    </section>
+
+    <section id="feed" class="feed" aria-live="polite">
+      <p class="empty">Loading articles...</p>
+    </section>
+
+    <section class="method">
+      <h2>How Breadth labels outlets</h2>
+      <p>Breadth uses two evidence streams: the outlet's own federal election editorial and recent peer-reviewed or university research on news content. Audience lean is shown as context only. No evidence, no label. A conflict between streams becomes Split.</p>
+      <p>Method v2.1, checked 25 December 2026. Labels are research-based and do not rate individual articles.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Breadth is a Stage 1 preview. Headlines are collected from public feeds every 30 minutes. Click any headline to open the original story.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
