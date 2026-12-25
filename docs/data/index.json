@@ -1,44 +1,44 @@
 {
   "version": 2,
-  "updated": "2026-12-25T15:36:39Z",
-  "total": 863,
+  "updated": "2026-12-25T21:11:21Z",
+  "total": 1013,
   "outletCounts": {
-    "guardian-au": 163,
-    "canberra-times": 21,
-    "the-age": 59,
-    "smh": 59,
-    "afr": 22,
-    "the-west-australian": 150,
-    "the-australian": 90,
-    "herald-sun": 77,
-    "daily-telegraph": 51,
-    "courier-mail": 63,
-    "advertiser": 60,
-    "mercury": 48
+    "guardian-au": 173,
+    "canberra-times": 30,
+    "the-age": 74,
+    "smh": 74,
+    "afr": 23,
+    "the-west-australian": 174,
+    "the-australian": 109,
+    "herald-sun": 89,
+    "daily-telegraph": 70,
+    "courier-mail": 70,
+    "advertiser": 67,
+    "mercury": 60
   },
   "shards": [
     {
       "month": "2026-12",
       "part": 1,
       "file": "stories/2026-12.json",
-      "count": 620,
-      "bytes": 499435,
-      "newest": "2026-12-25T15:19:18Z",
-      "oldest": "2026-12-24T11:00:03Z"
+      "count": 629,
+      "bytes": 498980,
+      "newest": "2026-12-25T21:03:21Z",
+      "oldest": "2026-12-24T15:46:00Z"
     },
     {
       "month": "2026-12",
       "part": 2,
       "file": "stories/2026-12-2.json",
-      "count": 243,
-      "bytes": 191593,
-      "newest": "2026-12-24T10:53:00Z",
+      "count": 384,
+      "bytes": 309455,
+      "newest": "2026-12-24T15:43:00Z",
       "oldest": "2026-12-13T14:00:06Z"
     }
   ],
   "quality": {
     "oldestPublished": "2026-12-13T14:00:06Z",
-    "defaultSectionCount": 4,
+    "defaultSectionCount": 5,
     "duplicateLinkGroups": 0,
     "duplicateLinks": 0,
     "titleFollowUpGroups": 1,
@@ -47,69 +47,69 @@
     "titleDuplicateStories": 0
   },
   "lastRun": {
-    "at": "2026-12-25T15:36:14Z",
-    "finished": "2026-12-25T15:36:39Z",
-    "new": 74,
+    "at": "2026-12-25T21:09:37Z",
+    "finished": "2026-12-25T21:11:21Z",
+    "new": 159,
     "rejected": 0,
     "pruned": 0,
-    "brokenRemoved": 0,
+    "brokenRemoved": 6,
     "sectionsFixed": 0,
-    "summariesFixed": 4,
+    "summariesFixed": 2,
     "repaired": 7,
-    "total": 863,
+    "total": 1013,
     "outlets": 12,
     "perFeed": [
       {
         "outlet": "guardian-au",
         "name": "Guardian Australia",
         "type": "direct",
-        "items": 127,
-        "new": 22
+        "items": 126,
+        "new": 10
       },
       {
         "outlet": "canberra-times",
         "name": "The Canberra Times",
         "type": "direct",
         "items": 20,
-        "new": 0
+        "new": 9
       },
       {
         "outlet": "the-age",
         "name": "The Age",
         "type": "direct",
         "items": 20,
-        "new": 4
+        "new": 19
       },
       {
         "outlet": "smh",
         "name": "The Sydney Morning Herald",
         "type": "direct",
         "items": 20,
-        "new": 4
+        "new": 19
       },
       {
         "outlet": "afr",
         "name": "Australian Financial Review",
         "type": "direct",
         "items": 20,
-        "new": 0
+        "new": 1
       },
       {
         "outlet": "the-west-australian",
         "name": "The West Australian",
         "type": "direct",
         "items": 100,
-        "new": 11
+        "new": 24
       },
       {
         "outlet": "the-australian",
         "name": "The Australian",
         "type": "bing",
         "items": 14,
-        "new": 12,
+        "new": 19,
         "fallback": {
           "type": "google-news",
-          "items": 9,
+          "items": 19,
           "error": "Google refused decode requests (HTTP 429); stopped for this run"
         }
       },
@@ -118,7 +118,7 @@
         "name": "Herald Sun",
         "type": "bing",
         "items": 14,
-        "new": 7,
+        "new": 13,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -130,11 +130,11 @@
         "name": "The Daily Telegraph",
         "type": "bing",
         "items": 14,
-        "new": 4,
+        "new": 19,
         "fallback": {
           "type": "google-news",
-          "items": 20,
-          "error": null
+          "items": 11,
+          "error": "Google refused decode requests (HTTP 429); stopped for this run"
         }
       },
       {
@@ -142,10 +142,10 @@
         "name": "The Courier-Mail",
         "type": "bing",
         "items": 14,
-        "new": 5,
+        "new": 7,
         "fallback": {
           "type": "google-news",
-          "items": 1,
+          "items": 0,
           "error": "Google refused decode requests (HTTP 429); stopped for this run"
         }
       },
@@ -154,7 +154,7 @@
         "name": "The Advertiser",
         "type": "bing",
         "items": 14,
-        "new": 4,
+        "new": 7,
         "fallback": {
           "type": "google-news",
           "items": 0,
@@ -166,7 +166,7 @@
         "name": "The Mercury",
         "type": "bing",
         "items": 14,
-        "new": 2,
+        "new": 12,
         "fallback": {
           "type": "google-news",
           "items": 0,
@@ -175,6 +175,10 @@
       }
     ],
     "errors": [
+      {
+        "outlet": "courier-mail",
+        "error": "fallback: Google refused decode requests (HTTP 429); stopped for this run"
+      },
       {
         "outlet": "advertiser",
         "error": "fallback: Google refused decode requests (HTTP 429); stopped for this run"

@@ -39,6 +39,14 @@
       "brokenRemoved": 0,
       "duration": 25.47,
       "status": "warn"
+    },
+    {
+      "time": "2026-12-25T21:09:37Z",
+      "added": 159,
+      "rejected": 0,
+      "brokenRemoved": 6,
+      "duration": 104.27,
+      "status": "warn"
     }
   ]
 }
