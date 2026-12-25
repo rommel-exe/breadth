@@ -278,6 +278,22 @@ h1 {
   color: var(--muted);
 }
 
+.load-more {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  justify-self: center;
+}
+
+.load-more:hover { border-color: var(--accent); color: var(--accent); }
+
 .method {
   margin-top: 36px;
   background: var(--accent-soft);
