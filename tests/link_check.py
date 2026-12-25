@@ -7,15 +7,15 @@ Run from the repo root:
     python tests/link_check.py --all --strict
 
 Verdicts:
-  ok       - HTTP 200-399
-  blocked  - HTTP 401/402/403/451 on any domain. Many publishers block
-             scripted requests, so this is a warning and does not fail the
-             run unless --strict is passed.
-  broken   - HTTP 404/410 on any domain. A 404/410 is checked again after
-             5 seconds. If the story is under 2 hours old, a third try is
-             made after 30 seconds. It is marked broken only after every
-             try fails.
-  error    - network failures, timeouts, 429 and 5xx responses.
+  ok         - HTTP 200-399
+  unchecked  - HTTP 401/402/403/451 on any domain. The site blocks automated
+               checks, so the link was not checked. This is a warning and does
+               not fail the run unless --strict is passed.
+  broken     - HTTP 404/410 on any domain. A 404/410 is checked again after
+               5 seconds. If the story is under 2 hours old, a third try is
+               made after 30 seconds. It is marked broken only after every
+               try fails.
+  error      - network failures, timeouts, 429 and 5xx responses.
 
 Uses only the Python standard library.
 """
@@ -45,7 +45,7 @@ RETRY_DELAY = 2.0
 BROKEN_RETRY_DELAY = 5.0
 FRESH_STORY_RETRY_DELAY = 30.0
 FRESH_STORY_AGE_HOURS = 2.0
-BLOCKED_STATUSES = (401, 402, 403, 451)
+UNCHECKED_STATUSES = (401, 402, 403, 451)
 BROKEN_STATUSES = (404, 410)
 FAILING_STATUSES = ("broken", "error")
 
@@ -65,8 +65,8 @@ def classify_response(url: str, status: int | None, final_url: str | None = None
         return "ok", ""
     if status in BROKEN_STATUSES:
         return "broken", f"HTTP {status}"
-    if status in BLOCKED_STATUSES:
-        return "blocked", f"HTTP {status} blocked a scripted request (warning, not a broken link)"
+    if status in UNCHECKED_STATUSES:
+        return "unchecked", f"HTTP {status}: site blocks automated checks (not checked; warning, not a broken link)"
     if status == 429:
         return "error", "rate limited (HTTP 429)"
     return "error", f"HTTP {status}"
@@ -199,9 +199,35 @@ def summarize(results: list[dict], strict: bool = False) -> tuple[dict[str, int]
         counts[status] = counts.get(status, 0) + 1
     failing = set(FAILING_STATUSES)
     if strict:
-        failing.add("blocked")
+        failing.add("unchecked")
     failures = [result for result in results if result.get("status") in failing]
     return counts, failures
+
+
+def summary_text(counts: dict[str, int], total: int, strict: bool = False) -> tuple[str, str]:
+    """Return (details line, pass line) that never treat unchecked links as checked."""
+    ok = counts.get("ok", 0)
+    unchecked = counts.get("unchecked", 0)
+    broken = counts.get("broken", 0)
+    errors = counts.get("error", 0)
+    checked = total - unchecked
+    if unchecked == 0:
+        unchecked_note = "none"
+    elif strict:
+        unchecked_note = "site blocks automated checks; strict: counts as failures"
+    else:
+        unchecked_note = "site blocks automated checks; not checked; warning, not a failure"
+    details = f"  ok {ok} | unchecked {unchecked} ({unchecked_note}) | broken {broken} | errors {errors}"
+    if strict:
+        pass_line = f"PASS: every checked link is ok ({checked} checked, 0 broken, 0 errored, 0 unchecked)"
+    elif unchecked:
+        pass_line = (
+            f"PASS: no broken or errored links among {checked} checked links; "
+            f"{unchecked} unchecked (site blocks automated checks; not checked; use --strict to fail on them)"
+        )
+    else:
+        pass_line = f"PASS: no broken or errored links found ({checked} checked)"
+    return details, pass_line
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -209,7 +235,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sample", type=int, default=60, help="check an even sample of N articles (default 60)")
     parser.add_argument("--all", action="store_true", help="check every article link")
     parser.add_argument("--workers", type=int, default=8, help="parallel requests (default 8)")
-    parser.add_argument("--strict", action="store_true", help="treat blocked (HTTP 401/402/403/451) links as failures too")
+    parser.add_argument(
+        "--strict", action="store_true",
+        help="treat unchecked links (HTTP 401/402/403/451: site blocks automated checks) as failures too",
+    )
     parser.add_argument("--json", dest="json_path", help="optional path for a JSON report")
     args = parser.parse_args(argv)
 
@@ -232,23 +261,25 @@ def main(argv: list[str] | None = None) -> int:
 
     counts, failures = summarize(results, strict=args.strict)
     outlets_checked = len({result.get("outlet") for result in results})
-    print(f"Checked {len(results)} unique links across {outlets_checked} outlets in {elapsed:.1f}s")
-    blocked_note = "strict: counts as failures" if args.strict else "warning, not a failure"
+    unchecked_count = counts.get("unchecked", 0)
+    checked_count = len(results) - unchecked_count
     print(
-        f"  ok {counts.get('ok', 0)} | blocked {counts.get('blocked', 0)} ({blocked_note}) "
-        f"| broken {counts.get('broken', 0)} | errors {counts.get('error', 0)}"
+        f"Links: {len(results)} unique across {outlets_checked} outlets in {elapsed:.1f}s "
+        f"({checked_count} checked, {unchecked_count} unchecked)"
     )
-    blocked_hosts: dict[str, int] = {}
+    details, pass_line = summary_text(counts, len(results), strict=args.strict)
+    print(details)
+    unchecked_hosts: dict[str, int] = {}
     for result in results:
-        if result["status"] == "blocked":
+        if result["status"] == "unchecked":
             host = host_of(result["url"])
-            blocked_hosts[host] = blocked_hosts.get(host, 0) + 1
-    if blocked_hosts:
-        shown_hosts = sorted(blocked_hosts.items())
+            unchecked_hosts[host] = unchecked_hosts.get(host, 0) + 1
+    if unchecked_hosts:
+        shown_hosts = sorted(unchecked_hosts.items())
         text = ", ".join(f"{host} ({count})" for host, count in shown_hosts[:8])
         if len(shown_hosts) > 8:
             text += f", +{len(shown_hosts) - 8} more hosts"
-        print("  blocked hosts: " + text)
+        print("  unchecked hosts (site blocks automated checks): " + text)
     for result in failures[:25]:
         print(f"  {result['status'].upper()} [{result['outlet']}] {result['url']} -> {result['http']} {result['note']}")
     if len(failures) > 25:
@@ -258,7 +289,9 @@ def main(argv: list[str] | None = None) -> int:
         report = {
             "checkedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "strict": args.strict,
-            "checked": len(results),
+            "requested": len(results),
+            "checked": checked_count,
+            "unchecked": unchecked_count,
             "counts": counts,
             "failures": failures,
             "results": results,
@@ -267,13 +300,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Report written to {args.json_path}")
 
     if failures:
-        kind = "broken, errored or blocked" if args.strict else "broken or errored"
+        kind = "broken, errored or unchecked" if args.strict else "broken or errored"
         print(f"FAIL: {len(failures)} link(s) failed ({kind})")
         return exit_code(results, strict=args.strict)
-    if args.strict:
-        print("PASS: no broken, errored or blocked links found")
-    else:
-        print("PASS: no broken links found (blocked requests are warnings; use --strict to fail on them)")
+    print(pass_line)
     return exit_code(results, strict=args.strict)
 
 

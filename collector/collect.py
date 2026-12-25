@@ -83,6 +83,25 @@ CANONICAL_SECTIONS = (
 # section is read from the article page metadata instead.
 PAGE_SECTION_OUTLETS = {"canberra-times"}
 
+# AFR's feed only tags four sections, so its article URL path drives the
+# section instead. A path with no section evidence leaves the section empty.
+AFR_URL_OUTLETS = {"afr"}
+
+REQUIRED_ARTICLE_FIELDS = (
+    "outlet",
+    "outletName",
+    "title",
+    "link",
+    "published",
+    "section",
+    "sectionRaw",
+    "sectionSource",
+    "summary",
+    "summarySource",
+    "source",
+    "firstSeen",
+)
+
 TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
     "cmp", "smid", "ref", "source", "fbclid", "gclid", "oc",
@@ -589,9 +608,47 @@ def _url_section_hint(url: str | None) -> tuple[str | None, str]:
     return best[1], best[2]
 
 
+def _looks_like_slug(segment: str) -> bool:
+    return len(segment) > 15 or segment.count("-") >= 2 or bool(re.search(r"-p[0-9a-z]{4,}$", segment))
+
+
+def _afr_url_section(url: str | None) -> tuple[str | None, str]:
+    """Return (section, raw path segment) for an AFR article URL.
+
+    AFR paths look like /<section>/<subsection>/<slug>-pXXXX. The slug is
+    skipped, every remaining segment is checked and the highest-priority
+    section wins. Returns (None, "") when the path gives no evidence.
+    """
+    parts = _url_path_parts(url)
+    if not parts:
+        return None, ""
+    candidates = list(parts)
+    if len(candidates) > 1 and _looks_like_slug(candidates[-1]):
+        candidates = candidates[:-1]
+    priority = {name: index for index, (name, _phrases) in enumerate(_SECTION_RULES)}
+    best: tuple[int, str, str] | None = None
+    for segment in candidates:
+        if not segment or segment in SKIP_SECTION_SEGMENTS or segment.isdigit() or re.fullmatch(r"\d{4}", segment):
+            continue
+        if len(segment) > 60:
+            continue
+        mapped = canonical_section(segment)
+        if not mapped:
+            continue
+        rank = priority.get(mapped, len(priority))
+        if best is None or rank < best[0]:
+            best = (rank, mapped, segment)
+    if best is None:
+        return None, ""
+    return best[1], best[2]
+
+
 def section_from_url(url: str | None, default: str = "News") -> str:
     if _url_opinion_segment(url):
         return "Opinion"
+    if _domain_matches(url, "afr.com"):
+        section, _raw = _afr_url_section(url)
+        return section or ""
     section, _raw = _url_section_hint(url)
     return section or default
 
@@ -701,6 +758,15 @@ def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
         section = "Opinion"
         section_raw = opinion_segment[:80]
         section_source = "url"
+    elif feed.get("outlet") in AFR_URL_OUTLETS:
+        section, section_raw = _afr_url_section(link)
+        if section:
+            section_source = "url"
+        else:
+            # No URL path evidence: leave the section empty rather than guess.
+            section = ""
+            section_raw = ""
+            section_source = "none"
     elif feed_type == "direct":
         categories = [clean_text(category.text) for category in item.findall("category")]
         categories = [category for category in categories if category]
@@ -708,7 +774,7 @@ def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
         if section:
             section_source = "category"
 
-    if not section:
+    if section is None:
         hint_section, hint_raw = _url_section_hint(link)
         if hint_section:
             section = hint_section
@@ -723,7 +789,7 @@ def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
         "title": title[:TITLE_LIMIT],
         "link": link,
         "published": published,
-        "section": section[:60] or "News",
+        "section": section[:60],
         "sectionRaw": section_raw[:80],
         "sectionSource": section_source,
         "summary": summary[:SUMMARY_LIMIT],
@@ -926,8 +992,14 @@ def make_google_article(title: str, link: str, published: str, feed: dict, googl
     so the site shows the headline only. Google redirect links are rejected."""
     if not link or is_google_host(link) or not _domain_matches(link, feed.get("domain", "")):
         return None
-    hint_section, hint_raw = _url_section_hint(link)
-    section = hint_section or "News"
+    if feed.get("outlet") in AFR_URL_OUTLETS:
+        hint_section, hint_raw = _afr_url_section(link)
+        section = hint_section or ""
+        section_source = "url" if hint_section else "none"
+    else:
+        hint_section, hint_raw = _url_section_hint(link)
+        section = hint_section or "News"
+        section_source = "url" if hint_section else "default"
     article = {
         "outlet": feed["outlet"],
         "outletName": feed["name"],
@@ -936,7 +1008,7 @@ def make_google_article(title: str, link: str, published: str, feed: dict, googl
         "published": published,
         "section": section,
         "sectionRaw": (hint_raw[:80] if hint_section else ""),
-        "sectionSource": ("url" if hint_section else "default"),
+        "sectionSource": section_source,
         "summary": "",
         "summarySource": "none",
         "source": "google-news",
@@ -1104,22 +1176,28 @@ def repair_article(article: dict, page_fn=None) -> tuple[bool, bool]:
     new_raw = raw
     new_source = source
     is_page_outlet = article.get("outlet") in PAGE_SECTION_OUTLETS
+    is_afr = article.get("outlet") in AFR_URL_OUTLETS
     page_raw = ""
     if page_fn and is_page_outlet and source != "page" and raw.lower() in ("", "news"):
         page_raw = clean_text(page_fn(link))[:80]
+    opinion_segment = _url_opinion_segment(link)
 
     if page_raw:
         new_section = canonical_section_hierarchical(page_raw) or "News"
         new_raw = page_raw
         new_source = "page"
+    elif opinion_segment:
+        new_section = "Opinion"
+        new_raw = opinion_segment[:80]
+        new_source = "url"
+    elif is_afr:
+        afr_section, afr_raw = _afr_url_section(link)
+        new_section = afr_section
+        new_raw = afr_raw[:80] if afr_raw else ""
+        new_source = "url" if afr_section else "none"
     elif source != "page":
-        opinion_segment = _url_opinion_segment(link)
         hint_section, hint_raw = _url_section_hint(link)
-        if opinion_segment:
-            new_section = "Opinion"
-            new_raw = opinion_segment[:80]
-            new_source = "url"
-        elif source == "url":
+        if source == "url":
             if hint_section:
                 new_section = hint_section
                 new_raw = hint_raw[:80] or raw
@@ -1159,9 +1237,14 @@ def repair_article(article: dict, page_fn=None) -> tuple[bool, bool]:
                 new_raw = hint_raw[:80]
                 new_source = "url"
     if not new_section:
-        new_section = "News"
-        if not new_source:
-            new_source = "default"
+        if is_afr:
+            new_section = ""
+            new_raw = ""
+            new_source = "none"
+        else:
+            new_section = "News"
+            if not new_source:
+                new_source = "default"
 
     article["section"] = new_section
     if new_raw:
@@ -1424,8 +1507,16 @@ def write_health(health: dict) -> bool:
     return True
 
 
+def no_new_phrase(count: int) -> str:
+    return f"{count} outlet{'s' if count != 1 else ''} with no new stories in 24h"
+
+
 def print_health(health: dict) -> None:
-    print(f"Feed health: {health['status'].upper()} - {health['healthy']}/{health['total']} outlets healthy")
+    no_new_count = sum(1 for entry in health.get("outlets", []) if entry.get("noNew24h"))
+    print(
+        f"Feed health: {health['status'].upper()} - {health['healthy']}/{health['total']} outlets returned stories, "
+        f"{no_new_phrase(no_new_count)}"
+    )
     for entry in health["outlets"]:
         if entry["healthy"]:
             continue
@@ -1439,9 +1530,9 @@ def write_step_summary(health: dict) -> None:
         return
     no_new = [str(entry.get("name", entry.get("outlet", ""))) for entry in health["outlets"] if entry.get("noNew24h")]
     lines = [
-        f"## Feed health: {health['status'].upper()} ({health['healthy']}/{health['total']} outlets healthy)",
+        f"## Feed health: {health['status'].upper()} ({health['healthy']}/{health['total']} outlets returned stories, {no_new_phrase(len(no_new))})",
         "",
-        f"**Outlets with no new items in 24h:** {', '.join(no_new) if no_new else 'none'}",
+        f"**Outlets with no new stories in 24h:** {', '.join(no_new) if no_new else 'none'}",
         "",
         "| Outlet | Status | No new 24h | Items | New | Last new article | Issues |",
         "| --- | --- | --- | --- | --- | --- | --- |",
@@ -1533,10 +1624,115 @@ def load_existing() -> dict:
     return {"updated": None, "articles": [], "lastRun": None}
 
 
+def article_identifier(article: dict, index: int) -> str:
+    """Stable id used when reporting a broken saved article."""
+    if isinstance(article, dict):
+        link = article.get("link")
+        if isinstance(link, str) and link.strip():
+            return link.strip()
+        outlet = str(article.get("outlet") or "unknown")
+        title = str(article.get("title") or "").strip()[:60]
+        if title:
+            return f"{outlet}:{title}"
+    return f"index-{index}"
+
+
+def validate_articles(articles: list[dict], feeds: list[dict]) -> list[dict]:
+    """Check saved articles before writing. Returns a list of failures.
+
+    Every failure names the article id (its link) and each problem: a missing
+    field, an invalid time, a section outside the ten, a non-https URL, or a
+    URL outside the outlet's own domain.
+    """
+    domains = {
+        feed.get("outlet"): feed.get("domain") or ""
+        for feed in (feeds or [])
+        if feed.get("outlet")
+    }
+    failures: list[dict] = []
+    for index, article in enumerate(articles or []):
+        if not isinstance(article, dict):
+            failures.append({
+                "id": f"index-{index}",
+                "outlet": "",
+                "issues": ["missing fields: article is not an object"],
+            })
+            continue
+        issues: list[str] = []
+        outlet = article.get("outlet")
+        missing = [field for field in REQUIRED_ARTICLE_FIELDS if field not in article or article[field] is None]
+        if missing:
+            issues.append("missing field(s): " + ", ".join(missing))
+        for field in (
+            "outlet", "outletName", "title", "link", "published", "section",
+            "sectionSource", "summarySource", "source", "firstSeen",
+        ):
+            if field in article and article[field] is not None:
+                if not isinstance(article[field], str) or not article[field].strip():
+                    issues.append(f"missing field: {field} is empty")
+        for field in ("sectionRaw", "summary"):
+            if field in article and article[field] is not None and not isinstance(article[field], str):
+                issues.append(f"field {field} is not text")
+        if isinstance(outlet, str) and outlet and outlet not in domains:
+            issues.append(f"unknown outlet: {outlet}")
+        for field in ("published", "firstSeen"):
+            value = article.get(field)
+            if isinstance(value, str) and value.strip() and parse_iso(value) is None:
+                issues.append(f"invalid time in {field}: {value!r}")
+        section = article.get("section")
+        if isinstance(section, str) and section:
+            if section not in CANONICAL_SECTIONS:
+                issues.append(f"section outside the ten: {section!r}")
+        elif section == "":
+            issues.append("section outside the ten: '' (section empty: no section evidence)")
+        link = article.get("link")
+        if isinstance(link, str) and link:
+            if not link.startswith("https://"):
+                issues.append(f"non-https URL: {link[:80]}")
+            elif isinstance(outlet, str) and outlet in domains and not _domain_matches(link, domains[outlet]):
+                issues.append(f"URL outside outlet domain: {link[:80]}")
+        if issues:
+            failures.append({
+                "id": article_identifier(article, index),
+                "outlet": outlet if isinstance(outlet, str) else "",
+                "issues": issues,
+            })
+    return failures
+
+
+def report_validation_failures(failures: list[dict]) -> None:
+    print(f"Data validation failed: {len(failures)} article(s). Old data kept; nothing saved.")
+    for failure in failures:
+        print(f"  FAIL id={failure['id']} [{failure['outlet']}] " + "; ".join(failure["issues"]))
+
+
+def write_articles_output(output: dict, feeds: list[dict], path: Path | None = None) -> bool:
+    """Validate and atomically write articles.json. Never overwrites with bad data."""
+    target = DATA_PATH if path is None else Path(path)
+    failures = validate_articles(output.get("articles", []), feeds)
+    if failures:
+        report_validation_failures(failures)
+        return False
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp_path.replace(target)
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     args = set(sys.argv[1:] if argv is None else argv)
     if "--check-health" in args:
         return check_health_cli()
+    if "--validate-data" in args:
+        feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
+        articles = load_existing().get("articles", [])
+        failures = validate_articles(articles, feeds_doc.get("feeds", []))
+        if failures:
+            report_validation_failures(failures)
+            return 1
+        print(f"Data validation OK: {len(articles)} articles")
+        return 0
     if "--report-sections" in args:
         feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
         print(format_section_report(load_existing().get("articles", []), feeds_doc.get("feeds", [])))
@@ -1688,6 +1884,13 @@ def main(argv: list[str] | None = None) -> int:
 
     health = build_health(articles, results, feeds, run_dt, run_started)
 
+    # Data checks run before anything is saved. If a saved or new article is
+    # broken, print its id and stop: the old files stay on disk unchanged.
+    validation_failures = validate_articles(articles, feeds)
+    if validation_failures:
+        report_validation_failures(validation_failures)
+        return 1
+
     data_changed = (
         bool(added)
         or pruned > 0
@@ -1726,10 +1929,8 @@ def main(argv: list[str] | None = None) -> int:
             },
             "outletCounts": outlet_counts,
         }
-        DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-        tmp_path = DATA_PATH.with_suffix(".json.tmp")
-        tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        tmp_path.replace(DATA_PATH)
+        if not write_articles_output(output, feeds):
+            return 1
         print(
             f"Done: +{len(added)} new, {pruned} pruned, {sections_fixed} sections fixed, "
             f"{summaries_fixed} summaries fixed, {len(articles)} total, "

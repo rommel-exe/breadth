@@ -134,7 +134,7 @@ const els = {};
 function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', addEventListener() {}, style: {} }); }
 const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;globalThis.__api = { formatTime, renderHealth, state, statusRank, escapeHtml, filteredArticles, renderFeed, outletReason };', ctx);
+vm.runInContext(src + '\n;globalThis.__api = { formatTime, renderHealth, state, statusRank, escapeHtml, safeHttpsUrl, filteredArticles, renderFeed, outletReason };', ctx);
 const api = ctx.__api;
 const mk = (name, status, issues, extra) => ({ outlet: name.toLowerCase(), name, status, healthy: status === 'ok', issues: issues || [], ...(extra || {}) });
 const out = {};
@@ -172,8 +172,8 @@ const cards = cardHtml.split('<article class="').slice(1).map((part) => '<articl
 out.titleOnly = {
   cardCount: cards.length,
   firstClass: (cards[0].match(/class="([^"]+)"/) || [])[1],
-  firstHasSummaryP: /<\/h2>\s*<p>/.test(cards[0]),
-  secondHasSummaryP: /<\/h2>\s*<p>/.test(cards[1] || ''),
+  firstHasSummaryP: /<\/h2>\s*<p[\s>]/.test(cards[0]),
+  secondHasSummaryP: /<\/h2>\s*<p[\s>]/.test(cards[1] || ''),
   secondHasSummaryText: (cards[1] || '').includes('A real summary sentence.'),
   firstNoteId: cards[0].includes('aria-controls="why-note-0"') && cards[0].includes('id="why-note-0"'),
   secondNoteId: (cards[1] || '').includes('aria-controls="why-note-1"') && (cards[1] || '').includes('id="why-note-1"'),
@@ -186,7 +186,80 @@ api.state.query = ''; api.state.outlet = 'herald-sun'; api.renderFeed(); sideEff
 api.state.outlet = 'the-age'; api.state.label = 'Leans right'; api.renderFeed(); sideEffects.labelFilter = els.resultCount.textContent + '|' + (els.feed.innerHTML.includes('No articles match') ? 'empty' : 'bad');
 api.state.outlet = 'all'; api.state.label = 'all'; api.renderFeed(); sideEffects.order = els.feed.innerHTML.indexOf('Storm recovery LIVE') < els.feed.innerHTML.indexOf('Albanese polls') ? 'newest-first' : 'bad';
 out.sideEffects = sideEffects;
+const hugeTitle = 'Huge headline ' + 'x'.repeat(2000);
+api.state.outlets.set('herald-sun', { name: 'Herald Sun', label: 'Leans right', whyLabel: 'Herald note.' });
+api.state.outlets.set('the-age', { name: 'The Age', label: 'Leans left', whyLabel: 'Age note.' });
+api.state.outlet = 'all'; api.state.label = 'all'; api.state.query = ''; api.state.visible = 60;
+api.state.articles = [
+  { outlet: 'herald-sun', outletName: 'Herald Sun', title: 'Script <script>alert(1)</script> & "quotes"', link: 'https://www.heraldsun.com.au/news/script-test/news-story/a', published: '2026-12-25T02:50:00Z', section: 'News', summary: '"><img src=x onerror=alert(2)> &amp; entity' },
+  { outlet: 'the-age', outletName: 'The Age', title: 'Unsafe link headline', link: 'javascript:alert(3)', published: '2026-12-25T02:40:00Z', section: 'News', summary: 'Safe summary.' },
+  { outlet: 'herald-sun', outletName: 'Herald Sun', title: hugeTitle, link: 'https://www.heraldsun.com.au/news/huge-title/news-story/b', published: '2026-12-25T02:30:00Z', section: 'News', summary: '' },
+  { outlet: 'the-age', outletName: 'The Age', title: 'Unicode 😀 中文 العربية', link: 'https://www.theage.com.au/national/unicode-test-20261225-p1.html', published: '2026-12-25T02:20:00Z', section: 'News', summary: 'Long ' + 'w'.repeat(200) },
+];
+api.renderFeed();
+const safeHtml = els.feed.innerHTML;
+out.safeFeed = {
+  noScriptTag: !/<script[\s>]/i.test(safeHtml),
+  noImgTag: !/<img[\s>]/i.test(safeHtml),
+  hasEscapedScript: safeHtml.includes('&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;quotes&quot;'),
+  hasEscapedImg: safeHtml.includes('&quot;&gt;&lt;img src=x onerror=alert(2)&gt; &amp;amp; entity'),
+  hasHrefJavascript: /href="javascript:/i.test(safeHtml),
+  hasUnsafePlainTitle: safeHtml.includes('<span class="plain-title">Unsafe link headline</span>'),
+  hugeTitlePresent: safeHtml.includes(hugeTitle),
+  unicodePresent: safeHtml.includes('Unicode 😀 中文 العربية') && safeHtml.includes('w'.repeat(200)),
+  cardCount: (safeHtml.match(/<article class=/g) || []).length,
+  dirAuto: safeHtml.includes('<h2 dir="auto">') && safeHtml.includes('<p dir="auto">'),
+};
+out.safeLink = [api.safeHttpsUrl('https://example.com/a'), api.safeHttpsUrl('javascript:alert(3)'), api.safeHttpsUrl('http://example.com/a'), api.safeHttpsUrl(' HTTPS://example.com/b ')];
 console.log(JSON.stringify(out));
+"""
+
+APP_INIT_PROBE_SCRIPT = r"""
+const fs = require('fs'), vm = require('vm');
+let src = fs.readFileSync('docs/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '\n');
+const els = {};
+function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', addEventListener() {}, style: {} }); }
+const calls = [];
+let mode = 'ok';
+let payloads = {};
+function mockFetch(url, options) {
+  calls.push({ url, cache: options && options.cache });
+  if (mode === 'blocked') return Promise.reject(new TypeError('Failed to fetch'));
+  const file = String(url).split('/').pop().split('?')[0];
+  if (mode === '404' && file === 'articles.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if (mode === 'badjson' && file === 'articles.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  const payload = payloads[file] || {};
+  return Promise.resolve({ ok: true, status: 200, json: async () => payload });
+}
+const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date, fetch: mockFetch, Promise, TypeError, SyntaxError };
+vm.createContext(ctx);
+vm.runInContext(src + '\n;globalThis.__api = { init, state };', ctx);
+const api = ctx.__api;
+(async () => {
+  const out = {};
+  const read = () => ({ feed: els.feed.innerHTML, header: els.headerMeta.textContent, statusCls: els.feedStatus.className, statusText: els.feedStatus.textContent });
+  const reset = () => { els.feed.innerHTML = ''; els.headerMeta.textContent = ''; els.feedStatus.textContent = ''; els.feedStatus.className = ''; };
+  mode = 'blocked'; await api.init(); out.blocked = read();
+  reset(); mode = '404'; await api.init(); out.notFound = read();
+  reset(); mode = 'badjson'; await api.init(); out.brokenJson = read();
+  reset(); mode = 'ok'; payloads = {
+    'articles.json': { updated: '2026-12-25T03:00:00Z', articles: [] },
+    'outlets.json': { outlets: [] },
+    'health.json': { outlets: [] },
+  };
+  calls.length = 0; await api.init(); out.firstCalls = calls.slice();
+  const firstUrls = calls.map((call) => call.url);
+  calls.length = 0; await api.init(); out.secondCalls = calls.slice();
+  const secondUrls = calls.map((call) => call.url);
+  out.cache = {
+    count: firstUrls.length,
+    urls: firstUrls,
+    allVersioned: firstUrls.length === 3 && firstUrls.every((url) => /^data\/(articles|outlets|health)\.json\?v=\d+-\d+$/.test(url)),
+    allNoStore: out.firstCalls.concat(out.secondCalls).every((call) => call.cache === 'no-store'),
+    uniqueAcrossLoads: firstUrls.every((url) => !secondUrls.includes(url)),
+  };
+  console.log(JSON.stringify(out));
+})().catch((error) => console.log(JSON.stringify({ _error: error && error.stack || String(error) })));
 """
 
 
@@ -340,8 +413,12 @@ def main() -> int:
     index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     check("site loads styles", 'href="styles.css"' in index)
     check("site loads app", 'src="app.js"' in index)
-    check("site loads articles data", 'fetch("data/articles.json"' in (ROOT / "docs" / "app.js").read_text(encoding="utf-8"))
-    check("site loads outlet data", 'fetch("data/outlets.json"' in (ROOT / "docs" / "app.js").read_text(encoding="utf-8"))
+    app_boot = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+    check(
+        "site loads articles data with a cache-busting query and no-store",
+        'dataUrl("articles.json")' in app_boot and '?v=${Date.now()}-${dataRequestSeq}' in app_boot and 'cache: "no-store"' in app_boot,
+    )
+    check("site loads outlet data with a cache-busting query", 'dataUrl("outlets.json")' in app_boot)
     workflow = (ROOT / ".github" / "workflows" / "collect.yml").read_text(encoding="utf-8")
     check("workflow runs every 30 minutes", 'cron: "*/30 * * * *"' in workflow)
     check("workflow can write repo", "contents: write" in workflow)
@@ -502,8 +579,12 @@ def main() -> int:
     )
     check("collector workflow enforces feed health", "--check-health" in workflow and "if: always()" in workflow)
     check("collector workflow keeps rebase before push", "git pull --rebase origin main" in workflow and "git push" in workflow)
-    check("site loads health data", 'fetch("data/health.json"' in app_js)
-    check("site has visible feed status note", 'id="feedStatus"' in index and "renderHealth" in app_js and "outlets healthy" in app_js)
+    check("site loads health data with a cache-busting query", 'dataUrl("health.json")' in app_js and 'cache: "no-store"' in app_js)
+    check(
+        "site has visible feed status note with honest wording",
+        'id="feedStatus"' in index and "renderHealth" in app_js
+        and "outlets returned stories" in app_js and "outlets healthy" not in app_js,
+    )
 
     # 12. Better sections.
     check(
@@ -728,14 +809,15 @@ def main() -> int:
     )
     check("link checker file exists", (ROOT / "tests" / "link_check.py").exists())
     check(
-        "blocked responses (401/402/403/451) are warnings on any domain",
-        all(link_check.classify_response("https://www.heraldsun.com.au/news/x", code)[0] == "blocked" for code in (401, 402, 403, 451))
-        and all(link_check.classify_response("https://www.smh.com.au/news/x", code)[0] == "blocked" for code in (401, 402, 403, 451)),
+        "unchecked responses (401/402/403/451) are warnings on any domain",
+        all(link_check.classify_response("https://www.heraldsun.com.au/news/x", code)[0] == "unchecked" for code in (401, 402, 403, 451))
+        and all(link_check.classify_response("https://www.smh.com.au/news/x", code)[0] == "unchecked" for code in (401, 402, 403, 451))
+        and all("site blocks automated checks" in link_check.classify_response("https://www.smh.com.au/news/x", code)[1] for code in (401, 403)),
     )
-    lc_counts, lc_failures = link_check.summarize([{"status": "ok"}, {"status": "blocked"}, {"status": "broken"}])
-    check("blocked links are warnings without --strict", [r["status"] for r in lc_failures] == ["broken"] and lc_counts.get("blocked") == 1)
-    lc_strict_counts, lc_strict_failures = link_check.summarize([{"status": "ok"}, {"status": "blocked"}], strict=True)
-    check("blocked links fail with --strict", [r["status"] for r in lc_strict_failures] == ["blocked"] and lc_strict_counts.get("blocked") == 1)
+    lc_counts, lc_failures = link_check.summarize([{"status": "ok"}, {"status": "unchecked"}, {"status": "broken"}])
+    check("unchecked links are warnings without --strict", [r["status"] for r in lc_failures] == ["broken"] and lc_counts.get("unchecked") == 1)
+    lc_strict_counts, lc_strict_failures = link_check.summarize([{"status": "ok"}, {"status": "unchecked"}], strict=True)
+    check("unchecked links fail with --strict", [r["status"] for r in lc_strict_failures] == ["unchecked"] and lc_strict_counts.get("unchecked") == 1)
     check("link checker marks 404 as broken", link_check.classify_response("https://www.smh.com.au/news/x", 404)[0] == "broken")
     check("link checker marks network errors as errors", link_check.classify_response("https://example.com/story", None, error="timeout")[0] == "error")
     check("link checker marks 200 as ok", link_check.classify_response("https://www.smh.com.au/news/x", 200)[0] == "ok")
@@ -1194,8 +1276,14 @@ def main() -> int:
         mixed_text = mixed.get("text", "")
         check(
             "site status note shows FAIL for a down outlet",
-            mixed_text.startswith("Last updated 25 Dec, 1:50 pm AEDT · Feed status: FAIL · 9 of 12 outlets healthy"),
-            mixed_text[:120],
+            mixed_text.startswith(
+                "Last updated 25 Dec, 1:50 pm AEDT · Feed status: FAIL · 9 of 12 outlets returned stories · 1 outlet with no new stories in 24h"
+            ),
+            mixed_text[:160],
+        )
+        check(
+            "site status note does not call a stale outlet unhealthy",
+            "healthy" not in mixed_text.lower() and "healthy" not in probe.get("staleOnly", {}).get("text", "").lower(),
         )
         check(
             "site lists worst statuses first",
@@ -1204,8 +1292,8 @@ def main() -> int:
             mixed_text,
         )
         check(
-            "site status note shows OK in winter with AEST",
-            probe.get("ok", {}).get("text") == "Last updated 25 June, 12:50 pm AEST · Feed status: OK · 12 of 12 outlets healthy · every outlet returned items and added stories in the last 24 hours"
+            "site status note shows OK in winter with AEST and two numbers",
+            probe.get("ok", {}).get("text") == "Last updated 25 June, 12:50 pm AEST · Feed status: OK · 12 of 12 outlets returned stories · 0 outlets with no new stories in 24h"
             and probe.get("ok", {}).get("cls") == "status-note ok",
             str(probe.get("ok")),
         )
@@ -1217,16 +1305,16 @@ def main() -> int:
         )
         check("site status ranking is down, degraded, stale, ok", probe.get("ranks") == [3, 2, 1, 0], str(probe.get("ranks")))
         check(
-            "site shows WARN and names outlets with no new items in 24h",
+            "site shows WARN, two numbers and names outlets with no new stories in 24h",
             probe.get("staleOnly", {}).get("text", "").startswith(
-                "Last updated 25 Dec, 1:50 pm AEDT · Feed status: WARN · 11 of 12 outlets healthy · Flagged: Alpha (stale): No new articles for 25 hours"
+                "Last updated 25 Dec, 1:50 pm AEDT · Feed status: WARN · 11 of 12 outlets returned stories · 1 outlet with no new stories in 24h · Flagged: Alpha (stale): No new articles for 25 hours"
             )
             and probe.get("staleOnly", {}).get("cls") == "status-note warn",
             str(probe.get("staleOnly")),
         )
         check(
             "site falls back to the 24h field when a stale outlet has no issue text",
-            "Alpha (stale): No new items in the last 24 hours" in probe.get("staleNoIssues", {}).get("text", "")
+            "Alpha (stale): No new stories in the last 24 hours" in probe.get("staleNoIssues", {}).get("text", "")
             and probe.get("staleNoIssues", {}).get("cls") == "status-note warn",
             str(probe.get("staleNoIssues")),
         )
@@ -1320,7 +1408,7 @@ def main() -> int:
     )
     check(
         "site renders backup stories as title only",
-        'summary ? `<p>${escapeHtml(summary)}</p>` : ""' in app_js and 'article.summary || ""' in app_js,
+        'summary ? `<p dir="auto">${escapeHtml(summary)}</p>` : ""' in app_js and 'article.summary || ""' in app_js,
     )
 
     # 23. Sections for every outlet and a per-outlet report.
@@ -1358,7 +1446,7 @@ def main() -> int:
     check("section report includes every canonical section", all(section[:7] in report_text for section in c.CANONICAL_SECTIONS))
     check("collector exposes the section report flag", "--report-sections" in collect_src and "format_section_report" in collect_src)
 
-    # 24. Link checker: blocked warnings, broken failures, retries and --strict.
+    # 24. Link checker: unchecked warnings, broken failures, retries and --strict.
     check(
         "404 and 410 are broken on any domain",
         link_check.classify_response("https://www.heraldsun.com.au/news/x/news-story/abc", 404)[0] == "broken"
@@ -1367,10 +1455,11 @@ def main() -> int:
         and link_check.classify_response("https://www.smh.com.au/news/x", 410)[0] == "broken",
     )
     check(
-        "401/402/403/451 are blocked, not broken, on any domain",
-        all(link_check.classify_response("https://www.smh.com.au/news/x", code)[0] == "blocked" for code in (401, 402, 403, 451))
-        and all(link_check.classify_response("https://www.theguardian.com/au/news/x", code)[0] == "blocked" for code in (401, 402, 451))
-        and link_check.classify_response("https://www.heraldsun.com.au/news/x/news-story/abc", 403)[0] == "blocked",
+        "401/402/403/451 are unchecked, not broken, on any domain",
+        all(link_check.classify_response("https://www.smh.com.au/news/x", code)[0] == "unchecked" for code in (401, 402, 403, 451))
+        and all(link_check.classify_response("https://www.theguardian.com/au/news/x", code)[0] == "unchecked" for code in (401, 402, 451))
+        and link_check.classify_response("https://www.heraldsun.com.au/news/x/news-story/abc", 403)[0] == "unchecked"
+        and all("site blocks automated checks" in link_check.classify_response("https://www.smh.com.au/news/x", code)[1] for code in (401, 402, 403, 451)),
     )
     check("link checker failures are broken and error by default", link_check.FAILING_STATUSES == ("broken", "error"))
     check(
@@ -1428,18 +1517,19 @@ def main() -> int:
         str(edge_check),
     )
     sleeps = []
-    blocked_after_404 = link_check.check_link(retry_fresh, fetch_fn=response_sequence([404, 403]), sleep_fn=sleeps.append, now_fn=lambda: retry_now)
+    unchecked_after_404 = link_check.check_link(retry_fresh, fetch_fn=response_sequence([404, 403]), sleep_fn=sleeps.append, now_fn=lambda: retry_now)
     check(
-        "404 followed by 403 is blocked, not broken",
-        blocked_after_404["status"] == "blocked" and blocked_after_404["attempts"] == 2 and sleeps == [5.0],
-        str(blocked_after_404),
+        "404 followed by 403 is unchecked, not broken",
+        unchecked_after_404["status"] == "unchecked" and unchecked_after_404["attempts"] == 2 and sleeps == [5.0]
+        and "site blocks automated checks" in unchecked_after_404["note"],
+        str(unchecked_after_404),
     )
 
     injected_articles = [
         {"outlet": "smh", "link": "https://www.smh.com.au/news/a"},
         {"outlet": "herald-sun", "link": "https://www.heraldsun.com.au/news/b/news-story/c"},
     ]
-    injected_blocked = link_check.check_articles(
+    injected_unchecked = link_check.check_articles(
         injected_articles, fetch_fn=lambda url: (403, url, ""), sleep_fn=lambda seconds: None, now_fn=lambda: retry_now
     )
     injected_broken = link_check.check_articles(
@@ -1449,15 +1539,16 @@ def main() -> int:
         injected_articles[:1], fetch_fn=lambda url: (200, url, ""), sleep_fn=lambda seconds: None, now_fn=lambda: retry_now
     )
     check(
-        "injected blocked responses pass the default run",
-        all(result["status"] == "blocked" for result in injected_blocked)
-        and link_check.exit_code(injected_blocked) == 0
+        "injected unchecked responses pass the default run",
+        all(result["status"] == "unchecked" for result in injected_unchecked)
+        and all("site blocks automated checks" in result["note"] for result in injected_unchecked)
+        and link_check.exit_code(injected_unchecked) == 0
         and link_check.exit_code(injected_ok) == 0,
-        str(injected_blocked),
+        str(injected_unchecked),
     )
     check(
-        "injected blocked responses fail under --strict",
-        link_check.exit_code(injected_blocked, strict=True) == 1,
+        "injected unchecked responses fail under --strict",
+        link_check.exit_code(injected_unchecked, strict=True) == 1,
     )
     check(
         "injected broken responses fail after retries in both modes",
@@ -1467,8 +1558,32 @@ def main() -> int:
         str(injected_broken),
     )
     check(
-        "link checker prints one compact summary line",
-        "ok {counts.get('ok', 0)} | blocked" in link_src and "PASS: no broken links found" in link_src and "--strict" in link_src,
+        "link checker summary never counts unchecked links as checked or passed",
+        "ok {ok} | unchecked {unchecked}" in link_src
+        and "site blocks automated checks" in link_src
+        and "blocked" not in link_src
+        and "--strict" in link_src,
+    )
+    unchecked_summary_counts = {"ok": 30, "unchecked": 30, "broken": 0, "error": 0}
+    unchecked_details, unchecked_pass = link_check.summary_text(unchecked_summary_counts, 60)
+    checked_details, checked_pass = link_check.summary_text({"ok": 60, "broken": 0, "error": 0}, 60)
+    strict_details, strict_pass = link_check.summary_text({"ok": 60, "broken": 0, "error": 0}, 60, strict=True)
+    check(
+        "unchecked summary calls those links unchecked and not checked",
+        "unchecked 30" in unchecked_details
+        and "not checked" in unchecked_details
+        and "site blocks automated checks" in unchecked_details
+        and "among 30 checked links" in unchecked_pass
+        and "30 unchecked" in unchecked_pass
+        and "not checked" in unchecked_pass,
+        f"{unchecked_details} / {unchecked_pass}",
+    )
+    check(
+        "clean summary says 60 checked and strict pass is honest",
+        "no broken or errored links found (60 checked)" in checked_pass
+        and "unchecked 0 (none)" in checked_details
+        and "60 checked" in strict_pass and "0 unchecked" in strict_pass,
+        f"{checked_details} / {checked_pass} / {strict_pass}",
     )
 
     # 25. Trust wording: only claims backed by the listed research.
@@ -1624,15 +1739,18 @@ def main() -> int:
     else:
         os.environ["GITHUB_STEP_SUMMARY"] = old_summary_path
     check(
-        "actions step summary names outlets with no new items in 24h",
-        "Outlets with no new items in 24h:** Outlet One" in stale_summary
+        "actions step summary names outlets with no new stories in 24h",
+        "Outlets with no new stories in 24h:** Outlet One" in stale_summary
+        and "outlets returned stories, 1 outlet with no new stories in 24h" in stale_summary
         and "| Outlet One | stale | yes |" in stale_summary
         and "| Outlet Two | ok | no |" in stale_summary,
         stale_summary[:400],
     )
     check(
         "actions step summary says none when every outlet added items",
-        "Outlets with no new items in 24h:** none" in ok_summary and "| Outlet One | ok | no |" in ok_summary,
+        "Outlets with no new stories in 24h:** none" in ok_summary
+        and "outlets returned stories, 0 outlets with no new stories in 24h" in ok_summary
+        and "| Outlet One | ok | no |" in ok_summary,
         ok_summary[:300],
     )
 
@@ -1873,6 +1991,293 @@ def main() -> int:
         and contrast_ratio("#6c4a9c", "#eee7f8") >= 4.5
         and contrast_ratio("#5a5f66", "#ecebe6") >= 4.5
         and ".badge.other { color: #5a5f66; background: #ecebe6; }" in styles,
+    )
+
+    # ------------------------------------------------------------------
+    # Stage 1 review round 4 fixes
+    # ------------------------------------------------------------------
+
+    # 32. Feed content safety: HTML, script tags, quotes, entities, javascript: URLs, huge titles.
+    safety_feed = {"outlet": "herald-sun", "name": "Herald Sun", "domain": "heraldsun.com.au"}
+    safety_item = ET.fromstring(
+        "<item><title><![CDATA[<script>alert(1)</script>Plain <b>bold</b> & \"quotes\"]]></title>"
+        "<link>https://www.heraldsun.com.au/news/safety-test/news-story/abc</link>"
+        f"<pubDate>{fixture_pub}</pubDate>"
+        "<description><![CDATA[\"><img src=x onerror=alert(2)> &amp; entity]]></description></item>"
+    )
+    safety_article = c.make_article(safety_item, safety_feed, "direct")
+    check(
+        "feed title script and tags are stripped to plain text",
+        safety_article is not None
+        and "<script" not in safety_article["title"].lower()
+        and "<" not in safety_article["title"]
+        and "alert(1)" not in safety_article["title"]
+        and "Plain bold" in safety_article["title"]
+        and "&" in safety_article["title"]
+        and '\"quotes\"' in safety_article["title"],
+        str(safety_article and safety_article["title"]),
+    )
+    check(
+        "feed summary img and entity are cleaned to plain text",
+        safety_article is not None
+        and "<img" not in safety_article["summary"].lower()
+        and "<" not in safety_article["summary"]
+        and "onerror=" not in safety_article["summary"]
+        and "& entity" in safety_article["summary"],
+        str(safety_article and safety_article["summary"]),
+    )
+    unsafe_link_item = ET.fromstring(
+        "<item><title>Unsafe link</title><link>javascript:alert(1)</link>"
+        f"<pubDate>{fixture_pub}</pubDate></item>"
+    )
+    check("javascript: feed link is rejected", c.make_article(unsafe_link_item, safety_feed, "direct") is None)
+    huge_item = ET.fromstring(
+        f"<item><title>{'Big ' + 'x' * 1000}</title>"
+        "<link>https://www.heraldsun.com.au/news/huge-title/news-story/abc</link>"
+        f"<pubDate>{fixture_pub}</pubDate><description>{'y' * 1000}</description></item>"
+    )
+    huge_article = c.make_article(huge_item, safety_feed, "direct")
+    check(
+        "huge feed title and summary are capped",
+        huge_article is not None and len(huge_article["title"]) <= c.TITLE_LIMIT
+        and huge_article["title"].startswith("Big ") and len(huge_article["summary"]) <= c.SUMMARY_LIMIT,
+        str(huge_article and (len(huge_article["title"]), len(huge_article["summary"]))),
+    )
+    if probe is not None and "_error" not in probe:
+        safe_feed = probe.get("safeFeed", {})
+        check(
+            "site renders script, img, quotes and entities as escaped plain text",
+            safe_feed.get("noScriptTag") is True and safe_feed.get("noImgTag") is True
+            and safe_feed.get("hasEscapedScript") is True and safe_feed.get("hasEscapedImg") is True
+            and safe_feed.get("cardCount") == 4,
+            str(safe_feed),
+        )
+        check(
+            "site never makes a javascript: link clickable",
+            safe_feed.get("hasHrefJavascript") is False and safe_feed.get("hasUnsafePlainTitle") is True
+            and probe.get("safeLink") == ["https://example.com/a", "", "", "HTTPS://example.com/b"],
+            f"{safe_feed} / {probe.get('safeLink')}",
+        )
+        check(
+            "site renders a huge title and unicode titles as text with dir=auto",
+            safe_feed.get("hugeTitlePresent") is True and safe_feed.get("unicodePresent") is True
+            and safe_feed.get("dirAuto") is True,
+            str(safe_feed),
+        )
+
+    # 33. Unicode and long-word wrapping rules.
+    check(
+        "article titles, summaries and outlet headings wrap long unbroken text",
+        ".article h2 a,\n.article h2 .plain-title {" in styles
+        and "word-break: break-word" in styles
+        and "overflow-wrap: anywhere" in styles
+        and ".outlet-card h3" in styles,
+    )
+    check(
+        "titles and summaries let the browser pick text direction (RTL safe)",
+        '<h2 dir="auto">' in app_js and '<p dir="auto">' in app_js,
+    )
+
+    # 34. Empty or broken data: blocked request, 404, broken JSON.
+    init_probe = run_node_json(APP_INIT_PROBE_SCRIPT)
+    if init_probe is not None:
+        if "_error" not in init_probe:
+            for key, label in (("blocked", "blocked request"), ("notFound", "404"), ("brokenJson", "broken JSON")):
+                case = init_probe.get(key, {})
+                check(
+                    f"site shows a clear message for {label}",
+                    "The article data could not load" in case.get("feed", "")
+                    and "missing or broken" in case.get("feed", "")
+                    and case.get("header") == "Feed unavailable"
+                    and case.get("statusCls") == "status-note fail"
+                    and "the article data could not load" in case.get("statusText", ""),
+                    str(case),
+                )
+            cache_probe = init_probe.get("cache", {})
+            check(
+                "site requests versioned data URLs with cache no-store",
+                cache_probe.get("count") == 3 and cache_probe.get("allVersioned") is True
+                and cache_probe.get("allNoStore") is True,
+                str(cache_probe),
+            )
+            check(
+                "each page load requests a new data URL (fresh file, not cached)",
+                cache_probe.get("uniqueAcrossLoads") is True,
+                str(cache_probe.get("urls")),
+            )
+        else:
+            check("init probe ran in node", False, str(init_probe.get("_error", ""))[:200])
+
+    # 35. Collector data checks before save.
+    check("saved data passes collector validation", c.validate_articles(articles, feeds) == [])
+    validation_base = {
+        "outlet": "herald-sun", "outletName": "Herald Sun", "title": "Validation test",
+        "link": "https://www.heraldsun.com.au/news/validation/news-story/base",
+        "published": "2026-12-25T01:00:00Z", "section": "News", "sectionRaw": "news",
+        "sectionSource": "url", "summary": "A test summary.", "summarySource": "feed",
+        "source": "bing", "firstSeen": "2026-12-25T01:05:00Z",
+    }
+    missing_field_case = copy.deepcopy(validation_base)
+    missing_field_case.pop("title")
+    missing_field_case["link"] = "https://www.heraldsun.com.au/news/validation/news-story/missing"
+    invalid_time_case = dict(validation_base, link="https://www.heraldsun.com.au/news/validation/news-story/time", published="not-a-time")
+    bad_section_case = dict(validation_base, link="https://www.heraldsun.com.au/news/validation/news-story/section", section="Weather")
+    non_https_case = dict(validation_base, link="http://www.heraldsun.com.au/news/validation/news-story/http")
+    wrong_domain_case = dict(validation_base, link="https://example.com/news/validation/news-story/domain")
+    empty_section_case = dict(
+        validation_base, link="https://www.heraldsun.com.au/news/validation/news-story/empty", section="", sectionSource="none"
+    )
+    validation_cases = [
+        ("missing field", missing_field_case, "missing field"),
+        ("invalid time", invalid_time_case, "invalid time"),
+        ("section outside the ten", bad_section_case, "section outside the ten"),
+        ("non-https URL", non_https_case, "non-https URL"),
+        ("URL outside outlet domain", wrong_domain_case, "URL outside outlet domain"),
+        ("empty section", empty_section_case, "section empty"),
+    ]
+    for label, case_article, expected_issue in validation_cases:
+        failures_found = c.validate_articles([case_article], feeds)
+        check(
+            f"collector validation catches {label} and names the id",
+            len(failures_found) == 1
+            and failures_found[0]["id"] == case_article["link"]
+            and any(expected_issue in issue for issue in failures_found[0]["issues"]),
+            str(failures_found),
+        )
+    report_stream = io.StringIO()
+    all_bad = [missing_field_case, invalid_time_case, bad_section_case, non_https_case, wrong_domain_case]
+    with contextlib.redirect_stdout(report_stream):
+        reported_bad = c.validate_articles(all_bad, feeds)
+        c.report_validation_failures(reported_bad)
+    report_out = report_stream.getvalue()
+    check(
+        "collector validation report prints every failing id",
+        len(reported_bad) == 5
+        and all(case_article["link"] in report_out for case_article in all_bad)
+        and report_out.count("FAIL id=") == 5
+        and "Old data kept; nothing saved" in report_out,
+        report_out[:300],
+    )
+    with tempfile.TemporaryDirectory() as validation_dir:
+        validation_target = Path(validation_dir) / "articles.json"
+        validation_target.write_text("OLD DATA", encoding="utf-8")
+        bad_output = {"updated": "2026-12-25T03:00:00Z", "articles": [missing_field_case]}
+        with contextlib.redirect_stdout(io.StringIO()):
+            bad_saved = c.write_articles_output(bad_output, feeds, path=validation_target)
+        after_bad = validation_target.read_text(encoding="utf-8")
+        good_output = {"updated": "2026-12-25T03:00:00Z", "articles": [validation_base]}
+        good_saved = c.write_articles_output(good_output, feeds, path=validation_target)
+        reloaded = json.loads(validation_target.read_text(encoding="utf-8"))
+        check(
+            "collector keeps old articles and does not save broken data",
+            bad_saved is False and after_bad == "OLD DATA" and good_saved is True
+            and reloaded["articles"][0]["title"] == "Validation test",
+            f"bad_saved={bad_saved} after_bad={after_bad[:40]} good_saved={good_saved}",
+        )
+    validation_cli = subprocess.run(
+        [sys.executable, str(ROOT / "collector" / "collect.py"), "--validate-data"],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=30,
+    )
+    check(
+        "collector --validate-data checks the saved file",
+        validation_cli.returncode == 0 and "Data validation OK" in validation_cli.stdout,
+        validation_cli.stdout + validation_cli.stderr,
+    )
+    check(
+        "collector validates before it writes data or health",
+        collect_src.index("validation_failures = validate_articles(articles, feeds)")
+        < collect_src.index("write_articles_output(output, feeds)")
+        < collect_src.index("write_health(health)"),
+    )
+
+    # 36. AFR URL path fallback and section audit access.
+    afr_checks = {
+        "https://www.afr.com/companies/professional-services/kpmg-global-bosses-approve-bailout-20261225-p61or7": ("Business", "companies"),
+        "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx": ("Politics", "politics"),
+        "https://www.afr.com/technology/a-crazy-prediction-about-turning-off-the-internet-starts-sounding-sane-20261225-p61lvi": ("Tech", "technology"),
+        "https://www.afr.com/world/europe/christmas-truce-takes-hold-in-ukraine-20261225-p61oqs": ("World", "world"),
+        "https://www.afr.com/wealth/personal-finance/the-two-hour-rule-what-to-know-before-buying-a-holiday-home-20261225-p61kcb": ("Business", "wealth"),
+        "https://www.afr.com/markets/equity-markets/s-and-p-500-edges-higher-20261225-p61oqu": ("Business", "markets"),
+    }
+    check(
+        "AFR URL path fallback reads the path, skipping the story slug",
+        all(
+            c._afr_url_section(url) == expected and c.section_from_url(url) == expected[0]
+            for url, expected in afr_checks.items()
+        ),
+        str({url: c._afr_url_section(url) for url in afr_checks}),
+    )
+    check(
+        "AFR path with no evidence leaves the section empty",
+        c._afr_url_section("https://www.afr.com/misc/widget/x") == (None, "")
+        and c.section_from_url("https://www.afr.com/misc/widget/x") == "",
+    )
+    afr_feed = next(f for f in feeds if f["outlet"] == "afr")
+    afr_unknown_item = ET.fromstring(
+        "<item><title>Unknown AFR path</title>"
+        "<link>https://www.afr.com/misc/widget/unknown-story-20261225-p1234</link>"
+        f"<pubDate>{fixture_pub}</pubDate><category>Companies / Mining</category></item>"
+    )
+    afr_unknown_article = c.make_article(afr_unknown_item, afr_feed, "direct")
+    check(
+        "AFR article with no path evidence gets an empty section and is not guessed",
+        afr_unknown_article is not None and afr_unknown_article["section"] == ""
+        and afr_unknown_article["sectionSource"] == "none"
+        and c.validate_articles([dict(afr_unknown_article, firstSeen="2026-12-25T03:00:00Z")], feeds) != [],
+        str(afr_unknown_article),
+    )
+    afr_saved = [a for a in articles if a["outlet"] == "afr"]
+    check(
+        "saved AFR sections come from the URL path fallback",
+        bool(afr_saved) and all(
+            a["section"] == (c._afr_url_section(a["link"])[0] or "") and a.get("sectionSource") in ("url", "none")
+            for a in afr_saved
+        ),
+        str([
+            (a["section"], a.get("sectionSource"), a["link"][:50])
+            for a in afr_saved
+            if a["section"] != (c._afr_url_section(a["link"])[0] or "")
+        ][:3]),
+    )
+    if section_audit_path.exists():
+        audit_module = load_module("section_audit", section_audit_path)
+        check(
+            "section audit expects AFR URL path sections and reports empty evidence",
+            audit_module.expected_section([], "https://www.afr.com/companies/mining/x") == "Business"
+            and audit_module.expected_section(["Companies / Mining"], "https://www.afr.com/misc/widget/x") == "",
+        )
+        afr_unknown_row = audit_module.audit_item(afr_unknown_item, afr_feed)
+        check(
+            "section audit marks an empty AFR section as empty, not a mismatch",
+            afr_unknown_row["final"] == "" and afr_unknown_row["status"] == "ok"
+            and audit_module.summarize_audit([afr_unknown_row])["empty"] == 1,
+            str(afr_unknown_row),
+        )
+    check(
+        "manual link-check workflow also runs the section audit on demand",
+        "python tests/section_audit.py --sample 20" in link_workflow
+        and "workflow_dispatch:" in link_workflow
+        and all(trigger not in link_workflow for trigger in ["push:", "pull_request:", "schedule:"]),
+    )
+    check(
+        "README documents the section audit command",
+        "python tests/section_audit.py" in (ROOT / "README.md").read_text(encoding="utf-8"),
+    )
+
+    # 37. Data size guard.
+    data_size = (ROOT / "docs" / "data" / "articles.json").stat().st_size
+    check("articles.json stays below about 1 MB", data_size < 1_000_000, f"{data_size} bytes")
+
+    # 38. Round 4 review screenshots are saved.
+    screenshot_dir = ROOT / "screenshots" / "stage1-r4"
+    expected_screenshots = [
+        "home-390x844.png", "home-1280x900.png", "about-1280x900.png",
+        "outlet-note-open-390x844.png", "title-only-card-390x844.png",
+    ]
+    check(
+        "round 4 review screenshots are saved with clear names",
+        all((screenshot_dir / name).exists() and (screenshot_dir / name).stat().st_size > 1000 for name in expected_screenshots),
+        str([name for name in expected_screenshots if not (screenshot_dir / name).exists()]),
     )
 
     check(

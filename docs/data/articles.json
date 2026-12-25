@@ -1,6 +1,34 @@
 {
-  "updated": "2026-12-25T03:52:32Z",
+  "updated": "2026-12-25T04:14:40Z",
   "articles": [
+    {
+      "outlet": "the-age",
+      "outletName": "The Age",
+      "title": "Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal",
+      "link": "https://www.theage.com.au/sport/nrl/roosters-land-herbie-farnworth-as-tedesco-s-successor-on-1-2m-a-year-deal-20261225-p61os2.html",
+      "published": "2026-12-25T03:57:23Z",
+      "section": "Sport",
+      "sectionRaw": "Sport / NRL",
+      "sectionSource": "category",
+      "summary": "The reigning premiers have set their fullback succession plan in motion by landing one of the NRL’s most in-demand stars.",
+      "summarySource": "feed",
+      "source": "direct",
+      "firstSeen": "2026-12-25T04:14:33Z"
+    },
+    {
+      "outlet": "smh",
+      "outletName": "The Sydney Morning Herald",
+      "title": "Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal",
+      "link": "https://www.smh.com.au/sport/nrl/roosters-land-herbie-farnworth-as-tedesco-s-successor-on-1-2m-a-year-deal-20261225-p61os2.html",
+      "published": "2026-12-25T03:57:23Z",
+      "section": "Sport",
+      "sectionRaw": "Sport / NRL",
+      "sectionSource": "category",
+      "summary": "The reigning premiers have set their fullback succession plan in motion by landing one of the NRL’s most in-demand stars.",
+      "summarySource": "feed",
+      "source": "direct",
+      "firstSeen": "2026-12-25T04:14:33Z"
+    },
     {
       "outlet": "the-west-australian",
       "outletName": "The West Australian",
@@ -372,8 +400,8 @@
       "link": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
       "published": "2026-12-25T02:21:45Z",
       "section": "Politics",
-      "sectionRaw": "Politics / Federal",
-      "sectionSource": "category",
+      "sectionRaw": "politics",
+      "sectionSource": "url",
       "summary": "Many Australians are experiencing their coldest Christmas ever, as severe weather warnings are in place for much of the country’s south-east.",
       "summarySource": "feed",
       "source": "direct",
@@ -809,8 +837,8 @@
       "summary": "New US export controls on AI chips have further dimmed the outlook for Jensen Huang’s company in the world’s biggest export market.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "World / Asia",
-      "sectionSource": "category",
+      "sectionRaw": "world",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -1201,8 +1229,8 @@
       "summary": "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Companies / Professional services",
-      "sectionSource": "category",
+      "sectionRaw": "companies",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -1344,6 +1372,20 @@
       "summarySource": "feed",
       "source": "bing",
       "firstSeen": "2026-12-25T03:52:25Z"
+    },
+    {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Pope Leo appeals for unity in ‘complicated’ world on Christmas Eve",
+      "link": "https://www.theaustralian.com.au/news/pope-leo-appeals-for-unity-in-complicated-world-on-christmas-eve/video/e214b9b0ce6ea5d37811b448f9a19510",
+      "published": "2026-12-24T19:08:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "Thousands of Catholic faithful gathered at the Vatican on Thursday (December 24) as Pope Leo lamented the \"tangled threads\" of world affairs during a Christmas Eve Mass in St. Peter's Basilica,...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:14:33Z"
     },
     {
       "outlet": "guardian-au",
@@ -1705,8 +1747,8 @@
       "summary": "With some coastal markets down, vacation house hunters have an opening – especially if they do the sums and look within a 120-minute drive of a major city.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Wealth / Personal finance",
-      "sectionSource": "category",
+      "sectionRaw": "wealth",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -1873,8 +1915,8 @@
       "summary": "The iron ore miner has applied to trademark the name “Fortescue Green Compute” and secured EPA approval to build its own operation in WA’s remote north-west.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Companies / Mining",
-      "sectionSource": "category",
+      "sectionRaw": "companies",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -1901,8 +1943,8 @@
       "summary": "Relentless attacks. Sleepless nights. No end in sight. The cyber front lines are a difficult place to be amid an artificial intelligence-powered hacking deluge.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Technology",
-      "sectionSource": "category",
+      "sectionRaw": "technology",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -1932,6 +1974,20 @@
       "sectionRaw": "World news",
       "sectionSource": "category",
       "summarySource": "feed"
+    },
+    {
+      "outlet": "herald-sun",
+      "outletName": "Herald Sun",
+      "title": "West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls",
+      "link": "https://www.heraldsun.com.au/news/victoria/west-gate-bridge-closures-trigger-90minute-delays-as-holiday-drivers-face-11-tolls/news-story/36e06fc6c087fa907316bda317e371b0",
+      "published": "2026-12-24T17:00:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "Drivers face 90 minute delays or be forced to pay more than $10 to dodge closures on the West Gate Bridge as road works kick off on Boxing Day and run into the New Year.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:14:33Z"
     },
     {
       "outlet": "the-australian",
@@ -2088,6 +2144,20 @@
       "summarySource": "feed"
     },
     {
+      "outlet": "advertiser",
+      "outletName": "The Advertiser",
+      "title": "Organised retail gangs shift tactics to target toys and meat in Christmas surge",
+      "link": "https://www.adelaidenow.com.au/business/organised-retail-gangs-shift-tactics-to-target-toys-and-meat-in-christmas-surge/news-story/463b794f7808c4d7c834fb8f70926e55",
+      "published": "2026-12-24T16:00:00Z",
+      "section": "Business",
+      "sectionRaw": "business",
+      "sectionSource": "url",
+      "summary": "Shoplifters and organised retail crime gangs are changing up their methods for the Christmas trading period, with thefts of toys, accessories, clothing and premium cuts of meat rising sharply as...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:14:33Z"
+    },
+    {
       "outlet": "the-australian",
       "outletName": "The Australian",
       "title": "Australia's Sydney shivers through coldest Christmas in years",
@@ -2198,6 +2268,20 @@
       "summarySource": "feed",
       "source": "bing",
       "firstSeen": "2026-12-25T03:21:34Z"
+    },
+    {
+      "outlet": "daily-telegraph",
+      "outletName": "The Daily Telegraph",
+      "title": "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues",
+      "link": "https://www.dailytelegraph.com.au/sport/nrl/sydney-roosters-sign-herbie-farnworth-on-major-deal-from-2028-as-dolphins-exodus-continues/news-story/a82494adc429f1d6fadaf6b0949e2719",
+      "published": "2026-12-24T15:42:00Z",
+      "section": "Sport",
+      "sectionRaw": "sport",
+      "sectionSource": "url",
+      "summary": "The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:14:33Z"
     },
     {
       "outlet": "the-australian",
@@ -2396,6 +2480,20 @@
       "firstSeen": "2026-12-25T03:21:34Z"
     },
     {
+      "outlet": "herald-sun",
+      "outletName": "Herald Sun",
+      "title": "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026",
+      "link": "https://www.heraldsun.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde",
+      "published": "2026-12-24T15:22:00Z",
+      "section": "Opinion",
+      "sectionRaw": "opinion",
+      "sectionSource": "url",
+      "summary": "How can it be that we are hurtling at breakneck speed to the end of another year, readying again for a visit from the big man in red?",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:14:33Z"
+    },
+    {
       "outlet": "afr",
       "outletName": "Australian Financial Review",
       "title": "S&P 500 rises broadly as tech extends its rebound",
@@ -2405,8 +2503,8 @@
       "summary": "All three US benchmarks closed higher, in a shortened session, with real estate and communication services pacing the S&P 500’s advance.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Markets / Equity markets",
-      "sectionSource": "category",
+      "sectionRaw": "markets",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -2464,6 +2562,20 @@
       "summarySource": "feed",
       "source": "bing",
       "firstSeen": "2026-12-25T03:52:25Z"
+    },
+    {
+      "outlet": "herald-sun",
+      "outletName": "Herald Sun",
+      "title": "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day",
+      "link": "https://www.heraldsun.com.au/news/in-time-for-santa-geelong-mum-gives-birth-six-minutes-into-christmas-day/news-story/eda92afd07a987f8684278c79eaac233",
+      "published": "2026-12-24T15:00:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "It was a Christmas miracle for Geelong parents Jen and Brock who welcomed their baby girl at six minutes past midnight on Christmas Day.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:14:33Z"
     },
     {
       "outlet": "mercury",
@@ -3063,8 +3175,8 @@
       "summary": "Russia launched 52 attack drones just before the first of three US-brokered holiday truces took effect in Ukraine.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "World / Europe",
-      "sectionSource": "category",
+      "sectionRaw": "world",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -3228,11 +3340,11 @@
       "link": "https://www.afr.com/politics/federal/australia-news-live-updates-russia-ukraine-hold-christmas-truce-as-kremlin-plays-down-longer-pause-20261225-p61oqr",
       "published": "2026-12-24T13:14:09Z",
       "section": "Politics",
-      "summary": "The decision on AI provoked a rebuke from Beijing; Cummins, Hazlewood back for Australia in third test against NZ; Russia-Ukraine truce holds. Follow live.",
+      "summary": "Five bodies found off Tasmania; China threatens retaliation after Trump signs AI chips bill; Cummins, Hazlewood back in third test against NZ. Follow live.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Politics / Federal",
-      "sectionSource": "category",
+      "sectionRaw": "politics",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -3528,6 +3640,20 @@
       "sectionRaw": "sport",
       "sectionSource": "url",
       "summarySource": "feed"
+    },
+    {
+      "outlet": "courier-mail",
+      "outletName": "The Courier-Mail",
+      "title": "Magnetic Island pair revive historic Santa tradition after record festive cruiser run",
+      "link": "https://www.couriermail.com.au/news/townsville/magnetic-island-pair-revive-historic-santa-tradition-after-record-festive-cruiser-run/news-story/19ec5f6c5ad03d3b091a17dc152c6a6d",
+      "published": "2026-12-24T12:13:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "As Christmas Day arrives, the creators of Townsville’s much-loved Candy Cane Cruiser are reflecting on a record-breaking December having handed out thousands of free lollies and dozens of donated...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:14:33Z"
     },
     {
       "outlet": "guardian-au",
@@ -4197,8 +4323,8 @@
       "summary": "Nathan Tinkler will be working next door to an old enemy after taking control of the Dartbrook coal mine in NSW — again.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Companies / Mining",
-      "sectionSource": "category",
+      "sectionRaw": "companies",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4435,8 +4561,8 @@
       "summary": "“Adult time for adult crime” legislation gets through but the Coalition fail to win support for tougher bail laws that it promised would be in place before Christmas.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Politics",
-      "sectionSource": "category",
+      "sectionRaw": "politics",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4855,8 +4981,8 @@
       "summary": "Athens is “buzzing” with expats, and not just because of the weather. The Greek government is rolling out the red carpet for wealthy people looking to pay less tax.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "World / Europe",
-      "sectionSource": "category",
+      "sectionRaw": "world",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4925,8 +5051,8 @@
       "summary": "New regulations reveal the federal government will allow MPs to get an advance payment of up to 75 per cent on their public funding for the next election.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Politics / Federal",
-      "sectionSource": "category",
+      "sectionRaw": "politics",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4939,8 +5065,8 @@
       "summary": "Named after a native flower, the aircraft landed in Brisbane on Christmas Eve as the Vietnamese budget carrier prepares to launch domestic services.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Companies / Transport",
-      "sectionSource": "category",
+      "sectionRaw": "companies",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4967,8 +5093,8 @@
       "summary": "Political parties and candidates contesting the Victorian election amassed a $12 million war chest from declared donors in the last four years.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Politics",
-      "sectionSource": "category",
+      "sectionRaw": "politics",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5135,8 +5261,8 @@
       "summary": "Shares post sixth straight gain; Woodside offloads Browse stake to XRG; Fortescue ends CMRG iron ore talks; gold extends decline. Follow live.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Markets / Equity markets",
-      "sectionSource": "category",
+      "sectionRaw": "markets",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5149,8 +5275,8 @@
       "summary": "The $400 million deal comes less than two weeks after ADNOC’s investment arm took a major stake in the North West Shelf LNG facility.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Companies / Energy",
-      "sectionSource": "category",
+      "sectionRaw": "companies",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5247,8 +5373,8 @@
       "summary": "AGL will shift three major wind and battery projects into a $5b trust backed by big super, in a bid to get the assets funded and developed.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Companies / Energy",
-      "sectionSource": "category",
+      "sectionRaw": "companies",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5275,8 +5401,8 @@
       "summary": "Government websites have been shut over Christmas as a precuation against cyberattacks; Trump hopes Russia-Ukraine holiday ceasefires lead to lasting peace. Follow updates.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Politics / Federal",
-      "sectionSource": "category",
+      "sectionRaw": "politics",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5317,8 +5443,8 @@
       "summary": "The US International Trade Commission has recommended a four-year regime of tariff and quota restrictions on lamb imports to protect America’s domestic industry.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "World / North America",
-      "sectionSource": "category",
+      "sectionRaw": "world",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5373,8 +5499,8 @@
       "summary": "New business loans face the prospect of two-week delays as the banks are shut out of the nation’s corporate registers.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Companies / Financial services",
-      "sectionSource": "legacy",
+      "sectionRaw": "companies",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -6653,14 +6779,14 @@
     }
   ],
   "lastRun": {
-    "at": "2026-12-25T03:52:25Z",
-    "finished": "2026-12-25T03:52:32Z",
-    "new": 12,
+    "at": "2026-12-25T04:14:33Z",
+    "finished": "2026-12-25T04:14:40Z",
+    "new": 9,
     "pruned": 0,
-    "sectionsFixed": 47,
+    "sectionsFixed": 0,
     "summariesFixed": 1,
-    "repaired": 49,
-    "total": 475,
+    "repaired": 21,
+    "total": 484,
     "outlets": 12,
     "perFeed": [
       {
@@ -6682,14 +6808,14 @@
         "name": "The Age",
         "type": "direct",
         "items": 20,
-        "new": 0
+        "new": 1
       },
       {
         "outlet": "smh",
         "name": "The Sydney Morning Herald",
         "type": "direct",
         "items": 20,
-        "new": 0
+        "new": 1
       },
       {
         "outlet": "afr",
@@ -6703,28 +6829,28 @@
         "name": "The West Australian",
         "type": "direct",
         "items": 100,
-        "new": 1
+        "new": 0
       },
       {
         "outlet": "the-australian",
         "name": "The Australian",
         "type": "bing",
         "items": 14,
-        "new": 6
+        "new": 1
       },
       {
         "outlet": "herald-sun",
         "name": "Herald Sun",
         "type": "bing",
         "items": 14,
-        "new": 1
+        "new": 3
       },
       {
         "outlet": "daily-telegraph",
         "name": "The Daily Telegraph",
         "type": "bing",
         "items": 14,
-        "new": 0
+        "new": 1
       },
       {
         "outlet": "courier-mail",
@@ -6745,7 +6871,7 @@
         "name": "The Mercury",
         "type": "bing",
         "items": 14,
-        "new": 2
+        "new": 0
       }
     ],
     "errors": []
@@ -6753,15 +6879,15 @@
   "outletCounts": {
     "guardian-au": 123,
     "canberra-times": 21,
-    "the-age": 35,
-    "smh": 35,
+    "the-age": 36,
+    "smh": 36,
     "afr": 21,
     "the-west-australian": 111,
-    "the-australian": 31,
-    "herald-sun": 22,
-    "daily-telegraph": 17,
-    "courier-mail": 18,
-    "advertiser": 19,
+    "the-australian": 32,
+    "herald-sun": 25,
+    "daily-telegraph": 18,
+    "courier-mail": 19,
+    "advertiser": 20,
     "mercury": 22
   }
 }

@@ -45,18 +45,28 @@ def _priority() -> dict[str, int]:
     return {name: index for index, (name, _phrases) in enumerate(collector._SECTION_RULES)}
 
 
+def _is_afr_link(link: str | None) -> bool:
+    return collector._domain_matches(link or "", "afr.com")
+
+
 def expected_section(categories: list[str], link: str | None) -> str:
     """Expected section from the raw categories and URL.
 
-    An opinion path segment wins. Otherwise feed categories are checked and
-    the highest-priority section wins; generic News tags are used only when no
-    specific category matches. Without a matching category the URL decides,
-    and News is the fallback. This is the documented mapping order, written
-    separately from the extractor so a disagreement shows up in the audit.
+    An opinion path segment wins. AFR's feed only tags four sections, so an
+    AFR link uses its URL path fallback; if the path gives no evidence the
+    expected section is empty (and the audit says so). Otherwise feed
+    categories are checked and the highest-priority section wins; generic
+    News tags are used only when no specific category matches. Without a
+    matching category the URL decides, and News is the fallback. This is the
+    documented mapping order, written separately from the extractor so a
+    disagreement shows up in the audit.
     """
     link = link or ""
     if collector._url_opinion_segment(link):
         return "Opinion"
+    if _is_afr_link(link):
+        afr_section, _afr_raw = collector._afr_url_section(link)
+        return afr_section or ""
     priority = _priority()
     claims: list[str] = []
     for category in categories:
@@ -176,6 +186,7 @@ def summarize_audit(rows: list[dict]) -> dict:
         "drops": sum(1 for row in rows if row["status"] == "drop"),
         "mismatches": sum(1 for row in rows if row["status"] == "mismatch"),
         "ok": sum(1 for row in rows if row["status"] == "ok"),
+        "empty": sum(1 for row in rows if row["status"] != "drop" and not row.get("final")),
     }
 
 
@@ -189,10 +200,15 @@ def print_outlet_rows(feed: dict, raw_count: int, rows: list[dict]) -> None:
         else:
             flag = "MISMATCH" if row["status"] == "mismatch" else "ok      "
             extra = f" | expected={row['expected']}" if row["status"] == "mismatch" else ""
-            print(f"  {flag} | {row['raw']} | final={row['final']} ({row['finalSource']}){extra} | {title}")
+            if row.get("final"):
+                final_text = f"final={row['final']} ({row['finalSource']})"
+            else:
+                final_text = "final=EMPTY (no URL path evidence)"
+            print(f"  {flag} | {row['raw']} | {final_text}{extra} | {title}")
     counts = summarize_audit(rows)
     print(
-        f"  -- {name}: sample={counts['sample']} ok={counts['ok']} drops={counts['drops']} mismatches={counts['mismatches']}"
+        f"  -- {name}: sample={counts['sample']} ok={counts['ok']} drops={counts['drops']} "
+        f"mismatches={counts['mismatches']} empty={counts['empty']}"
     )
 
 
@@ -219,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
             items = collector.parse_xml_items(collector.fetch(feed["url"]))
         except Exception as exc:  # noqa: BLE001 - keep auditing other outlets
             print(f"== {name} ({feed.get('outlet')}) FETCH ERROR: {type(exc).__name__}: {exc}")
-            report.append({"outlet": feed.get("outlet"), "name": name, "error": f"{type(exc).__name__}: {exc}", "rows": [], "summary": {"sample": 0, "drops": 0, "mismatches": 0, "ok": 0}, "rawCount": 0})
+            report.append({"outlet": feed.get("outlet"), "name": name, "error": f"{type(exc).__name__}: {exc}", "rows": [], "summary": {"sample": 0, "drops": 0, "mismatches": 0, "ok": 0, "empty": 0}, "rawCount": 0})
             continue
         rows = audit_rows(feed, items, size=args.sample, page_fn=cached_page_section)
         print_outlet_rows(feed, len(items), rows)
@@ -235,14 +251,17 @@ def main(argv: list[str] | None = None) -> int:
     print("Mismatch count per outlet:")
     total_drops = 0
     total_mismatches = 0
+    total_empty = 0
     for entry in report:
         summary = entry["summary"]
         total_drops += summary["drops"]
         total_mismatches += summary["mismatches"]
+        total_empty += summary.get("empty", 0)
         print(
-            f"  {entry['name']}: sample={summary['sample']} drops={summary['drops']} mismatches={summary['mismatches']}"
+            f"  {entry['name']}: sample={summary['sample']} drops={summary['drops']} "
+            f"mismatches={summary['mismatches']} empty={summary.get('empty', 0)}"
         )
-    print(f"Total: drops={total_drops} mismatches={total_mismatches}")
+    print(f"Total: drops={total_drops} mismatches={total_mismatches} empty={total_empty}")
 
     if args.json_path:
         Path(args.json_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

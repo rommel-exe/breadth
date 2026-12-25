@@ -23,3 +23,7 @@ jobs:
 
       - name: Check a live sample of article links
         run: python tests/link_check.py --sample 60
+
+      - name: Audit raw feed sections
+        if: always()
+        run: python tests/section_audit.py --sample 20

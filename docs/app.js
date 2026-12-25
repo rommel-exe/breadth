@@ -76,7 +76,7 @@ function renderStats(data) {
   $("stats").innerHTML = `
     <div class="stat"><strong>${state.articles.length}</strong><span>Articles</span></div>
     <div class="stat"><strong>${outletCount}</strong><span>Outlets</span></div>
-    <div class="stat"><strong>${healthyValue}</strong><span>Outlets healthy</span></div>
+    <div class="stat"><strong>${healthyValue}</strong><span>Outlets returned stories</span></div>
   `;
   const updated = data.updated ? formatTime(data.updated) : "not yet";
   $("headerMeta").textContent = `Last updated ${updated}`;
@@ -85,7 +85,7 @@ function renderStats(data) {
 
 function outletReason(outlet) {
   if (outlet.issues && outlet.issues.length) return outlet.issues[0];
-  if (outlet.noNew24h) return "No new items in the last 24 hours";
+  if (outlet.noNew24h) return "No new stories in the last 24 hours";
   return outlet.status || "flagged";
 }
 
@@ -101,22 +101,24 @@ function renderHealth(data) {
   }
   const outlets = health.outlets;
   const flagged = outlets.filter((outlet) => outlet.status !== "ok");
-  const healthy = outlets.length - flagged.length;
+  const returnedStories = outlets.length - flagged.length;
   const total = outlets.length;
+  const noNewCount = outlets.filter((outlet) => outlet.noNew24h).length;
   // Worst status decides the overall state: any down is FAIL, anything else
-  // flagged (including an outlet with no new items in 24h) is WARN. Flagged
-  // outlets are listed worst first, and outlets with no new items are named.
+  // flagged (including an outlet with no new stories in 24h) is WARN. Stale
+  // stays flagged, so it is not counted as an outlet that returned stories.
+  // Two separate numbers keep the wording honest: outlets that returned
+  // stories, and outlets with no new stories in 24h.
   const overall = outlets.some((outlet) => outlet.status === "down") ? "fail" : flagged.length ? "warn" : "ok";
   const overallWord = { fail: "FAIL", warn: "WARN", ok: "OK" }[overall];
-  let text = `Last updated ${updated} · Feed status: ${overallWord} · ${healthy} of ${total} outlets healthy`;
+  const noNewText = `${noNewCount} outlet${noNewCount === 1 ? "" : "s"} with no new stories in 24h`;
+  let text = `Last updated ${updated} · Feed status: ${overallWord} · ${returnedStories} of ${total} outlets returned stories · ${noNewText}`;
   if (flagged.length) {
     const sorted = [...flagged].sort((a, b) => statusRank(b.status) - statusRank(a.status));
     const details = sorted
       .slice(0, 3)
       .map((outlet) => `${outlet.name} (${outlet.status || "flagged"}): ${outletReason(outlet)}`);
     text += ` · Flagged: ${details.join("; ")}${sorted.length > 3 ? `; +${sorted.length - 3} more` : ""}`;
-  } else {
-    text += " · every outlet returned items and added stories in the last 24 hours";
   }
   note.className = `status-note ${overall}`;
   note.textContent = text;
@@ -197,18 +199,24 @@ function renderFeed() {
     const summary = (article.summary || "").trim();
     const noteId = `why-note-${index}`;
     const cardClass = summary ? "article" : "article title-only";
+    const section = (article.section || "").trim() || "Section not stated";
+    const href = safeHttpsUrl(article.link);
+    const titleHtml = escapeHtml(article.title);
+    const titleMarkup = href
+      ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${titleHtml}</a>`
+      : `<span class="plain-title">${titleHtml}</span>`;
     return `
       <article class="${cardClass}">
         <div class="article-top">
           <span class="outlet">${escapeHtml(info.name)}</span>
           <span class="badge ${labelClass(label)}">${escapeHtml(label)}</span>
-          <span class="section">${escapeHtml(article.section || "News")}</span>
+          <span class="section">${escapeHtml(section)}</span>
           <span class="time">${formatTime(article.published)}</span>
           <button type="button" class="why-link" data-why="${escapeHtml(article.outlet)}" aria-expanded="false" aria-controls="${noteId}" aria-label="Why ${escapeHtml(info.name)} has the label ${escapeHtml(label)}">Why this label</button>
         </div>
         <p class="why-note" id="${noteId}" hidden></p>
-        <h2><a href="${escapeHtml(article.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a></h2>
-        ${summary ? `<p>${escapeHtml(summary)}</p>` : ""}
+        <h2 dir="auto">${titleMarkup}</h2>
+        ${summary ? `<p dir="auto">${escapeHtml(summary)}</p>` : ""}
       </article>
     `;
   }).join("");
@@ -271,12 +279,26 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
+function safeHttpsUrl(value) {
+  const text = String(value ?? "").trim();
+  return /^https:\/\//i.test(text) ? text : "";
+}
+
+// Cache-bust every data request and bypass the browser cache, so readers get
+// the newest files after a collector run.
+let dataRequestSeq = 0;
+function dataUrl(name) {
+  dataRequestSeq += 1;
+  return `data/${name}?v=${Date.now()}-${dataRequestSeq}`;
+}
+
 async function init() {
   try {
+    const fetchOptions = { cache: "no-store" };
     const [articlesResponse, outletsResponse, healthResponse] = await Promise.all([
-      fetch("data/articles.json", { cache: "no-store" }),
-      fetch("data/outlets.json", { cache: "no-store" }),
-      fetch("data/health.json", { cache: "no-store" }).catch(() => null),
+      fetch(dataUrl("articles.json"), fetchOptions),
+      fetch(dataUrl("outlets.json"), fetchOptions),
+      fetch(dataUrl("health.json"), fetchOptions).catch(() => null),
     ]);
     if (!articlesResponse.ok) throw new Error(`article data HTTP ${articlesResponse.status}`);
     const data = await articlesResponse.json();
@@ -317,7 +339,7 @@ async function init() {
       renderFeed();
     });
   } catch (error) {
-    $("feed").innerHTML = `<p class="empty">The feed data could not load yet. The first collector run will fill it in.</p>`;
+    $("feed").innerHTML = `<p class="empty">The article data could not load. The data file may be missing or broken. Try again later.</p>`;
     $("headerMeta").textContent = "Feed unavailable";
     const note = $("feedStatus");
     if (note) {

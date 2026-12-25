@@ -372,12 +372,17 @@ h1 {
   line-height: 1.25;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-.article h2 a {
+.article h2 a,
+.article h2 .plain-title {
   display: block;
+  min-width: 0;
   padding: 8px 0;
   text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .article h2 a:hover { color: var(--accent); text-decoration: underline; }
@@ -387,12 +392,14 @@ h1 {
   color: var(--muted);
   font-size: 14px;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Backup stories have no summary. The card ends cleanly after the headline. */
 .article.title-only { padding-bottom: 12px; }
 .article.title-only h2 { margin-bottom: 0; }
-.article.title-only h2 a { padding-bottom: 6px; }
+.article.title-only h2 a,
+.article.title-only h2 .plain-title { padding-bottom: 6px; }
 
 .empty {
   background: var(--card);
@@ -478,6 +485,8 @@ h1 {
   margin: 0;
   font-size: 17px;
   line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .outlet-owner {
