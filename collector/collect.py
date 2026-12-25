@@ -2,7 +2,8 @@
 """Breadth Stage 1 collector.
 
 Fetches free headline feeds for the 12 launch outlets, keeps new articles,
-and writes docs/data/articles.json for the static site.
+repairs sections and summaries, and writes docs/data/articles.json plus a
+machine-readable docs/data/health.json for the static site.
 Uses only the Python standard library.
 """
 
@@ -11,9 +12,11 @@ from __future__ import annotations
 import email.utils
 import html
 import json
+import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -23,77 +26,172 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS_PATH = ROOT / "feeds.json"
 DATA_PATH = ROOT / "docs" / "data" / "articles.json"
-USER_AGENT = "Breadth/0.1 (Australian news feed collector; +https://github.com/rommel-exe/breadth)"
+HEALTH_PATH = ROOT / "docs" / "data" / "health.json"
+USER_AGENT = "Breadth/0.2 (Australian news feed collector; +https://github.com/rommel-exe/breadth)"
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 FETCH_TIMEOUT = 25
 MAX_PER_FEED = 150
 MAX_AGE_DAYS = 14
+SUMMARY_LIMIT = 200
+TITLE_LIMIT = 300
+STALE_AFTER_HOURS = 24
+FALLBACK_MIN_ITEMS = 5
+GOOGLE_FALLBACK_LIMIT = 20
+GOOGLE_DECODE_DELAY = 0.35
+GOOGLE_RETRIES = 1
+GOOGLE_RETRY_DELAY = 2.5
+MAX_PAGE_BYTES = 1_500_000
+ZERO_ITEMS_ERROR = "Feed returned 0 items"
+
+# A small fixed set of sections shared by all 12 outlets.
+CANONICAL_SECTIONS = (
+    "News",
+    "Politics",
+    "Business",
+    "World",
+    "Sport",
+    "Culture",
+    "Lifestyle",
+    "Tech",
+    "Health",
+    "Opinion",
+)
+
+# Outlets whose feed gives no section and whose URLs carry no section, so the
+# section is read from the article page metadata instead.
+PAGE_SECTION_OUTLETS = {"canberra-times"}
 
 TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
     "cmp", "smid", "ref", "source", "fbclid", "gclid", "oc",
-}
-SECTION_NAMES = {
-    "news": "News",
-    "world": "World",
-    "national": "National",
-    "politics": "Politics",
-    "business": "Business",
-    "companies": "Business",
-    "markets": "Markets",
-    "money": "Money",
-    "sport": "Sport",
-    "sports": "Sport",
-    "afl": "AFL",
-    "cricket": "Cricket",
-    "football": "Football",
-    "rugby": "Rugby",
-    "netball": "Netball",
-    "lifestyle": "Lifestyle",
-    "life": "Life",
-    "culture": "Culture",
-    "entertainment": "Entertainment",
-    "technology": "Technology",
-    "tech": "Technology",
-    "science": "Science",
-    "health": "Health",
-    "environment": "Environment",
-    "climate": "Climate",
-    "education": "Education",
-    "opinion": "Opinion",
-    "comment": "Opinion",
-    "analysis": "Analysis",
-    "property": "Property",
-    "real-estate": "Property",
-    "travel": "Travel",
-    "food": "Food",
-    "video": "Video",
-    "live": "Live",
-    "breaking-news": "Breaking news",
-    "tasmania": "Tasmania",
-    "queensland": "Queensland",
-    "victoria": "Victoria",
-    "nsw": "NSW",
-    "south-australia": "South Australia",
-    "western-australia": "Western Australia",
 }
 SKIP_SECTION_SEGMENTS = {
     "story", "news-story", "live-coverage", "live", "article", "articles",
     "rss", "feed", "index.html", "index", "podcast", "audio", "video",
 }
 
+# Ordered rules: the first section whose keyword phrase appears in the raw
+# category or URL segment wins. Phrases are matched on whole tokens.
+_SECTION_RULES = (
+    ("World", (
+        "world", "international", "global", "foreign", "asia", "europe", "north america",
+        "south america", "africa", "middle east", "pacific", "united states", "us", "usa",
+        "uk", "united kingdom", "china", "japan", "india", "russia", "ukraine", "gaza",
+        "israel", "iran", "iraq", "syria", "lebanon", "trump", "donald trump", "us politics",
+        "us news", "world news", "uk news", "breaking world", "pope", "vatican", "nato",
+        "united nations", "european union", "new zealand", "indonesia",
+    )),
+    ("Politics", (
+        "politics", "political", "federal", "federal politics", "election", "elections",
+        "parliament", "government", "senate", "labor", "liberal", "coalition", "politicians",
+        "campaign", "albanese", "dutton", "question time", "policy", "politics federal",
+        "politics live",
+    )),
+    ("Sport", (
+        "sport", "sports", "afl", "cricket", "football", "rugby", "rugby league", "rugby union",
+        "nrl", "netball", "soccer", "basketball", "tennis", "boxing", "mma", "ufc", "golf",
+        "racing", "horse racing", "motorsport", "olympics", "olympic", "cycling", "swimming",
+        "athletics", "league", "footy", "a league", "big bash", "test cricket",
+        "australia cricket team", "formula one", "f1", "cricket team", "boxing mma",
+    )),
+    ("Culture", (
+        "culture", "entertainment", "arts", "art", "film", "films", "movies", "movie", "music",
+        "books", "book", "tv", "television", "radio", "theatre", "theater", "comedy",
+        "celebrity", "celebrities", "gaming", "games", "stage", "dance", "opera", "podcast",
+        "podcasts", "streaming", "media", "festival", "festivals", "puzzles",
+    )),
+    ("Health", (
+        "health", "wellness", "wellbeing", "medicine", "medical", "mental health", "fitness",
+        "nutrition", "diet", "covid", "coronavirus", "hospitals", "healthcare",
+        "health and wellness",
+    )),
+    ("Business", (
+        "business", "companies", "company", "markets", "market", "equity markets", "finance",
+        "financial", "economy", "economic", "money", "wealth", "personal finance", "mining",
+        "energy", "banking", "property", "real estate", "retail", "transport",
+        "professional services", "jobs", "careers", "work", "work and careers", "small business",
+        "asx", "tax", "budget", "superannuation", "investing", "investment", "development",
+    )),
+    ("Tech", (
+        "tech", "technology", "science", "ai", "artificial intelligence", "computing", "software",
+        "internet", "cyber", "cybersecurity", "gadgets", "startups", "innovation", "robotics",
+        "space", "telecommunications", "telco",
+    )),
+    ("Opinion", (
+        "opinion", "comment", "commentary", "commentisfree", "editorial", "editorials", "column",
+        "columns", "letters", "analysis", "opinion analysis", "oped", "op ed", "viewpoint",
+        "viewpoints", "perspective",
+    )),
+    ("Lifestyle", (
+        "lifestyle", "life", "life and style", "life style", "life and relationships",
+        "relationships", "travel", "traveller", "food", "food and drink", "recipes", "fashion",
+        "beauty", "garden", "parenting", "christmas", "holidays", "motoring", "cars",
+        "inspiration", "home and garden", "interiors",
+    )),
+    ("News", (
+        "news", "national", "nation", "australia", "australia news", "australian news", "breaking",
+        "breaking news", "local", "local news", "newslocal", "state", "states", "victoria", "nsw",
+        "queensland", "tasmania", "south australia", "western australia", "wa", "canberra",
+        "sydney", "melbourne", "brisbane", "adelaide", "perth", "hobart", "darwin", "regional",
+        "crime", "police", "courts", "court", "truecrimeaustralia", "true crime", "law",
+        "justice", "education", "schools", "university", "universities", "environment",
+        "climate", "weather", "leader", "national news", "latest news",
+    )),
+)
+_SECTION_RULE_TOKENS = tuple(
+    (name, tuple(tuple(phrase.split()) for phrase in phrases))
+    for name, phrases in _SECTION_RULES
+)
+
+_ABBREVIATIONS = {
+    "mr", "mrs", "ms", "miss", "dr", "prof", "professor", "sir", "st", "sr", "jr", "vs", "etc",
+    "eg", "ie", "no", "nos", "inc", "ltd", "co", "corp", "pty", "sen", "mp", "mps", "qld", "nsw",
+    "vic", "wa", "sa", "nt", "act", "tas", "gen", "gov", "min", "rev", "jan", "feb", "mar",
+    "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "mt", "ft", "rd", "ave",
+    "dept", "est", "approx", "fig", "vol", "pp", "al", "cf", "ed", "eds", "pres", "supt", "capt",
+    "sgt", "cpl", "lt", "col", "maj", "adm", "hon", "phd",
+}
+
+_PAGE_SECTION_META_RE = re.compile(
+    r'<meta[^>]+property=["\']article:section["\'][^>]*content=["\']([^"\']+)["\']', re.I
+)
+_PAGE_SECTION_META_ALT_RE = re.compile(
+    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*property=["\']article:section["\']', re.I
+)
+_PAGE_SECTION_JSON_RE = re.compile(r'"articleSection"\s*:\s*"([^"]+)"')
+
 
 def now_utc() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_iso(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
 
 
 def clean_text(value: str | None) -> str:
     if not value:
         return ""
     text = html.unescape(value)
+    text = re.sub(r"[\u200b\u200c\u200d\u2060\ufeff]", "", text)
     text = re.sub(r"<script\b[^>]*>.*?</script>", " ", text, flags=re.I | re.S)
     text = re.sub(r"<style\b[^>]*>.*?</style>", " ", text, flags=re.I | re.S)
     text = re.sub(r"<[^>]+>", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+([,.;:!?])", r"\1", text)
+    text = re.sub(r"([(\[])\s+", r"\1", text)
+    return text
 
 
 def parse_published(value: str | None) -> str | None:
@@ -120,13 +218,10 @@ def is_recent(published: str | None, cutoff: datetime) -> bool:
     """Keep articles with no date, and drop dated articles older than cutoff."""
     if not published:
         return True
-    try:
-        dt = datetime.fromisoformat(published.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc) >= cutoff
-    except ValueError:
+    dt = parse_iso(published)
+    if dt is None:
         return True
+    return dt >= cutoff
 
 
 def canonical_link(raw: str | None) -> str | None:
@@ -154,31 +249,255 @@ def canonical_link(raw: str | None) -> str | None:
     return urllib.parse.urlunsplit(("https", host, path, query, ""))
 
 
-def section_from_url(url: str) -> str:
+# ---------------------------------------------------------------------------
+# Summaries
+# ---------------------------------------------------------------------------
+
+def split_sentences(value: str | None) -> list[str]:
+    """Split cleaned text into sentences, keeping end punctuation and quotes."""
+    cleaned = clean_text(value)
+    if not cleaned:
+        return []
+    sentences: list[str] = []
+    start = 0
+    for match in re.finditer(r"([.!?…]+)([\"”’')\]]*)(\s+)", cleaned):
+        punct = match.group(1)
+        if punct == ".":
+            token = cleaned[start:match.start(1)].rstrip()
+            word_match = re.search(r"([A-Za-z][A-Za-z.]*)$", token)
+            if word_match:
+                word = word_match.group(1)
+                bare = word.rstrip(".")
+                if bare.lower() in _ABBREVIATIONS:
+                    continue
+                if len(bare) == 1 and bare.isalpha():
+                    continue
+                if re.fullmatch(r"(?:[A-Za-z]\.)+[A-Za-z]?", word):
+                    continue
+            rest = cleaned[match.end():]
+            if rest and rest[0].islower():
+                continue
+        sentences.append((cleaned[start:match.end(1)] + match.group(2)).strip())
+        start = match.end()
+    tail = cleaned[start:].strip()
+    if tail:
+        sentences.append(tail)
+    return [sentence for sentence in sentences if sentence]
+
+
+def word_boundary_trim(value: str, limit: int = SUMMARY_LIMIT) -> str:
+    """Trim to a whole word and mark the cut with an ellipsis."""
+    text = clean_text(value)
+    if len(text) <= limit:
+        return text
+    budget = limit - 1
+    window = text[: budget + 1]
+    cut = window.rfind(" ")
+    head = window[:cut] if cut > 0 else text[:budget]
+    head = head.rstrip(" ,;:-–—(")
+    if not head:
+        head = text[:budget]
+    return head + "…"
+
+
+def trim_summary(value: str | None, limit: int = SUMMARY_LIMIT) -> str:
+    """Clean text, then keep whole sentences up to limit characters.
+
+    If the first sentence alone is longer than limit, fall back to a word
+    boundary cut with an ellipsis.
+    """
+    text = clean_text(value)
+    if not text:
+        return ""
+    if len(text) <= limit:
+        return text
+    sentences = split_sentences(text)
+    kept = ""
+    for sentence in sentences:
+        candidate = f"{kept} {sentence}".strip()
+        if len(candidate) <= limit:
+            kept = candidate
+        else:
+            break
+    if kept:
+        return kept
+    first = sentences[0] if sentences else text
+    return word_boundary_trim(first, limit)
+
+
+def repair_summary(value: str | None, limit: int = SUMMARY_LIMIT) -> str:
+    """Repair a saved summary that may have been cut mid-sentence at limit chars."""
+    cleaned = clean_text(value)
+    if not cleaned:
+        return ""
+    if cleaned.endswith((".", "!", "?", "…", "”", "’", '"', ")")):
+        return cleaned[:limit]
+    if len(cleaned) < limit - 10:
+        return cleaned
+    budget = limit - 1
+    window = cleaned[:budget]
+    cut = window.rfind(" ")
+    head = window[:cut] if cut > 0 else window[:budget]
+    head = head.rstrip(" ,;:-–—(")
+    if not head:
+        head = window[:budget]
+    return head + "…"
+
+
+# ---------------------------------------------------------------------------
+# Sections
+# ---------------------------------------------------------------------------
+
+def _tokens(value: str | None) -> list[str]:
+    return re.sub(r"[^a-z0-9]+", " ", (value or "").lower()).split()
+
+
+def _has_phrase(tokens: list[str], phrase_tokens: tuple[str, ...]) -> bool:
+    size = len(phrase_tokens)
+    if size == 0 or size > len(tokens):
+        return False
+    if size == 1:
+        return phrase_tokens[0] in tokens
+    for index in range(len(tokens) - size + 1):
+        if tuple(tokens[index:index + size]) == phrase_tokens:
+            return True
+    return False
+
+
+def canonical_section(raw: str | None) -> str | None:
+    """Map one raw label (category or URL segment) to a canonical section."""
+    tokens = _tokens(raw)
+    if not tokens:
+        return None
+    for name, phrases in _SECTION_RULE_TOKENS:
+        for phrase in phrases:
+            if _has_phrase(tokens, phrase):
+                return name
+    return None
+
+
+def canonical_section_hierarchical(raw: str | None) -> str | None:
+    """Map labels like "World / Europe" or "Lifestyle / Health & wellness".
+
+    Parts are checked from the most specific (last) part to the first. A
+    specific non-News match wins; otherwise an explicit News match is kept;
+    None means the label is unknown.
+    """
+    if not raw:
+        return None
+    parts = [part.strip() for part in re.split(r"\s*[/>|]\s*", raw) if part.strip()]
+    if not parts:
+        return None
+    found_news = False
+    for part in reversed(parts):
+        mapped = canonical_section(part)
+        if mapped and mapped != "News":
+            return mapped
+        if mapped == "News":
+            found_news = True
+    return "News" if found_news else None
+
+
+def pick_section_from_categories(categories: list[str]) -> tuple[str | None, str]:
+    """Return (section, raw category used) from a feed item's categories."""
+    found_news_raw = ""
+    for raw in categories:
+        mapped = canonical_section_hierarchical(raw)
+        if mapped and mapped != "News":
+            return mapped, raw
+        if mapped == "News" and not found_news_raw:
+            found_news_raw = raw
+    if found_news_raw:
+        return "News", found_news_raw
+    return None, ""
+
+
+def section_from_categories(categories: list[str]) -> str | None:
+    return pick_section_from_categories(categories)[0]
+
+
+def _url_first_segment(url: str | None) -> str:
+    if not url:
+        return ""
     try:
         parts = urllib.parse.urlsplit(url)
     except ValueError:
-        return "News"
-    segments = [urllib.parse.unquote(s).lower() for s in parts.path.split("/") if s]
-    if segments and segments[0] in {"story", "news-story", "article", "articles"}:
-        return "News"
+        return ""
+    segments = [urllib.parse.unquote(s).strip().lower() for s in parts.path.split("/") if s]
+    if not segments:
+        return ""
+    if segments[0] in {"story", "news-story", "article", "articles"}:
+        return ""
     for segment in segments:
         if segment in SKIP_SECTION_SEGMENTS or segment.isdigit():
             continue
-        name = SECTION_NAMES.get(segment)
-        if name:
-            return name
-        return segment.replace("-", " ").title()
-    return "News"
+        if len(segment) > 60 or re.fullmatch(r"\d{4}", segment):
+            continue
+        return segment
+    return ""
 
 
-def item_section(item: ET.Element, url: str, feed_type: str) -> str:
-    if feed_type == "direct":
-        for category in item.findall("category"):
-            text = clean_text(category.text)
-            if text:
-                return text[:60]
-    return section_from_url(url)
+def section_from_url(url: str | None, default: str = "News") -> str:
+    segment = _url_first_segment(url)
+    if not segment:
+        return default
+    return canonical_section(segment) or default
+
+
+def parse_page_section(page_html: str | None) -> str:
+    """Read the section from article page metadata (meta tag, then JSON-LD)."""
+    if not page_html:
+        return ""
+    for pattern in (_PAGE_SECTION_META_RE, _PAGE_SECTION_META_ALT_RE, _PAGE_SECTION_JSON_RE):
+        match = pattern.search(page_html)
+        if match:
+            value = clean_text(match.group(1))
+            if value:
+                return value[:80]
+    return ""
+
+
+def _fetch_text(url: str, headers: dict[str, str] | None = None, timeout: int = FETCH_TIMEOUT) -> str:
+    request_headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-AU,en;q=0.9",
+    }
+    if headers:
+        request_headers.update(headers)
+    request = urllib.request.Request(url, headers=request_headers)
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read(MAX_PAGE_BYTES).decode("utf-8", "replace")
+
+
+def fetch_page_section(url: str) -> str:
+    """Fetch an article page and read its section. Returns "" on failure."""
+    if not url:
+        return ""
+    try:
+        return parse_page_section(_fetch_text(url))
+    except Exception:  # noqa: BLE001 - page section is best effort
+        return ""
+
+
+# ---------------------------------------------------------------------------
+# Feed parsing
+# ---------------------------------------------------------------------------
+
+def fallback_summary(feed: dict) -> str:
+    name = feed.get("name") or "the publisher"
+    return f"Summary not available in the backup feed. Open the story on {name}."
+
+
+def _domain_matches(url: str, domain: str) -> bool:
+    if not url or not domain:
+        return False
+    try:
+        host = urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.")
+    except ValueError:
+        return False
+    wanted = domain.lower().removeprefix("www.")
+    return host == wanted or host.endswith("." + wanted)
 
 
 def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
@@ -196,11 +515,10 @@ def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
         if not target:
             return None
         raw_link = target
-        domain = feed.get("domain", "").lower()
-        target_host = urllib.parse.urlsplit(raw_link).netloc.lower().removeprefix("www.")
-        domain_host = domain.removeprefix("www.")
-        if not (target_host == domain_host or target_host.endswith("." + domain_host)):
+        if not _domain_matches(raw_link, feed.get("domain", "")):
             return None
+    elif feed_type == "google-news":
+        return None
 
     link = canonical_link(raw_link)
     if not link:
@@ -211,19 +529,51 @@ def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
         published = None
 
     description = clean_text(item.findtext("description"))
-    summary = description[:200]
-    section = item_section(item, link, feed_type)
+    if description:
+        summary = trim_summary(description)
+        summary_source = "feed"
+    else:
+        summary = fallback_summary(feed)
+        summary_source = "fallback"
+
+    section = None
+    section_raw = ""
+    section_source = "default"
+    if feed_type == "direct":
+        categories = [clean_text(category.text) for category in item.findall("category")]
+        categories = [category for category in categories if category]
+        section, section_raw = pick_section_from_categories(categories)
+        if section:
+            section_source = "category"
+
+    if not section:
+        segment = _url_first_segment(link)
+        mapped = canonical_section(segment) if segment else None
+        if mapped:
+            section = mapped
+            section_raw = segment[:80]
+            section_source = "url"
+        else:
+            section = "News"
 
     return {
         "outlet": feed["outlet"],
         "outletName": feed["name"],
-        "title": title[:300],
+        "title": title[:TITLE_LIMIT],
         "link": link,
         "published": published,
         "section": section[:60] or "News",
-        "summary": summary,
+        "sectionRaw": section_raw[:80],
+        "sectionSource": section_source,
+        "summary": summary[:SUMMARY_LIMIT],
+        "summarySource": summary_source,
         "source": feed_type,
     }
+
+
+def parse_xml_items(xml_bytes: bytes) -> list[ET.Element]:
+    root = ET.fromstring(xml_bytes)
+    return root.findall(".//item")
 
 
 def fetch(url: str) -> bytes:
@@ -239,6 +589,534 @@ def fetch(url: str) -> bytes:
         return response.read()
 
 
+# ---------------------------------------------------------------------------
+# Google News fallback (free second source for News Corp papers)
+# ---------------------------------------------------------------------------
+
+def _name_key(value: str | None) -> str:
+    return re.sub(r"[^a-z0-9]", "", (value or "").lower())
+
+
+def google_name_variants(feed: dict, source_name: str = "") -> set[str]:
+    variants: set[str] = set()
+    for value in (feed.get("name", ""), feed.get("domain", ""), feed.get("outlet", ""), source_name):
+        key = _name_key(value)
+        if not key:
+            continue
+        variants.add(key)
+        if key.startswith("the"):
+            variants.add(key[3:])
+        else:
+            variants.add("the" + key)
+    host = (feed.get("domain") or "").lower().removeprefix("www.")
+    if host:
+        variants.add(_name_key(host.split(".")[0]))
+    return variants
+
+
+def clean_google_title(raw_title: str | None, name_variants: set[str]) -> str:
+    """Strip the Google News " - Source" suffix when it names this outlet."""
+    title = clean_text(raw_title)
+    match = re.match(r"^(.*\S)\s+[-–—]\s+([^-–—]{2,45})$", title)
+    if match and _name_key(match.group(2)) in name_variants:
+        title = match.group(1).strip()
+    return title[:TITLE_LIMIT]
+
+
+def google_article_id(link: str | None) -> str | None:
+    if not link:
+        return None
+    try:
+        parts = urllib.parse.urlsplit(link)
+    except ValueError:
+        return None
+    if "news.google.com" not in parts.netloc.lower():
+        return None
+    match = re.search(r"/articles/([^/?#]+)", parts.path)
+    return match.group(1) if match else None
+
+
+def parse_google_page_params(page: str | None) -> tuple[str, int, str] | None:
+    """Read the article id, timestamp and signature from a Google News page."""
+    if not page:
+        return None
+    id_match = re.search(r'data-n-a-id="([^"]+)"', page)
+    data_match = re.search(r'data-p="([^"]+)"', page)
+    if not id_match or not data_match:
+        return None
+    data_value = html.unescape(data_match.group(1))
+    tail = re.search(r'null,false,(\d+),"([^"]+)"\]$', data_value)
+    if not tail:
+        return None
+    return html.unescape(id_match.group(1)), int(tail.group(1)), tail.group(2)
+
+
+def build_google_decode_body(article_id: str, timestamp: int, signature: str) -> bytes:
+    payload = [
+        "garturlreq",
+        [
+            ["X", "X", ["X", "X"], None, None, 1, 1, "AU:en", None, 1, None, None, None, None,
+             None, 0, 1],
+            "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0,
+        ],
+        article_id,
+        int(timestamp),
+        signature,
+    ]
+    frequency = [[["Fbv4je", json.dumps(payload, separators=(",", ":"))]]]
+    return urllib.parse.urlencode({"f.req": json.dumps(frequency, separators=(",", ":"))}).encode("utf-8")
+
+
+def extract_decoded_url(response_text: str | None) -> str | None:
+    if not response_text:
+        return None
+    match = re.search(r'garturlres\\",\\"(https?://[^\\"]+)', response_text)
+    if not match:
+        match = re.search(r'(https?://[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^"\\\s]*)', response_text)
+    if not match:
+        return None
+    url = match.group(1).replace("\\u003d", "=").replace("\\u0026", "&").replace("\\/", "/")
+    return url if url.startswith(("http://", "https://")) else None
+
+
+def decode_google_link(google_link: str) -> str | None:
+    """Resolve a news.google.com/rss/articles link to the publisher URL."""
+    if not google_link:
+        return None
+    separator = "&" if "?" in google_link else "?"
+    page_url = f"{google_link}{separator}hl=en-AU&gl=AU&ceid=AU:en"
+    for attempt in range(GOOGLE_RETRIES + 1):
+        try:
+            page = _fetch_text(
+                page_url,
+                headers={"User-Agent": BROWSER_USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"},
+                timeout=20,
+            )
+            params = parse_google_page_params(page)
+            if not params:
+                return None
+            body = build_google_decode_body(*params)
+            request = urllib.request.Request(
+                "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
+                data=body,
+                headers={
+                    "User-Agent": BROWSER_USER_AGENT,
+                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                    "Origin": "https://news.google.com",
+                    "Referer": "https://news.google.com/",
+                    "Accept-Language": "en-AU,en;q=0.9",
+                },
+            )
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return extract_decoded_url(response.read(MAX_PAGE_BYTES).decode("utf-8", "replace"))
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 500, 502, 503, 504) and attempt < GOOGLE_RETRIES:
+                time.sleep(GOOGLE_RETRY_DELAY)
+                continue
+            return None
+        except Exception:  # noqa: BLE001 - fallback is best effort
+            return None
+    return None
+
+
+def is_google_result_url(url: str | None) -> bool:
+    """Reject Google News filler such as homepages, sitemaps and section pages."""
+    if not url:
+        return False
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return False
+    path = parts.path.lower()
+    path_parts = [part for part in path.split("/") if part]
+    if len(path_parts) < 2 or path.endswith(".xml"):
+        return False
+    if path_parts[0] in {"puzzles", "help-rss", "subscribe", "account", "login", "newsletters"}:
+        return False
+    return True
+
+
+def make_google_article(title: str, link: str, published: str, feed: dict) -> dict:
+    segment = _url_first_segment(link)
+    mapped = canonical_section(segment) if segment else None
+    section = mapped or "News"
+    return {
+        "outlet": feed["outlet"],
+        "outletName": feed["name"],
+        "title": title[:TITLE_LIMIT],
+        "link": link,
+        "published": published,
+        "section": section,
+        "sectionRaw": (segment[:80] if mapped else ""),
+        "sectionSource": ("url" if mapped else "default"),
+        "summary": fallback_summary(feed),
+        "summarySource": "fallback",
+        "source": "google-news",
+    }
+
+
+def collect_google_fallback(
+    feed: dict,
+    cutoff: datetime,
+    limit: int = GOOGLE_FALLBACK_LIMIT,
+    sleep_fn=time.sleep,
+) -> tuple[list[dict], dict]:
+    """Fetch the Google News search feed and resolve publisher links."""
+    meta = {"resolved": 0, "attempted": 0, "items": 0, "error": None}
+    url = feed.get("fallbackUrl") or ""
+    if not url:
+        meta["error"] = "No fallback URL configured"
+        return [], meta
+    try:
+        items = parse_xml_items(fetch(url))
+    except Exception as exc:  # noqa: BLE001 - keep other feeds running
+        meta["error"] = f"{type(exc).__name__}: {exc}"
+        return [], meta
+    meta["items"] = len(items)
+    candidates: list[tuple[str, str, str]] = []
+    for item in items:
+        published = parse_published(item.findtext("pubDate") or item.findtext("date"))
+        if not published or not is_recent(published, cutoff):
+            continue
+        google_link = (item.findtext("link") or "").strip()
+        if not google_article_id(google_link):
+            continue
+        variants = google_name_variants(feed, clean_text(item.findtext("source") or ""))
+        title = clean_google_title(item.findtext("title"), variants)
+        if not title:
+            continue
+        candidates.append((published, title, google_link))
+    candidates.sort(key=lambda candidate: candidate[0], reverse=True)
+
+    articles: list[dict] = []
+    seen_ids: set[str] = set()
+    for published, title, google_link in candidates:
+        if meta["attempted"] >= limit:
+            break
+        article_id = google_article_id(google_link)
+        if not article_id or article_id in seen_ids:
+            continue
+        seen_ids.add(article_id)
+        if meta["attempted"] > 0 and GOOGLE_DECODE_DELAY > 0:
+            sleep_fn(GOOGLE_DECODE_DELAY)
+        meta["attempted"] += 1
+        resolved = decode_google_link(google_link)
+        if not resolved or not _domain_matches(resolved, feed.get("domain", "")):
+            continue
+        link = canonical_link(resolved)
+        if not link:
+            continue
+        if not is_google_result_url(link):
+            continue
+        meta["resolved"] += 1
+        articles.append(make_google_article(title, link, published, feed))
+    if not articles and meta["resolved"] == 0:
+        meta["error"] = "Backup feed returned no usable stories"
+    return articles, meta
+
+
+# ---------------------------------------------------------------------------
+# Repair and merge
+# ---------------------------------------------------------------------------
+
+def repair_article(article: dict, page_fn=None) -> tuple[bool, bool]:
+    """Repair one saved article's section and summary in place."""
+    before = (
+        article.get("section"),
+        article.get("sectionRaw"),
+        article.get("sectionSource"),
+        article.get("summary"),
+    )
+    old_summary = article.get("summary") or ""
+    article["summary"] = repair_summary(old_summary)
+
+    old_section = (article.get("section") or "").strip()
+    raw = (article.get("sectionRaw") or "").strip()
+    source = article.get("sectionSource") or ""
+    new_section = None
+    new_raw = raw
+    new_source = source
+
+    if raw:
+        mapped = canonical_section_hierarchical(raw)
+        if mapped:
+            new_section = mapped
+            if not new_source:
+                new_source = "url"
+
+    if not new_section and old_section:
+        mapped = canonical_section_hierarchical(old_section)
+        if mapped:
+            new_section = mapped
+            if not new_raw:
+                new_raw = old_section[:80]
+                new_source = "legacy"
+
+    if not new_section:
+        segment = _url_first_segment(article.get("link"))
+        mapped = canonical_section(segment) if segment else None
+        if mapped:
+            new_section = mapped
+            new_raw = segment[:80]
+            new_source = "url"
+
+    if (
+        page_fn
+        and article.get("outlet") in PAGE_SECTION_OUTLETS
+        and new_source != "page"
+        and raw.lower() in ("", "news")
+    ):
+        page_raw = clean_text(page_fn(article.get("link") or ""))[:80]
+        if page_raw:
+            new_section = canonical_section_hierarchical(page_raw) or "News"
+            new_raw = page_raw
+            new_source = "page"
+
+    if not new_section:
+        new_section = "News"
+        if not new_source:
+            new_source = "default"
+
+    article["section"] = new_section
+    if new_raw:
+        article["sectionRaw"] = new_raw
+    if new_source:
+        article["sectionSource"] = new_source
+
+    after = (
+        article.get("section"),
+        article.get("sectionRaw"),
+        article.get("sectionSource"),
+        article.get("summary"),
+    )
+    return after[0:3] != before[0:3], after[3] != before[3]
+
+
+def refresh_existing(article: dict, fresh: dict) -> tuple[bool, bool]:
+    """Update a saved article from a fresh feed item with the same link."""
+    before = (
+        article.get("section"),
+        article.get("sectionRaw"),
+        article.get("sectionSource"),
+        article.get("summary"),
+    )
+    fresh_source = fresh.get("sectionSource") or ""
+    fresh_raw = fresh.get("sectionRaw") or ""
+    if article.get("sectionSource") != "page" and fresh_raw and fresh_source in ("category", "url"):
+        mapped = canonical_section_hierarchical(fresh_raw)
+        if mapped:
+            article["section"] = mapped
+            article["sectionRaw"] = fresh_raw[:80]
+            article["sectionSource"] = fresh_source
+    fresh_summary = fresh.get("summary") or ""
+    if fresh_summary and fresh.get("summarySource") != "fallback":
+        if article.get("summary") != fresh_summary:
+            article["summary"] = fresh_summary
+            article["summarySource"] = "feed"
+    after = (
+        article.get("section"),
+        article.get("sectionRaw"),
+        article.get("sectionSource"),
+        article.get("summary"),
+    )
+    return after[0:3] != before[0:3], after[3] != before[3]
+
+
+# ---------------------------------------------------------------------------
+# Health
+# ---------------------------------------------------------------------------
+
+def build_health(
+    articles: list[dict],
+    results: list[dict],
+    feeds: list[dict],
+    now_dt: datetime,
+    run_started: str,
+) -> dict:
+    """Build the machine-readable feed health report."""
+    entries: list[dict] = []
+    for feed, result in zip(feeds, results):
+        outlet = feed.get("outlet", "")
+        name = feed.get("name") or outlet
+        last_new_at = None
+        last_new_dt = None
+        for article in articles:
+            if article.get("outlet") != outlet:
+                continue
+            first_seen = article.get("firstSeen")
+            seen_dt = parse_iso(first_seen)
+            if seen_dt and (last_new_dt is None or seen_dt > last_new_dt):
+                last_new_dt = seen_dt
+                last_new_at = first_seen
+
+        primary_items = int(result.get("primaryItems") or 0)
+        primary_error = result.get("primaryError")
+        fallback_used = bool(result.get("fallbackUsed"))
+        fallback_items = int(result.get("fallbackItems") or 0)
+        fallback_error = result.get("fallbackError")
+        usable = int(result.get("usableItems") or 0)
+
+        issues: list[str] = []
+        primary_problem = False
+        if primary_error:
+            primary_problem = True
+            if primary_error == ZERO_ITEMS_ERROR:
+                issues.append("Main feed returned 0 items")
+            else:
+                issues.append(f"Main feed failed: {primary_error}")
+        elif primary_items > 0 and usable == 0:
+            primary_problem = True
+            issues.append("Main feed items were not usable")
+        elif fallback_used:
+            primary_problem = True
+            issues.append(f"Main feed returned only {primary_items} items")
+
+        if fallback_used:
+            if fallback_items > 0:
+                if primary_problem and issues:
+                    issues[-1] = f"{issues[-1]}; backup source supplied {fallback_items} items"
+            elif fallback_error:
+                issues.append(f"Backup source failed: {fallback_error}")
+            else:
+                issues.append("Backup source returned 0 items")
+
+        stale = False
+        if last_new_dt is None:
+            stale = True
+            issues.append("No new articles recorded in the last 24 hours")
+        else:
+            hours = (now_dt - last_new_dt).total_seconds() / 3600.0
+            if hours >= STALE_AFTER_HOURS:
+                stale = True
+                issues.append(f"No new articles for {int(hours)} hours")
+
+        if usable == 0:
+            status = "down"
+            if not issues:
+                issues.append("No usable items from any source")
+        elif stale:
+            status = "stale"
+        elif primary_problem:
+            status = "degraded"
+        else:
+            status = "ok"
+
+        entries.append({
+            "outlet": outlet,
+            "name": name,
+            "status": status,
+            "healthy": status == "ok",
+            "issues": issues,
+            "primary": feed.get("type", "direct"),
+            "fallback": "google-news" if feed.get("fallbackUrl") else None,
+            "items": usable,
+            "primaryItems": primary_items,
+            "fallbackItems": fallback_items,
+            "new": int(result.get("new") or 0),
+            "lastNewAt": last_new_at,
+        })
+
+    healthy = sum(1 for entry in entries if entry["healthy"])
+    if any(entry["status"] == "down" for entry in entries):
+        overall = "fail"
+    elif healthy < len(entries):
+        overall = "warn"
+    else:
+        overall = "ok"
+    return {
+        "updated": run_started,
+        "status": overall,
+        "healthy": healthy,
+        "total": len(entries),
+        "flagged": len(entries) - healthy,
+        "outlets": entries,
+    }
+
+
+def health_should_fail(health: dict) -> bool:
+    if health.get("status") == "fail":
+        return True
+    return any(entry.get("status") == "down" for entry in health.get("outlets", []))
+
+
+def write_health(health: dict) -> bool:
+    """Write health.json only when its content changes (ignoring updated)."""
+    HEALTH_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if HEALTH_PATH.exists():
+        try:
+            old = json.loads(HEALTH_PATH.read_text(encoding="utf-8"))
+            if isinstance(old, dict):
+                old_core = {key: value for key, value in old.items() if key != "updated"}
+                new_core = {key: value for key, value in health.items() if key != "updated"}
+                if old_core == new_core:
+                    if old.get("updated"):
+                        health["updated"] = old["updated"]
+                    return False
+        except (json.JSONDecodeError, OSError):
+            pass
+    tmp_path = HEALTH_PATH.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(health, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp_path.replace(HEALTH_PATH)
+    return True
+
+
+def print_health(health: dict) -> None:
+    print(f"Feed health: {health['status'].upper()} - {health['healthy']}/{health['total']} outlets healthy")
+    for entry in health["outlets"]:
+        if entry["healthy"]:
+            continue
+        reason = "; ".join(entry.get("issues") or [entry.get("status", "flagged")])
+        print(f"  {entry['status'].upper()} {entry['name']}: {reason}")
+
+
+def write_step_summary(health: dict) -> None:
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    lines = [
+        f"## Feed health: {health['status'].upper()} ({health['healthy']}/{health['total']} outlets healthy)",
+        "",
+        "| Outlet | Status | Items | New | Last new article | Issues |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for entry in health["outlets"]:
+        issues = "; ".join(entry.get("issues") or []).replace("|", "/")
+        lines.append(
+            f"| {entry.get('name', '')} | {entry.get('status', '')} | {entry.get('items', 0)} | "
+            f"{entry.get('new', 0)} | {entry.get('lastNewAt') or 'none'} | {issues} |"
+        )
+    try:
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n")
+    except OSError:
+        pass
+
+
+def check_health_cli() -> int:
+    """GitHub Actions entry point: annotate flagged outlets and fail on down feeds."""
+    try:
+        health = json.loads(HEALTH_PATH.read_text(encoding="utf-8"))
+        if not isinstance(health, dict) or not isinstance(health.get("outlets"), list):
+            raise ValueError("health file has an unexpected shape")
+    except Exception as exc:  # noqa: BLE001
+        print(f"::error title=Feed health::Could not read docs/data/health.json: {exc}")
+        return 1
+    for entry in health["outlets"]:
+        if entry.get("healthy"):
+            continue
+        reason = "; ".join(entry.get("issues") or [entry.get("status", "flagged")])
+        if entry.get("status") == "down":
+            print(f"::error title=Feed health: {entry.get('name')}::{reason}")
+        else:
+            print(f"::warning title=Feed health: {entry.get('name')}::{reason}")
+    print_health(health)
+    return 1 if health_should_fail(health) else 0
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
 def load_existing() -> dict:
     if not DATA_PATH.exists():
         return {"updated": None, "articles": [], "lastRun": None}
@@ -251,95 +1129,215 @@ def load_existing() -> dict:
     return {"updated": None, "articles": [], "lastRun": None}
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = set(sys.argv[1:] if argv is None else argv)
+    if "--check-health" in args:
+        return check_health_cli()
+
     feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
     feeds = feeds_doc.get("feeds", [])
     existing = load_existing()
     previous_articles = existing.get("articles", [])
-    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
+    run_dt = datetime.now(timezone.utc)
+    run_started = run_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    cutoff = run_dt - timedelta(days=MAX_AGE_DAYS)
     existing_articles = [a for a in previous_articles if is_recent(a.get("published"), cutoff)]
     pruned = len(previous_articles) - len(existing_articles)
-    sections_fixed = 0
-    for article in existing_articles:
-        if article.get("outlet") == "canberra-times":
-            new_section = section_from_url(article.get("link") or "")
-            if article.get("section") != new_section:
-                article["section"] = new_section
-                sections_fixed += 1
-    seen = {canonical_link(a.get("link")) for a in existing_articles if a.get("link")}
-    seen.discard(None)
 
-    run_started = now_utc()
+    page_cache: dict[str, str] = {}
+
+    def cached_page_section(url: str) -> str:
+        if url not in page_cache:
+            page_cache[url] = fetch_page_section(url)
+            time.sleep(0.1)
+        return page_cache[url]
+
+    before_values = {id(a): (a.get("section"), a.get("summary")) for a in existing_articles}
+    for article in existing_articles:
+        repair_article(article, cached_page_section)
+
+    by_link: dict[str, dict] = {}
+    for article in existing_articles:
+        key = canonical_link(article.get("link"))
+        if key:
+            by_link[key] = article
+    seen = set(by_link)
+
     added: list[dict] = []
-    per_feed = []
-    errors = []
+    per_feed: list[dict] = []
+    results: list[dict] = []
+    errors: list[dict] = []
 
     for feed in feeds:
         name = feed.get("name") or feed.get("outlet") or "unknown"
         feed_type = feed.get("type", "direct")
-        stats = {"outlet": feed.get("outlet"), "name": name, "type": feed_type, "items": 0, "new": 0}
+        outlet = feed.get("outlet")
+        result = {
+            "outlet": outlet,
+            "name": name,
+            "type": feed_type,
+            "primaryItems": 0,
+            "primaryError": None,
+            "usableItems": 0,
+            "fallbackUsed": False,
+            "fallbackItems": 0,
+            "fallbackError": None,
+            "new": 0,
+        }
+        raw_items: list[ET.Element] = []
         try:
             xml_bytes = fetch(feed["url"])
-            root = ET.fromstring(xml_bytes)
-            items = root.findall(".//item")
-            stats["items"] = len(items)
-            new_for_feed = 0
-            for item in items[:MAX_PER_FEED]:
-                article = make_article(item, feed, feed_type)
-                if not article:
-                    continue
-                if not is_recent(article.get("published"), cutoff):
-                    continue
-                link_key = canonical_link(article["link"])
-                if not link_key or link_key in seen:
-                    continue
-                seen.add(link_key)
-                article["firstSeen"] = run_started
-                added.append(article)
-                new_for_feed += 1
-            stats["new"] = new_for_feed
+            raw_items = parse_xml_items(xml_bytes)
+            result["primaryItems"] = len(raw_items)
+            if not raw_items:
+                result["primaryError"] = ZERO_ITEMS_ERROR
         except Exception as exc:  # noqa: BLE001 - keep other feeds running
-            stats["error"] = f"{type(exc).__name__}: {exc}"
-            errors.append({"outlet": feed.get("outlet"), "error": stats["error"]})
+            result["primaryError"] = f"{type(exc).__name__}: {exc}"
+            errors.append({"outlet": outlet, "error": result["primaryError"]})
+
+        primary_articles: list[dict] = []
+        for item in raw_items[:MAX_PER_FEED]:
+            article = make_article(item, feed, feed_type)
+            if article:
+                primary_articles.append(article)
+        result["usableItems"] = len(primary_articles)
+
+        need_fallback = bool(feed.get("fallbackUrl")) and (
+            result["primaryError"] is not None or len(primary_articles) < FALLBACK_MIN_ITEMS
+        )
+        fallback_articles: list[dict] = []
+        if need_fallback:
+            result["fallbackUsed"] = True
+            try:
+                fallback_articles, fallback_meta = collect_google_fallback(feed, cutoff)
+                result["fallbackItems"] = fallback_meta.get("resolved", 0)
+                result["usableItems"] += result["fallbackItems"]
+                if fallback_meta.get("error"):
+                    result["fallbackError"] = fallback_meta["error"]
+                    if not fallback_articles:
+                        errors.append({"outlet": outlet, "error": f"fallback: {fallback_meta['error']}"})
+            except Exception as exc:  # noqa: BLE001 - fallback is best effort
+                result["fallbackError"] = f"{type(exc).__name__}: {exc}"
+                errors.append({"outlet": outlet, "error": f"fallback: {result['fallbackError']}"})
+
+        new_for_feed = 0
+        for article in primary_articles + fallback_articles:
+            link_key = canonical_link(article.get("link"))
+            if not link_key:
+                continue
+            existing_article = by_link.get(link_key)
+            if existing_article is not None:
+                refresh_existing(existing_article, article)
+                continue
+            if not is_recent(article.get("published"), cutoff):
+                continue
+            if link_key in seen:
+                continue
+            seen.add(link_key)
+            if (
+                outlet in PAGE_SECTION_OUTLETS
+                and article.get("sectionSource") != "page"
+                and (article.get("sectionRaw") or "").lower() in ("", "news")
+            ):
+                page_raw = clean_text(cached_page_section(article["link"]))[:80]
+                if page_raw:
+                    article["section"] = canonical_section_hierarchical(page_raw) or "News"
+                    article["sectionRaw"] = page_raw
+                    article["sectionSource"] = "page"
+            article["firstSeen"] = run_started
+            added.append(article)
+            by_link[link_key] = article
+            new_for_feed += 1
+        result["new"] = new_for_feed
+        results.append(result)
+
+        stats = {
+            "outlet": outlet,
+            "name": name,
+            "type": feed_type,
+            "items": result["primaryItems"],
+            "new": new_for_feed,
+        }
+        if result["primaryError"]:
+            stats["error"] = result["primaryError"]
+        if result["fallbackUsed"]:
+            stats["fallback"] = {
+                "type": "google-news",
+                "items": result["fallbackItems"],
+                "error": result["fallbackError"],
+            }
         per_feed.append(stats)
-        print(f"{name}: {stats['items']} items, {stats['new']} new" + (f" ({stats['error']})" if stats.get("error") else ""))
+        line = f"{name}: {stats['items']} items, {stats['new']} new"
+        if result["fallbackUsed"]:
+            line += f" [backup: {result['fallbackItems']} items]"
+        if result["primaryError"]:
+            line += f" ({result['primaryError']})"
+        print(line)
         time.sleep(0.3)
 
-    data_changed = bool(added) or pruned > 0 or sections_fixed > 0 or not DATA_PATH.exists() or existing.get("updated") is None
-    if not data_changed:
-        print(f"No data changes: +0 new, {len(existing_articles)} total, {len({a.get('outlet') for a in existing_articles})} outlets (0 pruned)")
-        return 0
+    sections_fixed = sum(
+        1 for article in existing_articles
+        if (article.get("section") or "") != (before_values[id(article)][0] or "")
+    )
+    summaries_fixed = sum(
+        1 for article in existing_articles
+        if (article.get("summary") or "") != (before_values[id(article)][1] or "")
+    )
 
     articles = existing_articles + added
     articles.sort(key=lambda a: (a.get("published") or "", a.get("title") or ""), reverse=True)
-    now = now_utc()
-    outlet_counts: dict[str, int] = {}
-    for article in articles:
-        outlet = article.get("outlet", "unknown")
-        outlet_counts[outlet] = outlet_counts.get(outlet, 0) + 1
 
-    output = {
-        "updated": now,
-        "articles": articles,
-        "lastRun": {
-            "at": run_started,
-            "finished": now,
-            "new": len(added),
-            "pruned": pruned,
-            "sectionsFixed": sections_fixed,
-            "total": len(articles),
-            "outlets": len([c for c in outlet_counts.values() if c > 0]),
-            "perFeed": per_feed,
-            "errors": errors,
-        },
-        "outletCounts": outlet_counts,
-    }
-    DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = DATA_PATH.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp_path.replace(DATA_PATH)
+    health = build_health(articles, results, feeds, run_dt, run_started)
 
-    print(f"Done: +{len(added)} new, {pruned} pruned, {len(articles)} total, {output['lastRun']['outlets']} outlets")
+    data_changed = (
+        bool(added)
+        or pruned > 0
+        or sections_fixed > 0
+        or summaries_fixed > 0
+        or not DATA_PATH.exists()
+        or existing.get("updated") is None
+    )
+    if not data_changed:
+        print(
+            f"No data changes: +0 new, {len(existing_articles)} total, "
+            f"{len({a.get('outlet') for a in existing_articles})} outlets (0 pruned)"
+        )
+    else:
+        now = now_utc()
+        outlet_counts: dict[str, int] = {feed.get("outlet"): 0 for feed in feeds}
+        for article in articles:
+            outlet = article.get("outlet", "unknown")
+            outlet_counts[outlet] = outlet_counts.get(outlet, 0) + 1
+        output = {
+            "updated": now,
+            "articles": articles,
+            "lastRun": {
+                "at": run_started,
+                "finished": now,
+                "new": len(added),
+                "pruned": pruned,
+                "sectionsFixed": sections_fixed,
+                "summariesFixed": summaries_fixed,
+                "total": len(articles),
+                "outlets": len([count for count in outlet_counts.values() if count > 0]),
+                "perFeed": per_feed,
+                "errors": errors,
+            },
+            "outletCounts": outlet_counts,
+        }
+        DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = DATA_PATH.with_suffix(".json.tmp")
+        tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp_path.replace(DATA_PATH)
+        print(
+            f"Done: +{len(added)} new, {pruned} pruned, {sections_fixed} sections fixed, "
+            f"{summaries_fixed} summaries fixed, {len(articles)} total, "
+            f"{output['lastRun']['outlets']} outlets"
+        )
+
+    write_health(health)
+    print_health(health)
+    write_step_summary(health)
     if errors:
         print(f"Feed errors: {len(errors)}")
     return 0

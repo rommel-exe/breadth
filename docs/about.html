@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Breadth works | Breadth</title>
+  <meta name="description" content="How Breadth collects Australian headlines, updates them every 30 minutes, checks feed health, and gives each of the 12 outlets a research-based label.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <a class="brand" href="./">Breadth</a>
+        <p class="tagline">Australian news, side by side.</p>
+      </div>
+      <div class="header-side">
+        <nav class="header-nav" aria-label="Site links">
+          <a href="./">Latest</a>
+          <a href="about.html" aria-current="page">How it works</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="prose">
+      <p><a class="back-link" href="./">&larr; Back to today's headlines</a></p>
+      <h1>How Breadth works</h1>
+      <p class="lead">Breadth shows live headlines from 12 Australian news outlets side by side, so you can see what each outlet covers. Every headline opens the original story on the publisher's site. Breadth does not host articles and does not show full article text.</p>
+
+      <h2 id="sources">Where the headlines come from</h2>
+      <p>Breadth reads free, public feeds. It uses no paid APIs, no paid services and no accounts. The collector is written in Python with the standard library only, and the site is a static site on GitHub Pages.</p>
+
+      <h3>Direct public RSS feeds (6 outlets)</h3>
+      <ul><li><strong>Guardian Australia</strong> (theguardian.com)</li><li><strong>The Canberra Times</strong> (canberratimes.com.au)</li><li><strong>The Age</strong> (theage.com.au)</li><li><strong>The Sydney Morning Herald</strong> (smh.com.au)</li><li><strong>Australian Financial Review</strong> (afr.com)</li><li><strong>The West Australian</strong> (thewest.com.au)</li></ul>
+      <p>These outlets publish their own public RSS feeds. Breadth reads the headline, link, publication time, feed description and feed categories from each item.</p>
+
+      <h3>News Corp papers: Bing News with a free Google News backup (6 outlets)</h3>
+      <ul><li><strong>The Australian</strong> (theaustralian.com.au)</li><li><strong>Herald Sun</strong> (heraldsun.com.au)</li><li><strong>The Daily Telegraph</strong> (dailytelegraph.com.au)</li><li><strong>The Courier-Mail</strong> (couriermail.com.au)</li><li><strong>The Advertiser</strong> (adelaidenow.com.au)</li><li><strong>The Mercury</strong> (themercury.com.au)</li></ul>
+      <p>These six papers stopped publishing usable public RSS feeds: their old feed addresses return empty responses or block feed readers. Breadth first reads a public Bing News search feed for each paper's website.</p>
+      <p>Bing can miss stories or return 0 items. When the Bing feed fails or returns fewer than 5 usable items, Breadth also reads a public Google News search feed for that paper and follows each link to the publisher's own article. The backup adds stories only. Existing articles are kept when a feed fails, and a link is never removed because a feed had a bad run.</p>
+
+      <h3>What Breadth stores</h3>
+      <ul>
+        <li>Outlet name, headline and a link to the publisher's article.</li>
+        <li>Publication time and the first time Breadth saw the link.</li>
+        <li>One section from a small fixed set (see <a href="#sections">Sections</a>).</li>
+        <li>A short summary taken from the feed description. Summaries are cleaned, then cut at whole sentences up to 200 characters. If one sentence is longer than 200 characters, the cut is made at a word boundary and marked with an ellipsis.</li>
+      </ul>
+      <p>Articles older than 14 days are removed. Links are cleaned of tracking codes and duplicates are skipped. The feed is sorted newest first. For the six News Corp papers, some backup stories carry a short note in place of a summary because the Google News feed does not provide one.</p>
+
+      <h3>Update time</h3>
+      <p>A GitHub Actions workflow runs the collector every 30 minutes. The home page shows the last update time and how many of the 12 outlets are healthy. The same information is saved in a machine-readable file, <code>docs/data/health.json</code>.</p>
+      <p>An outlet is flagged in the health file and on the home page when its feed fails, when it returns 0 items, or when it has added no new articles for a full day (24 hours). A flagged outlet is shown, not hidden. If a feed fails, the workflow fails so the problem is visible in GitHub Actions.</p>
+
+      <h2 id="labels">How Breadth labels outlets</h2>
+      <p>Breadth uses the Breadth method, version 2.1, checked 25 December 2026. Labels describe outlets, not individual articles, and they are not a rating of quality or trustworthiness.</p>
+      <p>The method uses two evidence streams:</p>
+      <ol>
+        <li>The outlet's own federal election editorial position.</li>
+        <li>Recent peer-reviewed or university research on the outlet's news content.</li>
+      </ol>
+      <p>Audience lean is shown as context only. No evidence, no label. If the two streams conflict, the outlet is labelled Split instead of being placed on the scale.</p>
+      <div class="scale" aria-label="Breadth label scale">
+        <span>1 Left</span><span>2 Leans left</span><span>3 Centre</span><span>4 Leans right</span><span>5 Right</span><span>Split (streams conflict)</span>
+      </div>
+      <p>Each outlet below shows its label, confidence level, owner and a short note on why it has that label. All 12 outlets and their labels are fixed for the Stage 1 preview, and the same notes appear on the home page under "Outlets and labels".</p>
+
+      <div class="outlet-grid">
+        <article class="outlet-card" id="outlet-guardian-au">
+          <div class="outlet-card-head">
+            <h3>Guardian Australia</h3>
+            <span class="badge left">Leans left</span>
+          </div>
+          <p class="outlet-owner">Guardian · Guardian Media Group (Scott Trust) · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans left. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-canberra-times">
+          <div class="outlet-card-head">
+            <h3>The Canberra Times</h3>
+            <span class="badge left">Leans left</span>
+          </div>
+          <p class="outlet-owner">ACM · Australian Community Media (ACM) · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans left. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-the-age">
+          <div class="outlet-card-head">
+            <h3>The Age</h3>
+            <span class="badge left">Leans left</span>
+          </div>
+          <p class="outlet-owner">Nine · Nine Entertainment · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans left. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-smh">
+          <div class="outlet-card-head">
+            <h3>The Sydney Morning Herald</h3>
+            <span class="badge left">Leans left</span>
+          </div>
+          <p class="outlet-owner">Nine · Nine Entertainment · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans left. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-afr">
+          <div class="outlet-card-head">
+            <h3>Australian Financial Review</h3>
+            <span class="badge split">Split</span>
+          </div>
+          <p class="outlet-owner">Nine · Nine Entertainment · Confidence: None</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Split, no score and no confidence level. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. For this outlet the two streams conflict, so Breadth records Split instead of forcing a left or right label. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-the-australian">
+          <div class="outlet-card-head">
+            <h3>The Australian</h3>
+            <span class="badge right">Leans right</span>
+          </div>
+          <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-herald-sun">
+          <div class="outlet-card-head">
+            <h3>Herald Sun</h3>
+            <span class="badge right">Leans right</span>
+          </div>
+          <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-daily-telegraph">
+          <div class="outlet-card-head">
+            <h3>The Daily Telegraph</h3>
+            <span class="badge right">Leans right</span>
+          </div>
+          <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-courier-mail">
+          <div class="outlet-card-head">
+            <h3>The Courier-Mail</h3>
+            <span class="badge right">Leans right</span>
+          </div>
+          <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-advertiser">
+          <div class="outlet-card-head">
+            <h3>The Advertiser</h3>
+            <span class="badge right">Leans right</span>
+          </div>
+          <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-mercury">
+          <div class="outlet-card-head">
+            <h3>The Mercury</h3>
+            <span class="badge right">Leans right</span>
+          </div>
+          <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+        <article class="outlet-card" id="outlet-the-west-australian">
+          <div class="outlet-card-head">
+            <h3>The West Australian</h3>
+            <span class="badge right">Leans right</span>
+          </div>
+          <p class="outlet-owner">Seven West · Seven West Media · Confidence: Medium</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+        </article>
+      </div>
+
+      <h2 id="sections">Sections</h2>
+      <p>Each outlet uses its own section names, so Breadth maps every story into one small fixed set. This makes it easier to compare coverage across outlets. The set is: <strong>News, Politics, Business, World, Sport, Culture, Lifestyle, Tech, Health, Opinion</strong>.</p>
+      <ul>
+        <li><strong>News</strong>: local, state and national news, courts, crime, weather, education and environment.</li>
+        <li><strong>Politics</strong>: federal and state politics, elections and government.</li>
+        <li><strong>Business</strong>: companies, markets, economy, money, property and jobs.</li>
+        <li><strong>World</strong>: international news and overseas politics.</li>
+        <li><strong>Sport</strong>: all sport codes and sporting events.</li>
+        <li><strong>Culture</strong>: arts, film, music, books, television, entertainment and games.</li>
+        <li><strong>Lifestyle</strong>: life, travel, food, fashion, motoring, home and holidays.</li>
+        <li><strong>Tech</strong>: technology, science, AI, cyber and innovation.</li>
+        <li><strong>Health</strong>: health, medicine, mental health, fitness and wellbeing.</li>
+        <li><strong>Opinion</strong>: opinion, comment, analysis, editorials and columns.</li>
+      </ul>
+      <p>Sections are taken from the feed's own categories where they exist, from the article's web address, or, for The Canberra Times, from the section printed on the article page. When Breadth cannot tell, the story is placed in News.</p>
+
+      <h2 id="limits">What Breadth does not do</h2>
+      <ul>
+        <li>Breadth does not copy or host full articles. It stores headlines, links and short feed summaries.</li>
+        <li>Breadth does not get around paywalls or logins. Some linked stories may ask you to subscribe.</li>
+        <li>Breadth does not label individual articles or journalists.</li>
+        <li>Breadth does not claim that each outlet publishes the same number of stories. Feed sizes and coverage differ.</li>
+        <li>Breadth does not hide feed problems. Flagged outlets stay visible in the status note on the home page.</li>
+      </ul>
+
+      <h2 id="corrections">Corrections</h2>
+      <p>Breadth is a Stage 1 preview and is reviewed in rounds. If a label, a summary, a link or a section is wrong, open an issue on <a href="https://github.com/rommel-exe/breadth/issues">GitHub</a>.</p>
+
+      <p><a class="back-link" href="./">&larr; Back to today's headlines</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links"><a href="./">Latest headlines</a><a href="about.html#labels">Outlet labels</a><a href="about.html#sources">Sources and update time</a></p>
+      <p>Breadth is a Stage 1 preview. Headlines are collected from public feeds every 30 minutes. Click any headline to open the original story.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -5,6 +5,7 @@ const state = {
   label: "all",
   query: "",
   visible: 60,
+  health: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -30,18 +31,48 @@ function labelClass(label) {
 }
 
 function outletInfo(id) {
-  return state.outlets.get(id) || { name: id, label: "Unrated" };
+  return state.outlets.get(id) || { name: id, label: "Unrated", whyLabel: "" };
 }
 
 function renderStats(data) {
   const outletCount = new Set(state.articles.map((a) => a.outlet)).size;
+  const health = state.health;
+  const healthyValue =
+    health && typeof health.healthy === "number" && health.total ? `${health.healthy}/${health.total}` : "–";
   $("stats").innerHTML = `
     <div class="stat"><strong>${state.articles.length}</strong><span>Articles</span></div>
     <div class="stat"><strong>${outletCount}</strong><span>Outlets</span></div>
-    <div class="stat"><strong>30m</strong><span>Feed check</span></div>
+    <div class="stat"><strong>${healthyValue}</strong><span>Outlets healthy</span></div>
   `;
   const updated = data.updated ? formatTime(data.updated) : "not yet";
   $("headerMeta").textContent = `Last updated ${updated}`;
+  renderHealth(data);
+}
+
+function renderHealth(data) {
+  const note = $("feedStatus");
+  if (!note) return;
+  const updated = data.updated ? formatTime(data.updated) : "not yet";
+  const health = state.health;
+  if (!health || !Array.isArray(health.outlets) || !health.outlets.length) {
+    note.className = "status-note warn";
+    note.textContent = `Last updated ${updated} · Feed health status is unavailable.`;
+    return;
+  }
+  const flagged = health.outlets.filter((outlet) => !outlet.healthy);
+  const healthy = typeof health.healthy === "number" ? health.healthy : health.outlets.length - flagged.length;
+  const total = typeof health.total === "number" ? health.total : health.outlets.length;
+  let text = `Last updated ${updated} · ${healthy} of ${total} outlets healthy`;
+  if (flagged.length) {
+    const details = flagged
+      .slice(0, 3)
+      .map((outlet) => `${outlet.name}: ${(outlet.issues && outlet.issues[0]) || outlet.status}`);
+    text += ` · Flagged: ${details.join("; ")}${flagged.length > 3 ? `; +${flagged.length - 3} more` : ""}`;
+  } else {
+    text += " · every outlet returned items and added stories in the last 24 hours";
+  }
+  note.className = `status-note ${health.status === "fail" ? "fail" : flagged.length ? "warn" : "ok"}`;
+  note.textContent = text;
 }
 
 function renderChips() {
@@ -54,7 +85,7 @@ function renderChips() {
   const outletOrder = [...state.outlets.keys()];
   for (const id of outletOrder) {
     const info = outletInfo(id);
-    outletButtons.push(`<button class="chip ${state.outlet === id ? "active" : ""}" data-outlet="${id}">${info.name} <span class="count">${outletCounts.get(id) || 0}</span></button>`);
+    outletButtons.push(`<button class="chip ${state.outlet === id ? "active" : ""}" data-outlet="${escapeHtml(id)}">${escapeHtml(info.name)} <span class="count">${outletCounts.get(id) || 0}</span></button>`);
   }
   $("outletChips").innerHTML = outletButtons.join("");
 
@@ -71,7 +102,7 @@ function renderChips() {
   const labelButtons = [`<button class="chip ${state.label === "all" ? "active" : ""}" data-label="all">All labels</button>`];
   for (const label of labelOrder) {
     if (!labelCounts.has(label)) continue;
-    labelButtons.push(`<button class="chip ${state.label === label ? "active" : ""}" data-label="${label}">${label} <span class="count">${labelCounts.get(label)}</span></button>`);
+    labelButtons.push(`<button class="chip ${state.label === label ? "active" : ""}" data-label="${escapeHtml(label)}">${escapeHtml(label)} <span class="count">${labelCounts.get(label)}</span></button>`);
   }
   $("labelChips").innerHTML = labelButtons.join("");
 
@@ -123,7 +154,9 @@ function renderFeed() {
           <span class="badge ${labelClass(label)}">${escapeHtml(label)}</span>
           <span class="section">${escapeHtml(article.section || "News")}</span>
           <span class="time">${formatTime(article.published)}</span>
+          <button type="button" class="why-link" data-why="${escapeHtml(article.outlet)}" aria-expanded="false" aria-label="Why ${escapeHtml(info.name)} has the label ${escapeHtml(label)}">Why this label</button>
         </div>
+        <p class="why-note" hidden></p>
         <h2><a href="${escapeHtml(article.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a></h2>
         <p>${escapeHtml(article.summary || "")}</p>
       </article>
@@ -133,6 +166,23 @@ function renderFeed() {
     html += `<button class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button>`;
   }
   $("feed").innerHTML = html;
+  document.querySelectorAll(".why-link").forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".article");
+      const note = card ? card.querySelector(".why-note") : null;
+      if (!note) return;
+      if (!note.hidden) {
+        note.hidden = true;
+        note.textContent = "";
+        button.setAttribute("aria-expanded", "false");
+        return;
+      }
+      const info = outletInfo(button.dataset.why);
+      note.textContent = `Why ${info.name} has the label ${info.label || "Unrated"}: ${info.whyLabel || "No note is available yet."}`;
+      note.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    });
+  });
   const loadMore = $("loadMore");
   if (loadMore) {
     loadMore.addEventListener("click", () => {
@@ -140,6 +190,26 @@ function renderFeed() {
       renderFeed();
     });
   }
+}
+
+function renderOutletGuide() {
+  const wrap = $("outletGuide");
+  if (!wrap) return;
+  const cards = [];
+  for (const [id, info] of state.outlets) {
+    const label = info.label || "Unrated";
+    cards.push(`
+      <article class="outlet-card" id="outlet-${escapeHtml(id)}">
+        <div class="outlet-card-head">
+          <h3>${escapeHtml(info.name)}</h3>
+          <span class="badge ${labelClass(label)}">${escapeHtml(label)}</span>
+        </div>
+        <p class="outlet-owner">${escapeHtml(info.owner || info.group || "")}</p>
+        <p class="outlet-why"><strong>Why this label:</strong> ${escapeHtml(info.whyLabel || "No note is available yet.")}</p>
+      </article>
+    `);
+  }
+  wrap.innerHTML = cards.join("");
 }
 
 function escapeHtml(value) {
@@ -153,13 +223,23 @@ function escapeHtml(value) {
 
 async function init() {
   try {
-    const [articlesResponse, outletsResponse] = await Promise.all([
+    const [articlesResponse, outletsResponse, healthResponse] = await Promise.all([
       fetch("data/articles.json", { cache: "no-store" }),
       fetch("data/outlets.json", { cache: "no-store" }),
+      fetch("data/health.json", { cache: "no-store" }).catch(() => null),
     ]);
     if (!articlesResponse.ok) throw new Error(`article data HTTP ${articlesResponse.status}`);
     const data = await articlesResponse.json();
     const outletsData = outletsResponse.ok ? await outletsResponse.json() : { outlets: [] };
+    let healthData = null;
+    if (healthResponse && healthResponse.ok) {
+      try {
+        healthData = await healthResponse.json();
+      } catch (error) {
+        healthData = null;
+      }
+    }
+    state.health = healthData;
 
     for (const outlet of outletsData.outlets || []) {
       state.outlets.set(outlet.id, {
@@ -167,17 +247,20 @@ async function init() {
         label: outlet.label || outlet.expected?.label || "Unrated",
         group: outlet.group,
         owner: outlet.owner,
+        whyLabel: outlet.whyLabel || "",
+        confidence: outlet.confidence || "",
       });
     }
     for (const article of data.articles || []) {
       if (!state.outlets.has(article.outlet)) {
-        state.outlets.set(article.outlet, { name: article.outletName || article.outlet, label: "Unrated" });
+        state.outlets.set(article.outlet, { name: article.outletName || article.outlet, label: "Unrated", whyLabel: "" });
       }
     }
     state.articles = data.articles || [];
     renderStats(data);
     renderChips();
     renderFeed();
+    renderOutletGuide();
     $("search").addEventListener("input", (event) => {
       state.query = event.target.value;
       state.visible = 60;
@@ -186,6 +269,11 @@ async function init() {
   } catch (error) {
     $("feed").innerHTML = `<p class="empty">The feed data could not load yet. The first collector run will fill it in.</p>`;
     $("headerMeta").textContent = "Feed unavailable";
+    const note = $("feedStatus");
+    if (note) {
+      note.className = "status-note fail";
+      note.textContent = "Feed status unavailable: the article data could not load.";
+    }
   }
 }
 

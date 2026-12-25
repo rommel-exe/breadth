@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Breadth | Australian news, side by side</title>
-  <meta name="description" content="Breadth collects live headlines from Australian news outlets so you can see what each one covers.">
+  <meta name="description" content="Breadth collects live headlines from 12 Australian news outlets so you can see what each one covers.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,7 +14,16 @@
         <a class="brand" href="./">Breadth</a>
         <p class="tagline">Australian news, side by side.</p>
       </div>
-      <div class="header-meta" id="headerMeta">Loading feed...</div>
+      <div class="header-side">
+        <nav class="header-nav" aria-label="Site links">
+          <a href="./" aria-current="page">Latest</a>
+          <a href="about.html">How it works</a>
+        </nav>
+        <div class="header-meta" id="headerMeta">Loading feed...</div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="status-note" id="feedStatus" role="status" aria-live="polite">Checking feed status...</p>
     </div>
   </header>
 
@@ -22,7 +31,7 @@
     <section class="intro">
       <div>
         <h1>Today's headlines, across the country.</h1>
-        <p>Live headlines from 12 Australian outlets. Every article links to the publisher. Bias labels use the Breadth method.</p>
+        <p>Live headlines from 12 Australian outlets. Every article links to the publisher. Bias labels use the Breadth method. <a href="about.html">Read how Breadth works</a>.</p>
       </div>
       <div class="stats" id="stats" aria-label="Feed statistics"></div>
     </section>
@@ -41,6 +50,13 @@
       <p class="empty">Loading articles...</p>
     </section>
 
+    <section class="outlets-guide" id="outlets" aria-labelledby="outletsTitle">
+      <h2 id="outletsTitle">Outlets and labels: why each label</h2>
+      <p>Breadth gives each outlet one label from the Breadth method. Labels describe outlets, not single articles. Choose "Why this label" on any headline to jump to that outlet's note.</p>
+      <div class="outlet-grid" id="outletGuide"></div>
+      <p class="small-link"><a href="about.html">Read how Breadth works, where the headlines come from, and how often they update</a>.</p>
+    </section>
+
     <section class="method">
       <h2>How Breadth labels outlets</h2>
       <p>Breadth uses two evidence streams: the outlet's own federal election editorial and recent peer-reviewed or university research on news content. Audience lean is shown as context only. No evidence, no label. A conflict between streams becomes Split.</p>
@@ -50,6 +66,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <p class="footer-links"><a href="about.html">How Breadth works</a><a href="about.html#labels">Outlet labels</a><a href="about.html#sources">Sources and update time</a></p>
       <p>Breadth is a Stage 1 preview. Headlines are collected from public feeds every 30 minutes. Click any headline to open the original story.</p>
     </div>
   </footer>
