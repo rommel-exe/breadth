@@ -28,6 +28,8 @@ const MELBOURNE_OFFSET_FORMAT = new Intl.DateTimeFormat("en-AU", {
 });
 
 const STATUS_RANK = { down: 3, degraded: 2, stale: 1, ok: 0 };
+const FEED_CAP = 480;
+const MIN_PER_OUTLET = 15;
 
 function melbourneZoneLabel(date) {
   let offset = "";
@@ -68,11 +70,26 @@ function outletInfo(id) {
   return state.outlets.get(id) || { name: id, label: "Unrated", whyLabel: "" };
 }
 
+function healthSummary(health) {
+  if (!health || !Array.isArray(health.outlets) || !health.outlets.length) return null;
+  const outlets = health.outlets;
+  const flagged = outlets.filter((outlet) => outlet.status !== "ok");
+  const noNewCount = outlets.filter((outlet) => outlet.noNew24h).length;
+  const rejected = Number(health.rejected || 0) || outlets.reduce((sum, outlet) => sum + (Number(outlet.rejected) || 0), 0);
+  return {
+    outlets,
+    flagged,
+    total: outlets.length,
+    returnedStories: outlets.length - flagged.length,
+    noNewCount,
+    rejected,
+  };
+}
+
 function renderStats(data) {
   const outletCount = new Set(state.articles.map((a) => a.outlet)).size;
-  const health = state.health;
-  const healthyValue =
-    health && typeof health.healthy === "number" && health.total ? `${health.healthy}/${health.total}` : "–";
+  const summary = healthSummary(state.health);
+  const healthyValue = summary ? `${summary.returnedStories}/${summary.total}` : "–";
   $("stats").innerHTML = `
     <div class="stat"><strong>${state.articles.length}</strong><span>Articles</span></div>
     <div class="stat"><strong>${outletCount}</strong><span>Outlets</span></div>
@@ -93,26 +110,25 @@ function renderHealth(data) {
   const note = $("feedStatus");
   if (!note) return;
   const updated = data.updated ? formatTime(data.updated) : "not yet";
-  const health = state.health;
-  if (!health || !Array.isArray(health.outlets) || !health.outlets.length) {
+  const summary = healthSummary(state.health);
+  if (!summary) {
     note.className = "status-note warn";
     note.textContent = `Last updated ${updated} · Feed status: unavailable · health data could not be loaded`;
     return;
   }
-  const outlets = health.outlets;
-  const flagged = outlets.filter((outlet) => outlet.status !== "ok");
-  const returnedStories = outlets.length - flagged.length;
-  const total = outlets.length;
-  const noNewCount = outlets.filter((outlet) => outlet.noNew24h).length;
+  const { outlets, flagged, returnedStories, total, noNewCount, rejected } = summary;
   // Worst status decides the overall state: any down is FAIL, anything else
-  // flagged (including an outlet with no new stories in 24h) is WARN. Stale
-  // stays flagged, so it is not counted as an outlet that returned stories.
-  // Two separate numbers keep the wording honest: outlets that returned
-  // stories, and outlets with no new stories in 24h.
-  const overall = outlets.some((outlet) => outlet.status === "down") ? "fail" : flagged.length ? "warn" : "ok";
+  // flagged (including an outlet with no new stories in 24h) or rejected
+  // articles is WARN. Stale stays flagged, so it is not counted as an outlet
+  // that returned stories. The stats card uses the same summary helper, so
+  // the card label and this note cannot give different numbers.
+  const overall = outlets.some((outlet) => outlet.status === "down") ? "fail" : flagged.length || rejected ? "warn" : "ok";
   const overallWord = { fail: "FAIL", warn: "WARN", ok: "OK" }[overall];
   const noNewText = `${noNewCount} outlet${noNewCount === 1 ? "" : "s"} with no new stories in 24h`;
-  let text = `Last updated ${updated} · Feed status: ${overallWord} · ${returnedStories} of ${total} outlets returned stories · ${noNewText}`;
+  const rejectedText = rejected
+    ? ` · ${rejected} article${rejected === 1 ? "" : "s"} rejected by data checks`
+    : "";
+  let text = `Last updated ${updated} · Feed status: ${overallWord} · ${returnedStories} of ${total} outlets returned stories · ${noNewText}${rejectedText}`;
   if (flagged.length) {
     const sorted = [...flagged].sort((a, b) => statusRank(b.status) - statusRank(a.status));
     const details = sorted
@@ -185,8 +201,28 @@ function filteredArticles() {
   });
 }
 
+function cappedStories(list) {
+  if (list.length <= FEED_CAP) return list.slice();
+  // Keep each outlet's newest stories before the global trim so a large
+  // outlet cannot fill the whole feed. The kept stories stay newest first.
+  const keep = new Set();
+  const perOutlet = new Map();
+  for (let index = 0; index < list.length; index += 1) {
+    const outlet = list[index].outlet;
+    const count = perOutlet.get(outlet) || 0;
+    if (count < MIN_PER_OUTLET) {
+      keep.add(index);
+      perOutlet.set(outlet, count + 1);
+    }
+  }
+  for (let index = 0; index < list.length && keep.size < FEED_CAP; index += 1) {
+    keep.add(index);
+  }
+  return list.filter((_, index) => keep.has(index));
+}
+
 function renderFeed() {
-  const list = filteredArticles();
+  const list = cappedStories(filteredArticles());
   $("resultCount").textContent = `${list.length} shown`;
   if (!list.length) {
     $("feed").innerHTML = `<p class="empty">No articles match these filters.</p>`;

@@ -37,6 +37,7 @@ BROWSER_USER_AGENT = (
 FETCH_TIMEOUT = 25
 MAX_PER_FEED = 150
 MAX_AGE_DAYS = 14
+MAX_REJECT_RATIO = 0.20
 SUMMARY_LIMIT = 200
 TITLE_LIMIT = 300
 STALE_AFTER_HOURS = 24
@@ -1362,6 +1363,8 @@ def build_health(
     feeds: list[dict],
     now_dt: datetime,
     run_started: str,
+    rejected_by_outlet: dict[str, int] | None = None,
+    rejected_total: int | None = None,
 ) -> dict:
     """Build the machine-readable feed health report."""
     entries: list[dict] = []
@@ -1437,6 +1440,7 @@ def build_health(
             "name": name,
             "status": status,
             "healthy": status == "ok",
+            "rejected": int((rejected_by_outlet or {}).get(outlet, 0)),
             "issues": issues,
             "primary": feed.get("type", "direct"),
             "fallback": "google-news" if feed.get("fallbackUrl") else None,
@@ -1449,9 +1453,10 @@ def build_health(
         })
 
     healthy = sum(1 for entry in entries if entry["healthy"])
+    rejected_count = sum(entry["rejected"] for entry in entries) if rejected_total is None else int(rejected_total)
     if any(entry["status"] == "down" for entry in entries):
         overall = "fail"
-    elif healthy < len(entries):
+    elif healthy < len(entries) or rejected_count > 0:
         overall = "warn"
     else:
         overall = "ok"
@@ -1460,6 +1465,7 @@ def build_health(
         "healthy": healthy,
         "total": len(entries),
         "flagged": len(entries) - healthy,
+        "rejected": rejected_count,
         "outlets": entries,
     }
 
@@ -1511,13 +1517,23 @@ def no_new_phrase(count: int) -> str:
     return f"{count} outlet{'s' if count != 1 else ''} with no new stories in 24h"
 
 
+def rejected_phrase(count: int) -> str:
+    return f"{count} article{'s' if count != 1 else ''} rejected by data checks"
+
+
 def print_health(health: dict) -> None:
     no_new_count = sum(1 for entry in health.get("outlets", []) if entry.get("noNew24h"))
-    print(
+    rejected_count = int(health.get("rejected") or 0)
+    line = (
         f"Feed health: {health['status'].upper()} - {health['healthy']}/{health['total']} outlets returned stories, "
         f"{no_new_phrase(no_new_count)}"
     )
+    if rejected_count:
+        line += f", {rejected_phrase(rejected_count)}"
+    print(line)
     for entry in health["outlets"]:
+        if entry.get("rejected"):
+            print(f"  REJECTED {entry['name']}: {entry['rejected']} article(s) rejected by data checks")
         if entry["healthy"]:
             continue
         reason = "; ".join(entry.get("issues") or [entry.get("status", "flagged")])
@@ -1529,19 +1545,29 @@ def write_step_summary(health: dict) -> None:
     if not path:
         return
     no_new = [str(entry.get("name", entry.get("outlet", ""))) for entry in health["outlets"] if entry.get("noNew24h")]
+    rejected_count = int(health.get("rejected") or 0)
+    heading = (
+        f"## Feed health: {health['status'].upper()} ({health['healthy']}/{health['total']} outlets returned stories, "
+        f"{no_new_phrase(len(no_new))}"
+    )
+    if rejected_count:
+        heading += f", {rejected_phrase(rejected_count)}"
+    heading += ")"
     lines = [
-        f"## Feed health: {health['status'].upper()} ({health['healthy']}/{health['total']} outlets returned stories, {no_new_phrase(len(no_new))})",
+        heading,
         "",
         f"**Outlets with no new stories in 24h:** {', '.join(no_new) if no_new else 'none'}",
+        f"**Rejected by data checks:** {rejected_count}",
         "",
-        "| Outlet | Status | No new 24h | Items | New | Last new article | Issues |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for entry in health["outlets"]:
         issues = "; ".join(entry.get("issues") or []).replace("|", "/")
         lines.append(
             f"| {entry.get('name', '')} | {entry.get('status', '')} | {'yes' if entry.get('noNew24h') else 'no'} | "
-            f"{entry.get('items', 0)} | {entry.get('new', 0)} | {entry.get('lastNewAt') or 'none'} | {issues} |"
+            f"{entry.get('rejected', 0)} | {entry.get('items', 0)} | {entry.get('new', 0)} | "
+            f"{entry.get('lastNewAt') or 'none'} | {issues} |"
         )
     try:
         with open(path, "a", encoding="utf-8") as handle:
@@ -1653,6 +1679,7 @@ def validate_articles(articles: list[dict], feeds: list[dict]) -> list[dict]:
     for index, article in enumerate(articles or []):
         if not isinstance(article, dict):
             failures.append({
+                "index": index,
                 "id": f"index-{index}",
                 "outlet": "",
                 "issues": ["missing fields: article is not an object"],
@@ -1693,6 +1720,7 @@ def validate_articles(articles: list[dict], feeds: list[dict]) -> list[dict]:
                 issues.append(f"URL outside outlet domain: {link[:80]}")
         if issues:
             failures.append({
+                "index": index,
                 "id": article_identifier(article, index),
                 "outlet": outlet if isinstance(outlet, str) else "",
                 "issues": issues,
@@ -1704,6 +1732,48 @@ def report_validation_failures(failures: list[dict]) -> None:
     print(f"Data validation failed: {len(failures)} article(s). Old data kept; nothing saved.")
     for failure in failures:
         print(f"  FAIL id={failure['id']} [{failure['outlet']}] " + "; ".join(failure["issues"]))
+
+
+def report_rejected_articles(failures: list[dict]) -> None:
+    print(f"Data checks rejected {len(failures)} article(s). Bad articles dropped; good articles kept.")
+    for failure in failures:
+        print(f"  REJECT id={failure['id']} [{failure['outlet']}] " + "; ".join(failure["issues"]))
+
+
+def apply_data_checks(articles: list[dict], feeds: list[dict]) -> dict:
+    """Split articles into good and rejected, and decide if the run must stop.
+
+    One bad article is dropped and logged. The run fails only when more than
+    20% of all candidate articles fail the checks, or when every outlet has
+    no good articles left.
+    """
+    candidates = list(articles or [])
+    failures = validate_articles(candidates, feeds)
+    failed_indexes = {failure["index"] for failure in failures if isinstance(failure.get("index"), int)}
+    good = [article for index, article in enumerate(candidates) if index not in failed_indexes]
+    total = len(candidates)
+    rejected_count = len(failures)
+    ratio = (rejected_count / total) if total else 0.0
+    rejected_by_outlet: dict[str, int] = {}
+    for failure in failures:
+        outlet = failure.get("outlet") or "unknown"
+        rejected_by_outlet[outlet] = rejected_by_outlet.get(outlet, 0) + 1
+    outlet_ids = [feed.get("outlet") for feed in (feeds or []) if feed.get("outlet")]
+    good_outlets = {
+        article.get("outlet") for article in good if isinstance(article, dict) and article.get("outlet")
+    }
+    every_outlet_failed = bool(outlet_ids) and all(outlet not in good_outlets for outlet in outlet_ids)
+    should_fail = rejected_count > 0 and (ratio > MAX_REJECT_RATIO or every_outlet_failed)
+    return {
+        "good": good,
+        "failures": failures,
+        "rejected": rejected_count,
+        "total": total,
+        "ratio": ratio,
+        "rejected_by_outlet": rejected_by_outlet,
+        "every_outlet_failed": every_outlet_failed,
+        "should_fail": should_fail,
+    }
 
 
 def write_articles_output(output: dict, feeds: list[dict], path: Path | None = None) -> bool:
@@ -1882,17 +1952,34 @@ def main(argv: list[str] | None = None) -> int:
     articles = existing_articles + added
     articles.sort(key=lambda a: (a.get("published") or "", a.get("title") or ""), reverse=True)
 
-    health = build_health(articles, results, feeds, run_dt, run_started)
-
-    # Data checks run before anything is saved. If a saved or new article is
-    # broken, print its id and stop: the old files stay on disk unchanged.
-    validation_failures = validate_articles(articles, feeds)
-    if validation_failures:
-        report_validation_failures(validation_failures)
+    # Data checks run before anything is saved. Bad articles are dropped and
+    # logged by id. Good articles are kept. The run fails only when more than
+    # 20% of all candidate articles are bad, or when every outlet loses every
+    # article; then the old files stay on disk unchanged.
+    data_check = apply_data_checks(articles, feeds)
+    rejected_total = data_check["rejected"]
+    if rejected_total:
+        report_rejected_articles(data_check["failures"])
+    if data_check["should_fail"]:
+        print(
+            f"Data validation failed: {rejected_total} of {data_check['total']} article(s) rejected "
+            f"({data_check['ratio']:.0%}); more than 20% failed or every outlet failed. "
+            "Old data kept; nothing saved."
+        )
         return 1
+    articles = data_check["good"]
+    good_ids = {id(article) for article in articles}
+    added_saved = sum(1 for article in added if id(article) in good_ids)
+    existing_rejected = sum(1 for article in existing_articles if id(article) not in good_ids)
+
+    health = build_health(
+        articles, results, feeds, run_dt, run_started,
+        rejected_by_outlet=data_check["rejected_by_outlet"], rejected_total=rejected_total,
+    )
 
     data_changed = (
-        bool(added)
+        added_saved > 0
+        or existing_rejected > 0
         or pruned > 0
         or sections_fixed > 0
         or summaries_fixed > 0
@@ -1901,9 +1988,10 @@ def main(argv: list[str] | None = None) -> int:
         or existing.get("updated") is None
     )
     if not data_changed:
+        suffix = f", {rejected_total} rejected" if rejected_total else ""
         print(
-            f"No data changes: +0 new, {len(existing_articles)} total, "
-            f"{len({a.get('outlet') for a in existing_articles})} outlets (0 pruned)"
+            f"No data changes: +0 new, {len(articles)} total, "
+            f"{len({a.get('outlet') for a in articles})} outlets (0 pruned){suffix}"
         )
     else:
         now = now_utc()
@@ -1917,7 +2005,8 @@ def main(argv: list[str] | None = None) -> int:
             "lastRun": {
                 "at": run_started,
                 "finished": now,
-                "new": len(added),
+                "new": added_saved,
+                "rejected": rejected_total,
                 "pruned": pruned,
                 "sectionsFixed": sections_fixed,
                 "summariesFixed": summaries_fixed,
@@ -1932,11 +2021,10 @@ def main(argv: list[str] | None = None) -> int:
         if not write_articles_output(output, feeds):
             return 1
         print(
-            f"Done: +{len(added)} new, {pruned} pruned, {sections_fixed} sections fixed, "
-            f"{summaries_fixed} summaries fixed, {len(articles)} total, "
+            f"Done: +{added_saved} new, {pruned} pruned, {sections_fixed} sections fixed, "
+            f"{summaries_fixed} summaries fixed, {rejected_total} rejected, {len(articles)} total, "
             f"{output['lastRun']['outlets']} outlets"
         )
-
     write_health(health)
     print_health(health)
     write_step_summary(health)

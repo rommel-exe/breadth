@@ -12,6 +12,7 @@ jobs:
   link-check:
     name: Live link check
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -20,6 +21,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Check internal site links
+        run: python tests/internal_link_check.py
 
       - name: Check a live sample of article links
         run: python tests/link_check.py --sample 60

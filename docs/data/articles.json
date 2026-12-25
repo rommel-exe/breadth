@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-25T04:14:40Z",
+  "updated": "2026-12-25T04:45:29Z",
   "articles": [
+    {
+      "outlet": "the-west-australian",
+      "outletName": "The West Australian",
+      "title": "Boxing Day sales forecast to hit $1.64 billion as retailers urge shoppers out, retailers call for shoppers to ‘turn out in droves’",
+      "link": "https://thewest.com.au/lifestyle/boxing-day-sales-forecast-to-hit-164-billion-as-retailers-urge-shoppers-out-retailers-call-for-shoppers-to-turn-out-in-droves-c-23340645",
+      "published": "2026-12-25T04:26:51Z",
+      "section": "Lifestyle",
+      "sectionRaw": "lifestyle",
+      "sectionSource": "url",
+      "summary": "Australians have endured a brutal year of cost-of-living pain, but retailers are now forecasting a record-breaking Boxing Day spending surge that tells a surprising story.",
+      "summarySource": "feed",
+      "source": "direct",
+      "firstSeen": "2026-12-25T04:35:27Z"
+    },
     {
       "outlet": "the-age",
       "outletName": "The Age",
@@ -750,7 +764,7 @@
       "link": "https://www.theguardian.com/australia-news/2026/dec/25/christmas-day-warnings-issued-to-avoid-dangerous-surf-on-nsw-beaches-amid-windy-wet-weather",
       "published": "2026-12-25T00:36:33Z",
       "section": "News",
-      "summary": "Unseasonal conditions dampen festivities in Australia’s south-east but WA is hot and dry with potential for extreme fire danger Get our breaking news email, free app or daily news podcast Australians…",
+      "summary": "Unseasonal conditions dampen festivities in Australia’s south-east but WA is hot and dry with potential for extreme fire danger Get our breaking news email, free app or daily news podcast Millions of…",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
       "sectionRaw": "Australia weather",
@@ -848,7 +862,7 @@
       "link": "https://thewest.com.au/lifestyle/damaging-winds-and-flood-alerts-hit-nsw-coast-during-wild-christmas-storm-c-23340356",
       "published": "2026-12-25T00:14:36Z",
       "section": "Lifestyle",
-      "summary": "Australians have woken to a wild and woolly Christmas Day, as one state battles flooded roads, and another stays on cyclone watch.",
+      "summary": "Wild footage has emerged of the moment a group of people were lashed by massive waves at a popular NSW beach as the state battles a cold, wet Christmas Day.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
       "sectionRaw": "lifestyle",
@@ -1276,6 +1290,90 @@
       "summarySource": "feed"
     },
     {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "UBS tips rebound for copper, gold and silver after steep price rout",
+      "link": "https://www.theaustralian.com.au/business/markets/ubs-tips-rebound-for-copper-gold-and-silver-after-steep-price-rout/news-story/f17973620cfd0070181f63d62165033f",
+      "published": "2026-12-24T20:30:00Z",
+      "section": "Business",
+      "sectionRaw": "business",
+      "sectionSource": "url",
+      "summary": "It has been a tough year for metals traders, or at least anyone who stuck with the long-term trends amid interest rate hikes, strength in the US dollar and doubts about the AI trade.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:41:22Z"
+    },
+    {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Australian church leaders warn against AI threats and urge human connection at Christmas",
+      "link": "https://www.theaustralian.com.au/nation/australian-church-leaders-warn-against-ai-threats-and-urge-human-connection-at-christmas/news-story/cbcad77369785473ccd5dfe756e1967b",
+      "published": "2026-12-24T20:30:00Z",
+      "section": "News",
+      "sectionRaw": "nation",
+      "sectionSource": "url",
+      "summary": "Australia’s religious leaders have called in their Christmas messages for greater human connection and curiosity following a slew of cyber attacks driven by advances in artificial intelligence.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:41:22Z"
+    },
+    {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "‘Two museums in one’: digital voices keep Holocaust education alive",
+      "link": "https://www.theaustralian.com.au/nation/two-museums-in-one-digital-voices-keep-holocaust-education-alive/news-story/789241fd024389869f8b548d788ae344",
+      "published": "2026-12-24T20:27:00Z",
+      "section": "News",
+      "sectionRaw": "nation",
+      "sectionSource": "url",
+      "summary": "For three decades, schoolchildren who visited the Sydney Jewish Museum heard directly from Holocaust survivors who guided them through exhibits.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:41:22Z"
+    },
+    {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Anti-tax campaign targets NSW marginal seats to ramp up pressure on Anthony Albanese",
+      "link": "https://www.theaustralian.com.au/nation/antitax-campaign-targets-nsw-marginal-seats-to-ramp-up-pressure-on-anthony-albanese/news-story/bdf8d23ddaa572b79d43ad8346824a9e",
+      "published": "2026-12-24T20:23:00Z",
+      "section": "News",
+      "sectionRaw": "nation",
+      "sectionSource": "url",
+      "summary": "Investment fund manager Geoff Wilson’s anti-tax campaign will target marginal Labor seats in the upcoming NSW and federal elections as part of a growing business-led movement to challenge the…",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:35:27Z"
+    },
+    {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Israeli police disperse anti-government protest in Jerusalem",
+      "link": "https://www.theaustralian.com.au/news/israeli-police-disperse-antigovernment-protest-in-jerusalem/video/53d72cd711338200c6f442f3d20d3c02",
+      "published": "2026-12-24T20:19:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "Israeli police used a water cannon and mounted officers to disperse anti-government protesters blocking roads in Jerusalem on Thursday (December 24), as demonstrations against Prime Minister Gadi...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:45:21Z"
+    },
+    {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Antisemitism inquiry petition creator Marnie Perlstein apologises to 94,000 signatories over final report",
+      "link": "https://www.theaustralian.com.au/nation/antisemitism-inquiry-petition-creator-marnie-perlstein-apologises-to-94000-signatories-over-final-report/news-story/a8d695ff15a42a2bc4ad0726e9124d18",
+      "published": "2026-12-24T20:17:00Z",
+      "section": "News",
+      "sectionRaw": "nation",
+      "sectionSource": "url",
+      "summary": "The architect of a petition that played a pivotal role in convincing Labor to hold the antisemitism royal commission has issued an apology to its signatories amid the release of the inquiry’s final...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:35:27Z"
+    },
+    {
       "outlet": "the-west-australian",
       "outletName": "The West Australian",
       "title": "Trump to sign China AI chip bill despite misgivings",
@@ -1340,7 +1438,7 @@
       "section": "Health",
       "sectionRaw": "health",
       "sectionSource": "url",
-      "summary": "Thousands of elderly patients were stuck in public hospitals over Christmas because there were not enough aged care beds, which has devastated family members who feel there is a “lack of dignity”…",
+      "summary": "Thousands of elderly patients were stuck in public hospitals over Christmas because there were not enough aged-care beds, which has devastated family members who feel there is a “lack of dignity”…",
       "summarySource": "feed",
       "source": "bing",
       "firstSeen": "2026-12-25T03:52:25Z"
@@ -1976,6 +2074,20 @@
       "summarySource": "feed"
     },
     {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "12 Clint Eastwood movies that shaped America and his icon status",
+      "link": "https://www.theaustralian.com.au/culture/film/12-clint-eastwood-movies-that-shaped-america-and-his-icon-status/news-story/fef45f11e69e1f05198a4df56937400d",
+      "published": "2026-12-24T17:17:00Z",
+      "section": "Culture",
+      "sectionRaw": "culture",
+      "sectionSource": "url",
+      "summary": "Clint Eastwood’s career, as an actor and director, became a reflection of American culture. The cinematic icon both defined and responded to a changing nation from the 1950s into the 2020s.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:41:22Z"
+    },
+    {
       "outlet": "herald-sun",
       "outletName": "Herald Sun",
       "title": "West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls",
@@ -2142,6 +2254,20 @@
       "sectionRaw": "lifestyle",
       "sectionSource": "url",
       "summarySource": "feed"
+    },
+    {
+      "outlet": "advertiser",
+      "outletName": "The Advertiser",
+      "title": "West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls",
+      "link": "https://www.adelaidenow.com.au/news/victoria/west-gate-bridge-closures-trigger-90minute-delays-as-holiday-drivers-face-11-tolls/news-story/36e06fc6c087fa907316bda317e371b0",
+      "published": "2026-12-24T16:29:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "Drivers face 90 minute delays or be forced to pay more than $10 to dodge closures on the West Gate Bridge as road works kick off on Boxing Day and run into the New Year.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T04:35:27Z"
     },
     {
       "outlet": "advertiser",
@@ -6779,14 +6905,15 @@
     }
   ],
   "lastRun": {
-    "at": "2026-12-25T04:14:33Z",
-    "finished": "2026-12-25T04:14:40Z",
-    "new": 9,
+    "at": "2026-12-25T04:45:21Z",
+    "finished": "2026-12-25T04:45:29Z",
+    "new": 1,
+    "rejected": 0,
     "pruned": 0,
     "sectionsFixed": 0,
-    "summariesFixed": 1,
-    "repaired": 21,
-    "total": 484,
+    "summariesFixed": 0,
+    "repaired": 0,
+    "total": 493,
     "outlets": 12,
     "perFeed": [
       {
@@ -6808,14 +6935,14 @@
         "name": "The Age",
         "type": "direct",
         "items": 20,
-        "new": 1
+        "new": 0
       },
       {
         "outlet": "smh",
         "name": "The Sydney Morning Herald",
         "type": "direct",
         "items": 20,
-        "new": 1
+        "new": 0
       },
       {
         "outlet": "afr",
@@ -6843,28 +6970,28 @@
         "name": "Herald Sun",
         "type": "bing",
         "items": 14,
-        "new": 3
+        "new": 0
       },
       {
         "outlet": "daily-telegraph",
         "name": "The Daily Telegraph",
         "type": "bing",
         "items": 14,
-        "new": 1
+        "new": 0
       },
       {
         "outlet": "courier-mail",
         "name": "The Courier-Mail",
         "type": "bing",
         "items": 14,
-        "new": 1
+        "new": 0
       },
       {
         "outlet": "advertiser",
         "name": "The Advertiser",
         "type": "bing",
         "items": 14,
-        "new": 1
+        "new": 0
       },
       {
         "outlet": "mercury",
@@ -6882,12 +7009,12 @@
     "the-age": 36,
     "smh": 36,
     "afr": 21,
-    "the-west-australian": 111,
-    "the-australian": 32,
+    "the-west-australian": 112,
+    "the-australian": 39,
     "herald-sun": 25,
     "daily-telegraph": 18,
     "courier-mail": 19,
-    "advertiser": 20,
+    "advertiser": 21,
     "mercury": 22
   }
 }

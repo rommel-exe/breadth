@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -230,6 +231,59 @@ def summary_text(counts: dict[str, int], total: int, strict: bool = False) -> tu
     return details, pass_line
 
 
+def step_summary_text(
+    counts: dict[str, int],
+    total: int,
+    *,
+    strict: bool = False,
+    elapsed: float = 0.0,
+    outlets_checked: int = 0,
+    unchecked_hosts: dict[str, int] | None = None,
+    details: str = "",
+    outcome_line: str = "",
+) -> str:
+    """Build the GitHub Actions step summary. Unchecked links are never passed."""
+    unchecked = counts.get("unchecked", 0)
+    checked = total - unchecked
+    status = "FAIL" if outcome_line.startswith("FAIL") else "PASS"
+    if strict:
+        unchecked_note = "site blocks automated checks; strict: counts as failures"
+    else:
+        unchecked_note = "site blocks automated checks; not checked; warning, not a failure"
+    lines = [
+        f"## Link check: {status}",
+        "",
+        f"Links: {total} unique across {outlets_checked} outlets in {elapsed:.1f}s "
+        f"({checked} checked, {unchecked} unchecked)",
+        details,
+        "",
+        f"**Unchecked: {unchecked}** ({unchecked_note})",
+    ]
+    if unchecked_hosts:
+        shown_hosts = sorted(unchecked_hosts.items())
+        host_text = ", ".join(f"{host} ({count})" for host, count in shown_hosts[:10])
+        if len(shown_hosts) > 10:
+            host_text += f", +{len(shown_hosts) - 10} more hosts"
+        lines.append(f"Unchecked hosts (site blocks automated checks): {host_text}")
+    if outcome_line:
+        lines.append("")
+        lines.append(outcome_line)
+    return "\n".join(lines)
+
+
+def write_step_summary(text: str, path: str | None = None) -> bool:
+    """Append text to the GitHub Actions step summary file when one is set."""
+    target = path if path is not None else os.environ.get("GITHUB_STEP_SUMMARY")
+    if not target:
+        return False
+    try:
+        with open(target, "a", encoding="utf-8") as handle:
+            handle.write(text.rstrip() + "\n")
+        return True
+    except OSError:
+        return False
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check Breadth article links.")
     parser.add_argument("--sample", type=int, default=60, help="check an even sample of N articles (default 60)")
@@ -284,6 +338,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {result['status'].upper()} [{result['outlet']}] {result['url']} -> {result['http']} {result['note']}")
     if len(failures) > 25:
         print(f"  ... and {len(failures) - 25} more failures (use --json for the full report)")
+    if failures:
+        kind = "broken, errored or unchecked" if args.strict else "broken or errored"
+        outcome_line = f"FAIL: {len(failures)} link(s) failed ({kind})"
+    else:
+        outcome_line = pass_line
+    summary = step_summary_text(
+        counts, len(results), strict=args.strict, elapsed=elapsed, outlets_checked=outlets_checked,
+        unchecked_hosts=unchecked_hosts, details=details, outcome_line=outcome_line,
+    )
+    write_step_summary(summary)
 
     if args.json_path:
         report = {
@@ -299,11 +363,7 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.json_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Report written to {args.json_path}")
 
-    if failures:
-        kind = "broken, errored or unchecked" if args.strict else "broken or errored"
-        print(f"FAIL: {len(failures)} link(s) failed ({kind})")
-        return exit_code(results, strict=args.strict)
-    print(pass_line)
+    print(outcome_line)
     return exit_code(results, strict=args.strict)
 
 

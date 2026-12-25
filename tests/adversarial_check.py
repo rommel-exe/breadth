@@ -21,6 +21,8 @@ import socket
 import subprocess
 import sys
 import tempfile
+import textwrap
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -134,7 +136,7 @@ const els = {};
 function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', addEventListener() {}, style: {} }); }
 const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;globalThis.__api = { formatTime, renderHealth, state, statusRank, escapeHtml, safeHttpsUrl, filteredArticles, renderFeed, outletReason };', ctx);
+vm.runInContext(src + '\n;globalThis.__api = { formatTime, renderHealth, renderStats, healthSummary, cappedStories, state, statusRank, escapeHtml, safeHttpsUrl, filteredArticles, renderFeed, outletReason };', ctx);
 const api = ctx.__api;
 const mk = (name, status, issues, extra) => ({ outlet: name.toLowerCase(), name, status, healthy: status === 'ok', issues: issues || [], ...(extra || {}) });
 const out = {};
@@ -211,6 +213,56 @@ out.safeFeed = {
   dirAuto: safeHtml.includes('<h2 dir="auto">') && safeHtml.includes('<p dir="auto">'),
 };
 out.safeLink = [api.safeHttpsUrl('https://example.com/a'), api.safeHttpsUrl('javascript:alert(3)'), api.safeHttpsUrl('http://example.com/a'), api.safeHttpsUrl(' HTTPS://example.com/b ')];
+api.state.health = { healthy: 1, total: 2, rejected: 0, outlets: [mk('Alpha', 'ok', [], { noNew24h: false }), mk('Beta', 'ok', [], { noNew24h: false })] };
+api.renderStats({ updated: '2026-12-25T02:50:00Z' });
+out.statsConsistency = { stats: els.stats.innerHTML, note: els.feedStatus.textContent, cls: els.feedStatus.className };
+api.state.health = { healthy: 2, total: 2, rejected: 2, outlets: [mk('Alpha', 'ok', [], { noNew24h: false, rejected: 2 }), mk('Beta', 'ok', [], { noNew24h: false, rejected: 0 })] };
+api.renderStats({ updated: '2026-12-25T02:50:00Z' });
+out.rejectedHealth = { stats: els.stats.innerHTML, note: els.feedStatus.textContent, cls: els.feedStatus.className };
+api.state.outlet = 'all'; api.state.label = 'all';
+const searchPayloads = ['"><img onerror=alert(1)>', '<script>alert(1)</script>'];
+out.searchSafety = searchPayloads.map((payload) => {
+  api.state.query = payload; api.renderFeed();
+  const html = els.feed.innerHTML;
+  return {
+    payload,
+    htmlHasImg: /<img[\s>]/i.test(html),
+    htmlHasScript: /<script[\s>]/i.test(html),
+    hasEmptyMessage: html.includes('No articles match these filters.'),
+    hasEscapedScript: html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'),
+    queryKept: api.state.query === payload,
+  };
+});
+api.state.query = '';
+api.state.outlets.set('big', { name: 'Big News', label: 'Unrated', whyLabel: '' });
+api.state.outlets.set('small', { name: 'Small News', label: 'Unrated', whyLabel: '' });
+const fairInput = [];
+for (let i = 0; i < 600; i += 1) fairInput.push({ outlet: 'big', title: 'Big ' + i, link: 'https://example.com/big-' + i, published: '2026-12-25T02:00:00Z', summary: '' });
+for (let i = 0; i < 20; i += 1) fairInput.push({ outlet: 'small', title: 'Small ' + i, link: 'https://example.com/small-' + i, published: '2026-12-25T01:00:00Z', summary: '' });
+const fairPicked = api.cappedStories(fairInput);
+const fairCounts = {};
+fairPicked.forEach((article) => { fairCounts[article.outlet] = (fairCounts[article.outlet] || 0) + 1; });
+const smallPicked = fairPicked.filter((article) => article.outlet === 'small');
+out.fairness = {
+  input: fairInput.length,
+  total: fairPicked.length,
+  big: fairCounts.big || 0,
+  small: fairCounts.small || 0,
+  smallNewestOnly: smallPicked.length === 15 && smallPicked.every((article) => Number(article.title.split(' ')[1]) < 15),
+  orderPreserved: fairPicked[0].title === 'Big 0' && fairPicked[464].title === 'Big 464' && fairPicked[465].title === 'Small 0',
+};
+const realArticles = JSON.parse(fs.readFileSync('docs/data/articles.json', 'utf8')).articles;
+const realFair = api.cappedStories(realArticles);
+const realTotals = {}, realCounts = {};
+realArticles.forEach((article) => { realTotals[article.outlet] = (realTotals[article.outlet] || 0) + 1; });
+realFair.forEach((article) => { realCounts[article.outlet] = (realCounts[article.outlet] || 0) + 1; });
+out.fairnessReal = {
+  input: realArticles.length,
+  output: realFair.length,
+  capRespected: realFair.length === Math.min(480, realArticles.length),
+  minCovered: Object.keys(realTotals).every((outlet) => (realCounts[outlet] || 0) >= Math.min(15, realTotals[outlet])),
+  counts: realCounts,
+};
 console.log(JSON.stringify(out));
 """
 
@@ -494,7 +546,7 @@ def main() -> int:
     check(
         "health overall status matches entries",
         health["status"]
-        == ("fail" if any(o["status"] == "down" for o in health["outlets"]) else "warn" if health["flagged"] else "ok"),
+        == ("fail" if any(o["status"] == "down" for o in health["outlets"]) else "warn" if (health["flagged"] or health.get("rejected")) else "ok"),
     )
     check("flagged outlets list a reason", all(o.get("issues") for o in health["outlets"] if not o["healthy"]))
     check("healthy outlets list no issues", all(not o.get("issues") for o in health["outlets"] if o["healthy"]))
@@ -897,7 +949,7 @@ def main() -> int:
     )
     check(
         "health file on disk uses the stable form",
-        persisted == health and set(health.keys()) == {"status", "healthy", "total", "flagged", "outlets"},
+        persisted == health and set(health.keys()) == {"status", "healthy", "total", "flagged", "rejected", "outlets"},
     )
     old_health_path = c.HEALTH_PATH
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -1656,7 +1708,7 @@ def main() -> int:
             isinstance(entry.get("noNew24h"), bool)
             and "lastNewAt" in entry
             and set(entry.keys())
-            == {"outlet", "name", "status", "healthy", "issues", "primary", "fallback", "lastNewAt", "noNew24h"}
+            == {"outlet", "name", "status", "healthy", "rejected", "issues", "primary", "fallback", "lastNewAt", "noNew24h"}
             for entry in health["outlets"]
         ),
         str(sorted(health["outlets"][0].keys())),
@@ -2185,9 +2237,12 @@ def main() -> int:
     )
     check(
         "collector validates before it writes data or health",
-        collect_src.index("validation_failures = validate_articles(articles, feeds)")
+        collect_src.index("data_check = apply_data_checks(articles, feeds)")
         < collect_src.index("write_articles_output(output, feeds)")
-        < collect_src.index("write_health(health)"),
+        < collect_src.index("write_health(health)")
+        and "report_rejected_articles(data_check[\"failures\"])" in collect_src
+        and "if data_check[\"should_fail\"]" in collect_src
+        and "articles = data_check[\"good\"]" in collect_src,
     )
 
     # 36. AFR URL path fallback and section audit access.
@@ -2278,6 +2333,528 @@ def main() -> int:
         "round 4 review screenshots are saved with clear names",
         all((screenshot_dir / name).exists() and (screenshot_dir / name).stat().st_size > 1000 for name in expected_screenshots),
         str([name for name in expected_screenshots if not (screenshot_dir / name).exists()]),
+    )
+
+    # Stage 1 review round 5 fixes
+    # ------------------------------------------------------------------
+
+    # 39. Reject bad articles, save good ones, and fail only above the 20% rule.
+    r5_now = datetime.now(timezone.utc).replace(microsecond=0)
+    r5_pub = email.utils.format_datetime(r5_now - timedelta(minutes=3), usegmt=True)
+    r5_feed_pub = email.utils.format_datetime(r5_now, usegmt=True)
+    r5_seen = (r5_now - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def r5_valid(index: int) -> dict:
+        return {
+            "outlet": "herald-sun", "outletName": "Herald Sun", "title": f"Valid story {index}",
+            "link": f"https://www.heraldsun.com.au/news/validation/news-story/r5-{index}",
+            "published": (r5_now - timedelta(minutes=5 + index)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "section": "News", "sectionRaw": "news", "sectionSource": "url",
+            "summary": "Valid summary.", "summarySource": "feed", "source": "bing", "firstSeen": r5_seen,
+        }
+
+    def r5_bad(index: int) -> dict:
+        article = r5_valid(index)
+        article.pop("title")
+        return article
+
+    r5_feeds = [{
+        "outlet": "herald-sun", "name": "Herald Sun", "type": "direct", "domain": "heraldsun.com.au",
+    }]
+    r5_results = [{
+        "outlet": "herald-sun", "name": "Herald Sun", "primaryItems": 5, "primaryError": None,
+        "usableItems": 5, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0,
+    }]
+
+    def r5_run_collector(existing_articles: list[dict]) -> dict:
+        """Run the collector's save rule offline: data checks, health and file writes."""
+        with tempfile.TemporaryDirectory() as r5_dir:
+            root_dir = Path(r5_dir)
+            data_path = root_dir / "articles.json"
+            health_path = root_dir / "health.json"
+            old_data = json.dumps({"updated": "2026-12-25T00:00:00Z", "articles": copy.deepcopy(existing_articles)})
+            data_path.write_text(old_data, encoding="utf-8")
+            health_path.write_text("OLD HEALTH\n", encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                data_check = c.apply_data_checks(existing_articles, r5_feeds)
+                rejected_total = data_check["rejected"]
+                if rejected_total:
+                    c.report_rejected_articles(data_check["failures"])
+                if data_check["should_fail"]:
+                    print(
+                        f"Data validation failed: {rejected_total} of {data_check['total']} article(s) rejected "
+                        f"({data_check['ratio']:.0%}); more than 20% failed or every outlet failed. "
+                        "Old data kept; nothing saved."
+                    )
+                    exit_code = 1
+                else:
+                    good = data_check["good"]
+                    health = c.build_health(
+                        good, r5_results, r5_feeds, r5_now, r5_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        rejected_by_outlet=data_check["rejected_by_outlet"], rejected_total=rejected_total,
+                    )
+                    output_data = {
+                        "updated": "2026-12-25T04:45:00Z",
+                        "articles": good,
+                        "lastRun": {"new": 0, "rejected": rejected_total, "total": len(good)},
+                        "outletCounts": {"herald-sun": len(good)},
+                    }
+                    saved_ok = c.write_articles_output(output_data, r5_feeds, path=data_path)
+                    old_health_path = c.HEALTH_PATH
+                    c.HEALTH_PATH = health_path
+                    try:
+                        c.write_health(health)
+                    finally:
+                        c.HEALTH_PATH = old_health_path
+                    exit_code = 0 if saved_ok else 1
+            saved_text = data_path.read_text(encoding="utf-8")
+            health_text = health_path.read_text(encoding="utf-8")
+            parsed = None
+            parsed_health = None
+            try:
+                parsed = json.loads(saved_text)
+            except json.JSONDecodeError:
+                pass
+            try:
+                parsed_health = json.loads(health_text)
+            except json.JSONDecodeError:
+                pass
+            return {
+                "exit": exit_code,
+                "stdout": output.getvalue(),
+                "data_text": saved_text,
+                "old_data": old_data,
+                "data": parsed,
+                "health_text": health_text,
+                "health": parsed_health,
+            }
+
+    one_bad_result = r5_run_collector([r5_valid(i) for i in range(99)] + [r5_bad(99)])
+    check(
+        "one bad article is rejected and logged while the good articles save",
+        one_bad_result["exit"] == 0 and one_bad_result["data"] is not None
+        and len(one_bad_result["data"]["articles"]) == 99
+        and one_bad_result["health"]["status"] == "warn"
+        and one_bad_result["health"]["rejected"] == 1
+        and one_bad_result["health"]["outlets"][0]["rejected"] == 1
+        and "REJECT id=" + r5_bad(99)["link"] in one_bad_result["stdout"]
+        and "Data checks rejected 1 article(s)" in one_bad_result["stdout"],
+        one_bad_result["stdout"][-500:],
+    )
+    five_bad_existing = [r5_valid(i) for i in range(95)] + [r5_bad(i) for i in range(95, 100)]
+    five_bad_result = r5_run_collector(five_bad_existing)
+    check(
+        "five bad articles are rejected and saved data keeps the 95 good articles",
+        five_bad_result["exit"] == 0 and five_bad_result["data"] is not None
+        and len(five_bad_result["data"]["articles"]) == 95
+        and five_bad_result["health"]["status"] == "warn"
+        and five_bad_result["health"]["rejected"] == 5
+        and five_bad_result["health"]["outlets"][0]["rejected"] == 5
+        and five_bad_result["stdout"].count("REJECT id=") == 5,
+        five_bad_result["stdout"][-600:],
+    )
+    twenty_bad_result = r5_run_collector([r5_valid(i) for i in range(80)] + [r5_bad(i) for i in range(80, 100)])
+    check(
+        "exactly 20% bad articles still saves and warns (the limit is more than 20%)",
+        twenty_bad_result["exit"] == 0 and twenty_bad_result["data"] is not None
+        and len(twenty_bad_result["data"]["articles"]) == 80
+        and twenty_bad_result["health"]["status"] == "warn"
+        and twenty_bad_result["health"]["rejected"] == 20,
+        twenty_bad_result["stdout"][-300:],
+    )
+    bad_21_existing = [r5_valid(i) for i in range(79)] + [r5_bad(i) for i in range(79, 100)]
+    bad_21_result = r5_run_collector(bad_21_existing)
+    check(
+        "21% bad articles fails the run and keeps the old files unchanged",
+        bad_21_result["exit"] == 1 and bad_21_result["data_text"] == bad_21_result["old_data"]
+        and bad_21_result["health_text"] == "OLD HEALTH\n"
+        and "Data validation failed: 21 of 100 article(s) rejected (21%)" in bad_21_result["stdout"]
+        and "Old data kept; nothing saved" in bad_21_result["stdout"]
+        and bad_21_result["stdout"].count("REJECT id=") == 21,
+        bad_21_result["stdout"][-500:],
+    )
+    all_bad_result = r5_run_collector([r5_bad(i) for i in range(10)])
+    check(
+        "all bad articles fails the run, drops every item, and keeps old data",
+        all_bad_result["exit"] == 1 and all_bad_result["data_text"] == all_bad_result["old_data"]
+        and all_bad_result["health_text"] == "OLD HEALTH\n"
+        and "every outlet failed" in all_bad_result["stdout"]
+        and all_bad_result["stdout"].count("REJECT id=") == 10,
+        all_bad_result["stdout"][-500:],
+    )
+    r5_checks = {
+        "good": r5_valid(1),
+        "bad": r5_bad(2),
+        "unknown_outlet": dict(r5_valid(3), outlet="unknown", outletName="Unknown"),
+    }
+    r5_policy_ok = c.apply_data_checks([r5_checks["good"], r5_checks["bad"]], feeds)
+    r5_policy_all_bad = c.apply_data_checks([r5_checks["bad"]], feeds)
+    check(
+        "data check policy reports ratio, per-outlet rejected counts and the every-outlet guard",
+        r5_policy_ok["rejected"] == 1 and r5_policy_ok["total"] == 2 and r5_policy_ok["ratio"] == 0.5
+        and r5_policy_ok["should_fail"] is True and r5_policy_ok["rejected_by_outlet"].get("herald-sun") == 1
+        and r5_policy_all_bad["every_outlet_failed"] is True and r5_policy_all_bad["should_fail"] is True,
+        f"{r5_policy_ok} / {r5_policy_all_bad}",
+    )
+    saved_after_reject = one_bad_result["data"]["articles"] if one_bad_result["data"] else []
+    check(
+        "saved data after rejection contains only valid articles and the saved file still validates",
+        c.validate_articles(saved_after_reject, feeds) == []
+        and all(article.get("title") for article in saved_after_reject),
+    )
+
+    # 40. Overlapping runs, push retry, and job timeouts.
+    check(
+        "collect workflow queues overlapping runs instead of cancelling them",
+        re.search(r"(?ms)^concurrency:\s*\n\s+group:\s*\S+\s*\n\s+cancel-in-progress:\s*false\s*$", workflow) is not None,
+    )
+    retry_match = re.search(r"(?ms)^          attempt=1\n.*?^          done\n", workflow)
+    check("collect workflow has a 3-try push retry loop", retry_match is not None and "max_attempts=3" in workflow)
+    if retry_match:
+        retry_script = textwrap.dedent(retry_match.group(0))
+        real_git = shutil.which("git")
+
+        def run_push_scenario(mode: str) -> dict:
+            with tempfile.TemporaryDirectory() as git_dir:
+                base_dir = Path(git_dir)
+                bare = base_dir / "origin.git"
+                work_a = base_dir / "work-a"
+                work_b = base_dir / "work-b"
+                race = base_dir / "race"
+                subprocess.run([real_git, "init", "--bare", str(bare)], check=True, capture_output=True)
+                subprocess.run([real_git, "-C", str(bare), "symbolic-ref", "HEAD", "refs/heads/main"], check=True, capture_output=True)
+
+                def clone(dest: Path) -> None:
+                    subprocess.run([real_git, "clone", str(bare), str(dest)], check=True, capture_output=True)
+                    subprocess.run([real_git, "-C", str(dest), "config", "user.name", "Test"], check=True)
+                    subprocess.run([real_git, "-C", str(dest), "config", "user.email", "test@example.com"], check=True)
+
+                def commit(dest: Path, name: str, text: str) -> None:
+                    (dest / name).write_text(text, encoding="utf-8")
+                    subprocess.run([real_git, "-C", str(dest), "add", name], check=True)
+                    subprocess.run([real_git, "-C", str(dest), "commit", "-m", name], check=True, capture_output=True)
+
+                clone(work_a)
+                commit(work_a, "base.txt", "base\n")
+                subprocess.run([real_git, "-C", str(work_a), "push", "-u", "origin", "main"], check=True, capture_output=True)
+                clone(race)
+                commit(race, "race.txt", "race\n")
+                clone(work_b)
+                commit(work_b, "local.txt", "local\n")
+                fake_bin = base_dir / "bin"
+                fake_bin.mkdir()
+                count_file = base_dir / "push_count.txt"
+                wrapper = fake_bin / "git"
+                wrapper.write_text(
+                    "#!/usr/bin/env bash\n"
+                    "if [ \"$1\" = \"push\" ]; then\n"
+                    f"  n=0; if [ -f \"{count_file}\" ]; then n=$(cat \"{count_file}\"); fi\n"
+                    f"  n=$((n + 1)); echo \"$n\" > \"{count_file}\"\n"
+                    f"  if [ \"{mode}\" = \"race\" ] && [ \"$n\" -eq 1 ]; then\n"
+                    f"    \"{real_git}\" -C \"{race}\" push origin main >/dev/null 2>&1 || true\n"
+                    "  fi\n"
+                    f"  if [ \"{mode}\" = \"always\" ]; then exit 1; fi\n"
+                    "fi\n"
+                    f"exec \"{real_git}\" \"$@\"\n",
+                    encoding="utf-8",
+                )
+                wrapper.chmod(0o755)
+                child_env = os.environ.copy()
+                child_env["PATH"] = f"{fake_bin}:{child_env.get('PATH', '')}"
+                child_env["PUSH_RETRY_SLEEP"] = "0"
+                proc = subprocess.run(
+                    ["bash", "-e", "-c", retry_script], cwd=str(work_b), env=child_env,
+                    capture_output=True, text=True, timeout=60,
+                )
+                push_count = int(count_file.read_text(encoding="utf-8").strip()) if count_file.exists() else 0
+                remote_log = subprocess.run(
+                    [real_git, "-C", str(bare), "log", "--format=%s", "main"], capture_output=True, text=True,
+                ).stdout.splitlines()
+                return {
+                    "exit": proc.returncode, "out": proc.stdout + proc.stderr,
+                    "pushes": push_count, "log": remote_log,
+                }
+
+        race_result = run_push_scenario("race")
+        check(
+            "rejected push pulls with rebase and succeeds on the next try",
+            race_result["exit"] == 0 and race_result["pushes"] == 2
+            and "Push rejected; pulling and retrying" in race_result["out"]
+            and "Push succeeded on attempt 2 of 3" in race_result["out"]
+            and "local.txt" in race_result["log"] and "race.txt" in race_result["log"],
+            str(race_result),
+        )
+        always_result = run_push_scenario("always")
+        check(
+            "push retry stops after 3 rejected attempts and fails the step",
+            always_result["exit"] == 1 and always_result["pushes"] == 3
+            and "Push failed after 3 attempts." in always_result["out"]
+            and "Push rejected; pulling and retrying" in always_result["out"],
+            str(always_result),
+        )
+    workflow_timeouts = {
+        "collect.yml": ("collect", 10),
+        "tests.yml": ("adversarial-checks", 15),
+        "link-check.yml": ("link-check", 15),
+    }
+    timeout_checks = []
+    for filename, (job_name, minutes) in workflow_timeouts.items():
+        text = (ROOT / ".github" / "workflows" / filename).read_text(encoding="utf-8")
+        jobs_text = text.split("jobs:", 1)[1]
+        job_count = len(re.findall(r"(?m)^  [A-Za-z0-9_-]+:\s*$", jobs_text))
+        timeout_count = len(re.findall(r"(?m)^    timeout-minutes:\s*\d+\s*$", jobs_text))
+        lines = jobs_text.splitlines()
+        job_lines: list[str] = []
+        for index, line in enumerate(lines):
+            if line.strip() == f"{job_name}:" and line.startswith("  ") and not line.startswith("    "):
+                job_lines = [line]
+                for next_line in lines[index + 1:]:
+                    if re.match(r"^  [A-Za-z0-9_-]+:\s*$", next_line):
+                        break
+                    job_lines.append(next_line)
+                break
+        has_timeout = any(
+            re.match(rf"^    timeout-minutes:\s*{minutes}\s*$", line) for line in job_lines
+        )
+        timeout_checks.append(has_timeout and job_count == timeout_count)
+    check(
+        "every workflow job has a timeout: 10 minutes for collect and 15 for tests and link checks",
+        all(timeout_checks),
+        str(timeout_checks),
+    )
+    worst_case_seconds = len(feeds) * c.GOOGLE_DECODE_BUDGET
+    check(
+        "12 outlets at the 40s budget each stay under the 10 minute job timeout (480s worst case)",
+        len(feeds) == 12 and c.GOOGLE_DECODE_BUDGET == 40 and worst_case_seconds == 480 and worst_case_seconds < 600,
+        f"{worst_case_seconds}s",
+    )
+
+    # 41. Feed cap fairness: newest 15 per outlet before the global 480 trim.
+    check(
+        "feed keeps load more in steps of 60 under the 480 cap and 15 per-outlet minimum",
+        "FEED_CAP = 480" in app_js and "MIN_PER_OUTLET = 15" in app_js
+        and "visible: 60" in app_js and "state.visible += 60" in app_js and "cappedStories(filteredArticles())" in app_js,
+    )
+    if probe is not None and "_error" not in probe:
+        fair = probe.get("fairness", {})
+        check(
+            "cap fairness keeps each outlet newest 15 before the global trim",
+            fair.get("total") == 480 and fair.get("big") == 465 and fair.get("small") == 15
+            and fair.get("smallNewestOnly") is True and fair.get("orderPreserved") is True,
+            str(fair),
+        )
+        fair_real = probe.get("fairnessReal", {})
+        check(
+            "feed cap on saved data stays at 480 and keeps at least the newest 15 per outlet",
+            fair_real.get("capRespected") is True and fair_real.get("minCovered") is True
+            and fair_real.get("output") == min(480, fair_real.get("input", 0)),
+            str(fair_real),
+        )
+
+    # 42. Search and hash safety.
+    if probe is not None and "_error" not in probe:
+        search_safety = probe.get("searchSafety", [])
+        check(
+            "search payloads stay text and never create img or script elements",
+            len(search_safety) == 2 and all(
+                item.get("htmlHasImg") is False and item.get("htmlHasScript") is False
+                and item.get("queryKept") is True
+                and (item.get("hasEmptyMessage") is True or item.get("hasEscapedScript") is True)
+                for item in search_safety
+            ) and search_safety[0].get("hasEmptyMessage") is True
+            and search_safety[1].get("hasEscapedScript") is True,
+            str(search_safety),
+        )
+    check(
+        "site never reads or renders the URL hash",
+        "location.hash" not in app_js and "hashchange" not in app_js and "window.location" not in app_js,
+    )
+
+    # 43. Internal site links.
+    internal_path = ROOT / "tests" / "internal_link_check.py"
+    check("internal link check script exists", internal_path.exists())
+    if internal_path.exists():
+        internal = load_module("internal_link_check", internal_path)
+        internal_report = internal.check_internal_links()
+        check(
+            "internal site links report 0 broken links across index, About, notes and assets",
+            internal_report["broken_count"] == 0
+            and internal_report["index_to_about"]["checked"] >= 3
+            and internal_report["about_to_index"]["checked"] >= 3
+            and internal_report["note_links"]["checked"] >= 3
+            and internal_report["assets"]["checked"] >= 2,
+            str(internal_report["broken"]),
+        )
+        check(
+            "internal link report prints the broken count and PASS line",
+            "broken: 0" in internal.report_text(internal_report)
+            and "PASS: 0 broken internal links" in internal.report_text(internal_report)
+            and "index -> About:" in internal.report_text(internal_report)
+            and "About -> index:" in internal.report_text(internal_report)
+            and "note links" in internal.report_text(internal_report),
+        )
+        with tempfile.TemporaryDirectory() as link_dir:
+            temp_docs = Path(link_dir)
+            (temp_docs / "index.html").write_text(
+                '<a href="about.html">About</a><a href="about.html#missing">Bad note</a>'
+                '<a href="missing.html">Missing</a><link rel="stylesheet" href="styles.css">',
+                encoding="utf-8",
+            )
+            (temp_docs / "about.html").write_text('<a href="./">Home</a><h2 id="labels">Labels</h2>', encoding="utf-8")
+            (temp_docs / "styles.css").write_text("", encoding="utf-8")
+            broken_report = internal.check_internal_links(temp_docs)
+            with contextlib.redirect_stdout(io.StringIO()):
+                temp_exit = internal.main(["--docs", str(temp_docs)])
+            check(
+                "internal link check counts missing files and missing anchor ids as broken",
+                broken_report["broken_count"] == 2 and len(broken_report["broken"]) == 2
+                and temp_exit == 1,
+                str(broken_report["broken"]),
+            )
+        check(
+            "manual link-check workflow runs the internal link check",
+            "python tests/internal_link_check.py" in link_workflow
+            and "python tests/link_check.py --sample 60" in link_workflow
+            and "python tests/section_audit.py --sample 20" in link_workflow,
+        )
+
+    # 44. Fallback cache skips decode work and lowers later run time.
+    r5_clock = {"t": 0.0}
+    r5_decode_calls = []
+
+    def r5_timed_decode(link, timeout):
+        r5_decode_calls.append(link)
+        r5_clock["t"] += 5.0
+        return resolved_urls[0]
+
+    r5_cache = {}
+    r5_cold_articles, r5_cold_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, limit=1, sleep_fn=lambda seconds: None,
+        fetch_fn=lambda url: google_rss(google_links[:1]), decode_fn=r5_timed_decode,
+        time_fn=lambda: r5_clock["t"], cache=r5_cache,
+    )
+    r5_cold_time = r5_clock["t"]
+    r5_warm_articles, r5_warm_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, limit=1, sleep_fn=lambda seconds: None,
+        fetch_fn=lambda url: google_rss(google_links[:1]), decode_fn=r5_timed_decode,
+        time_fn=lambda: r5_clock["t"], cache=r5_cache,
+    )
+    r5_warm_time = r5_clock["t"]
+    check(
+        "fallback cache lowers later run time and keeps the decoded link",
+        len(r5_decode_calls) == 1 and r5_cold_time == 5.0 and r5_warm_time == r5_cold_time
+        and r5_cold_meta["attempted"] == 1 and r5_warm_meta["attempted"] == 0 and r5_warm_meta["cached"] == 1
+        and len(r5_cold_articles) == 1 and len(r5_warm_articles) == 1
+        and r5_warm_articles[0]["googleId"] == r5_cold_articles[0]["googleId"]
+        and not c.is_google_host(r5_warm_articles[0]["link"]),
+        f"cold={r5_cold_time} warm={r5_warm_time} calls={len(r5_decode_calls)} {r5_warm_meta}",
+    )
+    check("saved data has no Google links after fallback checks", not any(c.is_google_host(a["link"]) for a in articles))
+
+    # 45. Health stat card and note share one summary; rejected articles give WARN.
+    if probe is not None and "_error" not in probe:
+        stats_agreement = probe.get("statsConsistency", {})
+        check(
+            "health stat card label and note agree even if stored healthy count differs",
+            "<strong>2/2</strong><span>Outlets returned stories</span>" in stats_agreement.get("stats", "")
+            and "2 of 2 outlets returned stories" in stats_agreement.get("note", "")
+            and "1 of 2" not in stats_agreement.get("note", "")
+            and stats_agreement.get("cls") == "status-note ok",
+            str(stats_agreement),
+        )
+        rejected_health_case = probe.get("rejectedHealth", {})
+        check(
+            "rejected articles set health WARN with the rejected count and matching stats",
+            "<strong>2/2</strong><span>Outlets returned stories</span>" in rejected_health_case.get("stats", "")
+            and "Feed status: WARN" in rejected_health_case.get("note", "")
+            and "2 of 2 outlets returned stories" in rejected_health_case.get("note", "")
+            and "2 articles rejected by data checks" in rejected_health_case.get("note", "")
+            and rejected_health_case.get("cls") == "status-note warn",
+            str(rejected_health_case),
+        )
+
+    # 46. Actions step summaries: collector table and link-check unchecked count.
+    old_summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    with tempfile.TemporaryDirectory() as summary_dir:
+        summary_dir_path = Path(summary_dir)
+        rejected_summary_path = summary_dir_path / "collector-rejected.md"
+        os.environ["GITHUB_STEP_SUMMARY"] = str(rejected_summary_path)
+        rejected_health = copy.deepcopy(r3_23h59)
+        rejected_health["status"] = "warn"
+        rejected_health["rejected"] = 2
+        rejected_health["outlets"][0]["rejected"] = 2
+        c.write_step_summary(rejected_health)
+        rejected_summary = rejected_summary_path.read_text(encoding="utf-8")
+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        step_counts = {"ok": 30, "unchecked": 30, "broken": 0, "error": 0}
+        step_details, step_pass = link_check.summary_text(step_counts, 60)
+        link_summary = link_check.step_summary_text(
+            step_counts, 60, elapsed=2.5, outlets_checked=12,
+            unchecked_hosts={"heraldsun.com.au": 5}, details=step_details, outcome_line=step_pass,
+        )
+        link_summary_path = summary_dir_path / "link.md"
+        link_check.write_step_summary(link_summary, path=str(link_summary_path))
+        link_summary_on_disk = link_summary_path.read_text(encoding="utf-8")
+        fail_summary = link_check.step_summary_text(
+            {"ok": 29, "unchecked": 30, "broken": 1, "error": 0}, 60, elapsed=2.5, outlets_checked=12,
+            details=step_details, outcome_line="FAIL: 1 link(s) failed (broken or errored)",
+        )
+    if old_summary_path is None:
+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
+    else:
+        os.environ["GITHUB_STEP_SUMMARY"] = old_summary_path
+    check(
+        "collector step summary shows the outlet table, no-new column and rejected counts",
+        "## Feed health: WARN" in rejected_summary
+        and "2 articles rejected by data checks" in rejected_summary
+        and "**Rejected by data checks:** 2" in rejected_summary
+        and "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues |" in rejected_summary
+        and "| Outlet One | ok | no | 2 |" in rejected_summary
+        and "| Outlet Two | ok | no | 0 |" in rejected_summary,
+        rejected_summary,
+    )
+    check(
+        "link-check step summary shows the unchecked count and never says unchecked links passed",
+        "## Link check: PASS" in link_summary_on_disk
+        and "(30 checked, 30 unchecked)" in link_summary_on_disk
+        and "**Unchecked: 30**" in link_summary_on_disk
+        and "unchecked 30" in link_summary_on_disk
+        and "not checked" in link_summary_on_disk
+        and "unchecked hosts" in link_summary_on_disk.lower()
+        and all(
+            phrase not in link_summary_on_disk.lower()
+            for phrase in ("unchecked links passed", "unchecked passed", "all links passed", "unchecked links are ok")
+        ),
+        link_summary_on_disk,
+    )
+    check(
+        "link-check step summary shows FAIL when a checked link fails",
+        "## Link check: FAIL" in fail_summary and "**Unchecked: 30**" in fail_summary
+        and "FAIL: 1 link(s) failed" in fail_summary,
+        fail_summary,
+    )
+    check(
+        "link checker writes the step summary from main",
+        "write_step_summary(summary)" in (ROOT / "tests" / "link_check.py").read_text(encoding="utf-8"),
+    )
+
+    # 47. README covers round 5 rules and commands.
+    readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+    check(
+        "README explains the rejected-article rule, health WARN, 20% limit and all-bad rule",
+        "more than 20%" in readme_text and "all bad" in readme_text.lower()
+        and "every outlet" in readme_text and "rejected by data checks" in readme_text
+        and "WARN" in readme_text and "--validate-data" in readme_text and "--check-health" in readme_text,
+        readme_text[:300],
+    )
+    check(
+        "README explains workflows, retries, timeouts, cap fairness, internal links and unchecked links",
+        ("timeout-minutes" in readme_text or "10 minutes" in readme_text)
+        and "python tests/internal_link_check.py" in readme_text
+        and "480" in readme_text and "15" in readme_text
+        and "retry" in readme_text.lower() and "concurrency" in readme_text.lower()
+        and "unchecked" in readme_text and "step summary" in readme_text.lower(),
     )
 
     check(
