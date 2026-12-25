@@ -4,6 +4,7 @@ const state = {
   outlet: "all",
   label: "all",
   query: "",
+  visible: 60,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -59,8 +60,12 @@ function renderChips() {
 
   const labelCounts = new Map();
   for (const article of state.articles) {
+    if (state.outlet !== "all" && article.outlet !== state.outlet) continue;
     const label = outletInfo(article.outlet).label || "Unrated";
     labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+  }
+  if (state.label !== "all" && !labelCounts.has(state.label)) {
+    state.label = "all";
   }
   const labelOrder = ["Leans left", "Split", "Leans right", "Centre", "Unrated"];
   const labelButtons = [`<button class="chip ${state.label === "all" ? "active" : ""}" data-label="all">All labels</button>`];
@@ -73,6 +78,7 @@ function renderChips() {
   document.querySelectorAll("[data-outlet]").forEach((button) => {
     button.addEventListener("click", () => {
       state.outlet = button.dataset.outlet;
+      state.visible = 60;
       renderChips();
       renderFeed();
     });
@@ -80,6 +86,7 @@ function renderChips() {
   document.querySelectorAll("[data-label]").forEach((button) => {
     button.addEventListener("click", () => {
       state.label = button.dataset.label;
+      state.visible = 60;
       renderChips();
       renderFeed();
     });
@@ -105,7 +112,8 @@ function renderFeed() {
     $("feed").innerHTML = `<p class="empty">No articles match these filters.</p>`;
     return;
   }
-  $("feed").innerHTML = list.slice(0, 480).map((article) => {
+  const shown = list.slice(0, state.visible);
+  let html = shown.map((article) => {
     const info = outletInfo(article.outlet);
     const label = info.label || "Unrated";
     return `
@@ -121,6 +129,17 @@ function renderFeed() {
       </article>
     `;
   }).join("");
+  if (list.length > state.visible) {
+    html += `<button class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button>`;
+  }
+  $("feed").innerHTML = html;
+  const loadMore = $("loadMore");
+  if (loadMore) {
+    loadMore.addEventListener("click", () => {
+      state.visible += 60;
+      renderFeed();
+    });
+  }
 }
 
 function escapeHtml(value) {
@@ -161,6 +180,7 @@ async function init() {
     renderFeed();
     $("search").addEventListener("input", (event) => {
       state.query = event.target.value;
+      state.visible = 60;
       renderFeed();
     });
   } catch (error) {
