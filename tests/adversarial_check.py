@@ -398,31 +398,44 @@ function basePayloads() {
     'health.json': { status: 'ok', healthy: 1, total: 1, outlets: [{ outlet: 'herald-sun', name: 'Herald Sun', status: 'ok', healthy: true, issues: [], noNew24h: false }] },
   };
 }
+function r9Payloads() {
+  const data = basePayloads();
+  const older = data['stories/2026-11.json'].articles[0];
+  older.outlet = 'the-age'; older.outletName = 'The Age'; older.title = 'Older Age headline';
+  older.link = 'https://www.theage.com.au/national/older/news-story/b';
+  data['outlets.json'] = { outlets: [
+    { id: 'herald-sun', name: 'Herald Sun', label: 'Leans right', whyLabel: 'Herald note.' },
+    { id: 'the-age', name: 'The Age', label: 'Leans left', whyLabel: 'Age note.' },
+  ] };
+  data['index.json'].total = 2;
+  data['index.json'].outletCounts = { 'herald-sun': 1, 'the-age': 1 };
+  return data;
+}
 function mockFetch(url, options) {
   calls.push({ url, cache: options && options.cache });
   const path = String(url).split('?')[0].replace(/^.*?data\//, '');
   const jsonOk = (payload) => Promise.resolve({ ok: true, status: 200, json: async () => payload });
-  if (mode === 'blocked') return Promise.reject(new TypeError('Failed to fetch'));
-  if (mode === 'index404' && path === 'index.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
-  if (mode === 'indexbadjson' && path === 'index.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
-  if (mode === 'newest404' && path === 'stories/2026-12.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
-  if (mode === 'newestbadjson' && path === 'stories/2026-12.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
-  if (mode === 'older404' && path === 'stories/2026-11.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
-  if (mode === 'health404' && path === 'health.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
-  if (mode === 'healthbadjson' && path === 'health.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
-  if (mode === 'healthreject' && path === 'health.json') return Promise.reject(new TypeError('Failed to fetch'));
-  if (mode === 'outletsfail' && path === 'outlets.json') return Promise.reject(new TypeError('Failed to fetch'));
+  if ((ctx.__mode || mode) === 'blocked') return Promise.reject(new TypeError('Failed to fetch'));
+  if ((ctx.__mode || mode) === 'index404' && path === 'index.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if ((ctx.__mode || mode) === 'indexbadjson' && path === 'index.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  if ((ctx.__mode || mode) === 'newest404' && path === 'stories/2026-12.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if ((ctx.__mode || mode) === 'newestbadjson' && path === 'stories/2026-12.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  if ((ctx.__mode || mode) === 'older404' && path === 'stories/2026-11.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if ((ctx.__mode || mode) === 'health404' && path === 'health.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if ((ctx.__mode || mode) === 'healthbadjson' && path === 'health.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  if ((ctx.__mode || mode) === 'healthreject' && path === 'health.json') return Promise.reject(new TypeError('Failed to fetch'));
+  if ((ctx.__mode || mode) === 'outletsfail' && path === 'outlets.json') return Promise.reject(new TypeError('Failed to fetch'));
   if (!(path in payloads)) return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
   return jsonOk(payloads[path]);
 }
 const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date, fetch: mockFetch, Promise, TypeError, SyntaxError };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;globalThis.__api = { init, state, loadNextShard };', ctx);
+vm.runInContext(src + '\n;globalThis.__api = { init, state, loadNextShard, loadAllRemainingShards, setOutletFilter, setLabelFilter, setSearchQuery, setMode: (next) => { globalThis.__mode = next; } };', ctx);
 const api = ctx.__api;
 (async () => {
   const out = {};
   const read = () => ({ feed: els.feed.innerHTML, header: els.headerMeta.textContent, statusCls: els.feedStatus.className, statusText: els.feedStatus.textContent, resultCount: (els.resultCount || {}).textContent || '', cards: (els.feed.innerHTML.match(/<article class="/g) || []).length, hasLoadOlder: els.feed.innerHTML.includes('id="loadOlder"'), hasLoadMore: els.feed.innerHTML.includes('id="loadMore"') });
-  const reset = () => { els.feed.innerHTML = ''; els.headerMeta.textContent = ''; els.feedStatus.textContent = ''; els.feedStatus.className = ''; if (els.resultCount) els.resultCount.textContent = ''; };
+  const reset = () => { els.feed.innerHTML = ''; els.headerMeta.textContent = ''; els.feedStatus.textContent = ''; els.feedStatus.className = ''; if (els.resultCount) els.resultCount.textContent = ''; delete ctx.__mode; };
   mode = 'blocked'; payloads = basePayloads(); await api.init(); out.blocked = read();
   reset(); mode = 'index404'; await api.init(); out.notFound = read();
   reset(); mode = 'indexbadjson'; await api.init(); out.brokenJson = read();
@@ -461,6 +474,30 @@ const api = ctx.__api;
     olderFetchedEarly: firstUrls.some((url) => url.includes('2026-11')),
     olderFetchedOnLoad: out.afterOlderCalls.some((call) => call.url.includes('2026-11.json')),
   };
+  reset(); mode = 'ok'; payloads = r9Payloads(); calls.length = 0; await api.init();
+  out.r9Chips = { html: els.outletChips.innerHTML, labels: els.labelChips.innerHTML, resultCount: (els.resultCount || {}).textContent || '', calls: calls.slice() };
+  const filterPromise = api.setOutletFilter('the-age');
+  out.r9FilterDuring = { loading: api.state.loadingAll, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', loadedShards: api.state.loadedShards };
+  await filterPromise;
+  out.r9FilterAfter = { loading: api.state.loadingAll, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', loadedShards: api.state.loadedShards, loaded: api.state.shards.length, titles: api.state.articles.map((a) => a.title), calls: calls.slice() };
+  reset(); mode = 'ok'; payloads = r9Payloads(); calls.length = 0; await api.init();
+  const searchPromise = api.setSearchQuery('Older Age');
+  out.r9SearchDuring = { loading: api.state.loadingAll, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', loadedShards: api.state.loadedShards };
+  await searchPromise;
+  out.r9SearchAfter = { loading: api.state.loadingAll, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', loadedShards: api.state.loadedShards, shardCount: api.state.shards.length, titles: api.state.articles.map((a) => a.title), calls: calls.slice() };
+  reset(); mode = 'ok'; payloads = r9Payloads(); calls.length = 0; await api.init();
+  const labelPromise = api.setLabelFilter('Leans left');
+  out.r9LabelDuring = { loading: api.state.loadingAll, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '' };
+  await labelPromise;
+  out.r9LabelAfter = { loading: api.state.loadingAll, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', loadedShards: api.state.loadedShards, titles: api.state.articles.map((a) => a.title) };
+  reset(); mode = 'older404'; payloads = r9Payloads(); calls.length = 0; await api.init();
+  await api.setSearchQuery('Older Age');
+  out.r9AllFail = { loading: api.state.loadingAll, error: api.state.allError, loadedShards: api.state.loadedShards, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', titles: api.state.articles.map((a) => a.title) };
+  api.setMode('ok');
+  await api.loadAllRemainingShards();
+  out.r9AllRetry = { loading: api.state.loadingAll, error: api.state.allError, loadedShards: api.state.loadedShards, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', titles: api.state.articles.map((a) => a.title) };
+  await api.setSearchQuery('no-such-story-xyz');
+  out.r9SearchEmpty = { loading: api.state.loadingAll, feed: els.feed.innerHTML, resultCount: (els.resultCount || {}).textContent || '', loadedShards: api.state.loadedShards };
   console.log(JSON.stringify(out));
 })().catch((error) => console.log(JSON.stringify({ _error: error && error.stack || String(error) })));
 """
@@ -1330,7 +1367,8 @@ def main() -> int:
     check(
         "live link check is manual and separate from offline tests",
         "workflow_dispatch:" in link_workflow
-        and "python tests/link_check.py" in link_workflow
+        and "python tools/stage1_check.py" in link_workflow
+        and '"tests/link_check.py", "--sample", "60"' in (ROOT / "tools" / "stage1_check.py").read_text(encoding="utf-8")
         and all(trigger not in link_workflow for trigger in ["push:", "pull_request:", "schedule:"])
         and "link_check" not in tests_workflow,
     )
@@ -2606,7 +2644,8 @@ def main() -> int:
         )
     check(
         "manual link-check workflow also runs the section audit on demand",
-        "python tests/section_audit.py --sample 20" in link_workflow
+        '"tests/section_audit.py", "--sample", "20"' in (ROOT / "tools" / "stage1_check.py").read_text(encoding="utf-8")
+        and "python tools/stage1_check.py" in link_workflow
         and "workflow_dispatch:" in link_workflow
         and all(trigger not in link_workflow for trigger in ["push:", "pull_request:", "schedule:"]),
     )
@@ -3020,11 +3059,13 @@ def main() -> int:
                 and temp_exit == 1,
                 str(broken_report["broken"]),
             )
+        stage1_tool_text = (ROOT / "tools" / "stage1_check.py").read_text(encoding="utf-8")
         check(
             "manual link-check workflow runs the internal link check",
-            "python tests/internal_link_check.py" in link_workflow
-            and "python tests/link_check.py --sample 60" in link_workflow
-            and "python tests/section_audit.py --sample 20" in link_workflow,
+            "python tools/stage1_check.py" in link_workflow
+            and '"tests/internal_link_check.py"' in stage1_tool_text
+            and '"tests/link_check.py", "--sample", "60"' in stage1_tool_text
+            and '"tests/section_audit.py", "--sample", "20"' in stage1_tool_text,
         )
 
     # 44. Fallback cache skips decode work and lowers later run time.
@@ -3410,7 +3451,7 @@ def main() -> int:
             r6_run_blocks.append((wf_name, block_index, proc.returncode, (proc.stderr or "").strip()))
     check(
         "every workflow run block passes bash -n",
-        len(r6_run_blocks) >= 7 and all(rc == 0 for _, _, rc, _ in r6_run_blocks),
+        len(r6_run_blocks) >= 5 and all(rc == 0 for _, _, rc, _ in r6_run_blocks),
         str([item for item in r6_run_blocks if item[2] != 0]),
     )
     r6_all_wf_text = "\n".join(r6_workflows.values())
@@ -3925,7 +3966,7 @@ raise SystemExit(rc)
         'aria-pressed="${outletActive}"' in app_js
         and 'aria-pressed="${active}"' in app_js
         and 'aria-pressed="${allLabelsActive}"' in app_js
-        and 'aria-label="All outlets, ${articleCount(state.articles.length)}"' in app_js
+        and         'aria-label="All outlets, ${articleCount(allOutletTotal)}"' in app_js
         and 'aria-label="${escapeHtml(info.name)} outlet, ${articleCount(count)}"' in app_js
         and 'aria-label="${escapeHtml(label)} label, ${articleCount(count)}"' in app_js
         and 'aria-label="All labels, ${articleCount(labelTotal)}"' in app_js,
@@ -4079,8 +4120,10 @@ raise SystemExit(rc)
         "site code only fetches same-origin index, shards, outlets, health and runs data",
         all(f'fetch(dataUrl("{name}.json")' in app_js for name in ("index", "outlets", "health"))
         and 'fetch(dataUrl(shards[0].file)' in app_js and 'fetch(dataUrl(shard.file)' in app_js
-        and app_js.count("fetch(") == 5
-        and 'fetch(`data/runs.json?v=${Date.now()}`' in runs_js
+        and app_js.count("fetch(") == 6
+        and 'fetch(`data/${name}?v=${Date.now()}-${aboutDataSeq}`, { cache: "no-store" })' in runs_js
+        and 'fetchAboutData("runs.json")' in runs_js and 'fetchAboutData("index.json")' in runs_js
+        and 'fetchAboutData("outlets.json")' in runs_js
         and runs_js.count("fetch(") == 1
         and "@import" not in styles and "url(http" not in styles
         and "https://" not in "\n".join(line for line in (app_js + "\n" + runs_js).splitlines() if "fetch(" in line),
@@ -4165,35 +4208,109 @@ raise SystemExit(rc)
         == "theage.com.au/national/x-20261225-p1.html",
     )
     r7_dup_sample = [
-        {"outlet": "herald-sun", "title": "Same story", "link": "https://www.heraldsun.com.au/news/x/news-story/abc", "published": "2026-12-24T01:00:00Z"},
-        {"outlet": "herald-sun", "title": "Same story", "link": "https://m.heraldsun.com.au/news/x/story/abc/amp?utm_source=fb", "published": "2026-12-24T02:00:00Z"},
-        {"outlet": "the-age", "title": "Same story", "link": "https://www.theage.com.au/news/x/news-story/abc", "published": "2026-12-24T01:00:00Z"},
-        {"outlet": "the-age", "title": "Same story", "link": "https://www.theage.com.au/news/x/story/def", "published": "2026-12-25T01:00:00Z"},
+        {"outlet": "herald-sun", "title": "Same story", "link": "https://www.heraldsun.com.au/news/x/news-story/abc", "published": "2026-12-24T01:00:00Z", "summary": "Same summary."},
+        {"outlet": "herald-sun", "title": "Same story", "link": "https://m.heraldsun.com.au/news/x/story/abc/amp?utm_source=fb", "published": "2026-12-24T02:00:00Z", "summary": "Same summary."},
+        {"outlet": "the-age", "title": "Same story", "link": "https://www.theage.com.au/news/x/news-story/abc", "published": "2026-12-22T01:00:00Z", "summary": "First summary."},
+        {"outlet": "the-age", "title": "Same story", "link": "https://www.theage.com.au/news/x/story/def", "published": "2026-12-25T01:00:00Z", "summary": "Later summary."},
     ]
     r7_dup_sample_report = duplicate_module.audit_articles(r7_dup_sample)
     check(
-        "duplicate audit finds same-outlet URL variants and cross-day titles without merging outlets",
+        "duplicate audit finds same-outlet URL variants, same-day title violations and allowed follow-ups without merging outlets",
         r7_dup_sample_report["withinOutletUrlDuplicateGroups"] == 1
         and r7_dup_sample_report["withinOutletTitleDuplicateGroups"] == 1
+        and r7_dup_sample_report["withinOutletTitleFollowUpGroups"] == 1
+        and r7_dup_sample_report["withinOutletTitleFollowUpArticles"] == 2
         and r7_dup_sample_report["crossOutletTitleGroupsKeptSeparate"] == 1
-        and r7_dup_sample_report["crossOutletUrlGroupsKeptSeparate"] == 0,
+        and r7_dup_sample_report["crossOutletUrlGroupsKeptSeparate"] == 0
+        and len(r7_dup_sample_report["infoLines"]) == 2
+        and all(line.startswith("INFO:") for line in r7_dup_sample_report["infoLines"]),
         str(r7_dup_sample_report),
     )
+    r9_follow_text = "same headline across a follow-up day"
+    r9_dup_allowed = [
+        {"outlet": "daily-telegraph", "title": r9_follow_text, "link": "https://www.dailytelegraph.com.au/news/a/news-story/a", "published": "2026-12-22T01:00:00Z", "summary": "Day one summary."},
+        {"outlet": "daily-telegraph", "title": r9_follow_text, "link": "https://www.dailytelegraph.com.au/news/b/news-story/b", "published": "2026-12-24T01:00:00Z", "summary": "  Day \n two summary. "},
+    ]
+    r9_dup_allowed_report = duplicate_module.audit_articles(r9_dup_allowed)
     check(
-        "saved data has no within-outlet URL duplicates or near-title pairs (one known different-URL title collision is reported)",
-        r7_dup_report["withinOutletUrlDuplicateGroups"] == 0
-        and r7_dup_report["withinOutletTitleDuplicateGroups"] <= 1
-        and r7_dup_report["withinOutletNearTitlePairs"] == 0,
-        str({key: r7_dup_report[key] for key in ("totalArticles", "withinOutletUrlDuplicateGroups", "withinOutletTitleDuplicateGroups", "withinOutletNearTitlePairs", "crossOutletTitleGroupsKeptSeparate")}),
+        "same-title group more than one day apart with different summaries is allowed as an info follow-up",
+        r9_dup_allowed_report["withinOutletTitleDuplicateGroups"] == 0
+        and r9_dup_allowed_report["withinOutletTitleFollowUpGroups"] == 1
+        and r9_dup_allowed_report["withinOutletTitleFollowUpArticles"] == 2
+        and r9_dup_allowed_report["infoLines"][0].startswith("INFO: allowed same-title follow-up groups: 1 (2 stories")
+        and r9_dup_allowed_report["samples"]["titleFollowUps"][0]["spanDays"] == 2,
+        str(r9_dup_allowed_report),
     )
-    if r7_dup_report["withinOutletTitleDuplicateGroups"]:
-        r8_title_dup = r7_dup_report["samples"]["titleDuplicates"][0]
-        check(
-            "the one reported title collision has different story links and dates (URL dedupe unchanged)",
-            r8_title_dup["outlet"] == "daily-telegraph" and len(set(r8_title_dup.get("dates", []))) >= 2
-            and r7_dup_report["withinOutletUrlDuplicateGroups"] == 0,
-            str(r8_title_dup),
-        )
+    r9_dup_same_day = [
+        {"outlet": "the-west-australian", "title": r9_follow_text, "link": "https://thewest.com.au/news/a", "published": "2026-12-24T01:00:00Z", "summary": "Morning summary."},
+        {"outlet": "the-west-australian", "title": r9_follow_text, "link": "https://thewest.com.au/news/b", "published": "2026-12-24T11:00:00Z", "summary": "Evening summary."},
+    ]
+    r9_dup_one_day = [
+        {"outlet": "the-west-australian", "title": r9_follow_text, "link": "https://thewest.com.au/news/a", "published": "2026-12-24T01:00:00Z", "summary": "First summary."},
+        {"outlet": "the-west-australian", "title": r9_follow_text, "link": "https://thewest.com.au/news/b", "published": "2026-12-25T01:00:00Z", "summary": "Second summary."},
+    ]
+    r9_dup_same_summary = [
+        {"outlet": "the-west-australian", "title": r9_follow_text, "link": "https://thewest.com.au/news/a", "published": "2026-12-22T01:00:00Z", "summary": "Same summary."},
+        {"outlet": "the-west-australian", "title": r9_follow_text, "link": "https://thewest.com.au/news/b", "published": "2026-12-25T01:00:00Z", "summary": " Same  summary. "},
+    ]
+    r9_dup_same_day_report = duplicate_module.audit_articles(r9_dup_same_day)
+    r9_dup_one_day_report = duplicate_module.audit_articles(r9_dup_one_day)
+    r9_dup_same_summary_report = duplicate_module.audit_articles(r9_dup_same_summary)
+    check(
+        "same-day same-title and one-day-apart same-title groups stay violations with no info line",
+        r9_dup_same_day_report["withinOutletTitleDuplicateGroups"] == 1
+        and r9_dup_same_day_report["withinOutletTitleFollowUpGroups"] == 0
+        and r9_dup_same_day_report["infoLines"] == []
+        and r9_dup_one_day_report["withinOutletTitleDuplicateGroups"] == 1
+        and r9_dup_one_day_report["withinOutletTitleFollowUpGroups"] == 0
+        and r9_dup_one_day_report["infoLines"] == [],
+        str(r9_dup_same_day_report) + str(r9_dup_one_day_report),
+    )
+    check(
+        "same-title stories more than one day apart with the same summary stay a violation",
+        r9_dup_same_summary_report["withinOutletTitleDuplicateGroups"] == 1
+        and r9_dup_same_summary_report["withinOutletTitleFollowUpGroups"] == 0
+        and r9_dup_same_summary_report["infoLines"] == [],
+        str(r9_dup_same_summary_report),
+    )
+    r9_original_load_articles = duplicate_module.load_articles
+    r9_dup_cli_results = []
+    try:
+        for label, fixture in (("allowed", r9_dup_allowed), ("same-day", r9_dup_same_day)):
+            duplicate_module.load_articles = lambda fixture=fixture: fixture
+            out_buf, err_buf = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out_buf), contextlib.redirect_stderr(err_buf):
+                rc = duplicate_module.main()
+            parsed = json.loads(out_buf.getvalue())
+            r9_dup_cli_results.append((label, rc, parsed["withinOutletTitleDuplicateGroups"], err_buf.getvalue()))
+    finally:
+        duplicate_module.load_articles = r9_original_load_articles
+    check(
+        "duplicate audit exits 0 with info lines on stderr for allowed follow-ups and exits 1 for same-day duplicates",
+        r9_dup_cli_results[0][1] == 0 and r9_dup_cli_results[0][2] == 0
+        and "INFO: allowed same-title follow-up groups: 1 (2 stories" in r9_dup_cli_results[0][3]
+        and r9_dup_cli_results[1][1] == 1 and r9_dup_cli_results[1][2] == 1
+        and r9_dup_cli_results[1][3] == "",
+        str(r9_dup_cli_results),
+    )
+    check(
+        "saved data duplicate audit separates allowed follow-ups from violations and has no URL or near-title duplicates",
+        r7_dup_report["withinOutletUrlDuplicateGroups"] == 0
+        and r7_dup_report["withinOutletNearTitlePairs"] == 0
+        and all(group["allowed"] and group["spanDays"] > 1 and group["summariesDiffer"] for group in r7_dup_report["samples"]["titleFollowUps"])
+        and all(not group["allowed"] for group in r7_dup_report["samples"]["titleDuplicates"])
+        and all(line.startswith("INFO:") for line in r7_dup_report["infoLines"]),
+        str({key: r7_dup_report[key] for key in ("totalArticles", "withinOutletUrlDuplicateGroups", "withinOutletTitleDuplicateGroups", "withinOutletTitleFollowUpGroups", "withinOutletTitleFollowUpArticles", "withinOutletNearTitlePairs")}),
+    )
+    r8_follow_ups = r7_dup_report["samples"]["titleFollowUps"]
+    r8_title_dup = next((group for group in r8_follow_ups if group["outlet"] == "daily-telegraph"), None)
+    check(
+        "the Daily Telegraph same-title follow-up is allowed with different links, two dates and different summaries (URL dedupe unchanged)",
+        r8_title_dup is not None and r8_title_dup["count"] == 2 and len(r8_title_dup["dates"]) >= 2
+        and r8_title_dup["spanDays"] > 1 and r8_title_dup["summariesDiffer"] is True
+        and r7_dup_report["withinOutletUrlDuplicateGroups"] == 0,
+        str(r8_title_dup),
+    )
 
     # ------------------------------------------------------------------
     # Round 8: sharded story data, run history, cold-start order and retry
@@ -4592,7 +4709,7 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
             first_state.get("total") == 2 and first_state.get("loadedShards") == 1
             and first_state.get("shardCount") == 2
             and first_state.get("titles") == ["Surviving headline"]
-            and first_read.get("resultCount") == "1 shown of 2 total"
+            and first_read.get("resultCount") == "1 shown in loaded stories of 2 total"
             and first_read.get("hasLoadOlder") is True and first_read.get("hasLoadMore") is False
             and cache_probe.get("count") == 4 and cache_probe.get("olderFetchedEarly") is False,
             str(first_state) + str(first_read),
@@ -4648,6 +4765,323 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
         and r8_runs_path.stat().st_size <= c.RUNS_MAX_BYTES
         and len(json.loads(r8_runs_path.read_text(encoding="utf-8")).get("runs", [])) <= c.RUNS_MAX_ENTRIES,
         str(r8_runs_path),
+    )
+
+    # ------------------------------------------------------------------
+    # Round 9: search and filters across shards, honest counts, memory,
+    # data quality panel, duplicate audit rule, run history and stage1_check.
+    # ------------------------------------------------------------------
+    r9_no_evidence_url = "https://www.adelaidenow.com.au/messenger/mount-gambier/riverland-hospital-worker-paul-francis-rushes-to-emergency-ward-after-daughter-jessica-critically-injured-in-monash-crash/news-story/9669beb8b4fff5da04c40504ad66e6d7"
+    r9_news_url = "https://www.heraldsun.com.au/news/breaking-news/worker-rushes-to-help/news-story/abc123"
+    r9_opinion_url = "https://www.heraldsun.com.au/news/opinion/foo/news-story/abc"
+    check(
+        "default section URL evidence checks News paths, AFR paths, opinion paths and no-evidence URLs",
+        not c.url_has_section_evidence(r9_no_evidence_url)
+        and c.url_has_section_evidence(r9_news_url)
+        and c.url_has_section_evidence("https://www.afr.com/politics/federal/foo-p123")
+        and c.url_has_section_evidence(r9_opinion_url)
+        and not c.url_has_section_evidence("https://example.com/story/abc"),
+    )
+    r9_default_valid = copy.deepcopy(r8_story(9201, "2026-12-25T01:00:00Z"))
+    r9_default_valid.update({
+        "outlet": "advertiser", "outletName": "The Advertiser", "link": r9_no_evidence_url,
+        "section": "News", "sectionRaw": "", "sectionSource": "default", "source": "direct",
+    })
+    r9_default_bad_url = copy.deepcopy(r9_default_valid)
+    r9_default_bad_url["link"] = r9_news_url
+    r9_default_bad_section = copy.deepcopy(r9_default_valid)
+    r9_default_bad_section["section"] = "Sport"
+    r9_default_bad_raw = copy.deepcopy(r9_default_valid)
+    r9_default_bad_raw["sectionRaw"] = "news"
+    def r9_default_issues(article):
+        return [
+            issue
+            for failure in c.validate_articles([article], feeds)
+            for issue in failure.get("issues", [])
+            if "default section" in issue
+        ]
+    r9_valid_issues = r9_default_issues(r9_default_valid)
+    r9_bad_url_issues = r9_default_issues(r9_default_bad_url)
+    r9_bad_sec_issues = r9_default_issues(r9_default_bad_section)
+    r9_bad_raw_issues = r9_default_issues(r9_default_bad_raw)
+    check(
+        "default section validation accepts News only with empty sectionRaw and no URL section evidence",
+        r9_valid_issues == [] and len(r9_bad_url_issues) == 1 and len(r9_bad_sec_issues) == 1 and len(r9_bad_raw_issues) == 1,
+        str([r9_valid_issues, r9_bad_url_issues, r9_bad_sec_issues, r9_bad_raw_issues]),
+    )
+    r9_repair_keep = copy.deepcopy(r9_default_valid)
+    r9_repair_keep["summarySource"] = "feed"
+    r9_keep_result = c.repair_article(r9_repair_keep)
+    r9_repair_url = copy.deepcopy(r9_default_valid)
+    r9_repair_url.update({"outlet": "herald-sun", "outletName": "Herald Sun", "link": r9_news_url, "summarySource": "feed"})
+    r9_url_result = c.repair_article(r9_repair_url)
+    check(
+        "repair keeps default News when the URL has no section evidence and converts to url when it does",
+        r9_keep_result[0] is False
+        and r9_repair_keep["section"] == "News" and r9_repair_keep["sectionRaw"] == ""
+        and r9_repair_keep["sectionSource"] == "default"
+        and r9_url_result[0] is True
+        and r9_repair_url["section"] == "News" and r9_repair_url["sectionRaw"] == "news"
+        and r9_repair_url["sectionSource"] == "url",
+        str([r9_keep_result, r9_repair_keep, r9_url_result, r9_repair_url]),
+    )
+    r9_q_articles = [
+        dict(r8_story(9301, "2026-12-25T01:00:00Z"), outlet="advertiser", outletName="The Advertiser", link=r9_no_evidence_url, section="News", sectionRaw="", sectionSource="default", source="direct", summary="Latest default story.", summarySource="feed"),
+        dict(r8_story(9302, "2026-12-22T01:00:00Z"), title="Follow-up headline", link="https://www.heraldsun.com.au/news/follow-a/news-story/a", summary="Day one summary.", summarySource="feed"),
+        dict(r8_story(9303, "2026-12-25T01:00:00Z"), title="Follow-up headline", link="https://www.heraldsun.com.au/news/follow-b/news-story/b", summary="Day two summary.", summarySource="feed"),
+        dict(r8_story(9304, "2026-12-25T02:00:00Z"), title="Same day headline", link="https://www.heraldsun.com.au/news/same-c/news-story/c", summary="Morning summary.", summarySource="feed"),
+        dict(r8_story(9305, "2026-12-25T03:00:00Z"), title="Same day headline", link="https://www.heraldsun.com.au/news/same-d/news-story/d", summary="Evening summary.", summarySource="feed"),
+        dict(r8_story(9306, "2026-12-25T04:00:00Z"), title="Duplicate link story", link="https://www.heraldsun.com.au/news/dup/news-story/dup", summary="One summary.", summarySource="feed"),
+        dict(r8_story(9307, "2026-12-25T05:00:00Z"), title="Duplicate link story copy", link="https://www.heraldsun.com.au/news/dup/news-story/dup?utm_source=x", summary="Two summary.", summarySource="feed"),
+    ]
+    r9_quality = c.data_quality_summary(r9_q_articles)
+    check(
+        "data quality summary counts oldest story, default section, duplicate links, follow-ups and same-day duplicates",
+        r9_quality["oldestPublished"] == "2026-12-22T01:00:00Z"
+        and r9_quality["defaultSectionCount"] == 1
+        and r9_quality["duplicateLinkGroups"] == 1 and r9_quality["duplicateLinks"] == 1
+        and r9_quality["titleFollowUpGroups"] == 1 and r9_quality["titleFollowUpStories"] == 2
+        and r9_quality["titleDuplicateGroups"] == 1 and r9_quality["titleDuplicateStories"] == 2,
+        str(r9_quality),
+    )
+    with tempfile.TemporaryDirectory() as r9_quality_dir:
+        r9_quality_index = Path(r9_quality_dir) / "data" / "index.json"
+        r9_q_saved = c.write_articles_output({
+            "updated": "2026-12-25T05:00:00Z", "articles": r9_q_articles,
+            "outletCounts": {"advertiser": 1, "herald-sun": 6},
+        }, feeds, path=r9_quality_index)
+        r9_q_doc = json.loads(r9_quality_index.read_text(encoding="utf-8"))
+    check(
+        "index.json carries the computed quality object from the collector",
+        r9_q_saved is True and r9_q_doc.get("quality") == r9_quality,
+        str(r9_q_doc.get("quality")),
+    )
+
+    if init_probe is not None and "_error" not in init_probe:
+        r9_chips = init_probe.get("r9Chips", {})
+        r9_filter_during = init_probe.get("r9FilterDuring", {})
+        r9_filter_after = init_probe.get("r9FilterAfter", {})
+        r9_search_during = init_probe.get("r9SearchDuring", {})
+        r9_search_after = init_probe.get("r9SearchAfter", {})
+        r9_label_during = init_probe.get("r9LabelDuring", {})
+        r9_label_after = init_probe.get("r9LabelAfter", {})
+        r9_all_fail = init_probe.get("r9AllFail", {})
+        r9_all_retry = init_probe.get("r9AllRetry", {})
+        r9_search_empty = init_probe.get("r9SearchEmpty", {})
+        r9_chip_html = r9_chips.get("html", "")
+        r9_label_html = r9_chips.get("labels", "")
+        r9_filter_urls = [call.get("url", "") for call in r9_filter_after.get("calls", [])]
+        r9_search_urls = [call.get("url", "") for call in r9_search_after.get("calls", [])]
+        check(
+            "outlet and label chip counts come from whole-dataset index counts while older shards are unloaded",
+            'data-outlet="all"' in r9_chip_html and 'All outlets <span class="count" aria-hidden="true">2</span>' in r9_chip_html
+            and 'data-outlet="herald-sun"' in r9_chip_html and 'Herald Sun <span class="count" aria-hidden="true">1</span>' in r9_chip_html
+            and 'data-outlet="the-age"' in r9_chip_html and 'The Age <span class="count" aria-hidden="true">1</span>' in r9_chip_html
+            and 'data-label="Leans right"' in r9_label_html and 'Leans right <span class="count" aria-hidden="true">1</span>' in r9_label_html
+            and 'data-label="Leans left"' in r9_label_html and 'Leans left <span class="count" aria-hidden="true">1</span>' in r9_label_html
+            and r9_chips.get("resultCount") == "1 shown in loaded stories of 2 total",
+            str(r9_chips),
+        )
+        check(
+            "outlet filter with zero results in the newest shard shows a loading note and loads older shards",
+            r9_filter_during.get("loading") is True
+            and "Loading older stories" in r9_filter_during.get("feed", "")
+            and r9_filter_during.get("resultCount") == "0 shown in loaded stories of 2 total"
+            and r9_filter_during.get("loadedShards") == 1
+            and r9_filter_after.get("loading") is False
+            and r9_filter_after.get("loadedShards") == 2 and r9_filter_after.get("loaded") == 2
+            and r9_filter_after.get("resultCount") == "1 shown of 2 total"
+            and "Older Age headline" in r9_filter_after.get("feed", "")
+            and "Loading older stories" not in r9_filter_after.get("feed", "")
+            and any("stories/2026-11.json" in url for url in r9_filter_urls),
+            str(r9_filter_during) + str(r9_filter_after),
+        )
+        check(
+            "search shows a loading note, loads unloaded shards and finds older-shard stories",
+            r9_search_during.get("loading") is True
+            and "Loading older stories" in r9_search_during.get("feed", "")
+            and r9_search_after.get("loading") is False
+            and r9_search_after.get("loadedShards") == 2 and r9_search_after.get("shardCount") == 2
+            and r9_search_after.get("resultCount") == "1 shown of 2 total"
+            and "Older Age headline" in r9_search_after.get("feed", "")
+            and "Loading older stories" not in r9_search_after.get("feed", "")
+            and r9_search_after.get("titles") == ["Surviving headline", "Older Age headline"]
+            and any("stories/2026-11.json" in url for url in r9_search_urls),
+            str(r9_search_during) + str(r9_search_after),
+        )
+        check(
+            "label filter triggers loading older shards and finds the older-shard outlet",
+            r9_label_during.get("loading") is True
+            and "Loading older stories" in r9_label_during.get("feed", "")
+            and r9_label_after.get("loading") is False and r9_label_after.get("loadedShards") == 2
+            and r9_label_after.get("resultCount") == "1 shown of 2 total"
+            and "Older Age headline" in r9_label_after.get("feed", ""),
+            str(r9_label_during) + str(r9_label_after),
+        )
+        check(
+            "failed older-shard load during search keeps loaded stories and shows an error with retry",
+            r9_all_fail.get("loading") is False
+            and r9_all_fail.get("loadedShards") == 1
+            and bool(r9_all_fail.get("error"))
+            and "Older stories could not load. Try again." in r9_all_fail.get("feed", "")
+            and 'id="loadAllRetry"' in r9_all_fail.get("feed", "")
+            and "No articles match these filters." not in r9_all_fail.get("feed", "")
+            and r9_all_fail.get("titles") == ["Surviving headline"]
+            and "Older Age headline" not in r9_all_fail.get("feed", ""),
+            str(r9_all_fail),
+        )
+        check(
+            "retry after a failed older-shard load fetches all remaining shards and shows the match",
+            r9_all_retry.get("loading") is False and r9_all_retry.get("error") == ""
+            and r9_all_retry.get("loadedShards") == 2
+            and r9_all_retry.get("resultCount") == "1 shown of 2 total"
+            and "Older Age headline" in r9_all_retry.get("feed", "")
+            and "Loading older stories" not in r9_all_retry.get("feed", ""),
+            str(r9_all_retry),
+        )
+        check(
+            "search with no matches after all shards load shows zero of total and the empty note",
+            r9_search_empty.get("loadedShards") == 2 and r9_search_empty.get("loading") is False
+            and r9_search_empty.get("resultCount") == "0 shown of 2 total"
+            and "No articles match these filters." in r9_search_empty.get("feed", "")
+            and "Loading older stories" not in r9_search_empty.get("feed", ""),
+            str(r9_search_empty),
+        )
+
+    check(
+        "About page has a plain data quality panel with stories per outlet, oldest story, last update, default count and duplicates",
+        'id="quality"' in about and 'id="dataQuality"' in about
+        and "Data quality" in about and "stories per outlet" in about
+        and 'src="runs.js"' in about and 'data/runs.json' in about
+        and 'fetchAboutData("index.json")' in runs_js and 'fetchAboutData("outlets.json")' in runs_js
+        and "renderDataQuality" in runs_js and "oldestPublished" in runs_js
+        and "defaultSectionCount" in runs_js and "duplicateLinks" in runs_js
+        and "titleFollowUpGroups" in runs_js and "titleDuplicateGroups" in runs_js
+        and "Stories per outlet" in runs_js and "Data quality could not load" in runs_js
+        and ".quality-wrap" in styles and ".quality-outlets" in styles and ".loading-older" in styles,
+    )
+    check(
+        "app search and filter source uses loading note, retry and loaded-count wording",
+        "Loading older stories" in app_js
+        and "Older stories could not load. Try again." in app_js
+        and "shown in loaded stories of" in app_js
+        and "loadAllRemainingShards" in app_js
+        and "setSearchQuery" in app_js and "setOutletFilter" in app_js and "setLabelFilter" in app_js
+        and "whole-dataset counts" in app_js and "index.json" in app_js,
+    )
+
+    stage1_tool = load_module("stage1_check_tool", ROOT / "tools" / "stage1_check.py")
+    stage1_labels = [label for label, _ in stage1_tool.GATES]
+    stage1_commands = " ".join(" ".join(command or []) for _, command in stage1_tool.GATES)
+    stage1_source = (ROOT / "tools" / "stage1_check.py").read_text(encoding="utf-8")
+    check(
+        "stage1_check.py has all eight gates, prints PASS or FAIL per gate and ends with one final line",
+        stage1_labels == [
+            "Offline suite", "Data validation", "Health", "Section audit",
+            "Link checks", "Duplicate audit", "Internal links", "README checks",
+        ]
+        and "tests/adversarial_check.py" in stage1_commands
+        and "collector/collect.py --validate-data" in stage1_commands
+        and "collector/collect.py --check-health" in stage1_commands
+        and "tests/section_audit.py --sample 20" in stage1_commands
+        and "tests/link_check.py --sample 60" in stage1_commands
+        and "tests/duplicate_audit.py" in stage1_commands
+        and "tests/internal_link_check.py" in stage1_commands
+        and "STAGE 1 CHECK: PASS" in stage1_source and "STAGE 1 CHECK: FAIL" in stage1_source
+        and "PASS  {label}" in stage1_source and "FAIL  {label}" in stage1_source
+        and "Duplicate audit" in stage1_source and "INFO:" in stage1_source
+        and stage1_tool.check_readme()[0] is True,
+        stage1_tool.check_readme()[1],
+    )
+    link_workflow_text = (ROOT / ".github" / "workflows" / "link-check.yml").read_text(encoding="utf-8")
+    check(
+        "CI live check workflow calls tools/stage1_check.py and tests workflow watches tools",
+        "python tools/stage1_check.py" in link_workflow_text
+        and "python tests/link_check.py" not in link_workflow_text
+        and "python tests/section_audit.py" not in link_workflow_text
+        and "python tests/internal_link_check.py" not in link_workflow_text
+        and '"tools/**"' in tests_workflow,
+    )
+
+    r9_runs_script = r'''
+import importlib.util, json, sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import email.utils
+
+root = Path(sys.argv[1]); work = Path(sys.argv[2])
+spec = importlib.util.spec_from_file_location("collector_r9runs", root / "collector" / "collect.py")
+c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
+data_dir = work / "docs" / "data"; data_dir.mkdir(parents=True)
+c.DATA_PATH = data_dir / "index.json"
+c.HEALTH_PATH = data_dir / "health.json"
+c.RUNS_PATH = data_dir / "runs.json"
+c.FEEDS_PATH = work / "feeds.json"
+feeds = [{"outlet": "herald-sun", "name": "Herald Sun", "type": "direct", "url": "https://example.com/feed.xml", "domain": "heraldsun.com.au"}]
+(work / "feeds.json").write_text(json.dumps({"feeds": feeds}), encoding="utf-8")
+now = datetime.now(timezone.utc)
+state = {"mode": "ok"}
+def fake_fetch(url):
+    if state["mode"] == "fail":
+        raise RuntimeError("feed down")
+    pub = email.utils.format_datetime(now - timedelta(hours=1), usegmt=True)
+    items = "".join(
+        f"<item><title>Fresh story {i}</title><link>https://www.heraldsun.com.au/news/fresh-{i}/news-story/fresh-{i}</link><pubDate>{pub}</pubDate><description>Fresh summary sentence {i}.</description></item>"
+        for i in range(15)
+    )
+    return f'<rss version="2.0"><channel>{items}</channel></rss>'.encode("utf-8")
+c.fetch = fake_fetch
+c.fetch_page_section = lambda url: ""
+c.time.sleep = lambda seconds: None
+c.remove_broken_links = lambda articles, run_dt: (articles, [])
+
+def run_once(mode):
+    state["mode"] = mode
+    rc = getattr(c, "main")([])
+    runs_path = c.RUNS_PATH
+    raw = runs_path.read_bytes() if runs_path.exists() else b""
+    runs = json.loads(raw.decode("utf-8")).get("runs", []) if raw else []
+    health = json.loads(c.HEALTH_PATH.read_text(encoding="utf-8")) if c.HEALTH_PATH.exists() else {}
+    return {"rc": rc, "runs": len(runs), "lastStatus": runs[-1]["status"] if runs else None, "bytes": raw, "healthStatus": health.get("status")}
+
+r1 = run_once("ok"); r2 = run_once("ok"); r3 = run_once("fail"); r4 = run_once("fail")
+print(json.dumps({
+    "r1": {k: v for k, v in r1.items() if k != "bytes"},
+    "r2": {k: v for k, v in r2.items() if k != "bytes"},
+    "r3": {k: v for k, v in r3.items() if k != "bytes"},
+    "r4": {k: v for k, v in r4.items() if k != "bytes"},
+    "quietUnchanged": r1["bytes"] == r2["bytes"] and r3["bytes"] == r4["bytes"],
+    "warnChanged": r2["bytes"] != r3["bytes"],
+}))
+'''
+    with tempfile.TemporaryDirectory() as r9_runs_dir:
+        r9_runs_proc = subprocess.run(
+            [sys.executable, "-c", r9_runs_script, str(ROOT), r9_runs_dir],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=40,
+        )
+        try:
+            r9_runs_out = json.loads(r9_runs_proc.stdout.strip().splitlines()[-1])
+        except Exception:
+            r9_runs_out = None
+        r9_quiet_lines = r9_runs_proc.stdout.count("Run history unchanged: stories, health and status did not change.")
+    check(
+        "run history records first run, skips quiet runs, and records a run when the status differs",
+        r9_runs_proc.returncode == 0 and r9_runs_out is not None
+        and r9_runs_out["r1"]["runs"] == 1 and r9_runs_out["r1"]["lastStatus"] == "ok"
+        and r9_runs_out["r2"]["runs"] == 1 and r9_runs_out["r2"]["lastStatus"] == "ok"
+        and r9_runs_out["quietUnchanged"] is True and r9_quiet_lines == 2
+        and r9_runs_out["r3"]["runs"] == 2 and r9_runs_out["r3"]["lastStatus"] == "fail"
+        and r9_runs_out["r3"]["healthStatus"] == "fail"
+        and r9_runs_out["r4"]["runs"] == 2 and r9_runs_out["r4"]["lastStatus"] == "fail"
+        and r9_runs_out["warnChanged"] is True,
+        (r9_runs_proc.stderr or r9_runs_proc.stdout)[-800:] + str(r9_runs_out),
+    )
+    check(
+        "collector main limits run-history writes to story, health or overall status changes",
+        'previous_status = previous_runs[-1].get("status") if previous_runs else None' in collector_src
+        and 'status_changed = previous_status != health["status"]' in collector_src
+        and "should_record = bool(data_changed or health_changed or status_changed)" in collector_src
+        and "Run history unchanged: stories, health and status did not change." in collector_src,
     )
 
     # 47. README covers round 5 rules and commands.
@@ -4712,6 +5146,21 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
         readme_text[-500:],
     )
 
+    check(
+        "README explains round 9 search across shards, whole-dataset counts, loading note, memory walk, data quality panel, duplicate follow-up rule, default section, quiet runs and stage1_check",
+        "search" in readme_text.lower() and "loading note" in readme_text
+        and "in loaded stories" in readme_text and "whole-dataset" in readme_text
+        and "Load older" in readme_text and "same-title follow-up" in readme_text
+        and "more than one day" in readme_text and "summaries differ" in readme_text
+        and "Data quality" in readme_text and "oldest story" in readme_text
+        and "default-section" in readme_text and "quiet run" in readme_text
+        and "status differs" in readme_text and "stage1_check.py" in readme_text
+        and "651.3" in readme_text and "5,792.2" in readme_text
+        and "2.54 MB" in readme_text and "0.88 KB per card" in readme_text
+        and "32 MB" in readme_text and "683" in readme_text
+        and "4,919" in readme_text and "499,685" in readme_text and "43,934" in readme_text,
+        readme_text[-600:],
+    )
     check(
         "offline test suite made no unexpected network calls",
         _NETWORK_GUARD["blocked"] == guard_calls_after_self_test and _NETWORK_GUARD["active"],

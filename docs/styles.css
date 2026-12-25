@@ -649,7 +649,17 @@ h1 {
   .outlets-guide, .method { padding: 16px; }
 }
 
-/* Older shards load only on request; errors stay next to the button. */
+/* Older shards load on request, search or filter; errors stay next to the button. */
+.loading-older {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: #2b3e3a;
+  font-size: 13px;
+  text-align: center;
+}
+
 .older-error {
   margin: 4px 0 0;
   padding: 10px 12px;
@@ -672,6 +682,22 @@ h1 {
 .run-status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-soft); color: #2b3e3a; }
 .run-status.warn { background: #3a2f12; color: #ffe4a8; }
 .run-status.fail { background: #3d1a17; color: #ffd7d1; }
+
+/* Plain data quality counts on the About page. */
+.quality-wrap { margin: 12px 0 4px; overflow-x: auto; }
+.quality-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin: 0 0 12px; }
+.quality-list div { border-bottom: 1px solid var(--line); padding: 6px 0; }
+.quality-list dt { color: var(--muted); font-size: 12px; font-weight: 700; }
+.quality-list dd { margin: 2px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.quality-subhead { margin: 12px 0 6px; font-size: 15px; }
+.quality-outlets { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.quality-outlets th, .quality-outlets td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.quality-outlets th { font-size: 12px; color: var(--muted); font-weight: 700; }
+.quality-outlets td:last-child, .quality-outlets th:last-child { text-align: right; }
+.quality-outlets tr:last-child td { border-bottom: 0; }
+@media (max-width: 440px) {
+  .quality-list { grid-template-columns: 1fr; }
+}
 
 /* A failed source on an ok outlet is shown as a source note under the card. */
 .outlet-source-note {

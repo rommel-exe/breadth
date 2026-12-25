@@ -6,7 +6,9 @@ const state = {
   shards: [],
   loadedShards: 0,
   loadingOlder: false,
+  loadingAll: false,
   olderError: "",
+  allError: "",
   outlets: new Map(),
   outlet: "all",
   label: "all",
@@ -217,29 +219,56 @@ function renderHealth(data) {
   note.textContent = text;
 }
 
-function renderChips() {
-  const outletCounts = new Map();
-  for (const article of state.articles) {
-    outletCounts.set(article.outlet, (outletCounts.get(article.outlet) || 0) + 1);
+function totalSavedStories() {
+  if (state.totalStories != null && Number.isFinite(Number(state.totalStories))) {
+    return Number(state.totalStories);
   }
+  return state.articles.length;
+}
 
+function renderChips() {
+  const loadedOutletCounts = new Map();
+  for (const article of state.articles) {
+    loadedOutletCounts.set(article.outlet, (loadedOutletCounts.get(article.outlet) || 0) + 1);
+  }
+  const hasIndexCounts = state.outletCounts && typeof state.outletCounts === "object";
+  const outletCountFor = (id) => {
+    if (hasIndexCounts) {
+      const value = Number(state.outletCounts[id]);
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    }
+    return loadedOutletCounts.get(id) || 0;
+  };
+  // Chip counts are whole-dataset counts from index.json, never loaded-shard
+  // counts, so they stay honest while older shards are still on disk only.
+  const allOutletTotal = totalSavedStories();
   const outletActive = state.outlet === "all";
   const articleCount = (count) => `${count} article${count === 1 ? "" : "s"}`;
-  const outletButtons = [`<button type="button" class="chip ${outletActive ? "active" : ""}" data-outlet="all" aria-pressed="${outletActive}" aria-label="All outlets, ${articleCount(state.articles.length)}">All outlets <span class="count" aria-hidden="true">${state.articles.length}</span></button>`];
+  const outletButtons = [`<button type="button" class="chip ${outletActive ? "active" : ""}" data-outlet="all" aria-pressed="${outletActive}" aria-label="All outlets, ${articleCount(allOutletTotal)}">All outlets <span class="count" aria-hidden="true">${allOutletTotal}</span></button>`];
   const outletOrder = [...state.outlets.keys()];
   for (const id of outletOrder) {
     const info = outletInfo(id);
-    const count = outletCounts.get(id) || 0;
+    const count = outletCountFor(id);
     const active = state.outlet === id;
     outletButtons.push(`<button type="button" class="chip ${active ? "active" : ""}" data-outlet="${escapeHtml(id)}" aria-pressed="${active}" aria-label="${escapeHtml(info.name)} outlet, ${articleCount(count)}">${escapeHtml(info.name)} <span class="count" aria-hidden="true">${count}</span></button>`);
   }
   $("outletChips").innerHTML = outletButtons.join("");
 
   const labelCounts = new Map();
-  for (const article of state.articles) {
-    if (state.outlet !== "all" && article.outlet !== state.outlet) continue;
-    const label = outletInfo(article.outlet).label || "Unrated";
-    labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+  if (hasIndexCounts) {
+    for (const [id, rawCount] of Object.entries(state.outletCounts)) {
+      if (state.outlet !== "all" && id !== state.outlet) continue;
+      const count = Number(rawCount);
+      if (!Number.isFinite(count) || count <= 0) continue;
+      const label = outletInfo(id).label || "Unrated";
+      labelCounts.set(label, (labelCounts.get(label) || 0) + count);
+    }
+  } else {
+    for (const article of state.articles) {
+      if (state.outlet !== "all" && article.outlet !== state.outlet) continue;
+      const label = outletInfo(article.outlet).label || "Unrated";
+      labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+    }
   }
   if (state.label !== "all" && !labelCounts.has(state.label)) {
     state.label = "all";
@@ -258,20 +287,48 @@ function renderChips() {
 
   document.querySelectorAll("[data-outlet]").forEach((button) => {
     button.addEventListener("click", () => {
-      state.outlet = button.dataset.outlet;
-      state.visible = 60;
-      renderChips();
-      renderFeed();
+      setOutletFilter(button.dataset.outlet);
     });
   });
   document.querySelectorAll("[data-label]").forEach((button) => {
     button.addEventListener("click", () => {
-      state.label = button.dataset.label;
-      state.visible = 60;
-      renderChips();
-      renderFeed();
+      setLabelFilter(button.dataset.label);
     });
   });
+}
+
+function hasActiveViewFilter() {
+  return state.outlet !== "all" || state.label !== "all" || state.query.trim() !== "";
+}
+
+function setOutletFilter(outlet) {
+  state.outlet = outlet;
+  state.visible = 60;
+  renderChips();
+  renderFeed();
+  return ensureAllShardsForActiveView();
+}
+
+function setLabelFilter(label) {
+  state.label = label;
+  state.visible = 60;
+  renderChips();
+  renderFeed();
+  return ensureAllShardsForActiveView();
+}
+
+function setSearchQuery(query) {
+  state.query = query;
+  state.visible = 60;
+  renderFeed();
+  return ensureAllShardsForActiveView();
+}
+
+function ensureAllShardsForActiveView() {
+  if (!hasActiveViewFilter() || state.loadedShards >= state.shards.length) {
+    return Promise.resolve(true);
+  }
+  return loadAllRemainingShards();
 }
 
 function filteredArticles() {
@@ -307,6 +364,23 @@ function cappedStories(list) {
   return ordered.filter((_, index) => keep.has(index));
 }
 
+function resultCountText(list) {
+  if (state.totalStories == null) return `${list.length} shown`;
+  if (state.loadedShards < state.shards.length) {
+    return `${list.length} shown in loaded stories of ${state.totalStories} total`;
+  }
+  return `${list.length} shown of ${state.totalStories} total`;
+}
+
+function bindLoadAllRetry() {
+  const retry = $("loadAllRetry");
+  if (retry) {
+    retry.addEventListener("click", () => {
+      loadAllRemainingShards();
+    });
+  }
+}
+
 function renderFeed() {
   const matches = filteredArticles();
   const trimmed = matches.length > WORST_CASE_STORY_LIMIT;
@@ -314,16 +388,21 @@ function renderFeed() {
   if (trimmed) {
     console.warn(`Breadth worst-case trim fired: ${matches.length} stories matched, showing ${list.length} (limit ${FEED_CAP}, input over ${WORST_CASE_STORY_LIMIT})`);
   }
-  const countText = state.totalStories == null
-    ? `${list.length} shown`
-    : `${list.length} shown of ${state.totalStories} total`;
-  $("resultCount").textContent = countText;
+  $("resultCount").textContent = resultCountText(list);
+  const loadingNote = state.loadingAll
+    ? `<p class="loading-older" role="status">Loading older stories to check every saved story...</p>`
+    : "";
+  const allErrorNote = state.allError && !state.loadingAll
+    ? `<p class="older-error" role="alert">${escapeHtml(state.allError)}</p><button type="button" class="load-more" id="loadAllRetry">Try loading older stories</button>`
+    : "";
   if (!list.length) {
-    $("feed").innerHTML = `<p class="empty">No articles match these filters.</p>`;
+    const emptyNote = state.loadingAll || state.allError ? "" : `<p class="empty">No articles match these filters.</p>`;
+    $("feed").innerHTML = loadingNote + emptyNote + allErrorNote;
+    bindLoadAllRetry();
     return;
   }
   const shown = list.slice(0, state.visible);
-  let html = shown.map((article, index) => {
+  let html = loadingNote + shown.map((article, index) => {
     const info = outletInfo(article.outlet);
     const label = info.label || "Unrated";
     const summary = (article.summary || "").trim();
@@ -355,7 +434,7 @@ function renderFeed() {
   }).join("");
   if (list.length > state.visible) {
     html += `<button class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button>`;
-  } else if (state.loadedShards < state.shards.length) {
+  } else if (state.loadedShards < state.shards.length && !state.loadingAll) {
     if (state.olderError) {
       html += `<p class="older-error" role="alert">${escapeHtml(state.olderError)}</p>`;
     }
@@ -363,6 +442,7 @@ function renderFeed() {
   } else if (state.olderError) {
     html += `<p class="older-error" role="alert">${escapeHtml(state.olderError)}</p>`;
   }
+  if (allErrorNote) html += allErrorNote;
   $("feed").innerHTML = html;
   document.querySelectorAll(".why-link").forEach((button) => {
     button.addEventListener("click", () => {
@@ -394,6 +474,7 @@ function renderFeed() {
       loadNextShard();
     });
   }
+  bindLoadAllRetry();
 }
 
 function renderOutletGuide() {
@@ -481,8 +562,22 @@ function addOutletsFromArticles(articles) {
   }
 }
 
+function mergeShardArticles(data) {
+  addOutletsFromArticles(data.articles);
+  const known = new Set(state.articles.map((article) => `${article.outlet}\u0000${article.link || ""}\u0000${article.title || ""}`));
+  const fresh = [];
+  for (const article of data.articles) {
+    if (!article || typeof article !== "object") continue;
+    const key = `${article.outlet}\u0000${article.link || ""}\u0000${article.title || ""}`;
+    if (known.has(key)) continue;
+    known.add(key);
+    fresh.push(article);
+  }
+  state.articles = normalizeShardArticles(state.articles.concat(fresh));
+}
+
 async function loadNextShard() {
-  if (state.loadingOlder || state.loadedShards >= state.shards.length) return false;
+  if (state.loadingOlder || state.loadingAll || state.loadedShards >= state.shards.length) return false;
   const shard = state.shards[state.loadedShards];
   state.loadingOlder = true;
   state.olderError = "";
@@ -492,17 +587,7 @@ async function loadNextShard() {
     if (!response.ok) throw new Error(`older shard HTTP ${response.status}`);
     const data = await response.json();
     if (!data || !Array.isArray(data.articles)) throw new Error("older shard has an unexpected shape");
-    addOutletsFromArticles(data.articles);
-    const known = new Set(state.articles.map((article) => `${article.outlet}\u0000${article.link || ""}\u0000${article.title || ""}`));
-    const fresh = [];
-    for (const article of data.articles) {
-      if (!article || typeof article !== "object") continue;
-      const key = `${article.outlet}\u0000${article.link || ""}\u0000${article.title || ""}`;
-      if (known.has(key)) continue;
-      known.add(key);
-      fresh.push(article);
-    }
-    state.articles = normalizeShardArticles(state.articles.concat(fresh));
+    mergeShardArticles(data);
     state.loadedShards += 1;
     state.visible += 60;
     state.loadingOlder = false;
@@ -510,10 +595,47 @@ async function loadNextShard() {
     renderStats({ updated: state.updated });
     renderChips();
     renderFeed();
+    if (hasActiveViewFilter() && state.loadedShards < state.shards.length) {
+      ensureAllShardsForActiveView();
+    }
     return true;
   } catch (error) {
     state.loadingOlder = false;
     state.olderError = "The older stories could not load. Try again later.";
+    renderFeed();
+    return false;
+  }
+}
+
+async function loadAllRemainingShards() {
+  if (state.loadingAll) return false;
+  if (state.loadedShards >= state.shards.length) return true;
+  if (state.loadingOlder) return false;
+  state.loadingAll = true;
+  state.allError = "";
+  renderChips();
+  renderFeed();
+  try {
+    const pending = state.shards.slice(state.loadedShards);
+    const docs = await Promise.all(pending.map(async (shard) => {
+      const response = await fetch(dataUrl(shard.file), { cache: "no-store" });
+      if (!response.ok) throw new Error(`older shard HTTP ${response.status}`);
+      const data = await response.json();
+      if (!data || !Array.isArray(data.articles)) throw new Error("older shard has an unexpected shape");
+      return data;
+    }));
+    for (const data of docs) mergeShardArticles(data);
+    state.loadedShards = state.shards.length;
+    state.loadingAll = false;
+    state.allError = "";
+    renderStats({ updated: state.updated });
+    renderChips();
+    renderFeed();
+    return true;
+  } catch (error) {
+    state.loadingAll = false;
+    state.allError = "Older stories could not load. Try again.";
+    renderChips();
     renderFeed();
     return false;
   }
@@ -528,7 +650,9 @@ async function init() {
   state.shards = [];
   state.loadedShards = 0;
   state.loadingOlder = false;
+  state.loadingAll = false;
   state.olderError = "";
+  state.allError = "";
   state.outlets = new Map();
   state.health = null;
   state.outlet = "all";
@@ -596,9 +720,7 @@ async function init() {
     renderFeed();
     renderOutletGuide();
     $("search").addEventListener("input", (event) => {
-      state.query = event.target.value;
-      state.visible = 60;
-      renderFeed();
+      setSearchQuery(event.target.value);
     });
   } catch (error) {
     state.articles = [];

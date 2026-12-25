@@ -69,13 +69,88 @@ function renderRecentRuns(data) {
   </table>`;
 }
 
+let aboutDataSeq = 0;
+async function fetchAboutData(name) {
+  aboutDataSeq += 1;
+  const response = await fetch(`data/${name}?v=${Date.now()}-${aboutDataSeq}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(`${name} HTTP ${response.status}`);
+  return response.json();
+}
+
+function runMelbourneDate(iso) {
+  if (!iso) return "Time unknown";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "Time unknown";
+  return new Intl.DateTimeFormat("en-AU", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Australia/Melbourne",
+  }).format(date).replace(/\s+/g, " ");
+}
+
+function renderDataQuality(index, outletsData) {
+  const wrap = document.getElementById("dataQuality");
+  if (!wrap) return;
+  if (!index || typeof index !== "object") throw new Error("data quality has an unexpected shape");
+  const counts = index.outletCounts && typeof index.outletCounts === "object" ? index.outletCounts : {};
+  const outletList = outletsData && Array.isArray(outletsData.outlets) ? outletsData.outlets : [];
+  const names = new Map(outletList.map((outlet) => [outlet.id, outlet.name || outlet.id]));
+  const rows = Object.entries(counts)
+    .map(([id, count]) => [names.get(id) || id, runNumber(count)])
+    .sort((a, b) => a[0].localeCompare(b[0]));
+  const totalStories = Number.isFinite(Number(index.total)) ? Number(index.total) : rows.reduce((sum, row) => sum + row[1], 0);
+  const quality = index.quality && typeof index.quality === "object" ? index.quality : {};
+  const countText = (value, unit) => {
+    const count = Number(value);
+    if (!Number.isFinite(count)) return "Not available";
+    return `${count} ${unit === "stories" && count === 1 ? "story" : unit}`;
+  };
+  const followText = Number.isFinite(Number(quality.titleFollowUpGroups))
+    ? `${runNumber(quality.titleFollowUpGroups)} group${runNumber(quality.titleFollowUpGroups) === 1 ? "" : "s"}, ${runNumber(quality.titleFollowUpStories)} stories`
+    : "Not available";
+  const detailRows = [
+    ["Last update", index.updated ? runMelbourneTime(index.updated) : "Not available"],
+    ["Stories", String(totalStories)],
+    ["Oldest story", quality.oldestPublished ? runMelbourneDate(quality.oldestPublished) : "Not available"],
+    ["Default-section stories", countText(quality.defaultSectionCount, "stories")],
+    ["Duplicate links", countText(quality.duplicateLinks, "extra stories")],
+    ["Same-title follow-ups allowed", followText],
+    ["Same-title duplicate groups", countText(quality.titleDuplicateGroups, "groups")],
+  ];
+  const detail = detailRows
+    .map(([label, value]) => `<div><dt>${escapeRunText(label)}</dt><dd>${escapeRunText(value)}</dd></div>`)
+    .join("");
+  const outletRows = rows
+    .map(([name, count]) => `<tr><td>${escapeRunText(name)}</td><td>${count}</td></tr>`)
+    .join("");
+  wrap.innerHTML = `<dl class="quality-list">${detail}</dl>
+    <h3 class="quality-subhead">Stories per outlet</h3>
+    <table class="quality-outlets">
+      <thead><tr><th scope="col">Outlet</th><th scope="col">Stories</th></tr></thead>
+      <tbody>${outletRows}</tbody>
+    </table>`;
+}
+
+async function initDataQuality() {
+  const wrap = document.getElementById("dataQuality");
+  if (!wrap) return;
+  try {
+    const [index, outlets] = await Promise.all([
+      fetchAboutData("index.json"),
+      fetchAboutData("outlets.json").catch(() => ({ outlets: [] })),
+    ]);
+    renderDataQuality(index, outlets);
+  } catch (error) {
+    wrap.innerHTML = '<p class="runs-empty">Data quality could not load. Try again later.</p>';
+  }
+}
+
 async function initRecentRuns() {
   const wrap = document.getElementById("recentRuns");
   if (!wrap) return;
   try {
-    const response = await fetch(`data/runs.json?v=${Date.now()}`, { cache: "no-store" });
-    if (!response.ok) throw new Error(`run history HTTP ${response.status}`);
-    const data = await response.json();
+    const data = await fetchAboutData("runs.json");
     if (!data || !Array.isArray(data.runs)) throw new Error("run history has an unexpected shape");
     renderRecentRuns(data);
   } catch (error) {
@@ -84,3 +159,4 @@ async function initRecentRuns() {
 }
 
 initRecentRuns();
+initDataQuality();

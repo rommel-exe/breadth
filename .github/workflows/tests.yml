@@ -9,6 +9,7 @@ on:
     paths:
       - "collector/**"
       - "tests/**"
+      - "tools/**"
       - "feeds.json"
       - "docs/*.html"
       - "docs/*.js"

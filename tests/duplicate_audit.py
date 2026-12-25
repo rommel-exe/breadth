@@ -11,6 +11,7 @@ import re
 import sys
 import urllib.parse
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,6 +85,22 @@ def title_tokens(title: str | None) -> set[str]:
     return {token for token in normalize_title(title).split() if token not in TITLE_STOPWORDS}
 
 
+def normalize_summary(summary: str | None) -> str:
+    return re.sub(r"\s+", " ", str(summary or "").strip())
+
+
+def date_span_days(dates: list[str]) -> int:
+    parsed: list[date] = []
+    for value in dates:
+        try:
+            parsed.append(date.fromisoformat(str(value)[:10]))
+        except ValueError:
+            pass
+    if len(parsed) < 2:
+        return 0
+    return (max(parsed) - min(parsed)).days
+
+
 def raw_variant_flags(link: str | None) -> dict[str, bool]:
     text = link or ""
     parsed = urllib.parse.urlsplit(text)
@@ -118,11 +135,39 @@ def audit_articles(articles: list[dict]) -> dict:
         for (outlet, key), group in url_groups.items()
         if key and len(group) > 1
     ]
-    title_duplicates = [
-        {"outlet": outlet, "title": key, "count": len(group), "dates": sorted({str(item.get("published") or "")[:10] for item in group})}
-        for (outlet, key), group in title_groups.items()
-        if key and len(group) > 1 and len({str(item.get("published") or "")[:10] for item in group}) > 1
-    ]
+    title_duplicates = []
+    title_follow_ups = []
+    for (outlet, key), group in title_groups.items():
+        if not key or len(group) <= 1:
+            continue
+        dates = sorted({str(item.get("published") or "")[:10] for item in group})
+        summaries_differ = len({normalize_summary(item.get("summary")) for item in group}) > 1
+        span_days = date_span_days(dates)
+        allowed = len(dates) >= 2 and span_days > 1 and summaries_differ
+        record = {
+            "outlet": outlet,
+            "title": key,
+            "count": len(group),
+            "dates": dates,
+            "spanDays": span_days,
+            "summariesDiffer": summaries_differ,
+            "allowed": allowed,
+        }
+        if allowed:
+            title_follow_ups.append(record)
+        else:
+            title_duplicates.append(record)
+    info_lines = []
+    if title_follow_ups:
+        info_lines.append(
+            f"INFO: allowed same-title follow-up groups: {len(title_follow_ups)} "
+            f"({sum(group['count'] for group in title_follow_ups)} stories; dates more than one day apart and summaries differ)"
+        )
+        for group in title_follow_ups:
+            info_lines.append(
+                f"INFO: allowed same-title follow-up: {group['outlet']} | {group['count']} stories | "
+                f"dates {', '.join(group['dates'])} | summaries differ"
+            )
 
     near_pairs = []
     for outlet, items in by_outlet.items():
@@ -166,13 +211,17 @@ def audit_articles(articles: list[dict]) -> dict:
         "withinOutletUrlDuplicateArticles": sum(group["count"] for group in url_duplicates),
         "withinOutletTitleDuplicateGroups": len(title_duplicates),
         "withinOutletTitleDuplicateArticles": sum(group["count"] for group in title_duplicates),
+        "withinOutletTitleFollowUpGroups": len(title_follow_ups),
+        "withinOutletTitleFollowUpArticles": sum(group["count"] for group in title_follow_ups),
         "withinOutletNearTitlePairs": len(near_pairs),
+        "infoLines": info_lines,
         "savedUrlVariantFlags": flags,
         "crossOutletTitleGroupsKeptSeparate": cross_title_groups,
         "crossOutletUrlGroupsKeptSeparate": cross_url_groups,
         "samples": {
             "urlDuplicates": url_duplicates[:10],
             "titleDuplicates": title_duplicates[:10],
+            "titleFollowUps": title_follow_ups[:10],
             "nearPairs": near_pairs[:10],
         },
     }
@@ -181,6 +230,8 @@ def audit_articles(articles: list[dict]) -> dict:
 def main() -> int:
     report = audit_articles(load_articles())
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    for line in report.get("infoLines", []):
+        print(line, file=sys.stderr)
     has_within_duplicates = (
         report["withinOutletUrlDuplicateGroups"] > 0
         or report["withinOutletTitleDuplicateGroups"] > 0

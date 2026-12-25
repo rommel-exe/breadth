@@ -1,8 +1,50 @@
 {
   "month": "2026-12",
   "part": 1,
-  "count": 626,
+  "count": 625,
   "articles": [
+    {
+      "outlet": "the-west-australian",
+      "outletName": "The West Australian",
+      "title": "Australia is the global leader of eating disorders anorexia and bulimia with problem forecast to worsen",
+      "link": "https://thewest.com.au/news/health/australia-is-the-global-leader-of-eating-disorders-anorexia-and-bulimia-with-problem-forecast-to-worsen-c-23340387",
+      "published": "2026-12-25T07:01:07Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "Australia is a global leader in rates of anorexia and bulimia with new research placing the country ahead of every other nation, and their prevalence is only expected to grow.",
+      "summarySource": "feed",
+      "source": "direct",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
+      "outlet": "the-age",
+      "outletName": "The Age",
+      "title": "From overwhelming joy to mental health episodes, this is Christmas in a busy hospital",
+      "link": "https://www.theage.com.au/national/victoria/from-overwhelming-joy-to-mental-health-episodes-this-is-christmas-in-a-busy-hospital-20261225-p61opk.html",
+      "published": "2026-12-25T06:54:10Z",
+      "section": "News",
+      "sectionRaw": "National / Victoria",
+      "sectionSource": "category",
+      "summary": "While most Victorians tucked into Christmas lunch, these workers were dealing with everything from newborns to keeping our sickest people alive.",
+      "summarySource": "feed",
+      "source": "direct",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
+      "outlet": "smh",
+      "outletName": "The Sydney Morning Herald",
+      "title": "From overwhelming joy to mental health episodes, this is Christmas in a busy hospital",
+      "link": "https://www.smh.com.au/national/victoria/from-overwhelming-joy-to-mental-health-episodes-this-is-christmas-in-a-busy-hospital-20261225-p61opk.html",
+      "published": "2026-12-25T06:54:10Z",
+      "section": "News",
+      "sectionRaw": "National / Victoria",
+      "sectionSource": "category",
+      "summary": "While most Victorians tucked into Christmas lunch, these workers were dealing with everything from newborns to keeping our sickest people alive.",
+      "summarySource": "feed",
+      "source": "direct",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
     {
       "outlet": "the-age",
       "outletName": "The Age",
@@ -132,6 +174,20 @@
       "firstSeen": "2026-12-25T06:30:58Z"
     },
     {
+      "outlet": "guardian-au",
+      "outletName": "Guardian Australia",
+      "title": "Alarm at US building new Jerusalem embassy on Palestinian land",
+      "link": "https://www.theguardian.com/us-news/2026/dec/25/alarm-at-us-building-new-jerusalem-embassy-on-palestinian-land",
+      "published": "2026-12-25T06:00:44Z",
+      "section": "World",
+      "sectionRaw": "US foreign policy",
+      "sectionSource": "category",
+      "summary": "Landowners’ families fear no change under Gadi Eisenkot after approval of 3,000 homes in occupied West Bank Israel has been engaged in the steady appropriation of land owned by Palestinians for…",
+      "summarySource": "feed",
+      "source": "direct",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
       "outlet": "the-west-australian",
       "outletName": "The West Australian",
       "title": "Thousands kick off Christmas Day at church services across Perth to sing and give thanks",
@@ -154,8 +210,8 @@
       "section": "Culture",
       "sectionRaw": "entertainment",
       "sectionSource": "url",
-      "summary": "",
-      "summarySource": "none",
+      "summary": "Doomsday and Dune: Part Three, ‘Dunesday’ has officially beaten out ‘Barbenheimer’ at the box office, with fans hitting the cinemas in droves to see the popular double-barrel sequel films.",
+      "summarySource": "feed",
       "source": "google-news",
       "googleId": "CBMi_gFBVV95cUxOT1FmWmU3YVRRMlAyN3dDTFJMb0E1dTQ5YkxGeDYwbEdEQk9SVnBScnpRdVMyLXVfRE1YNkpwc3JPbUQ2cTBMTjZIZlRnWS1YYktSbEhCVEU2R2JwWldlWm9jUUR0ZE9MSWtuUTMwSFgzSDVxRjRXS1A5d05hMmxZVW5yV1dmdDJsRE1IX0I0V0dLeHJCNXR2NE5qQ0RNcmpQRmp1Ty1Eeno2R1NtVW1ZcDJnUnBidUlIby1VdXpjTG4ybEo2blhjSWhnSy0zUzNSR0ZfQTFnM2ZORHRBZ1QtcDB5WG9SV2EwTUhyYXUtYVFaM2Fqdk40SEthODRjUQ",
       "firstSeen": "2026-12-25T05:46:54Z"
@@ -607,8 +663,8 @@
       "section": "News",
       "sectionRaw": "news",
       "sectionSource": "url",
-      "summary": "",
-      "summarySource": "none",
+      "summary": "A man is in police custody after a bizarre marine incident at Tweed Heads in which an anchor rope was cut, causing two boats to collide.",
+      "summarySource": "feed",
       "source": "google-news",
       "googleId": "CBMi9gFBVV95cUxQZDRDbVYxZWNIMFhSXzF6UU9ScThhekozMmxUdHM2bUpMb0xKb2gxTUMxSDNtWjBNNlZyN01yYXItN0VDRUFRTmFDdHVMV3JSY0h1dWVZeTFMWi1TZlY0eDU5UUJBTVFVWGd4UnIyNms4cVJYTGFFbWRiTGl5TDVfS2wwQTNDaW9iUzJZOEV0S3YweVRLQTE1ZjV1ZklCNlVpNEphWGdndmZ0S1EzOUp4RnBWMHpFbHliUUN1eXlab3FEVGhkLU5pRkhCXzJkaWNJYU5KXzdSNU9OTmtMdGNmMXZBSWx5ellZaURJZzlhaXFwUFlLQVE",
       "firstSeen": "2026-12-25T05:00:21Z"
@@ -812,8 +868,8 @@
       "section": "Culture",
       "sectionRaw": "entertainment",
       "sectionSource": "url",
-      "summary": "",
-      "summarySource": "none",
+      "summary": "The premise of The Unlikely Cook is simple. Running over eight episodes, Awkwafina goes from zero cooking experience to launching a pop-up restaurant as a tribute to her family and their...",
+      "summarySource": "feed",
       "source": "google-news",
       "googleId": "CBMiggJBVV95cUxNRVE0cXBlQmJGbWRxNENzSDA3UmpuYWlPbVRMcmc4eXphejZmZ0VCc053ekt5X09KRm5WcWZaUVFfajF1anhIU1dEd1l6Mkd5LTdnV2RwQllqUlEzSk5zb1dHMWVKSENVclFjTkt5N3ZPTjZIX2RVdFMzN2lqaGN5MzdrRVJiRmV0LWpuTlBvbFVCdVpNNTRGT3dIVmdzNl9IMk9ZUUItLWVocWp5YVF0NnJMcklLUkM1NEszNnNkbXdmdGhpSlpHZjFneE8waDdZdlBPcjhBMHJFUnNIRndZS2VkdXdxRVotOHJPRURHcGdVeW9hbFJ0akNkN1JZdHlVUGc",
       "firstSeen": "2026-12-25T05:00:21Z"
@@ -2344,6 +2400,20 @@
       "summarySource": "feed"
     },
     {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Ukrainian soldier welcomes Christmas truce but longs for home",
+      "link": "https://www.theaustralian.com.au/news/ukrainian-soldier-welcomes-christmas-truce-but-longs-for-home/video/bda3179df0beef493ad6b3f75765b6a7",
+      "published": "2026-12-24T22:30:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "Ukrainian servicemen gathered for a Christmas Eve meal on the front line of the nearly five-year-old war with Russia welcomed a holiday ceasefire as a \"breath of fresh air\" but doubted it would...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
       "outlet": "mercury",
       "outletName": "The Mercury",
       "title": "Tasmanian couple battle bushfire and flood in 24 hours",
@@ -2386,6 +2456,20 @@
       "source": "google-news",
       "googleId": "CBMi_gFBVV95cUxQaUFPOU1ZMEUxNkMwbzBzLVhjOGNucGFWNExTUTh1ZUtRaThPZUthM2R0SGtLdGM3M2VhWTd0ZVF0SXY1SEZTdW43bkdUbVZSUHNGY0xrbV91STJ4RTJOaktkTE45RzR6OHhXeHN3SmJhbEdXT016eXIwTkJGQWt0YVhtbjhRNWtSeHBmOVE2UkdwcHFDOXE3amxsZVVJX1hZeFhMMnFGOEhXTGxZbXFpbFE2MXFURzk0UEtDcTBvOUhwQmxvSjFzNXRqQkwtckh5Yk9OU0ZDbkJ0dE82ajhwOTFHbWVGalpmMkN6b2xnci1yN3NyNXo2Tk5JZGFuUQ",
       "firstSeen": "2026-12-25T05:00:21Z"
+    },
+    {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Hasina’s Awami League members eye return despite security fears",
+      "link": "https://www.theaustralian.com.au/news/hasinas-awami-league-members-eye-return-despite-security-fears/video/90218e61528f08456d5930f6592256f0",
+      "published": "2026-12-24T22:08:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "Awami League Leader Rokeya Prachy said on Thursday (December 24) that a return to Bangladesh was being planned between December 25 and 28 under the direction of ousted Prime Minister Sheikh Hasina,...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
     },
     {
       "outlet": "advertiser",
@@ -2977,6 +3061,20 @@
       "firstSeen": "2026-12-25T05:00:21Z"
     },
     {
+      "outlet": "mercury",
+      "outletName": "The Mercury",
+      "title": "Princess Kate photograph that made history",
+      "link": "https://www.themercury.com.au/entertainment/celebrity-life/royals/princess-kate-photograph-that-made-history/news-story/9911fc7639e96162c6434f04feafcad8",
+      "published": "2026-12-24T19:22:00Z",
+      "section": "Culture",
+      "sectionRaw": "entertainment",
+      "sectionSource": "url",
+      "summary": "If you’re going to be Queen one day, there’s one word that’s going to come up a helluva lot. No, not ‘Koh-i-Noor’ or ‘neo-colonialism’ or ‘ceremonial ribbon-cutting’, but ‘history’. Have a...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
       "outlet": "the-australian",
       "outletName": "The Australian",
       "title": "Pope hopes 'peace of Christmas' will spread around the world",
@@ -3375,6 +3473,20 @@
       "firstSeen": "2026-12-25T06:30:58Z"
     },
     {
+      "outlet": "the-australian",
+      "outletName": "The Australian",
+      "title": "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach",
+      "link": "https://www.theaustralian.com.au/news/latest-news/damaging-winds-and-flood-alerts-hit-nsw-coast-during-wild-christmas-storm/news-story/66310f1de43acafe2c0b0b46fa87683a",
+      "published": "2026-12-24T18:17:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "The moment beachgoers in Sydney’s east were left reeling after they were hit by massive wave has been revealed as the city battles wild weather on Christmas Day.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
       "outlet": "daily-telegraph",
       "outletName": "The Daily Telegraph",
       "title": "Hedged eyes back-to-back wins in Christmas Stakes at Sandown",
@@ -3683,6 +3795,20 @@
       "sectionRaw": "companies",
       "sectionSource": "url",
       "summarySource": "feed"
+    },
+    {
+      "outlet": "herald-sun",
+      "outletName": "Herald Sun",
+      "title": "Crosscourt NBL column: NBA legend DeMarcus Cousins heading to Gold Coast, as expansion call looms",
+      "link": "https://www.heraldsun.com.au/sport/basketball/crosscourt-nbl-column-nba-legend-demarcus-cousins-heading-to-gold-coast-as-expansion-call-looms/news-story/85ef31ca3ce897d79edeae8643146748",
+      "published": "2026-12-24T18:00:00Z",
+      "section": "Sport",
+      "sectionRaw": "sport",
+      "sectionSource": "url",
+      "summary": "Star DeMarcus Cousins is Gold Coast bound in January to check out the sun and surf as the city prepares to become the NBL’s next expansion franchise.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
     },
     {
       "outlet": "smh",
@@ -4165,8 +4291,8 @@
       "summary": "US Secretary of State Marco Rubio has been speaking to Cuba, President Donald Trump told reporters on Thursday (December 24) while also saying Cuba was in a \"weakened state\" and warning that it…",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4193,8 +4319,8 @@
       "summary": "December’s Cold Moon – the third and final supermoon of 2026 – appeared as a Christmas Eve supermoon across Australian skies. Around the world skywatchers were dazzled by the lunar event that…",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Nation",
-      "sectionSource": "legacy",
+      "sectionRaw": "nation",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4310,6 +4436,20 @@
       "source": "bing",
       "firstSeen": "2026-12-25T02:41:06Z",
       "googleId": "CBMiiAJBVV95cUxOVHVTUG0xdURxOV92bTl2ZlRpYTVweDZfMkF0TmJMREhoZmlGYnFRNXIzaXBFTGhVdG9pSUw5SFh4SWpWMzVGVFFpMURSZGV1alpGTjFGSjItaFVWZ0lKTnRVNDl1NjZhemVjOFlfMWhBZWxjWng2ZzB4SUI0WmRua2VOcmIzNjJweWNJZVZEUTJkQWg1aU5nbUNJU0pEdl9BdlNGaE9rWVQwNHJkRlFUYXBBbGZCdUpxbm1KXzFLdGxhbV9HelpSVktLQ2xmM1ZCd2lGdFJEdW14dVo5S0lmcDlYWElCYVA0d3pNQk5fdU5KQWFBUUpiX0JPaTZNQ1phbFEwNGFpRnU"
+    },
+    {
+      "outlet": "courier-mail",
+      "outletName": "The Courier-Mail",
+      "title": "Organised retail gangs shift tactics to target toys and meat in Christmas surge",
+      "link": "https://www.couriermail.com.au/business/organised-retail-gangs-shift-tactics-to-target-toys-and-meat-in-christmas-surge/news-story/463b794f7808c4d7c834fb8f70926e55",
+      "published": "2026-12-24T15:30:00Z",
+      "section": "Business",
+      "sectionRaw": "business",
+      "sectionSource": "url",
+      "summary": "Shoplifters and organised retail crime gangs are changing up their methods for the Christmas trading period, with thefts of toys, accessories, clothing and premium cuts of meat rising sharply as...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
     },
     {
       "outlet": "herald-sun",
@@ -4566,6 +4706,20 @@
       "firstSeen": "2026-12-25T03:21:34Z"
     },
     {
+      "outlet": "herald-sun",
+      "outletName": "Herald Sun",
+      "title": "Two teenagers charged over violent attack on Westfield Coomera security guard",
+      "link": "https://www.heraldsun.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233",
+      "published": "2026-12-24T15:00:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "The two teenagers behind the violent attack on a Gold Coast shopping centre security guard have been sentenced but a victims advocacy group has described the outcome as lenient and putting victims...",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
       "outlet": "advertiser",
       "outletName": "The Advertiser",
       "title": "Lily-Rose Depp is ‘so in love’ and ‘so happy’ with Danielle Balbuena",
@@ -4734,8 +4888,8 @@
       "summary": "Severe weather warnings, hazardous surf and flood risks have hit NSW this Christmas as a low pressure system threatens a cyclone off North Queensland and Tasmania could see snow.",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4846,8 +5000,8 @@
       "summary": "Libya's Tripoli-based authorities on Thursday (December 24) reopened Tripoli International Airport to commercial flights after more than a decade of closure due to conflict, the prime minister of…",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -4874,8 +5028,8 @@
       "summary": "Convicted mushroom killer Erin Patterson is set to see out her third Christmas in a maximum-security prison as she nervously awaits the first hurdle in her latest court bid.",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5017,8 +5171,8 @@
       "summary": "A supermoon lit up the skies over Jerusalem on Thursday (December 24), coinciding with Christmas Eve, as residents and visitors gathered in the Old City to enjoy the festive atmosphere and capture...",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5585,8 +5739,8 @@
       "summary": "It appears Santa wasn’t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police.",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Breaking news",
-      "sectionSource": "legacy",
+      "sectionRaw": "breaking-news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5700,8 +5854,8 @@
       "summary": "Today's court listings are published as part of News Corporation's commitment to public interest journalism and are compiled from information made publicly available by the courts in each State and..",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Leader",
-      "sectionSource": "legacy",
+      "sectionRaw": "leader",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -5728,8 +5882,8 @@
       "summary": "The list is a public record of entities appearing before the relevant court and there is no suggestion whatsoever of any wrongdoing by anyone named in these lists. The previous court list article…",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -6026,8 +6180,8 @@
       "summary": "Thousands of households remain without power and multiple weather warnings are in place as a slow-moving low-pressure system threatens to bring more wild weather to NSW throughout a chilly Christmas.",
       "source": "bing",
       "firstSeen": "2026-12-25T01:33:11Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -6083,8 +6237,8 @@
       "summary": "Territorians are being warned to watch out for scams as they chase Boxing Day bargains online, with cyber criminals expected to ramp up attempts to catch out shoppers during one of the busiest sales.",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -6097,8 +6251,8 @@
       "summary": "Local council officers are set to gain powers to confiscate and pour out alcohol in public places under proposed Northern Territory liquor law changes, but the peak body representing councils says…",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -6358,8 +6512,8 @@
       "summary": "“To minimise the risk of a future act of terror like Bondi, the Australian nation must be united in eradicating anti-Semitism, keeping our gun laws strong to prevent weapons being in the wrong…",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -6372,8 +6526,8 @@
       "summary": "Australians facing years behind bars in some of the world’s toughest prisons will spend another Christmas thousands of kilometres from home, separated from their families and facing uncertain futures.",
       "source": "bing",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Truecrimeaustralia",
-      "sectionSource": "legacy",
+      "sectionRaw": "truecrimeaustralia",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -6535,6 +6689,20 @@
       "googleId": "CBMi-AFBVV95cUxQeTlfY251YjZEczMzMGRDdkJzcTJxMXdwWDhpM2VzWnFHejlwN3g1WndXOGJhWXJsckxrRWg5UEtuTk1zZklzSFRncDQyRUtYZ1dxOEV3UXA1V2R0c0ZsQ1AyamluUDIyd1h0Yl9mY2syLUMxNi0tejA1VV9QYUxaRm1LWUJKWmU5ODVERmJhaGFyZVdSWnVKWFlZa0tpVV95c0VndXVCdENNMERSNVhwNlpCQnBSTnBybnVfWTBjREFBSWgzS0xTcmoyUjZ2LWpSOFBmdG04WlVfRXI1OVAxTGFKNUV3TE9Lb1VpSVVNWERocDJWb2RhaQ"
     },
     {
+      "outlet": "advertiser",
+      "outletName": "The Advertiser",
+      "title": "Sydney to Hobart forecast favours small double-handed yachts for potential overall upset",
+      "link": "https://www.adelaidenow.com.au/news/nsw/sydney-to-hobart-forecast-favours-small-doublehanded-yachts-for-potential-overall-upset/news-story/4e173c76e2adaaf1d283b3493633fd5d",
+      "published": "2026-12-24T09:43:00Z",
+      "section": "News",
+      "sectionRaw": "news",
+      "sectionSource": "url",
+      "summary": "It’s the David and Goliath scenario some skippers fear the most - having their thunder stolen by a smaller, slower boat who flies at the end of the Hobart.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
       "outlet": "the-australian",
       "outletName": "The Australian",
       "title": "Forget perfection — the real gift is a messy family Christmas",
@@ -6688,8 +6856,8 @@
       "summary": "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno Get our breaking news email, free app or daily news podcast The bodies of…",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Tasmania",
-      "sectionSource": "legacy",
+      "sectionRaw": "australia-news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -7589,6 +7757,20 @@
       "summarySource": "feed"
     },
     {
+      "outlet": "mercury",
+      "outletName": "The Mercury",
+      "title": "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+      "link": "https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd",
+      "published": "2026-12-24T05:00:00Z",
+      "section": "Culture",
+      "sectionRaw": "entertainment",
+      "sectionSource": "url",
+      "summary": "Doomsday and Dune: Part Three, ‘Dunesday’ has officially beaten out ‘Barbenheimer’ at the box office, with fans hitting the cinemas in droves to see the popular double-barrel sequel films.",
+      "summarySource": "feed",
+      "source": "bing",
+      "firstSeen": "2026-12-25T07:11:13Z"
+    },
+    {
       "outlet": "the-west-australian",
       "outletName": "The West Australian",
       "title": "Five missing after chemical plant explosion in China",
@@ -8400,8 +8582,8 @@
       "summary": "The body of a plane's sole occupant has been found after a rescue helicopter was able to reach the crash site near a national park.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -8428,8 +8610,8 @@
       "summary": "While Christmas cheer is seen in Bethlehem's Manger Square, children are playing in rubble and sewage amid death and destruction in Gaza.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -8471,8 +8653,8 @@
       "summary": "The mother of teenager Isla Bell has made a Christmas appeal after the man who hid her daughter's body for six weeks pleaded guilty to perverting justice.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -8513,8 +8695,8 @@
       "summary": "A woman allegedly stole a firefighting vehicle while fire crews were working to extinguish an early-morning blaze on a yacht at a sailing club in the South West.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -8527,8 +8709,8 @@
       "summary": "A man has been killed after the car he was driving hit a tree in Baldivis.",
       "source": "direct",
       "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "News",
-      "sectionSource": "legacy",
+      "sectionRaw": "news",
+      "sectionSource": "url",
       "summarySource": "feed"
     },
     {
@@ -8712,202 +8894,6 @@
       "firstSeen": "2026-12-25T01:12:25Z",
       "sectionRaw": "news",
       "sectionSource": "url",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "A new kind of hero: Clint Eastwood’s reinvention of the western was his finest achievement",
-      "link": "https://www.theguardian.com/film/2026/dec/23/clint-eastwood-westerns-modern-age-christopher-frayling",
-      "published": "2026-12-23T16:54:28Z",
-      "section": "Culture",
-      "summary": "Eastwood rescued the cowboy film several times, returning just often enough to make it seem as if his character had continued to live even while we weren’t watching Clint Eastwood, colossus of…",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Film",
-      "sectionSource": "category",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Michael Holroyd, ‘wise and witty godfather of modern literary biography’, dies aged 91",
-      "link": "https://www.theguardian.com/books/2026/dec/23/michael-holroyd-literary-biography-dies-aged-91",
-      "published": "2026-12-23T16:49:11Z",
-      "section": "World",
-      "summary": "Author, known for works on Lytton Strachey, Augustus John and George Bernard Shaw, showed biography ‘could be alive, funny, penetrating’ The influential biographer Michael Holroyd, best known for his…",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "UK news",
-      "sectionSource": "category",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "A snowy churchyard, yellow corduroys and an all-white cast – it can only be Reform UK’s Christmas advert",
-      "link": "https://www.theguardian.com/politics/2026/dec/23/reform-uk-christmas-advert",
-      "published": "2026-12-23T16:04:24Z",
-      "section": "World",
-      "summary": "The party’s ‘unapologetically Christian’ festive ad invites viewers to welcome strangers in need. We have questions … If you’re wondering where Reform UK’s crypto-millions went, look no further.…",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Reform UK",
-      "sectionSource": "legacy",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "the-australian",
-      "outletName": "The Australian",
-      "title": "Iran ‘inciting violence’ amid Israel protests warns Shin Bet",
-      "link": "https://www.theaustralian.com.au/world/iran-inciting-violence-amid-israel-protests-warns-shin-bet/news-story/b09da58fe562cb3c4dda5c36eb5c8b10",
-      "published": "2026-12-23T16:00:00Z",
-      "section": "World",
-      "sectionRaw": "world",
-      "sectionSource": "url",
-      "summary": "Israel’s Shin Bet intelligence agency has warned that Iran is covertly inciting violence amid the anti-government protests that have exploded in Israel over recent days.",
-      "summarySource": "feed",
-      "source": "bing",
-      "firstSeen": "2026-12-25T02:41:06Z"
-    },
-    {
-      "outlet": "canberra-times",
-      "outletName": "The Canberra Times",
-      "title": "How to avoid the costly mistake apartment owners make with new defects",
-      "link": "https://www.canberratimes.com.au/story/9412837/building-defects-in-off-the-plan-homes-what-are-your-rights?src=rss",
-      "published": "2026-12-23T16:00:00Z",
-      "section": "Business",
-      "summary": "Our six-year-old home has building defects. What are our rights?",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Property and Development",
-      "sectionSource": "page",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Step away from the vol-au-vent! Why I say you should rethink smoked salmon this Christmas | Cody Dahler",
-      "link": "https://www.theguardian.com/commentisfree/2026/dec/23/smoked-salmon-fish-christmas-factory-farm-chemicals",
-      "published": "2026-12-23T15:31:30Z",
-      "section": "Opinion",
-      "summary": "That nice bit of fish inside your puff pastry? It’s actually factory-farmed, dyed pink and bathed in chemicals.",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "commentisfree",
-      "sectionSource": "url",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "The number of Australians on jobseeker payments long term is at a 10-year high. Tracey is one of them",
-      "link": "https://www.theguardian.com/australia-news/2026/dec/24/australians-on-jobseeker-long-term-anglicare",
-      "published": "2026-12-23T14:00:38Z",
-      "section": "News",
-      "summary": "Exclusive: Almost 73,000 people on jobseeker payments for a decade or more as access to age and disability pensions restricted, Anglicare finds Get our breaking news email, free app or daily news…",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Australia news",
-      "sectionSource": "category",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Australian mangoes taste test: Someone told me their favourite was R2E2 – what a suspicious thing to hear",
-      "link": "https://www.theguardian.com/lifeandstyle/2026/dec/24/best-mango-taste-test-australia",
-      "published": "2026-12-23T14:00:38Z",
-      "section": "Lifestyle",
-      "summary": "Nicholas Jordan and friends go cheek-to-cheek with eight varieties of mango to find a winning fruit If you value our independent journalism, we hope you’ll consider supporting us today There haven’t…",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionSource": "category",
-      "sectionRaw": "Australian food and drink",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Adam told Jetstar days in advance that he was travelling with a mobility scooter. A staff error left him stranded on a jet bridge",
-      "link": "https://www.theguardian.com/business/2026/dec/24/jetstar-passenger-mobility-scooter-travelling-with-disabilities-australia",
-      "published": "2026-12-23T14:00:38Z",
-      "section": "Business",
-      "summary": "Adam, who uses a mobility scooter, is one of many Australians with disabilities who face what he describes as ‘disrespect and disregard’ from airlines Get our breaking news email, free app or daily…",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Air transport",
-      "sectionSource": "category",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "A supermoon will light up the night sky on Christmas Eve – here’s the best time to view it in Australia",
-      "link": "https://www.theguardian.com/australia-news/2026/dec/24/supermoon-australia-time-vantage-point-sunset-moon-rising-sydney-brisbane-melbourne-adelaide-hobart-darwin-perth",
-      "published": "2026-12-23T14:00:37Z",
-      "section": "News",
-      "summary": "The first supermoon to fall on Christmas eve since 1787 will be an early treat for budding stargazers, but timing is key Get our breaking news email, free app or daily news podcast Space lovers will…",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Australia news",
-      "sectionSource": "category",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "The 20 best podcasts of 2026",
-      "link": "https://www.theguardian.com/tv-and-radio/ng-interactive/2026/dec/23/20-best-podcasts-of-2026",
-      "published": "2026-12-23T14:00:34Z",
-      "section": "Culture",
-      "summary": "From A-list-packed dramas to documentaries that felt like high-octane thrillers, it’s been a great year. Here are our critics’ picks of the finest shows *** 20 Continue reading...",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Podcasts",
-      "sectionSource": "category",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "the-australian",
-      "outletName": "The Australian",
-      "title": "Bodies of three children located by Tasmanian authorities after boat carrying five vanishes",
-      "link": "https://www.theaustralian.com.au/breaking-news/major-search-launched-off-tasmania-after-boat-carrying-two-men-and-three-children-vanishes/news-story/03d43d7e332092d60fbe8a06be8e329f",
-      "published": "2026-12-23T13:06:00Z",
-      "section": "News",
-      "sectionRaw": "breaking-news",
-      "sectionSource": "url",
-      "summary": "A desperate search is underway for five people – including three children – in waters off Tasmania’ east coast after their boat failed to return.",
-      "summarySource": "feed",
-      "source": "bing",
-      "firstSeen": "2026-12-25T02:41:06Z"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "The gift that changed me: the video games console that led to a career, a partner and a family",
-      "link": "https://www.theguardian.com/games/2026/dec/23/the-gift-that-changed-me-the-video-games-console-that-led-to-a-career-a-partner-and-a-family",
-      "published": "2026-12-23T12:00:32Z",
-      "section": "Culture",
-      "summary": "My parents had their doubts about buying me a Nintendo SNES. Decades later, I think it’s fair to say I’ve proved them wrong My boomer parents were somewhat suspicious of technology.",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "Games",
-      "sectionSource": "category",
-      "summarySource": "feed"
-    },
-    {
-      "outlet": "guardian-au",
-      "outletName": "Guardian Australia",
-      "title": "Eisenkot meeting shows Trump ready to move on from Netanyahu",
-      "link": "https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel",
-      "published": "2026-12-23T11:55:29Z",
-      "section": "World",
-      "summary": "Having backed Israel’s former PM in election, Trump talked of him in past tense while hosting ‘other guy’ at Mar-a-Lago Donald Trump’s first meeting as president with an Israeli prime minister other…",
-      "source": "direct",
-      "firstSeen": "2026-12-25T01:12:25Z",
-      "sectionRaw": "US foreign policy",
-      "sectionSource": "category",
       "summarySource": "feed"
     }
   ]

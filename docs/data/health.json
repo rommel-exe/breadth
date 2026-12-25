@@ -1,8 +1,8 @@
 {
-  "status": "ok",
-  "healthy": 12,
+  "status": "warn",
+  "healthy": 7,
   "total": 12,
-  "flagged": 0,
+  "flagged": 5,
   "rejected": 0,
   "outlets": [
     {
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T06:30:58Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     },
     {
@@ -44,7 +44,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T06:30:58Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     },
     {
@@ -58,7 +58,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T06:30:58Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     },
     {
@@ -86,21 +86,24 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T06:30:58Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     },
     {
       "outlet": "the-australian",
       "name": "The Australian",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: HTTPError: HTTP Error 429: Too Many Requests",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T06:30:58Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     },
     {
@@ -114,16 +117,19 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T06:30:58Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     },
     {
       "outlet": "daily-telegraph",
       "name": "The Daily Telegraph",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
@@ -134,43 +140,52 @@
     {
       "outlet": "courier-mail",
       "name": "The Courier-Mail",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T06:30:58Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     },
     {
       "outlet": "advertiser",
       "name": "The Advertiser",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T06:30:58Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     },
     {
       "outlet": "mercury",
       "name": "The Mercury",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T05:46:54Z",
+      "lastNewAt": "2026-12-25T07:11:13Z",
       "noNew24h": false
     }
   ]

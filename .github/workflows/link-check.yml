@@ -24,12 +24,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check internal site links
-        run: python tests/internal_link_check.py
-
-      - name: Check a live sample of article links
-        run: python tests/link_check.py --sample 60
-
-      - name: Audit raw feed sections
-        if: always()
-        run: python tests/section_audit.py --sample 20
+      - name: Run all Stage 1 checks
+        run: python tools/stage1_check.py

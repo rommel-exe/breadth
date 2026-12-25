@@ -25,7 +25,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 try:  # Python 3.9+; fall back to the Victorian DST rule below if tzdata is absent.
@@ -795,6 +795,15 @@ def section_from_url(url: str | None, default: str = "News") -> str:
         return section or ""
     section, _raw = _url_section_hint(url)
     return section or default
+
+
+def url_has_section_evidence(url: str | None) -> bool:
+    """True when the article URL itself names a section or an opinion path."""
+    if _url_opinion_segment(url):
+        return True
+    if _domain_matches(url, "afr.com"):
+        return _afr_url_section(url)[0] is not None
+    return _url_section_hint(url)[0] is not None
 
 
 def parse_page_section(page_html: str | None) -> str:
@@ -1581,14 +1590,14 @@ def repair_article(article: dict, page_fn=None) -> tuple[bool, bool]:
                 new_section = mapped
                 if not new_source:
                     new_source = "url"
-        if not new_section and old_section:
+        if not new_section and old_section and not (source == "default" and old_section == "News" and not raw):
             mapped = canonical_section_hierarchical(old_section)
             if mapped:
                 new_section = mapped
                 if not new_raw:
                     new_raw = old_section[:80]
                     new_source = "legacy"
-        if source in ("", "legacy", "default") and new_section in (None, "News") and hint_section and hint_section != "News":
+        if source in ("", "legacy", "default") and new_section in (None, "News") and hint_section:
             new_section = hint_section
             new_raw = hint_raw[:80]
             new_source = "url"
@@ -2284,6 +2293,77 @@ def record_run(record: dict, path: Path | None = None) -> bool:
     return True
 
 
+def _quality_title_key(title: object) -> str:
+    text = re.sub(r"[^a-z0-9 ]+", " ", str(title or "").lower())
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _quality_summary_key(summary: object) -> str:
+    return re.sub(r"\s+", " ", str(summary or "").strip())
+
+
+def _quality_date_span(dates: list[str]) -> int:
+    parsed: list[date] = []
+    for value in dates:
+        try:
+            parsed.append(date.fromisoformat(str(value)[:10]))
+        except ValueError:
+            pass
+    if len(parsed) < 2:
+        return 0
+    return (max(parsed) - min(parsed)).days
+
+
+def data_quality_summary(articles: list[dict]) -> dict:
+    """Small plain quality counts written into index.json for the About page."""
+    items = [article for article in (articles or []) if isinstance(article, dict)]
+    oldest_published = None
+    oldest_dt = None
+    default_count = 0
+    link_groups: dict[str, int] = {}
+    title_groups: dict[tuple[str, str], list[dict]] = {}
+    for article in items:
+        published = article.get("published")
+        parsed = parse_iso(published)
+        if parsed is not None and (oldest_dt is None or parsed < oldest_dt):
+            oldest_dt = parsed
+            oldest_published = published
+        if article.get("sectionSource") == "default":
+            default_count += 1
+        link_key = dedupe_key(article.get("link"))
+        if link_key:
+            link_groups[link_key] = link_groups.get(link_key, 0) + 1
+        title_key = _quality_title_key(article.get("title"))
+        if title_key:
+            outlet = str(article.get("outlet") or "")
+            title_groups.setdefault((outlet, title_key), []).append(article)
+    duplicate_link_groups = sum(1 for count in link_groups.values() if count > 1)
+    duplicate_links = sum(count - 1 for count in link_groups.values() if count > 1)
+    follow_groups = follow_stories = 0
+    title_duplicate_groups = title_duplicate_stories = 0
+    for group in title_groups.values():
+        if len(group) < 2:
+            continue
+        dates = sorted({str(article.get("published") or "")[:10] for article in group})
+        summaries = {_quality_summary_key(article.get("summary")) for article in group}
+        if len(dates) >= 2 and _quality_date_span(dates) > 1 and len(summaries) > 1:
+            follow_groups += 1
+            follow_stories += len(group)
+        else:
+            title_duplicate_groups += 1
+            title_duplicate_stories += len(group)
+    return {
+        "oldestPublished": oldest_published,
+        "defaultSectionCount": default_count,
+        "duplicateLinkGroups": duplicate_link_groups,
+        "duplicateLinks": duplicate_links,
+        "titleFollowUpGroups": follow_groups,
+        "titleFollowUpStories": follow_stories,
+        "titleDuplicateGroups": title_duplicate_groups,
+        "titleDuplicateStories": title_duplicate_stories,
+    }
+
+
 def validate_shard_layout(index_data: dict, index_path: Path | None = None) -> list[str]:
     """Check index entries, shard files, month boundaries, counts and sizes."""
     errors: list[str] = []
@@ -2446,6 +2526,11 @@ def validate_articles(articles: list[dict], feeds: list[dict]) -> list[dict]:
         elif section == "":
             issues.append("section outside the ten: '' (section empty: no section evidence)")
         link = article.get("link")
+        if article.get("sectionSource") == "default":
+            if section != "News" or str(article.get("sectionRaw") or "").strip():
+                issues.append("default section must be News with an empty sectionRaw")
+            elif isinstance(link, str) and link.startswith("https://") and url_has_section_evidence(link):
+                issues.append("default section used even though the URL has section evidence")
         if isinstance(link, str) and link:
             if not link.startswith("https://"):
                 issues.append(f"non-https URL: {link[:80]}")
@@ -2562,9 +2647,10 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
         "total": len(articles),
         "outletCounts": outlet_counts,
         "shards": shard_entries,
+        "quality": data_quality_summary(articles),
     }
     for key, value in output.items():
-        if key not in ("articles", "outletCounts", "shards", "version", "total"):
+        if key not in ("articles", "outletCounts", "shards", "version", "total", "quality"):
             index_doc[key] = value
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp_index = target.with_name(target.name + ".tmp")
@@ -2902,20 +2988,30 @@ def main(argv: list[str] | None = None) -> int:
             f"{sections_fixed} sections fixed, {summaries_fixed} summaries fixed, {rejected_total} rejected, "
             f"{len(articles)} total, {output['lastRun']['outlets']} outlets"
         )
-    write_health(health)
+    health_changed = write_health(health)
     duration = round(max(0.0, time.monotonic() - run_clock), 2)
-    try:
-        record_run({
-            "time": run_started,
-            "added": added_saved,
-            "rejected": rejected_total,
-            "brokenRemoved": len(broken_removed),
-            "duration": duration,
-            "status": health["status"],
-        })
-    except OSError as exc:
-        print(f"Run history could not be saved: {exc}")
-        return 1
+    previous_runs = load_runs()
+    previous_status = previous_runs[-1].get("status") if previous_runs else None
+    status_changed = previous_status != health["status"]
+    # A quiet run must not change runs.json. Record a run only when stories,
+    # health or the overall status changed; a new status (for example FAIL)
+    # is always recorded.
+    should_record = bool(data_changed or health_changed or status_changed)
+    if should_record:
+        try:
+            record_run({
+                "time": run_started,
+                "added": added_saved,
+                "rejected": rejected_total,
+                "brokenRemoved": len(broken_removed),
+                "duration": duration,
+                "status": health["status"],
+            })
+        except OSError as exc:
+            print(f"Run history could not be saved: {exc}")
+            return 1
+    else:
+        print("Run history unchanged: stories, health and status did not change.")
     print_health(health)
     write_step_summary(health)
     if errors:
