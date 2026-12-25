@@ -1,8 +1,9 @@
 name: Tests
 
 # Offline checks only: no feeds, no Google or Bing, no network.
-# Bot data commits touch only docs/data/articles.json and docs/data/health.json,
-# so they do not match these path filters and do not start a test run.
+# Bot data commits touch only docs/data/index.json, docs/data/stories/,
+# docs/data/health.json and docs/data/runs.json, so they do not match these
+# path filters and do not start a test run.
 on:
   push:
     paths:

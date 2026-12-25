@@ -1,5 +1,12 @@
 const state = {
   articles: [],
+  totalStories: null,
+  outletCounts: null,
+  updated: null,
+  shards: [],
+  loadedShards: 0,
+  loadingOlder: false,
+  olderError: "",
   outlets: new Map(),
   outlet: "all",
   label: "all",
@@ -41,6 +48,7 @@ const RELATIVE_HOURS_LIMIT = 6;
 // The site shows every saved story. The fair 480 selector is an emergency
 // guard only; the 1 MB data guard keeps normal feeds well below this limit.
 const WORST_CASE_STORY_LIMIT = 5000;
+const SHARD_PATH_RE = /^stories\/[0-9]{4}-[0-9]{2}(?:-[0-9]+)?\.json$/;
 
 function melbourneZoneLabel(date) {
   let offset = "";
@@ -139,17 +147,24 @@ function healthSummary(health) {
 }
 
 function renderStats(data) {
-  const outletCount = new Set(state.articles.map((a) => a.outlet)).size;
+  const loadedOutletCount = new Set(state.articles.map((a) => a.outlet)).size;
+  const outletCount = state.outletCounts ? Object.keys(state.outletCounts).length : loadedOutletCount;
+  const articleTotal = state.totalStories == null ? state.articles.length : state.totalStories;
   const summary = healthSummary(state.health);
   const healthyValue = summary ? `${summary.returnedStories}/${summary.total}` : "–";
   $("stats").innerHTML = `
-    <div class="stat"><strong>${state.articles.length}</strong><span>Articles</span></div>
+    <div class="stat"><strong>${articleTotal}</strong><span>Articles</span></div>
     <div class="stat"><strong>${outletCount}</strong><span>Outlets</span></div>
     <div class="stat"><strong>${healthyValue}</strong><span>Outlets returned stories</span></div>
   `;
   const updated = data.updated ? formatTime(data.updated) : "not yet";
   $("headerMeta").textContent = `Last updated ${updated}`;
   renderHealth(data);
+}
+
+function outletMainFeedFailed(outlet) {
+  if (typeof outlet.mainFeedFailed === "boolean") return outlet.mainFeedFailed;
+  return /^Main feed (failed|returned 0 items)/i.test(String(outlet.sourceNote || ""));
 }
 
 function outletReason(outlet) {
@@ -169,16 +184,14 @@ function renderHealth(data) {
     return;
   }
   const { outlets, flagged, noted, returnedStories, total, noNewCount, rejected } = summary;
-  // Worst status decides the overall state: any down is FAIL, anything else
-  // flagged (including an outlet with no new stories in 24h), rejected
-  // articles or a source note (a failed source on an outlet that still has
-  // 15 or more merged stories) is WARN. Stale stays flagged, so it is not
-  // counted as an outlet that returned stories. The stats card uses the same
-  // summary helper, so the card label and this note cannot give different
-  // numbers.
+  // Worst status decides the overall state: any down is FAIL. Anything else
+  // flagged (under 15 stories or stale), rejected articles, a failed main
+  // feed or an outlet with no new stories in 24h is WARN. A Google backup
+  // sourceNote alone keeps overall OK while still showing on the page.
+  const mainFailed = outlets.some(outletMainFeedFailed);
   const overall = outlets.some((outlet) => outlet.status === "down")
     ? "fail"
-    : flagged.length || rejected || noted.length ? "warn" : "ok";
+    : flagged.length || rejected || noNewCount || mainFailed ? "warn" : "ok";
   const overallWord = { fail: "FAIL", warn: "WARN", ok: "OK" }[overall];
   const noNewText = `${noNewCount} outlet${noNewCount === 1 ? "" : "s"} with no new stories in 24h`;
   const rejectedText = rejected
@@ -301,7 +314,10 @@ function renderFeed() {
   if (trimmed) {
     console.warn(`Breadth worst-case trim fired: ${matches.length} stories matched, showing ${list.length} (limit ${FEED_CAP}, input over ${WORST_CASE_STORY_LIMIT})`);
   }
-  $("resultCount").textContent = `${list.length} shown`;
+  const countText = state.totalStories == null
+    ? `${list.length} shown`
+    : `${list.length} shown of ${state.totalStories} total`;
+  $("resultCount").textContent = countText;
   if (!list.length) {
     $("feed").innerHTML = `<p class="empty">No articles match these filters.</p>`;
     return;
@@ -339,6 +355,13 @@ function renderFeed() {
   }).join("");
   if (list.length > state.visible) {
     html += `<button class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button>`;
+  } else if (state.loadedShards < state.shards.length) {
+    if (state.olderError) {
+      html += `<p class="older-error" role="alert">${escapeHtml(state.olderError)}</p>`;
+    }
+    html += `<button type="button" class="load-more load-older" id="loadOlder"${state.loadingOlder ? " disabled" : ""}>${state.loadingOlder ? "Loading older..." : "Load older"}</button>`;
+  } else if (state.olderError) {
+    html += `<p class="older-error" role="alert">${escapeHtml(state.olderError)}</p>`;
   }
   $("feed").innerHTML = html;
   document.querySelectorAll(".why-link").forEach((button) => {
@@ -363,6 +386,12 @@ function renderFeed() {
     loadMore.addEventListener("click", () => {
       state.visible += 60;
       renderFeed();
+    });
+  }
+  const loadOlder = $("loadOlder");
+  if (loadOlder) {
+    loadOlder.addEventListener("click", () => {
+      loadNextShard();
     });
   }
 }
@@ -415,16 +444,119 @@ function dataUrl(name) {
   return `data/${name}?v=${Date.now()}-${dataRequestSeq}`;
 }
 
+function parseShardEntry(shard) {
+  if (!shard || typeof shard !== "object") return null;
+  const file = String(shard.file || "");
+  const month = String(shard.month || "");
+  const part = Number(shard.part || 1);
+  if (!SHARD_PATH_RE.test(file) || !/^[0-9]{4}-[0-9]{2}$/.test(month)) return null;
+  if (!Number.isInteger(part) || part < 1) return null;
+  return { month, part, file, count: Number(shard.count) || 0 };
+}
+
+function normalizeShards(shards) {
+  const parsed = (Array.isArray(shards) ? shards : []).map(parseShardEntry);
+  if (parsed.some((shard) => !shard)) throw new Error("bad shard entry");
+  return parsed.sort((a, b) => b.month.localeCompare(a.month) || a.part - b.part);
+}
+
+function normalizeShardArticles(articles) {
+  return (Array.isArray(articles) ? articles : [])
+    .filter((article) => article && typeof article === "object")
+    .slice()
+    .sort((a, b) => String(b.published || "").localeCompare(String(a.published || ""))
+      || String(b.title || "").localeCompare(String(a.title || "")));
+}
+
+function addOutletsFromArticles(articles) {
+  for (const article of articles) {
+    if (!article || !article.outlet) continue;
+    if (!state.outlets.has(article.outlet)) {
+      state.outlets.set(article.outlet, {
+        name: article.outletName || article.outlet,
+        label: "Unrated",
+        whyLabel: "",
+      });
+    }
+  }
+}
+
+async function loadNextShard() {
+  if (state.loadingOlder || state.loadedShards >= state.shards.length) return false;
+  const shard = state.shards[state.loadedShards];
+  state.loadingOlder = true;
+  state.olderError = "";
+  renderFeed();
+  try {
+    const response = await fetch(dataUrl(shard.file), { cache: "no-store" });
+    if (!response.ok) throw new Error(`older shard HTTP ${response.status}`);
+    const data = await response.json();
+    if (!data || !Array.isArray(data.articles)) throw new Error("older shard has an unexpected shape");
+    addOutletsFromArticles(data.articles);
+    const known = new Set(state.articles.map((article) => `${article.outlet}\u0000${article.link || ""}\u0000${article.title || ""}`));
+    const fresh = [];
+    for (const article of data.articles) {
+      if (!article || typeof article !== "object") continue;
+      const key = `${article.outlet}\u0000${article.link || ""}\u0000${article.title || ""}`;
+      if (known.has(key)) continue;
+      known.add(key);
+      fresh.push(article);
+    }
+    state.articles = normalizeShardArticles(state.articles.concat(fresh));
+    state.loadedShards += 1;
+    state.visible += 60;
+    state.loadingOlder = false;
+    state.olderError = "";
+    renderStats({ updated: state.updated });
+    renderChips();
+    renderFeed();
+    return true;
+  } catch (error) {
+    state.loadingOlder = false;
+    state.olderError = "The older stories could not load. Try again later.";
+    renderFeed();
+    return false;
+  }
+}
+
 async function init() {
+  // Reset the page state so repeated loads and failure drills start clean.
+  state.articles = [];
+  state.totalStories = 0;
+  state.outletCounts = null;
+  state.updated = null;
+  state.shards = [];
+  state.loadedShards = 0;
+  state.loadingOlder = false;
+  state.olderError = "";
+  state.outlets = new Map();
+  state.health = null;
+  state.outlet = "all";
+  state.label = "all";
+  state.query = "";
+  state.visible = 60;
   try {
     const fetchOptions = { cache: "no-store" };
-    const [articlesResponse, outletsResponse, healthResponse] = await Promise.all([
-      fetch(dataUrl("articles.json"), fetchOptions),
+    const [indexResponse, outletsResponse, healthResponse] = await Promise.all([
+      fetch(dataUrl("index.json"), fetchOptions),
       fetch(dataUrl("outlets.json"), fetchOptions).catch(() => null),
       fetch(dataUrl("health.json"), fetchOptions).catch(() => null),
     ]);
-    if (!articlesResponse.ok) throw new Error(`article data HTTP ${articlesResponse.status}`);
-    const data = await articlesResponse.json();
+    if (!indexResponse.ok) throw new Error(`index HTTP ${indexResponse.status}`);
+    const indexData = await indexResponse.json();
+    if (!indexData || !Array.isArray(indexData.shards)) throw new Error("bad index shape");
+    const shards = normalizeShards(indexData.shards);
+
+    // Start the newest shard immediately after the index. Older shards are
+    // never requested until the reader presses "Load older".
+    const newestPromise = shards.length
+      ? fetch(dataUrl(shards[0].file), fetchOptions).then(async (response) => {
+          if (!response.ok) throw new Error(`newest shard HTTP ${response.status}`);
+          const doc = await response.json();
+          if (!doc || !Array.isArray(doc.articles)) throw new Error("newest shard has an unexpected shape");
+          return doc;
+        })
+      : Promise.resolve({ articles: [] });
     const outletsData = outletsResponse && outletsResponse.ok
       ? await outletsResponse.json().catch(() => ({ outlets: [] }))
       : { outlets: [] };
@@ -436,6 +568,7 @@ async function init() {
         healthData = null;
       }
     }
+    const newest = await newestPromise;
     state.health = healthData;
 
     for (const outlet of outletsData.outlets || []) {
@@ -448,13 +581,17 @@ async function init() {
         confidence: outlet.confidence || "",
       });
     }
-    for (const article of data.articles || []) {
-      if (!state.outlets.has(article.outlet)) {
-        state.outlets.set(article.outlet, { name: article.outletName || article.outlet, label: "Unrated", whyLabel: "" });
-      }
-    }
-    state.articles = data.articles || [];
-    renderStats(data);
+    addOutletsFromArticles(newest.articles || []);
+    state.shards = shards;
+    state.loadedShards = shards.length ? 1 : 0;
+    state.articles = normalizeShardArticles(newest.articles || []);
+    state.totalStories = Number.isFinite(Number(indexData.total))
+      ? Number(indexData.total)
+      : state.articles.length;
+    state.outletCounts = indexData.outletCounts && typeof indexData.outletCounts === "object"
+      ? indexData.outletCounts : null;
+    state.updated = indexData.updated || null;
+    renderStats({ updated: state.updated });
     renderChips();
     renderFeed();
     renderOutletGuide();
@@ -464,6 +601,10 @@ async function init() {
       renderFeed();
     });
   } catch (error) {
+    state.articles = [];
+    state.shards = [];
+    state.loadedShards = 0;
+    state.totalStories = 0;
     $("feed").innerHTML = `<p class="empty">The article data could not load. The data file may be missing or broken. Try again later.</p>`;
     $("headerMeta").textContent = "Feed unavailable";
     const note = $("feedStatus");

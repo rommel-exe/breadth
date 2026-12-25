@@ -56,6 +56,13 @@
       <h3>Update time</h3>
       <p>A GitHub Actions workflow runs the collector every 30 minutes. The home page shows the last update time in Melbourne time (AEDT in daylight saving, AEST in winter) and how many of the 12 outlets are healthy. Story cards show a relative label: Today, Yesterday, hours ago, or days ago. These labels use the Melbourne calendar day, so an article from another time zone gets the correct Melbourne day, including across the April daylight saving change. The exact Melbourne time appears on hover and for screen readers. The site shows the worst status first. The same health information is saved in a machine-readable file, <code>docs/data/health.json</code>. The health file has no run timestamp: it changes only when an outlet's health, last-new time or rejected count changes.</p>
       <p>An outlet stays ok when its merged total is 15 or more stories, even if the main feed or the Google News source failed on that run. A source note on the home page names the source that failed, so a working merged feed never hides a failed source. An outlet becomes degraded only when its merged total drops under 15 stories. It becomes stale when it has added no new articles for a full day, and down when it gets no usable items from any source. A flagged outlet is shown, not hidden. In GitHub Actions, flagged outlets produce visible warnings, and the workflow fails when any outlet is down.</p>
+      <p>Overall status is OK when every outlet has 15 or more stories, even if a Google News backup source failed; the source note still shows on the home page. Overall status is WARN when an outlet is under 15 stories, a main feed failed, a feed has no new stories for 24 hours, or articles are rejected by data checks. It is FAIL when any outlet is down.</p>
+
+      <p>Story data is saved in monthly shards under <code>docs/data/stories/</code>, newest first, with a small index in <code>docs/data/index.json</code>. The home page loads only the newest shard first. Older months load only when the reader presses "Load older". No single shard passes 500 KB. Stories older than 14 days are removed on every run, and empty or deleted shards are removed from the index.</p>
+
+      <h2 id="runs">Recent collector runs</h2>
+      <p>The collector keeps the last 20 runs in <code>docs/data/runs.json</code>, capped at 8 KB. The most recent runs are shown below.</p>
+      <div id="recentRuns" class="runs-wrap" aria-live="polite"><p class="runs-empty">Loading recent runs...</p></div>
 
       <h2 id="labels">How Breadth labels outlets</h2>
       <p>Breadth uses the Breadth method, version 2.1, checked 25 December 2026. Labels describe outlets, not individual articles, and they are not a rating of quality or trustworthiness.</p>
@@ -207,5 +214,6 @@
       <p>Breadth is a Stage 1 preview. Headlines are collected from public feeds every 30 minutes. Click any headline to open the original story.</p>
     </div>
   </footer>
+  <script src="runs.js"></script>
 </body>
 </html>

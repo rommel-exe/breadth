@@ -40,16 +40,19 @@ jobs:
 
       - name: Commit updated feed data
         run: |
-          # The collector step above writes both files before this step runs.
+          # The collector step above writes the shard index, story shards,
+          # health and run history before this step runs.
+          test -s docs/data/index.json
           test -s docs/data/health.json
-          git add docs/data/articles.json docs/data/health.json
-          if git diff --cached --quiet -- docs/data/articles.json docs/data/health.json; then
-            echo "No new articles and no health changes."
+          test -s docs/data/runs.json
+          git add -A docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json
+          if git diff --cached --quiet -- docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json; then
+            echo "No new articles, run history or health changes."
             exit 0
           fi
           git config user.name "breadth-bot"
           git config user.email "breadth-bot@users.noreply.github.com"
-          git commit -m "Update collected articles and feed health"
+          git commit -m "Update collected articles, run history and feed health"
           # Push with retry: pull --rebase and push again, up to 3 tries.
           attempt=1
           max_attempts=3

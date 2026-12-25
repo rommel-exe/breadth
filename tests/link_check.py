@@ -35,7 +35,26 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARTICLES_PATH = ROOT / "docs" / "data" / "articles.json"
+DATA_DIR = ROOT / "docs" / "data"
+ARTICLES_PATH = DATA_DIR / "index.json"
+LEGACY_ARTICLES_PATH = DATA_DIR / "articles.json"
+
+
+def load_articles(index_path: Path = ARTICLES_PATH) -> list[dict]:
+    """Load all saved stories from the shard index, newest shards first."""
+    data = json.loads(Path(index_path).read_text(encoding="utf-8"))
+    if isinstance(data.get("shards"), list):
+        articles: list[dict] = []
+        for shard in data["shards"]:
+            shard_path = Path(index_path).parent / shard["file"]
+            shard_doc = json.loads(shard_path.read_text(encoding="utf-8"))
+            articles.extend(shard_doc.get("articles", []))
+        return articles
+    return data.get("articles", [])
+
+
+def load_legacy_articles(path: Path = LEGACY_ARTICLES_PATH) -> list[dict]:
+    return json.loads(Path(path).read_text(encoding="utf-8")).get("articles", [])
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -296,8 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", dest="json_path", help="optional path for a JSON report")
     args = parser.parse_args(argv)
 
-    data = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
-    articles = data.get("articles", [])
+    articles = load_articles(ARTICLES_PATH) if ARTICLES_PATH.exists() else load_legacy_articles()
     targets = articles if args.all else choose_sample(articles, args.sample)
     # De-duplicate while keeping order.
     seen: set[str] = set()

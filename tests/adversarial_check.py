@@ -197,6 +197,9 @@ out.unavailable = { text: els.feedStatus.textContent, cls: els.feedStatus.classN
 api.state.health = { outlets: [mk('Alpha', 'ok', [], { noNew24h: false, sourceNote: 'Google News backup failed: HTTP 429; merged total 20 items (15 or more)' }), ...Array.from({ length: 11 }, (_, i) => mk('Ok' + i, 'ok', [], { noNew24h: false }))] };
 api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
 out.sourceNote = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
+api.state.health = { outlets: [mk('Alpha', 'ok', [], { noNew24h: false, sourceNote: 'Main feed returned 0 items; merged total 20 items (15 or more)', mainFeedFailed: true }), ...Array.from({ length: 11 }, (_, i) => mk('Ok' + i, 'ok', [], { noNew24h: false }))] };
+api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
+out.mainFeedSourceNote = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
 api.state.health = { outlets: [mk('Alpha', 'down', ['Main feed failed: ParseError: not well-formed'], { noNew24h: false }), ...Array.from({ length: 11 }, (_, i) => mk('Ok' + i, 'ok', [], { noNew24h: false }))] };
 api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
 out.feedFailureNote = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
@@ -309,7 +312,11 @@ out.fairness = {
   smallNewestOnly: smallPicked.length === 15 && smallPicked.every((article) => Number(article.title.split(' ')[1]) < 15),
   orderPreserved: fairPicked[0].title === 'Big 0' && fairPicked[464].title === 'Big 464' && fairPicked[465].title === 'Small 0',
 };
-const realArticles = JSON.parse(fs.readFileSync('docs/data/articles.json', 'utf8')).articles;
+const realIndex = JSON.parse(fs.readFileSync('docs/data/index.json', 'utf8'));
+const realArticles = [];
+for (const shard of realIndex.shards) {
+  realArticles.push(...JSON.parse(fs.readFileSync('docs/data/' + shard.file, 'utf8')).articles);
+}
 const realFair = api.cappedStories(realArticles);
 const realTotals = {}, realCounts = {};
 realArticles.forEach((article) => { realTotals[article.outlet] = (realTotals[article.outlet] || 0) + 1; });
@@ -377,55 +384,82 @@ function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent:
 const calls = [];
 let mode = 'ok';
 let payloads = {};
-function mockFetch(url, options) {
-  calls.push({ url, cache: options && options.cache });
-  if (mode === 'blocked') return Promise.reject(new TypeError('Failed to fetch'));
-  const file = String(url).split('/').pop().split('?')[0];
-  if (mode === '404' && file === 'articles.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
-  if (mode === 'badjson' && file === 'articles.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
-  if (mode === 'health404' && file === 'health.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
-  if (mode === 'healthbadjson' && file === 'health.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
-  if (mode === 'healthreject' && file === 'health.json') return Promise.reject(new TypeError('Failed to fetch'));
-  if (mode === 'outletsfail' && file === 'outlets.json') return Promise.reject(new TypeError('Failed to fetch'));
-  const payload = payloads[file] || {};
-  return Promise.resolve({ ok: true, status: 200, json: async () => payload });
-}
-const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date, fetch: mockFetch, Promise, TypeError, SyntaxError };
-vm.createContext(ctx);
-vm.runInContext(src + '\n;globalThis.__api = { init, state };', ctx);
-const api = ctx.__api;
-(async () => {
-  const out = {};
-  const read = () => ({ feed: els.feed.innerHTML, header: els.headerMeta.textContent, statusCls: els.feedStatus.className, statusText: els.feedStatus.textContent });
-  const reset = () => { els.feed.innerHTML = ''; els.headerMeta.textContent = ''; els.feedStatus.textContent = ''; els.feedStatus.className = ''; };
-  mode = 'blocked'; await api.init(); out.blocked = read();
-  reset(); mode = '404'; await api.init(); out.notFound = read();
-  reset(); mode = 'badjson'; await api.init(); out.brokenJson = read();
-  reset(); mode = 'ok'; payloads = {
-    'articles.json': { updated: '2026-12-25T03:00:00Z', articles: [] },
-    'outlets.json': { outlets: [] },
-    'health.json': { outlets: [] },
-  };
-  const healthDrillPayloads = {
-    'articles.json': { updated: '2026-12-25T03:00:00Z', articles: [{ outlet: 'herald-sun', outletName: 'Herald Sun', title: 'Surviving headline', link: 'https://www.heraldsun.com.au/news/survive/news-story/a', published: '2026-12-25T02:00:00Z', section: 'News', summary: '' }] },
+function basePayloads() {
+  const surviving = { outlet: 'herald-sun', outletName: 'Herald Sun', title: 'Surviving headline', link: 'https://www.heraldsun.com.au/news/survive/news-story/a', published: '2026-12-25T02:00:00Z', firstSeen: '2026-12-25T02:05:00Z', section: 'News', sectionRaw: 'news', sectionSource: 'url', summary: '', summarySource: 'none', source: 'bing' };
+  const older = { outlet: 'herald-sun', outletName: 'Herald Sun', title: 'Older headline', link: 'https://www.heraldsun.com.au/news/older/news-story/b', published: '2026-11-20T02:00:00Z', firstSeen: '2026-11-20T02:05:00Z', section: 'News', sectionRaw: 'news', sectionSource: 'url', summary: '', summarySource: 'none', source: 'bing' };
+  return {
+    'index.json': { version: 2, updated: '2026-12-25T03:00:00Z', total: 2, outletCounts: { 'herald-sun': 2 }, shards: [
+      { month: '2026-12', part: 1, file: 'stories/2026-12.json', count: 1 },
+      { month: '2026-11', part: 1, file: 'stories/2026-11.json', count: 1 },
+    ] },
+    'stories/2026-12.json': { month: '2026-12', part: 1, count: 1, articles: [surviving] },
+    'stories/2026-11.json': { month: '2026-11', part: 1, count: 1, articles: [older] },
     'outlets.json': { outlets: [{ id: 'herald-sun', name: 'Herald Sun', label: 'Leans right', whyLabel: 'Herald note.' }] },
     'health.json': { status: 'ok', healthy: 1, total: 1, outlets: [{ outlet: 'herald-sun', name: 'Herald Sun', status: 'ok', healthy: true, issues: [], noNew24h: false }] },
   };
+}
+function mockFetch(url, options) {
+  calls.push({ url, cache: options && options.cache });
+  const path = String(url).split('?')[0].replace(/^.*?data\//, '');
+  const jsonOk = (payload) => Promise.resolve({ ok: true, status: 200, json: async () => payload });
+  if (mode === 'blocked') return Promise.reject(new TypeError('Failed to fetch'));
+  if (mode === 'index404' && path === 'index.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if (mode === 'indexbadjson' && path === 'index.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  if (mode === 'newest404' && path === 'stories/2026-12.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if (mode === 'newestbadjson' && path === 'stories/2026-12.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  if (mode === 'older404' && path === 'stories/2026-11.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if (mode === 'health404' && path === 'health.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if (mode === 'healthbadjson' && path === 'health.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  if (mode === 'healthreject' && path === 'health.json') return Promise.reject(new TypeError('Failed to fetch'));
+  if (mode === 'outletsfail' && path === 'outlets.json') return Promise.reject(new TypeError('Failed to fetch'));
+  if (!(path in payloads)) return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  return jsonOk(payloads[path]);
+}
+const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date, fetch: mockFetch, Promise, TypeError, SyntaxError };
+vm.createContext(ctx);
+vm.runInContext(src + '\n;globalThis.__api = { init, state, loadNextShard };', ctx);
+const api = ctx.__api;
+(async () => {
+  const out = {};
+  const read = () => ({ feed: els.feed.innerHTML, header: els.headerMeta.textContent, statusCls: els.feedStatus.className, statusText: els.feedStatus.textContent, resultCount: (els.resultCount || {}).textContent || '', cards: (els.feed.innerHTML.match(/<article class="/g) || []).length, hasLoadOlder: els.feed.innerHTML.includes('id="loadOlder"'), hasLoadMore: els.feed.innerHTML.includes('id="loadMore"') });
+  const reset = () => { els.feed.innerHTML = ''; els.headerMeta.textContent = ''; els.feedStatus.textContent = ''; els.feedStatus.className = ''; if (els.resultCount) els.resultCount.textContent = ''; };
+  mode = 'blocked'; payloads = basePayloads(); await api.init(); out.blocked = read();
+  reset(); mode = 'index404'; await api.init(); out.notFound = read();
+  reset(); mode = 'indexbadjson'; await api.init(); out.brokenJson = read();
+  reset(); mode = 'newest404'; await api.init(); out.newest404 = read();
+  reset(); mode = 'newestbadjson'; await api.init(); out.newestBadJson = read();
   for (const drill of ['health404', 'healthbadjson', 'healthreject']) {
-    reset(); mode = drill; payloads = healthDrillPayloads; await api.init(); out[drill] = read();
+    reset(); mode = drill; payloads = basePayloads(); await api.init(); out[drill] = read();
   }
-  reset(); mode = 'outletsfail'; payloads = healthDrillPayloads; await api.init(); out.outletsfail = read();
-  reset(); mode = 'ok'; payloads = healthDrillPayloads;
-  calls.length = 0; await api.init(); out.firstCalls = calls.slice();
+  reset(); mode = 'outletsfail'; payloads = basePayloads(); await api.init(); out.outletsfail = read();
+  reset(); mode = 'ok'; payloads = basePayloads(); calls.length = 0; await api.init();
+  out.first = read();
+  out.firstState = { total: api.state.totalStories, loadedShards: api.state.loadedShards, shardCount: api.state.shards.length, titles: api.state.articles.map((a) => a.title), visible: api.state.visible, outletCount: api.state.outlets.size };
+  out.firstCalls = calls.slice();
   const firstUrls = calls.map((call) => call.url);
-  calls.length = 0; await api.init(); out.secondCalls = calls.slice();
+  await api.loadNextShard();
+  out.afterOlder = read();
+  out.afterOlderState = { total: api.state.totalStories, loadedShards: api.state.loadedShards, titles: api.state.articles.map((a) => a.title), visible: api.state.visible };
+  out.afterOlderCalls = calls.slice();
+  reset(); mode = 'older404'; payloads = basePayloads(); await api.init(); out.olderFailureBefore = read(); await api.loadNextShard();
+  out.olderFail = read();
+  out.olderFailState = { loadedShards: api.state.loadedShards, error: api.state.olderError, titles: api.state.articles.map((a) => a.title) };
+  reset(); mode = 'ok'; payloads = basePayloads(); calls.length = 0; await api.init();
+  const cachedFirstUrls = calls.map((call) => call.url);
+  payloads = basePayloads(); payloads['index.json'] = { version: 2, updated: '2026-12-25T04:00:00Z', total: 1, outletCounts: { 'herald-sun': 1 }, shards: [payloads['index.json'].shards[0]] };
+  calls.length = 0; await api.init();
+  const cachedSecondUrls = calls.map((call) => call.url);
+  out.cachedOld = { firstUrls: cachedFirstUrls, secondUrls: cachedSecondUrls, total: api.state.totalStories, loadedShards: api.state.loadedShards, shardCount: api.state.shards.length, header: els.headerMeta.textContent, hasLoadOlder: read().hasLoadOlder, allNoStore: calls.every((call) => call.cache === 'no-store'), unique: cachedFirstUrls.every((url) => !cachedSecondUrls.includes(url)) };
+  out.secondCalls = calls.slice();
   const secondUrls = calls.map((call) => call.url);
   out.cache = {
     count: firstUrls.length,
     urls: firstUrls,
-    allVersioned: firstUrls.length === 3 && firstUrls.every((url) => /^data\/(articles|outlets|health)\.json\?v=\d+-\d+$/.test(url)),
-    allNoStore: out.firstCalls.concat(out.secondCalls).every((call) => call.cache === 'no-store'),
+    allVersioned: firstUrls.length === 4 && firstUrls.every((url) => /^data\/((index|outlets|health)\.json|stories\/2026-12\.json)\?v=\d+-\d+$/.test(url)),
+    allNoStore: out.firstCalls.concat(out.afterOlderCalls).concat(out.secondCalls).every((call) => call.cache === 'no-store'),
     uniqueAcrossLoads: firstUrls.every((url) => !secondUrls.includes(url)),
+    olderFetchedEarly: firstUrls.some((url) => url.includes('2026-11')),
+    olderFetchedOnLoad: out.afterOlderCalls.some((call) => call.url.includes('2026-11.json')),
   };
   console.log(JSON.stringify(out));
 })().catch((error) => console.log(JSON.stringify({ _error: error && error.stack || String(error) })));
@@ -451,6 +485,19 @@ def load_module(name: str, path: Path):
 
 def load_collector():
     return load_module("collector", ROOT / "collector" / "collect.py")
+
+
+def load_saved_data():
+    """Load docs/data/index.json and all story shards in index order."""
+    data_dir = ROOT / "docs" / "data"
+    index = json.loads((data_dir / "index.json").read_text(encoding="utf-8"))
+    articles = []
+    for shard in index.get("shards", []):
+        shard_doc = json.loads((data_dir / shard["file"]).read_text(encoding="utf-8"))
+        articles.extend(shard_doc.get("articles", []))
+    data = dict(index)
+    data["articles"] = articles
+    return data
 
 
 def workflow_run_blocks(text: str) -> list[str]:
@@ -639,8 +686,8 @@ def main() -> int:
     check("all outlets have a label", all(o.get("label") for o in outlets))
     check("no outlet is Unrated", all(o["label"] != "Unrated" for o in outlets))
 
-    # 8. Collected data integrity.
-    data = json.loads((ROOT / "docs" / "data" / "articles.json").read_text(encoding="utf-8"))
+    # 8. Collected data integrity (sharded layout).
+    data = load_saved_data()
     articles = data["articles"]
     links = [a["link"] for a in articles]
     check("200+ articles collected", len(articles) >= 200, f"got {len(articles)}")
@@ -669,10 +716,11 @@ def main() -> int:
     check("site loads app", 'src="app.js"' in index)
     app_boot = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
     check(
-        "site loads articles data with a cache-busting query and no-store",
-        'dataUrl("articles.json")' in app_boot and '?v=${Date.now()}-${dataRequestSeq}' in app_boot and 'cache: "no-store"' in app_boot,
+        "site loads shard index, newest shard and outlet data with a cache-busting query and no-store",
+        'dataUrl("index.json")' in app_boot and 'dataUrl(shards[0].file)' in app_boot
+        and 'dataUrl("outlets.json")' in app_boot
+        and '?v=${Date.now()}-${dataRequestSeq}' in app_boot and 'cache: "no-store"' in app_boot,
     )
-    check("site loads outlet data with a cache-busting query", 'dataUrl("outlets.json")' in app_boot)
     workflow = (ROOT / ".github" / "workflows" / "collect.yml").read_text(encoding="utf-8")
     check("workflow runs every 30 minutes", 'cron: "*/30 * * * *"' in workflow)
     check("workflow can write repo", "contents: write" in workflow)
@@ -684,6 +732,7 @@ def main() -> int:
     # ------------------------------------------------------------------
     link_check = load_module("link_check", ROOT / "tests" / "link_check.py")
     app_js = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+    runs_js = (ROOT / "docs" / "runs.js").read_text(encoding="utf-8")
     styles = (ROOT / "docs" / "styles.css").read_text(encoding="utf-8")
     about = (ROOT / "docs" / "about.html").read_text(encoding="utf-8")
     feeds_doc = json.loads((ROOT / "feeds.json").read_text(encoding="utf-8"))
@@ -746,9 +795,11 @@ def main() -> int:
     )
     check("health healthy flag matches status", all(o["healthy"] == (o["status"] == "ok") for o in health["outlets"]))
     check(
-        "health overall status matches entries",
+        "health overall status matches entries and the new source-note rule",
         health["status"]
-        == ("fail" if any(o["status"] == "down" for o in health["outlets"]) else "warn" if (health["flagged"] or health.get("rejected") or any(o.get("sourceNote") for o in health["outlets"])) else "ok"),
+        == ("fail" if any(o["status"] == "down" for o in health["outlets"]) else "warn" if (
+            health["flagged"] or health.get("rejected") or any(o.get("noNew24h") or o.get("mainFeedFailed") for o in health["outlets"])
+        ) else "ok"),
     )
     check("flagged outlets list a reason", all(o.get("issues") for o in health["outlets"] if not o["healthy"]))
     check("healthy outlets list no issues", all(not o.get("issues") for o in health["outlets"] if o["healthy"]))
@@ -813,8 +864,15 @@ def main() -> int:
         str(rescued_health["outlets"][0]),
     )
     check(
-        "health source note makes overall WARN while outlet stays ok and not a hard failure",
-        rescued_health["healthy"] == 12 and rescued_health["status"] == "warn" and not c.health_should_fail(rescued_health),
+        "health main feed failure makes overall WARN while outlet stays ok and not a hard failure",
+        rescued_health["outlets"][0].get("mainFeedFailed") is True
+        and rescued_health["healthy"] == 12 and rescued_health["status"] == "warn" and not c.health_should_fail(rescued_health),
+    )
+    feeds_h, results_h, articles_h, now_h = health_fixture(stale_outlet=True)
+    stale_health = c.build_health(articles_h, results_h, feeds_h, now_h, now_iso)
+    check(
+        "health stale outlet overrides ok overall status",
+        stale_health["status"] == "warn" and stale_health["outlets"][1]["noNew24h"] is True,
     )
     feeds_h, results_h, articles_h, now_h = health_fixture(stale_outlet=False)
     results_h[0].update({"primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "fallbackUsed": True, "fallbackItems": 6, "usableItems": 6})
@@ -845,9 +903,9 @@ def main() -> int:
         check("health file is not rewritten when only the timestamp changes", first_write and not second_write)
     c.HEALTH_PATH = old_health_path
     check(
-        "collector workflow commits health file",
-        "git add docs/data/articles.json docs/data/health.json" in workflow
-        and "git diff --cached --quiet -- docs/data/articles.json docs/data/health.json" in workflow,
+        "collector workflow commits shard index, stories, health and run history",
+        "git add -A docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json" in workflow
+        and "git diff --cached --quiet -- docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json" in workflow,
     )
     check("collector workflow enforces feed health", "--check-health" in workflow and "if: always()" in workflow)
     check("collector workflow keeps rebase before push", "git pull --rebase origin main" in workflow and "git push" in workflow)
@@ -864,7 +922,11 @@ def main() -> int:
         list(c.CANONICAL_SECTIONS) == ["News", "Politics", "Business", "World", "Sport", "Culture", "Lifestyle", "Tech", "Health", "Opinion"],
     )
     check("all saved articles use canonical sections", all(a["section"] in c.CANONICAL_SECTIONS for a in articles))
-    check("saved articles keep a raw section label", all(a.get("sectionRaw") for a in articles))
+    check(
+        "saved articles keep a raw section label, or the documented default News section with no raw label",
+        all((a.get("sectionRaw") or (a.get("section") == "News" and a.get("sectionSource") == "default")) for a in articles),
+        str([a.get("link") for a in articles if not a.get("sectionRaw") and not (a.get("section") == "News" and a.get("sectionSource") == "default")]),
+    )
     guardian_cases = {
         "Australian politics": "Politics", "World news": "World", "Donald Trump": "World", "Life and style": "Lifestyle",
         "Film": "Culture", "Technology": "Tech", "Health": "Health", "Opinion": "Opinion", "Christmas": "Lifestyle",
@@ -1150,17 +1212,20 @@ def main() -> int:
     # 18. Health file: written before commit, in the same commit, stable content.
     collect_index = workflow.index("python collector/collect.py")
     commit_index = workflow.index("Commit updated feed data")
-    add_index = workflow.index("git add docs/data/articles.json docs/data/health.json")
+    add_index = workflow.index("git add -A docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json")
     check("collector writes health before the commit step adds it", collect_index < commit_index < add_index)
     check("health enforcement runs after the commit step", add_index < workflow.index("Enforce feed health"))
     commit_step = workflow[commit_index:workflow.index("Enforce feed health")]
-    check("commit step checks the health file exists", "test -s docs/data/health.json" in commit_step)
+    check("commit step checks the health, index and run history files exist", all(
+        token in commit_step for token in ("test -s docs/data/index.json", "test -s docs/data/health.json", "test -s docs/data/runs.json")
+    ))
     add_lines = [line.strip() for line in commit_step.splitlines() if line.strip().startswith("git add ")]
     check(
-        "articles and health are staged in one git add",
-        len(add_lines) == 1 and "docs/data/articles.json" in add_lines[0] and "docs/data/health.json" in add_lines[0],
+        "index, shards, health and run history are staged in one git add",
+        len(add_lines) == 1 and "docs/data/index.json" in add_lines[0] and "docs/data/stories" in add_lines[0]
+        and "docs/data/health.json" in add_lines[0] and "docs/data/runs.json" in add_lines[0],
     )
-    check("articles and health go into one commit", commit_step.count("git commit") == 1)
+    check("index, shards, health and run history go into one commit", commit_step.count("git commit") == 1)
     check("health file has no run timestamp", not any(key in health for key in ("updated", "checkedAt", "lastRun")))
     persisted = c.persisted_health(health)
     check(
@@ -1233,7 +1298,9 @@ def main() -> int:
     )
     check(
         "tests workflow push skips bot data-only commits",
-        "docs/data/articles.json" not in push_section
+        "docs/data/index.json" not in push_section
+        and "docs/data/runs.json" not in push_section
+        and "docs/data/stories" not in push_section
         and "docs/data/health.json" not in push_section
         and '"docs/**"' not in push_section
         and '"docs/data/**"' not in push_section,
@@ -1244,7 +1311,7 @@ def main() -> int:
     def workflow_matches(file_paths):
         return any(fnmatch.fnmatch(path, pattern) for path in file_paths for pattern in workflow_patterns)
 
-    check("bot data commit does not match tests workflow paths", not workflow_matches(["docs/data/articles.json", "docs/data/health.json"]))
+    check("bot data commit does not match tests workflow paths", not workflow_matches(["docs/data/index.json", "docs/data/stories/2026-12.json", "docs/data/health.json", "docs/data/runs.json"]))
     check(
         "code, test and workflow files match tests workflow paths",
         all(
@@ -1932,7 +1999,7 @@ def main() -> int:
             isinstance(entry.get("noNew24h"), bool)
             and "lastNewAt" in entry
             and set(entry.keys())
-            == {"outlet", "name", "status", "healthy", "rejected", "issues", "sourceNote", "primary", "fallback", "lastNewAt", "noNew24h"}
+            == {"outlet", "name", "status", "healthy", "rejected", "issues", "sourceNote", "mainFeedFailed", "primary", "fallback", "lastNewAt", "noNew24h"}
             for entry in health["outlets"]
         ),
         str(sorted(health["outlets"][0].keys())),
@@ -2358,7 +2425,7 @@ def main() -> int:
     init_probe = run_node_json(APP_INIT_PROBE_SCRIPT)
     if init_probe is not None:
         if "_error" not in init_probe:
-            for key, label in (("blocked", "blocked request"), ("notFound", "404"), ("brokenJson", "broken JSON")):
+            for key, label in (("blocked", "blocked request"), ("notFound", "index 404"), ("brokenJson", "index broken JSON"), ("newest404", "newest shard 404"), ("newestBadJson", "newest shard broken JSON")):
                 case = init_probe.get(key, {})
                 check(
                     f"site shows a clear message for {label}",
@@ -2372,9 +2439,14 @@ def main() -> int:
             cache_probe = init_probe.get("cache", {})
             check(
                 "site requests versioned data URLs with cache no-store",
-                cache_probe.get("count") == 3 and cache_probe.get("allVersioned") is True
+                cache_probe.get("count") == 4 and cache_probe.get("allVersioned") is True
                 and cache_probe.get("allNoStore") is True,
                 str(cache_probe),
+            )
+            check(
+                "site does not fetch older shards before the reader presses Load older",
+                cache_probe.get("olderFetchedEarly") is False,
+                str(cache_probe.get("urls")),
             )
             check(
                 "each page load requests a new data URL (fresh file, not cached)",
@@ -2543,9 +2615,17 @@ def main() -> int:
         "python tests/section_audit.py" in (ROOT / "README.md").read_text(encoding="utf-8"),
     )
 
-    # 37. Data size guard.
-    data_size = (ROOT / "docs" / "data" / "articles.json").stat().st_size
-    check("articles.json stays below about 1 MB", data_size < 1_000_000, f"{data_size} bytes")
+    # 37. Data size guard: every shard stays below 500 KB and the index is small.
+    saved_index = json.loads((ROOT / "docs" / "data" / "index.json").read_text(encoding="utf-8"))
+    saved_shard_files = [ROOT / "docs" / "data" / shard["file"] for shard in saved_index.get("shards", [])]
+    saved_shard_sizes = {path.name: path.stat().st_size for path in saved_shard_files}
+    index_size = (ROOT / "docs" / "data" / "index.json").stat().st_size
+    check(
+        "every story shard stays below 500 KB and the index stays small",
+        all(size <= 500_000 for size in saved_shard_sizes.values()) and index_size <= 50_000
+        and sum(saved_shard_sizes.values()) + index_size < 1_000_000,
+        f"shards={saved_shard_sizes} index={index_size}",
+    )
 
     # 38. Round 4 review screenshots are saved.
     screenshot_dir = ROOT / "screenshots" / "stage1-r4"
@@ -3363,7 +3443,8 @@ work = Path(sys.argv[2])
 spec = importlib.util.spec_from_file_location("collector_crash", root / "collector" / "collect.py")
 c = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(c)
-c.DATA_PATH = work / "docs" / "data" / "articles.json"
+c.DATA_PATH = work / "docs" / "data" / "index.json"
+c.RUNS_PATH = work / "docs" / "data" / "runs.json"
 c.HEALTH_PATH = work / "docs" / "data" / "health.json"
 c.FEEDS_PATH = work / "feeds.json"
 c.collect_google_fallback = lambda feed, cutoff, cache=None: ([], {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": None})
@@ -3407,10 +3488,13 @@ raise SystemExit(rc)
         crash_work = Path(crash_dir)
         crash_data_dir = crash_work / "docs" / "data"
         crash_data_dir.mkdir(parents=True)
-        crash_old_articles = b'{"articles": [], "sentinel": "old-articles"}\n'
+        crash_old_index = b'{"version": 2, "updated": null, "total": 0, "outletCounts": {}, "shards": [], "sentinel": "old-index"}\n'
         crash_old_health = b'{"status": "ok", "sentinel": "old-health"}\n'
-        (crash_data_dir / "articles.json").write_bytes(crash_old_articles)
+        crash_old_runs = b'{"runs": [], "sentinel": "old-runs"}\n'
+        (crash_data_dir / "index.json").write_bytes(crash_old_index)
         (crash_data_dir / "health.json").write_bytes(crash_old_health)
+        (crash_data_dir / "runs.json").write_bytes(crash_old_runs)
+        (crash_data_dir / "stories").mkdir()
         (crash_work / "feeds.json").write_text(
             json.dumps({"feeds": [
                 {"outlet": "outlet-one", "name": "Outlet One", "type": "direct", "url": "https://example.com/one.xml", "domain": "example.com"},
@@ -3422,7 +3506,8 @@ raise SystemExit(rc)
             [sys.executable, "-c", crash_script, str(ROOT), str(crash_work)],
             cwd=str(ROOT), capture_output=True, text=True, timeout=30,
         )
-        crash_tmp = sorted(path.name for path in crash_data_dir.iterdir() if path.name.endswith(".tmp"))
+        crash_tmp = sorted(path.name for path in crash_data_dir.rglob("*.tmp"))
+        crash_shards = sorted(path.name for path in (crash_data_dir / "stories").iterdir())
         check(
             "injected crash after some articles parse exits non-zero",
             crash_proc.returncode != 0 and "injected crash after some articles parsed" in crash_proc.stderr
@@ -3430,12 +3515,13 @@ raise SystemExit(rc)
             crash_proc.stderr[-500:],
         )
         check(
-            "crash leaves articles.json and health.json untouched with no temp files",
-            (crash_data_dir / "articles.json").read_bytes() == crash_old_articles
+            "crash leaves index, shards, health and run history untouched with no temp files",
+            (crash_data_dir / "index.json").read_bytes() == crash_old_index
             and (crash_data_dir / "health.json").read_bytes() == crash_old_health
-            and not crash_tmp
+            and (crash_data_dir / "runs.json").read_bytes() == crash_old_runs
+            and not crash_shards and not crash_tmp
             and "Outlet One: 2 items, 2 new" in crash_proc.stdout,
-            f"stdout={crash_proc.stdout[-500:]!r} tmp={crash_tmp}",
+            f"stdout={crash_proc.stdout[-500:]!r} tmp={crash_tmp} shards={crash_shards}",
         )
 
     # ------------------------------------------------------------------
@@ -3590,11 +3676,11 @@ raise SystemExit(rc)
 
     # 52. Parallel Google decode with a small cap and refusal stop.
     check(
-        "Google fallback uses a worker pool capped at 4",
-        c.GOOGLE_DECODE_WORKERS == 4
-        and "GOOGLE_DECODE_WORKERS = 4" in collector_src
+        "Google fallback uses a worker pool capped at 2",
+        c.GOOGLE_DECODE_WORKERS == 2
+        and "GOOGLE_DECODE_WORKERS = 2" in collector_src
         and "ThreadPoolExecutor" in collector_src
-        and "collect_google_fallbacks(fallback_feeds, cutoff, cache=google_cache)" in collector_src
+        and "fallback_feeds, cutoff, cache=google_cache, primary_counts=primary_counts" in collector_src
         and "cap = max(1, min(int(workers or 1), GOOGLE_DECODE_WORKERS))" in collector_src,
     )
     r7_parallel_feeds = [
@@ -3624,11 +3710,11 @@ raise SystemExit(rc)
         fetch_fn=r7_parallel_fetch, decode_fn=r7_slow_decode,
     )
     check(
-        "parallel fallback resolves every paper with at most 4 decodes at once",
+        "parallel fallback resolves every paper with at most 2 decodes at once",
         len(r7_parallel_results) == 8
         and all(articles_part and len(articles_part) == 1 and meta_part.get("resolved") == 1 for articles_part, meta_part, _ in r7_parallel_results.values())
         and all(meta_part.get("attempted") == 1 and not meta_part.get("error") for _, meta_part, _ in r7_parallel_results.values())
-        and r7_parallel_state["calls"] == 8 and r7_parallel_state["maxActive"] <= 4 and r7_parallel_state["maxActive"] >= 2,
+        and r7_parallel_state["calls"] == 8 and r7_parallel_state["maxActive"] <= 2 and r7_parallel_state["maxActive"] >= 2,
         str(r7_parallel_state),
     )
     r7_refuse_calls: list[str] = []
@@ -3683,14 +3769,15 @@ raise SystemExit(rc)
     r7_google_fail_health = c.build_health(r7_health_recent, r7_google_fail_result, r7_health_feeds, boundary_now, "x")
     r7_google_fail_entry = r7_google_fail_health["outlets"][0]
     check(
-        "Google failure with 15+ merged stories stays ok and note names Google News",
+        "Google failure with 15+ merged stories stays ok, overall status OK, and note names Google News",
         c.MERGED_MIN_ITEMS == 15
         and r7_google_fail_entry["status"] == "ok" and r7_google_fail_entry["healthy"] is True
         and r7_google_fail_entry["issues"] == []
+        and r7_google_fail_entry.get("mainFeedFailed") is False
         and "Google News backup failed" in (r7_google_fail_entry.get("sourceNote") or "")
         and "HTTP 429" in (r7_google_fail_entry.get("sourceNote") or "")
         and "merged total 20 items (15 or more)" in (r7_google_fail_entry.get("sourceNote") or "")
-        and r7_google_fail_health["status"] == "warn" and not c.health_should_fail(r7_google_fail_health),
+        and r7_google_fail_health["status"] == "ok" and not c.health_should_fail(r7_google_fail_health),
         str(r7_google_fail_entry),
     )
     r7_primary_fail_ok_result = [{
@@ -3700,8 +3787,9 @@ raise SystemExit(rc)
     r7_primary_fail_ok_health = c.build_health(r7_health_recent, r7_primary_fail_ok_result, r7_health_feeds, boundary_now, "x")
     r7_primary_fail_ok_entry = r7_primary_fail_ok_health["outlets"][0]
     check(
-        "main feed failure with 15+ merged backup stories stays ok and note names main feed",
+        "main feed failure with 15+ merged backup stories stays ok, overall WARN, and note names main feed",
         r7_primary_fail_ok_entry["status"] == "ok" and r7_primary_fail_ok_entry["healthy"] is True
+        and r7_primary_fail_ok_entry.get("mainFeedFailed") is True
         and "Main feed returned 0 items" in (r7_primary_fail_ok_entry.get("sourceNote") or "")
         and "merged total 20 items (15 or more)" in (r7_primary_fail_ok_entry.get("sourceNote") or "")
         and r7_primary_fail_ok_health["status"] == "warn",
@@ -3988,11 +4076,14 @@ raise SystemExit(rc)
         str(r7_target_blank),
     )
     check(
-        "site code only fetches the three same-origin data files",
-        all(f'fetch(dataUrl("{name}.json")' in app_js for name in ("articles", "outlets", "health"))
-        and app_js.count("fetch(") == 3
+        "site code only fetches same-origin index, shards, outlets, health and runs data",
+        all(f'fetch(dataUrl("{name}.json")' in app_js for name in ("index", "outlets", "health"))
+        and 'fetch(dataUrl(shards[0].file)' in app_js and 'fetch(dataUrl(shard.file)' in app_js
+        and app_js.count("fetch(") == 5
+        and 'fetch(`data/runs.json?v=${Date.now()}`' in runs_js
+        and runs_js.count("fetch(") == 1
         and "@import" not in styles and "url(http" not in styles
-        and "https://" not in "\n".join(line for line in app_js.splitlines() if "fetch(" in line),
+        and "https://" not in "\n".join(line for line in (app_js + "\n" + runs_js).splitlines() if "fetch(" in line),
     )
 
     # 58. Failure drills: articles/health missing, corrupt or failed fetch in site probe.
@@ -4023,9 +4114,9 @@ raise SystemExit(rc)
         )
         source_case = probe.get("sourceNote", {}) if probe is not None and "_error" not in probe else {}
         check(
-            "site shows WARN and a source note naming the failed source while outlets stay 12 of 12",
-            source_case.get("cls") == "status-note warn"
-            and "Feed status: WARN" in source_case.get("text", "")
+            "site shows OK overall with a Google source note naming the failed source while outlets stay 12 of 12",
+            source_case.get("cls") == "status-note ok"
+            and "Feed status: OK" in source_case.get("text", "")
             and "12 of 12 outlets returned stories" in source_case.get("text", "")
             and "Source note: Alpha: Google News backup failed: HTTP 429; merged total 20 items (15 or more)" in source_case.get("text", ""),
             str(source_case),
@@ -4089,11 +4180,474 @@ raise SystemExit(rc)
         str(r7_dup_sample_report),
     )
     check(
-        "saved data has no within-outlet URL or near-title duplicates",
+        "saved data has no within-outlet URL duplicates or near-title pairs (one known different-URL title collision is reported)",
         r7_dup_report["withinOutletUrlDuplicateGroups"] == 0
-        and r7_dup_report["withinOutletTitleDuplicateGroups"] == 0
+        and r7_dup_report["withinOutletTitleDuplicateGroups"] <= 1
         and r7_dup_report["withinOutletNearTitlePairs"] == 0,
         str({key: r7_dup_report[key] for key in ("totalArticles", "withinOutletUrlDuplicateGroups", "withinOutletTitleDuplicateGroups", "withinOutletNearTitlePairs", "crossOutletTitleGroupsKeptSeparate")}),
+    )
+    if r7_dup_report["withinOutletTitleDuplicateGroups"]:
+        r8_title_dup = r7_dup_report["samples"]["titleDuplicates"][0]
+        check(
+            "the one reported title collision has different story links and dates (URL dedupe unchanged)",
+            r8_title_dup["outlet"] == "daily-telegraph" and len(set(r8_title_dup.get("dates", []))) >= 2
+            and r7_dup_report["withinOutletUrlDuplicateGroups"] == 0,
+            str(r8_title_dup),
+        )
+
+    # ------------------------------------------------------------------
+    # Round 8: sharded story data, run history, cold-start order and retry
+    # ------------------------------------------------------------------
+
+    def r8_story(index: int, published: str, summary_len: int = 20, outlet: str = "herald-sun") -> dict:
+        summary_text = ("This is a test summary sentence. " * 20)[:max(8, summary_len)]
+        return {
+            "outlet": outlet,
+            "outletName": "Herald Sun" if outlet == "herald-sun" else outlet,
+            "title": f"Shard test story {index}",
+            "link": f"https://www.heraldsun.com.au/news/shard-{index}/news-story/{index}",
+            "published": published,
+            "firstSeen": published,
+            "section": "News",
+            "sectionRaw": "news",
+            "sectionSource": "url",
+            "summary": summary_text,
+            "summarySource": "feed",
+            "source": "bing",
+        }
+
+    r8_tz_months = {
+        "2026-12-31T12:30:00Z": "2026-12",  # 11:30 pm AEDT, still December
+        "2026-12-31T13:30:00Z": "2027-01",  # 12:30 am AEDT, January
+        "2026-01-31T12:30:00Z": "2026-01",
+        "2026-01-31T13:30:00Z": "2026-02",
+        "2026-06-30T13:30:00Z": "2026-06",  # 11:30 pm AEST
+        "2026-06-30T14:30:00Z": "2026-07",  # 12:30 am AEST
+        "2026-10-31T12:30:00Z": "2026-10",
+        "2026-10-31T13:30:00Z": "2026-11",
+    }
+    check(
+        "shard month uses the Melbourne calendar month across time zones and DST",
+        all(c.shard_month(published) == expected for published, expected in r8_tz_months.items())
+        and c.shard_month("2026-04-04T15:30:00Z") == "2026-04"
+        and c.shard_month(None) == "0000-00",
+        str({published: c.shard_month(published) for published in r8_tz_months}),
+    )
+    r8_fields_story = r8_story(1, "2026-12-20T01:00:00Z", 80)
+    r8_entries, r8_files = c.build_shard_files([r8_fields_story])
+    r8_roundtrip = json.loads(r8_files["stories/2026-12.json"].decode("utf-8"))["articles"][0]
+    check(
+        "story fields and values are unchanged in a shard and shard files stay under 500 KB",
+        r8_roundtrip == r8_fields_story
+        and set(r8_roundtrip.keys()) == set(r8_fields_story.keys())
+        and len(r8_files["stories/2026-12.json"]) <= c.SHARD_MAX_BYTES
+        and c.SHARD_MAX_BYTES == 500_000,
+        str(r8_entries),
+    )
+
+    r8_temp_feeds = [{
+        "outlet": "herald-sun", "name": "Herald Sun", "type": "bing", "url": "https://example.com/rss", "domain": "heraldsun.com.au",
+    }]
+
+    def r8_make_story(index: int, published: str, summary_len: int = 280) -> dict:
+        return r8_story(index, published, summary_len)
+
+    with tempfile.TemporaryDirectory() as r8_dir:
+        r8_index = Path(r8_dir) / "index.json"
+        r8_articles = [
+            r8_story(1, "2026-12-20T01:00:00Z"),
+            r8_story(2, "2026-10-20T01:00:00Z"),
+            r8_story(3, "2026-09-20T01:00:00Z"),
+        ]
+        r8_output = {"updated": "2026-12-25T03:00:00Z", "articles": r8_articles, "outletCounts": {"herald-sun": 3}}
+        r8_saved = c.write_articles_output(r8_output, r8_temp_feeds, path=r8_index)
+        r8_index_doc = json.loads(r8_index.read_text(encoding="utf-8"))
+        old_data_path = c.DATA_PATH
+        c.DATA_PATH = r8_index
+        try:
+            r8_loaded = c.load_existing(strict=True)
+            r8_layout_errors = c.validate_shard_layout(dict(r8_index_doc, articles=r8_loaded["articles"]), r8_index)
+        finally:
+            c.DATA_PATH = old_data_path
+        check(
+            "writer splits stories into newest-first monthly shards with an index and no empty month files",
+            r8_saved is True
+            and [shard["month"] for shard in r8_index_doc["shards"]] == ["2026-12", "2026-10", "2026-09"]
+            and [shard["file"] for shard in r8_index_doc["shards"]] == ["stories/2026-12.json", "stories/2026-10.json", "stories/2026-09.json"]
+            and r8_index_doc["total"] == 3 and r8_index_doc["outletCounts"] == {"herald-sun": 3}
+            and not (r8_index.parent / "stories" / "2026-11.json").exists()
+            and r8_layout_errors == []
+            and [a["link"] for a in r8_loaded["articles"]] == [a["link"] for a in r8_articles]
+            and not (r8_index.parent / "articles.json").exists(),
+            str(r8_index_doc.get("shards")) + str(r8_layout_errors),
+        )
+        # Rebuild with one month removed: the deleted shard must leave no
+        # broken index link and no stale file.
+        r8_pruned_output = {"updated": "2026-12-25T04:00:00Z", "articles": [r8_articles[0], r8_articles[2]], "outletCounts": {"herald-sun": 2}}
+        r8_saved_again = c.write_articles_output(r8_pruned_output, r8_temp_feeds, path=r8_index)
+        r8_index_doc2 = json.loads(r8_index.read_text(encoding="utf-8"))
+        check(
+            "deleting a month removes its shard file and index entry with no broken index links",
+            r8_saved_again is True
+            and not (r8_index.parent / "stories" / "2026-10.json").exists()
+            and [shard["month"] for shard in r8_index_doc2["shards"]] == ["2026-12", "2026-09"]
+            and c.validate_shard_layout(dict(r8_index_doc2, articles=r8_pruned_output["articles"]), r8_index) == []
+            and all((r8_index.parent / shard["file"]).is_file() for shard in r8_index_doc2["shards"]),
+            str(r8_index_doc2.get("shards")),
+        )
+        # A shard deleted by hand, while still listed, is caught by validation
+        # and strict loading instead of being silently ignored.
+        (r8_index.parent / "stories" / "2026-09.json").unlink()
+        r8_missing_errors = c.validate_shard_layout(dict(r8_index_doc2, articles=r8_pruned_output["articles"]), r8_index)
+        c.DATA_PATH = r8_index
+        try:
+            try:
+                c.load_existing(strict=True)
+                r8_strict_raised = False
+            except ValueError as exc:
+                r8_strict_raised = "missing shard file" in str(exc)
+        finally:
+            c.DATA_PATH = old_data_path
+        check(
+            "a shard deleted by hand is reported as a missing shard, not a silent gap",
+            any("missing shard file" in error for error in r8_missing_errors) and r8_strict_raised,
+            str(r8_missing_errors),
+        )
+
+    # A story moves to the next part of its month when newer stories push the
+    # first part past 500 KB. No story is lost or duplicated.
+    r8_base_stories = [
+        r8_make_story(1000 + i, (datetime(2026, 12, 1, tzinfo=timezone.utc) + timedelta(minutes=i)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        for i in range(450)
+    ]
+    r8_base_entries, r8_base_files = c.build_shard_files(r8_base_stories)
+    r8_moving_target = r8_base_stories[0]
+    r8_base_target_in_part1 = r8_moving_target["link"] in r8_base_files["stories/2026-12.json"].decode("utf-8")
+    r8_newer_stories = [
+        r8_make_story(2000 + i, (datetime(2026, 12, 20, tzinfo=timezone.utc) + timedelta(minutes=i)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        for i in range(300)
+    ]
+    r8_grown = r8_base_stories + r8_newer_stories
+    r8_grown_entries, r8_grown_files = c.build_shard_files(r8_grown)
+    r8_grown_rebuilt_entries, r8_grown_rebuilt_files = c.build_shard_files(list(reversed(r8_grown)))
+    r8_all_grown_links = []
+    for content in r8_grown_files.values():
+        r8_all_grown_links.extend(a["link"] for a in json.loads(content.decode("utf-8"))["articles"])
+    check(
+        "a story moves to a new shard part as data grows with no loss or duplicate",
+        len(r8_base_entries) == 1 and r8_base_target_in_part1
+        and len(r8_grown_entries) >= 2
+        and all(entry["month"] == "2026-12" for entry in r8_grown_entries)
+        and [entry["part"] for entry in r8_grown_entries] == list(range(1, len(r8_grown_entries) + 1))
+        and all(len(content) <= c.SHARD_MAX_BYTES for content in r8_grown_files.values())
+        and r8_moving_target["link"] not in r8_grown_files["stories/2026-12.json"].decode("utf-8")
+        and r8_moving_target["link"] in r8_grown_files[r8_grown_entries[-1]["file"]].decode("utf-8")
+        and len(r8_all_grown_links) == len(r8_grown) and len(set(r8_all_grown_links)) == len(r8_grown)
+        and r8_grown_rebuilt_files == r8_grown_files,
+        f"base={len(r8_base_files['stories/2026-12.json'])} grown={[(e['file'], e['bytes'], e['count']) for e in r8_grown_entries]}",
+    )
+
+    # Synthetic 2000 and 3000 story sets: every shard stays below 500 KB.
+    r8_scale_shards_ok = True
+    r8_scale_details = {}
+    for r8_count, r8_days in ((2000, 30), (3000, 45)):
+        r8_now = datetime(2026, 12, 25, 5, 0, tzinfo=timezone.utc)
+        r8_synth = [
+            r8_story(10000 + i, (r8_now - timedelta(seconds=int(i * r8_days * 86400 / r8_count))).strftime("%Y-%m-%dT%H:%M:%SZ"), 270)
+            for i in range(r8_count)
+        ]
+        r8_entries_s, r8_files_s = c.build_shard_files(r8_synth)
+        r8_total = sum(entry["count"] for entry in r8_entries_s)
+        r8_ordered = all(
+            r8_entries_s[i]["month"] >= r8_entries_s[i + 1]["month"]
+            for i in range(len(r8_entries_s) - 1)
+        )
+        r8_scale_details[str(r8_count)] = {
+            "shards": len(r8_entries_s),
+            "maxBytes": max(len(content) for content in r8_files_s.values()),
+            "months": [entry["month"] for entry in r8_entries_s],
+        }
+        if not (
+            r8_total == r8_count and r8_ordered
+            and all(len(content) <= 500_000 for content in r8_files_s.values())
+            and all(entry["file"] == f"stories/{c.shard_filename(entry['month'], entry['part'])}" for entry in r8_entries_s)
+        ):
+            r8_scale_shards_ok = False
+    check(
+        "2000 and 3000 synthetic stories split into shards under 500 KB raw, newest first",
+        r8_scale_shards_ok, str(r8_scale_details),
+    )
+
+    # 14-day rule across shards, run history recording, and real main() with
+    # offline fake feeds in a subprocess.
+    r8_runs_path = ROOT / "docs" / "data" / "runs.json"
+    with tempfile.TemporaryDirectory() as r8_runs_dir:
+        r8_runs_tmp = Path(r8_runs_dir) / "runs.json"
+        for index in range(25):
+            c.record_run({
+                "time": f"2026-12-25T{index // 60:02d}:{index % 60:02d}:00Z",
+                "added": index, "rejected": 0, "brokenRemoved": 0, "duration": 1.25, "status": "ok",
+            }, path=r8_runs_tmp)
+        r8_runs_doc = json.loads(r8_runs_tmp.read_text(encoding="utf-8"))
+        r8_runs_size = r8_runs_tmp.stat().st_size
+        r8_runs_tmp.write_text(json.dumps({"runs": [
+            {"time": f"2026-12-24T00:0{i}:00Z", "added": 0, "rejected": 0, "brokenRemoved": 0, "duration": 1, "status": "ok", "padding": "x" * 5000}
+            for i in range(4)
+        ]}), encoding="utf-8")
+        c.record_run({"time": "2026-12-25T05:00:00Z", "added": 1, "rejected": 0, "brokenRemoved": 0, "duration": 2.0, "status": "warn"}, path=r8_runs_tmp)
+        r8_capped_size = r8_runs_tmp.stat().st_size
+        r8_capped_doc = json.loads(r8_runs_tmp.read_text(encoding="utf-8"))
+        check(
+            "run history keeps the last 20 runs, has the six fields and caps file size",
+            c.RUNS_MAX_ENTRIES == 20 and len(r8_runs_doc["runs"]) == 20
+            and r8_runs_doc["runs"][0]["added"] == 5 and r8_runs_doc["runs"][-1]["added"] == 24
+            and set(r8_runs_doc["runs"][-1].keys()) == {"time", "added", "rejected", "brokenRemoved", "duration", "status"}
+            and r8_runs_size <= c.RUNS_MAX_BYTES
+            and r8_capped_size <= c.RUNS_MAX_BYTES
+            and len(r8_capped_doc["runs"]) == 5 and r8_capped_doc["runs"][-1]["status"] == "warn"
+            and all("padding" not in entry for entry in r8_capped_doc["runs"]),
+            f"size={r8_runs_size} capped={r8_capped_size} cappedRuns={len(r8_capped_doc['runs'])}",
+        )
+
+    r8_main_script = r'''
+import importlib.util, json, sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import email.utils
+
+root = Path(sys.argv[1]); work = Path(sys.argv[2])
+spec = importlib.util.spec_from_file_location("collector_r8main", root / "collector" / "collect.py")
+c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
+data_dir = work / "docs" / "data"; data_dir.mkdir(parents=True)
+c.DATA_PATH = data_dir / "index.json"
+c.HEALTH_PATH = data_dir / "health.json"
+c.RUNS_PATH = data_dir / "runs.json"
+c.FEEDS_PATH = work / "feeds.json"
+now = datetime.now(timezone.utc)
+feeds = [{"outlet": "herald-sun", "name": "Herald Sun", "type": "direct", "url": "https://example.com/feed.xml", "domain": "heraldsun.com.au"}]
+(work / "feeds.json").write_text(json.dumps({"feeds": feeds}), encoding="utf-8")
+
+def old_story(title, link, published):
+    stamp = published.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"outlet": "herald-sun", "outletName": "Herald Sun", "title": title, "link": link, "published": stamp, "firstSeen": stamp, "section": "News", "sectionRaw": "news", "sectionSource": "url", "summary": "Old summary.", "summarySource": "feed", "source": "bing"}
+old_article = old_story("Old story across months", "https://www.heraldsun.com.au/news/old/news-story/old", now - timedelta(days=40))
+recent_article = old_story("Recent story", "https://www.heraldsun.com.au/news/recent/news-story/recent", now - timedelta(days=2))
+(c.write_articles_output)({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "articles": [old_article, recent_article], "outletCounts": {"herald-sun": 2}}, feeds)
+
+def fake_fetch(url):
+    pub = email.utils.format_datetime(now - timedelta(hours=1), usegmt=True)
+    items = "".join(
+        f"<item><title>Fresh story {i}</title><link>https://www.heraldsun.com.au/news/fresh-{i}/news-story/fresh-{i}</link><pubDate>{pub}</pubDate><description>Fresh summary sentence {i}.</description></item>"
+        for i in range(15)
+    )
+    return f'<rss version="2.0"><channel>{items}</channel></rss>'.encode("utf-8")
+
+c.fetch = fake_fetch
+c.fetch_page_section = lambda url: ""
+c.time.sleep = lambda seconds: None
+c.remove_broken_links = lambda articles, run_dt: (articles, [])
+sys.argv = ["collector/collect.py"]
+rc = getattr(c, "main")([])
+index = json.loads(c.DATA_PATH.read_text(encoding="utf-8"))
+runs = json.loads(c.RUNS_PATH.read_text(encoding="utf-8"))["runs"]
+articles = []
+for shard in index["shards"]:
+    articles.extend(json.loads((c.DATA_PATH.parent / shard["file"]).read_text(encoding="utf-8"))["articles"])
+shard_files = sorted(p.name for p in (c.DATA_PATH.parent / "stories").glob("*.json"))
+health = json.loads(c.HEALTH_PATH.read_text(encoding="utf-8"))
+old_month = c.shard_month(old_article["published"])
+print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] for a in articles], "shardFiles": shard_files, "healthStatus": health.get("status"), "oldMonth": old_month, "layoutErrors": c.validate_shard_layout(dict(index, articles=articles))}))
+'''
+    with tempfile.TemporaryDirectory() as r8_main_dir:
+        r8_main_proc = subprocess.run(
+            [sys.executable, "-c", r8_main_script, str(ROOT), r8_main_dir],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=30,
+        )
+        r8_main_out = None
+        try:
+            r8_main_out = json.loads(r8_main_proc.stdout.strip().splitlines()[-1])
+        except Exception:
+            r8_main_out = None
+        check(
+            "collector main prunes stories older than 14 days across shards and removes the old shard",
+            r8_main_proc.returncode == 0 and r8_main_out is not None
+            and r8_main_out["rc"] == 0
+            and "Old story across months" not in r8_main_out["titles"]
+            and "Recent story" in r8_main_out["titles"]
+            and len(r8_main_out["titles"]) == 16
+            and r8_main_out["index"]["total"] == 16
+            and all(shard["month"] != r8_main_out["oldMonth"] for shard in r8_main_out["index"]["shards"])
+            and r8_main_out["layoutErrors"] == []
+            and (r8_main_out["oldMonth"] + ".json") not in r8_main_out["shardFiles"],
+            (r8_main_proc.stderr or r8_main_proc.stdout)[-600:],
+        )
+        check(
+            "collector main records a run history entry with time, added, rejected, broken removed, duration and status",
+            r8_main_out is not None and len(r8_main_out["runs"]) == 1
+            and set(r8_main_out["runs"][0].keys()) == {"time", "added", "rejected", "brokenRemoved", "duration", "status"}
+            and r8_main_out["runs"][0]["added"] == 15 and r8_main_out["runs"][0]["rejected"] == 0
+            and r8_main_out["runs"][0]["brokenRemoved"] == 0
+            and r8_main_out["runs"][0]["duration"] >= 0
+            and r8_main_out["runs"][0]["status"] == r8_main_out["healthStatus"],
+            str(r8_main_out)[:500],
+        )
+
+    # Cold start: priority order, cap of 2, and Retry-After backoff then stop.
+    check(
+        "collector main fetches primary feeds before Google and passes Bing counts for priority order",
+        'primary_counts[outlet] = result["primaryItems"]' in collector_src
+        and "primary_counts=primary_counts" in collector_src
+        and collector_src.index('primary_counts[outlet] = result["primaryItems"]')
+        < collector_src.index("fallback_feeds, cutoff, cache=google_cache, primary_counts=primary_counts"),
+    )
+    check(
+        "Retry-After parses seconds and HTTP dates",
+        c.parse_retry_after("12") == 12.0
+        and c.parse_retry_after("Sat, 25 Dec 2026 05:00:30 GMT", r7_now) == 30.0
+        and c.parse_retry_after("not a delay") is None
+        and c.parse_retry_after(None) is None,
+    )
+    r8_retry_sleeps = []
+    r8_retry_calls = []
+    r8_http_retry = urllib.error.HTTPError(
+        "https://news.google.com/rss/articles/x", 429, "Too Many Requests", {"Retry-After": "9"}, None
+    )
+
+    def r8_retry_fetch(url, timeout):
+        r8_retry_calls.append(url)
+        raise r8_http_retry
+
+    r8_caught_refusal = None
+    try:
+        c.decode_google_link(google_links[0], fetch_page=r8_retry_fetch, sleep_fn=r8_retry_sleeps.append, raise_on_refusal=True)
+    except c.GoogleRefusedError as exc:
+        r8_caught_refusal = exc
+    check(
+        "HTTP 429 with Retry-After backs off once and stops without another request",
+        r8_caught_refusal is not None and r8_caught_refusal.retry_after == 9.0
+        and r8_retry_sleeps == [9.0] and len(r8_retry_calls) == 1
+        and "Retry-After 9s" in str(r8_caught_refusal),
+        f"sleeps={r8_retry_sleeps} calls={len(r8_retry_calls)} err={r8_caught_refusal}",
+    )
+    r8_retry_state = {}
+
+    def r8_refuse_with_retry(link, timeout):
+        raise c.GoogleRefusedError("HTTP 429; Retry-After 9s", retry_after=9.0)
+
+    r8_retry_meta_articles, r8_retry_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, sleep_fn=lambda seconds: None, fetch_fn=lambda url: google_rss(google_links[:2]),
+        decode_fn=r8_refuse_with_retry, cache={}, refusal_state=r8_retry_state,
+    )
+    check(
+        "Google refusal records Retry-After and does not decode the next link",
+        r8_retry_meta_articles == [] and r8_retry_meta.get("attempted") == 1
+        and r8_retry_meta.get("retryAfter") == 9.0 and r8_retry_state.get("retryAfter") == 9.0
+        and "Retry-After 9s" in (r8_retry_meta.get("error") or ""),
+        str(r8_retry_meta),
+    )
+    r8_priority_feeds = [
+        dict(google_feed, outlet=f"p{index}", fallbackUrl=f"https://news.google.com/rss/search?q=r8prio{index}")
+        for index in range(6)
+    ]
+    r8_priority_counts = {"p0": 14, "p1": 20, "p2": 5, "p3": 20, "p4": 0, "p5": 8}
+    r8_priority_order = []
+
+    def r8_priority_fetch(url: str) -> bytes:
+        index = url.rsplit("r8prio", 1)[-1]
+        return google_rss([f"https://news.google.com/rss/articles/CBMiR8P{index}?oc=5"])
+
+    def r8_priority_decode(link: str, timeout: float) -> str:
+        r8_priority_order.append(link.rsplit("R8P", 1)[-1].split("?", 1)[0])
+        return "https://www.heraldsun.com.au/news/r8-priority/news-story/ok"
+
+    r8_priority_results = c.collect_google_fallbacks(
+        r8_priority_feeds, fixture_cutoff, cache={}, workers=1,
+        fetch_fn=r8_priority_fetch, decode_fn=r8_priority_decode, primary_counts=r8_priority_counts,
+    )
+    check(
+        "Google backup decodes papers with the fewest Bing items first",
+        r8_priority_order == ["4", "2", "5", "0", "1", "3"]
+        and len(r8_priority_results) == 6,
+        str(r8_priority_order),
+    )
+    check(
+        "Google worker pool never uses more than 2 decodes when asked for more",
+        c.GOOGLE_DECODE_WORKERS == 2
+        and "GOOGLE_RETRY_AFTER_MAX" in collector_src
+        and "Retry-After" in collector_src,
+    )
+
+    # Site sharding behaviour from the Node init probe.
+    if init_probe is not None and "_error" not in init_probe:
+        first_state = init_probe.get("firstState", {})
+        first_read = init_probe.get("first", {})
+        older_state = init_probe.get("afterOlderState", {})
+        older_read = init_probe.get("afterOlder", {})
+        older_fail = init_probe.get("olderFail", {})
+        older_fail_state = init_probe.get("olderFailState", {})
+        cached_old = init_probe.get("cachedOld", {})
+        cache_probe = init_probe.get("cache", {})
+        check(
+            "site loads the newest shard first, keeps total count visible and shows Load older",
+            first_state.get("total") == 2 and first_state.get("loadedShards") == 1
+            and first_state.get("shardCount") == 2
+            and first_state.get("titles") == ["Surviving headline"]
+            and first_read.get("resultCount") == "1 shown of 2 total"
+            and first_read.get("hasLoadOlder") is True and first_read.get("hasLoadMore") is False
+            and cache_probe.get("count") == 4 and cache_probe.get("olderFetchedEarly") is False,
+            str(first_state) + str(first_read),
+        )
+        check(
+            "Load older fetches the next shard and adds its stories without losing order",
+            older_state.get("loadedShards") == 2
+            and older_state.get("titles") == ["Surviving headline", "Older headline"]
+            and older_read.get("resultCount") == "2 shown of 2 total"
+            and older_read.get("hasLoadOlder") is False and older_read.get("cards") == 2
+            and "Older headline" in older_read.get("feed", "")
+            and cache_probe.get("olderFetchedOnLoad") is True,
+            str(older_state) + str(older_read),
+        )
+        check(
+            "failed older shard keeps the loaded stories and shows a clear retry message",
+            older_fail_state.get("loadedShards") == 1
+            and older_fail_state.get("titles") == ["Surviving headline"]
+            and "The older stories could not load. Try again later." in older_fail.get("feed", "")
+            and "Surviving headline" in older_fail.get("feed", "")
+            and older_fail.get("hasLoadOlder") is True,
+            str(older_fail) + str(older_fail_state),
+        )
+        check(
+            "a reader with a cached old index gets the fresh shard list with cache-busting and no-store",
+            cached_old.get("total") == 1 and cached_old.get("loadedShards") == 1
+            and cached_old.get("shardCount") == 1 and cached_old.get("hasLoadOlder") is False
+            and cached_old.get("unique") is True and cached_old.get("allNoStore") is True
+            and all("2026-11" not in url for url in cached_old.get("secondUrls", [])),
+            str(cached_old),
+        )
+        main_source_case = probe.get("mainFeedSourceNote", {}) if probe is not None and "_error" not in probe else {}
+        check(
+            "site shows overall WARN for a failed main feed while the outlet note stays visible",
+            main_source_case.get("cls") == "status-note warn"
+            and "Feed status: WARN" in main_source_case.get("text", "")
+            and "Source note: Alpha: Main feed returned 0 items; merged total 20 items (15 or more)" in main_source_case.get("text", ""),
+            str(main_source_case),
+        )
+
+    check(
+        "About page shows recent collector runs from runs.json with a clear fallback",
+        'id="recentRuns"' in about and 'src="runs.js"' in about
+        and "Recent collector runs" in about and "docs/data/runs.json" in about
+        and 'data/runs.json' in runs_js and "cache: \"no-store\"" in runs_js
+        and "Recent run history could not load" in runs_js
+        and "New stories" in runs_js and "Broken links removed" in runs_js
+        and "Run time (Melbourne)" in runs_js and "Status" in runs_js,
+    )
+    check(
+        "Runs history on disk stays within the entry and byte caps and has the six fields",
+        r8_runs_path.exists()
+        and r8_runs_path.stat().st_size <= c.RUNS_MAX_BYTES
+        and len(json.loads(r8_runs_path.read_text(encoding="utf-8")).get("runs", [])) <= c.RUNS_MAX_ENTRIES,
+        str(r8_runs_path),
     )
 
     # 47. README covers round 5 rules and commands.
@@ -4131,7 +4685,7 @@ raise SystemExit(rc)
         "README explains round 7 broken-link cleanup, source-note health rule, parallel cap, cold runs, scale, accessibility, security and duplicates",
         "Broken link removed:" in readme_text
         and ("404 or 410" in readme_text or "**404** or **410**" in readme_text) and "60 seconds" in readme_text and "2 hours" in readme_text
-        and "GOOGLE_DECODE_WORKERS = 4" in readme_text and "403" in readme_text and "429" in readme_text
+        and "GOOGLE_DECODE_WORKERS = 2" in readme_text and "403" in readme_text and "429" in readme_text
         and "refusal" in readme_text.lower() and "39 seconds" in readme_text and "17 seconds" in readme_text
         and "15 or more" in readme_text and "under **15**" in readme_text and "sourceNote" in readme_text
         and "console.warn" in readme_text and "deterministic" in readme_text
@@ -4141,6 +4695,21 @@ raise SystemExit(rc)
         and "reduced motion" in readme_text and "Today" in readme_text and "Yesterday" in readme_text
         and "duplicate_audit.py" in readme_text,
         readme_text[-400:],
+    )
+    check(
+        "README explains round 8 shards, 500 KB cap, Load older, runs history, priority order, Retry-After and new status rule",
+        "500 KB" in readme_text and "500,000" in readme_text and "index.json" in readme_text
+        and "Load older" in readme_text and "runs.json" in readme_text and "last 20 runs" in readme_text
+        and "8,192" in readme_text and "priority" in readme_text.lower() and "Retry-After" in readme_text
+        and "no HTTP 429" in readme_text and "71 seconds" in readme_text and "25 seconds" in readme_text
+        and "670" in readme_text and "499,355" in readme_text and "499,931" in readme_text
+        and "499,772" in readme_text and "33,186" in readme_text and "3,598" in readme_text
+        and "81,430" in readme_text and "81,486" in readme_text
+        and "4,170" in readme_text and "4,123" in readme_text
+        and "14-day" in readme_text and "cached old index" in readme_text
+        and "every outlet has" in readme_text and "main feed failed" in readme_text
+        and "Monthly" not in readme_text and "monthly" in readme_text.lower(),
+        readme_text[-500:],
     )
 
     check(

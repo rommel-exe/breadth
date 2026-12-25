@@ -14,7 +14,24 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT / "docs" / "data" / "articles.json"
+DATA_DIR = ROOT / "docs" / "data"
+DATA_PATH = DATA_DIR / "index.json"
+LEGACY_DATA_PATH = DATA_DIR / "articles.json"
+
+
+def load_articles(index_path: Path | None = None) -> list[dict]:
+    """Load saved stories from the shard index, newest shards first."""
+    target = Path(DATA_PATH if index_path is None else index_path)
+    if target.exists():
+        data = json.loads(target.read_text(encoding="utf-8"))
+        if isinstance(data.get("shards"), list):
+            articles: list[dict] = []
+            for shard in data["shards"]:
+                shard_doc = json.loads((target.parent / shard["file"]).read_text(encoding="utf-8"))
+                articles.extend(shard_doc.get("articles", []))
+            return articles
+        return data.get("articles", [])
+    return json.loads(LEGACY_DATA_PATH.read_text(encoding="utf-8")).get("articles", [])
 
 TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
@@ -162,8 +179,7 @@ def audit_articles(articles: list[dict]) -> dict:
 
 
 def main() -> int:
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    report = audit_articles(data.get("articles", []))
+    report = audit_articles(load_articles())
     print(json.dumps(report, ensure_ascii=False, indent=2))
     has_within_duplicates = (
         report["withinOutletUrlDuplicateGroups"] > 0

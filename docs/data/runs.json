@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {
+      "time": "2026-12-25T06:30:58Z",
+      "added": 27,
+      "rejected": 0,
+      "brokenRemoved": 0,
+      "duration": 23.19,
+      "status": "ok"
+    }
+  ]
+}

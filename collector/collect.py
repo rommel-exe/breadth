@@ -2,7 +2,8 @@
 """Breadth Stage 1 collector.
 
 Fetches free headline feeds for the 12 launch outlets, keeps new articles,
-repairs sections and summaries, and writes docs/data/articles.json plus a
+repairs sections and summaries, and writes monthly story shards under
+docs/data/stories/ plus docs/data/index.json, docs/data/runs.json and a
 machine-readable docs/data/health.json for the static site.
 Uses only the Python standard library.
 """
@@ -27,10 +28,24 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+try:  # Python 3.9+; fall back to the Victorian DST rule below if tzdata is absent.
+    from zoneinfo import ZoneInfo
+    _MELBOURNE_ZONE = ZoneInfo("Australia/Melbourne")
+except Exception:  # pragma: no cover - only used on systems without tzdata
+    _MELBOURNE_ZONE = None
+
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS_PATH = ROOT / "feeds.json"
-DATA_PATH = ROOT / "docs" / "data" / "articles.json"
+# DATA_PATH is the small shard index; story shards live in DATA_PATH.parent/stories.
+DATA_PATH = ROOT / "docs" / "data" / "index.json"
+LEGACY_DATA_PATH = ROOT / "docs" / "data" / "articles.json"
 HEALTH_PATH = ROOT / "docs" / "data" / "health.json"
+RUNS_PATH = ROOT / "docs" / "data" / "runs.json"
+SHARD_DIR_NAME = "stories"
+SHARD_MAX_BYTES = 500_000
+SHARD_VERSION = 2
+RUNS_MAX_ENTRIES = 20
+RUNS_MAX_BYTES = 8192
 USER_AGENT = "Breadth/0.2 (Australian news feed collector; +https://github.com/rommel-exe/breadth)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -51,11 +66,12 @@ BROKEN_LINK_RETRY_DELAY = 60.0
 BROKEN_LINK_TIMEOUT = 6
 BROKEN_LINK_WORKERS = 16
 GOOGLE_FALLBACK_LIMIT = 20
-GOOGLE_DECODE_WORKERS = 4
+GOOGLE_DECODE_WORKERS = 2
 GOOGLE_REFUSAL_HTTP_CODES = (403, 429)
 GOOGLE_DECODE_DELAY = 0.35
 GOOGLE_RETRIES = 1
 GOOGLE_RETRY_DELAY = 2.5
+GOOGLE_RETRY_AFTER_MAX = 60.0
 GOOGLE_DECODE_TIMEOUT = 8.0
 GOOGLE_DECODE_BUDGET = 40.0
 GOOGLE_DECODE_MAX_FAILURES = 3
@@ -67,6 +83,10 @@ LEGACY_FALLBACK_SUMMARY_PREFIX = "Summary not available in the backup feed"
 
 class GoogleRefusedError(RuntimeError):
     """Google refused a decode request (HTTP 403 or 429); stop this run."""
+
+    def __init__(self, message: str, retry_after: float | None = None):
+        super().__init__(message)
+        self.retry_after = retry_after
 
 # News Corp papers use path-based story addresses, so query strings are not
 # part of a story's identity. Dedupe ignores them so a story saved from the
@@ -237,6 +257,115 @@ def parse_iso(value: str | None) -> datetime | None:
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
+
+
+def melbourne_offset_hours(dt_utc: datetime) -> int:
+    """Return the Melbourne UTC offset in hours (11 in AEDT, 10 in AEST)."""
+    dt = dt_utc.astimezone(timezone.utc)
+    if _MELBOURNE_ZONE is not None:
+        try:
+            offset = dt.astimezone(_MELBOURNE_ZONE).utcoffset()
+            if offset is not None:
+                return int(offset.total_seconds() // 3600)
+        except Exception:  # pragma: no cover - fall back to the DST rule
+            pass
+    # Victoria: AEDT starts first Sunday in October at 02:00 AEST (16:00 UTC
+    # the day before) and ends first Sunday in April at 03:00 AEDT (16:00 UTC
+    # the day before).
+    def first_sunday(year: int, month: int) -> int:
+        first = datetime(year, month, 1, tzinfo=timezone.utc)
+        return 1 + (6 - first.weekday()) % 7
+
+    start_utc = datetime(dt.year, 10, first_sunday(dt.year, 10), 16, tzinfo=timezone.utc)
+    end_utc = datetime(dt.year, 4, first_sunday(dt.year, 4), 16, tzinfo=timezone.utc)
+    return 11 if (dt >= start_utc or dt < end_utc) else 10
+
+
+def shard_month(published: str | None) -> str:
+    """Calendar month of a story in Melbourne time, as YYYY-MM.
+
+    Using the Melbourne calendar month keeps a story in the same month the
+    site shows to readers, including across time zones and daylight saving.
+    """
+    dt = parse_iso(published)
+    if dt is None:
+        return "0000-00"
+    local = dt + timedelta(hours=melbourne_offset_hours(dt))
+    return f"{local.year:04d}-{local.month:02d}"
+
+
+def article_sort_key(article: dict) -> tuple[str, str]:
+    return (str(article.get("published") or ""), str(article.get("title") or ""))
+
+
+def shard_filename(month: str, part: int) -> str:
+    if part <= 1:
+        return f"{month}.json"
+    return f"{month}-{part}.json"
+
+
+def serialize_shard(month: str, part: int, articles: list[dict]) -> bytes:
+    doc = {
+        "month": month,
+        "part": part,
+        "count": len(articles),
+        "articles": articles,
+    }
+    return (json.dumps(doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def build_shard_files(articles: list[dict]) -> tuple[list[dict], dict[str, bytes]]:
+    """Group stories by Melbourne calendar month and split oversized months.
+
+    Shards are newest first. A month stays one file unless its exact JSON
+    would pass SHARD_MAX_BYTES (500,000 bytes); then it splits into part 1
+    (YYYY-MM.json), part 2 (YYYY-MM-2.json), and so on. The split is
+    deterministic and keeps story order newest first. No story fields change.
+    """
+    ordered = sorted(articles, key=article_sort_key, reverse=True)
+    months: dict[str, list[dict]] = {}
+    for article in ordered:
+        month = shard_month(article.get("published"))
+        months.setdefault(month, []).append(article)
+
+    entries: list[dict] = []
+    files: dict[str, bytes] = {}
+    for month in sorted(months, reverse=True):
+        remaining = months[month]
+        part = 1
+        while remaining:
+            low, high = 1, len(remaining)
+            best_count = 0
+            best_bytes = b""
+            while low <= high:
+                middle = (low + high) // 2
+                candidate = serialize_shard(month, part, remaining[:middle])
+                if len(candidate) <= SHARD_MAX_BYTES:
+                    best_count = middle
+                    best_bytes = candidate
+                    low = middle + 1
+                else:
+                    high = middle - 1
+            if best_count <= 0:
+                raise ValueError(
+                    f"one story is larger than the {SHARD_MAX_BYTES} byte shard limit "
+                    f"(month {month})"
+                )
+            chunk = remaining[:best_count]
+            relative = f"{SHARD_DIR_NAME}/{shard_filename(month, part)}"
+            entries.append({
+                "month": month,
+                "part": part,
+                "file": relative,
+                "count": len(chunk),
+                "bytes": len(best_bytes),
+                "newest": chunk[0].get("published"),
+                "oldest": chunk[-1].get("published"),
+            })
+            files[relative] = best_bytes
+            remaining = remaining[best_count:]
+            part += 1
+    return entries, files
 
 
 def clean_text(value: str | None) -> str:
@@ -945,6 +1074,47 @@ def _default_google_decode_post(body: bytes, timeout: float) -> str:
         return response.read(MAX_PAGE_BYTES).decode("utf-8", "replace")
 
 
+def parse_retry_after(value: str | None, now_dt: datetime | None = None) -> float | None:
+    """Parse an HTTP Retry-After header (seconds or HTTP date) to seconds."""
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        seconds = float(text)
+        if 0 <= seconds < 10_000_000:
+            return seconds
+    except ValueError:
+        pass
+    try:
+        when = email.utils.parsedate_to_datetime(text)
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        now = now_dt or datetime.now(timezone.utc)
+        return max(0.0, (when.astimezone(timezone.utc) - now.astimezone(timezone.utc)).total_seconds())
+    except Exception:  # noqa: BLE001 - an invalid header is ignored
+        return None
+
+
+def _header_value(headers, name: str) -> str | None:
+    if not headers:
+        return None
+    try:
+        value = headers.get(name)
+        if value is not None:
+            return str(value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        for key, value in headers.items():
+            if str(key).lower() == name.lower():
+                return str(value)
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
 def decode_google_link(
     google_link: str,
     timeout: float = GOOGLE_DECODE_TIMEOUT,
@@ -975,10 +1145,20 @@ def decode_google_link(
             response_text = poster(body, timeout)
             return extract_decoded_url(response_text)
         except urllib.error.HTTPError as exc:
+            retry_after = parse_retry_after(_header_value(getattr(exc, "headers", None), "Retry-After"))
             if raise_on_refusal and exc.code in GOOGLE_REFUSAL_HTTP_CODES:
+                if retry_after is not None and retry_after > 0:
+                    # Respect Retry-After: wait once, then stop this run. No
+                    # further Google request is sent after the refusal.
+                    wait = min(retry_after, GOOGLE_RETRY_AFTER_MAX)
+                    sleep_fn(wait)
+                    raise GoogleRefusedError(
+                        f"HTTP {exc.code}; Retry-After {wait:g}s", retry_after=wait
+                    ) from exc
                 raise GoogleRefusedError(f"HTTP {exc.code}") from exc
             if exc.code in (429, 500, 502, 503, 504) and attempt < GOOGLE_RETRIES:
-                sleep_fn(GOOGLE_RETRY_DELAY)
+                delay = min(retry_after, GOOGLE_RETRY_AFTER_MAX) if retry_after is not None else GOOGLE_RETRY_DELAY
+                sleep_fn(delay)
                 continue
             return None
         except (TimeoutError, socket.timeout):
@@ -1150,6 +1330,9 @@ def collect_google_fallback(
                 refused_message = f"Google refused decode requests ({exc}); stopped for this run"
                 if refusal_state is not None:
                     refusal_state["error"] = refused_message
+                    refusal_state["retryAfter"] = exc.retry_after
+                if exc.retry_after is not None:
+                    meta["retryAfter"] = exc.retry_after
                 if stop_event is not None:
                     stop_event.set()
                 stopped_early = refused_message
@@ -1193,16 +1376,34 @@ def collect_google_fallbacks(
     fetch_fn=None,
     decode_fn=None,
     time_fn=time.monotonic,
+    primary_counts: dict[str, int] | None = None,
 ) -> dict[str, tuple[list[dict], dict, float]]:
     """Run the Google backup feeds with a small shared worker pool.
 
-    The pool is capped at GOOGLE_DECODE_WORKERS (4). All workers share the
-    decode cache and a refusal event: when Google returns 403 or 429, no new
-    decode starts in any worker. Returns outlet -> (articles, meta, seconds).
+    The pool is capped at GOOGLE_DECODE_WORKERS (2). Papers are decoded in
+    priority order: fewest Bing (primary) items first, then feed order. All
+    workers share the decode cache and a refusal event: when Google returns
+    403 or 429, no new decode starts in any worker. Returns outlet ->
+    (articles, meta, seconds).
     """
-    targets = [feed for feed in (feeds or []) if feed.get("fallbackUrl")]
-    if not targets:
+    all_targets = [feed for feed in (feeds or []) if feed.get("fallbackUrl")]
+    if not all_targets:
         return {}
+
+    def priority(item: tuple[int, dict]) -> tuple[int, int]:
+        index, feed = item
+        outlet = feed.get("outlet") or str(index)
+        if primary_counts is not None and outlet in primary_counts:
+            count = primary_counts.get(outlet)
+        else:
+            count = feed.get("primaryItems")
+        try:
+            number = int(count)
+        except (TypeError, ValueError):
+            number = 1_000_000
+        return (number, index)
+
+    targets = [feed for _, feed in sorted(enumerate(all_targets), key=priority)]
     cap = max(1, min(int(workers or 1), GOOGLE_DECODE_WORKERS))
     link_cache = _GOOGLE_DECODE_CACHE if cache is None else cache
     stop_event = threading.Event()
@@ -1730,6 +1931,7 @@ def build_health(
             "rejected": int((rejected_by_outlet or {}).get(outlet, 0)),
             "issues": issues,
             "sourceNote": source_note,
+            "mainFeedFailed": bool(primary_error),
             "primary": feed.get("type", "direct"),
             "fallback": "google-news" if feed.get("fallbackUrl") else None,
             "items": usable,
@@ -1742,9 +1944,18 @@ def build_health(
 
     healthy = sum(1 for entry in entries if entry["healthy"])
     rejected_count = sum(entry["rejected"] for entry in entries) if rejected_total is None else int(rejected_total)
+    # Overall OK when every outlet has 15 or more stories and added stories
+    # recently, even if a Google backup source failed (its sourceNote still
+    # shows on the page). Overall WARN only when an outlet is under 15, a
+    # main feed failed, a feed has no new stories for 24h, or articles were
+    # rejected by data checks (the earlier safety rule).
     if any(entry["status"] == "down" for entry in entries):
         overall = "fail"
-    elif healthy < len(entries) or rejected_count > 0 or any(entry.get("sourceNote") for entry in entries):
+    elif (
+        healthy < len(entries)
+        or rejected_count > 0
+        or any(entry.get("mainFeedFailed") or entry.get("noNew24h") for entry in entries)
+    ):
         overall = "warn"
     else:
         overall = "ok"
@@ -1931,16 +2142,245 @@ def format_section_report(articles: list[dict], feeds: list[dict] | None = None)
 # Main
 # ---------------------------------------------------------------------------
 
-def load_existing() -> dict:
-    if not DATA_PATH.exists():
-        return {"updated": None, "articles": [], "lastRun": None}
-    try:
-        data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and isinstance(data.get("articles"), list):
-            return data
-    except (json.JSONDecodeError, OSError):
-        pass
+def data_layout(index_path: Path | None = None) -> tuple[Path, Path, Path, Path]:
+    """Return (index_path, stories_dir, legacy_articles_path, runs_path)."""
+    index_path = Path(DATA_PATH if index_path is None else index_path)
+    parent = index_path.parent
+    return index_path, parent / SHARD_DIR_NAME, parent / "articles.json", parent / "runs.json"
+
+
+def _read_sharded(index_path: Path) -> dict:
+    index_path = Path(index_path)
+    index_data = json.loads(index_path.read_text(encoding="utf-8"))
+    if not isinstance(index_data, dict):
+        raise ValueError("index is not an object")
+    shards = index_data.get("shards")
+    if not isinstance(shards, list):
+        raise ValueError("index has no shards list")
+    articles: list[dict] = []
+    seen_links: set[str] = set()
+    for entry in shards:
+        if not isinstance(entry, dict) or not isinstance(entry.get("file"), str):
+            raise ValueError("shard entry has no file")
+        relative = entry["file"]
+        if not re.fullmatch(r"stories/[0-9]{4}-[0-9]{2}(?:-[0-9]+)?\.json", relative):
+            raise ValueError(f"bad shard path: {relative!r}")
+        shard_path = index_path.parent / relative
+        if not shard_path.is_file():
+            raise ValueError(f"missing shard file {relative}")
+        try:
+            shard = json.loads(shard_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError) as exc:
+            raise ValueError(f"corrupt shard file {relative}: {exc}") from exc
+        if not isinstance(shard, dict) or not isinstance(shard.get("articles"), list):
+            raise ValueError(f"shard file {relative} has an unexpected shape")
+        if "count" in entry and int(entry.get("count", 0)) != len(shard["articles"]):
+            raise ValueError(f"shard count mismatch for {relative}")
+        if entry.get("month") and shard.get("month") and entry["month"] != shard["month"]:
+            raise ValueError(f"shard month mismatch for {relative}")
+        for article in shard["articles"]:
+            if not isinstance(article, dict):
+                raise ValueError(f"shard file {relative} contains a non-object story")
+            key = dedupe_key(article.get("link"))
+            if key and key in seen_links:
+                raise ValueError(f"duplicate story link across shards: {article.get('link')}")
+            if key:
+                seen_links.add(key)
+            articles.append(article)
+    data = dict(index_data)
+    data["articles"] = articles
+    return data
+
+
+def load_existing(strict: bool = False) -> dict:
+    """Load all story shards in index order, with legacy migration fallback.
+
+    If strict is true, a broken index or a missing/corrupt shard raises
+    ValueError so the collector can keep old data instead of overwriting it.
+    """
+    index_path, _stories_dir, legacy_path, _runs_path = data_layout()
+    if index_path.exists():
+        try:
+            return _read_sharded(index_path)
+        except Exception as exc:  # noqa: BLE001
+            if strict:
+                raise ValueError(str(exc)) from exc
+            return {"updated": None, "articles": [], "lastRun": None}
+    if legacy_path.exists() and legacy_path.resolve() != index_path.resolve():
+        try:
+            data = json.loads(legacy_path.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("articles"), list):
+                return data
+            raise ValueError("legacy article file has an unexpected shape")
+        except Exception as exc:  # noqa: BLE001
+            if strict:
+                raise ValueError(str(exc)) from exc
+            return {"updated": None, "articles": [], "lastRun": None}
     return {"updated": None, "articles": [], "lastRun": None}
+
+
+def load_runs(path: Path | None = None) -> list[dict]:
+    """Read the short run history file; bad or missing files give an empty list."""
+    target = Path(RUNS_PATH if path is None else path)
+    try:
+        doc = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    runs = doc.get("runs") if isinstance(doc, dict) else None
+    if not isinstance(runs, list):
+        return []
+    return [item for item in runs if isinstance(item, dict)][-RUNS_MAX_ENTRIES:]
+
+
+def _clean_run_record(record: dict) -> dict:
+    """Keep exactly the six short history fields, with bounded text values."""
+    try:
+        added = int(record.get("added") or 0)
+    except (TypeError, ValueError):
+        added = 0
+    try:
+        rejected = int(record.get("rejected") or 0)
+    except (TypeError, ValueError):
+        rejected = 0
+    try:
+        broken_removed = int(record.get("brokenRemoved") or 0)
+    except (TypeError, ValueError):
+        broken_removed = 0
+    try:
+        duration = round(float(record.get("duration") or 0.0), 2)
+    except (TypeError, ValueError):
+        duration = 0.0
+    return {
+        "time": str(record.get("time") or "")[:32],
+        "added": added,
+        "rejected": rejected,
+        "brokenRemoved": broken_removed,
+        "duration": duration,
+        "status": str(record.get("status") or "ok")[:16],
+    }
+
+
+def record_run(record: dict, path: Path | None = None) -> bool:
+    """Append one run to runs.json, keeping the last 20 runs and a size cap."""
+    target = Path(RUNS_PATH if path is None else path)
+    runs = [_clean_run_record(item) for item in load_runs(target)]
+    runs.append(_clean_run_record(record))
+    runs = runs[-RUNS_MAX_ENTRIES:]
+    while True:
+        serialized = (json.dumps({"runs": runs}, ensure_ascii=False, indent=2) + "\n")
+        if len(serialized.encode("utf-8")) <= RUNS_MAX_BYTES or len(runs) <= 1:
+            break
+        runs.pop(0)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        try:
+            if target.read_text(encoding="utf-8") == serialized:
+                return False
+        except OSError:
+            pass
+    tmp_path = target.with_name(target.name + ".tmp")
+    tmp_path.write_text(serialized, encoding="utf-8")
+    tmp_path.replace(target)
+    return True
+
+
+def validate_shard_layout(index_data: dict, index_path: Path | None = None) -> list[str]:
+    """Check index entries, shard files, month boundaries, counts and sizes."""
+    errors: list[str] = []
+    target = Path(DATA_PATH if index_path is None else index_path)
+    stories_dir = target.parent / SHARD_DIR_NAME
+    shards = index_data.get("shards")
+    articles = index_data.get("articles")
+    if not isinstance(shards, list) or not isinstance(articles, list):
+        return ["index needs shards and articles"]
+    if index_data.get("version") != SHARD_VERSION:
+        errors.append(f"index version is not {SHARD_VERSION}")
+    if "total" in index_data and int(index_data.get("total") or 0) != len(articles):
+        errors.append("index total does not match loaded stories")
+    listed: set[str] = set()
+    total_count = 0
+    seen_links: set[str] = set()
+    previous_key: tuple[str, int] | None = None
+    for entry in shards:
+        if not isinstance(entry, dict):
+            errors.append("shard entry is not an object")
+            continue
+        relative = str(entry.get("file") or "")
+        month = str(entry.get("month") or "")
+        try:
+            part = int(entry.get("part") or 1)
+        except (TypeError, ValueError):
+            part = 0
+        if part <= 0:
+            errors.append(f"bad part number for {relative}")
+        expected_file = f"{SHARD_DIR_NAME}/{shard_filename(month, part)}"
+        if relative != expected_file:
+            errors.append(f"shard file name {relative} does not match {expected_file}")
+        if previous_key is not None:
+            prev_month, prev_part = previous_key
+            if month > prev_month or (month == prev_month and part != prev_part + 1):
+                errors.append(f"shards are not newest first at {relative}")
+        previous_key = (month, part)
+        listed.add(relative)
+        shard_path = target.parent / relative
+        if not shard_path.is_file():
+            errors.append(f"missing shard file {relative}")
+            continue
+        raw = shard_path.read_bytes()
+        if len(raw) > SHARD_MAX_BYTES:
+            errors.append(f"shard {relative} is {len(raw)} bytes, over {SHARD_MAX_BYTES}")
+        if "bytes" in entry and int(entry.get("bytes") or 0) != len(raw):
+            errors.append(f"shard {relative} byte count does not match index")
+        try:
+            shard = json.loads(raw.decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"shard {relative} is corrupt: {exc}")
+            continue
+        shard_articles = shard.get("articles") if isinstance(shard, dict) else None
+        if not isinstance(shard_articles, list):
+            errors.append(f"shard {relative} has no articles list")
+            continue
+        if "count" in entry and int(entry.get("count") or 0) != len(shard_articles):
+            errors.append(f"shard {relative} count does not match index")
+        if shard.get("month") != month or int(shard.get("part") or 0) != part:
+            errors.append(f"shard {relative} month or part does not match index")
+        total_count += len(shard_articles)
+        previous_published = None
+        for article in shard_articles:
+            if not isinstance(article, dict):
+                errors.append(f"shard {relative} has a non-object story")
+                continue
+            actual_month = shard_month(article.get("published"))
+            if actual_month != month:
+                errors.append(f"story {article_identifier(article, 0)} is in {relative} but belongs to {actual_month}")
+            published = article.get("published")
+            if previous_published is not None and str(published or "") > str(previous_published or ""):
+                errors.append(f"shard {relative} is not newest first")
+                break
+            previous_published = published
+            key = dedupe_key(article.get("link"))
+            if key and key in seen_links:
+                errors.append(f"duplicate story link across shards: {article.get('link')}")
+            if key:
+                seen_links.add(key)
+    if total_count != len(articles):
+        errors.append(f"shard counts sum to {total_count}, not {len(articles)}")
+    if index_data.get("outletCounts"):
+        actual_counts: dict[str, int] = {}
+        for article in articles:
+            outlet = article.get("outlet", "unknown") if isinstance(article, dict) else "unknown"
+            actual_counts[outlet] = actual_counts.get(outlet, 0) + 1
+        if index_data["outletCounts"] != actual_counts:
+            errors.append("index outletCounts do not match stories")
+    if stories_dir.exists():
+        extras = sorted(
+            f"{SHARD_DIR_NAME}/{child.name}"
+            for child in stories_dir.glob("*.json")
+            if f"{SHARD_DIR_NAME}/{child.name}" not in listed
+        )
+        if extras:
+            errors.append("unlisted shard file(s): " + ", ".join(extras))
+    return errors
 
 
 def article_identifier(article: dict, index: int) -> str:
@@ -2070,16 +2510,88 @@ def apply_data_checks(articles: list[dict], feeds: list[dict]) -> dict:
 
 
 def write_articles_output(output: dict, feeds: list[dict], path: Path | None = None) -> bool:
-    """Validate and atomically write articles.json. Never overwrites with bad data."""
-    target = DATA_PATH if path is None else Path(path)
-    failures = validate_articles(output.get("articles", []), feeds)
+    """Validate and atomically write the sharded story data and index.
+
+    The default target is docs/data/index.json with files under
+    docs/data/stories/. An explicit path that is not named index.json keeps
+    the old single-file write behaviour for small compatibility tests.
+    Old data is never overwritten with data that fails validation.
+    """
+    target = Path(DATA_PATH if path is None else path)
+    articles = output.get("articles", [])
+    failures = validate_articles(articles, feeds)
     if failures:
         report_validation_failures(failures)
         return False
+
+    # Compatibility path for callers that pass a standalone JSON file name.
+    if path is not None and target.name != "index.json":
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = target.with_suffix(".json.tmp")
+        tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp_path.replace(target)
+        return True
+
+    try:
+        shard_entries, shard_files = build_shard_files(articles)
+    except ValueError as exc:
+        print(f"Data validation failed: {exc}. Old data kept; nothing saved.")
+        return False
+    if any(len(content) > SHARD_MAX_BYTES for content in shard_files.values()):
+        print("Data validation failed: a shard passed 500,000 bytes. Old data kept; nothing saved.")
+        return False
+
+    stories_dir = target.parent / SHARD_DIR_NAME
+    stories_dir.mkdir(parents=True, exist_ok=True)
+    for relative, content in shard_files.items():
+        shard_path = target.parent / relative
+        shard_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = shard_path.with_name(shard_path.name + ".tmp")
+        tmp_path.write_bytes(content)
+        tmp_path.replace(shard_path)
+
+    outlet_counts = output.get("outletCounts")
+    if not isinstance(outlet_counts, dict):
+        outlet_counts = {}
+        for article in articles:
+            outlet = article.get("outlet", "unknown")
+            outlet_counts[outlet] = outlet_counts.get(outlet, 0) + 1
+    index_doc: dict = {
+        "version": SHARD_VERSION,
+        "updated": output.get("updated"),
+        "total": len(articles),
+        "outletCounts": outlet_counts,
+        "shards": shard_entries,
+    }
+    for key, value in output.items():
+        if key not in ("articles", "outletCounts", "shards", "version", "total"):
+            index_doc[key] = value
     target.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = target.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp_path.replace(target)
+    tmp_index = target.with_name(target.name + ".tmp")
+    tmp_index.write_text(json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp_index.replace(target)
+
+    # Remove shards no longer listed in the new index, so the index never
+    # points to a deleted shard and old month files do not linger.
+    for stale in stories_dir.glob("*.json"):
+        relative = f"{SHARD_DIR_NAME}/{stale.name}"
+        if relative not in shard_files:
+            try:
+                stale.unlink()
+            except OSError:
+                pass
+    for temporary in stories_dir.glob("*.tmp"):
+        try:
+            temporary.unlink()
+        except OSError:
+            pass
+    # The old single articles.json is replaced by index.json + shards.
+    legacy_path = target.parent / "articles.json"
+    if legacy_path.exists() and legacy_path.resolve() != target.resolve():
+        try:
+            legacy_path.unlink()
+        except OSError:
+            pass
     return True
 
 
@@ -2091,21 +2603,37 @@ def main(argv: list[str] | None = None) -> int:
         return force_fallback_cli()
     if "--validate-data" in args:
         feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
-        articles = load_existing().get("articles", [])
+        try:
+            data = load_existing(strict=True)
+        except ValueError as exc:
+            print(f"Data validation failed: {exc}")
+            return 1
+        articles = data.get("articles", [])
         failures = validate_articles(articles, feeds_doc.get("feeds", []))
         if failures:
             report_validation_failures(failures)
             return 1
-        print(f"Data validation OK: {len(articles)} articles")
+        layout_errors = validate_shard_layout(data)
+        if layout_errors:
+            print("Data validation failed: shard layout:")
+            for error in layout_errors:
+                print(f"  FAIL {error}")
+            return 1
+        print(f"Data validation OK: {len(articles)} articles across {len(data.get('shards', []))} shards")
         return 0
     if "--report-sections" in args:
         feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
         print(format_section_report(load_existing().get("articles", []), feeds_doc.get("feeds", [])))
         return 0
 
+    run_clock = time.monotonic()
     feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
     feeds = feeds_doc.get("feeds", [])
-    existing = load_existing()
+    try:
+        existing = load_existing(strict=True)
+    except ValueError as exc:
+        print(f"Data could not load: {exc}. Old data kept; nothing saved.")
+        return 1
     previous_articles = existing.get("articles", [])
     run_dt = datetime.now(timezone.utc)
     run_started = run_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -2139,24 +2667,11 @@ def main(argv: list[str] | None = None) -> int:
     results: list[dict] = []
     errors: list[dict] = []
 
-    # Decode Google backup links in parallel before the feed loop. The pool is
-    # capped at GOOGLE_DECODE_WORKERS and stops early if Google refuses.
-    fallback_feeds = [feed for feed in feeds if feed.get("fallbackUrl")]
-    fallback_results: dict[str, tuple[list[dict], dict, float]] = {}
-    if fallback_feeds:
-        try:
-            fallback_results = collect_google_fallbacks(fallback_feeds, cutoff, cache=google_cache)
-        except Exception as exc:  # noqa: BLE001 - backup is best effort
-            fallback_error = f"{type(exc).__name__}: {exc}"
-            fallback_results = {
-                (feed.get("outlet") or str(index)): (
-                    [],
-                    {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": fallback_error},
-                    0.0,
-                )
-                for index, feed in enumerate(fallback_feeds)
-            }
-
+    # Fetch every primary feed first. This gives the Google backup its
+    # priority order: papers with the fewest Bing items first. The Google
+    # pool is capped at 2 workers and stops early if Google refuses.
+    feed_states: list[dict] = []
+    primary_counts: dict[str, int] = {}
     for feed in feeds:
         name = feed.get("name") or feed.get("outlet") or "unknown"
         feed_type = feed.get("type", "direct")
@@ -2190,6 +2705,40 @@ def main(argv: list[str] | None = None) -> int:
             if article:
                 primary_articles.append(article)
         result["usableItems"] = len(primary_articles)
+        if outlet:
+            primary_counts[outlet] = result["primaryItems"]
+        feed_states.append({
+            "feed": feed,
+            "result": result,
+            "primary_articles": primary_articles,
+        })
+        time.sleep(0.3)
+
+    fallback_feeds = [feed for feed in feeds if feed.get("fallbackUrl")]
+    fallback_results: dict[str, tuple[list[dict], dict, float]] = {}
+    if fallback_feeds:
+        try:
+            fallback_results = collect_google_fallbacks(
+                fallback_feeds, cutoff, cache=google_cache, primary_counts=primary_counts,
+            )
+        except Exception as exc:  # noqa: BLE001 - backup is best effort
+            fallback_error = f"{type(exc).__name__}: {exc}"
+            fallback_results = {
+                (feed.get("outlet") or str(index)): (
+                    [],
+                    {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": fallback_error},
+                    0.0,
+                )
+                for index, feed in enumerate(fallback_feeds)
+            }
+
+    for state in feed_states:
+        feed = state["feed"]
+        result = state["result"]
+        primary_articles = state["primary_articles"]
+        name = result["name"]
+        feed_type = result["type"]
+        outlet = result["outlet"]
 
         # Merge both sources on every run for the papers with a fallback URL.
         # Bing is source one and decoded Google News links are source two.
@@ -2251,7 +2800,6 @@ def main(argv: list[str] | None = None) -> int:
         if result["primaryError"]:
             line += f" ({result['primaryError']})"
         print(line)
-        time.sleep(0.3)
 
     sections_fixed = sum(
         1 for article in existing_articles
@@ -2355,6 +2903,19 @@ def main(argv: list[str] | None = None) -> int:
             f"{len(articles)} total, {output['lastRun']['outlets']} outlets"
         )
     write_health(health)
+    duration = round(max(0.0, time.monotonic() - run_clock), 2)
+    try:
+        record_run({
+            "time": run_started,
+            "added": added_saved,
+            "rejected": rejected_total,
+            "brokenRemoved": len(broken_removed),
+            "duration": duration,
+            "status": health["status"],
+        })
+    except OSError as exc:
+        print(f"Run history could not be saved: {exc}")
+        return 1
     print_health(health)
     write_step_summary(health)
     if errors:
