@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Breadth works | Breadth</title>
   <meta name="description" content="How Breadth collects Australian headlines, updates them every 30 minutes, checks feed health, and gives each of the 12 outlets a research-based label.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,7 +41,7 @@
       <h3>News Corp papers: Bing News and Google News, two merged sources (6 outlets)</h3>
       <ul><li><strong>The Australian</strong> (theaustralian.com.au)</li><li><strong>Herald Sun</strong> (heraldsun.com.au)</li><li><strong>The Daily Telegraph</strong> (dailytelegraph.com.au)</li><li><strong>The Courier-Mail</strong> (couriermail.com.au)</li><li><strong>The Advertiser</strong> (adelaidenow.com.au)</li><li><strong>The Mercury</strong> (themercury.com.au)</li></ul>
       <p>Breadth could not use public RSS feeds for these six papers: their old feed addresses return empty responses or block feed readers. Breadth reads a public Bing News search feed for each paper's website as one source, and a public Google News search feed as a second source. Breadth merges both sources on every run.</p>
-      <p>Bing alone usually returns only 14 items. The Google News search feed adds more stories, so each paper gets well over 14 items. Breadth follows each Google News link to the publisher's own article. Stories found by both sources are saved once, matched by publisher host, path and any non-tracking query. The Google source uses an undocumented Google link decoder, so a failed or slow decode is bounded: existing articles are kept, no Google link is saved, and the outlet is flagged as degraded when Bing items remain. A link is never removed because a feed had a bad run; articles older than 14 days are removed.</p>
+      <p>Bing alone usually returns only 14 items. The Google News search feed adds more stories, so each paper gets well over 14 items. Breadth follows each Google News link to the publisher's own article. Stories found by both sources are saved once, matched by publisher host, path and any non-tracking query. The Google source uses an undocumented Google link decoder, so a failed or slow decode is bounded: existing articles are kept, no Google link is saved, and the outlet stays ok when its merged total is 15 or more stories, with a source note naming the failed source. It becomes degraded only when its merged total drops under 15. Links older than 14 days are removed.</p>
 
       <h3>What Breadth stores</h3>
       <ul>
@@ -49,10 +51,11 @@
         <li>A short summary taken from the feed description. Summaries are cleaned, then cut at whole sentences up to 200 characters. If one sentence is longer than 200 characters, the cut is made at a word boundary and marked with an ellipsis. A summary never ends mid-word or mid-sentence. Backup stories show the headline only, because the Google News feed does not provide a summary.</li>
       </ul>
       <p>Articles older than 14 days are removed. Links are cleaned of tracking codes and duplicates are skipped. The feed is sorted newest first.</p>
+      <p>Saved links older than 2 hours are checked for broken pages. A link that returns 404 or 410 twice, 60 seconds apart, is removed from the data and logged with the outlet, URL and status. A single 404, a server error or a timeout keeps the link. Stories under 2 hours old are never removed, because a fresh story can return a short-lived 404.</p>
 
       <h3>Update time</h3>
-      <p>A GitHub Actions workflow runs the collector every 30 minutes. The home page shows the last update time in Melbourne time (AEDT in daylight saving, AEST in winter) and how many of the 12 outlets are healthy. The site shows the worst status first. The same health information is saved in a machine-readable file, <code>docs/data/health.json</code>. The health file has no run timestamp: it changes only when an outlet's health, last-new time or rejected count changes.</p>
-      <p>An outlet is flagged in the health file and on the home page when its main feed fails or returns fewer than 5 items, or when the Google source for a merged News Corp paper fails or returns 0 items (degraded), when it has added no new articles for a full day (stale), or when it gets no usable items from any source (down). A flagged outlet is shown, not hidden. In GitHub Actions, flagged outlets produce visible warnings, and the workflow fails when any outlet is down.</p>
+      <p>A GitHub Actions workflow runs the collector every 30 minutes. The home page shows the last update time in Melbourne time (AEDT in daylight saving, AEST in winter) and how many of the 12 outlets are healthy. Story cards show a relative label: Today, Yesterday, hours ago, or days ago. These labels use the Melbourne calendar day, so an article from another time zone gets the correct Melbourne day, including across the April daylight saving change. The exact Melbourne time appears on hover and for screen readers. The site shows the worst status first. The same health information is saved in a machine-readable file, <code>docs/data/health.json</code>. The health file has no run timestamp: it changes only when an outlet's health, last-new time or rejected count changes.</p>
+      <p>An outlet stays ok when its merged total is 15 or more stories, even if the main feed or the Google News source failed on that run. A source note on the home page names the source that failed, so a working merged feed never hides a failed source. An outlet becomes degraded only when its merged total drops under 15 stories. It becomes stale when it has added no new articles for a full day, and down when it gets no usable items from any source. A flagged outlet is shown, not hidden. In GitHub Actions, flagged outlets produce visible warnings, and the workflow fails when any outlet is down.</p>
 
       <h2 id="labels">How Breadth labels outlets</h2>
       <p>Breadth uses the Breadth method, version 2.1, checked 25 December 2026. Labels describe outlets, not individual articles, and they are not a rating of quality or trustworthiness.</p>
@@ -71,7 +74,7 @@
         <article class="outlet-card" id="outlet-guardian-au">
           <div class="outlet-card-head">
             <h3>Guardian Australia</h3>
-            <span class="badge left">Leans left</span>
+            <span class="badge left"><span class="sr-only">Outlet label: </span>Leans left</span>
           </div>
           <p class="outlet-owner">Guardian · Guardian Media Group (Scott Trust) · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -79,7 +82,7 @@
         <article class="outlet-card" id="outlet-canberra-times">
           <div class="outlet-card-head">
             <h3>The Canberra Times</h3>
-            <span class="badge left">Leans left</span>
+            <span class="badge left"><span class="sr-only">Outlet label: </span>Leans left</span>
           </div>
           <p class="outlet-owner">ACM · Australian Community Media (ACM) · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -87,7 +90,7 @@
         <article class="outlet-card" id="outlet-the-age">
           <div class="outlet-card-head">
             <h3>The Age</h3>
-            <span class="badge left">Leans left</span>
+            <span class="badge left"><span class="sr-only">Outlet label: </span>Leans left</span>
           </div>
           <p class="outlet-owner">Nine · Nine Entertainment · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -95,7 +98,7 @@
         <article class="outlet-card" id="outlet-smh">
           <div class="outlet-card-head">
             <h3>The Sydney Morning Herald</h3>
-            <span class="badge left">Leans left</span>
+            <span class="badge left"><span class="sr-only">Outlet label: </span>Leans left</span>
           </div>
           <p class="outlet-owner">Nine · Nine Entertainment · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -103,7 +106,7 @@
         <article class="outlet-card" id="outlet-afr">
           <div class="outlet-card-head">
             <h3>Australian Financial Review</h3>
-            <span class="badge split">Split</span>
+            <span class="badge split"><span class="sr-only">Outlet label: </span>Split</span>
           </div>
           <p class="outlet-owner">Nine · Nine Entertainment · Confidence: None</p>
           <p class="outlet-why"><strong>Why this label:</strong> Split, with no scale score and no confidence level, recorded under Breadth method v2.1 (checked 25 December 2026). In the Breadth method, Split is used when the two evidence streams conflict: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -111,7 +114,7 @@
         <article class="outlet-card" id="outlet-the-australian">
           <div class="outlet-card-head">
             <h3>The Australian</h3>
-            <span class="badge right">Leans right</span>
+            <span class="badge right"><span class="sr-only">Outlet label: </span>Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -119,7 +122,7 @@
         <article class="outlet-card" id="outlet-herald-sun">
           <div class="outlet-card-head">
             <h3>Herald Sun</h3>
-            <span class="badge right">Leans right</span>
+            <span class="badge right"><span class="sr-only">Outlet label: </span>Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -127,7 +130,7 @@
         <article class="outlet-card" id="outlet-daily-telegraph">
           <div class="outlet-card-head">
             <h3>The Daily Telegraph</h3>
-            <span class="badge right">Leans right</span>
+            <span class="badge right"><span class="sr-only">Outlet label: </span>Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -135,7 +138,7 @@
         <article class="outlet-card" id="outlet-courier-mail">
           <div class="outlet-card-head">
             <h3>The Courier-Mail</h3>
-            <span class="badge right">Leans right</span>
+            <span class="badge right"><span class="sr-only">Outlet label: </span>Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -143,7 +146,7 @@
         <article class="outlet-card" id="outlet-advertiser">
           <div class="outlet-card-head">
             <h3>The Advertiser</h3>
-            <span class="badge right">Leans right</span>
+            <span class="badge right"><span class="sr-only">Outlet label: </span>Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -151,7 +154,7 @@
         <article class="outlet-card" id="outlet-mercury">
           <div class="outlet-card-head">
             <h3>The Mercury</h3>
-            <span class="badge right">Leans right</span>
+            <span class="badge right"><span class="sr-only">Outlet label: </span>Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -159,7 +162,7 @@
         <article class="outlet-card" id="outlet-the-west-australian">
           <div class="outlet-card-head">
             <h3>The West Australian</h3>
-            <span class="badge right">Leans right</span>
+            <span class="badge right"><span class="sr-only">Outlet label: </span>Leans right</span>
           </div>
           <p class="outlet-owner">Seven West · Seven West Media · Confidence: Medium</p>
           <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
@@ -192,7 +195,7 @@
       </ul>
 
       <h2 id="corrections">Corrections</h2>
-      <p>Breadth is a Stage 1 preview and is reviewed in rounds. If a label, a summary, a link or a section is wrong, open an issue on <a href="https://github.com/rommel-exe/breadth/issues">GitHub</a>.</p>
+      <p>Breadth is a Stage 1 preview and is reviewed in rounds. If a label, a summary, a link or a section is wrong, open an issue on <a href="https://github.com/rommel-exe/breadth/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
 
       <p><a class="back-link" href="./">&larr; Back to today's headlines</a></p>
     </article>

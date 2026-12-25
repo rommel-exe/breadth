@@ -649,6 +649,24 @@ h1 {
   .outlets-guide, .method { padding: 16px; }
 }
 
+/* A failed source on an ok outlet is shown as a source note under the card. */
+.outlet-source-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Respect people who ask the system for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .chip { transition: none; }
+}
+
 /* Very narrow widths, including 200% page zoom on a 390px phone. */
 @media (max-width: 340px) {
   .wrap { width: min(1120px, calc(100% - 16px)); }

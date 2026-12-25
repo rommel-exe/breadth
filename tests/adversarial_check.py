@@ -23,10 +23,13 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import threading
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -135,9 +138,11 @@ const fs = require('fs'), vm = require('vm');
 let src = fs.readFileSync('docs/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '\n');
 const els = {};
 function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, style: {} }); }
-const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date };
+const warnings = [];
+const testConsole = { log: (...args) => console.log(...args), warn: (...args) => warnings.push(args.join(' ')), error: (...args) => console.error(...args) };
+const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console: testConsole, Intl, Date };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;globalThis.__api = { formatTime, renderHealth, renderStats, healthSummary, cappedStories, state, statusRank, escapeHtml, safeHttpsUrl, filteredArticles, renderFeed, outletReason, WORST_CASE_STORY_LIMIT };', ctx);
+vm.runInContext(src + '\n;globalThis.__api = { formatTime, formatRelativeLabel, renderHealth, renderStats, renderChips, renderOutletGuide, healthSummary, cappedStories, state, statusRank, escapeHtml, safeHttpsUrl, filteredArticles, renderFeed, outletReason, WORST_CASE_STORY_LIMIT };', ctx);
 const api = ctx.__api;
 const mk = (name, status, issues, extra) => ({ outlet: name.toLowerCase(), name, status, healthy: status === 'ok', issues: issues || [], ...(extra || {}) });
 const out = {};
@@ -147,6 +152,39 @@ out.autumn = api.formatTime('2026-04-05T02:50:00Z');
 out.spring = api.formatTime('2026-10-04T02:50:00Z');
 out.bad = api.formatTime('not-a-date');
 out.ranks = [api.statusRank('down'), api.statusRank('degraded'), api.statusRank('stale'), api.statusRank('ok')];
+const rel = (iso, now) => api.formatRelativeLabel(iso, new Date(now));
+out.relative = {
+  summerHours: rel('2026-12-24T21:00:00Z', '2026-12-25T00:00:00Z'),
+  summerMinutes: rel('2026-12-24T23:30:00Z', '2026-12-25T00:00:00Z'),
+  summerToday: rel('2026-12-24T16:00:00Z', '2026-12-25T00:00:00Z'),
+  summerYesterday: rel('2026-12-24T10:00:00Z', '2026-12-25T00:00:00Z'),
+  summerTwoDays: rel('2026-12-23T10:00:00Z', '2026-12-25T00:00:00Z'),
+  summerFuture: rel('2026-12-25T01:00:00Z', '2026-12-25T00:00:00Z'),
+  winterHours: rel('2026-06-24T22:00:00Z', '2026-06-25T00:00:00Z'),
+  winterYesterday: rel('2026-06-24T13:00:00Z', '2026-06-25T00:00:00Z'),
+  aprilBefore: rel('2026-04-04T13:00:00Z', '2026-04-04T15:00:00Z'),
+  aprilAfter: rel('2026-04-04T15:00:00Z', '2026-04-04T17:00:00Z'),
+  aprilToday: rel('2026-04-04T15:00:00Z', '2026-04-04T23:00:00Z'),
+  aprilYesterday: rel('2026-04-04T14:30:00Z', '2026-04-05T14:00:00Z'),
+  aprilSameLocalDay: rel('2026-04-04T13:30:00Z', '2026-04-05T00:00:00Z'),
+  springHours: rel('2026-10-03T15:00:00Z', '2026-10-03T17:00:00Z'),
+  springYesterday: rel('2026-10-03T15:00:00Z', '2026-10-04T15:00:00Z'),
+  bad: api.formatRelativeLabel('not-a-date', new Date('2026-12-25T00:00:00Z')),
+  empty: api.formatRelativeLabel('', new Date('2026-12-25T00:00:00Z')),
+};
+out.zones = {
+  aedtOffset: api.formatTime('2026-04-05T02:30:00+11:00'),
+  aedtUtc: api.formatTime('2026-04-04T15:30:00Z'),
+  aestOffset: api.formatTime('2026-04-05T03:30:00+10:00'),
+  aestUtc: api.formatTime('2026-04-04T17:30:00Z'),
+  perth: api.formatTime('2026-04-05T01:00:00+08:00'),
+  perthUtc: api.formatTime('2026-04-04T17:00:00Z'),
+  perthRelative: rel('2026-04-05T01:00:00+08:00', '2026-04-04T19:00:00Z'),
+};
+out.aprilClocks = {
+  before: api.formatTime('2026-04-04T15:30:00Z'),
+  after: api.formatTime('2026-04-04T16:30:00Z'),
+};
 api.state.health = { outlets: [mk('Alpha', 'stale', ['No new articles for 25 hours'], { noNew24h: true }), mk('Beta', 'ok'), mk('Gamma', 'down', ['No usable items from any source']), mk('Delta', 'degraded', ['Main feed returned 0 items; backup source supplied 4 items']), ...Array.from({ length: 8 }, (_, i) => mk('Ok' + i, 'ok', [], { noNew24h: false }))] };
 api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
 out.mixed = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
@@ -156,6 +194,12 @@ out.ok = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
 api.state.health = { outlets: [] };
 api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
 out.unavailable = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
+api.state.health = { outlets: [mk('Alpha', 'ok', [], { noNew24h: false, sourceNote: 'Google News backup failed: HTTP 429; merged total 20 items (15 or more)' }), ...Array.from({ length: 11 }, (_, i) => mk('Ok' + i, 'ok', [], { noNew24h: false }))] };
+api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
+out.sourceNote = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
+api.state.health = { outlets: [mk('Alpha', 'down', ['Main feed failed: ParseError: not well-formed'], { noNew24h: false }), ...Array.from({ length: 11 }, (_, i) => mk('Ok' + i, 'ok', [], { noNew24h: false }))] };
+api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
+out.feedFailureNote = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
 api.state.health = { outlets: [mk('Alpha', 'stale', ['No new articles for 25 hours'], { noNew24h: true }), ...Array.from({ length: 11 }, (_, i) => mk('Ok' + i, 'ok', [], { noNew24h: false }))] };
 api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
 out.staleOnly = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
@@ -180,6 +224,13 @@ out.titleOnly = {
   secondHasSummaryText: (cards[1] || '').includes('A real summary sentence.'),
   firstNoteId: cards[0].includes('aria-controls="why-note-0"') && cards[0].includes('id="why-note-0"'),
   secondNoteId: (cards[1] || '').includes('aria-controls="why-note-1"') && (cards[1] || '').includes('id="why-note-1"'),
+};
+out.cardAccessibility = {
+  cardLabel: cards[0].includes('aria-label="Herald Sun, Leans right label, News: Storm recovery LIVE"'),
+  badgeLabel: cards[0].includes('<span class="sr-only">Outlet label: </span>Leans right'),
+  timeLabel: cards[0].includes('<time datetime="2026-12-25T02:50:00Z" title="25 Dec, 1:50 pm AEDT">'),
+  timeScreenReader: cards[0].includes('<span class="sr-only"> (25 Dec, 1:50 pm AEDT)</span>'),
+  whyLabel: cards[0].includes('aria-label="Why Herald Sun has the label Leans right"'),
 };
 const sideEffects = {};
 api.state.query = 'storm recovery'; api.renderFeed(); sideEffects.searchTitle = els.resultCount.textContent + '|' + (els.feed.innerHTML.includes('Storm recovery LIVE') ? 'hit' : 'miss');
@@ -214,6 +265,12 @@ out.safeFeed = {
   dirAuto: safeHtml.includes('<h2 dir="auto">') && safeHtml.includes('<p dir="auto">'),
 };
 out.safeLink = [api.safeHttpsUrl('https://example.com/a'), api.safeHttpsUrl('javascript:alert(3)'), api.safeHttpsUrl('http://example.com/a'), api.safeHttpsUrl(' HTTPS://example.com/b ')];
+api.state.outlet = 'all'; api.state.label = 'all'; api.state.query = ''; api.state.visible = 60;
+api.renderChips();
+out.chips = { outlets: els.outletChips.innerHTML, labels: els.labelChips.innerHTML };
+api.state.health = { outlets: [{ outlet: 'herald-sun', name: 'Herald Sun', status: 'ok', healthy: true, issues: [], sourceNote: 'Google News backup failed: HTTP 429; merged total 20 items (15 or more)' }] };
+api.renderOutletGuide();
+out.guideSourceNote = els.outletGuide.innerHTML;
 api.state.health = { healthy: 1, total: 2, rejected: 0, outlets: [mk('Alpha', 'ok', [], { noNew24h: false }), mk('Beta', 'ok', [], { noNew24h: false })] };
 api.renderStats({ updated: '2026-12-25T02:50:00Z' });
 out.statsConsistency = { stats: els.stats.innerHTML, note: els.feedStatus.textContent, cls: els.feedStatus.className };
@@ -288,6 +345,27 @@ out.allStories = {
   expectedClicks: Math.max(0, Math.ceil((realArticles.length - 60) / 60)),
   limit: api.WORST_CASE_STORY_LIMIT,
 };
+api.state.outlets.set('wc', { name: 'WC News', label: 'Unrated', whyLabel: '' });
+api.state.outlet = 'all'; api.state.label = 'all'; api.state.query = ''; api.state.visible = 60;
+const wcItems = [];
+for (let i = 0; i < 5001; i += 1) wcItems.push({ outlet: 'wc', title: 'WC ' + i, link: 'https://example.com/wc-' + i, published: '2026-12-25T02:00:00Z', summary: '' });
+api.state.articles = wcItems;
+const warnBefore = warnings.length;
+api.renderFeed();
+const wcFirstHtml = els.feed.innerHTML;
+const wcWarn = warnings.slice(warnBefore);
+api.renderFeed();
+const wcSecondHtml = els.feed.innerHTML;
+out.worstCaseTrim = {
+  matched: 5001,
+  resultCount: els.resultCount.textContent,
+  cards: (wcFirstHtml.match(/<article class="/g) || []).length,
+  leftText: (wcFirstHtml.match(/Show more articles[^<]*/) || [''])[0],
+  warnCount: wcWarn.length,
+  warn: wcWarn[0] || '',
+  deterministic: wcFirstHtml === wcSecondHtml && wcFirstHtml.length > 0 && warnings.length === warnBefore + 2,
+  capped: api.cappedStories(wcItems).length,
+};
 console.log(JSON.stringify(out));
 """
 
@@ -305,6 +383,10 @@ function mockFetch(url, options) {
   const file = String(url).split('/').pop().split('?')[0];
   if (mode === '404' && file === 'articles.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
   if (mode === 'badjson' && file === 'articles.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  if (mode === 'health404' && file === 'health.json') return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  if (mode === 'healthbadjson' && file === 'health.json') return Promise.resolve({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token'); } });
+  if (mode === 'healthreject' && file === 'health.json') return Promise.reject(new TypeError('Failed to fetch'));
+  if (mode === 'outletsfail' && file === 'outlets.json') return Promise.reject(new TypeError('Failed to fetch'));
   const payload = payloads[file] || {};
   return Promise.resolve({ ok: true, status: 200, json: async () => payload });
 }
@@ -324,6 +406,16 @@ const api = ctx.__api;
     'outlets.json': { outlets: [] },
     'health.json': { outlets: [] },
   };
+  const healthDrillPayloads = {
+    'articles.json': { updated: '2026-12-25T03:00:00Z', articles: [{ outlet: 'herald-sun', outletName: 'Herald Sun', title: 'Surviving headline', link: 'https://www.heraldsun.com.au/news/survive/news-story/a', published: '2026-12-25T02:00:00Z', section: 'News', summary: '' }] },
+    'outlets.json': { outlets: [{ id: 'herald-sun', name: 'Herald Sun', label: 'Leans right', whyLabel: 'Herald note.' }] },
+    'health.json': { status: 'ok', healthy: 1, total: 1, outlets: [{ outlet: 'herald-sun', name: 'Herald Sun', status: 'ok', healthy: true, issues: [], noNew24h: false }] },
+  };
+  for (const drill of ['health404', 'healthbadjson', 'healthreject']) {
+    reset(); mode = drill; payloads = healthDrillPayloads; await api.init(); out[drill] = read();
+  }
+  reset(); mode = 'outletsfail'; payloads = healthDrillPayloads; await api.init(); out.outletsfail = read();
+  reset(); mode = 'ok'; payloads = healthDrillPayloads;
   calls.length = 0; await api.init(); out.firstCalls = calls.slice();
   const firstUrls = calls.map((call) => call.url);
   calls.length = 0; await api.init(); out.secondCalls = calls.slice();
@@ -656,7 +748,7 @@ def main() -> int:
     check(
         "health overall status matches entries",
         health["status"]
-        == ("fail" if any(o["status"] == "down" for o in health["outlets"]) else "warn" if (health["flagged"] or health.get("rejected")) else "ok"),
+        == ("fail" if any(o["status"] == "down" for o in health["outlets"]) else "warn" if (health["flagged"] or health.get("rejected") or any(o.get("sourceNote") for o in health["outlets"])) else "ok"),
     )
     check("flagged outlets list a reason", all(o.get("issues") for o in health["outlets"] if not o["healthy"]))
     check("healthy outlets list no issues", all(not o.get("issues") for o in health["outlets"] if o["healthy"]))
@@ -669,8 +761,8 @@ def main() -> int:
         old = (now_h - timedelta(hours=25)).strftime("%Y-%m-%dT%H:%M:%SZ")
         results_h = [
             {
-                "outlet": f"o{i}", "name": f"Outlet {i}", "primaryItems": 10, "primaryError": None,
-                "usableItems": 10, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0,
+                "outlet": f"o{i}", "name": f"Outlet {i}", "primaryItems": 20, "primaryError": None,
+                "usableItems": 20, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0,
             }
             for i in range(12)
         ]
@@ -709,14 +801,32 @@ def main() -> int:
     )
 
     feeds_h, results_h, articles_h, now_h = health_fixture(stale_outlet=False)
-    results_h[0].update({"primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "fallbackUsed": True, "fallbackItems": 6, "usableItems": 6})
+    results_h[0].update({"primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "fallbackUsed": True, "fallbackItems": 20, "usableItems": 20})
     rescued_health = c.build_health(articles_h, results_h, feeds_h, now_h, now_iso)
     check(
-        "health flags empty main feed even when backup rescues it",
-        rescued_health["outlets"][0]["status"] == "degraded"
-        and any("backup source supplied 6 items" in issue for issue in rescued_health["outlets"][0]["issues"]),
+        "health keeps outlet ok at 15+ merged stories when main feed fails and names main feed in note",
+        rescued_health["outlets"][0]["status"] == "ok"
+        and rescued_health["outlets"][0]["healthy"] is True
+        and rescued_health["outlets"][0]["issues"] == []
+        and "Main feed returned 0 items" in (rescued_health["outlets"][0].get("sourceNote") or "")
+        and "merged total 20 items (15 or more)" in (rescued_health["outlets"][0].get("sourceNote") or ""),
+        str(rescued_health["outlets"][0]),
     )
-    check("health degraded outlet is flagged but not a hard failure", rescued_health["healthy"] == 11 and not c.health_should_fail(rescued_health))
+    check(
+        "health source note makes overall WARN while outlet stays ok and not a hard failure",
+        rescued_health["healthy"] == 12 and rescued_health["status"] == "warn" and not c.health_should_fail(rescued_health),
+    )
+    feeds_h, results_h, articles_h, now_h = health_fixture(stale_outlet=False)
+    results_h[0].update({"primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "fallbackUsed": True, "fallbackItems": 6, "usableItems": 6})
+    low_health = c.build_health(articles_h, results_h, feeds_h, now_h, now_iso)
+    check(
+        "health degrades outlet when merged total is under 15",
+        low_health["outlets"][0]["status"] == "degraded"
+        and any("Merged total 6 items is under 15" in issue for issue in low_health["outlets"][0]["issues"])
+        and low_health["outlets"][0].get("sourceNote") is None,
+        str(low_health["outlets"][0]),
+    )
+    check("health degraded outlet is flagged but not a hard failure", low_health["healthy"] == 11 and not c.health_should_fail(low_health))
 
     feeds_h, results_h, articles_h, now_h = health_fixture(stale_outlet=False)
     results_h[1]["new"] = 2
@@ -1368,7 +1478,7 @@ def main() -> int:
     )
     run2_health = c.build_health(
         recovery_existing,
-        [{"outlet": "herald-sun", "name": "Herald Sun", "primaryItems": 14, "primaryError": None, "usableItems": 14, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}],
+        [{"outlet": "herald-sun", "name": "Herald Sun", "primaryItems": 20, "primaryError": None, "usableItems": 20, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}],
         [herald], fixture_now, "2026-12-25T02:30:00Z",
     )
     check(
@@ -1391,7 +1501,7 @@ def main() -> int:
     # 21. Health state logic and worst-status display.
     boundary_now = datetime(2026, 12, 25, 3, 0, tzinfo=timezone.utc)
     state_feeds = [{"outlet": "o1", "name": "O1", "type": "bing", "fallbackUrl": "https://news.google.com/rss/search"}]
-    ok_result = [{"outlet": "o1", "name": "O1", "primaryItems": 10, "primaryError": None, "usableItems": 10, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}]
+    ok_result = [{"outlet": "o1", "name": "O1", "primaryItems": 20, "primaryError": None, "usableItems": 20, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}]
     at_23h59 = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-24T03:01:00Z"}], ok_result, state_feeds, boundary_now, "x")
     at_24 = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-24T03:00:00Z"}], ok_result, state_feeds, boundary_now, "x")
     under_24 = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-24T03:00:01Z"}], ok_result, state_feeds, boundary_now, "x")
@@ -1416,21 +1526,25 @@ def main() -> int:
     check(
         "outlet with 0 usable items from every source is down",
         down_state["outlets"][0]["status"] == "down"
-        and any("Backup source failed" in issue for issue in down_state["outlets"][0]["issues"])
+        and any("Google News backup failed" in issue for issue in down_state["outlets"][0]["issues"])
         and down_state["status"] == "fail" and c.health_should_fail(down_state),
     )
     both_result = [{"outlet": "o1", "name": "O1", "primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "usableItems": 6, "fallbackUsed": True, "fallbackItems": 6, "fallbackError": None, "new": 0}]
     both_state = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-23T20:00:00Z"}], both_result, state_feeds, boundary_now, "x")
     check(
         "degraded outweighs stale when both apply",
-        both_state["outlets"][0]["status"] == "degraded" and len(both_state["outlets"][0]["issues"]) == 2 and both_state["status"] == "warn",
+        both_state["outlets"][0]["status"] == "degraded"
+        and any("Merged total 6 items is under 15" in issue for issue in both_state["outlets"][0]["issues"])
+        and any("No new articles for" in issue for issue in both_state["outlets"][0]["issues"])
+        and both_state["status"] == "warn",
     )
     partial_result = [{"outlet": "o1", "name": "O1", "primaryItems": 3, "primaryError": None, "usableItems": 3, "fallbackUsed": True, "fallbackItems": 0, "fallbackError": "Backup decode failed repeatedly; stopped for this run", "new": 0}]
     partial_state = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-25T02:00:00Z"}], partial_result, state_feeds, boundary_now, "x")
     check(
         "backup decode failure with usable main items is degraded",
         partial_state["outlets"][0]["status"] == "degraded"
-        and any("Backup source failed" in issue for issue in partial_state["outlets"][0]["issues"])
+        and any("Google News backup failed" in issue for issue in partial_state["outlets"][0]["issues"])
+        and any("Merged total 3 items is under 15" in issue for issue in partial_state["outlets"][0]["issues"])
         and partial_state["status"] == "warn" and not c.health_should_fail(partial_state),
     )
     if probe is not None and "_error" not in probe:
@@ -1818,7 +1932,7 @@ def main() -> int:
             isinstance(entry.get("noNew24h"), bool)
             and "lastNewAt" in entry
             and set(entry.keys())
-            == {"outlet", "name", "status", "healthy", "rejected", "issues", "primary", "fallback", "lastNewAt", "noNew24h"}
+            == {"outlet", "name", "status", "healthy", "rejected", "issues", "sourceNote", "primary", "fallback", "lastNewAt", "noNew24h"}
             for entry in health["outlets"]
         ),
         str(sorted(health["outlets"][0].keys())),
@@ -1838,7 +1952,7 @@ def main() -> int:
         {"outlet": "o2", "name": "Outlet Two", "type": "direct"},
     ]
     r3_results = [
-        {"outlet": f["outlet"], "name": f["name"], "primaryItems": 10, "primaryError": None, "usableItems": 10,
+        {"outlet": f["outlet"], "name": f["name"], "primaryItems": 20, "primaryError": None, "usableItems": 20,
          "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}
         for f in r3_feeds
     ]
@@ -2746,7 +2860,9 @@ def main() -> int:
         "FEED_CAP = 480" in app_js and "MIN_PER_OUTLET = 15" in app_js
         and "visible: 60" in app_js and "state.visible += 60" in app_js
         and "WORST_CASE_STORY_LIMIT = 5000" in app_js
-        and "matches.length > WORST_CASE_STORY_LIMIT ? cappedStories(matches) : matches" in app_js,
+        and "const trimmed = matches.length > WORST_CASE_STORY_LIMIT;" in app_js
+        and "const list = trimmed ? cappedStories(matches) : matches;" in app_js
+        and "console.warn" in app_js,
     )
     if probe is not None and "_error" not in probe:
         fair = probe.get("fairness", {})
@@ -2921,7 +3037,7 @@ def main() -> int:
         "## Feed health: WARN" in rejected_summary
         and "2 articles rejected by data checks" in rejected_summary
         and "**Rejected by data checks:** 2" in rejected_summary
-        and "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues |" in rejected_summary
+        and "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues | Source note |" in rejected_summary
         and "| Outlet One | ok | no | 2 |" in rejected_summary
         and "| Outlet Two | ok | no | 0 |" in rejected_summary,
         rejected_summary,
@@ -3128,9 +3244,10 @@ def main() -> int:
         str(r6_merged_health["outlets"][0]),
     )
     check(
-        "merged outlet is degraded when the backup source fails on a run",
+        "merged outlet is degraded when the backup source fails and merged total is under 15",
         r6_backup_fail_health["outlets"][0]["status"] == "degraded" and r6_backup_fail_health["status"] == "warn"
-        and any("Backup source failed" in issue for issue in r6_backup_fail_health["outlets"][0]["issues"]),
+        and any("Google News backup failed" in issue for issue in r6_backup_fail_health["outlets"][0]["issues"])
+        and any("Merged total 14 items is under 15" in issue for issue in r6_backup_fail_health["outlets"][0]["issues"]),
         str(r6_backup_fail_health["outlets"][0]),
     )
 
@@ -3321,6 +3438,664 @@ raise SystemExit(rc)
             f"stdout={crash_proc.stdout[-500:]!r} tmp={crash_tmp}",
         )
 
+    # ------------------------------------------------------------------
+    # Round 7 fixes
+    # ------------------------------------------------------------------
+
+    # 51. Broken-link cleanup: old links checked, fresh links never removed.
+    r7_now = datetime(2026, 12, 25, 5, 0, tzinfo=timezone.utc)
+
+    def r7_article(outlet: str, link: str, age: timedelta) -> dict:
+        return {
+            "outlet": outlet,
+            "link": link,
+            "published": (r7_now - age).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "title": "Round 7 link test",
+        }
+
+    r7_fresh_link = "https://www.heraldsun.com.au/news/fresh-story/news-story/fresh"
+    r7_fresh = r7_article("herald-sun", r7_fresh_link, timedelta(hours=1, minutes=59))
+    r7_fresh_calls: list[str] = []
+    r7_fresh_sleeps: list[float] = []
+    kept_fresh, removed_fresh = c.remove_broken_links(
+        [r7_fresh], r7_now,
+        status_fn=lambda url: r7_fresh_calls.append(url) or 404,
+        sleep_fn=r7_fresh_sleeps.append, log_fn=lambda line: None, workers=1,
+    )
+    check(
+        "broken-link cleanup keeps a story under 2 hours old and never checks it",
+        kept_fresh == [r7_fresh] and removed_fresh == [] and r7_fresh_calls == [] and r7_fresh_sleeps == [],
+        f"kept={len(kept_fresh)} removed={removed_fresh} calls={r7_fresh_calls} sleeps={r7_fresh_sleeps}",
+    )
+    check(
+        "broken-link cleanup checks a link at the 2 hour boundary and not under it",
+        c.link_is_old_enough(r7_article("herald-sun", r7_fresh_link, timedelta(hours=2)), r7_now)
+        and not c.link_is_old_enough(r7_fresh, r7_now)
+        and c.BROKEN_LINK_MIN_AGE_HOURS == 2.0
+        and c.BROKEN_LINK_RETRY_DELAY == 60.0,
+    )
+
+    r7_404_link = "https://www.heraldsun.com.au/news/gone-404/news-story/gone"
+    r7_404_article = r7_article("herald-sun", r7_404_link, timedelta(hours=3))
+    r7_status_sequence = iter([404, 404])
+    r7_status_calls: list[str] = []
+    r7_sleep_calls: list[float] = []
+    r7_log_lines: list[str] = []
+    kept_404, removed_404 = c.remove_broken_links(
+        [r7_404_article], r7_now,
+        status_fn=lambda url: r7_status_calls.append(url) or next(r7_status_sequence),
+        sleep_fn=r7_sleep_calls.append, log_fn=r7_log_lines.append, workers=1,
+    )
+    r7_expected_log = f"Broken link removed: outlet=herald-sun status=404 url={r7_404_link} (2 checks, 60s apart)"
+    check(
+        "confirmed 404 is removed after two checks 60 seconds apart",
+        kept_404 == [] and len(removed_404) == 1
+        and removed_404[0]["outlet"] == "herald-sun" and removed_404[0]["url"] == r7_404_link and removed_404[0]["status"] == 404
+        and r7_status_calls == [r7_404_link, r7_404_link] and r7_sleep_calls == [60.0],
+        f"kept={len(kept_404)} calls={len(r7_status_calls)} sleep={r7_sleep_calls}",
+    )
+    check(
+        "broken-link log line names the outlet, URL and status",
+        r7_log_lines == [r7_expected_log]
+        and "outlet=herald-sun" in r7_expected_log and "url=" + r7_404_link in r7_expected_log and "status=404" in r7_expected_log,
+        str(r7_log_lines),
+    )
+
+    r7_410_link = "https://www.theage.com.au/national/gone-410-20261225-p1.html"
+    r7_500_link = "https://www.smh.com.au/national/server-500-20261225-p1.html"
+    r7_timeout_link = "https://www.brisbanetimes.com.au/national/timeout-20261225-p1.html"
+    r7_flap_link = "https://www.theage.com.au/national/flap-20261225-p1.html"
+    r7_keep_cases = [
+        ("herald-sun", r7_404_link, [404, 404]),
+        ("the-age", r7_410_link, [410, 410]),
+        ("smh", r7_500_link, [500, 500]),
+        ("brisbanetimes", r7_timeout_link, "timeout"),
+        ("the-age", r7_flap_link, [404, 200]),
+    ]
+    r7_multi_articles = [r7_article(outlet, link, timedelta(hours=4)) for outlet, link, _ in r7_keep_cases]
+    r7_multi_sequences = {
+        link: ("timeout" if sequence == "timeout" else iter(sequence))
+        for _, link, sequence in r7_keep_cases
+    }
+    r7_multi_calls: dict[str, int] = {link: 0 for _, link, _ in r7_keep_cases}
+
+    def r7_multi_status(url: str):
+        r7_multi_calls[url] += 1
+        sequence = r7_multi_sequences[url]
+        if sequence == "timeout":
+            raise TimeoutError("link check timed out")
+        return next(sequence)
+
+    r7_multi_sleeps: list[float] = []
+    r7_multi_logs: list[str] = []
+    r7_multi_kept, r7_multi_removed = c.remove_broken_links(
+        r7_multi_articles, r7_now,
+        status_fn=r7_multi_status, sleep_fn=r7_multi_sleeps.append,
+        log_fn=r7_multi_logs.append, workers=1,
+    )
+    r7_removed_urls = {item["url"] for item in r7_multi_removed}
+    check(
+        "confirmed 410 is removed after two checks",
+        r7_removed_urls == {r7_404_link, r7_410_link}
+        and all(item["status"] == 410 for item in r7_multi_removed if item["url"] == r7_410_link)
+        and r7_multi_sleeps == [60.0],
+        f"removed={r7_multi_removed} sleeps={r7_multi_sleeps}",
+    )
+    check(
+        "500, timeout and a one-off 404 followed by 200 are kept",
+        {article["link"] for article in r7_multi_kept} == {r7_500_link, r7_timeout_link, r7_flap_link}
+        and r7_multi_calls[r7_500_link] == 1
+        and r7_multi_calls[r7_timeout_link] == 1
+        and r7_multi_calls[r7_flap_link] == 2,
+        f"kept={[article['link'] for article in r7_multi_kept]} calls={r7_multi_calls}",
+    )
+    check(
+        "broken-link log lines cover both removed statuses and keep logs short",
+        len(r7_multi_logs) == 2
+        and any("status=404" in line and r7_404_link in line for line in r7_multi_logs)
+        and any("status=410" in line and r7_410_link in line for line in r7_multi_logs),
+        str(r7_multi_logs),
+    )
+
+    r7_smh_link = "https://www.smh.com.au/national/same-story-20261225-p1.html"
+    r7_age_link = "https://www.theage.com.au/national/same-story-20261225-p1.html"
+    r7_two_outlet_articles = [
+        r7_article("smh", r7_smh_link, timedelta(hours=3)),
+        r7_article("the-age", r7_age_link, timedelta(hours=3)),
+    ]
+    r7_two_outlet_logs: list[str] = []
+    r7_two_outlet_sleeps: list[float] = []
+    r7_two_outlet_calls: list[str] = []
+    kept_two, removed_two = c.remove_broken_links(
+        r7_two_outlet_articles, r7_now,
+        status_fn=lambda url: r7_two_outlet_calls.append(url) or 404,
+        sleep_fn=r7_two_outlet_sleeps.append, log_fn=r7_two_outlet_logs.append, workers=1,
+    )
+    check(
+        "two outlets with the same story path are both removed when both 404 twice",
+        kept_two == [] and len(removed_two) == 2
+        and {item["outlet"] for item in removed_two} == {"smh", "the-age"}
+        and {item["url"] for item in removed_two} == {r7_smh_link, r7_age_link}
+        and r7_two_outlet_calls.count(r7_smh_link) == 2 and r7_two_outlet_calls.count(r7_age_link) == 2
+        and r7_two_outlet_sleeps == [60.0] and len(r7_two_outlet_logs) == 2,
+        f"removed={removed_two} logs={r7_two_outlet_logs}",
+    )
+    check(
+        "collector main runs broken-link cleanup and records brokenRemoved",
+        "remove_broken_links(articles, run_dt)" in collector_src
+        and '"brokenRemoved": len(broken_removed)' in collector_src
+        and "or bool(broken_removed)" in collector_src
+        and "Broken link cleanup:" in collector_src,
+    )
+
+    # 52. Parallel Google decode with a small cap and refusal stop.
+    check(
+        "Google fallback uses a worker pool capped at 4",
+        c.GOOGLE_DECODE_WORKERS == 4
+        and "GOOGLE_DECODE_WORKERS = 4" in collector_src
+        and "ThreadPoolExecutor" in collector_src
+        and "collect_google_fallbacks(fallback_feeds, cutoff, cache=google_cache)" in collector_src
+        and "cap = max(1, min(int(workers or 1), GOOGLE_DECODE_WORKERS))" in collector_src,
+    )
+    r7_parallel_feeds = [
+        dict(google_feed, outlet=f"herald-{index}", fallbackUrl=f"https://news.google.com/rss/search?q=r7feed{index}")
+        for index in range(8)
+    ]
+
+    def r7_parallel_fetch(url: str) -> bytes:
+        index = url.rsplit("r7feed", 1)[-1]
+        return google_rss([f"https://news.google.com/rss/articles/CBMiR7PAR{index}?oc=5"])
+
+    r7_parallel_state = {"active": 0, "maxActive": 0, "calls": 0}
+    r7_parallel_lock = threading.Lock()
+
+    def r7_slow_decode(link: str, timeout: float) -> str:
+        with r7_parallel_lock:
+            r7_parallel_state["active"] += 1
+            r7_parallel_state["calls"] += 1
+            r7_parallel_state["maxActive"] = max(r7_parallel_state["maxActive"], r7_parallel_state["active"])
+        time.sleep(0.04)
+        with r7_parallel_lock:
+            r7_parallel_state["active"] -= 1
+        return "https://www.heraldsun.com.au/news/r7-parallel/news-story/ok"
+
+    r7_parallel_results = c.collect_google_fallbacks(
+        r7_parallel_feeds, fixture_cutoff, cache={},
+        fetch_fn=r7_parallel_fetch, decode_fn=r7_slow_decode,
+    )
+    check(
+        "parallel fallback resolves every paper with at most 4 decodes at once",
+        len(r7_parallel_results) == 8
+        and all(articles_part and len(articles_part) == 1 and meta_part.get("resolved") == 1 for articles_part, meta_part, _ in r7_parallel_results.values())
+        and all(meta_part.get("attempted") == 1 and not meta_part.get("error") for _, meta_part, _ in r7_parallel_results.values())
+        and r7_parallel_state["calls"] == 8 and r7_parallel_state["maxActive"] <= 4 and r7_parallel_state["maxActive"] >= 2,
+        str(r7_parallel_state),
+    )
+    r7_refuse_calls: list[str] = []
+
+    def r7_refuse_decode(link: str, timeout: float) -> str:
+        r7_refuse_calls.append(link)
+        raise c.GoogleRefusedError("HTTP 429")
+
+    r7_refuse_results = c.collect_google_fallbacks(
+        r7_parallel_feeds[:2], fixture_cutoff, cache={}, workers=1,
+        fetch_fn=r7_parallel_fetch, decode_fn=r7_refuse_decode,
+    )
+    r7_refuse_values = list(r7_refuse_results.values())
+    check(
+        "Google refusal stops remaining decodes and queued papers for the run",
+        len(r7_refuse_results) == 2 and len(r7_refuse_calls) == 1
+        and all(articles_part == [] for articles_part, _, _ in r7_refuse_values)
+        and r7_refuse_values[0][1].get("attempted") == 1
+        and r7_refuse_values[1][1].get("attempted") == 0
+        and any("Google refused decode requests (HTTP 429); stopped for this run" in (meta_part.get("error") or "") for _, meta_part, _ in r7_refuse_values)
+        and all("Google refused decode requests" in (meta_part.get("error") or "") and "stopped for this run" in (meta_part.get("error") or "") for _, meta_part, _ in r7_refuse_values),
+        f"calls={len(r7_refuse_calls)} results={[(meta_part.get('attempted'), meta_part.get('error')) for _, meta_part, _ in r7_refuse_values]}",
+    )
+    r7_http_429 = urllib.error.HTTPError("https://news.google.com/rss/articles/x", 429, "Too Many Requests", {}, None)
+    r7_http_403 = urllib.error.HTTPError("https://news.google.com/rss/articles/x", 403, "Forbidden", {}, None)
+    r7_raised_429 = False
+    r7_raised_403 = False
+    try:
+        c.decode_google_link(google_links[0], fetch_page=raising(r7_http_429), sleep_fn=lambda delay: None, raise_on_refusal=True)
+    except c.GoogleRefusedError:
+        r7_raised_429 = True
+    try:
+        c.decode_google_link(google_links[0], fetch_page=raising(r7_http_403), sleep_fn=lambda delay: None, raise_on_refusal=True)
+    except c.GoogleRefusedError:
+        r7_raised_403 = True
+    check(
+        "decoder stops on HTTP 429 or 403 only when refusal stop is requested",
+        r7_raised_429 and r7_raised_403
+        and c.decode_google_link(google_links[0], fetch_page=raising(r7_http_429), sleep_fn=lambda delay: None) is None
+        and c.decode_google_link(google_links[0], fetch_page=raising(r7_http_403), sleep_fn=lambda delay: None) is None
+        and "GOOGLE_REFUSAL_HTTP_CODES = (403, 429)" in collector_src,
+    )
+
+    # 53. Health rule: 15+ merged stories stays ok with a source note; under 15 degrades.
+    r7_health_feeds = [{"outlet": "hs", "name": "Herald Sun", "type": "bing", "fallbackUrl": "https://news.google.com/rss/search"}]
+    r7_health_recent = [{"outlet": "hs", "firstSeen": "2026-12-25T02:30:00Z"}]
+    r7_google_fail_result = [{
+        "outlet": "hs", "name": "Herald Sun", "primaryItems": 20, "primaryError": None,
+        "usableItems": 20, "fallbackUsed": True, "fallbackItems": 0,
+        "fallbackError": "Google refused decode requests (HTTP 429); stopped for this run", "new": 3,
+    }]
+    r7_google_fail_health = c.build_health(r7_health_recent, r7_google_fail_result, r7_health_feeds, boundary_now, "x")
+    r7_google_fail_entry = r7_google_fail_health["outlets"][0]
+    check(
+        "Google failure with 15+ merged stories stays ok and note names Google News",
+        c.MERGED_MIN_ITEMS == 15
+        and r7_google_fail_entry["status"] == "ok" and r7_google_fail_entry["healthy"] is True
+        and r7_google_fail_entry["issues"] == []
+        and "Google News backup failed" in (r7_google_fail_entry.get("sourceNote") or "")
+        and "HTTP 429" in (r7_google_fail_entry.get("sourceNote") or "")
+        and "merged total 20 items (15 or more)" in (r7_google_fail_entry.get("sourceNote") or "")
+        and r7_google_fail_health["status"] == "warn" and not c.health_should_fail(r7_google_fail_health),
+        str(r7_google_fail_entry),
+    )
+    r7_primary_fail_ok_result = [{
+        "outlet": "hs", "name": "Herald Sun", "primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR,
+        "usableItems": 20, "fallbackUsed": True, "fallbackItems": 20, "fallbackError": None, "new": 3,
+    }]
+    r7_primary_fail_ok_health = c.build_health(r7_health_recent, r7_primary_fail_ok_result, r7_health_feeds, boundary_now, "x")
+    r7_primary_fail_ok_entry = r7_primary_fail_ok_health["outlets"][0]
+    check(
+        "main feed failure with 15+ merged backup stories stays ok and note names main feed",
+        r7_primary_fail_ok_entry["status"] == "ok" and r7_primary_fail_ok_entry["healthy"] is True
+        and "Main feed returned 0 items" in (r7_primary_fail_ok_entry.get("sourceNote") or "")
+        and "merged total 20 items (15 or more)" in (r7_primary_fail_ok_entry.get("sourceNote") or "")
+        and r7_primary_fail_ok_health["status"] == "warn",
+        str(r7_primary_fail_ok_entry),
+    )
+    r7_under_15_result = [{
+        "outlet": "hs", "name": "Herald Sun", "primaryItems": 14, "primaryError": None,
+        "usableItems": 14, "fallbackUsed": True, "fallbackItems": 0,
+        "fallbackError": "Google refused decode requests (HTTP 429); stopped for this run", "new": 3,
+    }]
+    r7_under_15_health = c.build_health(r7_health_recent, r7_under_15_result, r7_health_feeds, boundary_now, "x")
+    r7_under_15_entry = r7_under_15_health["outlets"][0]
+    check(
+        "Google failure with merged total under 15 degrades and names both sources",
+        r7_under_15_entry["status"] == "degraded" and r7_under_15_entry["healthy"] is False
+        and r7_under_15_entry.get("sourceNote") is None
+        and any("Google News backup failed" in issue for issue in r7_under_15_entry["issues"])
+        and any("Merged total 14 items is under 15" in issue for issue in r7_under_15_entry["issues"])
+        and r7_under_15_health["status"] == "warn",
+        str(r7_under_15_entry),
+    )
+
+    # 54. Feed failure drills: HTML/junk, empty feed, and clear messages.
+    r7_bad_html = b"<html><body><br>not a feed</body></html>"
+    r7_empty_rss = b'<?xml version="1.0"?><rss version="2.0"><channel><title>Empty</title></channel></rss>'
+    r7_html_rss = b"<html><body><p>Service page</p></body></html>"
+    r7_junk_error = ""
+    try:
+        c.parse_xml_items(r7_bad_html)
+    except Exception as exc:  # noqa: BLE001
+        r7_junk_error = f"{type(exc).__name__}: {exc}"
+    r7_junk_articles, r7_junk_meta = c.collect_google_fallback(google_feed, fixture_cutoff, cache={}, fetch_fn=lambda url: r7_bad_html)
+    r7_html_articles, r7_html_meta = c.collect_google_fallback(google_feed, fixture_cutoff, cache={}, fetch_fn=lambda url: r7_html_rss)
+    r7_empty_articles, r7_empty_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, cache={}, fetch_fn=lambda url: b"",
+    )
+    r7_empty_feed_articles, r7_empty_feed_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, cache={}, fetch_fn=lambda url: r7_empty_rss,
+    )
+    check(
+        "feed returning HTML junk fails cleanly with a ParseError message",
+        r7_junk_error.startswith("ParseError")
+        and r7_junk_articles == [] and (r7_junk_meta.get("error") or "").startswith("ParseError")
+        and r7_html_articles == [] and r7_html_meta.get("items") == 0
+        and "Backup feed returned no usable stories" in (r7_html_meta.get("error") or ""),
+        f"junk={r7_junk_error} meta={r7_junk_meta} html={r7_html_meta}",
+    )
+    check(
+        "feed returning nothing fails cleanly with zero items or ParseError",
+        r7_empty_articles == [] and r7_empty_feed_articles == []
+        and (r7_empty_meta.get("error") or "").startswith("ParseError")
+        and r7_empty_feed_meta.get("items") == 0
+        and "Backup feed returned no usable stories" in (r7_empty_feed_meta.get("error") or "")
+        and c.parse_xml_items(r7_empty_rss) == [],
+        f"empty={r7_empty_meta} emptyRss={r7_empty_feed_meta}",
+    )
+    r7_junk_health = c.build_health(
+        r7_health_recent,
+        [{"outlet": "hs", "name": "Herald Sun", "primaryItems": 0, "primaryError": f"ParseError: {r7_junk_error.split(': ', 1)[-1]}", "usableItems": 0, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}],
+        [{"outlet": "hs", "name": "Herald Sun", "type": "direct"}], boundary_now, "x",
+    )
+    r7_empty_health = c.build_health(
+        r7_health_recent,
+        [{"outlet": "hs", "name": "Herald Sun", "primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "usableItems": 0, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}],
+        [{"outlet": "hs", "name": "Herald Sun", "type": "direct"}], boundary_now, "x",
+    )
+    check(
+        "HTML junk feed marks the outlet down with a named source error",
+        r7_junk_health["outlets"][0]["status"] == "down"
+        and any("Main feed failed: ParseError" in issue for issue in r7_junk_health["outlets"][0]["issues"])
+        and r7_junk_health["status"] == "fail" and c.health_should_fail(r7_junk_health),
+        str(r7_junk_health["outlets"][0]),
+    )
+    check(
+        "empty feed marks the outlet down with Main feed returned 0 items",
+        r7_empty_health["outlets"][0]["status"] == "down"
+        and any("Main feed returned 0 items" in issue for issue in r7_empty_health["outlets"][0]["issues"]),
+        str(r7_empty_health["outlets"][0]),
+    )
+
+    # 55. Time zone labels and April daylight saving change.
+    if probe is not None and "_error" not in probe:
+        relative = probe.get("relative", {})
+        expected_relative = {
+            "summerHours": "3 hours ago", "summerMinutes": "30 min ago", "summerToday": "Today",
+            "summerYesterday": "Yesterday", "summerTwoDays": "2 days ago", "summerFuture": "Today",
+            "winterHours": "2 hours ago", "winterYesterday": "Yesterday",
+            "aprilBefore": "2 hours ago", "aprilAfter": "2 hours ago", "aprilToday": "Today",
+            "aprilYesterday": "Yesterday", "aprilSameLocalDay": "Today",
+            "springHours": "2 hours ago", "springYesterday": "Yesterday",
+            "bad": "Time unknown", "empty": "Time unknown",
+        }
+        wrong_relative = {key: (relative.get(key), value) for key, value in expected_relative.items() if relative.get(key) != value}
+        check(
+            "relative labels show today, yesterday and hours ago across AEDT, AEST and April change",
+            not wrong_relative,
+            str(wrong_relative),
+        )
+        zones = probe.get("zones", {})
+        check(
+            "other zones convert to the same Melbourne instant and label",
+            zones.get("aedtOffset") == zones.get("aedtUtc") == "5 Apr, 2:30 am AEDT"
+            and zones.get("aestOffset") == zones.get("aestUtc") == "5 Apr, 3:30 am AEST"
+            and zones.get("perth") == zones.get("perthUtc") == "5 Apr, 3:00 am AEST"
+            and zones.get("perthRelative") == "2 hours ago",
+            str(zones),
+        )
+        clocks = probe.get("aprilClocks", {})
+        check(
+            "April change shows 2:30 am AEDT before and 2:30 am AEST after",
+            clocks.get("before") == "5 Apr, 2:30 am AEDT" and clocks.get("after") == "5 Apr, 2:30 am AEST",
+            str(clocks),
+        )
+        check(
+            "relative label uses Melbourne calendar day, not UTC day",
+            relative.get("aprilSameLocalDay") == "Today" and relative.get("aprilYesterday") == "Yesterday",
+            f"same={relative.get('aprilSameLocalDay')} yesterday={relative.get('aprilYesterday')}",
+        )
+        check(
+            "card shows relative time with absolute Melbourne time for assistive tech",
+            "formatRelativeLabel(article.published)" in app_js
+            and '<time datetime="${escapeHtml(article.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time>' in app_js,
+        )
+    check(
+        "about page explains relative Melbourne labels and DST",
+        "Melbourne calendar day" in app_js and "Today" in app_js and "Yesterday" in app_js
+        and "Melbourne calendar day" in about and "Today" in about and "Yesterday" in about,
+    )
+
+    # 56. Accessibility: labels, chips, contrast, reduced motion.
+    check(
+        "label and outlet chips expose pressed state and clear accessible names",
+        'aria-pressed="${outletActive}"' in app_js
+        and 'aria-pressed="${active}"' in app_js
+        and 'aria-pressed="${allLabelsActive}"' in app_js
+        and 'aria-label="All outlets, ${articleCount(state.articles.length)}"' in app_js
+        and 'aria-label="${escapeHtml(info.name)} outlet, ${articleCount(count)}"' in app_js
+        and 'aria-label="${escapeHtml(label)} label, ${articleCount(count)}"' in app_js
+        and 'aria-label="All labels, ${articleCount(labelTotal)}"' in app_js,
+    )
+    check(
+        "story cards have an accessible name and label badges read with words",
+        'aria-label="${escapeHtml(cardLabel)}"' in app_js
+        and 'const cardLabel = `${info.name}, ${label} label, ${section}: ${article.title}`;' in app_js
+        and '<span class="sr-only">Outlet label: </span>' in app_js
+        and '<span class="sr-only">Outlet label: </span>' in about
+        and 'aria-label="Why ${escapeHtml(info.name)} has the label ${escapeHtml(label)}"' in app_js,
+    )
+    def r7_blend(foreground: str, background: str, alpha: float) -> str:
+        fg = foreground.lstrip("#")
+        bg = background.lstrip("#")
+        mixed = []
+        for position in (0, 2, 4):
+            mixed.append(round(int(fg[position:position + 2], 16) * alpha + int(bg[position:position + 2], 16) * (1 - alpha)))
+        return "#" + "".join(f"{value:02x}" for value in mixed)
+
+    r7_contrast = {
+        "left": contrast_ratio("#265c9e", "#e6f0fb"),
+        "right": contrast_ratio("#a33c2f", "#f9e8e5"),
+        "split": contrast_ratio("#6c4a9c", "#eee7f8"),
+        "centre": contrast_ratio("#4f5a63", "#e9edf0"),
+        "other": contrast_ratio("#5a5f66", "#ecebe6"),
+        "muted": contrast_ratio("#666b73", "#fffdf9"),
+        "activeCount": contrast_ratio(r7_blend("#ffffff", "#1f2328", 0.65), "#1f2328"),
+        "inactiveCount": contrast_ratio(r7_blend("#1f2328", "#ffffff", 0.65), "#ffffff"),
+        "focusOnCard": contrast_ratio("#0f6b5c", "#fffdf9"),
+        "focusOnHeader": contrast_ratio("#8fe0cc", "#1f2328"),
+    }
+    check(
+        "every lean badge and chip colour meets 4.5:1 contrast, including counts",
+        all(r7_contrast[key] >= 4.5 for key in ("left", "right", "split", "centre", "other", "muted", "activeCount", "inactiveCount", "focusOnHeader"))
+        and r7_contrast["focusOnCard"] >= 3.0
+        and all(selector in styles for selector in (
+            ".badge.left { color: var(--left);", ".badge.right { color: var(--right);",
+            ".badge.split { color: var(--split);", ".badge.centre { color: var(--centre);",
+            ".badge.other { color: #5a5f66; background: #ecebe6; }",
+        )),
+        str({key: round(value, 2) for key, value in r7_contrast.items()}),
+    )
+    check(
+        "reduced motion turns off transitions and animations",
+        "@media (prefers-reduced-motion: reduce)" in styles
+        and "animation: none !important;" in styles
+        and "transition: none !important;" in styles
+        and ".chip { transition: none; }" in styles,
+    )
+    if probe is not None and "_error" not in probe:
+        card_access = probe.get("cardAccessibility", {})
+        check(
+            "page cards announce outlet, label, section, headline and time",
+            all(card_access.get(key) is True for key in ("cardLabel", "badgeLabel", "timeLabel", "timeScreenReader", "whyLabel")),
+            str(card_access),
+        )
+        chips = probe.get("chips", {})
+        outlet_chips = chips.get("outlets", "")
+        label_chips = chips.get("labels", "")
+        check(
+            "rendered outlet chips expose pressed state and spoken counts",
+            outlet_chips.count('aria-pressed="true"') == 1
+            and 'aria-label="All outlets, 4 articles"' in outlet_chips
+            and 'aria-label="Herald Sun outlet, 2 articles"' in outlet_chips
+            and 'aria-label="The Age outlet, 2 articles"' in outlet_chips,
+            outlet_chips[:400],
+        )
+        check(
+            "rendered label chips expose pressed state and spoken counts",
+            label_chips.count('aria-pressed="true"') == 1
+            and 'aria-label="All labels, 4 articles"' in label_chips
+            and 'aria-label="Leans left label, 2 articles"' in label_chips
+            and 'aria-label="Leans right label, 2 articles"' in label_chips,
+            label_chips[:400],
+        )
+
+    # 57. Security: CSP, referrer policy, outbound link rel and no third-party assets.
+    class R7HtmlScan(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.anchors: list[dict] = []
+            self.assets: list[tuple[str, str]] = []
+            self.metas: list[dict] = []
+
+        def handle_starttag(self, tag, attrs):
+            values = dict(attrs)
+            if tag == "a" and values.get("href"):
+                self.anchors.append(values)
+            if tag in ("script", "link", "img", "iframe"):
+                url = values.get("src") or values.get("href") or ""
+                if url.startswith(("http://", "https://", "//")):
+                    self.assets.append((tag, url))
+            if tag == "meta":
+                self.metas.append(values)
+
+    r7_pages = {
+        "index": (ROOT / "docs" / "index.html").read_text(encoding="utf-8"),
+        "about": (ROOT / "docs" / "about.html").read_text(encoding="utf-8"),
+    }
+    r7_scans = {}
+    for page_name, page_text in r7_pages.items():
+        scanner = R7HtmlScan()
+        scanner.feed(page_text)
+        r7_scans[page_name] = scanner
+    r7_csp_required = [
+        "default-src 'self'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "font-src 'self'",
+        "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'none'",
+    ]
+    r7_csp_ok = True
+    r7_ref_ok = True
+    for page_name, scanner in r7_scans.items():
+        csp_values = [meta.get("content", "") for meta in scanner.metas if meta.get("http-equiv", "").lower() == "content-security-policy"]
+        ref_values = [meta.get("content", "") for meta in scanner.metas if meta.get("name", "").lower() == "referrer"]
+        if len(csp_values) != 1 or not all(directive in csp_values[0] for directive in r7_csp_required):
+            r7_csp_ok = False
+        if any(token in " ".join(csp_values) for token in ("*", "http:", "https:", "data:", "unsafe-inline", "unsafe-eval", "'unsafe")):
+            r7_csp_ok = False
+        if ref_values != ["strict-origin-when-cross-origin"]:
+            r7_ref_ok = False
+    check("both pages send the same strict CSP and referrer policy", r7_csp_ok and r7_ref_ok)
+    r7_outbound_links = []
+    for page_name, scanner in r7_scans.items():
+        check(f"{page_name} page loads no third-party script, style or image assets", scanner.assets == [], str(scanner.assets))
+        for anchor in scanner.anchors:
+            href = anchor.get("href", "")
+            if href.startswith(("http://", "https://", "//")):
+                rel = anchor.get("rel", "").split()
+                r7_outbound_links.append((page_name, href, rel))
+                check(
+                    f"{page_name} outbound link {href} has rel noopener",
+                    "noopener" in rel and "noreferrer" in rel,
+                    str(anchor),
+                )
+    check(
+        "about page GitHub link is the only outbound HTML link and has noopener noreferrer",
+        len(r7_outbound_links) == 1 and "about" == r7_outbound_links[0][0] and "github.com/rommel-exe/breadth" in r7_outbound_links[0][1]
+        and "noopener" in r7_outbound_links[0][2] and "noreferrer" in r7_outbound_links[0][2],
+        str(r7_outbound_links),
+    )
+    r7_target_blank = re.findall(r'target="_blank"[^>]*', app_js)
+    check(
+        "every generated outbound story link has target blank plus rel noopener noreferrer",
+        r7_target_blank == ['target="_blank" rel="noopener noreferrer"']
+        and 'target="_blank" rel="noopener noreferrer">${titleHtml}</a>`' in app_js
+        and app_js.count('target="_blank"') == 1
+        and app_js.count('rel="noopener noreferrer"') == 1,
+        str(r7_target_blank),
+    )
+    check(
+        "site code only fetches the three same-origin data files",
+        all(f'fetch(dataUrl("{name}.json")' in app_js for name in ("articles", "outlets", "health"))
+        and app_js.count("fetch(") == 3
+        and "@import" not in styles and "url(http" not in styles
+        and "https://" not in "\n".join(line for line in app_js.splitlines() if "fetch(" in line),
+    )
+
+    # 58. Failure drills: articles/health missing, corrupt or failed fetch in site probe.
+    if init_probe is not None and "_error" not in init_probe:
+        for drill_key, drill_label in (
+            ("health404", "health.json is missing"),
+            ("healthbadjson", "health.json is corrupt"),
+            ("healthreject", "health.json fetch fails"),
+        ):
+            drill_case = init_probe.get(drill_key, {})
+            check(
+                f"site keeps showing stories with a clear unavailable note when {drill_label}",
+                "Surviving headline" in drill_case.get("feed", "")
+                and drill_case.get("header", "").startswith("Last updated")
+                and drill_case.get("statusCls") == "status-note warn"
+                and "Feed status: unavailable" in drill_case.get("statusText", "")
+                and "health data could not be loaded" in drill_case.get("statusText", "")
+                and "Loading articles" not in drill_case.get("feed", ""),
+                str(drill_case),
+            )
+        outlets_case = init_probe.get("outletsfail", {})
+        check(
+            "site still shows stories when outlets.json fetch fails",
+            "Surviving headline" in outlets_case.get("feed", "")
+            and outlets_case.get("header", "").startswith("Last updated")
+            and outlets_case.get("statusCls") != "status-note fail",
+            str(outlets_case),
+        )
+        source_case = probe.get("sourceNote", {}) if probe is not None and "_error" not in probe else {}
+        check(
+            "site shows WARN and a source note naming the failed source while outlets stay 12 of 12",
+            source_case.get("cls") == "status-note warn"
+            and "Feed status: WARN" in source_case.get("text", "")
+            and "12 of 12 outlets returned stories" in source_case.get("text", "")
+            and "Source note: Alpha: Google News backup failed: HTTP 429; merged total 20 items (15 or more)" in source_case.get("text", ""),
+            str(source_case),
+        )
+        feed_fail_case = probe.get("feedFailureNote", {}) if probe is not None and "_error" not in probe else {}
+        check(
+            "site shows FAIL and the failed feed error for a down outlet",
+            feed_fail_case.get("cls") == "status-note fail"
+            and "Feed status: FAIL" in feed_fail_case.get("text", "")
+            and "Alpha (down): Main feed failed: ParseError: not well-formed" in feed_fail_case.get("text", ""),
+            str(feed_fail_case),
+        )
+        guide_note = probe.get("guideSourceNote", "") if probe is not None and "_error" not in probe else ""
+        check(
+            "outlet guide shows the source note under the outlet card",
+            'class="outlet-source-note"' in guide_note and "Source note:" in guide_note
+            and "Google News backup failed: HTTP 429" in guide_note,
+            guide_note[:500],
+        )
+
+    # 59. Worst-case trim log and deterministic output.
+    if probe is not None and "_error" not in probe:
+        trim = probe.get("worstCaseTrim", {})
+        check(
+            "worst-case trim above 5000 logs once per render and is deterministic",
+            trim.get("matched") == 5001 and trim.get("resultCount") == "480 shown"
+            and trim.get("cards") == 60 and trim.get("capped") == 480
+            and "(420 left)" in (trim.get("leftText") or "")
+            and trim.get("warnCount") == 1
+            and "Breadth worst-case trim fired: 5001 stories matched, showing 480" in (trim.get("warn") or "")
+            and trim.get("deterministic") is True,
+            str(trim),
+        )
+
+    # 60. Duplicate audit inside one outlet, with cross-outlet stories kept separate.
+    duplicate_spec = importlib.util.spec_from_file_location("r7_duplicate_audit", ROOT / "tests" / "duplicate_audit.py")
+    duplicate_module = importlib.util.module_from_spec(duplicate_spec)
+    duplicate_spec.loader.exec_module(duplicate_module)
+    r7_dup_report = duplicate_module.audit_articles(articles)
+    check(
+        "duplicate audit normalizes AMP, tracking, mobile host and /story/ URL variants",
+        duplicate_module.normalize_url("https://www.heraldsun.com.au/news/x/news-story/abc?utm_source=a&oc=5")
+        == duplicate_module.normalize_url("https://m.heraldsun.com.au/news/x/story/abc/amp?outputType=amp&fbclid=z")
+        == "heraldsun.com.au/news/x/story/abc"
+        and duplicate_module.normalize_url("https://www.theage.com.au/national/x-20261225-p1.html?utm_medium=social")
+        == "theage.com.au/national/x-20261225-p1.html",
+    )
+    r7_dup_sample = [
+        {"outlet": "herald-sun", "title": "Same story", "link": "https://www.heraldsun.com.au/news/x/news-story/abc", "published": "2026-12-24T01:00:00Z"},
+        {"outlet": "herald-sun", "title": "Same story", "link": "https://m.heraldsun.com.au/news/x/story/abc/amp?utm_source=fb", "published": "2026-12-24T02:00:00Z"},
+        {"outlet": "the-age", "title": "Same story", "link": "https://www.theage.com.au/news/x/news-story/abc", "published": "2026-12-24T01:00:00Z"},
+        {"outlet": "the-age", "title": "Same story", "link": "https://www.theage.com.au/news/x/story/def", "published": "2026-12-25T01:00:00Z"},
+    ]
+    r7_dup_sample_report = duplicate_module.audit_articles(r7_dup_sample)
+    check(
+        "duplicate audit finds same-outlet URL variants and cross-day titles without merging outlets",
+        r7_dup_sample_report["withinOutletUrlDuplicateGroups"] == 1
+        and r7_dup_sample_report["withinOutletTitleDuplicateGroups"] == 1
+        and r7_dup_sample_report["crossOutletTitleGroupsKeptSeparate"] == 1
+        and r7_dup_sample_report["crossOutletUrlGroupsKeptSeparate"] == 0,
+        str(r7_dup_sample_report),
+    )
+    check(
+        "saved data has no within-outlet URL or near-title duplicates",
+        r7_dup_report["withinOutletUrlDuplicateGroups"] == 0
+        and r7_dup_report["withinOutletTitleDuplicateGroups"] == 0
+        and r7_dup_report["withinOutletNearTitlePairs"] == 0,
+        str({key: r7_dup_report[key] for key in ("totalArticles", "withinOutletUrlDuplicateGroups", "withinOutletTitleDuplicateGroups", "withinOutletNearTitlePairs", "crossOutletTitleGroupsKeptSeparate")}),
+    )
+
     # 47. README covers round 5 rules and commands.
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     check(
@@ -3349,6 +4124,22 @@ raise SystemExit(rc)
         and "permissions" in readme_text.lower() and "bash -n" in readme_text
         and "major version" in readme_text.lower()
         and "320" in readme_text and "844" in readme_text and "390" in readme_text,
+        readme_text[-400:],
+    )
+
+    check(
+        "README explains round 7 broken-link cleanup, source-note health rule, parallel cap, cold runs, scale, accessibility, security and duplicates",
+        "Broken link removed:" in readme_text
+        and ("404 or 410" in readme_text or "**404** or **410**" in readme_text) and "60 seconds" in readme_text and "2 hours" in readme_text
+        and "GOOGLE_DECODE_WORKERS = 4" in readme_text and "403" in readme_text and "429" in readme_text
+        and "refusal" in readme_text.lower() and "39 seconds" in readme_text and "17 seconds" in readme_text
+        and "15 or more" in readme_text and "under **15**" in readme_text and "sourceNote" in readme_text
+        and "console.warn" in readme_text and "deterministic" in readme_text
+        and "1,577,725" in readme_text and "2,368,788" in readme_text and "1 MB guard" in readme_text
+        and "Content-Security-Policy" in readme_text and "strict-origin-when-cross-origin" in readme_text
+        and "noopener noreferrer" in readme_text and "third-party requests" in readme_text
+        and "reduced motion" in readme_text and "Today" in readme_text and "Yesterday" in readme_text
+        and "duplicate_audit.py" in readme_text,
         readme_text[-400:],
     )
 

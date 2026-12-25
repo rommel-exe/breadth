@@ -17,11 +17,13 @@ import os
 import re
 import socket
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -42,7 +44,15 @@ SUMMARY_LIMIT = 200
 TITLE_LIMIT = 300
 STALE_AFTER_HOURS = 24
 FALLBACK_MIN_ITEMS = 5
+MERGED_MIN_ITEMS = 15
+BROKEN_LINK_MIN_AGE_HOURS = 2.0
+BROKEN_LINK_STATUSES = (404, 410)
+BROKEN_LINK_RETRY_DELAY = 60.0
+BROKEN_LINK_TIMEOUT = 6
+BROKEN_LINK_WORKERS = 16
 GOOGLE_FALLBACK_LIMIT = 20
+GOOGLE_DECODE_WORKERS = 4
+GOOGLE_REFUSAL_HTTP_CODES = (403, 429)
 GOOGLE_DECODE_DELAY = 0.35
 GOOGLE_RETRIES = 1
 GOOGLE_RETRY_DELAY = 2.5
@@ -53,6 +63,10 @@ GOOGLE_CACHE_LIMIT = 400
 MAX_PAGE_BYTES = 1_500_000
 ZERO_ITEMS_ERROR = "Feed returned 0 items"
 LEGACY_FALLBACK_SUMMARY_PREFIX = "Summary not available in the backup feed"
+
+
+class GoogleRefusedError(RuntimeError):
+    """Google refused a decode request (HTTP 403 or 429); stop this run."""
 
 # News Corp papers use path-based story addresses, so query strings are not
 # part of a story's identity. Dedupe ignores them so a story saved from the
@@ -937,6 +951,7 @@ def decode_google_link(
     fetch_page=None,
     post=None,
     sleep_fn=time.sleep,
+    raise_on_refusal: bool = False,
 ) -> str | None:
     """Resolve a news.google.com/rss/articles link to the publisher URL.
 
@@ -960,6 +975,8 @@ def decode_google_link(
             response_text = poster(body, timeout)
             return extract_decoded_url(response_text)
         except urllib.error.HTTPError as exc:
+            if raise_on_refusal and exc.code in GOOGLE_REFUSAL_HTTP_CODES:
+                raise GoogleRefusedError(f"HTTP {exc.code}") from exc
             if exc.code in (429, 500, 502, 503, 504) and attempt < GOOGLE_RETRIES:
                 sleep_fn(GOOGLE_RETRY_DELAY)
                 continue
@@ -1050,6 +1067,8 @@ def collect_google_fallback(
     decode_fn=None,
     time_fn=time.monotonic,
     cache: dict[str, str] | None = None,
+    stop_event=None,
+    refusal_state: dict | None = None,
 ) -> tuple[list[dict], dict]:
     """Fetch the Google News search feed and resolve publisher links.
 
@@ -1062,6 +1081,12 @@ def collect_google_fallback(
     url = feed.get("fallbackUrl") or ""
     if not url:
         meta["error"] = "No fallback URL configured"
+        return [], meta
+    refused_message = "Google refused decode requests; stopped for this run"
+    if refusal_state is not None and refusal_state.get("error"):
+        refused_message = refusal_state["error"]
+    if stop_event is not None and stop_event.is_set():
+        meta["error"] = refused_message
         return [], meta
     rss_fetch = fetch_fn or fetch
     try:
@@ -1086,7 +1111,9 @@ def collect_google_fallback(
     candidates.sort(key=lambda candidate: candidate[0], reverse=True)
 
     link_cache = _GOOGLE_DECODE_CACHE if cache is None else cache
-    decoder = decode_fn or (lambda link, timeout: decode_google_link(link, timeout=timeout))
+    decoder = decode_fn or (
+        lambda link, timeout: decode_google_link(link, timeout=timeout, raise_on_refusal=True)
+    )
     started = time_fn()
     consecutive_failures = 0
     stopped_early = ""
@@ -1099,6 +1126,9 @@ def collect_google_fallback(
         if not article_id or article_id in seen_ids:
             continue
         seen_ids.add(article_id)
+        if stop_event is not None and stop_event.is_set():
+            stopped_early = (refusal_state or {}).get("error") or "Google refused decode requests; stopped for this run"
+            break
         resolved = link_cache.get(article_id)
         if resolved:
             meta["cached"] += 1
@@ -1116,6 +1146,15 @@ def collect_google_fallback(
             meta["attempted"] += 1
             try:
                 resolved = decoder(google_link, min(GOOGLE_DECODE_TIMEOUT, max(1.0, remaining)))
+            except GoogleRefusedError as exc:
+                refused_message = f"Google refused decode requests ({exc}); stopped for this run"
+                if refusal_state is not None:
+                    refusal_state["error"] = refused_message
+                if stop_event is not None:
+                    stop_event.set()
+                stopped_early = refused_message
+                resolved = None
+                break
             except Exception:  # noqa: BLE001 - one broken decode must not kill the run
                 resolved = None
             if resolved:
@@ -1144,6 +1183,52 @@ def collect_google_fallback(
     return articles, meta
 
 
+def collect_google_fallbacks(
+    feeds: list[dict],
+    cutoff: datetime,
+    limit: int = GOOGLE_FALLBACK_LIMIT,
+    cache: dict[str, str] | None = None,
+    workers: int = GOOGLE_DECODE_WORKERS,
+    sleep_fn=time.sleep,
+    fetch_fn=None,
+    decode_fn=None,
+    time_fn=time.monotonic,
+) -> dict[str, tuple[list[dict], dict, float]]:
+    """Run the Google backup feeds with a small shared worker pool.
+
+    The pool is capped at GOOGLE_DECODE_WORKERS (4). All workers share the
+    decode cache and a refusal event: when Google returns 403 or 429, no new
+    decode starts in any worker. Returns outlet -> (articles, meta, seconds).
+    """
+    targets = [feed for feed in (feeds or []) if feed.get("fallbackUrl")]
+    if not targets:
+        return {}
+    cap = max(1, min(int(workers or 1), GOOGLE_DECODE_WORKERS))
+    link_cache = _GOOGLE_DECODE_CACHE if cache is None else cache
+    stop_event = threading.Event()
+    refusal_state: dict = {}
+
+    def run_one(feed: dict) -> tuple[list[dict], dict, float]:
+        started = time_fn()
+        result_articles, result_meta = collect_google_fallback(
+            feed,
+            cutoff,
+            limit=limit,
+            sleep_fn=sleep_fn,
+            fetch_fn=fetch_fn,
+            decode_fn=decode_fn,
+            time_fn=time_fn,
+            cache=link_cache,
+            stop_event=stop_event,
+            refusal_state=refusal_state,
+        )
+        return result_articles, result_meta, max(0.0, time_fn() - started)
+
+    with ThreadPoolExecutor(max_workers=cap) as pool:
+        outputs = list(pool.map(run_one, targets))
+    return {(feed.get("outlet") or str(index)): output for index, (feed, output) in enumerate(zip(targets, outputs))}
+
+
 def force_fallback_rows(
     feeds: list[dict],
     existing_articles: list[dict] | None = None,
@@ -1155,18 +1240,24 @@ def force_fallback_rows(
     now_dt = now_dt or datetime.now(timezone.utc)
     cutoff = now_dt - timedelta(days=MAX_AGE_DAYS)
     cache = google_cache_from_articles(existing_articles or [])
-    runner = fallback_fn or (lambda feed, cutoff, cache: collect_google_fallback(feed, cutoff, cache=cache))
+    targets = [feed for feed in (feeds or []) if feed.get("fallbackUrl")]
+    outputs: list[tuple[list[dict], dict, float]] = []
+    if fallback_fn is not None:
+        for feed in targets:
+            started = time_fn()
+            try:
+                articles, meta = fallback_fn(feed, cutoff, cache)
+            except Exception as exc:  # noqa: BLE001 - report the failure for this paper and keep going
+                articles = []
+                meta = {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": f"{type(exc).__name__}: {exc}"}
+            outputs.append((articles, meta, max(0.0, time_fn() - started)))
+    elif targets:
+        parallel = collect_google_fallbacks(targets, cutoff, cache=cache, time_fn=time_fn)
+        for index, feed in enumerate(targets):
+            output = parallel.get(feed.get("outlet") or str(index))
+            outputs.append(output or ([], {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": "No fallback result"}, 0.0))
     rows: list[dict] = []
-    for feed in feeds or []:
-        if not feed.get("fallbackUrl"):
-            continue
-        started = time_fn()
-        try:
-            articles, meta = runner(feed, cutoff, cache)
-        except Exception as exc:  # noqa: BLE001 - report the failure for this paper and keep going
-            articles = []
-            meta = {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": f"{type(exc).__name__}: {exc}"}
-        elapsed = max(0.0, time_fn() - started)
+    for feed, (articles, meta, elapsed) in zip(targets, outputs):
         rows.append({
             "outlet": feed.get("outlet"),
             "name": feed.get("name") or feed.get("outlet") or "unknown",
@@ -1202,11 +1293,17 @@ def force_fallback_cli(
             f"cached={row['cached']} items={row['items']} time={row['time']:.2f}s "
             f"google_links={row['googleLinks']} error={row['error']}"
         )
-    total_time = sum(row["time"] for row in rows)
+    # Rows run in parallel in normal mode, so the wall time is the slowest row.
+    # An injected sequential fallback_fn sums its row times for the tests.
+    total_time = (
+        sum(row["time"] for row in rows)
+        if fallback_fn is not None
+        else max((row["time"] for row in rows), default=0.0)
+    )
     print(
         f"Force fallback total: {len(rows)} papers, resolved={sum(row['resolved'] for row in rows)}, "
         f"attempted={sum(row['attempted'] for row in rows)}, cached={sum(row['cached'] for row in rows)}, "
-        f"time={total_time:.2f}s"
+        f"time={total_time:.2f}s, parallel_workers={GOOGLE_DECODE_WORKERS}"
     )
     if not rows:
         print("No feeds with a fallback URL configured.")
@@ -1431,6 +1528,110 @@ def merge_candidates(
     return added
 
 
+
+# ---------------------------------------------------------------------------
+# Broken link cleanup
+# ---------------------------------------------------------------------------
+
+def link_status(url: str, timeout: float = BROKEN_LINK_TIMEOUT) -> int | None:
+    """Return the HTTP status for a saved link, or None on timeout/network error."""
+    if not url.startswith(("http://", "https://")):
+        return None
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": BROWSER_USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-AU,en;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            response.read(2048)
+            return int(response.status)
+    except urllib.error.HTTPError as exc:
+        return int(exc.code)
+    except Exception:  # noqa: BLE001 - timeout or network error keeps the link
+        return None
+
+
+def link_is_old_enough(article: dict, now_dt: datetime) -> bool:
+    published = parse_iso(article.get("published"))
+    if published is None:
+        return False
+    return (now_dt - published).total_seconds() >= BROKEN_LINK_MIN_AGE_HOURS * 3600.0
+
+
+def remove_broken_links(
+    articles: list[dict],
+    now_dt: datetime,
+    status_fn=None,
+    sleep_fn=time.sleep,
+    log_fn=print,
+    workers: int = BROKEN_LINK_WORKERS,
+    retry_delay: float = BROKEN_LINK_RETRY_DELAY,
+) -> tuple[list[dict], list[dict]]:
+    """Remove saved links older than 2 hours that return 404 or 410 twice.
+
+    The two checks are one retry_delay apart. A single 404/410, a 5xx or a
+    timeout keeps the link. Fresh stories under 2 hours are never checked.
+    Returns (kept, removed) where each removed item names outlet, url, status.
+    """
+    checker = status_fn or link_status
+    candidates = [
+        article for article in articles
+        if link_is_old_enough(article, now_dt)
+        and str(article.get("link") or "").startswith(("http://", "https://"))
+    ]
+    if not candidates:
+        return list(articles), []
+
+    def get_status(url: str) -> int | None:
+        try:
+            return checker(url)
+        except Exception:  # noqa: BLE001 - a failed check keeps the link
+            return None
+
+    def check_urls(urls: list[str]) -> dict[str, int | None]:
+        if not urls:
+            return {}
+        cap = max(1, min(int(workers or 1), BROKEN_LINK_WORKERS, len(urls)))
+        if cap == 1:
+            return {url: get_status(url) for url in urls}
+        with ThreadPoolExecutor(max_workers=cap) as pool:
+            statuses = list(pool.map(get_status, urls))
+        return dict(zip(urls, statuses))
+
+    unique_urls = list(dict.fromkeys(str(article.get("link")) for article in candidates))
+    first = check_urls(unique_urls)
+    suspects = [url for url in unique_urls if first.get(url) in BROKEN_LINK_STATUSES]
+    second: dict[str, int | None] = {}
+    if suspects:
+        sleep_fn(retry_delay)
+        second = check_urls(suspects)
+
+    confirmed = {
+        url: status for url in suspects
+        for status in [second.get(url)]
+        if status in BROKEN_LINK_STATUSES
+    }
+    kept: list[dict] = []
+    removed: list[dict] = []
+    for article in articles:
+        url = str(article.get("link") or "")
+        if url in confirmed:
+            status = confirmed[url]
+            outlet = article.get("outlet") or "unknown"
+            removed.append({"outlet": outlet, "url": url, "status": status, "article": article})
+            log_fn(
+                f"Broken link removed: outlet={outlet} status={status} url={url} "
+                f"(2 checks, {retry_delay:g}s apart)"
+            )
+        else:
+            kept.append(article)
+    return kept, removed
+
+
 # ---------------------------------------------------------------------------
 # Health
 # ---------------------------------------------------------------------------
@@ -1467,55 +1668,57 @@ def build_health(
         fallback_error = result.get("fallbackError")
         usable = int(result.get("usableItems") or 0)
 
-        issues: list[str] = []
-        primary_problem = False
+        # Source failures are recorded even when the merged total keeps the
+        # outlet ok. The note always names the source that failed so the site
+        # stays honest without hiding a working backup.
+        source_failures: list[str] = []
         if primary_error:
-            primary_problem = True
             if primary_error == ZERO_ITEMS_ERROR:
-                issues.append("Main feed returned 0 items")
+                source_failures.append("Main feed returned 0 items")
             else:
-                issues.append(f"Main feed failed: {primary_error}")
-        elif primary_items > 0 and usable == 0:
-            primary_problem = True
-            issues.append("Main feed items were not usable")
+                source_failures.append(f"Main feed failed: {primary_error}")
         elif fallback_used and primary_items < FALLBACK_MIN_ITEMS:
-            # A working main feed is not degraded just because the backup also
-            # ran. The backup is a second source on every run for these feeds.
-            primary_problem = True
-            issues.append(f"Main feed returned only {primary_items} items")
+            source_failures.append(f"Main feed returned only {primary_items} items")
         if fallback_used and fallback_items == 0:
-            # A merged feed with no backup items is running on one source only.
-            primary_problem = True
-
-        if fallback_used:
-            if fallback_items > 0:
-                if primary_problem and issues:
-                    issues[-1] = f"{issues[-1]}; backup source supplied {fallback_items} items"
-            elif primary_problem:
-                if fallback_error:
-                    issues.append(f"Backup source failed: {fallback_error}")
-                else:
-                    issues.append("Backup source returned 0 items")
+            if fallback_error:
+                source_failures.append(f"Google News backup failed: {fallback_error}")
+            else:
+                source_failures.append("Google News backup returned 0 usable items")
 
         stale = False
+        stale_issues: list[str] = []
         if last_new_dt is None:
             stale = True
-            issues.append("No new articles recorded in the last 24 hours")
+            stale_issues.append("No new articles recorded in the last 24 hours")
         else:
             hours = (now_dt - last_new_dt).total_seconds() / 3600.0
             if hours >= STALE_AFTER_HOURS:
                 stale = True
-                issues.append(f"No new articles for {int(hours)} hours")
+                stale_issues.append(f"No new articles for {int(hours)} hours")
 
+        merged_short = 0 < usable < MERGED_MIN_ITEMS
+        source_note = None
+        if usable >= MERGED_MIN_ITEMS and source_failures:
+            source_note = "; ".join(source_failures) + f"; merged total {usable} items (15 or more)"
+
+        issues: list[str] = []
         # Worst state first: down > degraded > stale > ok.
         if usable == 0:
             status = "down"
+            issues.extend(source_failures)
+            issues.extend(stale_issues)
             if not issues:
                 issues.append("No usable items from any source")
-        elif primary_problem:
+        elif merged_short:
             status = "degraded"
+            issues.extend(source_failures)
+            issues.append(f"Merged total {usable} items is under {MERGED_MIN_ITEMS}")
+            issues.extend(stale_issues)
         elif stale:
             status = "stale"
+            issues.extend(stale_issues)
+            if source_failures:
+                issues.extend(source_failures)
         else:
             status = "ok"
 
@@ -1526,6 +1729,7 @@ def build_health(
             "healthy": status == "ok",
             "rejected": int((rejected_by_outlet or {}).get(outlet, 0)),
             "issues": issues,
+            "sourceNote": source_note,
             "primary": feed.get("type", "direct"),
             "fallback": "google-news" if feed.get("fallbackUrl") else None,
             "items": usable,
@@ -1540,7 +1744,7 @@ def build_health(
     rejected_count = sum(entry["rejected"] for entry in entries) if rejected_total is None else int(rejected_total)
     if any(entry["status"] == "down" for entry in entries):
         overall = "fail"
-    elif healthy < len(entries) or rejected_count > 0:
+    elif healthy < len(entries) or rejected_count > 0 or any(entry.get("sourceNote") for entry in entries):
         overall = "warn"
     else:
         overall = "ok"
@@ -1619,6 +1823,8 @@ def print_health(health: dict) -> None:
         if entry.get("rejected"):
             print(f"  REJECTED {entry['name']}: {entry['rejected']} article(s) rejected by data checks")
         if entry["healthy"]:
+            if entry.get("sourceNote"):
+                print(f"  NOTE {entry['name']}: {entry['sourceNote']}")
             continue
         reason = "; ".join(entry.get("issues") or [entry.get("status", "flagged")])
         print(f"  {entry['status'].upper()} {entry['name']}: {reason}")
@@ -1643,15 +1849,16 @@ def write_step_summary(health: dict) -> None:
         f"**Outlets with no new stories in 24h:** {', '.join(no_new) if no_new else 'none'}",
         f"**Rejected by data checks:** {rejected_count}",
         "",
-        "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues | Source note |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for entry in health["outlets"]:
         issues = "; ".join(entry.get("issues") or []).replace("|", "/")
+        source_note = (entry.get("sourceNote") or "").replace("|", "/")
         lines.append(
             f"| {entry.get('name', '')} | {entry.get('status', '')} | {'yes' if entry.get('noNew24h') else 'no'} | "
             f"{entry.get('rejected', 0)} | {entry.get('items', 0)} | {entry.get('new', 0)} | "
-            f"{entry.get('lastNewAt') or 'none'} | {issues} |"
+            f"{entry.get('lastNewAt') or 'none'} | {issues} | {source_note} |"
         )
     try:
         with open(path, "a", encoding="utf-8") as handle:
@@ -1671,6 +1878,8 @@ def check_health_cli() -> int:
         return 1
     for entry in health["outlets"]:
         if entry.get("healthy"):
+            if entry.get("sourceNote"):
+                print(f"::notice title=Feed health: {entry.get('name')}::{entry['sourceNote']}")
             continue
         reason = "; ".join(entry.get("issues") or [entry.get("status", "flagged")])
         if entry.get("status") == "down":
@@ -1930,6 +2139,24 @@ def main(argv: list[str] | None = None) -> int:
     results: list[dict] = []
     errors: list[dict] = []
 
+    # Decode Google backup links in parallel before the feed loop. The pool is
+    # capped at GOOGLE_DECODE_WORKERS and stops early if Google refuses.
+    fallback_feeds = [feed for feed in feeds if feed.get("fallbackUrl")]
+    fallback_results: dict[str, tuple[list[dict], dict, float]] = {}
+    if fallback_feeds:
+        try:
+            fallback_results = collect_google_fallbacks(fallback_feeds, cutoff, cache=google_cache)
+        except Exception as exc:  # noqa: BLE001 - backup is best effort
+            fallback_error = f"{type(exc).__name__}: {exc}"
+            fallback_results = {
+                (feed.get("outlet") or str(index)): (
+                    [],
+                    {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": fallback_error},
+                    0.0,
+                )
+                for index, feed in enumerate(fallback_feeds)
+            }
+
     for feed in feeds:
         name = feed.get("name") or feed.get("outlet") or "unknown"
         feed_type = feed.get("type", "direct")
@@ -1971,7 +2198,10 @@ def main(argv: list[str] | None = None) -> int:
         if need_fallback:
             result["fallbackUsed"] = True
             try:
-                fallback_articles, fallback_meta = collect_google_fallback(feed, cutoff, cache=google_cache)
+                fallback_articles, fallback_meta, _fallback_seconds = fallback_results.get(
+                    outlet,
+                    ([], {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": "Backup source did not run"}, 0.0),
+                )
                 result["fallbackItems"] = fallback_meta.get("resolved", 0)
                 result["usableItems"] += result["fallbackItems"]
                 if fallback_meta.get("error"):
@@ -1979,6 +2209,7 @@ def main(argv: list[str] | None = None) -> int:
                     if not fallback_articles:
                         errors.append({"outlet": outlet, "error": f"fallback: {fallback_meta['error']}"})
             except Exception as exc:  # noqa: BLE001 - fallback is best effort
+                fallback_articles = []
                 result["fallbackError"] = f"{type(exc).__name__}: {exc}"
                 errors.append({"outlet": outlet, "error": f"fallback: {result['fallbackError']}"})
 
@@ -2038,6 +2269,13 @@ def main(argv: list[str] | None = None) -> int:
     articles = existing_articles + added
     articles.sort(key=lambda a: (a.get("published") or "", a.get("title") or ""), reverse=True)
 
+    # Check saved links older than 2 hours. A link returning 404 or 410 twice,
+    # 60 seconds apart, is removed and logged. Fresh stories are never checked.
+    articles, broken_removed = remove_broken_links(articles, run_dt)
+    removed_links = {str(item.get("url")) for item in broken_removed}
+    if broken_removed:
+        print(f"Broken link cleanup: removed {len(broken_removed)} saved link(s)")
+
     # Data checks run before anything is saved. Bad articles are dropped and
     # logged by id. Good articles are kept. The run fails only when more than
     # 20% of all candidate articles are bad, or when every outlet loses every
@@ -2056,7 +2294,10 @@ def main(argv: list[str] | None = None) -> int:
     articles = data_check["good"]
     good_ids = {id(article) for article in articles}
     added_saved = sum(1 for article in added if id(article) in good_ids)
-    existing_rejected = sum(1 for article in existing_articles if id(article) not in good_ids)
+    existing_rejected = sum(
+        1 for article in existing_articles
+        if str(article.get("link") or "") not in removed_links and id(article) not in good_ids
+    )
 
     health = build_health(
         articles, results, feeds, run_dt, run_started,
@@ -2070,6 +2311,7 @@ def main(argv: list[str] | None = None) -> int:
         or sections_fixed > 0
         or summaries_fixed > 0
         or articles_repaired > 0
+        or bool(broken_removed)
         or not DATA_PATH.exists()
         or existing.get("updated") is None
     )
@@ -2094,6 +2336,7 @@ def main(argv: list[str] | None = None) -> int:
                 "new": added_saved,
                 "rejected": rejected_total,
                 "pruned": pruned,
+                "brokenRemoved": len(broken_removed),
                 "sectionsFixed": sections_fixed,
                 "summariesFixed": summaries_fixed,
                 "repaired": articles_repaired,
@@ -2107,9 +2350,9 @@ def main(argv: list[str] | None = None) -> int:
         if not write_articles_output(output, feeds):
             return 1
         print(
-            f"Done: +{added_saved} new, {pruned} pruned, {sections_fixed} sections fixed, "
-            f"{summaries_fixed} summaries fixed, {rejected_total} rejected, {len(articles)} total, "
-            f"{output['lastRun']['outlets']} outlets"
+            f"Done: +{added_saved} new, {pruned} pruned, {len(broken_removed)} broken links removed, "
+            f"{sections_fixed} sections fixed, {summaries_fixed} summaries fixed, {rejected_total} rejected, "
+            f"{len(articles)} total, {output['lastRun']['outlets']} outlets"
         )
     write_health(health)
     print_health(health)

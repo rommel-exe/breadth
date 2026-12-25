@@ -12,9 +12,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T05:12:24Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     },
     {
@@ -24,6 +25,7 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "direct",
       "fallback": null,
       "lastNewAt": "2026-12-25T02:49:54Z",
@@ -36,9 +38,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T05:02:36Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     },
     {
@@ -48,9 +51,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T05:02:36Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     },
     {
@@ -60,9 +64,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T02:41:06Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     },
     {
@@ -72,9 +77,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T05:00:21Z",
+      "lastNewAt": "2026-12-25T05:50:11Z",
       "noNew24h": false
     },
     {
@@ -84,6 +90,7 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "bing",
       "fallback": "google-news",
       "lastNewAt": "2026-12-25T05:03:55Z",
@@ -96,9 +103,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T05:12:24Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     },
     {
@@ -108,9 +116,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T05:00:21Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     },
     {
@@ -120,9 +129,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T05:10:58Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     },
     {
@@ -132,9 +142,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T05:00:21Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     },
     {
@@ -144,9 +155,10 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
+      "sourceNote": null,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T05:00:21Z",
+      "lastNewAt": "2026-12-25T05:46:54Z",
       "noNew24h": false
     }
   ]

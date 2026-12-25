@@ -27,9 +27,17 @@ const MELBOURNE_OFFSET_FORMAT = new Intl.DateTimeFormat("en-AU", {
   timeZoneName: "longOffset",
 });
 
+const MELBOURNE_DAY_FORMAT = new Intl.DateTimeFormat("en-AU", {
+  timeZone: "Australia/Melbourne",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 const STATUS_RANK = { down: 3, degraded: 2, stale: 1, ok: 0 };
 const FEED_CAP = 480;
 const MIN_PER_OUTLET = 15;
+const RELATIVE_HOURS_LIMIT = 6;
 // The site shows every saved story. The fair 480 selector is an emergency
 // guard only; the 1 MB data guard keeps normal feeds well below this limit.
 const WORST_CASE_STORY_LIMIT = 5000;
@@ -57,6 +65,45 @@ function formatTime(iso) {
   return `${MELBOURNE_FORMAT.format(date)} ${melbourneZoneLabel(date)}`.replace(/\s+/g, " ");
 }
 
+function melbourneDayNumber(date) {
+  const parts = MELBOURNE_DAY_FORMAT.formatToParts(date);
+  const pick = (type) => Number((parts.find((part) => part.type === type) || {}).value);
+  return Math.floor(Date.UTC(pick("year"), pick("month") - 1, pick("day")) / 86400000);
+}
+
+// Relative day labels follow the Melbourne calendar day, not the reader's zone.
+// Under 6 hours old: minutes or hours ago. Same Melbourne day after that:
+// Today. Previous Melbourne day: Yesterday. Older: N days ago.
+function formatRelativeLabel(iso, now = new Date()) {
+  if (!iso) return "Time unknown";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "Time unknown";
+  const nowDate = now instanceof Date ? now : new Date(now);
+  if (Number.isNaN(nowDate.getTime())) return "Time unknown";
+  const elapsedMs = nowDate.getTime() - date.getTime();
+  const dayDiff = melbourneDayNumber(nowDate) - melbourneDayNumber(date);
+  if (elapsedMs < 0) {
+    if (dayDiff === 0) return "Today";
+    const ahead = -dayDiff;
+    return `${ahead} day${ahead === 1 ? "" : "s"} ahead`;
+  }
+  if (dayDiff === 0) {
+    if (elapsedMs < 60 * 1000) return "Just now";
+    if (elapsedMs < 60 * 60 * 1000) {
+      const minutes = Math.floor(elapsedMs / 60000);
+      return `${minutes} min ago`;
+    }
+    if (elapsedMs < RELATIVE_HOURS_LIMIT * 60 * 60 * 1000) {
+      const hours = Math.floor(elapsedMs / 3600000);
+      return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+    }
+    return "Today";
+  }
+  if (dayDiff === 1) return "Yesterday";
+  if (dayDiff > 1) return `${dayDiff} days ago`;
+  return "Today";
+}
+
 function statusRank(status) {
   return STATUS_RANK[status] ?? 0;
 }
@@ -77,11 +124,13 @@ function healthSummary(health) {
   if (!health || !Array.isArray(health.outlets) || !health.outlets.length) return null;
   const outlets = health.outlets;
   const flagged = outlets.filter((outlet) => outlet.status !== "ok");
+  const noted = outlets.filter((outlet) => outlet.sourceNote);
   const noNewCount = outlets.filter((outlet) => outlet.noNew24h).length;
   const rejected = Number(health.rejected || 0) || outlets.reduce((sum, outlet) => sum + (Number(outlet.rejected) || 0), 0);
   return {
     outlets,
     flagged,
+    noted,
     total: outlets.length,
     returnedStories: outlets.length - flagged.length,
     noNewCount,
@@ -119,13 +168,17 @@ function renderHealth(data) {
     note.textContent = `Last updated ${updated} · Feed status: unavailable · health data could not be loaded`;
     return;
   }
-  const { outlets, flagged, returnedStories, total, noNewCount, rejected } = summary;
+  const { outlets, flagged, noted, returnedStories, total, noNewCount, rejected } = summary;
   // Worst status decides the overall state: any down is FAIL, anything else
-  // flagged (including an outlet with no new stories in 24h) or rejected
-  // articles is WARN. Stale stays flagged, so it is not counted as an outlet
-  // that returned stories. The stats card uses the same summary helper, so
-  // the card label and this note cannot give different numbers.
-  const overall = outlets.some((outlet) => outlet.status === "down") ? "fail" : flagged.length || rejected ? "warn" : "ok";
+  // flagged (including an outlet with no new stories in 24h), rejected
+  // articles or a source note (a failed source on an outlet that still has
+  // 15 or more merged stories) is WARN. Stale stays flagged, so it is not
+  // counted as an outlet that returned stories. The stats card uses the same
+  // summary helper, so the card label and this note cannot give different
+  // numbers.
+  const overall = outlets.some((outlet) => outlet.status === "down")
+    ? "fail"
+    : flagged.length || rejected || noted.length ? "warn" : "ok";
   const overallWord = { fail: "FAIL", warn: "WARN", ok: "OK" }[overall];
   const noNewText = `${noNewCount} outlet${noNewCount === 1 ? "" : "s"} with no new stories in 24h`;
   const rejectedText = rejected
@@ -139,6 +192,14 @@ function renderHealth(data) {
       .map((outlet) => `${outlet.name} (${outlet.status || "flagged"}): ${outletReason(outlet)}`);
     text += ` · Flagged: ${details.join("; ")}${sorted.length > 3 ? `; +${sorted.length - 3} more` : ""}`;
   }
+  if (noted.length) {
+    // A healthy outlet with a failed source stays ok (merged total 15 or
+    // more) but its source note names the failed source on the page.
+    const notes = noted
+      .slice(0, 3)
+      .map((outlet) => `${outlet.name}: ${outlet.sourceNote}`);
+    text += ` · Source note: ${notes.join("; ")}${noted.length > 3 ? `; +${noted.length - 3} more` : ""}`;
+  }
   note.className = `status-note ${overall}`;
   note.textContent = text;
 }
@@ -149,11 +210,15 @@ function renderChips() {
     outletCounts.set(article.outlet, (outletCounts.get(article.outlet) || 0) + 1);
   }
 
-  const outletButtons = [`<button class="chip ${state.outlet === "all" ? "active" : ""}" data-outlet="all">All outlets <span class="count">${state.articles.length}</span></button>`];
+  const outletActive = state.outlet === "all";
+  const articleCount = (count) => `${count} article${count === 1 ? "" : "s"}`;
+  const outletButtons = [`<button type="button" class="chip ${outletActive ? "active" : ""}" data-outlet="all" aria-pressed="${outletActive}" aria-label="All outlets, ${articleCount(state.articles.length)}">All outlets <span class="count" aria-hidden="true">${state.articles.length}</span></button>`];
   const outletOrder = [...state.outlets.keys()];
   for (const id of outletOrder) {
     const info = outletInfo(id);
-    outletButtons.push(`<button class="chip ${state.outlet === id ? "active" : ""}" data-outlet="${escapeHtml(id)}">${escapeHtml(info.name)} <span class="count">${outletCounts.get(id) || 0}</span></button>`);
+    const count = outletCounts.get(id) || 0;
+    const active = state.outlet === id;
+    outletButtons.push(`<button type="button" class="chip ${active ? "active" : ""}" data-outlet="${escapeHtml(id)}" aria-pressed="${active}" aria-label="${escapeHtml(info.name)} outlet, ${articleCount(count)}">${escapeHtml(info.name)} <span class="count" aria-hidden="true">${count}</span></button>`);
   }
   $("outletChips").innerHTML = outletButtons.join("");
 
@@ -167,10 +232,14 @@ function renderChips() {
     state.label = "all";
   }
   const labelOrder = ["Leans left", "Split", "Leans right", "Centre", "Unrated"];
-  const labelButtons = [`<button class="chip ${state.label === "all" ? "active" : ""}" data-label="all">All labels</button>`];
+  const allLabelsActive = state.label === "all";
+  const labelTotal = [...labelCounts.values()].reduce((sum, count) => sum + count, 0);
+  const labelButtons = [`<button type="button" class="chip ${allLabelsActive ? "active" : ""}" data-label="all" aria-pressed="${allLabelsActive}" aria-label="All labels, ${articleCount(labelTotal)}">All labels</button>`];
   for (const label of labelOrder) {
     if (!labelCounts.has(label)) continue;
-    labelButtons.push(`<button class="chip ${state.label === label ? "active" : ""}" data-label="${escapeHtml(label)}">${escapeHtml(label)} <span class="count">${labelCounts.get(label)}</span></button>`);
+    const count = labelCounts.get(label);
+    const active = state.label === label;
+    labelButtons.push(`<button type="button" class="chip ${active ? "active" : ""}" data-label="${escapeHtml(label)}" aria-pressed="${active}" aria-label="${escapeHtml(label)} label, ${articleCount(count)}">${escapeHtml(label)} <span class="count" aria-hidden="true">${count}</span></button>`);
   }
   $("labelChips").innerHTML = labelButtons.join("");
 
@@ -205,28 +274,33 @@ function filteredArticles() {
 }
 
 function cappedStories(list) {
-  // Worst-case fair selector: keep each outlet's newest stories before the
-  // global trim so a large outlet cannot fill the whole feed.
-  if (list.length <= FEED_CAP) return list.slice();
+  // Deterministic worst-case fair selector: sort newest first (stable on
+  // equal times), keep each outlet's newest 15 stories, then fill to 480.
+  const ordered = list.slice().sort((a, b) => String(b.published || "").localeCompare(String(a.published || "")));
+  if (ordered.length <= FEED_CAP) return ordered;
   const keep = new Set();
   const perOutlet = new Map();
-  for (let index = 0; index < list.length; index += 1) {
-    const outlet = list[index].outlet;
+  for (let index = 0; index < ordered.length; index += 1) {
+    const outlet = ordered[index].outlet;
     const count = perOutlet.get(outlet) || 0;
     if (count < MIN_PER_OUTLET) {
       keep.add(index);
       perOutlet.set(outlet, count + 1);
     }
   }
-  for (let index = 0; index < list.length && keep.size < FEED_CAP; index += 1) {
+  for (let index = 0; index < ordered.length && keep.size < FEED_CAP; index += 1) {
     keep.add(index);
   }
-  return list.filter((_, index) => keep.has(index));
+  return ordered.filter((_, index) => keep.has(index));
 }
 
 function renderFeed() {
   const matches = filteredArticles();
-  const list = matches.length > WORST_CASE_STORY_LIMIT ? cappedStories(matches) : matches;
+  const trimmed = matches.length > WORST_CASE_STORY_LIMIT;
+  const list = trimmed ? cappedStories(matches) : matches;
+  if (trimmed) {
+    console.warn(`Breadth worst-case trim fired: ${matches.length} stories matched, showing ${list.length} (limit ${FEED_CAP}, input over ${WORST_CASE_STORY_LIMIT})`);
+  }
   $("resultCount").textContent = `${list.length} shown`;
   if (!list.length) {
     $("feed").innerHTML = `<p class="empty">No articles match these filters.</p>`;
@@ -242,16 +316,19 @@ function renderFeed() {
     const section = (article.section || "").trim() || "Section not stated";
     const href = safeHttpsUrl(article.link);
     const titleHtml = escapeHtml(article.title);
+    const absoluteTime = formatTime(article.published);
+    const relativeTime = formatRelativeLabel(article.published);
     const titleMarkup = href
       ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${titleHtml}</a>`
       : `<span class="plain-title">${titleHtml}</span>`;
+    const cardLabel = `${info.name}, ${label} label, ${section}: ${article.title}`;
     return `
-      <article class="${cardClass}">
+      <article class="${cardClass}" aria-label="${escapeHtml(cardLabel)}">
         <div class="article-top">
           <span class="outlet">${escapeHtml(info.name)}</span>
-          <span class="badge ${labelClass(label)}">${escapeHtml(label)}</span>
+          <span class="badge ${labelClass(label)}"><span class="sr-only">Outlet label: </span>${escapeHtml(label)}</span>
           <span class="section">${escapeHtml(section)}</span>
-          <span class="time">${formatTime(article.published)}</span>
+          <span class="time"><time datetime="${escapeHtml(article.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
           <button type="button" class="why-link" data-why="${escapeHtml(article.outlet)}" aria-expanded="false" aria-controls="${noteId}" aria-label="Why ${escapeHtml(info.name)} has the label ${escapeHtml(label)}">Why this label</button>
         </div>
         <p class="why-note" id="${noteId}" hidden></p>
@@ -294,16 +371,22 @@ function renderOutletGuide() {
   const wrap = $("outletGuide");
   if (!wrap) return;
   const cards = [];
+  const healthByOutlet = new Map((state.health && state.health.outlets ? state.health.outlets : []).map((entry) => [entry.outlet, entry]));
   for (const [id, info] of state.outlets) {
     const label = info.label || "Unrated";
+    const healthEntry = healthByOutlet.get(id);
+    const sourceNote = healthEntry && healthEntry.sourceNote
+      ? `<p class="outlet-source-note"><strong>Source note:</strong> ${escapeHtml(healthEntry.sourceNote)}</p>`
+      : "";
     cards.push(`
       <article class="outlet-card" id="outlet-${escapeHtml(id)}">
         <div class="outlet-card-head">
           <h3>${escapeHtml(info.name)}</h3>
-          <span class="badge ${labelClass(label)}">${escapeHtml(label)}</span>
+          <span class="badge ${labelClass(label)}"><span class="sr-only">Outlet label: </span>${escapeHtml(label)}</span>
         </div>
         <p class="outlet-owner">${escapeHtml(info.owner || info.group || "")}</p>
         <p class="outlet-why"><strong>Why this label:</strong> ${escapeHtml(info.whyLabel || "No note is available yet.")}</p>
+        ${sourceNote}
       </article>
     `);
   }
@@ -337,12 +420,14 @@ async function init() {
     const fetchOptions = { cache: "no-store" };
     const [articlesResponse, outletsResponse, healthResponse] = await Promise.all([
       fetch(dataUrl("articles.json"), fetchOptions),
-      fetch(dataUrl("outlets.json"), fetchOptions),
+      fetch(dataUrl("outlets.json"), fetchOptions).catch(() => null),
       fetch(dataUrl("health.json"), fetchOptions).catch(() => null),
     ]);
     if (!articlesResponse.ok) throw new Error(`article data HTTP ${articlesResponse.status}`);
     const data = await articlesResponse.json();
-    const outletsData = outletsResponse.ok ? await outletsResponse.json() : { outlets: [] };
+    const outletsData = outletsResponse && outletsResponse.ok
+      ? await outletsResponse.json().catch(() => ({ outlets: [] }))
+      : { outlets: [] };
     let healthData = null;
     if (healthResponse && healthResponse.ok) {
       try {
