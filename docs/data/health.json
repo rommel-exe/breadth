@@ -1,8 +1,8 @@
 {
-  "status": "warn",
-  "healthy": 7,
+  "status": "ok",
+  "healthy": 12,
   "total": 12,
-  "flagged": 5,
+  "flagged": 0,
   "rejected": 0,
   "outlets": [
     {
@@ -16,8 +16,10 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "lastNewAt": "2026-12-25T07:33:13Z",
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "canberra-times",
@@ -31,7 +33,9 @@
       "primary": "direct",
       "fallback": null,
       "lastNewAt": "2026-12-25T02:49:54Z",
-      "noNew24h": false
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "the-age",
@@ -44,8 +48,10 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "lastNewAt": "2026-12-25T07:33:13Z",
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "smh",
@@ -58,8 +64,10 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "lastNewAt": "2026-12-25T07:33:13Z",
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "afr",
@@ -73,7 +81,9 @@
       "primary": "direct",
       "fallback": null,
       "lastNewAt": "2026-12-25T05:46:54Z",
-      "noNew24h": false
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "the-west-australian",
@@ -86,25 +96,26 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "lastNewAt": "2026-12-25T07:33:13Z",
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "the-australian",
       "name": "The Australian",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: HTTPError: HTTP Error 429: Too Many Requests",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "lastNewAt": "2026-12-25T07:33:13Z",
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "herald-sun",
@@ -118,75 +129,73 @@
       "primary": "bing",
       "fallback": "google-news",
       "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "daily-telegraph",
       "name": "The Daily Telegraph",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T06:30:58Z",
-      "noNew24h": false
+      "lastNewAt": "2026-12-25T07:33:13Z",
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "courier-mail",
       "name": "The Courier-Mail",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "lastNewAt": "2026-12-25T07:33:13Z",
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "advertiser",
       "name": "The Advertiser",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "lastNewAt": "2026-12-25T07:33:13Z",
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "mercury",
       "name": "The Mercury",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
       "lastNewAt": "2026-12-25T07:11:13Z",
-      "noNew24h": false
+      "noNew24h": false,
+      "backup429": 0,
+      "backup429Day": null
     }
   ]
 }

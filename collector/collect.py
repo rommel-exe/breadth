@@ -294,6 +294,13 @@ def shard_month(published: str | None) -> str:
     return f"{local.year:04d}-{local.month:02d}"
 
 
+def melbourne_day_key(dt_utc: datetime) -> str:
+    """Return the Melbourne calendar day, as YYYY-MM-DD, for a UTC datetime."""
+    dt = dt_utc.astimezone(timezone.utc)
+    local = dt + timedelta(hours=melbourne_offset_hours(dt))
+    return f"{local.year:04d}-{local.month:02d}-{local.day:02d}"
+
+
 def article_sort_key(article: dict) -> tuple[str, str]:
     return (str(article.get("published") or ""), str(article.get("title") or ""))
 
@@ -1846,6 +1853,26 @@ def remove_broken_links(
 # Health
 # ---------------------------------------------------------------------------
 
+def is_google_429_error(error: object) -> bool:
+    """True for a Google backup HTTP 429 / Too Many Requests error."""
+    text = str(error or "")
+    return bool(re.search(r"\b429\b", text)) or "Too Many Requests" in text
+
+
+def backup429_note(entry: dict, story_count: int | None = None) -> str:
+    """Plain About/Actions note for an outlet whose Google backup got 429."""
+    count = int(entry.get("backup429") or 0)
+    if count <= 0:
+        return ""
+    run_word = "run" if count == 1 else "runs"
+    text = f"The Google backup for this outlet was busy on {count} {run_word} today."
+    if story_count is not None:
+        story_word = "story" if story_count == 1 else "stories"
+        verb = "still had" if story_count >= MERGED_MIN_ITEMS else "had"
+        text += f" The outlet {verb} {story_count} {story_word}."
+    return text
+
+
 def build_health(
     articles: list[dict],
     results: list[dict],
@@ -1854,9 +1881,15 @@ def build_health(
     run_started: str,
     rejected_by_outlet: dict[str, int] | None = None,
     rejected_total: int | None = None,
+    previous_health: dict | None = None,
 ) -> dict:
     """Build the machine-readable feed health report."""
     entries: list[dict] = []
+    previous_by_outlet: dict[str, dict] = {}
+    for previous_entry in (previous_health or {}).get("outlets", []):
+        if isinstance(previous_entry, dict) and previous_entry.get("outlet"):
+            previous_by_outlet[str(previous_entry.get("outlet"))] = previous_entry
+    today_key = melbourne_day_key(now_dt)
     for feed, result in zip(feeds, results):
         outlet = feed.get("outlet", "")
         name = feed.get("name") or outlet
@@ -1889,9 +1922,28 @@ def build_health(
                 source_failures.append(f"Main feed failed: {primary_error}")
         elif fallback_used and primary_items < FALLBACK_MIN_ITEMS:
             source_failures.append(f"Main feed returned only {primary_items} items")
+        fallback_is_429 = bool(fallback_used and fallback_error and is_google_429_error(fallback_error))
+        previous_entry = previous_by_outlet.get(outlet, {})
+        previous_day = previous_entry.get("backup429Day")
+        try:
+            previous_429_count = int(previous_entry.get("backup429") or 0)
+        except (TypeError, ValueError):
+            previous_429_count = 0
+        if fallback_is_429:
+            backup_429 = (previous_429_count if previous_day == today_key and previous_429_count > 0 else 0) + 1
+            backup_429_day = today_key
+        elif previous_day == today_key and previous_429_count > 0:
+            backup_429 = previous_429_count
+            backup_429_day = today_key
+        else:
+            backup_429 = 0
+            backup_429_day = None
         if fallback_used and fallback_items == 0:
             if fallback_error:
-                source_failures.append(f"Google News backup failed: {fallback_error}")
+                # A Google 429 above the 15-story floor is a backup note
+                # (backup429), not a source failure that flags the outlet.
+                if not (fallback_is_429 and usable >= MERGED_MIN_ITEMS):
+                    source_failures.append(f"Google News backup failed: {fallback_error}")
             else:
                 source_failures.append("Google News backup returned 0 usable items")
 
@@ -1949,15 +2001,17 @@ def build_health(
             "new": int(result.get("new") or 0),
             "lastNewAt": last_new_at,
             "noNew24h": stale,
+            "backup429": backup_429,
+            "backup429Day": backup_429_day,
         })
 
     healthy = sum(1 for entry in entries if entry["healthy"])
     rejected_count = sum(entry["rejected"] for entry in entries) if rejected_total is None else int(rejected_total)
     # Overall OK when every outlet has 15 or more stories and added stories
-    # recently, even if a Google backup source failed (its sourceNote still
-    # shows on the page). Overall WARN only when an outlet is under 15, a
-    # main feed failed, a feed has no new stories for 24h, or articles were
-    # rejected by data checks (the earlier safety rule).
+    # recently. A Google backup 429 above the floor is only a backup429 note;
+    # it does not flag the outlet and does not warn overall. Overall WARN
+    # only when an outlet is under 15, a main feed failed, a feed has no new
+    # stories for 24h, or articles were rejected by data checks.
     if any(entry["status"] == "down" for entry in entries):
         overall = "fail"
     elif (
@@ -2021,6 +2075,15 @@ def write_health(health: dict) -> bool:
     return True
 
 
+def load_health() -> dict:
+    """Read the saved health report, or an empty dict when unavailable."""
+    try:
+        data = json.loads(HEALTH_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def no_new_phrase(count: int) -> str:
     return f"{count} outlet{'s' if count != 1 else ''} with no new stories in 24h"
 
@@ -2045,6 +2108,8 @@ def print_health(health: dict) -> None:
         if entry["healthy"]:
             if entry.get("sourceNote"):
                 print(f"  NOTE {entry['name']}: {entry['sourceNote']}")
+            if int(entry.get("backup429") or 0) > 0:
+                print(f"  NOTE {entry['name']}: {backup429_note(entry)}")
             continue
         reason = "; ".join(entry.get("issues") or [entry.get("status", "flagged")])
         print(f"  {entry['status'].upper()} {entry['name']}: {reason}")
@@ -2069,17 +2134,25 @@ def write_step_summary(health: dict) -> None:
         f"**Outlets with no new stories in 24h:** {', '.join(no_new) if no_new else 'none'}",
         f"**Rejected by data checks:** {rejected_count}",
         "",
-        "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues | Source note |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues | Source note | Backup 429 |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for entry in health["outlets"]:
         issues = "; ".join(entry.get("issues") or []).replace("|", "/")
         source_note = (entry.get("sourceNote") or "").replace("|", "/")
+        backup_429 = int(entry.get("backup429") or 0)
         lines.append(
             f"| {entry.get('name', '')} | {entry.get('status', '')} | {'yes' if entry.get('noNew24h') else 'no'} | "
             f"{entry.get('rejected', 0)} | {entry.get('items', 0)} | {entry.get('new', 0)} | "
-            f"{entry.get('lastNewAt') or 'none'} | {issues} | {source_note} |"
+            f"{entry.get('lastNewAt') or 'none'} | {issues} | {source_note} | {backup_429} |"
         )
+    backup_notes = [
+        f"- {entry.get('name', '')}: {backup429_note(entry)}"
+        for entry in health["outlets"]
+        if entry.get("healthy") and int(entry.get("backup429") or 0) > 0
+    ]
+    if backup_notes:
+        lines.extend(["", "**Google backup 429 notes (no warning when the outlet has 15 or more stories):**", *backup_notes])
     try:
         with open(path, "a", encoding="utf-8") as handle:
             handle.write("\n".join(lines) + "\n")
@@ -2100,6 +2173,8 @@ def check_health_cli() -> int:
         if entry.get("healthy"):
             if entry.get("sourceNote"):
                 print(f"::notice title=Feed health: {entry.get('name')}::{entry['sourceNote']}")
+            if int(entry.get("backup429") or 0) > 0:
+                print(f"::notice title=Feed health: {entry.get('name')}::{backup429_note(entry)}")
             continue
         reason = "; ".join(entry.get("issues") or [entry.get("status", "flagged")])
         if entry.get("status") == "down":
@@ -2300,6 +2375,76 @@ def _quality_title_key(title: object) -> str:
 
 def _quality_summary_key(summary: object) -> str:
     return re.sub(r"\s+", " ", str(summary or "").strip())
+
+
+def _article_published_day(article: dict) -> str:
+    day = str(article.get("published") or "").strip()[:10]
+    try:
+        date.fromisoformat(day)
+    except ValueError:
+        return ""
+    return day
+
+
+def same_day_duplicate_key(article: dict) -> tuple[str, str, str] | None:
+    """Key for one outlet, one normalised title and one published day."""
+    outlet = str(article.get("outlet") or "")
+    title = _quality_title_key(article.get("title"))
+    day = _article_published_day(article)
+    if not outlet or not title or not day:
+        return None
+    return outlet, title, day
+
+
+def _same_day_keep_rank(article: dict, index: int) -> tuple[float, int, int]:
+    """Higher rank wins: later published time, longer summary, earlier feed order."""
+    published = parse_iso(article.get("published"))
+    timestamp = published.timestamp() if published is not None else float("-inf")
+    summary_length = len(_quality_summary_key(article.get("summary")))
+    return timestamp, summary_length, -index
+
+
+def drop_same_day_same_title(articles: list[dict], log_fn=print) -> tuple[list[dict], list[dict]]:
+    """Keep one story for each outlet/title/day group.
+
+    Later published time wins. On an exact time tie the longer summary wins;
+    if still tied the first story in feed order wins. Cross-outlet titles are
+    never grouped. Returns (kept_articles, dropped_records).
+    """
+    groups: dict[tuple[str, str, str], list[tuple[int, dict]]] = {}
+    for index, article in enumerate(articles):
+        if not isinstance(article, dict):
+            continue
+        key = same_day_duplicate_key(article)
+        if key is not None:
+            groups.setdefault(key, []).append((index, article))
+    dropped_indexes: set[int] = set()
+    dropped_records: list[dict] = []
+    for key, items in groups.items():
+        if len(items) < 2:
+            continue
+        keep_index, keep_article = max(items, key=lambda pair: _same_day_keep_rank(pair[1], pair[0]))
+        outlet, _title_key, _day = key
+        for index, article in items:
+            if index == keep_index:
+                continue
+            dropped_indexes.add(index)
+            dropped_record = {
+                "outlet": outlet,
+                "title": keep_article.get("title") or article.get("title") or "",
+                "kept": keep_article.get("link") or "",
+                "dropped": article.get("link") or "",
+            }
+            dropped_records.append(dropped_record)
+            log_fn(
+                f"duplicate-same-day-same-title: outlet={dropped_record['outlet']} "
+                f"title={dropped_record['title']} kept={dropped_record['kept']} "
+                f"dropped={dropped_record['dropped']}"
+            )
+    if not dropped_indexes:
+        return list(articles), []
+    kept = [article for index, article in enumerate(articles) if index not in dropped_indexes]
+    return kept, dropped_records
 
 
 def _quality_date_span(dates: list[str]) -> int:
@@ -2681,6 +2826,33 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
     return True
 
 
+def repair_same_day_duplicates() -> int:
+    """Repair saved shards: keep one story per outlet/title/day group."""
+    try:
+        feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
+        existing = load_existing(strict=True)
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"Same-day repair could not load data: {exc}. Old data kept.")
+        return 1
+    articles = list(existing.get("articles", []))
+    kept, dropped = drop_same_day_same_title(articles, log_fn=print)
+    if not dropped:
+        print("No same-day same-title duplicates found.")
+        return 0
+    output = dict(existing)
+    output["articles"] = kept
+    output["updated"] = now_utc()
+    output.pop("outletCounts", None)
+    output.pop("quality", None)
+    if not write_articles_output(output, feeds_doc.get("feeds", [])):
+        return 1
+    print(
+        f"Same-day same-title repair: dropped {len(dropped)} duplicate(s); "
+        f"{len(kept)} stories kept; index totals and quality updated."
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = set(sys.argv[1:] if argv is None else argv)
     if "--check-health" in args:
@@ -2707,6 +2879,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"Data validation OK: {len(articles)} articles across {len(data.get('shards', []))} shards")
         return 0
+    if "--repair-same-day" in args:
+        return repair_same_day_duplicates()
     if "--report-sections" in args:
         feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
         print(format_section_report(load_existing().get("articles", []), feeds_doc.get("feeds", [])))
@@ -2887,6 +3061,10 @@ def main(argv: list[str] | None = None) -> int:
             line += f" ({result['primaryError']})"
         print(line)
 
+    articles = existing_articles + added
+    articles, same_day_duplicates = drop_same_day_same_title(articles, log_fn=print)
+    same_day_dropped_links = {str(item.get("dropped") or "") for item in same_day_duplicates}
+
     sections_fixed = sum(
         1 for article in existing_articles
         if (article.get("section") or "") != (before_values[id(article)][0] or "")
@@ -2900,7 +3078,6 @@ def main(argv: list[str] | None = None) -> int:
         if article != before_snapshot.get(id(article))
     )
 
-    articles = existing_articles + added
     articles.sort(key=lambda a: (a.get("published") or "", a.get("title") or ""), reverse=True)
 
     # Check saved links older than 2 hours. A link returning 404 or 410 twice,
@@ -2930,12 +3107,15 @@ def main(argv: list[str] | None = None) -> int:
     added_saved = sum(1 for article in added if id(article) in good_ids)
     existing_rejected = sum(
         1 for article in existing_articles
-        if str(article.get("link") or "") not in removed_links and id(article) not in good_ids
+        if str(article.get("link") or "") not in removed_links
+        and str(article.get("link") or "") not in same_day_dropped_links
+        and id(article) not in good_ids
     )
 
     health = build_health(
         articles, results, feeds, run_dt, run_started,
         rejected_by_outlet=data_check["rejected_by_outlet"], rejected_total=rejected_total,
+        previous_health=load_health(),
     )
 
     data_changed = (
@@ -2945,6 +3125,7 @@ def main(argv: list[str] | None = None) -> int:
         or sections_fixed > 0
         or summaries_fixed > 0
         or articles_repaired > 0
+        or bool(same_day_duplicates)
         or bool(broken_removed)
         or not DATA_PATH.exists()
         or existing.get("updated") is None

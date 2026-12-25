@@ -105,6 +105,22 @@ README_REQUIRED = [
     "status differs",
     "Search",
     "3000",
+    # Round 10
+    "duplicate-same-day-same-title",
+    "--repair-same-day",
+    "backup429",
+    "backup429Day",
+    "The Google backup for this outlet was busy on",
+    "Round 10",
+    "700",
+    "3,873",
+    "499,702",
+    "59,992",
+    "23.56",
+    "5,413.4",
+    "790.9",
+    "923.6",
+    "STAGE 1 CHECK: PASS - 8 of 8 gates passed",
 ]
 
 
@@ -115,7 +131,7 @@ def check_readme(root: Path = ROOT) -> tuple[bool, str]:
     except OSError as exc:
         return False, f"README could not be read: {exc}"
     missing = [phrase for phrase in README_REQUIRED if phrase not in text]
-    return (not missing, "missing: " + ", ".join(missing[:12]) if missing else "README covers rounds 5-9")
+    return (not missing, "missing: " + ", ".join(missing[:12]) if missing else "README covers rounds 5-10")
 
 
 def run_command(command: list[str]) -> tuple[bool, str, str]:

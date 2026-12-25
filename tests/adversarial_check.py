@@ -2037,7 +2037,7 @@ def main() -> int:
             isinstance(entry.get("noNew24h"), bool)
             and "lastNewAt" in entry
             and set(entry.keys())
-            == {"outlet", "name", "status", "healthy", "rejected", "issues", "sourceNote", "mainFeedFailed", "primary", "fallback", "lastNewAt", "noNew24h"}
+            == {"outlet", "name", "status", "healthy", "rejected", "issues", "sourceNote", "mainFeedFailed", "primary", "fallback", "lastNewAt", "noNew24h", "backup429", "backup429Day"}
             for entry in health["outlets"]
         ),
         str(sorted(health["outlets"][0].keys())),
@@ -3158,7 +3158,7 @@ def main() -> int:
         "## Feed health: WARN" in rejected_summary
         and "2 articles rejected by data checks" in rejected_summary
         and "**Rejected by data checks:** 2" in rejected_summary
-        and "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues | Source note |" in rejected_summary
+        and "| Outlet | Status | No new 24h | Rejected | Items | New | Last new article | Issues | Source note | Backup 429 |" in rejected_summary
         and "| Outlet One | ok | no | 2 |" in rejected_summary
         and "| Outlet Two | ok | no | 0 |" in rejected_summary,
         rejected_summary,
@@ -3810,14 +3810,14 @@ raise SystemExit(rc)
     r7_google_fail_health = c.build_health(r7_health_recent, r7_google_fail_result, r7_health_feeds, boundary_now, "x")
     r7_google_fail_entry = r7_google_fail_health["outlets"][0]
     check(
-        "Google failure with 15+ merged stories stays ok, overall status OK, and note names Google News",
+        "Google 429 with 15+ merged stories stays ok, overall status OK, and records backup429 note",
         c.MERGED_MIN_ITEMS == 15
         and r7_google_fail_entry["status"] == "ok" and r7_google_fail_entry["healthy"] is True
         and r7_google_fail_entry["issues"] == []
         and r7_google_fail_entry.get("mainFeedFailed") is False
-        and "Google News backup failed" in (r7_google_fail_entry.get("sourceNote") or "")
-        and "HTTP 429" in (r7_google_fail_entry.get("sourceNote") or "")
-        and "merged total 20 items (15 or more)" in (r7_google_fail_entry.get("sourceNote") or "")
+        and r7_google_fail_entry.get("sourceNote") is None
+        and r7_google_fail_entry.get("backup429") == 1
+        and r7_google_fail_entry.get("backup429Day") == c.melbourne_day_key(boundary_now)
         and r7_google_fail_health["status"] == "ok" and not c.health_should_fail(r7_google_fail_health),
         str(r7_google_fail_entry),
     )
@@ -3844,9 +3844,10 @@ raise SystemExit(rc)
     r7_under_15_health = c.build_health(r7_health_recent, r7_under_15_result, r7_health_feeds, boundary_now, "x")
     r7_under_15_entry = r7_under_15_health["outlets"][0]
     check(
-        "Google failure with merged total under 15 degrades and names both sources",
+        "Google 429 with merged total under 15 degrades and names both sources",
         r7_under_15_entry["status"] == "degraded" and r7_under_15_entry["healthy"] is False
         and r7_under_15_entry.get("sourceNote") is None
+        and r7_under_15_entry.get("backup429") == 1
         and any("Google News backup failed" in issue for issue in r7_under_15_entry["issues"])
         and any("Merged total 14 items is under 15" in issue for issue in r7_under_15_entry["issues"])
         and r7_under_15_health["status"] == "warn",
@@ -4124,6 +4125,7 @@ raise SystemExit(rc)
         and 'fetch(`data/${name}?v=${Date.now()}-${aboutDataSeq}`, { cache: "no-store" })' in runs_js
         and 'fetchAboutData("runs.json")' in runs_js and 'fetchAboutData("index.json")' in runs_js
         and 'fetchAboutData("outlets.json")' in runs_js
+        and 'fetchAboutData("health.json")' in runs_js
         and runs_js.count("fetch(") == 1
         and "@import" not in styles and "url(http" not in styles
         and "https://" not in "\n".join(line for line in (app_js + "\n" + runs_js).splitlines() if "fetch(" in line),
@@ -4954,11 +4956,14 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
         and "Data quality" in about and "stories per outlet" in about
         and 'src="runs.js"' in about and 'data/runs.json' in about
         and 'fetchAboutData("index.json")' in runs_js and 'fetchAboutData("outlets.json")' in runs_js
+        and 'fetchAboutData("health.json")' in runs_js
         and "renderDataQuality" in runs_js and "oldestPublished" in runs_js
         and "defaultSectionCount" in runs_js and "duplicateLinks" in runs_js
         and "titleFollowUpGroups" in runs_js and "titleDuplicateGroups" in runs_js
+        and "backup429" in runs_js and "The Google backup for this outlet was busy on" in runs_js
+        and "still had" in runs_js and "Outlet notes" in runs_js
         and "Stories per outlet" in runs_js and "Data quality could not load" in runs_js
-        and ".quality-wrap" in styles and ".quality-outlets" in styles and ".loading-older" in styles,
+        and ".quality-wrap" in styles and ".quality-outlets" in styles and ".quality-notes" in styles and ".loading-older" in styles,
     )
     check(
         "app search and filter source uses loading note, retry and loaded-count wording",
@@ -5084,6 +5089,400 @@ print(json.dumps({
         and "Run history unchanged: stories, health and status did not change." in collector_src,
     )
 
+    # Round 10: same-day same-title keep rule and repair.
+    def r10_dedupe_article(outlet, title, published, summary, link):
+        return {
+            "outlet": outlet, "title": title, "published": published,
+            "summary": summary, "link": link,
+        }
+
+    r10_logs: list[str] = []
+    r10_same_day_same_summary = [
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T01:00:00Z", "Same summary text.", "https://example.com/old"),
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T03:00:00Z", "Same summary text.", "https://example.com/new"),
+    ]
+    r10_kept, r10_dropped = c.drop_same_day_same_title(r10_same_day_same_summary, log_fn=r10_logs.append)
+    check(
+        "same day same title same summary drops the older story and logs kept and dropped URLs",
+        len(r10_kept) == 1 and r10_kept[0]["link"] == "https://example.com/new"
+        and len(r10_dropped) == 1 and r10_dropped[0]["outlet"] == "o1"
+        and r10_dropped[0]["kept"] == "https://example.com/new"
+        and r10_dropped[0]["dropped"] == "https://example.com/old"
+        and len(r10_logs) == 1
+        and r10_logs[0].startswith("duplicate-same-day-same-title: outlet=o1 title=Storm hits coast")
+        and "kept=https://example.com/new" in r10_logs[0]
+        and "dropped=https://example.com/old" in r10_logs[0],
+        str(r10_logs) + str(r10_kept),
+    )
+    r10_logs.clear()
+    r10_same_day_diff_summary = [
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T01:00:00Z", "A much longer older summary that must not win over the later published time.", "https://example.com/old-long"),
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T03:00:00Z", "Short new summary.", "https://example.com/new-short"),
+    ]
+    r10_kept, r10_dropped = c.drop_same_day_same_title(r10_same_day_diff_summary, log_fn=r10_logs.append)
+    check(
+        "same day same title different summaries drops the older story even when its summary is longer",
+        len(r10_kept) == 1 and r10_kept[0]["link"] == "https://example.com/new-short"
+        and len(r10_dropped) == 1 and "dropped=https://example.com/old-long" in r10_logs[0],
+        str(r10_logs),
+    )
+    r10_logs.clear()
+    r10_different_days = [
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-24T01:00:00Z", "Old day summary.", "https://example.com/day1"),
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T01:00:00Z", "New day summary.", "https://example.com/day2"),
+    ]
+    r10_kept, r10_dropped = c.drop_same_day_same_title(r10_different_days, log_fn=r10_logs.append)
+    check(
+        "different days with the same title keep both stories",
+        len(r10_kept) == 2 and r10_dropped == [] and r10_logs == [],
+        str(r10_kept),
+    )
+    r10_cross_outlet = [
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T01:00:00Z", "Same summary.", "https://example.com/a"),
+        r10_dedupe_article("o2", "Storm hits coast", "2026-12-25T01:00:00Z", "Same summary.", "https://example.com/b"),
+    ]
+    r10_kept, r10_dropped = c.drop_same_day_same_title(r10_cross_outlet, log_fn=r10_logs.append)
+    check(
+        "cross-outlet same title on the same day keeps both stories",
+        len(r10_kept) == 2 and r10_dropped == [] and r10_logs == [],
+    )
+    r10_equal_time = [
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T03:00:00Z", "Short summary.", "https://example.com/short"),
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T03:00:00Z", "A definitely longer summary for the same timestamp.", "https://example.com/long"),
+    ]
+    r10_kept, _ = c.drop_same_day_same_title(r10_equal_time, log_fn=r10_logs.append)
+    r10_feed_order = [
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T03:00:00Z", "Same length summary.", "https://example.com/first"),
+        r10_dedupe_article("o1", "Storm hits coast", "2026-12-25T03:00:00Z", "Same length summary.", "https://example.com/second"),
+    ]
+    r10_kept_tie, _ = c.drop_same_day_same_title(r10_feed_order, log_fn=r10_logs.append)
+    check(
+        "equal timestamps keep the longer summary, then the first in feed order",
+        len(r10_kept) == 1 and r10_kept[0]["link"] == "https://example.com/long"
+        and len(r10_kept_tie) == 1 and r10_kept_tie[0]["link"] == "https://example.com/first",
+        str(r10_kept) + str(r10_kept_tie),
+    )
+
+    # Round 10: repair saved shards and check idempotence.
+    r10_old_data_path, r10_old_feeds_path = c.DATA_PATH, c.FEEDS_PATH
+    try:
+        with tempfile.TemporaryDirectory() as r10_repair_tmp:
+            r10_tmp = Path(r10_repair_tmp)
+            r10_data_dir = r10_tmp / "docs" / "data"
+            r10_data_dir.mkdir(parents=True)
+            c.DATA_PATH = r10_data_dir / "index.json"
+            c.FEEDS_PATH = r10_tmp / "feeds.json"
+            r10_repair_feeds = [{
+                "outlet": "herald-sun", "name": "Herald Sun", "type": "direct",
+                "url": "https://example.com/feed.xml", "domain": "heraldsun.com.au",
+            }]
+            c.FEEDS_PATH.write_text(json.dumps({"feeds": r10_repair_feeds}), encoding="utf-8")
+            def r10_saved_article(title, published, summary, slug):
+                return {
+                    "outlet": "herald-sun", "outletName": "Herald Sun", "title": title,
+                    "link": f"https://www.heraldsun.com.au/news/{slug}/news-story/{slug}",
+                    "published": published, "section": "News", "sectionRaw": "News",
+                    "sectionSource": "category", "summary": summary, "summarySource": "feed",
+                    "source": "feed", "firstSeen": published,
+                }
+            r10_repair_articles = [
+                r10_saved_article("Saved duplicate title", "2026-12-25T01:00:00Z", "Older summary sentence.", "saved-old"),
+                r10_saved_article("Saved duplicate title", "2026-12-25T04:00:00Z", "Newer summary sentence.", "saved-new"),
+            ]
+            check(
+                "repair fixture writes valid shards before repair",
+                c.write_articles_output({
+                    "updated": "2026-12-25T00:00:00Z", "articles": r10_repair_articles,
+                    "lastRun": {"at": "2026-12-25T00:00:00Z"}, "outletCounts": {"herald-sun": 2},
+                }, r10_repair_feeds),
+            )
+            r10_repair_out1 = io.StringIO()
+            with contextlib.redirect_stdout(r10_repair_out1):
+                r10_repair_rc1 = c.repair_same_day_duplicates()
+            r10_index1 = json.loads(c.DATA_PATH.read_text(encoding="utf-8"))
+            r10_repaired = c.load_existing(strict=True)
+            r10_repair_snapshot1 = {
+                str(path.relative_to(r10_data_dir)): path.read_bytes()
+                for path in sorted(r10_data_dir.rglob("*.json"))
+            }
+            r10_repair_out2 = io.StringIO()
+            with contextlib.redirect_stdout(r10_repair_out2):
+                r10_repair_rc2 = c.repair_same_day_duplicates()
+            r10_repair_snapshot2 = {
+                str(path.relative_to(r10_data_dir)): path.read_bytes()
+                for path in sorted(r10_data_dir.rglob("*.json"))
+            }
+            check(
+                "--repair-same-day drops same-day duplicates, keeps the newest, updates index and quality, and is idempotent",
+                r10_repair_rc1 == 0 and r10_repair_rc2 == 0
+                and "duplicate-same-day-same-title: outlet=herald-sun title=Saved duplicate title" in r10_repair_out1.getvalue()
+                and r10_index1.get("total") == 1
+                and r10_index1.get("outletCounts") == {"herald-sun": 1}
+                and r10_index1.get("quality", {}).get("titleDuplicateGroups") == 0
+                and len(r10_repaired.get("articles", [])) == 1
+                and r10_repaired["articles"][0]["link"].endswith("/saved-new")
+                and "No same-day same-title duplicates found." in r10_repair_out2.getvalue()
+                and r10_repair_snapshot1 == r10_repair_snapshot2,
+                r10_repair_out1.getvalue() + r10_repair_out2.getvalue() + str(r10_index1),
+            )
+    finally:
+        c.DATA_PATH, c.FEEDS_PATH = r10_old_data_path, r10_old_feeds_path
+
+    # Round 10: collect time applies the same-day rule before data checks.
+    r10_collect_script = r'''
+import importlib.util, json, sys, email.utils
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+root = Path(sys.argv[1]); work = Path(sys.argv[2])
+spec = importlib.util.spec_from_file_location("collector_r10", root / "collector" / "collect.py")
+c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
+data_dir = work / "docs" / "data"; data_dir.mkdir(parents=True)
+c.DATA_PATH = data_dir / "index.json"
+c.HEALTH_PATH = data_dir / "health.json"
+c.RUNS_PATH = data_dir / "runs.json"
+c.FEEDS_PATH = work / "feeds.json"
+feeds = [{"outlet": "herald-sun", "name": "Herald Sun", "type": "direct", "url": "https://example.com/feed.xml", "domain": "heraldsun.com.au"}]
+(work / "feeds.json").write_text(json.dumps({"feeds": feeds}), encoding="utf-8")
+now = datetime.now(timezone.utc)
+older = now - timedelta(hours=2); newer = now - timedelta(hours=1)
+def rfc(dt): return email.utils.format_datetime(dt, usegmt=True)
+def fake_fetch(url):
+    items = (
+        f"<item><title>Same day storm headline</title><link>https://www.heraldsun.com.au/news/same-story-old/news-story/old</link><pubDate>{rfc(older)}</pubDate><description>Old summary sentence here.</description></item>"
+        f"<item><title>Same day storm headline</title><link>https://www.heraldsun.com.au/news/same-story-new/news-story/new</link><pubDate>{rfc(newer)}</pubDate><description>New summary sentence here.</description></item>"
+    )
+    return f'<rss version="2.0"><channel>{items}</channel></rss>'.encode("utf-8")
+c.fetch = fake_fetch
+c.fetch_page_section = lambda url: ""
+c.time.sleep = lambda seconds: None
+c.remove_broken_links = lambda articles, run_dt: (articles, [])
+rc = getattr(c, "main")([])
+data = c.load_existing(strict=True)
+idx = json.loads(c.DATA_PATH.read_text(encoding="utf-8"))
+print(json.dumps({"rc": rc, "total": idx.get("total"), "links": [a.get("link") for a in data.get("articles", [])], "quality": idx.get("quality", {}), "shards": idx.get("shards")}))
+'''
+    with tempfile.TemporaryDirectory() as r10_collect_dir:
+        r10_collect_proc = subprocess.run(
+            [sys.executable, "-c", r10_collect_script, str(ROOT), r10_collect_dir],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=40,
+        )
+        try:
+            r10_collect_out = json.loads(r10_collect_proc.stdout.strip().splitlines()[-1])
+        except Exception:
+            r10_collect_out = None
+    check(
+        "collect time drops same-day same-title duplicates, logs the dropped URL and keeps the newest story",
+        r10_collect_proc.returncode == 0 and r10_collect_out is not None
+        and r10_collect_out["rc"] == 0 and r10_collect_out["total"] == 1
+        and len(r10_collect_out["links"]) == 1 and r10_collect_out["links"][0].endswith("/new")
+        and r10_collect_out["quality"].get("titleDuplicateGroups") == 0
+        and "duplicate-same-day-same-title: outlet=herald-sun title=Same day storm headline" in r10_collect_proc.stdout
+        and "kept=https://www.heraldsun.com.au/news/same-story-new/news-story/new" in r10_collect_proc.stdout
+        and "dropped=https://www.heraldsun.com.au/news/same-story-old/news-story/old" in r10_collect_proc.stdout,
+        (r10_collect_proc.stdout + r10_collect_proc.stderr)[-1000:] + str(r10_collect_out),
+    )
+
+    # Round 10: Google 429 policy above and below the floor, repeated runs, About and Actions notes.
+    r10_health_feeds = [{"outlet": "hs", "name": "Herald Sun", "type": "bing", "fallbackUrl": "https://news.google.com/rss/search"}]
+    r10_recent = [{"outlet": "hs", "firstSeen": "2026-12-25T02:30:00Z"}]
+    r10_429_error = "Google refused decode requests (HTTP 429); stopped for this run"
+    r10_above_result = [{
+        "outlet": "hs", "name": "Herald Sun", "primaryItems": 20, "primaryError": None,
+        "usableItems": 20, "fallbackUsed": True, "fallbackItems": 0,
+        "fallbackError": r10_429_error, "new": 3,
+    }]
+    r10_above_health = c.build_health(r10_recent, r10_above_result, r10_health_feeds, boundary_now, "x")
+    r10_above_entry = r10_above_health["outlets"][0]
+    check(
+        "429 with outlet above the floor gives overall OK plus a backup429 note, not a warning issue",
+        r10_above_health["status"] == "ok" and r10_above_health["healthy"] == 1
+        and r10_above_entry["status"] == "ok" and r10_above_entry["healthy"] is True
+        and r10_above_entry["issues"] == [] and r10_above_entry.get("sourceNote") is None
+        and r10_above_entry.get("backup429") == 1
+        and r10_above_entry.get("backup429Day") == c.melbourne_day_key(boundary_now)
+        and c.backup429_note(r10_above_entry, 26)
+        == "The Google backup for this outlet was busy on 1 run today. The outlet still had 26 stories.",
+        str(r10_above_entry),
+    )
+    r10_prev5 = {"outlets": [{
+        "outlet": "hs", "backup429": 4, "backup429Day": c.melbourne_day_key(boundary_now),
+    }]}
+    r10_five_health = c.build_health(
+        r10_recent, r10_above_result, r10_health_feeds, boundary_now, "x", previous_health=r10_prev5,
+    )
+    r10_five_note = c.backup429_note(r10_five_health["outlets"][0], 26)
+    check(
+        "repeated 429 runs increment backup429 once per run and keep one plain About line",
+        r10_five_health["outlets"][0].get("backup429") == 5
+        and r10_five_note == "The Google backup for this outlet was busy on 5 runs today. The outlet still had 26 stories."
+        and r10_five_note.count("The Google backup") == 1
+        and r10_five_health["outlets"][0]["issues"] == []
+        and r10_five_health["status"] == "ok",
+        str(r10_five_health["outlets"][0]),
+    )
+    r10_repeat2 = c.build_health(
+        r10_recent, r10_above_result, r10_health_feeds, boundary_now, "x", previous_health=r10_above_health,
+    )
+    r10_repeat3 = c.build_health(
+        r10_recent, r10_above_result, r10_health_feeds, boundary_now, "x", previous_health=r10_repeat2,
+    )
+    r10_prev_day = {"outlets": [{
+        "outlet": "hs", "backup429": 7, "backup429Day": "2026-12-24",
+    }]}
+    r10_new_day = c.build_health(
+        r10_recent, r10_above_result, r10_health_feeds, boundary_now, "x", previous_health=r10_prev_day,
+    )
+    check(
+        "repeated 429 does not multiply the note or issues, and a new day resets the count",
+        r10_repeat2["outlets"][0].get("backup429") == 2
+        and r10_repeat3["outlets"][0].get("backup429") == 3
+        and all(entry["issues"] == [] and entry.get("sourceNote") is None for entry in (
+            r10_repeat2["outlets"][0], r10_repeat3["outlets"][0],
+        ))
+        and c.backup429_note(r10_repeat3["outlets"][0]).count("The Google backup") == 1
+        and "3 runs today" in c.backup429_note(r10_repeat3["outlets"][0])
+        and r10_new_day["outlets"][0].get("backup429") == 1,
+        str(r10_repeat3["outlets"][0]) + str(r10_new_day["outlets"][0]),
+    )
+    r10_below_result = [{
+        "outlet": "hs", "name": "Herald Sun", "primaryItems": 14, "primaryError": None,
+        "usableItems": 14, "fallbackUsed": True, "fallbackItems": 0,
+        "fallbackError": r10_429_error, "new": 3,
+    }]
+    r10_below_health = c.build_health(r10_recent, r10_below_result, r10_health_feeds, boundary_now, "x")
+    r10_below_entry = r10_below_health["outlets"][0]
+    check(
+        "429 with outlet below the floor gives degraded and overall WARN",
+        r10_below_entry["status"] == "degraded" and r10_below_entry["healthy"] is False
+        and r10_below_entry.get("sourceNote") is None
+        and any("Google News backup failed" in issue for issue in r10_below_entry["issues"])
+        and any("Merged total 14 items is under 15" in issue for issue in r10_below_entry["issues"])
+        and r10_below_health["status"] == "warn" and not c.health_should_fail(r10_below_health),
+        str(r10_below_entry),
+    )
+    r10_all_feeds = [
+        {"outlet": f"o{i}", "name": f"Outlet {i}", "type": "bing", "fallbackUrl": "https://news.google.com/rss/search"}
+        for i in range(1, 13)
+    ]
+    r10_all_results = [
+        {"outlet": f"o{i}", "name": f"Outlet {i}", "primaryItems": 20, "primaryError": None,
+         "usableItems": 20, "fallbackUsed": True, "fallbackItems": 0, "fallbackError": None, "new": 2}
+        for i in range(1, 13)
+    ]
+    r10_all_results[0]["fallbackError"] = r10_429_error
+    r10_all_recent = [{"outlet": f"o{i}", "firstSeen": "2026-12-25T02:30:00Z"} for i in range(1, 13)]
+    r10_all_health = c.build_health(r10_all_recent, r10_all_results, r10_all_feeds, boundary_now, "x")
+    r10_print_buf = io.StringIO()
+    with contextlib.redirect_stdout(r10_print_buf):
+        c.print_health(r10_all_health)
+    r10_print_text = r10_print_buf.getvalue()
+    r10_step_lines: list[str] = []
+    r10_step_old_env = os.environ.get("GITHUB_STEP_SUMMARY")
+    try:
+        with tempfile.TemporaryDirectory() as r10_step_tmp:
+            r10_step_path = Path(r10_step_tmp) / "summary.md"
+            os.environ["GITHUB_STEP_SUMMARY"] = str(r10_step_path)
+            c.write_step_summary(r10_all_health)
+            r10_step_text = r10_step_path.read_text(encoding="utf-8")
+    finally:
+        if r10_step_old_env is None:
+            os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        else:
+            os.environ["GITHUB_STEP_SUMMARY"] = r10_step_old_env
+    r10_old_health_path = c.HEALTH_PATH
+    r10_cli_buf = io.StringIO()
+    try:
+        with tempfile.TemporaryDirectory() as r10_cli_tmp:
+            c.HEALTH_PATH = Path(r10_cli_tmp) / "health.json"
+            c.write_health(r10_all_health)
+            with contextlib.redirect_stdout(r10_cli_buf):
+                r10_cli_rc = c.check_health_cli()
+    finally:
+        c.HEALTH_PATH = r10_old_health_path
+    r10_cli_text = r10_cli_buf.getvalue()
+    check(
+        "overall health is OK when every outlet reaches the floor after merge; About and Actions show 429 notes without warnings",
+        r10_all_health["status"] == "ok" and r10_all_health["healthy"] == 12
+        and r10_all_health["outlets"][0].get("backup429") == 1
+        and all(entry["status"] == "ok" and entry["issues"] == [] for entry in r10_all_health["outlets"])
+        and r10_print_text.startswith("Feed health: OK")
+        and "NOTE Outlet 1: The Google backup for this outlet was busy on 1 run today." in r10_print_text
+        and "DEGRADED" not in r10_print_text and "WARNING" not in r10_print_text
+        and "| Backup 429 |" in r10_step_text
+        and "The Google backup for this outlet was busy on 1 run today." in r10_step_text
+        and "Google backup 429 notes (no warning when the outlet has 15 or more stories):" in r10_step_text
+        and r10_cli_rc == 0
+        and "::notice title=Feed health: Outlet 1::The Google backup for this outlet was busy on 1 run today." in r10_cli_text
+        and "::warning" not in r10_cli_text
+        and "backup429" in collector_src and "--repair-same-day" in collector_src
+        and "duplicate-same-day-same-title" in collector_src,
+        r10_print_text + r10_cli_text + r10_step_text,
+    )
+    r10_runs_node = r'''
+const fs = require('fs'), vm = require('vm');
+let src = fs.readFileSync(process.argv[1], 'utf8');
+src = src.replace(/\ninitRecentRuns\(\);\ninitDataQuality\(\);\s*$/, '\n');
+const els = { dataQuality: { innerHTML: '' } };
+const ctx = { document: { getElementById: (id) => els[id] || null }, console };
+vm.createContext(ctx);
+vm.runInContext(src, ctx);
+const index = { total: 36, outletCounts: { alpha: 26, beta: 10 }, updated: '2026-12-25T06:00:00Z', quality: { oldestPublished: '2026-12-20T00:00:00Z', defaultSectionCount: 1, duplicateLinks: 0, titleFollowUpGroups: 1, titleFollowUpStories: 2, titleDuplicateGroups: 0 } };
+const outlets = { outlets: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] };
+const health = { outlets: [
+  { outlet: 'alpha', name: 'Alpha', backup429: 5, healthy: true },
+  { outlet: 'beta', name: 'Beta', backup429: 1, healthy: false },
+  { outlet: 'alpha', name: 'Alpha', backup429: 5, healthy: true }
+] };
+vm.runInContext('renderDataQuality', ctx)(index, outlets, health);
+const html = els.dataQuality.innerHTML;
+vm.runInContext('globalThis.note5 = backup429Note({ backup429: 5 }, 26); globalThis.note1 = backup429Note({ backup429: 1 }, 10); globalThis.note0 = backup429Note({ backup429: 0 }, 26);', ctx);
+console.log(JSON.stringify({
+  html,
+  noteLines: (html.match(/class="quality-note"/g) || []).length,
+  alphaLines: (html.match(/The Google backup for this outlet was busy on 5 runs today\. The outlet still had 26 stories\./g) || []).length,
+  betaLines: (html.match(/The Google backup for this outlet was busy on 1 run today\. The outlet had 10 stories\./g) || []).length,
+  note5: ctx.note5, note1: ctx.note1, note0: ctx.note0,
+}));
+'''
+    r10_node_proc = subprocess.run(
+        ["node", "-e", r10_runs_node, str(ROOT / "docs" / "runs.js")],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=30,
+    )
+    try:
+        r10_node_out = json.loads(r10_node_proc.stdout.strip())
+    except Exception:
+        r10_node_out = None
+    check(
+        "About notes panel renders one plain line per outlet with honest story count wording",
+        r10_node_proc.returncode == 0 and r10_node_out is not None
+        and r10_node_out["noteLines"] == 2
+        and r10_node_out["alphaLines"] == 1 and r10_node_out["betaLines"] == 1
+        and r10_node_out["note5"] == "The Google backup for this outlet was busy on 5 runs today. The outlet still had 26 stories."
+        and r10_node_out["note1"] == "The Google backup for this outlet was busy on 1 run today. The outlet had 10 stories."
+        and r10_node_out["note0"] == ""
+        and "Outlet notes" in r10_node_out["html"],
+        (r10_node_proc.stderr or r10_node_proc.stdout)[-800:] + str(r10_node_out),
+    )
+
+    # Round 10: live duplicate audit must exit 0 after repair, with allowed follow-up info only.
+    r10_audit_out, r10_audit_err = io.StringIO(), io.StringIO()
+    try:
+        with contextlib.redirect_stdout(r10_audit_out), contextlib.redirect_stderr(r10_audit_err):
+            r10_audit_rc = duplicate_module.main()
+        r10_audit_report = json.loads(r10_audit_out.getvalue())
+    except Exception as exc:  # noqa: BLE001
+        r10_audit_rc = -1
+        r10_audit_report = {"error": str(exc)}
+    check(
+        "live saved-data duplicate audit exits 0 after same-day repair",
+        r10_audit_rc == 0 and r10_audit_report.get("withinOutletTitleDuplicateGroups") == 0
+        and r10_audit_report.get("withinOutletUrlDuplicateGroups") == 0
+        and r10_audit_report.get("withinOutletNearTitlePairs") == 0
+        and r10_audit_report.get("withinOutletTitleFollowUpGroups") == 1
+        and "INFO: allowed same-title follow-up" in r10_audit_err.getvalue(),
+        r10_audit_err.getvalue() + str(r10_audit_report)[:600],
+    )
+
     # 47. README covers round 5 rules and commands.
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     check(
@@ -5160,6 +5559,18 @@ print(json.dumps({
         and "32 MB" in readme_text and "683" in readme_text
         and "4,919" in readme_text and "499,685" in readme_text and "43,934" in readme_text,
         readme_text[-600:],
+    )
+    check(
+        "README explains round 10 same-day keep rule, repair, 429 backup notes, live numbers, browser pass and final gate command",
+        "duplicate-same-day-same-title" in readme_text
+        and "--repair-same-day" in readme_text and "backup429" in readme_text and "backup429Day" in readme_text
+        and "The Google backup for this outlet was busy on" in readme_text
+        and "Round 10" in readme_text and "700" in readme_text
+        and "3,873" in readme_text and "499,702" in readme_text and "59,992" in readme_text
+        and "23.56" in readme_text and "5,413.4" in readme_text and "790.9" in readme_text and "923.6" in readme_text
+        and "stage1_check.py" in readme_text
+        and "STAGE 1 CHECK: PASS - 8 of 8 gates passed" in readme_text,
+        readme_text[-800:],
     )
     check(
         "offline test suite made no unexpected network calls",

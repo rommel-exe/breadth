@@ -89,13 +89,34 @@ function runMelbourneDate(iso) {
   }).format(date).replace(/\s+/g, " ");
 }
 
-function renderDataQuality(index, outletsData) {
+function backup429Note(entry, storyCount) {
+  const count = runNumber(entry && entry.backup429);
+  if (count <= 0) return "";
+  const stories = runNumber(storyCount);
+  const runWord = count === 1 ? "run" : "runs";
+  const storyWord = stories === 1 ? "story" : "stories";
+  const verb = stories >= 15 ? "still had" : "had";
+  return `The Google backup for this outlet was busy on ${count} ${runWord} today. The outlet ${verb} ${stories} ${storyWord}.`;
+}
+
+function renderDataQuality(index, outletsData, healthData) {
   const wrap = document.getElementById("dataQuality");
   if (!wrap) return;
   if (!index || typeof index !== "object") throw new Error("data quality has an unexpected shape");
   const counts = index.outletCounts && typeof index.outletCounts === "object" ? index.outletCounts : {};
   const outletList = outletsData && Array.isArray(outletsData.outlets) ? outletsData.outlets : [];
   const names = new Map(outletList.map((outlet) => [outlet.id, outlet.name || outlet.id]));
+  const healthOutlets = healthData && Array.isArray(healthData.outlets) ? healthData.outlets : [];
+  const notesByOutlet = new Map();
+  for (const entry of healthOutlets) {
+    if (!entry || typeof entry !== "object") continue;
+    const id = String(entry.outlet || "");
+    if (!id || notesByOutlet.has(id)) continue;
+    const text = backup429Note(entry, counts[id]);
+    if (!text) continue;
+    notesByOutlet.set(id, { name: names.get(id) || entry.name || id, text });
+  }
+  const backupNotes = [...notesByOutlet.values()].sort((a, b) => a.name.localeCompare(b.name));
   const rows = Object.entries(counts)
     .map(([id, count]) => [names.get(id) || id, runNumber(count)])
     .sort((a, b) => a[0].localeCompare(b[0]));
@@ -124,7 +145,14 @@ function renderDataQuality(index, outletsData) {
   const outletRows = rows
     .map(([name, count]) => `<tr><td>${escapeRunText(name)}</td><td>${count}</td></tr>`)
     .join("");
+  const notesHtml = healthData === null || typeof healthData !== "object"
+    ? '<p class="quality-note-empty">Outlet notes are not available.</p>'
+    : backupNotes.length
+      ? backupNotes.map((row) => `<p class="quality-note"><strong>${escapeRunText(row.name)}:</strong> ${escapeRunText(row.text)}</p>`).join("")
+      : '<p class="quality-note-empty">No Google backup notes today.</p>';
   wrap.innerHTML = `<dl class="quality-list">${detail}</dl>
+    <h3 class="quality-subhead">Outlet notes</h3>
+    <div class="quality-notes">${notesHtml}</div>
     <h3 class="quality-subhead">Stories per outlet</h3>
     <table class="quality-outlets">
       <thead><tr><th scope="col">Outlet</th><th scope="col">Stories</th></tr></thead>
@@ -136,11 +164,12 @@ async function initDataQuality() {
   const wrap = document.getElementById("dataQuality");
   if (!wrap) return;
   try {
-    const [index, outlets] = await Promise.all([
+    const [index, outlets, health] = await Promise.all([
       fetchAboutData("index.json"),
       fetchAboutData("outlets.json").catch(() => ({ outlets: [] })),
+      fetchAboutData("health.json").catch(() => null),
     ]);
-    renderDataQuality(index, outlets);
+    renderDataQuality(index, outlets, health);
   } catch (error) {
     wrap.innerHTML = '<p class="runs-empty">Data quality could not load. Try again later.</p>';
   }
