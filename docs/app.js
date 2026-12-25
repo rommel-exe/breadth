@@ -83,6 +83,12 @@ function renderStats(data) {
   renderHealth(data);
 }
 
+function outletReason(outlet) {
+  if (outlet.issues && outlet.issues.length) return outlet.issues[0];
+  if (outlet.noNew24h) return "No new items in the last 24 hours";
+  return outlet.status || "flagged";
+}
+
 function renderHealth(data) {
   const note = $("feedStatus");
   if (!note) return;
@@ -98,7 +104,8 @@ function renderHealth(data) {
   const healthy = outlets.length - flagged.length;
   const total = outlets.length;
   // Worst status decides the overall state: any down is FAIL, anything else
-  // flagged is WARN. Flagged outlets are listed worst first.
+  // flagged (including an outlet with no new items in 24h) is WARN. Flagged
+  // outlets are listed worst first, and outlets with no new items are named.
   const overall = outlets.some((outlet) => outlet.status === "down") ? "fail" : flagged.length ? "warn" : "ok";
   const overallWord = { fail: "FAIL", warn: "WARN", ok: "OK" }[overall];
   let text = `Last updated ${updated} · Feed status: ${overallWord} · ${healthy} of ${total} outlets healthy`;
@@ -106,7 +113,7 @@ function renderHealth(data) {
     const sorted = [...flagged].sort((a, b) => statusRank(b.status) - statusRank(a.status));
     const details = sorted
       .slice(0, 3)
-      .map((outlet) => `${outlet.name} (${outlet.status || "flagged"}): ${(outlet.issues && outlet.issues[0]) || outlet.status || "flagged"}`);
+      .map((outlet) => `${outlet.name} (${outlet.status || "flagged"}): ${outletReason(outlet)}`);
     text += ` · Flagged: ${details.join("; ")}${sorted.length > 3 ? `; +${sorted.length - 3} more` : ""}`;
   } else {
     text += " · every outlet returned items and added stories in the last 24 hours";
@@ -184,20 +191,22 @@ function renderFeed() {
     return;
   }
   const shown = list.slice(0, state.visible);
-  let html = shown.map((article) => {
+  let html = shown.map((article, index) => {
     const info = outletInfo(article.outlet);
     const label = info.label || "Unrated";
     const summary = (article.summary || "").trim();
+    const noteId = `why-note-${index}`;
+    const cardClass = summary ? "article" : "article title-only";
     return `
-      <article class="article">
+      <article class="${cardClass}">
         <div class="article-top">
           <span class="outlet">${escapeHtml(info.name)}</span>
           <span class="badge ${labelClass(label)}">${escapeHtml(label)}</span>
           <span class="section">${escapeHtml(article.section || "News")}</span>
           <span class="time">${formatTime(article.published)}</span>
-          <button type="button" class="why-link" data-why="${escapeHtml(article.outlet)}" aria-expanded="false" aria-label="Why ${escapeHtml(info.name)} has the label ${escapeHtml(label)}">Why this label</button>
+          <button type="button" class="why-link" data-why="${escapeHtml(article.outlet)}" aria-expanded="false" aria-controls="${noteId}" aria-label="Why ${escapeHtml(info.name)} has the label ${escapeHtml(label)}">Why this label</button>
         </div>
-        <p class="why-note" hidden></p>
+        <p class="why-note" id="${noteId}" hidden></p>
         <h2><a href="${escapeHtml(article.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a></h2>
         ${summary ? `<p>${escapeHtml(summary)}</p>` : ""}
       </article>

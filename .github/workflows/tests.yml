@@ -24,6 +24,10 @@ jobs:
   adversarial-checks:
     name: Offline adversarial checks
     runs-on: ubuntu-latest
+    env:
+      # The JS checks cover time-zone labels and site rendering. A missing node
+      # must fail the run, never skip those checks silently.
+      REQUIRE_NODE: "1"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

@@ -327,7 +327,7 @@ h1 {
 .badge.right { color: var(--right); background: var(--right-bg); }
 .badge.split { color: var(--split); background: var(--split-bg); }
 .badge.centre { color: var(--centre); background: var(--centre-bg); }
-.badge.other { color: var(--muted); background: #ecebe6; }
+.badge.other { color: #5a5f66; background: #ecebe6; }
 
 .section, .time { color: var(--muted); }
 
@@ -388,6 +388,11 @@ h1 {
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+/* Backup stories have no summary. The card ends cleanly after the headline. */
+.article.title-only { padding-bottom: 12px; }
+.article.title-only h2 { margin-bottom: 0; }
+.article.title-only h2 a { padding-bottom: 6px; }
 
 .empty {
   background: var(--card);

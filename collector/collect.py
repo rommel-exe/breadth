@@ -91,6 +91,10 @@ SKIP_SECTION_SEGMENTS = {
     "story", "news-story", "live-coverage", "live", "article", "articles",
     "rss", "feed", "index.html", "index", "podcast", "audio", "video",
 }
+# Path segments that mark an opinion piece on an outlet's own site.
+OPINION_PATH_SEGMENTS = {"opinion", "commentisfree", "editorial", "oped", "comment"}
+# URL segments that end a publisher's section path and start the story id.
+URL_STORY_MARKERS = {"news-story", "live-coverage", "story", "article", "articles", "video", "podcast", "audio"}
 
 # Ordered rules: the first section whose keyword phrase appears in the raw
 # category or URL segment wins. Phrases are matched on whole tokens.
@@ -102,6 +106,7 @@ _SECTION_RULES = (
         "israel", "iran", "iraq", "syria", "lebanon", "trump", "donald trump", "us politics",
         "us news", "world news", "uk news", "breaking world", "pope", "vatican", "nato",
         "united nations", "european union", "new zealand", "indonesia",
+        "commonwealth of nations",
     )),
     ("Politics", (
         "politics", "political", "federal", "federal politics", "election", "elections",
@@ -115,6 +120,7 @@ _SECTION_RULES = (
         "racing", "horse racing", "motorsport", "olympics", "olympic", "cycling", "swimming",
         "athletics", "league", "footy", "a league", "big bash", "test cricket",
         "australia cricket team", "formula one", "f1", "cricket team", "boxing mma",
+        "commonwealth games",
     )),
     ("Culture", (
         "culture", "entertainment", "arts", "art", "film", "films", "movies", "movie", "music",
@@ -471,14 +477,29 @@ def canonical_section_hierarchical(raw: str | None) -> str | None:
 
 
 def pick_section_from_categories(categories: list[str]) -> tuple[str | None, str]:
-    """Return (section, raw category used) from a feed item's categories."""
+    """Return (section, raw category used) from a feed item's categories.
+
+    Every category is checked and the highest-priority section wins, so a
+    story tagged Health and Technology becomes Health even if Technology is
+    listed first. Generic News tags are kept only when no specific section
+    matches.
+    """
+    priority = {name: index for index, (name, _phrases) in enumerate(_SECTION_RULES)}
     found_news_raw = ""
+    best: tuple[int, str, str] | None = None
     for raw in categories:
         mapped = canonical_section_hierarchical(raw)
-        if mapped and mapped != "News":
-            return mapped, raw
-        if mapped == "News" and not found_news_raw:
-            found_news_raw = raw
+        if not mapped:
+            continue
+        if mapped == "News":
+            if not found_news_raw:
+                found_news_raw = raw
+            continue
+        rank = priority.get(mapped, len(priority))
+        if best is None or rank < best[0]:
+            best = (rank, mapped, raw)
+    if best is not None:
+        return best[1], best[2]
     if found_news_raw:
         return "News", found_news_raw
     return None, ""
@@ -509,11 +530,70 @@ def _url_first_segment(url: str | None) -> str:
     return ""
 
 
+def _url_path_parts(url: str | None) -> list[str]:
+    if not url:
+        return []
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return []
+    return [urllib.parse.unquote(s).strip().lower() for s in parts.path.split("/") if s]
+
+
+def _url_opinion_segment(url: str | None) -> str:
+    """Return the path segment that marks an opinion piece, or ""."""
+    for segment in _url_path_parts(url):
+        if segment in OPINION_PATH_SEGMENTS:
+            return segment
+    return ""
+
+
+def _url_section_hint(url: str | None) -> tuple[str | None, str]:
+    """Return (canonical section, raw path segment) read from an article URL.
+
+    News Corp style URLs put sections before a story marker, for example
+    /news/world/world-news-live/live-coverage/<id> or
+    /news/opinion/<slug>/news-story/<id>. Segments before the marker are
+    checked, the story slug is skipped, and the highest-priority section wins
+    so World beats the generic news segment and Business beats technology.
+    Other URLs use their first meaningful segment.
+    """
+    parts = _url_path_parts(url)
+    if not parts:
+        return None, ""
+    marker_index = next((i for i, segment in enumerate(parts) if segment in URL_STORY_MARKERS), None)
+    if marker_index is not None:
+        candidates = list(parts[:marker_index])
+        if len(candidates) >= 2:
+            last = candidates[-1]
+            if len(last) > 15 or last.count("-") >= 2:
+                candidates = candidates[:-1]
+    else:
+        first = _url_first_segment(url)
+        candidates = [first] if first else []
+    priority = {name: index for index, (name, _phrases) in enumerate(_SECTION_RULES)}
+    best: tuple[int, str, str] | None = None
+    for segment in candidates:
+        if not segment or segment in SKIP_SECTION_SEGMENTS or segment.isdigit() or re.fullmatch(r"\d{4}", segment):
+            continue
+        if len(segment) > 60:
+            continue
+        mapped = canonical_section(segment)
+        if not mapped:
+            continue
+        rank = priority.get(mapped, len(priority))
+        if best is None or rank < best[0]:
+            best = (rank, mapped, segment)
+    if best is None:
+        return None, ""
+    return best[1], best[2]
+
+
 def section_from_url(url: str | None, default: str = "News") -> str:
-    segment = _url_first_segment(url)
-    if not segment:
-        return default
-    return canonical_section(segment) or default
+    if _url_opinion_segment(url):
+        return "Opinion"
+    section, _raw = _url_section_hint(url)
+    return section or default
 
 
 def parse_page_section(page_html: str | None) -> str:
@@ -614,7 +694,14 @@ def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
     section = None
     section_raw = ""
     section_source = "default"
-    if feed_type == "direct":
+    opinion_segment = _url_opinion_segment(link)
+    if opinion_segment:
+        # The publisher's own URL marks this as opinion, even when the feed
+        # tags also name a topic section such as Business or Lifestyle.
+        section = "Opinion"
+        section_raw = opinion_segment[:80]
+        section_source = "url"
+    elif feed_type == "direct":
         categories = [clean_text(category.text) for category in item.findall("category")]
         categories = [category for category in categories if category]
         section, section_raw = pick_section_from_categories(categories)
@@ -622,11 +709,10 @@ def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
             section_source = "category"
 
     if not section:
-        segment = _url_first_segment(link)
-        mapped = canonical_section(segment) if segment else None
-        if mapped:
-            section = mapped
-            section_raw = segment[:80]
+        hint_section, hint_raw = _url_section_hint(link)
+        if hint_section:
+            section = hint_section
+            section_raw = hint_raw[:80]
             section_source = "url"
         else:
             section = "News"
@@ -840,9 +926,8 @@ def make_google_article(title: str, link: str, published: str, feed: dict, googl
     so the site shows the headline only. Google redirect links are rejected."""
     if not link or is_google_host(link) or not _domain_matches(link, feed.get("domain", "")):
         return None
-    segment = _url_first_segment(link)
-    mapped = canonical_section(segment) if segment else None
-    section = mapped or "News"
+    hint_section, hint_raw = _url_section_hint(link)
+    section = hint_section or "News"
     article = {
         "outlet": feed["outlet"],
         "outletName": feed["name"],
@@ -850,8 +935,8 @@ def make_google_article(title: str, link: str, published: str, feed: dict, googl
         "link": link,
         "published": published,
         "section": section,
-        "sectionRaw": (segment[:80] if mapped else ""),
-        "sectionSource": ("url" if mapped else "default"),
+        "sectionRaw": (hint_raw[:80] if hint_section else ""),
+        "sectionSource": ("url" if hint_section else "default"),
         "summary": "",
         "summarySource": "none",
         "source": "google-news",
@@ -1014,45 +1099,65 @@ def repair_article(article: dict, page_fn=None) -> tuple[bool, bool]:
     old_section = (article.get("section") or "").strip()
     raw = (article.get("sectionRaw") or "").strip()
     source = article.get("sectionSource") or ""
+    link = article.get("link") or ""
     new_section = None
     new_raw = raw
     new_source = source
+    is_page_outlet = article.get("outlet") in PAGE_SECTION_OUTLETS
+    page_raw = ""
+    if page_fn and is_page_outlet and source != "page" and raw.lower() in ("", "news"):
+        page_raw = clean_text(page_fn(link))[:80]
 
-    if raw:
-        mapped = canonical_section_hierarchical(raw)
-        if mapped:
-            new_section = mapped
-            if not new_source:
-                new_source = "url"
-
-    if not new_section and old_section:
-        mapped = canonical_section_hierarchical(old_section)
-        if mapped:
-            new_section = mapped
-            if not new_raw:
-                new_raw = old_section[:80]
-                new_source = "legacy"
-
-    if not new_section:
-        segment = _url_first_segment(article.get("link"))
-        mapped = canonical_section(segment) if segment else None
-        if mapped:
-            new_section = mapped
-            new_raw = segment[:80]
+    if page_raw:
+        new_section = canonical_section_hierarchical(page_raw) or "News"
+        new_raw = page_raw
+        new_source = "page"
+    elif source != "page":
+        opinion_segment = _url_opinion_segment(link)
+        hint_section, hint_raw = _url_section_hint(link)
+        if opinion_segment:
+            new_section = "Opinion"
+            new_raw = opinion_segment[:80]
             new_source = "url"
-
-    if (
-        page_fn
-        and article.get("outlet") in PAGE_SECTION_OUTLETS
-        and new_source != "page"
-        and raw.lower() in ("", "news")
-    ):
-        page_raw = clean_text(page_fn(article.get("link") or ""))[:80]
-        if page_raw:
-            new_section = canonical_section_hierarchical(page_raw) or "News"
-            new_raw = page_raw
-            new_source = "page"
-
+        elif source == "url":
+            if hint_section:
+                new_section = hint_section
+                new_raw = hint_raw[:80] or raw
+                new_source = "url"
+        if not new_section and raw:
+            mapped = canonical_section_hierarchical(raw)
+            if mapped:
+                new_section = mapped
+                if not new_source:
+                    new_source = "url"
+        if not new_section and old_section:
+            mapped = canonical_section_hierarchical(old_section)
+            if mapped:
+                new_section = mapped
+                if not new_raw:
+                    new_raw = old_section[:80]
+                    new_source = "legacy"
+        if source in ("", "legacy", "default") and new_section in (None, "News") and hint_section and hint_section != "News":
+            new_section = hint_section
+            new_raw = hint_raw[:80]
+            new_source = "url"
+        if not new_section and hint_section:
+            new_section = hint_section
+            new_raw = hint_raw[:80]
+            new_source = "url"
+    else:
+        if raw:
+            mapped = canonical_section_hierarchical(raw)
+            if mapped:
+                new_section = mapped
+        if not new_section and old_section:
+            new_section = canonical_section_hierarchical(old_section)
+        if not new_section:
+            hint_section, hint_raw = _url_section_hint(link)
+            if hint_section:
+                new_section = hint_section
+                new_raw = hint_raw[:80]
+                new_source = "url"
     if not new_section:
         new_section = "News"
         if not new_source:
@@ -1106,18 +1211,13 @@ def refresh_existing(article: dict, fresh: dict) -> tuple[bool, bool]:
 def dedupe_key(link: str | None) -> str | None:
     """Normalised link used to spot the same story across sources.
 
-    News Corp papers use path-based story addresses, so query strings are
-    dropped for those six domains. That lets a story saved from the Google
-    News backup match the same story when the Bing feed recovers.
+    The key is the full canonical link: publisher host, path and any
+    non-tracking query. Keeping the host means the same syndicated story path
+    on two different News Corp papers is never merged. Tracking codes are
+    removed, so a backup story matches when Bing recovers, while extra query
+    parameters (for example a live blog's page=2 update) stay separate.
     """
-    canonical = canonical_link(link)
-    if not canonical:
-        return None
-    parts = urllib.parse.urlsplit(canonical)
-    host = parts.netloc.lower().removeprefix("www.")
-    if any(host == domain or host.endswith("." + domain) for domain in NEWS_CORP_DOMAINS):
-        return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
-    return canonical
+    return canonical_link(link)
 
 
 def merge_candidates(
@@ -1262,6 +1362,7 @@ def build_health(
             "fallbackItems": fallback_items,
             "new": int(result.get("new") or 0),
             "lastNewAt": last_new_at,
+            "noNew24h": stale,
         })
 
     healthy = sum(1 for entry in entries if entry["healthy"])
@@ -1336,17 +1437,20 @@ def write_step_summary(health: dict) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
+    no_new = [str(entry.get("name", entry.get("outlet", ""))) for entry in health["outlets"] if entry.get("noNew24h")]
     lines = [
         f"## Feed health: {health['status'].upper()} ({health['healthy']}/{health['total']} outlets healthy)",
         "",
-        "| Outlet | Status | Items | New | Last new article | Issues |",
-        "| --- | --- | --- | --- | --- | --- |",
+        f"**Outlets with no new items in 24h:** {', '.join(no_new) if no_new else 'none'}",
+        "",
+        "| Outlet | Status | No new 24h | Items | New | Last new article | Issues |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for entry in health["outlets"]:
         issues = "; ".join(entry.get("issues") or []).replace("|", "/")
         lines.append(
-            f"| {entry.get('name', '')} | {entry.get('status', '')} | {entry.get('items', 0)} | "
-            f"{entry.get('new', 0)} | {entry.get('lastNewAt') or 'none'} | {issues} |"
+            f"| {entry.get('name', '')} | {entry.get('status', '')} | {'yes' if entry.get('noNew24h') else 'no'} | "
+            f"{entry.get('items', 0)} | {entry.get('new', 0)} | {entry.get('lastNewAt') or 'none'} | {issues} |"
         )
     try:
         with open(path, "a", encoding="utf-8") as handle:

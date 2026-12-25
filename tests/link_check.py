@@ -4,17 +4,19 @@
 Run from the repo root:
     python tests/link_check.py --sample 60
     python tests/link_check.py --all
+    python tests/link_check.py --all --strict
 
-News Corp papers (The Australian, Herald Sun, Daily Telegraph, Courier-Mail,
-The Advertiser, The Mercury) answer scripted requests with HTTP 401/402/403/451,
-but their article links open in a real browser. This checker reports those
-responses on the six News Corp domains as "blocked-known" and does not count
-them as failures, so there are no false alarms.
+Verdicts:
+  ok       - HTTP 200-399
+  blocked  - HTTP 401/402/403/451 on any domain. Many publishers block
+             scripted requests, so this is a warning and does not fail the
+             run unless --strict is passed.
+  broken   - HTTP 404/410 on any domain. A 404/410 is checked again after
+             5 seconds. If the story is under 2 hours old, a third try is
+             made after 30 seconds. It is marked broken only after every
+             try fails.
+  error    - network failures, timeouts, 429 and 5xx responses.
 
-Every other bad response is a real problem and fails the run:
-  broken  - 404/410 on any domain, and 401/402/403/451 on any non-News Corp
-            domain (a block is not a known, expected case there)
-  error   - network failures, timeouts, 429 and 5xx responses
 Uses only the Python standard library.
 """
 
@@ -40,14 +42,11 @@ USER_AGENT = (
 TIMEOUT = 20
 MAX_BYTES = 64_000
 RETRY_DELAY = 2.0
-KNOWN_SCRIPT_BLOCKED_DOMAINS = (
-    "theaustralian.com.au",
-    "heraldsun.com.au",
-    "dailytelegraph.com.au",
-    "couriermail.com.au",
-    "adelaidenow.com.au",
-    "themercury.com.au",
-)
+BROKEN_RETRY_DELAY = 5.0
+FRESH_STORY_RETRY_DELAY = 30.0
+FRESH_STORY_AGE_HOURS = 2.0
+BLOCKED_STATUSES = (401, 402, 403, 451)
+BROKEN_STATUSES = (404, 410)
 FAILING_STATUSES = ("broken", "error")
 
 
@@ -58,23 +57,16 @@ def host_of(url: str) -> str:
         return ""
 
 
-def is_known_script_blocked(url: str) -> bool:
-    host = host_of(url)
-    return any(host == domain or host.endswith("." + domain) for domain in KNOWN_SCRIPT_BLOCKED_DOMAINS)
-
-
 def classify_response(url: str, status: int | None, final_url: str | None = None, error: str | None = None) -> tuple[str, str]:
     """Return (verdict, note) for one link result."""
     if error or status is None:
         return "error", error or "no response"
     if 200 <= status < 400:
         return "ok", ""
-    if status in (404, 410):
+    if status in BROKEN_STATUSES:
         return "broken", f"HTTP {status}"
-    if status in (401, 402, 403, 451):
-        if is_known_script_blocked(url):
-            return "blocked-known", f"News Corp blocks scripted requests (HTTP {status}); opens in a real browser"
-        return "broken", f"HTTP {status} blocked a non-News Corp publisher"
+    if status in BLOCKED_STATUSES:
+        return "blocked", f"HTTP {status} blocked a scripted request (warning, not a broken link)"
     if status == 429:
         return "error", "rate limited (HTTP 429)"
     return "error", f"HTTP {status}"
@@ -111,10 +103,39 @@ def fetch_status(url: str, timeout: int = TIMEOUT, retries: int = 1, fetch_fn=No
     return None, "", last_error
 
 
-def check_link(article: dict, fetch_fn=None) -> dict:
+def is_fresh_story(article: dict, now_dt: datetime) -> bool:
+    """True when the article is under 2 hours old at check time."""
+    published = article.get("published")
+    if not published:
+        return False
+    try:
+        published_dt = datetime.fromisoformat(str(published).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return False
+    if published_dt.tzinfo is None:
+        published_dt = published_dt.replace(tzinfo=timezone.utc)
+    age_hours = (now_dt - published_dt.astimezone(timezone.utc)).total_seconds() / 3600.0
+    return age_hours < FRESH_STORY_AGE_HOURS
+
+
+def check_link(article: dict, fetch_fn=None, sleep_fn=time.sleep, now_fn=None) -> dict:
+    """Check one article link, with delayed retries for 404/410 responses."""
     url = article.get("link", "")
+    now_dt = now_fn() if now_fn is not None else datetime.now(timezone.utc)
     status, final_url, error = fetch_status(url, fetch_fn=fetch_fn)
     verdict, note = classify_response(url, status, final_url, error)
+    retries: list[float] = []
+    if verdict == "broken":
+        delays = [BROKEN_RETRY_DELAY]
+        if is_fresh_story(article, now_dt):
+            delays.append(FRESH_STORY_RETRY_DELAY)
+        for delay in delays:
+            sleep_fn(delay)
+            retries.append(delay)
+            status, final_url, error = fetch_status(url, fetch_fn=fetch_fn)
+            verdict, note = classify_response(url, status, final_url, error)
+            if verdict != "broken":
+                break
     return {
         "outlet": article.get("outlet"),
         "url": url,
@@ -122,7 +143,26 @@ def check_link(article: dict, fetch_fn=None) -> dict:
         "http": status,
         "final": final_url or "",
         "note": note,
+        "attempts": 1 + len(retries),
+        "retries": retries,
     }
+
+
+def check_articles(articles: list[dict], workers: int = 8, fetch_fn=None, sleep_fn=time.sleep, now_fn=None) -> list[dict]:
+    """Check a list of articles. fetch_fn and sleep_fn can be injected for tests."""
+    def _one(article: dict) -> dict:
+        return check_link(article, fetch_fn=fetch_fn, sleep_fn=sleep_fn, now_fn=now_fn)
+
+    if fetch_fn is not None:
+        return [_one(article) for article in articles]
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        return list(pool.map(check_link, articles))
+
+
+def exit_code(results: list[dict], strict: bool = False) -> int:
+    """0 when the run passes, 1 when any failure remains."""
+    _counts, failures = summarize(results, strict=strict)
+    return 1 if failures else 0
 
 
 def choose_sample(articles: list[dict], size: int) -> list[dict]:
@@ -152,12 +192,15 @@ def choose_sample(articles: list[dict], size: int) -> list[dict]:
     return picked
 
 
-def summarize(results: list[dict]) -> tuple[dict[str, int], list[dict]]:
+def summarize(results: list[dict], strict: bool = False) -> tuple[dict[str, int], list[dict]]:
     counts: dict[str, int] = {}
     for result in results:
         status = result.get("status", "error")
         counts[status] = counts.get(status, 0) + 1
-    failures = [result for result in results if result.get("status") in FAILING_STATUSES]
+    failing = set(FAILING_STATUSES)
+    if strict:
+        failing.add("blocked")
+    failures = [result for result in results if result.get("status") in failing]
     return counts, failures
 
 
@@ -166,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sample", type=int, default=60, help="check an even sample of N articles (default 60)")
     parser.add_argument("--all", action="store_true", help="check every article link")
     parser.add_argument("--workers", type=int, default=8, help="parallel requests (default 8)")
+    parser.add_argument("--strict", action="store_true", help="treat blocked (HTTP 401/402/403/451) links as failures too")
     parser.add_argument("--json", dest="json_path", help="optional path for a JSON report")
     args = parser.parse_args(argv)
 
@@ -183,24 +227,28 @@ def main(argv: list[str] | None = None) -> int:
         unique_targets.append(article)
 
     started = time.monotonic()
-    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        results = list(pool.map(check_link, unique_targets))
+    results = check_articles(unique_targets, workers=args.workers)
     elapsed = time.monotonic() - started
 
-    counts, failures = summarize(results)
+    counts, failures = summarize(results, strict=args.strict)
     outlets_checked = len({result.get("outlet") for result in results})
     print(f"Checked {len(results)} unique links across {outlets_checked} outlets in {elapsed:.1f}s")
+    blocked_note = "strict: counts as failures" if args.strict else "warning, not a failure"
     print(
-        f"  ok {counts.get('ok', 0)} | known-blocked {counts.get('blocked-known', 0)} "
-        f"(News Corp blocks scripted requests, not broken) | broken {counts.get('broken', 0)} | errors {counts.get('error', 0)}"
+        f"  ok {counts.get('ok', 0)} | blocked {counts.get('blocked', 0)} ({blocked_note}) "
+        f"| broken {counts.get('broken', 0)} | errors {counts.get('error', 0)}"
     )
-    known_domains: dict[str, int] = {}
+    blocked_hosts: dict[str, int] = {}
     for result in results:
-        if result["status"] == "blocked-known":
+        if result["status"] == "blocked":
             host = host_of(result["url"])
-            known_domains[host] = known_domains.get(host, 0) + 1
-    if known_domains:
-        print("  known-blocked hosts: " + ", ".join(f"{host} ({count})" for host, count in sorted(known_domains.items())))
+            blocked_hosts[host] = blocked_hosts.get(host, 0) + 1
+    if blocked_hosts:
+        shown_hosts = sorted(blocked_hosts.items())
+        text = ", ".join(f"{host} ({count})" for host, count in shown_hosts[:8])
+        if len(shown_hosts) > 8:
+            text += f", +{len(shown_hosts) - 8} more hosts"
+        print("  blocked hosts: " + text)
     for result in failures[:25]:
         print(f"  {result['status'].upper()} [{result['outlet']}] {result['url']} -> {result['http']} {result['note']}")
     if len(failures) > 25:
@@ -209,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json_path:
         report = {
             "checkedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "strict": args.strict,
             "checked": len(results),
             "counts": counts,
             "failures": failures,
@@ -218,10 +267,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Report written to {args.json_path}")
 
     if failures:
-        print(f"FAIL: {len(failures)} link(s) are broken or errored")
-        return 1
-    print("PASS: no broken links found (News Corp script blocks are known, not broken)")
-    return 0
+        kind = "broken, errored or blocked" if args.strict else "broken or errored"
+        print(f"FAIL: {len(failures)} link(s) failed ({kind})")
+        return exit_code(results, strict=args.strict)
+    if args.strict:
+        print("PASS: no broken, errored or blocked links found")
+    else:
+        print("PASS: no broken links found (blocked requests are warnings; use --strict to fail on them)")
+    return exit_code(results, strict=args.strict)
 
 
 if __name__ == "__main__":
