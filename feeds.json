@@ -1,0 +1,17 @@
+{
+  "checked": "2026-12-25",
+  "feeds": [
+    {"outlet": "guardian-au", "name": "Guardian Australia", "type": "direct", "domain": "theguardian.com", "url": "https://www.theguardian.com/au/rss"},
+    {"outlet": "canberra-times", "name": "The Canberra Times", "type": "direct", "domain": "canberratimes.com.au", "url": "https://www.canberratimes.com.au/rss.xml"},
+    {"outlet": "the-age", "name": "The Age", "type": "direct", "domain": "theage.com.au", "url": "https://www.theage.com.au/rss/feed.xml"},
+    {"outlet": "smh", "name": "The Sydney Morning Herald", "type": "direct", "domain": "smh.com.au", "url": "https://www.smh.com.au/rss/feed.xml"},
+    {"outlet": "afr", "name": "Australian Financial Review", "type": "direct", "domain": "afr.com", "url": "https://www.afr.com/rss/feed.xml"},
+    {"outlet": "the-west-australian", "name": "The West Australian", "type": "direct", "domain": "thewest.com.au", "url": "https://thewest.com.au/rss"},
+    {"outlet": "the-australian", "name": "The Australian", "type": "bing", "domain": "theaustralian.com.au", "url": "https://www.bing.com/news/search?q=site%3Atheaustralian.com.au&format=rss&count=50"},
+    {"outlet": "herald-sun", "name": "Herald Sun", "type": "bing", "domain": "heraldsun.com.au", "url": "https://www.bing.com/news/search?q=site%3Aheraldsun.com.au&format=rss&count=50"},
+    {"outlet": "daily-telegraph", "name": "The Daily Telegraph", "type": "bing", "domain": "dailytelegraph.com.au", "url": "https://www.bing.com/news/search?q=site%3Adailytelegraph.com.au&format=rss&count=50"},
+    {"outlet": "courier-mail", "name": "The Courier-Mail", "type": "bing", "domain": "couriermail.com.au", "url": "https://www.bing.com/news/search?q=site%3Acouriermail.com.au&format=rss&count=50"},
+    {"outlet": "advertiser", "name": "The Advertiser", "type": "bing", "domain": "adelaidenow.com.au", "url": "https://www.bing.com/news/search?q=site%3Aadelaidenow.com.au&format=rss&count=50"},
+    {"outlet": "mercury", "name": "The Mercury", "type": "bing", "domain": "themercury.com.au", "url": "https://www.bing.com/news/search?q=site%3Athemercury.com.au&format=rss&count=50"}
+  ]
+}
