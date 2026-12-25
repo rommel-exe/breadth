@@ -12,6 +12,7 @@ import email.utils
 import fnmatch
 import html as html_lib
 import importlib.util
+import inspect
 import io
 import json
 import os
@@ -133,10 +134,10 @@ APP_PROBE_SCRIPT = r"""
 const fs = require('fs'), vm = require('vm');
 let src = fs.readFileSync('docs/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '\n');
 const els = {};
-function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', addEventListener() {}, style: {} }); }
+function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, style: {} }); }
 const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;globalThis.__api = { formatTime, renderHealth, renderStats, healthSummary, cappedStories, state, statusRank, escapeHtml, safeHttpsUrl, filteredArticles, renderFeed, outletReason };', ctx);
+vm.runInContext(src + '\n;globalThis.__api = { formatTime, renderHealth, renderStats, healthSummary, cappedStories, state, statusRank, escapeHtml, safeHttpsUrl, filteredArticles, renderFeed, outletReason, WORST_CASE_STORY_LIMIT };', ctx);
 const api = ctx.__api;
 const mk = (name, status, issues, extra) => ({ outlet: name.toLowerCase(), name, status, healthy: status === 'ok', issues: issues || [], ...(extra || {}) });
 const out = {};
@@ -263,6 +264,30 @@ out.fairnessReal = {
   minCovered: Object.keys(realTotals).every((outlet) => (realCounts[outlet] || 0) >= Math.min(15, realTotals[outlet])),
   counts: realCounts,
 };
+api.state.outlet = 'all'; api.state.label = 'all'; api.state.query = ''; api.state.visible = 60;
+api.state.articles = realArticles;
+api.renderFeed();
+const showFirst = {
+  cards: (els.feed.innerHTML.match(/<article class="/g) || []).length,
+  left: Number((els.feed.innerHTML.match(/Show more articles \((\d+) left\)/) || [])[1] || 0),
+};
+let showClicks = 0;
+while (els.feed.innerHTML.includes('id="loadMore"') && showClicks < 60) {
+  els.loadMore._listeners.click();
+  showClicks += 1;
+}
+const showLastHtml = els.feed.innerHTML;
+out.allStories = {
+  total: realArticles.length,
+  firstCards: showFirst.cards,
+  firstLeft: showFirst.left,
+  clicks: showClicks,
+  finalCards: (showLastHtml.match(/<article class="/g) || []).length,
+  loadMoreGone: !showLastHtml.includes('id="loadMore"'),
+  visible: api.state.visible,
+  expectedClicks: Math.max(0, Math.ceil((realArticles.length - 60) / 60)),
+  limit: api.WORST_CASE_STORY_LIMIT,
+};
 console.log(JSON.stringify(out));
 """
 
@@ -334,6 +359,91 @@ def load_module(name: str, path: Path):
 
 def load_collector():
     return load_module("collector", ROOT / "collector" / "collect.py")
+
+
+def workflow_run_blocks(text: str) -> list[str]:
+    """Return every shell block from a workflow's run: keys, for bash -n."""
+    lines = text.splitlines()
+    blocks: list[str] = []
+    index = 0
+    while index < len(lines):
+        match = re.match(r"^(\s*)(?:-\s+)?run:\s*(.*)$", lines[index])
+        if not match:
+            index += 1
+            continue
+        key_indent = len(match.group(1))
+        value = match.group(2).strip()
+        if value in ("|", "|-", ">", ">-"):
+            block_lines: list[str] = []
+            index += 1
+            while index < len(lines):
+                line = lines[index]
+                if not line.strip():
+                    block_lines.append("")
+                    index += 1
+                    continue
+                indent = len(line) - len(line.lstrip(" "))
+                if indent <= key_indent:
+                    break
+                block_lines.append(line)
+                index += 1
+            nonempty = [line for line in block_lines if line.strip()]
+            if nonempty:
+                dedent = min(len(line) - len(line.lstrip(" ")) for line in nonempty)
+                blocks.append("\n".join(line[dedent:] if line.strip() else "" for line in block_lines))
+            continue
+        if value:
+            blocks.append(value)
+        index += 1
+    return blocks
+
+
+def workflow_yaml_lint(name: str, text: str) -> list[str]:
+    """Small stdlib lint for workflow structure, indentation and action pins."""
+    errors: list[str] = []
+    if "\t" in text:
+        errors.append(f"{name}: tab character")
+    for number, line in enumerate(text.splitlines(), 1):
+        stripped = line.lstrip(" ")
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(stripped)
+        if indent % 2:
+            errors.append(f"{name}: odd indentation on line {number}")
+        if line.rstrip() != line:
+            errors.append(f"{name}: trailing whitespace on line {number}")
+    top_keys = re.findall(r"^([A-Za-z_][A-Za-z0-9_-]*):", text, re.M)
+    for required in ("name", "on", "permissions", "jobs"):
+        if top_keys.count(required) != 1:
+            errors.append(f"{name}: expected one top-level {required}")
+    if len(top_keys) != len(set(top_keys)):
+        errors.append(f"{name}: duplicate top-level key")
+    jobs_match = re.search(r"^jobs:\s*$", text, re.M)
+    if not jobs_match:
+        errors.append(f"{name}: missing jobs")
+        return errors
+    jobs_text = text[jobs_match.end():]
+    jobs = list(re.finditer(r"^  ([A-Za-z_][A-Za-z0-9_-]*):\s*$", jobs_text, re.M))
+    if not jobs:
+        errors.append(f"{name}: no jobs found")
+    for index, job_match in enumerate(jobs):
+        job_name = job_match.group(1)
+        start = job_match.end()
+        end = jobs[index + 1].start() if index + 1 < len(jobs) else len(jobs_text)
+        block = jobs_text[start:end]
+        for required in ("runs-on:", "timeout-minutes:", "permissions:", "steps:"):
+            if required not in block:
+                errors.append(f"{name}: job {job_name} missing {required}")
+        parts = re.split(r"(?m)^      - name: .+$", block)[1:]
+        if not parts:
+            errors.append(f"{name}: job {job_name} has no named steps")
+        for step_index, part in enumerate(parts, 1):
+            if not re.search(r"^        (?:uses|run):", part, re.M):
+                errors.append(f"{name}: job {job_name} step {step_index} has no uses or run")
+    for uses in re.findall(r"^\s*uses:\s*(\S+)\s*$", text, re.M):
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@v\d+", uses):
+            errors.append(f"{name}: action not pinned to a major version: {uses}")
+    return errors
 
 
 def main() -> int:
@@ -2632,9 +2742,11 @@ def main() -> int:
 
     # 41. Feed cap fairness: newest 15 per outlet before the global 480 trim.
     check(
-        "feed keeps load more in steps of 60 under the 480 cap and 15 per-outlet minimum",
+        "site uses load more in steps of 60 and keeps the fair 480 trim only for the worst case",
         "FEED_CAP = 480" in app_js and "MIN_PER_OUTLET = 15" in app_js
-        and "visible: 60" in app_js and "state.visible += 60" in app_js and "cappedStories(filteredArticles())" in app_js,
+        and "visible: 60" in app_js and "state.visible += 60" in app_js
+        and "WORST_CASE_STORY_LIMIT = 5000" in app_js
+        and "matches.length > WORST_CASE_STORY_LIMIT ? cappedStories(matches) : matches" in app_js,
     )
     if probe is not None and "_error" not in probe:
         fair = probe.get("fairness", {})
@@ -2839,6 +2951,376 @@ def main() -> int:
         "write_step_summary(summary)" in (ROOT / "tests" / "link_check.py").read_text(encoding="utf-8"),
     )
 
+    # 48. Round 6: forced fallback, merged sources, dedupe and cache.
+    collector_src = (ROOT / "collector" / "collect.py").read_text(encoding="utf-8")
+    need_start = collector_src.index("need_fallback =")
+    need_end = collector_src.index("fallback_articles: list[dict] = []", need_start)
+    check(
+        "every News Corp feed with a backup merges both sources on every run",
+        len(bing_feeds) == 6 and all(f.get("fallbackUrl") for f in bing_feeds)
+        and 'need_fallback = bool(feed.get("fallbackUrl"))' in collector_src[need_start:need_end]
+        and "FALLBACK_MIN_ITEMS" not in collector_src[need_start:need_end],
+        collector_src[need_start:need_end],
+    )
+    check(
+        "collector CLI exposes --force-fallback",
+        'if "--force-fallback" in args:\n        return force_fallback_cli()' in collector_src,
+    )
+    r6_cutoff = fixture_now - timedelta(days=14)
+    r6_primary = {
+        "outlet": "herald-sun", "outletName": "Herald Sun", "title": "Bing lead story",
+        "link": "https://www.heraldsun.com.au/news/lead-story/news-story/abc?id=7&utm_source=bing",
+        "published": "2026-12-25T01:00:00Z", "section": "News",
+        "summary": "Bing summary sentence.", "summarySource": "feed", "source": "bing",
+    }
+    r6_duplicate = {
+        "outlet": "herald-sun", "outletName": "Herald Sun", "title": "Google duplicate story",
+        "link": "https://www.heraldsun.com.au/news/lead-story/news-story/abc?oc=5&utm_medium=google&id=7",
+        "published": "2026-12-25T01:00:00Z", "section": "News",
+        "summary": "", "summarySource": "none", "source": "google-news", "googleId": "CBMiDUP",
+    }
+    r6_second = {
+        "outlet": "herald-sun", "outletName": "Herald Sun", "title": "Google second story",
+        "link": "https://www.heraldsun.com.au/news/second-story/news-story/def?oc=5",
+        "published": "2026-12-25T00:30:00Z", "section": "News",
+        "summary": "", "summarySource": "none", "source": "google-news", "googleId": "CBMiNEW",
+    }
+    r6_by_link: dict[str, dict] = {}
+    r6_seen: set[str] = set()
+    r6_added = c.merge_candidates(
+        [], [r6_primary], [r6_duplicate, r6_second], "herald-sun", r6_cutoff,
+        "2026-12-25T03:10:00Z", r6_by_link, r6_seen, page_fn=None, page_section_outlets=set(),
+    )
+    check(
+        "Bing and Google duplicates dedupe by host, path and non-tracking query",
+        len(r6_added) == 2
+        and [article["title"] for article in r6_added] == ["Bing lead story", "Google second story"]
+        and r6_added[0]["summary"] == "Bing summary sentence." and r6_added[0]["summarySource"] == "feed"
+        and r6_added[0].get("googleId") == "CBMiDUP"
+        and c.dedupe_key(c.google_cache_from_articles(r6_added).get("CBMiDUP")) == c.dedupe_key(r6_primary["link"])
+        and c.dedupe_key(r6_primary["link"]) == c.dedupe_key(r6_duplicate["link"])
+        and c.dedupe_key("https://www.heraldsun.com.au/news/lead-story/news-story/abc?id=8") != c.dedupe_key(r6_primary["link"])
+        and c.dedupe_key("https://www.theaustralian.com.au/news/lead-story/news-story/abc?id=7") != c.dedupe_key(r6_primary["link"])
+        and c.dedupe_key("https://www.heraldsun.com.au/news/other-story/news-story/abc?id=7") != c.dedupe_key(r6_primary["link"]),
+        str([article["title"] for article in r6_added]),
+    )
+    r6_saved = [{
+        "outlet": "herald-sun", "googleId": "CBMiTEST0",
+        "link": "https://www.heraldsun.com.au/sport/cricket/story-0/news-story/hash0",
+    }]
+    r6_seed_cache = c.google_cache_from_articles(r6_saved)
+    r6_decode_calls: list[str] = []
+
+    def r6_forbidden_decode(link, timeout):
+        r6_decode_calls.append(link)
+        return None
+
+    r6_cached_articles, r6_cached_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, limit=1, sleep_fn=lambda seconds: None,
+        fetch_fn=lambda url: google_rss(google_links[:1]), decode_fn=r6_forbidden_decode,
+        time_fn=lambda: 0.0, cache=r6_seed_cache,
+    )
+    check(
+        "steady-state merge reuses saved Google decode cache with no decode calls",
+        r6_cached_meta.get("resolved") == 1 and r6_cached_meta.get("attempted") == 0
+        and r6_cached_meta.get("cached") == 1 and not r6_decode_calls
+        and len(r6_cached_articles) == 1 and r6_cached_articles[0]["googleId"] == "CBMiTEST0"
+        and r6_cached_articles[0]["link"] == r6_saved[0]["link"],
+        f"{r6_cached_meta} calls={r6_decode_calls}",
+    )
+    r6_ff_feeds = [
+        {
+            "outlet": "herald-sun", "name": "Herald Sun", "domain": "heraldsun.com.au", "type": "bing",
+            "fallbackUrl": "https://news.google.com/rss/search?q=site%3Aheraldsun.com.au",
+            "url": "https://www.bing.com/news/search?q=site%3Aheraldsun.com.au&format=RSS",
+        },
+        {
+            "outlet": "the-age", "name": "The Age", "domain": "theage.com.au", "type": "direct",
+            "url": "https://www.theage.com.au/rss/feed.xml",
+        },
+        {
+            "outlet": "courier-mail", "name": "The Courier-Mail", "domain": "couriermail.com.au", "type": "bing",
+            "fallbackUrl": "https://news.google.com/rss/search?q=site%3Acouriermail.com.au",
+            "url": "https://www.bing.com/news/search?q=site%3Acouriermail.com.au&format=RSS",
+        },
+    ]
+    r6_existing_seed = [{
+        "outlet": "herald-sun", "googleId": "CBMiFF1",
+        "link": "https://www.heraldsun.com.au/news/seed-story/news-story/seed",
+    }]
+    r6_fallback_calls: list[tuple] = []
+
+    def r6_fake_fallback(feed, cutoff, cache):
+        r6_fallback_calls.append((feed["outlet"], dict(cache), cutoff))
+        if feed["outlet"] == "herald-sun":
+            return (
+                [{"outlet": "herald-sun", "link": "https://www.heraldsun.com.au/news/one/news-story/one", "googleId": "CBMiFF2"}],
+                {"resolved": 1, "attempted": 1, "cached": 0, "items": 20, "error": None},
+            )
+        return (
+            [{"outlet": "courier-mail", "link": "https://www.couriermail.com.au/news/two/news-story/two", "googleId": "CBMiFF3"}],
+            {"resolved": 1, "attempted": 0, "cached": 1, "items": 20, "error": None},
+        )
+
+    r6_ticks = iter([0.0, 2.5, 10.0, 11.25])
+    r6_ff_out = io.StringIO()
+    with contextlib.redirect_stdout(r6_ff_out):
+        r6_ff_rc = c.force_fallback_cli(
+            feeds=r6_ff_feeds, existing_articles=r6_existing_seed,
+            fallback_fn=r6_fake_fallback, clock=lambda: next(r6_ticks),
+        )
+    r6_ff_text = r6_ff_out.getvalue()
+    r6_force_source = inspect.getsource(c.force_fallback_rows) + inspect.getsource(c.force_fallback_cli)
+    check(
+        "force fallback runs every backup feed, reports counts and time, and saves nothing",
+        r6_ff_rc == 0 and len(r6_fallback_calls) == 2
+        and [call[0] for call in r6_fallback_calls] == ["herald-sun", "courier-mail"]
+        and r6_fallback_calls[0][1].get("CBMiFF1") == "https://www.heraldsun.com.au/news/seed-story/news-story/seed"
+        and "Force fallback Herald Sun: resolved=1 attempted=1 cached=0 items=20 time=2.50s google_links=0 error=None" in r6_ff_text
+        and "Force fallback The Courier-Mail: resolved=1 attempted=0 cached=1 items=20 time=1.25s google_links=0 error=None" in r6_ff_text
+        and "Force fallback total: 2 papers, resolved=2, attempted=1, cached=1, time=3.75s" in r6_ff_text
+        and "saving nothing" in r6_ff_text and "The Age" not in r6_ff_text
+        and not any(token in r6_force_source for token in ("write_articles_output", "write_health", "write_step_summary")),
+        r6_ff_text,
+    )
+    r6_fail_out = io.StringIO()
+    with contextlib.redirect_stdout(r6_fail_out):
+        r6_fail_rc = c.force_fallback_cli(
+            feeds=r6_ff_feeds[:1], existing_articles=[],
+            fallback_fn=lambda feed, cutoff, cache: ([], {"resolved": 0, "attempted": 3, "cached": 0, "items": 5, "error": "Backup links could not be decoded"}),
+            clock=lambda: 0.0,
+        )
+    check(
+        "force fallback exits non-zero when a paper resolves nothing",
+        r6_fail_rc == 1 and "resolved=0" in r6_fail_out.getvalue()
+        and "error=Backup links could not be decoded" in r6_fail_out.getvalue(),
+        r6_fail_out.getvalue(),
+    )
+    r6_google_out = io.StringIO()
+    with contextlib.redirect_stdout(r6_google_out):
+        r6_google_rc = c.force_fallback_cli(
+            feeds=r6_ff_feeds[:1], existing_articles=[],
+            fallback_fn=lambda feed, cutoff, cache: ([{"outlet": "herald-sun", "link": "https://news.google.com/rss/articles/CBMiBAD"}], {"resolved": 1, "attempted": 1, "cached": 0, "items": 1, "error": None}),
+            clock=lambda: 0.0,
+        )
+    check(
+        "force fallback exits non-zero if a Google redirect link is returned",
+        r6_google_rc == 1 and "google_links=1" in r6_google_out.getvalue(),
+        r6_google_out.getvalue(),
+    )
+    r6_health_feeds = [{"outlet": "o1", "name": "O1", "type": "bing", "fallbackUrl": "https://news.google.com/rss/search"}]
+    r6_recent = [{"outlet": "o1", "firstSeen": "2026-12-25T02:30:00Z"}]
+    r6_merged_result = [{
+        "outlet": "o1", "name": "O1", "primaryItems": 14, "primaryError": None,
+        "usableItems": 34, "fallbackUsed": True, "fallbackItems": 20, "fallbackError": None, "new": 5,
+    }]
+    r6_backup_fail_result = [{
+        "outlet": "o1", "name": "O1", "primaryItems": 14, "primaryError": None,
+        "usableItems": 14, "fallbackUsed": True, "fallbackItems": 0,
+        "fallbackError": "Backup links could not be decoded", "new": 5,
+    }]
+    r6_merged_health = c.build_health(r6_recent, r6_merged_result, r6_health_feeds, boundary_now, "x")
+    r6_backup_fail_health = c.build_health(r6_recent, r6_backup_fail_result, r6_health_feeds, boundary_now, "x")
+    check(
+        "merged outlet with Bing plus Google items stays ok with no issues",
+        r6_merged_health["outlets"][0]["status"] == "ok" and r6_merged_health["outlets"][0]["healthy"] is True
+        and r6_merged_health["outlets"][0]["issues"] == [] and r6_merged_health["status"] == "ok",
+        str(r6_merged_health["outlets"][0]),
+    )
+    check(
+        "merged outlet is degraded when the backup source fails on a run",
+        r6_backup_fail_health["outlets"][0]["status"] == "degraded" and r6_backup_fail_health["status"] == "warn"
+        and any("Backup source failed" in issue for issue in r6_backup_fail_health["outlets"][0]["issues"]),
+        str(r6_backup_fail_health["outlets"][0]),
+    )
+
+    # 49. Round 6: site shows every saved story and explains JavaScript being off.
+    if probe is not None and "_error" not in probe:
+        all_stories = probe.get("allStories", {})
+        check(
+            "site shows every saved story and load more reaches the last story",
+            all_stories.get("total") == len(articles)
+            and all_stories.get("firstCards") == min(60, len(articles))
+            and all_stories.get("finalCards") == len(articles)
+            and all_stories.get("clicks") == all_stories.get("expectedClicks")
+            and all_stories.get("loadMoreGone") is True
+            and all_stories.get("limit") == 5000
+            and all_stories.get("visible", 0) >= len(articles),
+            str(all_stories),
+        )
+    r6_index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    r6_styles = (ROOT / "docs" / "styles.css").read_text(encoding="utf-8")
+    check(
+        "site shows a clear JavaScript-required message when scripts are off",
+        "<noscript>" in r6_index and "</noscript>" in r6_index
+        and "Breadth needs JavaScript to load the headlines" in r6_index
+        and "noscript-note" in r6_index and ".noscript-note" in r6_styles,
+    )
+
+    # 50. Round 6: workflow permissions, action pins, shell syntax,
+    # token safety and YAML lint.
+    r6_workflow_names = ("collect.yml", "tests.yml", "link-check.yml")
+    r6_workflows = {
+        name: (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+        for name in r6_workflow_names
+    }
+    r6_collect_wf = r6_workflows["collect.yml"]
+    r6_tests_wf = r6_workflows["tests.yml"]
+    r6_link_wf = r6_workflows["link-check.yml"]
+
+    def r6_job_block(text: str, job_name: str) -> str:
+        match = re.search(rf"^  {re.escape(job_name)}:\s*$", text, re.M)
+        if not match:
+            return ""
+        rest = text[match.end():]
+        next_job = re.search(r"^  [A-Za-z_][A-Za-z0-9_-]*:\s*$", rest, re.M)
+        return rest[:next_job.start()] if next_job else rest
+
+    def r6_top_permissions(text: str) -> str:
+        match = re.search(r"^permissions:\s*\n((?:[ \t]+.*\n)+)", text, re.M)
+        return match.group(1) if match else ""
+
+    r6_collect_job = r6_job_block(r6_collect_wf, "collect")
+    r6_tests_job = r6_job_block(r6_tests_wf, "adversarial-checks")
+    r6_link_job = r6_job_block(r6_link_wf, "link-check")
+    check(
+        "workflow permissions are read-only at top level and write only on the collect job",
+        "contents: read" in r6_top_permissions(r6_collect_wf) and "contents: write" not in r6_top_permissions(r6_collect_wf)
+        and "contents: read" in r6_top_permissions(r6_tests_wf) and "contents: write" not in r6_top_permissions(r6_tests_wf)
+        and "contents: read" in r6_top_permissions(r6_link_wf) and "contents: write" not in r6_top_permissions(r6_link_wf)
+        and "contents: write" in r6_collect_job and "contents: read" not in r6_collect_job
+        and "contents: read" in r6_tests_job and "contents: write" not in r6_tests_job
+        and "contents: read" in r6_link_job and "contents: write" not in r6_link_job
+        and sum(text.count("contents: write") for text in r6_workflows.values()) == 1,
+        f"{r6_top_permissions(r6_collect_wf)!r} | {r6_collect_job[:100]!r}",
+    )
+    r6_uses = [
+        uses
+        for text in r6_workflows.values()
+        for uses in re.findall(r"^\s*uses:\s*(\S+)\s*$", text, re.M)
+    ]
+    check(
+        "every workflow action is pinned to a major version",
+        len(r6_uses) == 6
+        and all(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@v\d+", uses) for uses in r6_uses)
+        and set(r6_uses) == {"actions/checkout@v4", "actions/setup-python@v5"},
+        str(r6_uses),
+    )
+    r6_run_blocks: list[tuple] = []
+    for wf_name, text in r6_workflows.items():
+        for block_index, block in enumerate(workflow_run_blocks(text), 1):
+            proc = subprocess.run(["bash", "-n"], input=block + "\n", text=True, capture_output=True, timeout=10)
+            r6_run_blocks.append((wf_name, block_index, proc.returncode, (proc.stderr or "").strip()))
+    check(
+        "every workflow run block passes bash -n",
+        len(r6_run_blocks) >= 7 and all(rc == 0 for _, _, rc, _ in r6_run_blocks),
+        str([item for item in r6_run_blocks if item[2] != 0]),
+    )
+    r6_all_wf_text = "\n".join(r6_workflows.values())
+    r6_echo_sensitive = re.findall(
+        r"(?im)^\s*(?:echo|printf|cat)\b[^\n]*(?:token|secret|password|credential|api[_-]?key)",
+        r6_all_wf_text,
+    )
+    check(
+        "workflows never reference, print or echo the GitHub token",
+        "GITHUB_TOKEN" not in r6_all_wf_text and "secrets." not in r6_all_wf_text
+        and "set -x" not in r6_all_wf_text and not r6_echo_sensitive,
+        str(r6_echo_sensitive),
+    )
+    r6_yaml_errors = {name: workflow_yaml_lint(name, text) for name, text in r6_workflows.items()}
+    check(
+        "workflow YAML passes structural lint",
+        all(not errors for errors in r6_yaml_errors.values()),
+        str(r6_yaml_errors),
+    )
+
+    # 51. Round 6: crash after some articles parse leaves both saved files untouched.
+    crash_script = r'''
+import importlib.util
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+root = Path(sys.argv[1])
+work = Path(sys.argv[2])
+spec = importlib.util.spec_from_file_location("collector_crash", root / "collector" / "collect.py")
+c = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(c)
+c.DATA_PATH = work / "docs" / "data" / "articles.json"
+c.HEALTH_PATH = work / "docs" / "data" / "health.json"
+c.FEEDS_PATH = work / "feeds.json"
+c.collect_google_fallback = lambda feed, cutoff, cache=None: ([], {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": None})
+c.fetch_page_section = lambda url: ""
+c.time.sleep = lambda seconds: None
+
+def fake_fetch(url):
+    slug = "one" if "one" in url else "two"
+    pub = (datetime.now(timezone.utc) - timedelta(hours=1)).strftime("%a, %d %b %Y %H:%M:%S GMT")
+    items = "".join(
+        f"<item><title>{slug.title()} story {i}</title>"
+        f"<link>https://example.com/{slug}/story-{i}</link>"
+        f"<pubDate>{pub}</pubDate>"
+        f"<description>Summary sentence {i} for {slug}.</description></item>"
+        for i in range(2)
+    )
+    return f'<rss version="2.0"><channel>{items}</channel></rss>'.encode("utf-8")
+
+c.fetch = fake_fetch
+real_merge = c.merge_candidates
+merge_calls = []
+
+def crash_merge(*args, **kwargs):
+    merge_calls.append(1)
+    if len(merge_calls) == 2:
+        sys.stdout.flush()
+        raise RuntimeError("injected crash after some articles parsed")
+    return real_merge(*args, **kwargs)
+
+c.merge_candidates = crash_merge
+sys.argv = ["collector/collect.py"]
+main_fn = getattr(c, "main")
+try:
+    rc = main_fn()
+except RuntimeError as exc:
+    print("INJECTED_CRASH: " + str(exc), file=sys.stderr)
+    raise
+raise SystemExit(rc)
+'''
+    with tempfile.TemporaryDirectory() as crash_dir:
+        crash_work = Path(crash_dir)
+        crash_data_dir = crash_work / "docs" / "data"
+        crash_data_dir.mkdir(parents=True)
+        crash_old_articles = b'{"articles": [], "sentinel": "old-articles"}\n'
+        crash_old_health = b'{"status": "ok", "sentinel": "old-health"}\n'
+        (crash_data_dir / "articles.json").write_bytes(crash_old_articles)
+        (crash_data_dir / "health.json").write_bytes(crash_old_health)
+        (crash_work / "feeds.json").write_text(
+            json.dumps({"feeds": [
+                {"outlet": "outlet-one", "name": "Outlet One", "type": "direct", "url": "https://example.com/one.xml", "domain": "example.com"},
+                {"outlet": "outlet-two", "name": "Outlet Two", "type": "direct", "url": "https://example.com/two.xml", "domain": "example.com"},
+            ]}),
+            encoding="utf-8",
+        )
+        crash_proc = subprocess.run(
+            [sys.executable, "-c", crash_script, str(ROOT), str(crash_work)],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=30,
+        )
+        crash_tmp = sorted(path.name for path in crash_data_dir.iterdir() if path.name.endswith(".tmp"))
+        check(
+            "injected crash after some articles parse exits non-zero",
+            crash_proc.returncode != 0 and "injected crash after some articles parsed" in crash_proc.stderr
+            and "INJECTED_CRASH" in crash_proc.stderr,
+            crash_proc.stderr[-500:],
+        )
+        check(
+            "crash leaves articles.json and health.json untouched with no temp files",
+            (crash_data_dir / "articles.json").read_bytes() == crash_old_articles
+            and (crash_data_dir / "health.json").read_bytes() == crash_old_health
+            and not crash_tmp
+            and "Outlet One: 2 items, 2 new" in crash_proc.stdout,
+            f"stdout={crash_proc.stdout[-500:]!r} tmp={crash_tmp}",
+        )
+
     # 47. README covers round 5 rules and commands.
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     check(
@@ -2855,6 +3337,19 @@ def main() -> int:
         and "480" in readme_text and "15" in readme_text
         and "retry" in readme_text.lower() and "concurrency" in readme_text.lower()
         and "unchecked" in readme_text and "step summary" in readme_text.lower(),
+    )
+
+    check(
+        "README explains round 6 merged sources, force fallback, all stories, JavaScript message, hardened workflows and screenshots",
+        "--force-fallback" in readme_text
+        and "merge" in readme_text.lower() and "Google News" in readme_text and "Bing" in readme_text
+        and "every saved story" in readme_text.lower()
+        and "JavaScript" in readme_text
+        and "stage1-r6" in readme_text
+        and "permissions" in readme_text.lower() and "bash -n" in readme_text
+        and "major version" in readme_text.lower()
+        and "320" in readme_text and "844" in readme_text and "390" in readme_text,
+        readme_text[-400:],
     )
 
     check(

@@ -24,6 +24,8 @@ jobs:
   adversarial-checks:
     name: Offline adversarial checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 15
     env:
       # The JS checks cover time-zone labels and site rendering. A missing node

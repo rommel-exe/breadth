@@ -1144,6 +1144,80 @@ def collect_google_fallback(
     return articles, meta
 
 
+def force_fallback_rows(
+    feeds: list[dict],
+    existing_articles: list[dict] | None = None,
+    now_dt: datetime | None = None,
+    fallback_fn=None,
+    time_fn=time.monotonic,
+) -> tuple[list[dict], dict]:
+    """Run the Google backup for every feed that has one, without saving data."""
+    now_dt = now_dt or datetime.now(timezone.utc)
+    cutoff = now_dt - timedelta(days=MAX_AGE_DAYS)
+    cache = google_cache_from_articles(existing_articles or [])
+    runner = fallback_fn or (lambda feed, cutoff, cache: collect_google_fallback(feed, cutoff, cache=cache))
+    rows: list[dict] = []
+    for feed in feeds or []:
+        if not feed.get("fallbackUrl"):
+            continue
+        started = time_fn()
+        try:
+            articles, meta = runner(feed, cutoff, cache)
+        except Exception as exc:  # noqa: BLE001 - report the failure for this paper and keep going
+            articles = []
+            meta = {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": f"{type(exc).__name__}: {exc}"}
+        elapsed = max(0.0, time_fn() - started)
+        rows.append({
+            "outlet": feed.get("outlet"),
+            "name": feed.get("name") or feed.get("outlet") or "unknown",
+            "resolved": int(meta.get("resolved") or 0),
+            "attempted": int(meta.get("attempted") or 0),
+            "cached": int(meta.get("cached") or 0),
+            "items": int(meta.get("items") or 0),
+            "time": elapsed,
+            "error": meta.get("error"),
+            "googleLinks": sum(1 for article in articles if is_google_host(article.get("link"))),
+        })
+    return rows, cache
+
+
+def force_fallback_cli(
+    feeds: list[dict] | None = None,
+    existing_articles: list[dict] | None = None,
+    fallback_fn=None,
+    clock=time.monotonic,
+) -> int:
+    """CLI mode: prove the Google backup works and save nothing."""
+    if feeds is None:
+        feeds = json.loads(FEEDS_PATH.read_text(encoding="utf-8")).get("feeds", [])
+    if existing_articles is None:
+        existing_articles = load_existing().get("articles", [])
+    rows, _cache = force_fallback_rows(
+        feeds, existing_articles, fallback_fn=fallback_fn, time_fn=clock,
+    )
+    print("Force fallback: saving nothing.")
+    for row in rows:
+        print(
+            f"Force fallback {row['name']}: resolved={row['resolved']} attempted={row['attempted']} "
+            f"cached={row['cached']} items={row['items']} time={row['time']:.2f}s "
+            f"google_links={row['googleLinks']} error={row['error']}"
+        )
+    total_time = sum(row["time"] for row in rows)
+    print(
+        f"Force fallback total: {len(rows)} papers, resolved={sum(row['resolved'] for row in rows)}, "
+        f"attempted={sum(row['attempted'] for row in rows)}, cached={sum(row['cached'] for row in rows)}, "
+        f"time={total_time:.2f}s"
+    )
+    if not rows:
+        print("No feeds with a fallback URL configured.")
+        return 1
+    all_ok = all(
+        row["resolved"] > 0 and row["googleLinks"] == 0 and not row["error"]
+        for row in rows
+    )
+    return 0 if all_ok else 1
+
+
 # ---------------------------------------------------------------------------
 # Repair and merge
 # ---------------------------------------------------------------------------
@@ -1329,6 +1403,10 @@ def merge_candidates(
             continue
         existing_article = by_link.get(link_key)
         if existing_article is not None:
+            # Keep the Google id on the saved story even when Bing found it
+            # first. The next run can then reuse the decoded link from cache.
+            if not existing_article.get("googleId") and article.get("googleId"):
+                existing_article["googleId"] = article["googleId"]
             refresh_existing(existing_article, article)
             continue
         if not is_recent(article.get("published"), cutoff):
@@ -1400,18 +1478,24 @@ def build_health(
         elif primary_items > 0 and usable == 0:
             primary_problem = True
             issues.append("Main feed items were not usable")
-        elif fallback_used:
+        elif fallback_used and primary_items < FALLBACK_MIN_ITEMS:
+            # A working main feed is not degraded just because the backup also
+            # ran. The backup is a second source on every run for these feeds.
             primary_problem = True
             issues.append(f"Main feed returned only {primary_items} items")
+        if fallback_used and fallback_items == 0:
+            # A merged feed with no backup items is running on one source only.
+            primary_problem = True
 
         if fallback_used:
             if fallback_items > 0:
                 if primary_problem and issues:
                     issues[-1] = f"{issues[-1]}; backup source supplied {fallback_items} items"
-            elif fallback_error:
-                issues.append(f"Backup source failed: {fallback_error}")
-            else:
-                issues.append("Backup source returned 0 items")
+            elif primary_problem:
+                if fallback_error:
+                    issues.append(f"Backup source failed: {fallback_error}")
+                else:
+                    issues.append("Backup source returned 0 items")
 
         stale = False
         if last_new_dt is None:
@@ -1794,6 +1878,8 @@ def main(argv: list[str] | None = None) -> int:
     args = set(sys.argv[1:] if argv is None else argv)
     if "--check-health" in args:
         return check_health_cli()
+    if "--force-fallback" in args:
+        return force_fallback_cli()
     if "--validate-data" in args:
         feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
         articles = load_existing().get("articles", [])
@@ -1878,9 +1964,9 @@ def main(argv: list[str] | None = None) -> int:
                 primary_articles.append(article)
         result["usableItems"] = len(primary_articles)
 
-        need_fallback = bool(feed.get("fallbackUrl")) and (
-            result["primaryError"] is not None or len(primary_articles) < FALLBACK_MIN_ITEMS
-        )
+        # Merge both sources on every run for the papers with a fallback URL.
+        # Bing is source one and decoded Google News links are source two.
+        need_fallback = bool(feed.get("fallbackUrl"))
         fallback_articles: list[dict] = []
         if need_fallback:
             result["fallbackUsed"] = True

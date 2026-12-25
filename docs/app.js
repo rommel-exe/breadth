@@ -30,6 +30,9 @@ const MELBOURNE_OFFSET_FORMAT = new Intl.DateTimeFormat("en-AU", {
 const STATUS_RANK = { down: 3, degraded: 2, stale: 1, ok: 0 };
 const FEED_CAP = 480;
 const MIN_PER_OUTLET = 15;
+// The site shows every saved story. The fair 480 selector is an emergency
+// guard only; the 1 MB data guard keeps normal feeds well below this limit.
+const WORST_CASE_STORY_LIMIT = 5000;
 
 function melbourneZoneLabel(date) {
   let offset = "";
@@ -202,9 +205,9 @@ function filteredArticles() {
 }
 
 function cappedStories(list) {
+  // Worst-case fair selector: keep each outlet's newest stories before the
+  // global trim so a large outlet cannot fill the whole feed.
   if (list.length <= FEED_CAP) return list.slice();
-  // Keep each outlet's newest stories before the global trim so a large
-  // outlet cannot fill the whole feed. The kept stories stay newest first.
   const keep = new Set();
   const perOutlet = new Map();
   for (let index = 0; index < list.length; index += 1) {
@@ -222,7 +225,8 @@ function cappedStories(list) {
 }
 
 function renderFeed() {
-  const list = cappedStories(filteredArticles());
+  const matches = filteredArticles();
+  const list = matches.length > WORST_CASE_STORY_LIMIT ? cappedStories(matches) : matches;
   $("resultCount").textContent = `${list.length} shown`;
   if (!list.length) {
     $("feed").innerHTML = `<p class="empty">No articles match these filters.</p>`;
