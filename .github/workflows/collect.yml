@@ -37,6 +37,8 @@ jobs:
 
       - name: Commit updated feed data
         run: |
+          # The collector step above writes both files before this step runs.
+          test -s docs/data/health.json
           git add docs/data/articles.json docs/data/health.json
           if git diff --cached --quiet -- docs/data/articles.json docs/data/health.json; then
             echo "No new articles and no health changes."

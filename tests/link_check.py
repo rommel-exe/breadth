@@ -6,11 +6,15 @@ Run from the repo root:
     python tests/link_check.py --all
 
 News Corp papers (The Australian, Herald Sun, Daily Telegraph, Courier-Mail,
-The Advertiser, The Mercury) answer scripted requests with HTTP 403, but their
-article links open in a real browser. This checker reports those responses as
-"blocked-known" and does not count them as failures, so there are no false
-alarms. Other publisher blocks (401/402/403/451) are reported as "blocked" and
-also do not fail the run. Only 404/410 ("broken") and network/5xx errors fail.
+The Advertiser, The Mercury) answer scripted requests with HTTP 401/402/403/451,
+but their article links open in a real browser. This checker reports those
+responses on the six News Corp domains as "blocked-known" and does not count
+them as failures, so there are no false alarms.
+
+Every other bad response is a real problem and fails the run:
+  broken  - 404/410 on any domain, and 401/402/403/451 on any non-News Corp
+            domain (a block is not a known, expected case there)
+  error   - network failures, timeouts, 429 and 5xx responses
 Uses only the Python standard library.
 """
 
@@ -65,12 +69,12 @@ def classify_response(url: str, status: int | None, final_url: str | None = None
         return "error", error or "no response"
     if 200 <= status < 400:
         return "ok", ""
+    if status in (404, 410):
+        return "broken", f"HTTP {status}"
     if status in (401, 402, 403, 451):
         if is_known_script_blocked(url):
             return "blocked-known", f"News Corp blocks scripted requests (HTTP {status}); opens in a real browser"
-        return "blocked", f"publisher blocked the scripted request (HTTP {status})"
-    if status in (404, 410):
-        return "broken", f"HTTP {status}"
+        return "broken", f"HTTP {status} blocked a non-News Corp publisher"
     if status == 429:
         return "error", "rate limited (HTTP 429)"
     return "error", f"HTTP {status}"
@@ -178,27 +182,29 @@ def main(argv: list[str] | None = None) -> int:
         seen.add(link)
         unique_targets.append(article)
 
+    started = time.monotonic()
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         results = list(pool.map(check_link, unique_targets))
+    elapsed = time.monotonic() - started
 
     counts, failures = summarize(results)
     outlets_checked = len({result.get("outlet") for result in results})
-    print(f"Checked {len(results)} unique links across {outlets_checked} outlets")
-    print(f"  ok: {counts.get('ok', 0)}")
-    print(f"  blocked-known (News Corp script 403, opens in a browser, not a failure): {counts.get('blocked-known', 0)}")
-    print(f"  blocked (other publisher blocks, not a failure): {counts.get('blocked', 0)}")
-    print(f"  broken: {counts.get('broken', 0)}")
-    print(f"  errors: {counts.get('error', 0)}")
+    print(f"Checked {len(results)} unique links across {outlets_checked} outlets in {elapsed:.1f}s")
+    print(
+        f"  ok {counts.get('ok', 0)} | known-blocked {counts.get('blocked-known', 0)} "
+        f"(News Corp blocks scripted requests, not broken) | broken {counts.get('broken', 0)} | errors {counts.get('error', 0)}"
+    )
     known_domains: dict[str, int] = {}
     for result in results:
         if result["status"] == "blocked-known":
             host = host_of(result["url"])
             known_domains[host] = known_domains.get(host, 0) + 1
     if known_domains:
-        print("  blocked-known hosts: " + ", ".join(f"{host} ({count})" for host, count in sorted(known_domains.items())))
-    for result in results:
-        if result["status"] in ("broken", "error", "blocked"):
-            print(f"  {result['status'].upper()} [{result['outlet']}] {result['url']} -> {result['http']} {result['note']}")
+        print("  known-blocked hosts: " + ", ".join(f"{host} ({count})" for host, count in sorted(known_domains.items())))
+    for result in failures[:25]:
+        print(f"  {result['status'].upper()} [{result['outlet']}] {result['url']} -> {result['http']} {result['note']}")
+    if len(failures) > 25:
+        print(f"  ... and {len(failures) - 25} more failures (use --json for the full report)")
 
     if args.json_path:
         report = {
@@ -212,9 +218,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Report written to {args.json_path}")
 
     if failures:
-        print(f"FAIL: {len(failures)} link(s) need attention")
+        print(f"FAIL: {len(failures)} link(s) are broken or errored")
         return 1
-    print("PASS: no broken links found")
+    print("PASS: no broken links found (News Corp script blocks are known, not broken)")
     return 0
 
 

@@ -1,7 +1,20 @@
 name: Tests
 
+# Offline checks only: no feeds, no Google or Bing, no network.
+# Bot data commits touch only docs/data/articles.json and docs/data/health.json,
+# so they do not match these path filters and do not start a test run.
 on:
   push:
+    paths:
+      - "collector/**"
+      - "tests/**"
+      - "feeds.json"
+      - "docs/*.html"
+      - "docs/*.js"
+      - "docs/*.css"
+      - "docs/data/outlets.json"
+      - ".github/workflows/**"
+      - "README.md"
   pull_request:
 
 permissions:
@@ -9,7 +22,7 @@ permissions:
 
 jobs:
   adversarial-checks:
-    name: Adversarial checks
+    name: Offline adversarial checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,5 +33,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run adversarial checks
+      - name: Run offline adversarial checks
         run: python tests/adversarial_check.py

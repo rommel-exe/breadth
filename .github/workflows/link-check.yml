@@ -1,0 +1,25 @@
+name: Link check (live)
+
+# Live link checks are kept out of the offline test suite. Run this workflow
+# by hand when you want to check article links against the real publishers.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    name: Live link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check a live sample of article links
+        run: python tests/link_check.py --sample 60

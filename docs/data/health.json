@@ -1,5 +1,4 @@
 {
-  "updated": "2026-12-25T02:49:54Z",
   "status": "ok",
   "healthy": 12,
   "total": 12,
@@ -13,10 +12,6 @@
       "issues": [],
       "primary": "direct",
       "fallback": null,
-      "items": 125,
-      "primaryItems": 125,
-      "fallbackItems": 0,
-      "new": 0,
       "lastNewAt": "2026-12-25T02:41:06Z"
     },
     {
@@ -27,10 +22,6 @@
       "issues": [],
       "primary": "direct",
       "fallback": null,
-      "items": 20,
-      "primaryItems": 20,
-      "fallbackItems": 0,
-      "new": 1,
       "lastNewAt": "2026-12-25T02:49:54Z"
     },
     {
@@ -41,11 +32,7 @@
       "issues": [],
       "primary": "direct",
       "fallback": null,
-      "items": 20,
-      "primaryItems": 20,
-      "fallbackItems": 0,
-      "new": 3,
-      "lastNewAt": "2026-12-25T02:49:54Z"
+      "lastNewAt": "2026-12-25T03:21:34Z"
     },
     {
       "outlet": "smh",
@@ -55,11 +42,7 @@
       "issues": [],
       "primary": "direct",
       "fallback": null,
-      "items": 20,
-      "primaryItems": 20,
-      "fallbackItems": 0,
-      "new": 4,
-      "lastNewAt": "2026-12-25T02:49:54Z"
+      "lastNewAt": "2026-12-25T03:21:34Z"
     },
     {
       "outlet": "afr",
@@ -69,10 +52,6 @@
       "issues": [],
       "primary": "direct",
       "fallback": null,
-      "items": 20,
-      "primaryItems": 20,
-      "fallbackItems": 0,
-      "new": 0,
       "lastNewAt": "2026-12-25T02:41:06Z"
     },
     {
@@ -83,11 +62,7 @@
       "issues": [],
       "primary": "direct",
       "fallback": null,
-      "items": 100,
-      "primaryItems": 100,
-      "fallbackItems": 0,
-      "new": 0,
-      "lastNewAt": "2026-12-25T02:41:06Z"
+      "lastNewAt": "2026-12-25T03:21:34Z"
     },
     {
       "outlet": "the-australian",
@@ -97,11 +72,7 @@
       "issues": [],
       "primary": "bing",
       "fallback": "google-news",
-      "items": 14,
-      "primaryItems": 14,
-      "fallbackItems": 0,
-      "new": 2,
-      "lastNewAt": "2026-12-25T02:49:54Z"
+      "lastNewAt": "2026-12-25T03:21:34Z"
     },
     {
       "outlet": "herald-sun",
@@ -111,11 +82,7 @@
       "issues": [],
       "primary": "bing",
       "fallback": "google-news",
-      "items": 14,
-      "primaryItems": 14,
-      "fallbackItems": 0,
-      "new": 0,
-      "lastNewAt": "2026-12-25T02:41:06Z"
+      "lastNewAt": "2026-12-25T03:21:34Z"
     },
     {
       "outlet": "daily-telegraph",
@@ -125,10 +92,6 @@
       "issues": [],
       "primary": "bing",
       "fallback": "google-news",
-      "items": 14,
-      "primaryItems": 14,
-      "fallbackItems": 0,
-      "new": 0,
       "lastNewAt": "2026-12-25T02:41:06Z"
     },
     {
@@ -139,11 +102,7 @@
       "issues": [],
       "primary": "bing",
       "fallback": "google-news",
-      "items": 14,
-      "primaryItems": 14,
-      "fallbackItems": 0,
-      "new": 0,
-      "lastNewAt": "2026-12-25T02:41:06Z"
+      "lastNewAt": "2026-12-25T03:21:34Z"
     },
     {
       "outlet": "advertiser",
@@ -153,11 +112,7 @@
       "issues": [],
       "primary": "bing",
       "fallback": "google-news",
-      "items": 14,
-      "primaryItems": 14,
-      "fallbackItems": 0,
-      "new": 0,
-      "lastNewAt": "2026-12-25T02:41:06Z"
+      "lastNewAt": "2026-12-25T03:21:34Z"
     },
     {
       "outlet": "mercury",
@@ -167,11 +122,7 @@
       "issues": [],
       "primary": "bing",
       "fallback": "google-news",
-      "items": 14,
-      "primaryItems": 14,
-      "fallbackItems": 0,
-      "new": 0,
-      "lastNewAt": "2026-12-25T02:41:06Z"
+      "lastNewAt": "2026-12-25T03:21:34Z"
     }
   ]
 }

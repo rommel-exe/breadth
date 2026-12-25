@@ -38,21 +38,21 @@
 
       <h3>News Corp papers: Bing News with a free Google News backup (6 outlets)</h3>
       <ul><li><strong>The Australian</strong> (theaustralian.com.au)</li><li><strong>Herald Sun</strong> (heraldsun.com.au)</li><li><strong>The Daily Telegraph</strong> (dailytelegraph.com.au)</li><li><strong>The Courier-Mail</strong> (couriermail.com.au)</li><li><strong>The Advertiser</strong> (adelaidenow.com.au)</li><li><strong>The Mercury</strong> (themercury.com.au)</li></ul>
-      <p>These six papers stopped publishing usable public RSS feeds: their old feed addresses return empty responses or block feed readers. Breadth first reads a public Bing News search feed for each paper's website.</p>
-      <p>Bing can miss stories or return 0 items. When the Bing feed fails or returns fewer than 5 usable items, Breadth also reads a public Google News search feed for that paper and follows each link to the publisher's own article. The backup adds stories only. Existing articles are kept when a feed fails, and a link is never removed because a feed had a bad run.</p>
+      <p>Breadth could not use public RSS feeds for these six papers: their old feed addresses return empty responses or block feed readers. Breadth first reads a public Bing News search feed for each paper's website.</p>
+      <p>Bing can miss stories or return 0 items. When the Bing feed fails or returns fewer than 5 usable items, Breadth also reads a public Google News search feed for that paper and follows each link to the publisher's own article. The backup adds stories only. It uses an undocumented Google link decoder, so a failed or slow decode is treated as a backup failure: existing articles are kept, no Google link is saved, and the outlet is flagged. A link is never removed because a feed had a bad run; articles older than 14 days are removed.</p>
 
       <h3>What Breadth stores</h3>
       <ul>
         <li>Outlet name, headline and a link to the publisher's article.</li>
         <li>Publication time and the first time Breadth saw the link.</li>
         <li>One section from a small fixed set (see <a href="#sections">Sections</a>).</li>
-        <li>A short summary taken from the feed description. Summaries are cleaned, then cut at whole sentences up to 200 characters. If one sentence is longer than 200 characters, the cut is made at a word boundary and marked with an ellipsis.</li>
+        <li>A short summary taken from the feed description. Summaries are cleaned, then cut at whole sentences up to 200 characters. If one sentence is longer than 200 characters, the cut is made at a word boundary and marked with an ellipsis. A summary never ends mid-word or mid-sentence. Backup stories show the headline only, because the Google News feed does not provide a summary.</li>
       </ul>
-      <p>Articles older than 14 days are removed. Links are cleaned of tracking codes and duplicates are skipped. The feed is sorted newest first. For the six News Corp papers, some backup stories carry a short note in place of a summary because the Google News feed does not provide one.</p>
+      <p>Articles older than 14 days are removed. Links are cleaned of tracking codes and duplicates are skipped. The feed is sorted newest first.</p>
 
       <h3>Update time</h3>
-      <p>A GitHub Actions workflow runs the collector every 30 minutes. The home page shows the last update time and how many of the 12 outlets are healthy. The same information is saved in a machine-readable file, <code>docs/data/health.json</code>.</p>
-      <p>An outlet is flagged in the health file and on the home page when its feed fails, when it returns 0 items, or when it has added no new articles for a full day (24 hours). A flagged outlet is shown, not hidden. If a feed fails, the workflow fails so the problem is visible in GitHub Actions.</p>
+      <p>A GitHub Actions workflow runs the collector every 30 minutes. The home page shows the last update time in Melbourne time (AEDT in daylight saving, AEST in winter) and how many of the 12 outlets are healthy. The site shows the worst status first. The same health information is saved in a machine-readable file, <code>docs/data/health.json</code>. The health file has no run timestamp: it changes only when an outlet's health changes.</p>
+      <p>An outlet is flagged in the health file and on the home page when its main feed fails or returns fewer than 5 items and a backup rescues it (degraded), when it has added no new articles for a full day (stale), or when it gets no usable items from any source (down). A flagged outlet is shown, not hidden. In GitHub Actions, flagged outlets produce visible warnings, and the workflow fails when any outlet is down.</p>
 
       <h2 id="labels">How Breadth labels outlets</h2>
       <p>Breadth uses the Breadth method, version 2.1, checked 25 December 2026. Labels describe outlets, not individual articles, and they are not a rating of quality or trustworthiness.</p>
@@ -61,7 +61,7 @@
         <li>The outlet's own federal election editorial position.</li>
         <li>Recent peer-reviewed or university research on the outlet's news content.</li>
       </ol>
-      <p>Audience lean is shown as context only. No evidence, no label. If the two streams conflict, the outlet is labelled Split instead of being placed on the scale.</p>
+      <p>Audience lean is not used for the label. No evidence, no label. If the two streams conflict, the outlet is labelled Split instead of being placed on the scale.</p>
       <div class="scale" aria-label="Breadth label scale">
         <span>1 Left</span><span>2 Leans left</span><span>3 Centre</span><span>4 Leans right</span><span>5 Right</span><span>Split (streams conflict)</span>
       </div>
@@ -74,7 +74,7 @@
             <span class="badge left">Leans left</span>
           </div>
           <p class="outlet-owner">Guardian · Guardian Media Group (Scott Trust) · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans left. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-canberra-times">
           <div class="outlet-card-head">
@@ -82,7 +82,7 @@
             <span class="badge left">Leans left</span>
           </div>
           <p class="outlet-owner">ACM · Australian Community Media (ACM) · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans left. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-the-age">
           <div class="outlet-card-head">
@@ -90,7 +90,7 @@
             <span class="badge left">Leans left</span>
           </div>
           <p class="outlet-owner">Nine · Nine Entertainment · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans left. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-smh">
           <div class="outlet-card-head">
@@ -98,7 +98,7 @@
             <span class="badge left">Leans left</span>
           </div>
           <p class="outlet-owner">Nine · Nine Entertainment · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans left. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans left (2 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-afr">
           <div class="outlet-card-head">
@@ -106,7 +106,7 @@
             <span class="badge split">Split</span>
           </div>
           <p class="outlet-owner">Nine · Nine Entertainment · Confidence: None</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Split, no score and no confidence level. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. For this outlet the two streams conflict, so Breadth records Split instead of forcing a left or right label. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Split, with no scale score and no confidence level, recorded under Breadth method v2.1 (checked 25 December 2026). In the Breadth method, Split is used when the two evidence streams conflict: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-the-australian">
           <div class="outlet-card-head">
@@ -114,7 +114,7 @@
             <span class="badge right">Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-herald-sun">
           <div class="outlet-card-head">
@@ -122,7 +122,7 @@
             <span class="badge right">Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-daily-telegraph">
           <div class="outlet-card-head">
@@ -130,7 +130,7 @@
             <span class="badge right">Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-courier-mail">
           <div class="outlet-card-head">
@@ -138,7 +138,7 @@
             <span class="badge right">Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-advertiser">
           <div class="outlet-card-head">
@@ -146,7 +146,7 @@
             <span class="badge right">Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-mercury">
           <div class="outlet-card-head">
@@ -154,7 +154,7 @@
             <span class="badge right">Leans right</span>
           </div>
           <p class="outlet-owner">News Corp · News Corp Australia · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
         <article class="outlet-card" id="outlet-the-west-australian">
           <div class="outlet-card-head">
@@ -162,7 +162,7 @@
             <span class="badge right">Leans right</span>
           </div>
           <p class="outlet-owner">Seven West · Seven West Media · Confidence: Medium</p>
-          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence. Under Breadth method v2.1, two evidence streams were checked: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. No conflict was found between the two streams, so the label is Leans right. Audience lean is context only. The label describes the outlet, not each article.</p>
+          <p class="outlet-why"><strong>Why this label:</strong> Leans right (4 of 5), medium confidence, recorded under Breadth method v2.1 (checked 25 December 2026). Breadth method v2.1 uses two evidence streams: the outlet&#x27;s own federal election editorial position, and recent peer-reviewed or university research on its news content. Labels describe outlets, not individual articles.</p>
         </article>
       </div>
 

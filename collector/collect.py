@@ -9,11 +9,13 @@ Uses only the Python standard library.
 
 from __future__ import annotations
 
+import copy
 import email.utils
 import html
 import json
 import os
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -43,8 +45,25 @@ GOOGLE_FALLBACK_LIMIT = 20
 GOOGLE_DECODE_DELAY = 0.35
 GOOGLE_RETRIES = 1
 GOOGLE_RETRY_DELAY = 2.5
+GOOGLE_DECODE_TIMEOUT = 8.0
+GOOGLE_DECODE_BUDGET = 40.0
+GOOGLE_DECODE_MAX_FAILURES = 3
+GOOGLE_CACHE_LIMIT = 400
 MAX_PAGE_BYTES = 1_500_000
 ZERO_ITEMS_ERROR = "Feed returned 0 items"
+LEGACY_FALLBACK_SUMMARY_PREFIX = "Summary not available in the backup feed"
+
+# News Corp papers use path-based story addresses, so query strings are not
+# part of a story's identity. Dedupe ignores them so a story saved from the
+# Google News backup matches the same story when the Bing feed recovers.
+NEWS_CORP_DOMAINS = (
+    "theaustralian.com.au",
+    "heraldsun.com.au",
+    "dailytelegraph.com.au",
+    "couriermail.com.au",
+    "adelaidenow.com.au",
+    "themercury.com.au",
+)
 
 # A small fixed set of sections shared by all 12 outlets.
 CANONICAL_SECTIONS = (
@@ -285,11 +304,8 @@ def split_sentences(value: str | None) -> list[str]:
     return [sentence for sentence in sentences if sentence]
 
 
-def word_boundary_trim(value: str, limit: int = SUMMARY_LIMIT) -> str:
-    """Trim to a whole word and mark the cut with an ellipsis."""
-    text = clean_text(value)
-    if len(text) <= limit:
-        return text
+def _cut_with_ellipsis(text: str, limit: int) -> str:
+    """Cut text to a whole word and mark the cut with an ellipsis, within limit."""
     budget = limit - 1
     window = text[: budget + 1]
     cut = window.rfind(" ")
@@ -300,17 +316,26 @@ def word_boundary_trim(value: str, limit: int = SUMMARY_LIMIT) -> str:
     return head + "…"
 
 
+def word_boundary_trim(value: str, limit: int = SUMMARY_LIMIT) -> str:
+    """Trim to a whole word and mark the cut with an ellipsis."""
+    text = clean_text(value)
+    if len(text) <= limit:
+        return text
+    return _cut_with_ellipsis(text, limit)
+
+
 def trim_summary(value: str | None, limit: int = SUMMARY_LIMIT) -> str:
     """Clean text, then keep whole sentences up to limit characters.
 
     If the first sentence alone is longer than limit, fall back to a word
-    boundary cut with an ellipsis.
+    boundary cut with an ellipsis. The result always ends at a sentence end
+    or with an ellipsis, never mid-word.
     """
     text = clean_text(value)
     if not text:
         return ""
     if len(text) <= limit:
-        return text
+        return _fit_summary(finish_summary(text), limit)
     sentences = split_sentences(text)
     kept = ""
     for sentence in sentences:
@@ -320,28 +345,75 @@ def trim_summary(value: str | None, limit: int = SUMMARY_LIMIT) -> str:
         else:
             break
     if kept:
-        return kept
+        return _fit_summary(finish_summary(kept), limit)
     first = sentences[0] if sentences else text
     return word_boundary_trim(first, limit)
 
 
+def _fit_summary(text: str, limit: int = SUMMARY_LIMIT) -> str:
+    if len(text) <= limit:
+        return text
+    return word_boundary_trim(text, limit)
+
+
 def repair_summary(value: str | None, limit: int = SUMMARY_LIMIT) -> str:
-    """Repair a saved summary that may have been cut mid-sentence at limit chars."""
+    """Repair a saved summary so it ends cleanly at a sentence end.
+
+    Old summaries were cut at exactly limit characters, sometimes mid-word or
+    mid-sentence. Those cuts move back to a word boundary and get an ellipsis.
+    """
     cleaned = clean_text(value)
     if not cleaned:
         return ""
-    if cleaned.endswith((".", "!", "?", "…", "”", "’", '"', ")")):
-        return cleaned[:limit]
-    if len(cleaned) < limit - 10:
-        return cleaned
-    budget = limit - 1
-    window = cleaned[:budget]
-    cut = window.rfind(" ")
-    head = window[:cut] if cut > 0 else window[:budget]
-    head = head.rstrip(" ,;:-–—(")
-    if not head:
-        head = window[:budget]
-    return head + "…"
+    if len(cleaned) > limit:
+        return trim_summary(cleaned, limit)
+    if len(cleaned) >= limit and not ends_clean(cleaned):
+        return _cut_with_ellipsis(cleaned, limit)
+    return _fit_summary(finish_summary(cleaned), limit)
+
+
+_TERMINAL_RE = re.compile(r'[.!?…]["”’)\]]*$')
+_CLOSERS_RE = re.compile(r'^(.*?)(["”’)\]]+)$', re.S)
+_TRUNCATED_ENDINGS = ",;:–—-"
+
+
+def ends_clean(text: str | None) -> bool:
+    """True when text ends with . ! ? or an ellipsis (plus closing quotes)."""
+    return bool(text and _TERMINAL_RE.search(text.rstrip()))
+
+
+def finish_summary(text: str) -> str:
+    """Make a summary end cleanly, without inventing or losing meaning.
+
+    - Text ending in . ! ? or an ellipsis is kept.
+    - Text ending with a comma, dash or similar is treated as a truncated
+      sentence: keep complete sentences before it, else cut back to a word
+      boundary and add an ellipsis.
+    - Any other text without end punctuation gets a full stop (before a
+      closing quote or bracket when one is present).
+    """
+    text = (text or "").strip()
+    if not text or ends_clean(text):
+        return text
+    closer_match = _CLOSERS_RE.match(text)
+    if closer_match:
+        core, closers = closer_match.group(1).rstrip(), closer_match.group(2)
+        if ends_clean(core):
+            return text
+        text = core
+        trailing = closers
+    else:
+        trailing = ""
+    if text and text[-1] in _TRUNCATED_ENDINGS:
+        body = text.rstrip(_TRUNCATED_ENDINGS + " \t")
+        sentences = split_sentences(body)
+        complete = [sentence for sentence in sentences if ends_clean(sentence)]
+        if complete and (not sentences or not ends_clean(sentences[-1])):
+            return " ".join(complete).strip()
+        if not body:
+            return ""
+        return body + "…"
+    return text + "." + trailing
 
 
 # ---------------------------------------------------------------------------
@@ -484,9 +556,16 @@ def fetch_page_section(url: str) -> str:
 # Feed parsing
 # ---------------------------------------------------------------------------
 
-def fallback_summary(feed: dict) -> str:
-    name = feed.get("name") or "the publisher"
-    return f"Summary not available in the backup feed. Open the story on {name}."
+def is_google_host(url: str | None) -> bool:
+    """True for Google hosts (news.google.com, google.com and similar)."""
+    if not url:
+        return False
+    try:
+        host = urllib.parse.urlsplit(url).netloc.lower().split(":")[0]
+    except ValueError:
+        return False
+    labels = host.split(".")
+    return "google" in labels or host.endswith(".google") or "googleusercontent" in labels or "gstatic" in labels
 
 
 def _domain_matches(url: str, domain: str) -> bool:
@@ -529,12 +608,8 @@ def make_article(item: ET.Element, feed: dict, feed_type: str) -> dict | None:
         published = None
 
     description = clean_text(item.findtext("description"))
-    if description:
-        summary = trim_summary(description)
-        summary_source = "feed"
-    else:
-        summary = fallback_summary(feed)
-        summary_source = "fallback"
+    summary = trim_summary(description) if description else ""
+    summary_source = "feed" if summary else "none"
 
     section = None
     section_raw = ""
@@ -679,40 +754,64 @@ def extract_decoded_url(response_text: str | None) -> str | None:
     return url if url.startswith(("http://", "https://")) else None
 
 
-def decode_google_link(google_link: str) -> str | None:
-    """Resolve a news.google.com/rss/articles link to the publisher URL."""
+def _default_google_page_fetch(page_url: str, timeout: float) -> str:
+    return _fetch_text(
+        page_url,
+        headers={"User-Agent": BROWSER_USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"},
+        timeout=timeout,
+    )
+
+
+def _default_google_decode_post(body: bytes, timeout: float) -> str:
+    request = urllib.request.Request(
+        "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
+        data=body,
+        headers={
+            "User-Agent": BROWSER_USER_AGENT,
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            "Origin": "https://news.google.com",
+            "Referer": "https://news.google.com/",
+            "Accept-Language": "en-AU,en;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read(MAX_PAGE_BYTES).decode("utf-8", "replace")
+
+
+def decode_google_link(
+    google_link: str,
+    timeout: float = GOOGLE_DECODE_TIMEOUT,
+    fetch_page=None,
+    post=None,
+    sleep_fn=time.sleep,
+) -> str | None:
+    """Resolve a news.google.com/rss/articles link to the publisher URL.
+
+    This uses an undocumented Google endpoint, so every failure (timeout, HTTP
+    error, changed response shape) returns None. The caller keeps existing
+    articles and marks the outlet degraded; no Google redirect link is kept.
+    """
     if not google_link:
         return None
+    page_fetcher = fetch_page or _default_google_page_fetch
+    poster = post or _default_google_decode_post
     separator = "&" if "?" in google_link else "?"
     page_url = f"{google_link}{separator}hl=en-AU&gl=AU&ceid=AU:en"
     for attempt in range(GOOGLE_RETRIES + 1):
         try:
-            page = _fetch_text(
-                page_url,
-                headers={"User-Agent": BROWSER_USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"},
-                timeout=20,
-            )
+            page = page_fetcher(page_url, timeout)
             params = parse_google_page_params(page)
             if not params:
                 return None
             body = build_google_decode_body(*params)
-            request = urllib.request.Request(
-                "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
-                data=body,
-                headers={
-                    "User-Agent": BROWSER_USER_AGENT,
-                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-                    "Origin": "https://news.google.com",
-                    "Referer": "https://news.google.com/",
-                    "Accept-Language": "en-AU,en;q=0.9",
-                },
-            )
-            with urllib.request.urlopen(request, timeout=20) as response:
-                return extract_decoded_url(response.read(MAX_PAGE_BYTES).decode("utf-8", "replace"))
+            response_text = poster(body, timeout)
+            return extract_decoded_url(response_text)
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503, 504) and attempt < GOOGLE_RETRIES:
-                time.sleep(GOOGLE_RETRY_DELAY)
+                sleep_fn(GOOGLE_RETRY_DELAY)
                 continue
+            return None
+        except (TimeoutError, socket.timeout):
             return None
         except Exception:  # noqa: BLE001 - fallback is best effort
             return None
@@ -736,11 +835,15 @@ def is_google_result_url(url: str | None) -> bool:
     return True
 
 
-def make_google_article(title: str, link: str, published: str, feed: dict) -> dict:
+def make_google_article(title: str, link: str, published: str, feed: dict, google_id: str | None = None) -> dict | None:
+    """Build a backup article. The summary is empty: the backup feed has none,
+    so the site shows the headline only. Google redirect links are rejected."""
+    if not link or is_google_host(link) or not _domain_matches(link, feed.get("domain", "")):
+        return None
     segment = _url_first_segment(link)
     mapped = canonical_section(segment) if segment else None
     section = mapped or "News"
-    return {
+    article = {
         "outlet": feed["outlet"],
         "outletName": feed["name"],
         "title": title[:TITLE_LIMIT],
@@ -749,10 +852,35 @@ def make_google_article(title: str, link: str, published: str, feed: dict) -> di
         "section": section,
         "sectionRaw": (segment[:80] if mapped else ""),
         "sectionSource": ("url" if mapped else "default"),
-        "summary": fallback_summary(feed),
-        "summarySource": "fallback",
+        "summary": "",
+        "summarySource": "none",
         "source": "google-news",
     }
+    if google_id:
+        article["googleId"] = google_id
+    return article
+
+
+# Decoded links are cached by Google article id for the life of the process.
+# main() also seeds this cache from saved fallback articles so a 30-minute run
+# does not decode the same Google links again.
+_GOOGLE_DECODE_CACHE: dict[str, str] = {}
+
+
+def google_cache_from_articles(articles: list[dict]) -> dict[str, str]:
+    cache: dict[str, str] = {}
+    for article in articles:
+        google_id = article.get("googleId")
+        link = article.get("link")
+        if google_id and link and not is_google_host(link):
+            cache[google_id] = link
+    return cache
+
+
+def _remember_decoded(cache: dict[str, str], article_id: str, url: str) -> None:
+    cache[article_id] = url
+    while len(cache) > GOOGLE_CACHE_LIMIT:
+        cache.pop(next(iter(cache)))
 
 
 def collect_google_fallback(
@@ -760,15 +888,26 @@ def collect_google_fallback(
     cutoff: datetime,
     limit: int = GOOGLE_FALLBACK_LIMIT,
     sleep_fn=time.sleep,
+    fetch_fn=None,
+    decode_fn=None,
+    time_fn=time.monotonic,
+    cache: dict[str, str] | None = None,
 ) -> tuple[list[dict], dict]:
-    """Fetch the Google News search feed and resolve publisher links."""
-    meta = {"resolved": 0, "attempted": 0, "items": 0, "error": None}
+    """Fetch the Google News search feed and resolve publisher links.
+
+    Decoding is best effort: a failed or slow decode returns no article for
+    that link, a timeout budget and a failure limit stop the backup for this
+    run, and decoded links are cached by Google article id. The function never
+    returns a Google redirect link.
+    """
+    meta = {"resolved": 0, "attempted": 0, "cached": 0, "items": 0, "error": None}
     url = feed.get("fallbackUrl") or ""
     if not url:
         meta["error"] = "No fallback URL configured"
         return [], meta
+    rss_fetch = fetch_fn or fetch
     try:
-        items = parse_xml_items(fetch(url))
+        items = parse_xml_items(rss_fetch(url))
     except Exception as exc:  # noqa: BLE001 - keep other feeds running
         meta["error"] = f"{type(exc).__name__}: {exc}"
         return [], meta
@@ -788,30 +927,62 @@ def collect_google_fallback(
         candidates.append((published, title, google_link))
     candidates.sort(key=lambda candidate: candidate[0], reverse=True)
 
+    link_cache = _GOOGLE_DECODE_CACHE if cache is None else cache
+    decoder = decode_fn or (lambda link, timeout: decode_google_link(link, timeout=timeout))
+    started = time_fn()
+    consecutive_failures = 0
+    stopped_early = ""
     articles: list[dict] = []
     seen_ids: set[str] = set()
     for published, title, google_link in candidates:
-        if meta["attempted"] >= limit:
+        if meta["attempted"] >= limit or meta["resolved"] >= limit:
             break
         article_id = google_article_id(google_link)
         if not article_id or article_id in seen_ids:
             continue
         seen_ids.add(article_id)
-        if meta["attempted"] > 0 and GOOGLE_DECODE_DELAY > 0:
-            sleep_fn(GOOGLE_DECODE_DELAY)
-        meta["attempted"] += 1
-        resolved = decode_google_link(google_link)
-        if not resolved or not _domain_matches(resolved, feed.get("domain", "")):
+        resolved = link_cache.get(article_id)
+        if resolved:
+            meta["cached"] += 1
+        else:
+            elapsed = time_fn() - started
+            remaining = GOOGLE_DECODE_BUDGET - elapsed
+            if remaining <= 0:
+                stopped_early = f"Backup decode timed out after {int(GOOGLE_DECODE_BUDGET)} seconds"
+                break
+            if consecutive_failures >= GOOGLE_DECODE_MAX_FAILURES:
+                stopped_early = "Backup decode failed repeatedly; stopped for this run"
+                break
+            if meta["attempted"] > 0 and GOOGLE_DECODE_DELAY > 0:
+                sleep_fn(GOOGLE_DECODE_DELAY)
+            meta["attempted"] += 1
+            try:
+                resolved = decoder(google_link, min(GOOGLE_DECODE_TIMEOUT, max(1.0, remaining)))
+            except Exception:  # noqa: BLE001 - one broken decode must not kill the run
+                resolved = None
+            if resolved:
+                consecutive_failures = 0
+            else:
+                consecutive_failures += 1
+                continue
+        if not resolved or is_google_host(resolved) or not _domain_matches(resolved, feed.get("domain", "")):
             continue
         link = canonical_link(resolved)
-        if not link:
+        if not link or is_google_host(link) or not is_google_result_url(link):
             continue
-        if not is_google_result_url(link):
+        article = make_google_article(title, link, published, feed, google_id=article_id)
+        if not article:
             continue
+        _remember_decoded(link_cache, article_id, link)
         meta["resolved"] += 1
-        articles.append(make_google_article(title, link, published, feed))
-    if not articles and meta["resolved"] == 0:
-        meta["error"] = "Backup feed returned no usable stories"
+        articles.append(article)
+    if stopped_early:
+        meta["error"] = stopped_early
+    elif not articles:
+        if meta["attempted"] > 0:
+            meta["error"] = "Backup links could not be decoded"
+        else:
+            meta["error"] = "Backup feed returned no usable stories"
     return articles, meta
 
 
@@ -828,7 +999,17 @@ def repair_article(article: dict, page_fn=None) -> tuple[bool, bool]:
         article.get("summary"),
     )
     old_summary = article.get("summary") or ""
-    article["summary"] = repair_summary(old_summary)
+    old_summary_source = article.get("summarySource") or ""
+    if old_summary_source in ("fallback", "none") or old_summary.startswith(LEGACY_FALLBACK_SUMMARY_PREFIX):
+        article["summary"] = ""
+        article["summarySource"] = "none"
+    else:
+        repaired = repair_summary(old_summary)
+        article["summary"] = repaired
+        if repaired:
+            article["summarySource"] = "feed"
+        elif old_summary or old_summary_source:
+            article["summarySource"] = "none"
 
     old_section = (article.get("section") or "").strip()
     raw = (article.get("sectionRaw") or "").strip()
@@ -909,7 +1090,7 @@ def refresh_existing(article: dict, fresh: dict) -> tuple[bool, bool]:
             article["sectionRaw"] = fresh_raw[:80]
             article["sectionSource"] = fresh_source
     fresh_summary = fresh.get("summary") or ""
-    if fresh_summary and fresh.get("summarySource") != "fallback":
+    if fresh_summary and fresh.get("summarySource") == "feed":
         if article.get("summary") != fresh_summary:
             article["summary"] = fresh_summary
             article["summarySource"] = "feed"
@@ -920,6 +1101,72 @@ def refresh_existing(article: dict, fresh: dict) -> tuple[bool, bool]:
         article.get("summary"),
     )
     return after[0:3] != before[0:3], after[3] != before[3]
+
+
+def dedupe_key(link: str | None) -> str | None:
+    """Normalised link used to spot the same story across sources.
+
+    News Corp papers use path-based story addresses, so query strings are
+    dropped for those six domains. That lets a story saved from the Google
+    News backup match the same story when the Bing feed recovers.
+    """
+    canonical = canonical_link(link)
+    if not canonical:
+        return None
+    parts = urllib.parse.urlsplit(canonical)
+    host = parts.netloc.lower().removeprefix("www.")
+    if any(host == domain or host.endswith("." + domain) for domain in NEWS_CORP_DOMAINS):
+        return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+    return canonical
+
+
+def merge_candidates(
+    existing_articles: list[dict],
+    primary_articles: list[dict],
+    fallback_articles: list[dict],
+    outlet: str,
+    cutoff: datetime,
+    run_started: str,
+    by_link: dict[str, dict],
+    seen: set[str],
+    page_fn=None,
+    page_section_outlets: set[str] | None = None,
+) -> list[dict]:
+    """Merge primary and backup candidates into the saved list in place.
+
+    Existing stories are refreshed (so a real feed summary and section replace
+    backup ones when Bing recovers) and never duplicated. Returns new articles.
+    """
+    page_outlets = PAGE_SECTION_OUTLETS if page_section_outlets is None else page_section_outlets
+    added: list[dict] = []
+    for article in list(primary_articles) + list(fallback_articles):
+        link_key = dedupe_key(article.get("link"))
+        if not link_key:
+            continue
+        existing_article = by_link.get(link_key)
+        if existing_article is not None:
+            refresh_existing(existing_article, article)
+            continue
+        if not is_recent(article.get("published"), cutoff):
+            continue
+        if link_key in seen:
+            continue
+        seen.add(link_key)
+        if (
+            page_fn
+            and outlet in page_outlets
+            and article.get("sectionSource") != "page"
+            and (article.get("sectionRaw") or "").lower() in ("", "news")
+        ):
+            page_raw = clean_text(page_fn(article.get("link") or ""))[:80]
+            if page_raw:
+                article["section"] = canonical_section_hierarchical(page_raw) or "News"
+                article["sectionRaw"] = page_raw
+                article["sectionSource"] = "page"
+        article["firstSeen"] = run_started
+        added.append(article)
+        by_link[link_key] = article
+    return added
 
 
 # ---------------------------------------------------------------------------
@@ -990,14 +1237,15 @@ def build_health(
                 stale = True
                 issues.append(f"No new articles for {int(hours)} hours")
 
+        # Worst state first: down > degraded > stale > ok.
         if usable == 0:
             status = "down"
             if not issues:
                 issues.append("No usable items from any source")
-        elif stale:
-            status = "stale"
         elif primary_problem:
             status = "degraded"
+        elif stale:
+            status = "stale"
         else:
             status = "ok"
 
@@ -1024,7 +1272,6 @@ def build_health(
     else:
         overall = "ok"
     return {
-        "updated": run_started,
         "status": overall,
         "healthy": healthy,
         "total": len(entries),
@@ -1039,23 +1286,39 @@ def health_should_fail(health: dict) -> bool:
     return any(entry.get("status") == "down" for entry in health.get("outlets", []))
 
 
+# Per-run diagnostics. These change from run to run without any change in
+# outlet health, so they are kept out of the committed health.json file.
+HEALTH_VOLATILE_FIELDS = ("items", "primaryItems", "fallbackItems", "new")
+HEALTH_TIMESTAMP_FIELDS = ("updated", "checkedAt", "lastRun")
+
+
+def persisted_health(health: dict) -> dict:
+    """Return the stable part of the health report that is saved to disk.
+
+    There is no run timestamp: the file changes only when an outlet's status,
+    issues, sources or last-new time changes. That keeps the 30-minute
+    workflow from making a commit when nothing changed.
+    """
+    data = {key: value for key, value in health.items() if key not in HEALTH_TIMESTAMP_FIELDS}
+    data["outlets"] = [
+        {key: value for key, value in entry.items() if key not in HEALTH_VOLATILE_FIELDS}
+        for entry in health.get("outlets", [])
+    ]
+    return data
+
+
 def write_health(health: dict) -> bool:
-    """Write health.json only when its content changes (ignoring updated)."""
+    """Write health.json only when its stable content changes."""
     HEALTH_PATH.parent.mkdir(parents=True, exist_ok=True)
+    serialized = json.dumps(persisted_health(health), ensure_ascii=False, indent=2) + "\n"
     if HEALTH_PATH.exists():
         try:
-            old = json.loads(HEALTH_PATH.read_text(encoding="utf-8"))
-            if isinstance(old, dict):
-                old_core = {key: value for key, value in old.items() if key != "updated"}
-                new_core = {key: value for key, value in health.items() if key != "updated"}
-                if old_core == new_core:
-                    if old.get("updated"):
-                        health["updated"] = old["updated"]
-                    return False
-        except (json.JSONDecodeError, OSError):
+            if HEALTH_PATH.read_text(encoding="utf-8") == serialized:
+                return False
+        except OSError:
             pass
     tmp_path = HEALTH_PATH.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(health, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp_path.write_text(serialized, encoding="utf-8")
     tmp_path.replace(HEALTH_PATH)
     return True
 
@@ -1113,6 +1376,43 @@ def check_health_cli() -> int:
     return 1 if health_should_fail(health) else 0
 
 
+def section_counts(articles: list[dict]) -> tuple[dict[str, int], dict[str, dict[str, int]]]:
+    """Count saved articles per canonical section, overall and per outlet."""
+    totals = {section: 0 for section in CANONICAL_SECTIONS}
+    per_outlet: dict[str, dict[str, int]] = {}
+    for article in articles:
+        outlet = article.get("outlet") or "unknown"
+        section = article.get("section") or ""
+        row = per_outlet.setdefault(outlet, {name: 0 for name in CANONICAL_SECTIONS})
+        totals[section] = totals.get(section, 0) + 1
+        if section in row:
+            row[section] += 1
+    return totals, per_outlet
+
+
+def format_section_report(articles: list[dict], feeds: list[dict] | None = None) -> str:
+    """Plain-text table of section counts per outlet, with a totals row."""
+    totals, per_outlet = section_counts(articles)
+    names = {feed.get("outlet"): feed.get("name") or feed.get("outlet") for feed in (feeds or [])}
+    for article in articles:
+        outlet = article.get("outlet") or "unknown"
+        names.setdefault(outlet, article.get("outletName") or outlet)
+    width = max([len("Outlet")] + [len(str(name)) for name in names.values()])
+
+    def row_line(label, values, total):
+        cells = " ".join(str(value).rjust(7) for value in values)
+        return f"{str(label).ljust(width)}  {cells}  {str(total).rjust(7)}"
+
+    header = row_line("Outlet", [name[:7] for name in CANONICAL_SECTIONS], "Total")
+    lines = ["Section counts per outlet:", header, "-" * len(header)]
+    for outlet in sorted(per_outlet, key=lambda key: str(names.get(key, key)).lower()):
+        row = per_outlet[outlet]
+        lines.append(row_line(names.get(outlet, outlet), [row[name] for name in CANONICAL_SECTIONS], sum(row.values())))
+    lines.append("-" * len(header))
+    lines.append(row_line("All outlets", [totals[name] for name in CANONICAL_SECTIONS], sum(totals.values())))
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -1133,6 +1433,10 @@ def main(argv: list[str] | None = None) -> int:
     args = set(sys.argv[1:] if argv is None else argv)
     if "--check-health" in args:
         return check_health_cli()
+    if "--report-sections" in args:
+        feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
+        print(format_section_report(load_existing().get("articles", []), feeds_doc.get("feeds", [])))
+        return 0
 
     feeds_doc = json.loads(FEEDS_PATH.read_text(encoding="utf-8"))
     feeds = feeds_doc.get("feeds", [])
@@ -1153,12 +1457,14 @@ def main(argv: list[str] | None = None) -> int:
         return page_cache[url]
 
     before_values = {id(a): (a.get("section"), a.get("summary")) for a in existing_articles}
+    before_snapshot = {id(a): copy.deepcopy(a) for a in existing_articles}
     for article in existing_articles:
         repair_article(article, cached_page_section)
 
     by_link: dict[str, dict] = {}
+    google_cache = google_cache_from_articles(existing_articles)
     for article in existing_articles:
-        key = canonical_link(article.get("link"))
+        key = dedupe_key(article.get("link"))
         if key:
             by_link[key] = article
     seen = set(by_link)
@@ -1209,7 +1515,7 @@ def main(argv: list[str] | None = None) -> int:
         if need_fallback:
             result["fallbackUsed"] = True
             try:
-                fallback_articles, fallback_meta = collect_google_fallback(feed, cutoff)
+                fallback_articles, fallback_meta = collect_google_fallback(feed, cutoff, cache=google_cache)
                 result["fallbackItems"] = fallback_meta.get("resolved", 0)
                 result["usableItems"] += result["fallbackItems"]
                 if fallback_meta.get("error"):
@@ -1220,34 +1526,19 @@ def main(argv: list[str] | None = None) -> int:
                 result["fallbackError"] = f"{type(exc).__name__}: {exc}"
                 errors.append({"outlet": outlet, "error": f"fallback: {result['fallbackError']}"})
 
-        new_for_feed = 0
-        for article in primary_articles + fallback_articles:
-            link_key = canonical_link(article.get("link"))
-            if not link_key:
-                continue
-            existing_article = by_link.get(link_key)
-            if existing_article is not None:
-                refresh_existing(existing_article, article)
-                continue
-            if not is_recent(article.get("published"), cutoff):
-                continue
-            if link_key in seen:
-                continue
-            seen.add(link_key)
-            if (
-                outlet in PAGE_SECTION_OUTLETS
-                and article.get("sectionSource") != "page"
-                and (article.get("sectionRaw") or "").lower() in ("", "news")
-            ):
-                page_raw = clean_text(cached_page_section(article["link"]))[:80]
-                if page_raw:
-                    article["section"] = canonical_section_hierarchical(page_raw) or "News"
-                    article["sectionRaw"] = page_raw
-                    article["sectionSource"] = "page"
-            article["firstSeen"] = run_started
-            added.append(article)
-            by_link[link_key] = article
-            new_for_feed += 1
+        new_articles = merge_candidates(
+            existing_articles,
+            primary_articles,
+            fallback_articles,
+            outlet,
+            cutoff,
+            run_started,
+            by_link,
+            seen,
+            cached_page_section,
+        )
+        new_for_feed = len(new_articles)
+        added.extend(new_articles)
         result["new"] = new_for_feed
         results.append(result)
 
@@ -1283,6 +1574,10 @@ def main(argv: list[str] | None = None) -> int:
         1 for article in existing_articles
         if (article.get("summary") or "") != (before_values[id(article)][1] or "")
     )
+    articles_repaired = sum(
+        1 for article in existing_articles
+        if article != before_snapshot.get(id(article))
+    )
 
     articles = existing_articles + added
     articles.sort(key=lambda a: (a.get("published") or "", a.get("title") or ""), reverse=True)
@@ -1294,6 +1589,7 @@ def main(argv: list[str] | None = None) -> int:
         or pruned > 0
         or sections_fixed > 0
         or summaries_fixed > 0
+        or articles_repaired > 0
         or not DATA_PATH.exists()
         or existing.get("updated") is None
     )
@@ -1318,6 +1614,7 @@ def main(argv: list[str] | None = None) -> int:
                 "pruned": pruned,
                 "sectionsFixed": sections_fixed,
                 "summariesFixed": summaries_fixed,
+                "repaired": articles_repaired,
                 "total": len(articles),
                 "outlets": len([count for count in outlet_counts.values() if count > 0]),
                 "perFeed": per_feed,

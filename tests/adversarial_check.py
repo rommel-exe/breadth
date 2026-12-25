@@ -7,11 +7,17 @@ Run from the repo root: python tests/adversarial_check.py
 from __future__ import annotations
 
 import copy
+import email.utils
+import fnmatch
 import html as html_lib
 import importlib.util
 import json
 import re
+import shutil
+import socket
+import subprocess
 import tempfile
+import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -19,6 +25,121 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PASS = 0
 FAIL = 0
+
+
+class NetworkBlockedError(RuntimeError):
+    """Raised when anything in this offline test suite tries to use the network."""
+
+
+_NETWORK_ORIGINALS: dict = {}
+_NETWORK_GUARD = {"active": False, "blocked": 0}
+
+
+def _blocked_network(*args, **kwargs):
+    _NETWORK_GUARD["blocked"] += 1
+    raise NetworkBlockedError("Offline test suite tried to use the network")
+
+
+def install_offline_guard() -> None:
+    """Block sockets and urllib so any live call fails the offline test run."""
+    if _NETWORK_GUARD["active"]:
+        return
+    targets = [
+        (socket.socket, "connect"),
+        (socket.socket, "connect_ex"),
+        (socket, "create_connection"),
+        (socket, "getaddrinfo"),
+        (urllib.request, "urlopen"),
+    ]
+    try:
+        import http.client
+
+        targets += [(http.client.HTTPConnection, "connect"), (http.client.HTTPSConnection, "connect")]
+    except Exception:  # pragma: no cover - stdlib always has http.client
+        pass
+    for owner, attr in targets:
+        _NETWORK_ORIGINALS[(owner, attr)] = getattr(owner, attr)
+        setattr(owner, attr, _blocked_network)
+    _NETWORK_GUARD["active"] = True
+
+
+def remove_offline_guard() -> None:
+    for (owner, attr), original in _NETWORK_ORIGINALS.items():
+        setattr(owner, attr, original)
+    _NETWORK_ORIGINALS.clear()
+    _NETWORK_GUARD["active"] = False
+
+
+def run_node_json(script: str, timeout: int = 20):
+    """Run a small JavaScript harness when node is present (optional).
+
+    Node is preinstalled on GitHub Actions runners. It lets the suite check the
+    real site formatter and status renderer with no network access. When node
+    is missing the Python and static checks still run.
+    """
+    node = shutil.which("node")
+    if not node:
+        return None
+    try:
+        proc = subprocess.run(
+            [node, "-e", script], cwd=str(ROOT), capture_output=True, text=True, timeout=timeout
+        )
+    except Exception:  # noqa: BLE001
+        return None
+    if proc.returncode != 0:
+        return {"_error": (proc.stderr or proc.stdout)[-400:]}
+    try:
+        return json.loads(proc.stdout.strip().splitlines()[-1])
+    except Exception:  # noqa: BLE001
+        return {"_error": "unexpected output: " + proc.stdout[-200:]}
+
+
+def melbourne_expected(iso: str) -> str:
+    """Python reference for the site's fixed Melbourne formatter."""
+    dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    try:
+        from zoneinfo import ZoneInfo
+
+        local = dt.astimezone(ZoneInfo("Australia/Melbourne"))
+        offset_hours = local.utcoffset().total_seconds() / 3600
+    except Exception:  # pragma: no cover - no tzdata on this machine
+        offset_hours = 11 if dt.month in (10, 11, 12, 1, 2, 3) else 10
+        local = dt.astimezone(timezone(timedelta(hours=offset_hours)))
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    hour12 = local.hour % 12 or 12
+    ampm = "am" if local.hour < 12 else "pm"
+    zone = "AEDT" if offset_hours == 11 else "AEST"
+    return f"{local.day} {months[local.month - 1]}, {hour12}:{local.minute:02d} {ampm} {zone}"
+
+
+APP_PROBE_SCRIPT = r"""
+const fs = require('fs'), vm = require('vm');
+let src = fs.readFileSync('docs/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '\n');
+const els = {};
+function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', addEventListener() {}, style: {} }); }
+const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console, Intl, Date };
+vm.createContext(ctx);
+vm.runInContext(src + '\n;globalThis.__api = { formatTime, renderHealth, state, statusRank, escapeHtml };', ctx);
+const api = ctx.__api;
+const mk = (name, status, issues) => ({ outlet: name.toLowerCase(), name, status, healthy: status === 'ok', issues: issues || [] });
+const out = {};
+out.summer = api.formatTime('2026-12-25T02:50:00Z');
+out.winter = api.formatTime('2026-06-25T02:50:00Z');
+out.autumn = api.formatTime('2026-04-05T02:50:00Z');
+out.spring = api.formatTime('2026-10-04T02:50:00Z');
+out.bad = api.formatTime('not-a-date');
+out.ranks = [api.statusRank('down'), api.statusRank('degraded'), api.statusRank('stale'), api.statusRank('ok')];
+api.state.health = { outlets: [mk('Alpha', 'stale', ['No new articles for 25 hours']), mk('Beta', 'ok'), mk('Gamma', 'down', ['No usable items from any source']), mk('Delta', 'degraded', ['Main feed returned 0 items; backup source supplied 4 items']), ...Array.from({ length: 8 }, (_, i) => mk('Ok' + i, 'ok'))] };
+api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
+out.mixed = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
+api.state.health = { outlets: Array.from({ length: 12 }, (_, i) => mk('O' + i, 'ok')) };
+api.renderHealth({ updated: '2026-06-25T02:50:00Z' });
+out.ok = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
+api.state.health = { outlets: [] };
+api.renderHealth({ updated: '2026-12-25T02:50:00Z' });
+out.unavailable = { text: els.feedStatus.textContent, cls: els.feedStatus.className };
+console.log(JSON.stringify(out));
+"""
 
 
 def check(name: str, condition: bool, detail: str = "") -> None:
@@ -43,6 +164,15 @@ def load_collector():
 
 
 def main() -> int:
+    # The whole suite runs offline: block sockets and urllib before loading code.
+    install_offline_guard()
+    guard_self_test_blocked = False
+    try:
+        urllib.request.urlopen("https://example.com/")
+    except NetworkBlockedError:
+        guard_self_test_blocked = True
+    check("offline guard blocks network calls", guard_self_test_blocked and _NETWORK_GUARD["active"])
+    guard_calls_after_self_test = _NETWORK_GUARD["blocked"]
     c = load_collector()
 
     # 1. Text cleaning and injection resistance.
@@ -98,7 +228,7 @@ def main() -> int:
     if article:
         check("bing link is original", article["link"] == "https://www.heraldsun.com.au/sport/story/abc")
         check("bing section is Sport", article["section"] == "Sport")
-        check("bing summary is short", article["summary"] == "Short summary")
+        check("bing summary is short and finished", article["summary"] == "Short summary.")
         check("bing outlet is Herald Sun", article["outlet"] == "herald-sun")
     wrong_domain = ET.fromstring(
         """<item><title>Wrong outlet</title>
@@ -142,7 +272,11 @@ def main() -> int:
     check("at least 10 outlets present", len({a["outlet"] for a in articles}) >= 10)
     check("all 12 outlets present", len({a["outlet"] for a in articles}) == 12)
     check("no duplicate links", len(links) == len(set(links)), f"{len(links)} vs {len(set(links))}")
-    check("required fields present", all(all(a.get(k) for k in ["outlet", "outletName", "title", "link", "section", "summary"]) for a in articles))
+    check("required fields present", all(all(a.get(k) for k in ["outlet", "outletName", "title", "link", "section"]) for a in articles))
+    check(
+        "feed summaries are present and backup stories have none",
+        all((a.get("summarySource") == "feed" and bool(a.get("summary"))) or (a.get("summarySource") == "none" and a.get("summary") == "") for a in articles),
+    )
     check("all published times present", all(a.get("published") for a in articles))
     check("summaries are at most 200 chars", all(len(a["summary"]) <= 200 for a in articles))
     check("titles are at most 300 chars", all(len(a["title"]) <= 300 for a in articles))
@@ -210,13 +344,17 @@ def main() -> int:
     google_article = c.make_google_article("A headline", "https://www.couriermail.com.au/sport/cricket/story-x", "2026-12-25T01:00:00Z", courier)
     check(
         "google fallback article has required fields",
-        all(google_article.get(k) for k in ["outlet", "outletName", "title", "link", "section", "summary"]),
+        all(google_article.get(k) for k in ["outlet", "outletName", "title", "link", "section"]),
     )
     check("google fallback article is marked as backup", google_article["source"] == "google-news" and google_article["section"] == "Sport")
     check("google result filter rejects homepages and sitemaps", not c.is_google_result_url("https://www.couriermail.com.au/") and not c.is_google_result_url("https://www.couriermail.com.au/sitemap.xml"))
     check("google result filter rejects section pages", not c.is_google_result_url("https://www.theaustralian.com.au/uk-news/"))
     check("google result filter accepts articles", c.is_google_result_url("https://www.couriermail.com.au/news/qld/story/news-story/abc"))
-    check("fallback summary is non-empty and honest", "backup" in c.fallback_summary(courier).lower() and len(c.fallback_summary(courier)) > 20)
+    check(
+        "backup stories show the headline only with no invented summary",
+        google_article["summary"] == "" and google_article["summarySource"] == "none",
+    )
+    check("backup articles have no legacy summary note", not any(a["summary"].startswith(c.LEGACY_FALLBACK_SUMMARY_PREFIX) for a in articles))
 
     # 11. Feed health check.
     health = json.loads((ROOT / "docs" / "data" / "health.json").read_text(encoding="utf-8"))
@@ -406,7 +544,7 @@ def main() -> int:
     check("canberra saved article repaired from page", ct_article["section"] == "Politics" and ct_article["sectionRaw"] == "Federal politics")
     refresh_target = {
         "outlet": "herald-sun", "section": "News", "sectionRaw": "", "sectionSource": "default",
-        "summary": c.fallback_summary(courier), "summarySource": "fallback",
+        "summary": "", "summarySource": "none",
     }
     fresh_article = {"section": "Sport", "sectionRaw": "sport", "sectionSource": "url", "summary": "A real sentence from the feed.", "summarySource": "feed"}
     c.refresh_existing(refresh_target, fresh_article)
@@ -441,7 +579,7 @@ def main() -> int:
         "summary does not split abbreviations",
         c.split_sentences("Mr. Smith met Dr. Jones on Tuesday. They agreed.") == ["Mr. Smith met Dr. Jones on Tuesday.", "They agreed."],
     )
-    check("summary keeps short text unchanged", c.trim_summary("Short summary") == "Short summary")
+    check("summary finishes short text with a full stop", c.trim_summary("Short summary") == "Short summary.")
     check("summary handles empty text", c.trim_summary("") == "" and c.trim_summary(None) == "")
     check("summary trims with default limit to 200", len(c.trim_summary("Word " * 100)) <= 200)
     check("summary repairs old mid-word cut", c.repair_summary("a" * 200).endswith("…") and len(c.repair_summary("a" * 200)) <= 200)
@@ -552,7 +690,6 @@ def main() -> int:
     lc_counts, lc_failures = link_check.summarize([{"status": "ok"}, {"status": "blocked-known"}, {"status": "blocked"}])
     check("known script blocks produce no failures", lc_failures == [] and lc_counts.get("blocked-known") == 1 and lc_counts.get("blocked") == 1)
     check("link checker marks 404 as broken", link_check.classify_response("https://www.smh.com.au/news/x", 404)[0] == "broken")
-    check("link checker marks other 403 as blocked, not broken", link_check.classify_response("https://example.com/story", 403)[0] == "blocked")
     check("link checker marks network errors as errors", link_check.classify_response("https://example.com/story", None, error="timeout")[0] == "error")
     check("link checker marks 200 as ok", link_check.classify_response("https://www.smh.com.au/news/x", 200)[0] == "ok")
     lc_broken_counts, lc_broken_failures = link_check.summarize([{"status": "ok"}, {"status": "broken"}, {"status": "error"}])
@@ -564,6 +701,636 @@ def main() -> int:
     )
     check("link sample has unique links", len({a["link"] for a in sample_articles}) == len(sample_articles))
 
+    # ------------------------------------------------------------------
+    # Stage 1 review round 2 fixes
+    # ------------------------------------------------------------------
+    tests_src = (ROOT / "tests" / "adversarial_check.py").read_text(encoding="utf-8")
+    main_src = tests_src[tests_src.index("def main() -> int:"):]
+    link_src = (ROOT / "tests" / "link_check.py").read_text(encoding="utf-8")
+    collect_src = (ROOT / "collector" / "collect.py").read_text(encoding="utf-8")
+
+    # 17. Time zone: one fixed Australia/Melbourne formatter with AEDT / AEST.
+    check(
+        "site uses one fixed Melbourne formatter",
+        'const MELBOURNE_FORMAT = new Intl.DateTimeFormat("en-AU"' in app_js
+        and 'timeZone: "Australia/Melbourne"' in app_js
+        and "hour12: true" in app_js,
+    )
+    check(
+        "site zone label is AEDT in daylight saving and AEST otherwise",
+        '"AEDT"' in app_js and '"AEST"' in app_js and "GMT+11" in app_js and "GMT+10" in app_js,
+    )
+    check("Melbourne reference summer date", melbourne_expected("2026-12-25T02:50:00Z") == "25 Dec, 1:50 pm AEDT")
+    check("Melbourne reference winter date", melbourne_expected("2026-06-25T02:50:00Z") == "25 June, 12:50 pm AEST")
+    probe = run_node_json(APP_PROBE_SCRIPT)
+    if probe is None:
+        print("NOTE: node not found; JS formatter and health display ran as static/Python checks only")
+    else:
+        check("site script ran in node", "_error" not in probe, str(probe.get("_error", ""))[:200])
+        check("site formatter shows summer date as AEDT", probe.get("summer") == "25 Dec, 1:50 pm AEDT", str(probe.get("summer")))
+        check("site formatter shows winter date as AEST", probe.get("winter") == "25 June, 12:50 pm AEST", str(probe.get("winter")))
+        check(
+            "site formatter handles daylight saving boundaries",
+            probe.get("autumn") == "5 Apr, 12:50 pm AEST" and probe.get("spring") == "4 Oct, 1:50 pm AEDT",
+            f"{probe.get('autumn')} / {probe.get('spring')}",
+        )
+        check("site formatter rejects a bad date", probe.get("bad") == "Time unknown")
+
+    # 18. Health file: written before commit, in the same commit, stable content.
+    collect_index = workflow.index("python collector/collect.py")
+    commit_index = workflow.index("Commit updated feed data")
+    add_index = workflow.index("git add docs/data/articles.json docs/data/health.json")
+    check("collector writes health before the commit step adds it", collect_index < commit_index < add_index)
+    check("health enforcement runs after the commit step", add_index < workflow.index("Enforce feed health"))
+    commit_step = workflow[commit_index:workflow.index("Enforce feed health")]
+    check("commit step checks the health file exists", "test -s docs/data/health.json" in commit_step)
+    add_lines = [line.strip() for line in commit_step.splitlines() if line.strip().startswith("git add ")]
+    check(
+        "articles and health are staged in one git add",
+        len(add_lines) == 1 and "docs/data/articles.json" in add_lines[0] and "docs/data/health.json" in add_lines[0],
+    )
+    check("articles and health go into one commit", commit_step.count("git commit") == 1)
+    check("health file has no run timestamp", not any(key in health for key in ("updated", "checkedAt", "lastRun")))
+    persisted = c.persisted_health(health)
+    check(
+        "health file has no per-run counters",
+        all(not any(key in entry for key in c.HEALTH_VOLATILE_FIELDS) for entry in persisted["outlets"]),
+    )
+    check(
+        "health file on disk uses the stable form",
+        persisted == health and set(health.keys()) == {"status", "healthy", "total", "flagged", "outlets"},
+    )
+    old_health_path = c.HEALTH_PATH
+    with tempfile.TemporaryDirectory() as temp_dir:
+        c.HEALTH_PATH = Path(temp_dir) / "health.json"
+        base_health = copy.deepcopy(good_health)
+        first_write = c.write_health(copy.deepcopy(base_health))
+        first_bytes = c.HEALTH_PATH.read_bytes()
+        bumped_health = copy.deepcopy(base_health)
+        bumped_health["updated"] = "2099-01-01T00:00:00Z"
+        bumped_health["checkedAt"] = "2099-01-01T00:00:00Z"
+        bumped_health["outlets"][0].update({"items": 999, "primaryItems": 999, "fallbackItems": 99, "new": 42})
+        second_write = c.write_health(bumped_health)
+        check(
+            "health file is not rewritten when only run details change",
+            first_write and not second_write and c.HEALTH_PATH.read_bytes() == first_bytes,
+        )
+        written_health = json.loads(c.HEALTH_PATH.read_text(encoding="utf-8"))
+        check(
+            "written health file stores no timestamp or counters",
+            "updated" not in written_health
+            and all(not any(key in entry for key in c.HEALTH_VOLATILE_FIELDS) for entry in written_health["outlets"]),
+        )
+        changed_health = copy.deepcopy(base_health)
+        changed_health["outlets"][0].update(
+            {"status": "degraded", "healthy": False, "issues": ["Main feed returned 0 items; backup source supplied 6 items"]}
+        )
+        changed_health.update({"healthy": 11, "flagged": 1, "status": "warn"})
+        third_write = c.write_health(changed_health)
+        check("health file is rewritten when an outlet status changes", third_write and c.HEALTH_PATH.read_bytes() != first_bytes)
+    c.HEALTH_PATH = old_health_path
+
+    # 19. Offline tests and workflow triggers.
+    check(
+        "test suite installs the offline guard before loading collector code",
+        "install_offline_guard()" in main_src and main_src.index("install_offline_guard()") < main_src.index("c = load_collector()"),
+    )
+    check(
+        "offline guard covers sockets and urllib",
+        all(token in tests_src for token in ["socket.socket", "socket.getaddrinfo", "urllib.request.urlopen", "http.client.HTTPSConnection"]),
+    )
+    forbidden_live_tokens = [
+        "c." + "main(", "c." + "fetch(", "c." + "fetch_page_section(",
+        "link_check." + "main(", "link_check." + "fetch_status(",
+    ]
+    check(
+        "test suite makes no live collector or link-check calls",
+        not any(token in main_src for token in forbidden_live_tokens),
+    )
+    urlopen_token = "urllib.request." + "urlopen("
+    check("test suite only calls urlopen for the guard self-test", main_src.count(urlopen_token) == 1)
+    network_tool_tokens = ["cur" + "l", "wg" + "et", "urlret" + "rieve"]
+    check("test suite does not call network tools", not any(token in main_src for token in network_tool_tokens))
+    push_section = tests_workflow[tests_workflow.index("push:"):tests_workflow.index("pull_request:")]
+    check("tests workflow push has path filters", "paths:" in push_section)
+    check(
+        "tests workflow push runs on code, test and workflow changes",
+        all(
+            pattern in push_section
+            for pattern in ['"collector/**"', '"tests/**"', '"docs/*.html"', '"docs/*.js"', '"docs/*.css"', '"docs/data/outlets.json"', '"feeds.json"', '".github/workflows/**"', '"README.md"']
+        ),
+    )
+    check(
+        "tests workflow push skips bot data-only commits",
+        "docs/data/articles.json" not in push_section
+        and "docs/data/health.json" not in push_section
+        and '"docs/**"' not in push_section
+        and '"docs/data/**"' not in push_section,
+    )
+    paths_block = push_section[push_section.index("paths:"):]
+    workflow_patterns = re.findall(r'-\s+"([^"]+)"', paths_block)
+
+    def workflow_matches(file_paths):
+        return any(fnmatch.fnmatch(path, pattern) for path in file_paths for pattern in workflow_patterns)
+
+    check("bot data commit does not match tests workflow paths", not workflow_matches(["docs/data/articles.json", "docs/data/health.json"]))
+    check(
+        "code, test and workflow files match tests workflow paths",
+        all(
+            workflow_matches([path])
+            for path in [
+                "collector/collect.py", "tests/adversarial_check.py", "docs/app.js", "docs/index.html", "docs/styles.css",
+                "docs/data/outlets.json", "feeds.json", ".github/workflows/collect.yml", "README.md",
+            ]
+        ),
+    )
+    pull_section = tests_workflow[tests_workflow.index("pull_request:"):tests_workflow.index("permissions:")]
+    check("tests workflow runs on every pull request", "pull_request:" in tests_workflow and "paths:" not in pull_section)
+    link_workflow_path = ROOT / ".github" / "workflows" / "link-check.yml"
+    link_workflow = link_workflow_path.read_text(encoding="utf-8") if link_workflow_path.exists() else ""
+    check("separate live link-check workflow exists", link_workflow_path.exists())
+    check(
+        "live link check is manual and separate from offline tests",
+        "workflow_dispatch:" in link_workflow
+        and "python tests/link_check.py" in link_workflow
+        and all(trigger not in link_workflow for trigger in ["push:", "pull_request:", "schedule:"])
+        and "link_check" not in tests_workflow,
+    )
+
+    # 20. News Corp fallback: graceful decode failure, timeout, cache, recovery.
+    fixture_now = datetime(2026, 12, 25, 3, 0, tzinfo=timezone.utc)
+    fixture_cutoff = fixture_now - timedelta(days=14)
+    fixture_pub = email.utils.format_datetime(fixture_now - timedelta(hours=2), usegmt=True)
+    herald = next(f for f in feeds if f["outlet"] == "herald-sun")
+    google_feed = {
+        "outlet": "herald-sun", "name": "Herald Sun", "domain": "heraldsun.com.au", "type": "bing",
+        "fallbackUrl": "https://news.google.com/rss/search?q=site%3Aheraldsun.com.au",
+    }
+    google_links = [f"https://news.google.com/rss/articles/CBMiTEST{i}?oc=5" for i in range(6)]
+    resolved_urls = [f"https://www.heraldsun.com.au/sport/cricket/story-{i}/news-story/hash{i}?oc=5" for i in range(6)]
+
+    def google_rss(links):
+        items = "".join(
+            f"<item><title>Story {i} - Herald Sun</title><link>{link}</link><pubDate>{fixture_pub}</pubDate>"
+            f"<source url=\"https://www.heraldsun.com.au\">Herald Sun</source></item>"
+            for i, link in enumerate(links)
+        )
+        return f'<rss version="2.0"><channel>{items}</channel></rss>'.encode("utf-8")
+
+    def raising(exc):
+        def _raise(*args, **kwargs):
+            raise exc
+        return _raise
+
+    check(
+        "google decode returns none on page timeout",
+        c.decode_google_link(google_links[0], timeout=2.0, fetch_page=raising(TimeoutError("timed out"))) is None,
+    )
+    check(
+        "google decode returns none on post timeout",
+        c.decode_google_link(google_links[0], timeout=2.0, fetch_page=lambda url, timeout: google_page, post=raising(TimeoutError("timed out"))) is None,
+    )
+    seen_timeouts = []
+
+    def capture_page(url, timeout):
+        seen_timeouts.append(timeout)
+        return google_page
+
+    def capture_post(body, timeout):
+        seen_timeouts.append(timeout)
+        return google_response
+
+    check(
+        "google decode passes its timeout to page and post requests",
+        c.decode_google_link(google_links[0], timeout=3.5, fetch_page=capture_page, post=capture_post)
+        == "https://www.couriermail.com.au/news/qld/story/news-story/abc"
+        and seen_timeouts == [3.5, 3.5],
+    )
+    check(
+        "google decode returns none on junk post response",
+        c.decode_google_link(google_links[0], fetch_page=lambda url, timeout: google_page, post=lambda body, timeout: "junk") is None,
+    )
+    check(
+        "google decode returns none when the page shape changes",
+        c.decode_google_link(google_links[0], fetch_page=lambda url, timeout: "<html>changed</html>") is None,
+    )
+    check("google host check is strict", c.is_google_host("https://news.google.com/rss/articles/CBMiX") and c.is_google_host("https://www.google.com/url?q=x") and not c.is_google_host("https://www.heraldsun.com.au/news/story"))
+    check("backup article builder rejects Google redirect links", c.make_google_article("T", "https://news.google.com/rss/articles/CBMiX", "2026-12-25T01:00:00Z", herald) is None)
+    check("saved data has no Google links", not any(c.is_google_host(a["link"]) for a in articles))
+
+    flaky_calls = []
+
+    def flaky_decode(link, timeout):
+        flaky_calls.append(timeout)
+        if len(flaky_calls) == 1:
+            raise TimeoutError("one slow link")
+        return resolved_urls[len(flaky_calls) - 1]
+
+    flaky_articles, flaky_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, sleep_fn=lambda seconds: None, fetch_fn=lambda url: google_rss(google_links),
+        decode_fn=flaky_decode, time_fn=lambda: 0.0, cache={},
+    )
+    check(
+        "one broken decode does not kill the backup run",
+        len(flaky_articles) == 5 and flaky_meta["attempted"] == 6 and flaky_meta["resolved"] == 5,
+        str(flaky_meta),
+    )
+    check("decode timeout is capped per request", all(0 < timeout <= c.GOOGLE_DECODE_TIMEOUT for timeout in flaky_calls))
+    check(
+        "backup articles carry a google id and no summary",
+        all(a["googleId"].startswith("CBMiTEST") and a["summary"] == "" and a["summarySource"] == "none" and a["source"] == "google-news" for a in flaky_articles)
+        and flaky_articles[0]["title"] == "Story 1",
+    )
+
+    fail_calls = []
+
+    def always_fail(link, timeout):
+        fail_calls.append(link)
+        return None
+
+    fail_articles, fail_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, sleep_fn=lambda seconds: None, fetch_fn=lambda url: google_rss(google_links),
+        decode_fn=always_fail, time_fn=lambda: 0.0, cache={},
+    )
+    check(
+        "repeated decode failures stop the backup for this run",
+        fail_articles == [] and len(fail_calls) == c.GOOGLE_DECODE_MAX_FAILURES and "failed repeatedly" in (fail_meta["error"] or ""),
+        str(fail_meta),
+    )
+
+    clock = {"t": 0.0}
+    budget_calls = []
+
+    def slow_fail(link, timeout):
+        budget_calls.append(timeout)
+        clock["t"] += 15.0
+        return None
+
+    budget_articles, budget_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, sleep_fn=lambda seconds: None, fetch_fn=lambda url: google_rss(google_links),
+        decode_fn=slow_fail, time_fn=lambda: clock["t"], cache={},
+    )
+    check(
+        "backup decode stops when the time budget runs out",
+        budget_articles == [] and "timed out" in (budget_meta["error"] or "") and len(budget_calls) == 3,
+        str(budget_meta),
+    )
+
+    redirect_articles, redirect_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, sleep_fn=lambda seconds: None, fetch_fn=lambda url: google_rss(google_links[:2]),
+        decode_fn=lambda link, timeout: "https://news.google.com/rss/articles/CBMiREDIRECT?oc=5", time_fn=lambda: 0.0, cache={},
+    )
+    check(
+        "backup never emits a Google redirect link",
+        redirect_articles == [] and "could not be decoded" in (redirect_meta["error"] or ""),
+        str(redirect_meta),
+    )
+
+    offsite_articles, offsite_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, limit=1, sleep_fn=lambda seconds: None, fetch_fn=lambda url: google_rss(google_links[:1]),
+        decode_fn=lambda link, timeout: "https://example.com/news/story-1", time_fn=lambda: 0.0, cache={},
+    )
+    check("backup rejects links outside the paper domain", offsite_articles == [] and offsite_meta["resolved"] == 0)
+    rss_fail_articles, rss_fail_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, fetch_fn=raising(OSError("rss down")), decode_fn=always_fail, cache={},
+    )
+    check("backup RSS failure returns no articles and an error", rss_fail_articles == [] and "rss down" in (rss_fail_meta["error"] or ""))
+
+    shared_cache = {}
+    cache_calls = []
+
+    def counting_decode(link, timeout):
+        cache_calls.append(link)
+        return resolved_urls[0]
+
+    first_cached, first_cached_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, limit=1, sleep_fn=lambda seconds: None, fetch_fn=lambda url: google_rss(google_links[:1]),
+        decode_fn=counting_decode, time_fn=lambda: 0.0, cache=shared_cache,
+    )
+    second_cached, second_cached_meta = c.collect_google_fallback(
+        google_feed, fixture_cutoff, limit=1, sleep_fn=lambda seconds: None, fetch_fn=lambda url: google_rss(google_links[:1]),
+        decode_fn=counting_decode, time_fn=lambda: 0.0, cache=shared_cache,
+    )
+    check(
+        "decoded links are cached by Google article id",
+        len(cache_calls) == 1 and first_cached_meta["resolved"] == 1 and second_cached_meta["cached"] == 1
+        and second_cached_meta["attempted"] == 0 and second_cached_meta["resolved"] == 1 and second_cached[0]["googleId"] == "CBMiTEST0",
+        f"{first_cached_meta} / {second_cached_meta}",
+    )
+    check("cache is seeded from saved fallback articles", c.google_cache_from_articles(first_cached).get("CBMiTEST0") == first_cached[0]["link"])
+
+    # Bing recovery: backup story saved, then main feed returns the same story.
+    recovery_existing = []
+    recovery_by_link = {}
+    recovery_seen = set()
+    fixture_pub_iso = (fixture_now - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    fallback_story = c.make_google_article(
+        "Storm story", "https://www.heraldsun.com.au/sport/cricket/storm-story/news-story/abc123", fixture_pub_iso, herald, google_id="CBMiRECOVER"
+    )
+    fallback_story.update({"section": "News", "sectionRaw": "", "sectionSource": "default"})
+    added_run1 = c.merge_candidates(
+        recovery_existing, [], [fallback_story], "herald-sun", fixture_cutoff, "2026-12-25T01:00:00Z", recovery_by_link, recovery_seen
+    )
+    recovery_existing.extend(added_run1)
+    check("backup story saved when the main feed fails", len(added_run1) == 1 and recovery_existing[0]["summary"] == "")
+    run1_health = c.build_health(
+        recovery_existing,
+        [{"outlet": "herald-sun", "name": "Herald Sun", "primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "usableItems": 1, "fallbackUsed": True, "fallbackItems": 1, "fallbackError": None, "new": 1}],
+        [herald], fixture_now, "2026-12-25T01:00:00Z",
+    )
+    check("rescued outlet is degraded, not ok", run1_health["outlets"][0]["status"] == "degraded" and run1_health["status"] == "warn")
+    bing_item = ET.fromstring(
+        "<item><title>Storm story</title>"
+        "<link>https://www.bing.com/news/apiclick.aspx?url=https%3A%2F%2Fwww.heraldsun.com.au%2Fsport%2Fcricket%2Fstorm-story%2Fnews-story%2Fabc123%3Foc%3D5</link>"
+        f"<pubDate>{fixture_pub}</pubDate><description>Winds cut power to thousands across Victoria.</description></item>"
+    )
+    recovered_primary = c.make_article(bing_item, herald, "bing")
+    recovery_by_link = {}
+    recovery_seen = set()
+    for saved in recovery_existing:
+        key = c.dedupe_key(saved["link"])
+        recovery_by_link[key] = saved
+        recovery_seen.add(key)
+    added_run2 = c.merge_candidates(
+        recovery_existing, [recovered_primary], [], "herald-sun", fixture_cutoff, "2026-12-25T02:30:00Z", recovery_by_link, recovery_seen
+    )
+    check(
+        "recovered Bing feed does not duplicate the backup story",
+        added_run2 == [] and len(recovery_existing) == 1
+        and c.dedupe_key(recovered_primary["link"]) == c.dedupe_key(recovery_existing[0]["link"]),
+    )
+    check(
+        "recovered Bing feed refreshes summary and section",
+        recovery_existing[0]["summary"] == "Winds cut power to thousands across Victoria."
+        and recovery_existing[0]["summarySource"] == "feed" and recovery_existing[0]["section"] == "Sport",
+        str({k: recovery_existing[0].get(k) for k in ("summary", "summarySource", "section")}),
+    )
+    run2_health = c.build_health(
+        recovery_existing,
+        [{"outlet": "herald-sun", "name": "Herald Sun", "primaryItems": 14, "primaryError": None, "usableItems": 14, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}],
+        [herald], fixture_now, "2026-12-25T02:30:00Z",
+    )
+    check(
+        "outlet returns to ok when the main feed recovers",
+        run2_health["outlets"][0]["status"] == "ok" and run2_health["outlets"][0]["healthy"]
+        and run2_health["status"] == "ok" and run2_health["flagged"] == 0,
+    )
+    check("no duplicate articles after recovery", len(recovery_existing) == 1 and len({a["link"] for a in recovery_existing}) == 1)
+    check(
+        "News Corp story dedupe ignores query strings",
+        c.dedupe_key("https://www.heraldsun.com.au/news/story-abc?itm=1") == c.dedupe_key("https://www.heraldsun.com.au/news/story-abc?oc=5")
+        and c.dedupe_key("https://www.smh.com.au/news/story?id=1") != c.dedupe_key("https://www.smh.com.au/news/story?id=2"),
+    )
+
+    # 21. Health state logic and worst-status display.
+    boundary_now = datetime(2026, 12, 25, 3, 0, tzinfo=timezone.utc)
+    state_feeds = [{"outlet": "o1", "name": "O1", "type": "bing", "fallbackUrl": "https://news.google.com/rss/search"}]
+    ok_result = [{"outlet": "o1", "name": "O1", "primaryItems": 10, "primaryError": None, "usableItems": 10, "fallbackUsed": False, "fallbackItems": 0, "fallbackError": None, "new": 0}]
+    at_24 = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-24T03:00:00Z"}], ok_result, state_feeds, boundary_now, "x")
+    under_24 = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-24T03:00:01Z"}], ok_result, state_feeds, boundary_now, "x")
+    check("outlet with no new articles for exactly 24 hours is stale", at_24["outlets"][0]["status"] == "stale" and at_24["status"] == "warn" and at_24["healthy"] == 0)
+    check("outlet just under 24 hours without new articles stays ok", under_24["outlets"][0]["status"] == "ok" and under_24["status"] == "ok")
+    down_result = [{"outlet": "o1", "name": "O1", "primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "usableItems": 0, "fallbackUsed": True, "fallbackItems": 0, "fallbackError": "Backup decode failed repeatedly; stopped for this run", "new": 0}]
+    down_state = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-25T02:00:00Z"}], down_result, state_feeds, boundary_now, "x")
+    check(
+        "outlet with 0 usable items from every source is down",
+        down_state["outlets"][0]["status"] == "down"
+        and any("Backup source failed" in issue for issue in down_state["outlets"][0]["issues"])
+        and down_state["status"] == "fail" and c.health_should_fail(down_state),
+    )
+    both_result = [{"outlet": "o1", "name": "O1", "primaryItems": 0, "primaryError": c.ZERO_ITEMS_ERROR, "usableItems": 6, "fallbackUsed": True, "fallbackItems": 6, "fallbackError": None, "new": 0}]
+    both_state = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-23T20:00:00Z"}], both_result, state_feeds, boundary_now, "x")
+    check(
+        "degraded outweighs stale when both apply",
+        both_state["outlets"][0]["status"] == "degraded" and len(both_state["outlets"][0]["issues"]) == 2 and both_state["status"] == "warn",
+    )
+    partial_result = [{"outlet": "o1", "name": "O1", "primaryItems": 3, "primaryError": None, "usableItems": 3, "fallbackUsed": True, "fallbackItems": 0, "fallbackError": "Backup decode failed repeatedly; stopped for this run", "new": 0}]
+    partial_state = c.build_health([{"outlet": "o1", "firstSeen": "2026-12-25T02:00:00Z"}], partial_result, state_feeds, boundary_now, "x")
+    check(
+        "backup decode failure with usable main items is degraded",
+        partial_state["outlets"][0]["status"] == "degraded"
+        and any("Backup source failed" in issue for issue in partial_state["outlets"][0]["issues"])
+        and partial_state["status"] == "warn" and not c.health_should_fail(partial_state),
+    )
+    if probe is not None and "_error" not in probe:
+        mixed = probe.get("mixed", {})
+        mixed_text = mixed.get("text", "")
+        check(
+            "site status note shows FAIL for a down outlet",
+            mixed_text.startswith("Last updated 25 Dec, 1:50 pm AEDT · Feed status: FAIL · 9 of 12 outlets healthy"),
+            mixed_text[:120],
+        )
+        check(
+            "site lists worst statuses first",
+            mixed_text.index("Gamma (down)") < mixed_text.index("Delta (degraded)") < mixed_text.index("Alpha (stale)")
+            and mixed.get("cls") == "status-note fail",
+            mixed_text,
+        )
+        check(
+            "site status note shows OK in winter with AEST",
+            probe.get("ok", {}).get("text") == "Last updated 25 June, 12:50 pm AEST · Feed status: OK · 12 of 12 outlets healthy · every outlet returned items and added stories in the last 24 hours"
+            and probe.get("ok", {}).get("cls") == "status-note ok",
+            str(probe.get("ok")),
+        )
+        check(
+            "site status note shows unavailable clearly",
+            "Feed status: unavailable" in probe.get("unavailable", {}).get("text", "")
+            and probe.get("unavailable", {}).get("cls") == "status-note warn",
+            str(probe.get("unavailable")),
+        )
+        check("site status ranking is down, degraded, stale, ok", probe.get("ranks") == [3, 2, 1, 0], str(probe.get("ranks")))
+
+    # 22. Summary fallback and clean endings.
+    one_long = "The " + " ".join(["word"] * 70) + "."
+    trimmed_one_long = c.trim_summary(one_long)
+    check(
+        "one long sentence trims at a word boundary with an ellipsis",
+        len(trimmed_one_long) <= 200 and trimmed_one_long.endswith("…") and one_long.startswith(trimmed_one_long[:-1])
+        and one_long[len(trimmed_one_long) - 1] == " ",
+        trimmed_one_long[-30:],
+    )
+    many_short = (
+        "First short sentence. Second short sentence. Third short sentence. Fourth short sentence. Fifth short sentence. "
+        "Sixth short sentence. Seventh short sentence. Eighth short sentence. Ninth short sentence. Tenth short sentence."
+    )
+    trimmed_many = c.trim_summary(many_short)
+    trimmed_many_sentences = c.split_sentences(trimmed_many)
+    check(
+        "several short sentences keep whole sentences up to 200 chars",
+        len(trimmed_many) <= 200
+        and trimmed_many == " ".join(c.split_sentences(many_short)[: len(trimmed_many_sentences)])
+        and 2 <= len(trimmed_many_sentences) < len(c.split_sentences(many_short)),
+        trimmed_many,
+    )
+    check(
+        "HTML entities are decoded and tags removed",
+        c.trim_summary("BHP &amp; Rio &quot;talk&quot; &#8217;now&#8217;&nbsp;and <b>more</b>.") == "BHP & Rio \"talk\" ’now’ and more.",
+        c.trim_summary("BHP &amp; Rio &quot;talk&quot; &#8217;now&#8217;&nbsp;and <b>more</b>."),
+    )
+    zero_width_text = "Zero \u200bwidth \u200cmarks \u200dand \u2060word\uFEFF joiner."
+    check("zero width characters are removed", c.trim_summary(zero_width_text) == "Zero width marks and word joiner.")
+    check(
+        "empty summary stays empty",
+        c.trim_summary("") == "" and c.trim_summary(None) == "" and c.trim_summary("   <p></p>  ") == "",
+    )
+    empty_desc_item = ET.fromstring(
+        "<item><title>No summary item</title><link>https://www.smh.com.au/sport/cricket/x-20261225-p1.html</link>"
+        f"<pubDate>{fixture_pub}</pubDate><description>   </description></item>"
+    )
+    empty_desc_article = c.make_article(empty_desc_item, {"outlet": "smh", "name": "The Sydney Morning Herald", "domain": "smh.com.au"}, "direct")
+    check(
+        "empty feed description gives no summary, not a made-up sentence",
+        empty_desc_article is not None and empty_desc_article["summary"] == "" and empty_desc_article["summarySource"] == "none",
+    )
+    check(
+        "summary without a full stop is finished",
+        c.trim_summary("Chinese state media says an explosion has torn through a chemical plant, leaving five missing")
+        == "Chinese state media says an explosion has torn through a chemical plant, leaving five missing.",
+    )
+    check(
+        "truncated comma ending becomes a word-boundary ellipsis",
+        c.finish_summary("in northern China,") == "in northern China…" and c.finish_summary("First sentence. Second part,") == "First sentence.",
+    )
+    check("closing quote stays after the full stop", c.finish_summary('He said "go"') == 'He said "go."')
+    check("legacy fallback note is stripped from saved summaries", not any(a["summary"].startswith(c.LEGACY_FALLBACK_SUMMARY_PREFIX) for a in articles))
+    check("every non-empty saved summary ends at a sentence end", all(c.ends_clean(a["summary"]) for a in articles if a["summary"]))
+    check(
+        "saved summaries never end mid-word",
+        all(not a["summary"].endswith(("…,", "… ", "…-", "…;", "…:")) for a in articles if a["summary"]),
+    )
+    check(
+        "site renders backup stories as title only",
+        'summary ? `<p>${escapeHtml(summary)}</p>` : ""' in app_js and 'article.summary || ""' in app_js,
+    )
+
+    # 23. Sections for every outlet and a per-outlet report.
+    totals_s, per_outlet_s = c.section_counts(articles)
+    check("section counts cover all 12 outlets", set(per_outlet_s) == set(outlet_ids))
+    check(
+        "section counts add up to the article total",
+        sum(totals_s.values()) == len(articles)
+        and all(sum(row.values()) == sum(1 for a in articles if a["outlet"] == outlet) for outlet, row in per_outlet_s.items()),
+    )
+    check(
+        "every outlet has articles in at least two canonical sections",
+        all(sum(1 for count in row.values() if count > 0) >= 2 for row in per_outlet_s.values()),
+    )
+    check(
+        "no saved section is a slug or a raw URL path",
+        all(a["section"] in c.CANONICAL_SECTIONS and not re.search(r"[/\\.]|^[a-z0-9-]+$", a["section"]) for a in articles),
+    )
+    check(
+        "saved raw section labels are not URLs",
+        all(not (a.get("sectionRaw") or "").lower().startswith(("http://", "https://")) and "://" not in (a.get("sectionRaw") or "") for a in articles),
+    )
+    check("saved section sources are known values", all(a.get("sectionSource") in ("category", "url", "page", "legacy", "default") for a in articles))
+    outlet_sport_urls = {f["outlet"]: f"https://www.{f['domain']}/sport/cricket/story-one" for f in feeds if f["outlet"] != "canberra-times"}
+    check("sport URLs map to Sport for all 11 non-page outlets", all(c.section_from_url(url) == "Sport" for url in outlet_sport_urls.values()))
+    check(
+        "Canberra Times page section maps to Sport",
+        c.canonical_section_hierarchical(c.parse_page_section('<meta property="article:section" content="Sport">')) == "Sport",
+    )
+    report_text = c.format_section_report(articles, feeds)
+    check(
+        "section report lists every outlet and a total row",
+        all(outlet["name"] in report_text for outlet in outlets) and "All outlets" in report_text and "Section counts per outlet" in report_text,
+    )
+    check("section report includes every canonical section", all(section[:7] in report_text for section in c.CANONICAL_SECTIONS))
+    check("collector exposes the section report flag", "--report-sections" in collect_src and "format_section_report" in collect_src)
+
+    # 24. Link checker: known blocks versus truly broken links.
+    check("News Corp 404 is broken, not a known block", link_check.classify_response("https://www.heraldsun.com.au/news/x/news-story/abc", 404)[0] == "broken")
+    check("News Corp 410 is broken, not a known block", link_check.classify_response("https://www.theaustralian.com.au/news/story/abc", 410)[0] == "broken")
+    check("non-News Corp 403 is broken", link_check.classify_response("https://www.smh.com.au/news/x", 403)[0] == "broken")
+    check(
+        "non-News Corp 401 and 451 are broken",
+        link_check.classify_response("https://www.theguardian.com/au/news/x", 401)[0] == "broken"
+        and link_check.classify_response("https://www.afr.com/news/x", 451)[0] == "broken",
+    )
+    check("link checker failures are broken and error only", link_check.FAILING_STATUSES == ("broken", "error"))
+    check(
+        "known blocks are limited to the six News Corp domains",
+        len(link_check.KNOWN_SCRIPT_BLOCKED_DOMAINS) == 6
+        and all(link_check.classify_response(f"https://www.{domain}/news/x", 403)[0] == "blocked-known" for domain in link_check.KNOWN_SCRIPT_BLOCKED_DOMAINS)
+        and link_check.classify_response("https://www.example.com/news/x", 403)[0] == "broken",
+    )
+    lc_known = link_check.check_link({"outlet": "herald-sun", "link": "https://www.heraldsun.com.au/news/x/news-story/abc"}, fetch_fn=lambda url: (403, url, ""))
+    lc_broken = link_check.check_link({"outlet": "smh", "link": "https://www.smh.com.au/news/x"}, fetch_fn=lambda url: (403, url, ""))
+    lc_news404 = link_check.check_link({"outlet": "herald-sun", "link": "https://www.heraldsun.com.au/news/x/news-story/abc"}, fetch_fn=lambda url: (404, url, ""))
+    check("check_link reports a non-News Corp 403 as broken", lc_broken["status"] == "broken" and lc_broken["http"] == 403)
+    check("check_link reports a News Corp 403 as known-blocked", lc_known["status"] == "blocked-known")
+    check("check_link reports a News Corp 404 as broken", lc_news404["status"] == "broken")
+    check(
+        "link checker prints one compact summary line",
+        "ok {counts.get('ok', 0)} | known-blocked" in link_src and "PASS: no broken links found" in link_src,
+    )
+
+    # 25. Trust wording: only claims backed by the listed research.
+    check("every why-label note states method v2.1", all("v2.1" in outlet["whyLabel"] for outlet in outlets))
+    check(
+        "every why-label note names the two evidence streams",
+        all("federal election editorial position" in outlet["whyLabel"] and "peer-reviewed or university research" in outlet["whyLabel"] for outlet in outlets),
+    )
+    check(
+        "why-label notes drop unbacked claims",
+        not any(claim in outlet["whyLabel"] for outlet in outlets for claim in ["No conflict was found", "Audience lean", "were checked"]),
+    )
+    check(
+        "why-label notes match the recorded label and confidence",
+        all(
+            outlet["whyLabel"].startswith(
+                "Split," if outlet["label"] == "Split" else f"{outlet['label']} ({outlet['point']} of 5), {outlet['confidence'].lower()} confidence"
+            )
+            for outlet in outlets
+        ),
+    )
+    check(
+        "trust pages drop the unbacked audience lean claim",
+        "Audience lean is context only" not in about and "Audience lean is shown as context only" not in about
+        and "Audience lean is shown as context only" not in index and "Audience lean is not used" in about and "Audience lean is not used" in index,
+    )
+    check(
+        "about page describes workflow failure accurately",
+        "the workflow fails when any outlet is down" in about and "If a feed fails, the workflow fails" not in about,
+    )
+    check(
+        "about page explains backup behaviour and title-only backup stories",
+        "undocumented Google link decoder" in about and "no Google link is saved" in about and "Backup stories show the headline only" in about,
+    )
+    check("about page explains Melbourne time labels", "Melbourne time" in about and "AEDT" in about and "AEST" in about)
+    check("about page says the health file has no run timestamp", "no run timestamp" in about)
+    check(
+        "home page guide text matches the inline note",
+        "open that outlet's note under the headline" in index and "jump to that outlet" not in index,
+    )
+    check(
+        "method version is v2.1 everywhere on the site",
+        "v2.0" not in site_text and "v2.2" not in site_text and "version 2.1" in about and "Method v2.1" in index,
+    )
+
+    # 26. Phone accessibility styles for focus and 200% zoom.
+    check(
+        "keyboard focus ring is styled for all controls",
+        ":focus-visible" in styles and "outline: 3px solid var(--accent)" in styles and ".site-header a:focus-visible" in styles,
+    )
+    check(
+        "search, why button and inline prose links have phone focus and tap styles",
+        "#search:focus-visible" in styles
+        and ".why-link:focus-visible" in styles
+        and ".intro a, .prose p a, .prose li a { display: inline-block;" in styles
+        and "scroll-behavior: smooth" not in styles,
+    )
+    check("very narrow zoomed layout gets single-column stats", "@media (max-width: 340px)" in styles and "grid-template-columns: 1fr" in styles)
+    check("why note and article text wrap at phone width", ".article p.why-note" in styles and "overflow-wrap: anywhere" in styles)
+    check("about page shares the responsive stylesheet", 'href="styles.css"' in about and 'name="viewport"' in about)
+
+    check(
+        "offline test suite made no unexpected network calls",
+        _NETWORK_GUARD["blocked"] == guard_calls_after_self_test and _NETWORK_GUARD["active"],
+        f"blocked calls: {_NETWORK_GUARD['blocked'] - guard_calls_after_self_test}",
+    )
+    remove_offline_guard()
+    print(report_text)
     print(f"PASS {PASS}, FAIL {FAIL}")
     return 1 if FAIL else 0
 

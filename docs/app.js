@@ -10,16 +10,50 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
+// All times on the site use one fixed formatter in Australia/Melbourne time.
+// The zone label is AEDT during daylight saving (UTC+11) and AEST otherwise
+// (UTC+10). It is derived from the offset so every browser shows the same text.
+const MELBOURNE_FORMAT = new Intl.DateTimeFormat("en-AU", {
+  day: "numeric",
+  month: "short",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "Australia/Melbourne",
+});
+
+const MELBOURNE_OFFSET_FORMAT = new Intl.DateTimeFormat("en-AU", {
+  timeZone: "Australia/Melbourne",
+  timeZoneName: "longOffset",
+});
+
+const STATUS_RANK = { down: 3, degraded: 2, stale: 1, ok: 0 };
+
+function melbourneZoneLabel(date) {
+  let offset = "";
+  try {
+    const part = MELBOURNE_OFFSET_FORMAT.formatToParts(date).find((item) => item.type === "timeZoneName");
+    offset = part ? part.value : "";
+  } catch (error) {
+    offset = "";
+  }
+  if (offset.includes("GMT+11")) return "AEDT";
+  if (offset.includes("GMT+10")) return "AEST";
+  const shortPart = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", timeZoneName: "short" })
+    .formatToParts(date)
+    .find((item) => item.type === "timeZoneName");
+  return shortPart && shortPart.value.includes("AEDT") ? "AEDT" : "AEST";
+}
+
 function formatTime(iso) {
   if (!iso) return "Time unknown";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "Time unknown";
-  return new Intl.DateTimeFormat("en-AU", {
-    day: "numeric",
-    month: "short",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(date);
+  return `${MELBOURNE_FORMAT.format(date)} ${melbourneZoneLabel(date)}`.replace(/\s+/g, " ");
+}
+
+function statusRank(status) {
+  return STATUS_RANK[status] ?? 0;
 }
 
 function labelClass(label) {
@@ -56,22 +90,28 @@ function renderHealth(data) {
   const health = state.health;
   if (!health || !Array.isArray(health.outlets) || !health.outlets.length) {
     note.className = "status-note warn";
-    note.textContent = `Last updated ${updated} · Feed health status is unavailable.`;
+    note.textContent = `Last updated ${updated} · Feed status: unavailable · health data could not be loaded`;
     return;
   }
-  const flagged = health.outlets.filter((outlet) => !outlet.healthy);
-  const healthy = typeof health.healthy === "number" ? health.healthy : health.outlets.length - flagged.length;
-  const total = typeof health.total === "number" ? health.total : health.outlets.length;
-  let text = `Last updated ${updated} · ${healthy} of ${total} outlets healthy`;
+  const outlets = health.outlets;
+  const flagged = outlets.filter((outlet) => outlet.status !== "ok");
+  const healthy = outlets.length - flagged.length;
+  const total = outlets.length;
+  // Worst status decides the overall state: any down is FAIL, anything else
+  // flagged is WARN. Flagged outlets are listed worst first.
+  const overall = outlets.some((outlet) => outlet.status === "down") ? "fail" : flagged.length ? "warn" : "ok";
+  const overallWord = { fail: "FAIL", warn: "WARN", ok: "OK" }[overall];
+  let text = `Last updated ${updated} · Feed status: ${overallWord} · ${healthy} of ${total} outlets healthy`;
   if (flagged.length) {
-    const details = flagged
+    const sorted = [...flagged].sort((a, b) => statusRank(b.status) - statusRank(a.status));
+    const details = sorted
       .slice(0, 3)
-      .map((outlet) => `${outlet.name}: ${(outlet.issues && outlet.issues[0]) || outlet.status}`);
-    text += ` · Flagged: ${details.join("; ")}${flagged.length > 3 ? `; +${flagged.length - 3} more` : ""}`;
+      .map((outlet) => `${outlet.name} (${outlet.status || "flagged"}): ${(outlet.issues && outlet.issues[0]) || outlet.status || "flagged"}`);
+    text += ` · Flagged: ${details.join("; ")}${sorted.length > 3 ? `; +${sorted.length - 3} more` : ""}`;
   } else {
     text += " · every outlet returned items and added stories in the last 24 hours";
   }
-  note.className = `status-note ${health.status === "fail" ? "fail" : flagged.length ? "warn" : "ok"}`;
+  note.className = `status-note ${overall}`;
   note.textContent = text;
 }
 
@@ -132,7 +172,7 @@ function filteredArticles() {
     const label = info.label || "Unrated";
     if (state.label !== "all" && label !== state.label) return false;
     if (!query) return true;
-    return `${article.title} ${article.summary} ${info.name}`.toLowerCase().includes(query);
+    return `${article.title} ${article.summary || ""} ${info.name}`.toLowerCase().includes(query);
   });
 }
 
@@ -147,6 +187,7 @@ function renderFeed() {
   let html = shown.map((article) => {
     const info = outletInfo(article.outlet);
     const label = info.label || "Unrated";
+    const summary = (article.summary || "").trim();
     return `
       <article class="article">
         <div class="article-top">
@@ -158,7 +199,7 @@ function renderFeed() {
         </div>
         <p class="why-note" hidden></p>
         <h2><a href="${escapeHtml(article.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a></h2>
-        <p>${escapeHtml(article.summary || "")}</p>
+        ${summary ? `<p>${escapeHtml(summary)}</p>` : ""}
       </article>
     `;
   }).join("");
