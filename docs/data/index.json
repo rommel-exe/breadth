@@ -1,20 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-26T01:30:36Z",
-  "total": 1138,
+  "updated": "2026-12-26T07:47:59Z",
+  "total": 1332,
   "outletCounts": {
-    "guardian-au": 180,
+    "guardian-au": 201,
     "canberra-times": 32,
-    "the-age": 82,
-    "smh": 82,
+    "the-age": 100,
+    "smh": 100,
     "afr": 25,
-    "the-west-australian": 193,
-    "the-australian": 122,
-    "herald-sun": 101,
-    "daily-telegraph": 76,
-    "courier-mail": 90,
-    "advertiser": 83,
-    "mercury": 72
+    "the-west-australian": 229,
+    "the-australian": 135,
+    "herald-sun": 117,
+    "daily-telegraph": 100,
+    "courier-mail": 107,
+    "advertiser": 101,
+    "mercury": 85
   },
   "shards": [
     {
@@ -22,17 +22,26 @@
       "part": 1,
       "file": "stories/2026-12.json",
       "count": 621,
-      "bytes": 499287,
-      "newest": "2026-12-26T01:29:22Z",
-      "oldest": "2026-12-24T21:00:00Z"
+      "bytes": 498765,
+      "newest": "2026-12-26T07:43:43Z",
+      "oldest": "2026-12-25T05:00:00Z"
     },
     {
       "month": "2026-12",
       "part": 2,
       "file": "stories/2026-12-2.json",
-      "count": 517,
-      "bytes": 418176,
-      "newest": "2026-12-24T20:58:09Z",
+      "count": 607,
+      "bytes": 499963,
+      "newest": "2026-12-25T05:00:00Z",
+      "oldest": "2026-12-24T02:00:38Z"
+    },
+    {
+      "month": "2026-12",
+      "part": 3,
+      "file": "stories/2026-12-3.json",
+      "count": 104,
+      "bytes": 78009,
+      "newest": "2026-12-24T01:56:38Z",
       "oldest": "2026-12-13T14:00:06Z"
     }
   ],
@@ -47,59 +56,59 @@
     "titleDuplicateStories": 12
   },
   "lastRun": {
-    "at": "2026-12-26T01:29:49Z",
-    "finished": "2026-12-26T01:30:36Z",
-    "new": 126,
+    "at": "2026-12-26T07:46:08Z",
+    "finished": "2026-12-26T07:47:59Z",
+    "new": 195,
     "rejected": 0,
     "pruned": 0,
-    "brokenRemoved": 0,
-    "sectionsFixed": 1,
+    "brokenRemoved": 1,
+    "sectionsFixed": 0,
     "summariesFixed": 10,
-    "repaired": 26,
-    "total": 1138,
+    "repaired": 12,
+    "total": 1332,
     "outlets": 12,
     "perFeed": [
       {
         "outlet": "guardian-au",
         "name": "Guardian Australia",
         "type": "direct",
-        "items": 122,
-        "new": 7
+        "items": 126,
+        "new": 21
       },
       {
         "outlet": "canberra-times",
         "name": "The Canberra Times",
         "type": "direct",
         "items": 20,
-        "new": 2
+        "new": 1
       },
       {
         "outlet": "the-age",
         "name": "The Age",
         "type": "direct",
         "items": 20,
-        "new": 8
+        "new": 18
       },
       {
         "outlet": "smh",
         "name": "The Sydney Morning Herald",
         "type": "direct",
         "items": 20,
-        "new": 8
+        "new": 18
       },
       {
         "outlet": "afr",
         "name": "Australian Financial Review",
         "type": "direct",
         "items": 20,
-        "new": 2
+        "new": 0
       },
       {
         "outlet": "the-west-australian",
         "name": "The West Australian",
         "type": "direct",
         "items": 100,
-        "new": 19
+        "new": 36
       },
       {
         "outlet": "the-australian",
@@ -118,7 +127,7 @@
         "name": "Herald Sun",
         "type": "bing",
         "items": 14,
-        "new": 13,
+        "new": 16,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -130,7 +139,7 @@
         "name": "The Daily Telegraph",
         "type": "bing",
         "items": 14,
-        "new": 6,
+        "new": 24,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -142,7 +151,7 @@
         "name": "The Courier-Mail",
         "type": "bing",
         "items": 14,
-        "new": 20,
+        "new": 17,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -154,7 +163,7 @@
         "name": "The Advertiser",
         "type": "bing",
         "items": 14,
-        "new": 16,
+        "new": 18,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -166,7 +175,7 @@
         "name": "The Mercury",
         "type": "bing",
         "items": 14,
-        "new": 12,
+        "new": 13,
         "fallback": {
           "type": "google-news",
           "items": 20,
