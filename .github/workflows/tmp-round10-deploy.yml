@@ -21,22 +21,15 @@ jobs:
       - name: Download patch
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 2 https://envs.sh/v7MDbrAv.gz -o /tmp/round10.patch.gz
+          curl -fL --retry 3 --retry-delay 2 https://envs.sh/s8D3fxIJ.gz -o /tmp/round10.patch.gz
           gzip -dc /tmp/round10.patch.gz > /tmp/round10.patch
           git apply --check /tmp/round10.patch
-      - name: Apply patch
+      - name: Apply patch and push
         run: |
           set -euo pipefail
           git apply --whitespace=nowarn /tmp/round10.patch
-      - name: Commit patch
-        run: |
-          set -euo pipefail
           git config user.name "breadth-deploy"
           git config user.email "breadth-deploy@users.noreply.github.com"
-          git rm -f .github/workflows/tmp-round10-deploy.yml
           git add -A
-          git commit -m "Round 10: same-owner copy split, honest counts, facts, zero-minute fix and permanent browser check"
-      - name: Push main
-        run: |
-          set -euo pipefail
+          git commit -m "Round 10: same-owner copy split, honest counts, facts, zero-minute fix and browser check"
           git push origin main
