@@ -374,18 +374,27 @@ function hasActiveViewFilter() {
   return state.outlet !== "all" || state.label !== "all" || state.query.trim() !== "";
 }
 
+function resetVisibleForActiveFilter() {
+  state.visible = 60;
+  if (hasActiveViewFilter() && state.loadedShards >= state.shards.length) {
+    state.visible = Math.max(60, filteredArticles().length);
+  }
+}
+
 function setOutletFilter(outlet) {
   state.outlet = outlet;
-  state.visible = 60;
   renderChips();
+  renderFeed();
+  resetVisibleForActiveFilter();
   renderFeed();
   return ensureAllShardsForActiveView();
 }
 
 function setLabelFilter(label) {
   state.label = label;
-  state.visible = 60;
   renderChips();
+  renderFeed();
+  resetVisibleForActiveFilter();
   renderFeed();
   return ensureAllShardsForActiveView();
 }
