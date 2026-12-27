@@ -1,0 +1,192 @@
+{
+  "cases": [
+    {
+      "id": "car-crashes",
+      "description": "Three different car crashes: Perth stolen vehicle, Christmas Day car fire, Boxing Day pedestrian.",
+      "forbidden_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "articles": [
+        {
+          "outlet": "the-west-australian",
+          "section": "News",
+          "headline": "Man fighting for life following suspected stolen vehicle crash in Perth’s eastern suburbs",
+          "published": "2026-12-25T05:32:56Z"
+        },
+        {
+          "outlet": "courier-mail",
+          "section": "News",
+          "headline": "Car bursts into flames in Christmas Day crash",
+          "published": "2026-12-25T06:07:01Z"
+        },
+        {
+          "outlet": "daily-telegraph",
+          "section": "News",
+          "headline": "Pedestrian fights for life after Boxing Day car crash",
+          "published": "2026-12-27T02:41:38Z"
+        }
+      ]
+    },
+    {
+      "id": "cyber-christmas",
+      "description": "Cyber outage story with an annual Christmas message card.",
+      "forbidden_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "articles": [
+        {
+          "outlet": "the-australian",
+          "section": "News",
+          "headline": "Taylor demands answers on cyber outages as Labor shutters websites for holidays",
+          "published": "2026-12-23T22:00:00Z"
+        },
+        {
+          "outlet": "daily-telegraph",
+          "section": "News",
+          "headline": "‘Things will get worse: Experts warn Anthony Albanese faces major cyber crisis’",
+          "published": "2026-12-24T10:00:00Z"
+        },
+        {
+          "outlet": "the-west-australian",
+          "section": "News",
+          "headline": "Anthony Albanese, Angus Taylor thank first responders, defence personnel in annual Christmas messages to Australians",
+          "published": "2026-12-24T06:02:24Z"
+        }
+      ]
+    },
+    {
+      "id": "live-blog-analysis",
+      "description": "Generic World news live blog with a Guardian analysis piece.",
+      "forbidden_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "articles": [
+        {
+          "outlet": "guardian-au",
+          "section": "World",
+          "headline": "Eisenkot meeting shows Trump ready to move on from Netanyahu",
+          "published": "2026-12-23T11:55:29Z"
+        },
+        {
+          "outlet": "mercury",
+          "section": "World",
+          "headline": "World news live: Chilling footage shows what Iran is building",
+          "published": "2026-12-24T04:00:00Z"
+        },
+        {
+          "outlet": "courier-mail",
+          "section": "World",
+          "headline": "World news live: Chilling footage shows what Iran is building",
+          "published": "2026-12-23T23:55:00Z"
+        }
+      ]
+    },
+    {
+      "id": "opinion-pair",
+      "description": "Two unrelated opinion/essay pieces that only share 'Forget' and 'real'.",
+      "forbidden_pairs": [
+        [
+          0,
+          1
+        ]
+      ],
+      "articles": [
+        {
+          "outlet": "the-australian",
+          "section": "News",
+          "headline": "Forget perfection — the real gift is a messy family Christmas",
+          "published": "2026-12-24T09:32:45Z"
+        },
+        {
+          "outlet": "guardian-au",
+          "section": "Opinion",
+          "headline": "Forget the seven-year itch: 20 years is the real danger zone for a marriage. But this advice could help | Philippa Perry",
+          "published": "2026-12-26T05:00:12Z"
+        }
+      ]
+    },
+    {
+      "id": "country-pair",
+      "description": "Epstein documents story and Cuba story merged on a country/name only.",
+      "forbidden_pairs": [
+        [
+          0,
+          1
+        ]
+      ],
+      "articles": [
+        {
+          "outlet": "guardian-au",
+          "section": "World",
+          "headline": "Democrats ramp up pressure on DoJ to release additional Epstein documents",
+          "published": "2026-12-26T17:24:42Z"
+        },
+        {
+          "outlet": "afr",
+          "section": "World",
+          "headline": "Trump aide says Cuba is shaky, isolated as pressure grows",
+          "published": "2026-12-26T21:58:32Z"
+        }
+      ]
+    },
+    {
+      "id": "launch-vs-strike",
+      "description": "VietJet launch cards with Qantas pilot industrial action.",
+      "forbidden_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "articles": [
+        {
+          "outlet": "afr",
+          "section": "Business",
+          "headline": "VietJet Australia’s first plane arrives to take on Qantas and Virgin",
+          "published": "2026-12-24T04:27:14Z"
+        },
+        {
+          "outlet": "the-west-australian",
+          "section": "Business",
+          "headline": "Vietjet lands first plane in Brisbane as new domestic carrier eyes 2027 launch to rival Qantas",
+          "published": "2026-12-24T08:02:09Z"
+        },
+        {
+          "outlet": "the-australian",
+          "section": "News",
+          "headline": "More Qantas flights scrapped across Melbourne and Brisbane as pilot industrial action continues",
+          "published": "2026-12-24T15:54:00Z"
+        }
+      ]
+    }
+  ]
+}

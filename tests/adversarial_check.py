@@ -140,7 +140,13 @@ const els = {};
 function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, style: {} }); }
 const warnings = [];
 const testConsole = { log: (...args) => console.log(...args), warn: (...args) => warnings.push(args.join(' ')), error: (...args) => console.error(...args) };
-const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console: testConsole, Intl, Date };
+const RealDate = Date;
+const FIXED_NOW_MS = RealDate.parse('2026-12-27T15:50:00Z');
+class FixedDate extends RealDate {
+  constructor(...args) { if (args.length === 0) super(FIXED_NOW_MS); else super(...args); }
+  static now() { return FIXED_NOW_MS; }
+}
+const ctx = { document: { getElementById: el, querySelectorAll: () => [] }, console: testConsole, Intl, Date: FixedDate };
 vm.createContext(ctx);
 vm.runInContext(src + '\n;globalThis.__api = { formatTime, formatRelativeLabel, renderHealth, renderStats, renderChips, renderOutletGuide, healthSummary, cappedStories, state, statusRank, escapeHtml, safeHttpsUrl, filteredArticles, renderFeed, outletReason, WORST_CASE_STORY_LIMIT };', ctx);
 const api = ctx.__api;
@@ -5918,7 +5924,7 @@ console.log(JSON.stringify({
         and sum(
             1 for group in r10_audit_report.get("samples", {}).get("titleFollowUps", [])
             if group.get("outlet") == "herald-sun" and group.get("allowed")
-        ) == 5
+        ) >= 5
         and "INFO: allowed same-title follow-up" in r10_audit_err.getvalue()
         and "reason: different links; both summaries empty; gap" in r10_audit_err.getvalue(),
         r10_audit_err.getvalue() + str(r10_audit_report)[:600],

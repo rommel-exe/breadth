@@ -169,6 +169,42 @@ try {
     `age ${ageMinutes.toFixed(1)}m, hidden ${banner.hidden}, text ${banner.text.slice(0, 120)}`
   );
 
+  // Round 12: deterministic stale-banner proof with an old updated timestamp.
+  const staleContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, cacheEnabled: false, bypassCSP: true });
+  const stalePage = await staleContext.newPage();
+  const staleUpdated = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
+  await stalePage.route("**/data/index.json", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...index, updated: staleUpdated }) })
+  );
+  await stalePage.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+  await stalePage.waitForSelector("#feed > article.article", { timeout: 60000 });
+  await stalePage.waitForFunction(() => {
+    const node = document.getElementById("staleBanner");
+    return !!node && !node.hidden && /out of date/i.test(node.textContent || "");
+  }, null, { timeout: 60000 });
+  const staleProof = await stalePage.evaluate(() => {
+    const node = document.getElementById("staleBanner");
+    const style = node ? getComputedStyle(node) : null;
+    return {
+      hidden: node ? node.hidden : true,
+      text: node ? node.textContent || "" : "",
+      background: style ? style.backgroundColor : "",
+      border: style ? style.borderTopColor : "",
+      color: style ? style.color : "",
+      header: document.getElementById("headerMeta")?.textContent || "",
+    };
+  });
+  check(
+    "deterministic stale test renders the amber banner with the plain age text",
+    staleProof.hidden === false
+      && /This page may be out of date\. The newest data is \d+ hours? \d+ minutes? old/.test(staleProof.text)
+      && staleProof.background === "rgb(58, 47, 18)"
+      && staleProof.border === "rgb(240, 180, 41)"
+      && /data is \d+ hours? \d+ minutes? old/.test(staleProof.header),
+    JSON.stringify(staleProof).slice(0, 320)
+  );
+  await staleContext.close();
+
   // About numbers add up.
   await page.goto(new URL("about.html", BASE_URL).toString(), { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 });

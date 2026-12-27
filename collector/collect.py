@@ -581,7 +581,10 @@ def _title_content_tokens(text: str) -> set[str]:
         word = raw.strip("'")
         if len(word) < 2 or word in _CONTENT_STOP:
             continue
-        tokens.add(_fold_word(word))
+        folded = _fold_word(word)
+        if folded in _ZERO_WEIGHT_WORDS or word in _ZERO_WEIGHT_WORDS:
+            continue
+        tokens.add(folded)
     return tokens
 
 
@@ -655,6 +658,52 @@ FACT_STOPLIST_BASELINE = frozenset({
 })
 DEFAULT_OWNER_GROUP_TOTAL = 5
 
+_ZERO_WEIGHT_WORDS = frozenset({
+    "australia", "australian", "australians", "ukraine", "russia", "russian", "israel", "israeli",
+    "china", "chinese", "us", "usa", "america", "american", "trump", "christmas", "xmas", "boxing",
+    "day", "car", "cars", "crash", "crashes", "fire", "fires", "police", "man", "woman", "killed",
+    "dies", "died", "die", "dead", "new", "live", "world", "news", "forget", "real", "why", "what",
+    "how", "the", "this", "that", "with", "from", "after", "before", "over", "into", "amid", "ahead",
+    "against", "about", "more", "most", "than", "then", "they", "their", "there", "here", "have",
+    "has", "had", "will", "would", "could", "should", "says", "said", "told", "pressure", "year",
+    "years", "week", "weeks", "time", "today", "last", "first", "one", "two", "three", "four",
+    "perth", "sydney", "melbourne", "brisbane", "adelaide", "hobart", "darwin", "canberra",
+    "queensland", "nsw", "victoria", "tasmania", "western", "south", "north", "east", "west",
+    "cuba", "iran", "chad", "lebanon", "gaza", "uk", "britain", "england", "jerusalem", "africa",
+    "europe", "asia", "pacific",
+})
+_WEAK_TOPIC_WORDS = frozenset({
+    "life", "lives", "family", "families", "people", "person", "government", "minister", "leader",
+    "country", "state", "city", "suburb", "area", "region", "home", "house", "road", "highway",
+    "morning", "night", "evening", "weekend", "holiday", "holidays", "summer", "winter", "annual",
+    "major", "latest", "breaking", "update", "updates", "urgent", "warning", "warns", "warned",
+    "claim", "claims", "report", "reports", "according", "video", "footage", "photo", "photos",
+    "best", "best-of", "review", "opinion", "analysis", "comment", "column", "essay", "question",
+    "quiz", "crossword", "list", "guide", "tips", "advice", "help", "need", "needs", "make", "makes",
+    "made", "take", "takes", "took", "give", "gives", "gave", "get", "gets", "got", "come", "comes",
+    "go", "goes", "going", "put", "puts", "set", "sets", "back", "down", "out", "off", "still",
+    "just", "also", "very", "much", "many", "some", "most", "such", "like", "when", "where", "which",
+    "while", "who", "whom", "whose", "what", "why", "how", "because", "but", "and", "for", "nor",
+    "not", "now", "only", "own", "same", "too", "under", "until", "up", "upon", "via", "was", "were",
+    "are", "is", "be", "been", "being", "am", "do", "does", "did", "doing", "done", "can", "may",
+    "might", "must", "shall", "his", "her", "hers", "him", "she", "he", "it", "its", "they", "them",
+    "our", "ours", "we", "you", "your", "yours", "my", "me", "i", "as", "at", "by", "in", "of", "on",
+    "or", "to", "if", "so", "no", "yes", "all", "any", "each", "few", "both", "other", "another",
+    "these", "those", "there", "here", "where", "every", "either", "neither", "enough",
+})
+
+_BROAD_PLACE_TOKENS = frozenset({
+    "australia", "australian", "australians", "ukraine", "russia", "russian", "israel", "israeli",
+    "china", "chinese", "us", "usa", "america", "american", "christmas", "xmas", "boxing", "day",
+    "perth", "sydney", "melbourne", "brisbane", "adelaide", "hobart", "darwin", "canberra",
+    "queensland", "nsw", "victoria", "tasmania", "western", "south", "north", "east", "west",
+    "cuba", "iran", "chad", "lebanon", "gaza", "uk", "britain", "england", "jerusalem", "africa",
+    "europe", "asia", "pacific", "world", "news", "australia", "new", "zealand",
+})
+
+_BROAD_PLACE_FOLDED = {_fold_word(item) for item in _BROAD_PLACE_TOKENS}
+
+
 _NUM_DIGITS_RE = re.compile(r"\d+(?:[.,]\d+)*(?:bn|b|m|k)?")
 _NUM_WORD_RE = re.compile(r"\b(" + "|".join(sorted(NUMBER_WORD_VALUES, key=len, reverse=True)) + r")\b", re.I)
 _CAP_WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
@@ -721,6 +770,8 @@ def _meaningful_tokens(text: str) -> dict[str, str]:
             continue
         folded = _fold_word(low)
         if folded in _GENERIC_FOLDED or low in _GENERIC_FOLDED:
+            continue
+        if folded in _ZERO_WEIGHT_WORDS or low in _ZERO_WEIGHT_WORDS:
             continue
         result.setdefault(folded, low)
     return result
@@ -1010,6 +1061,12 @@ def _fact_number_phrase(text: str, match: re.Match, raw: str, word_number: bool 
     stoplist = _fact_stoplist()
     blocked = stoplist | _GENERIC_FOLDED | _FACT_PHRASE_PREV
     after = text[match.end():]
+    score = re.match(r"\s*(?:to|[-–])\s*(\d+(?:\.\d+)?)", after, re.I)
+    if score:
+        tail = after[score.end():]
+        place = re.match(r"\s+at\s+(?:the\s+)?([A-Z][A-Za-z]+)", tail)
+        if place:
+            return f"{raw} to {score.group(1)} at the {place.group(1)}"
     if re.match(r"[A-Za-z0-9]", after) and not re.match(r"(?:km/h\b|km\b|kg\b|%|m\b)", after, re.I):
         return None
     unit = re.match(r"\s*(-[A-Za-z]+(?:-[A-Za-z]+)*|%|per\s+cent\b|km/h\b|[A-Za-z][A-Za-z0-9./-]*)", after, re.I)
@@ -1055,9 +1112,15 @@ def _fact_number_phrase(text: str, match: re.Match, raw: str, word_number: bool 
 
 
 def _fact_key_phrases(text: str) -> dict[str, tuple[str, str]]:
-    """Whole 2-3 word phrases from headline or snippet, never bare words or numbers."""
+    """Whole 2-3 word phrases from headline or snippet, never bare words or numbers.
+
+    A phrase may include one generic news word (police, Christmas) only when a
+    second, specific word makes the detail real (police station, Christmas Eve).
+    """
     stoplist = _fact_stoplist()
-    blocked = stoplist | _GENERIC_FOLDED | _FACT_PHRASE_PREV
+    blocked = _FACT_PHRASE_PREV
+    generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS
+    number_words = set(NUMBER_WORD_VALUES) | {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
     facts: dict[str, tuple[str, str]] = {}
     for clause in re.split(r"[.!?,;:()\"“”‘’|–—]", str(text or "")):
         words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", clause)
@@ -1067,9 +1130,19 @@ def _fact_key_phrases(text: str) -> dict[str, tuple[str, str]]:
                 if any(re.search(r"\d", w) for w in group):
                     continue
                 lows = [w.lower().strip("'’-") for w in group]
-                if any(len(w) < 3 or w in blocked or w in NUMBER_WORD_VALUES for w in lows):
+                bad = False
+                for original, w in zip(group, lows):
+                    short_acronym = len(original) == 2 and original.isupper() and original.isalpha()
+                    if (len(w) < 3 and not short_acronym) or w in blocked or w in number_words or w in NUMBER_WORD_VALUES:
+                        bad = True
+                        break
+                if bad:
                     continue
                 if any(w.endswith("'s") for w in lows):
+                    continue
+                folded = [_fold_word(w) for w in lows]
+                specific = [w for w in folded if w not in generic and w not in stoplist and w not in blocked]
+                if not specific:
                     continue
                 phrase = " ".join(group)
                 if re.fullmatch(r"[\d\W]+", phrase):
@@ -1105,6 +1178,36 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
             facts.setdefault("word:" + phrase.lower(), ("number", phrase))
     for _low_key, surface in _fact_name_phrases(text).items():
         facts.setdefault("name:" + surface, ("name", surface))
+    for key, (kind, surface) in _fact_key_phrases(text).items():
+        facts.setdefault(key, (kind, surface))
+    # Single proper names and distinctive single words are last-resort real details.
+    starters = _sentence_starters(text)
+    raw = str(text or "").replace("’", "'")
+    stoplist = _fact_stoplist()
+    generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS | _FACT_PHRASE_PREV | stoplist
+    number_words = set(NUMBER_WORD_VALUES) | {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
+    for match in re.finditer(r"[A-Za-z][A-Za-z'’-]*", raw):
+        word = match.group(0).strip("'’-")
+        if len(word) < 4 or not word[:1].isupper():
+            continue
+        low = word.lower()
+        if "-" in low:
+            continue
+        if low in starters or low in generic or low in _BROAD_PLACE_TOKENS or low in STORY_NAME_NOISE or low in _ENTITY_NOISE or low in COMMON_TITLE_STARTERS or low in number_words:
+            continue
+        if low.endswith("'s"):
+            continue
+        facts.setdefault("nameword:" + low, ("name", word))
+    for match in re.finditer(r"[a-z][a-z'’-]*", raw):
+        word = match.group(0).strip("'’-")
+        if len(word) < 5 or word.endswith("'s"):
+            continue
+        folded = _fold_word(word)
+        if folded in generic or folded in _ALL_ACTIONS or folded in number_words or folded in stoplist:
+            continue
+        if not re.search(r"[aeiou]", folded):
+            continue
+        facts.setdefault("topic:" + folded, ("topic", word))
     return facts
 
 
@@ -1509,6 +1612,423 @@ def _full_text_lower(feat: dict) -> str:
     return f"{feat.get('title') or ''} {feat.get('summary') or ''} {feat.get('snippet') or ''}".lower().replace("’", "'")
 
 
+def _folded_word_set(words: str) -> frozenset[str]:
+    folded = {_fold_word(word) for word in words.split()}
+    return frozenset(word for word in folded if len(word) >= 3)
+
+_STRONG_INCIDENT_TOPICS = _folded_word_set("""
+    cyclone cyclones supermoon flood floods flooding floodwater protest protests clash clashes
+    violence violent storm storms earthquake quake bushfire bushfires wildfire wildfires heatwave
+    outbreak pandemic epidemic eruption erupted blast explosion
+""")
+
+
+_ACTION_CATEGORIES: dict[str, frozenset[str]] = {
+    "incident": _folded_word_set("""
+        crash crashes crashed crashing collision collide collided fire fires flames flame blaze blazes
+        burst bursts exploded explosion explode fatal fatality dead death dies died dying kill kills
+        killed killing injure injures injured injuries injury hurt fighting fight fights fought
+        hospital hospitalised stolen theft robber robbery pedestrian driver truck vehicle
+        rollover flipped flip smash smashes smashed shooting shot stabbed stabbing stab attack attacks
+        attacked assault assaulted missing rescue rescued search searching found body bodies remains
+        capsized capsize sank sinking sink flood floods flooding floodwater cyclone cyclones storm
+        storms earthquake quake emergency incident victim victims toll bushfire bushfires wildfire
+        wildfires heatwave supermoon lights light lit lighting dazzle dazzles dazzled close closes
+        closed closure evacuate evacuated evacuation warning warnings warned warns damage damages
+        damaged destroy destroyed destroys threat threatens threatened brace braces bracing landfall
+        impact impacts surge surges spike spikes double doubles spread spreads spreading variant
+        variants cases infection infections outbreak protest protests protested protester protesters
+        clash clashes clashed violence violent erupt erupts erupted wounded wounds wound blast blasts
+    """),
+    "case": _folded_word_set("""
+        court courts judge judges magistrate magistrates trial trials charged charge charges charging
+        guilty plea pleads pleaded sentencing sentence sentenced jail prison verdict jury appeal
+        appeals accused alleges alleged unlawful corruption icac lawsuit sued defamation inquest
+        probe inquiry investigation investigate investigated arrested arrest arrests fraud stole
+        stealing theft bail remand custody conviction convicted acquitted acquittal evidence witness
+        witnesses lawyer lawyers prosecutor prosecutors
+    """),
+    "fixture": _folded_word_set("""
+        test tests match matches innings inning wicket wickets runs run score scores scored scoring
+        century goal goals try tries win wins won winning beat beats beaten defeat defeats defeated
+        draw drawn fixture fixtures round rounds game games series cup final finals semi semifinal
+        squad squads selection selected select debut debuts captain captains captaincy coach coaches
+        lineup lineups opening opener return returns returned returning ruled rule rules miss misses
+        missed missing injury injuries injured hurt changes change changed dropped drop drops firm
+        firms firmed replacement replacements replace replaces replaced locked lock bolter axed axe
+        fitness fit recall recalled call called calls side sides team teams player players batting
+        bowling bowlers bowler batter batters stumps stumped wicketkeeper keeper fielding
+    """),
+    "decision": _folded_word_set("""
+        vote votes voted voting voter voters bill bills law laws legislation parliament senate pass
+        passes passed passing fail fails failed failing failure block blocks blocked blocking reject
+        rejects rejected rejection ruling rule rules ruled order orders ordered ban bans banned halt
+        halts halted deal deals merger mergers acquisition acquisitions takeover takeovers launch
+        launches launched launching approve approves approved approval announcement announce announces
+        announced resign resigns resigned resignation sack sacked cut cuts cutting hold holds held
+        price prices rate rates warn warns warned warning demand demands demanded sign signs signed
+        signing veto vetoes vetoed threaten threatens threatened sanction sanctions tariff tariffs tax
+        taxes budget funding contract contracts agreement agreements agree agrees agreed settle
+        settles settled strike strikes striking industrial scrap scraps scrapped scrape cancel
+        cancels cancelled canceled delay delays delayed shut shuts shutdown shutters shutter close
+        closes closed closure response respond responds responded update updates updated cyber online
+        offline services service outages outage attack attacks hack hacks hacked hacker hackers
+        breach breaches breached leak leaks leaked data cards card details detail stolen exposed
+        expose exposes exposure crisis security systems system network networks website websites
+        platform platforms access illegal suspect suspected raid raids seized seize decision decided
+        decides election elections poll polls polling minister ministers premier premiers government
+        governments party coalition labor liberal national nationals greens independent independents
+        mp mps senator senators electorate seats vote campaign campaigns policy policies reform
+        reforms scheme schemes spending spend funds fund package packages plan plans planned project
+        projects construction build builds built
+    """),
+}
+_EVENT_NOUNS = _folded_word_set("""
+    message messages broadcast broadcasts speech address addresses statement statements warning
+    warnings alert alerts report reports study studies survey data figures numbers cases case
+    outbreak variant infection vaccine vaccines launch opening arrival landing flight flights plane
+    planes aircraft airline airlines route routes service services line lines cyber attack attacks
+    hack hacks breach leak outage outages shutdown shutdowns online offline website websites system
+    systems network networks security data credit card cards details detail customer customers buyers
+    electrolux bunnings malware ransomware phishing scam scams fraud theft bill bills law laws bail
+    legislation parliament senate vote votes election ruling order ban deal merger takeover approval
+    announcement decision policy reform scheme budget package plan project contract agreement strike
+    industrial action supermoon moon tides tide flooding flood weather cyclone storm heatwave
+    bushfire fire protest protests clash clashes violence rally rallies demonstration
+    demonstrations match matches test tests innings wicket wickets score run chase series cup final
+    court trial charge charges sentence bail prison jail verdict appeal judge jury magistrate
+    charged accused alleged guilty plea arrest arrested probe inquiry inquest hospital injured
+    injury death dead died crash collision fire blaze explosion missing search rescue body remains
+    police ambulance emergency
+""")
+_ALL_ACTIONS = _ACTION_CATEGORIES["incident"] | _ACTION_CATEGORIES["case"] | _ACTION_CATEGORIES["fixture"] | _ACTION_CATEGORIES["decision"] | _EVENT_NOUNS
+_ACTION_CONCEPTS: dict[str, tuple[str, frozenset[str]]] = {
+    "engagement": ("decision", _folded_word_set("engage engaged engagement proposes propose proposed proposal fiance fiancee fiances announces announced announcement announce reveal reveals revealed wedding marry married")),
+    "prayer": ("decision", _folded_word_set("pray prays prayed prayer appeal appeals appealed hope hopes hoped message messages broadcast broadcasts speech address statement")),
+    "support": ("decision", _folded_word_set("back backs backed love loves loved support supports supported endorse endorses endorsed defend defends defended praise praises praised hail hails hailed")),
+    "stampede": ("incident", _folded_word_set("stampede stampedes crush crushed crushing chaos panic surge surges")),
+    "cricket": ("fixture", _folded_word_set("catch catches caught dismissal dismiss dismissed drop dropped knock knocked stumps wicket wickets innings test match matches batting bowling batsman batsmen runs score scored century century")),
+    "launch": ("decision", _folded_word_set("launch launches launched launching arrives arrived arrival lands landed landing debut debuts unveil unveils unveiled")),
+    "shutdown": ("decision", _folded_word_set("shut shuts shutdown shutdowns close closes closed closure offline online")),
+    "laws": ("decision", _folded_word_set("law laws legislation bill bills act acts statute ban bans banned pass passes passed fail fails failed block blocks blocked")),
+    "tariff": ("decision", _decision if False else frozenset({"tariff", "tariffs", "tax", "taxes", "duty", "duties", "levy", "levies"})),
+    "court": ("case", _folded_word_set("charge charges charged court courts trial trial sentence sentenced bail guilty plea remand custody arrest arrested accused allegedly alleged unlawful")),
+}
+_LIVE_RE = re.compile(r"\b(?:live|live updates|live blog|as it happened|rolling coverage)\b", re.I)
+_OPINION_START_RE = re.compile(r"^\s*(?:forget\b|why\b|the real\b|what\b|how\b|should\b|is\b|are\b|can\b|will\b|do\b|does\b)", re.I)
+
+
+def _gate_tokens(text: str) -> set[str]:
+    raw = str(text or "").lower().replace("’", "'")
+    return {_fold_word(word) for word in re.findall(r"[a-z]+", raw) if len(word) >= 2}
+
+
+def _gate_full_tokens(feat: dict) -> set[str]:
+    cached = feat.get("_gate_full_tokens")
+    if cached is None:
+        cached = _gate_tokens(f"{feat.get('title') or ''} {feat.get('summary') or ''} {feat.get('snippet') or ''}")
+        feat["_gate_full_tokens"] = cached
+    return cached
+
+
+def _gate_concepts(tokens: set[str]) -> dict[str, set[str]]:
+    by_cat: dict[str, set[str]] = {}
+    for name, (cat, words) in _ACTION_CONCEPTS.items():
+        if tokens & words:
+            by_cat.setdefault(cat, set()).add(name)
+    return by_cat
+
+
+def _gate_title_content(feat: dict) -> set[str]:
+    cached = feat.get("_gate_title_content")
+    if cached is None:
+        tokens = _gate_tokens(feat.get("title") or "")
+        cached = {
+            token for token in tokens
+            if len(token) >= 4
+            and token not in _ZERO_WEIGHT_WORDS
+            and token not in _WEAK_TOPIC_WORDS
+            and token not in _GENERIC_FOLDED
+            and token not in _ALL_ACTIONS
+        }
+        feat["_gate_title_content"] = cached
+    return cached
+
+
+def _gate_shared_subject(fa: dict, fb: dict) -> str:
+    shared = _shared_title_entities(fa, fb)
+    for entity in shared:
+        tokens = [str(token).lower() for token in (entity.get("tokens") or set())]
+        if not tokens:
+            continue
+        gate_actions = (
+            _ACTION_CATEGORIES["incident"] | _ACTION_CATEGORIES["case"]
+            | _ACTION_CATEGORIES["fixture"] | _ACTION_CATEGORIES["decision"]
+            | _STRONG_INCIDENT_TOPICS
+        )
+        if all(
+            token in _BROAD_PLACE_TOKENS
+            or token in _BROAD_PLACE_FOLDED
+            or token in _WEAK_TOPIC_WORDS
+            or token in _COMMON_FULL_NAME_PLACES
+            or token in _TOO_COMMON_CLUSTER_NAMES
+            or token in gate_actions
+            or _fold_word(token) in gate_actions
+            for token in tokens
+        ):
+            continue
+        return str(entity.get("display") or " ".join(tokens))
+    names_a = set(fa.get("story_names") or set()) | set(fa.get("anchor_names") or set())
+    names_b = set(fb.get("story_names") or set()) | set(fb.get("anchor_names") or set())
+    for name in sorted(names_a & names_b):
+        low = str(name).lower().replace("’", "'")
+        folded = _fold_word(low)
+        if low in _ZERO_WEIGHT_WORDS or folded in _ZERO_WEIGHT_WORDS:
+            continue
+        if low in _WEAK_TOPIC_WORDS or low in _COMMON_FULL_NAME_PLACES or low in _TOO_COMMON_CLUSTER_NAMES:
+            continue
+        if low in STORY_NAME_NOISE or folded in STORY_NAME_NOISE or len(low) < 3:
+            continue
+        gate_actions = (
+            _ACTION_CATEGORIES["incident"] | _ACTION_CATEGORIES["case"]
+            | _ACTION_CATEGORIES["fixture"] | _ACTION_CATEGORIES["decision"]
+            | _STRONG_INCIDENT_TOPICS
+        )
+        if folded in gate_actions:
+            continue
+        return str(name).title()
+    rare = sorted(_gate_title_content(fa) & _gate_title_content(fb))
+    if rare:
+        return rare[0]
+    return ""
+
+
+def _live_topic_tokens(feat: dict) -> set[str]:
+    tokens = _gate_tokens(feat.get("title") or "")
+    return {
+        token for token in tokens
+        if len(token) >= 3
+        and token not in _ZERO_WEIGHT_WORDS
+        and token not in _WEAK_TOPIC_WORDS
+        and token not in {"live", "update", "updates", "updated", "blog", "rolling", "coverage", "happened"}
+    }
+
+
+def _live_guard_reason(fa: dict, fb: dict) -> str | None:
+    live_a = bool(_LIVE_RE.search(str(fa.get("title") or "")))
+    live_b = bool(_LIVE_RE.search(str(fb.get("title") or "")))
+    if not live_a and not live_b:
+        return ""
+    for live_feat, other_feat in ((fa, fb), (fb, fa)):
+        if not _LIVE_RE.search(str(live_feat.get("title") or "")):
+            continue
+        topic = _live_topic_tokens(live_feat)
+        if not topic:
+            return None
+        other_tokens = _gate_tokens(f"{other_feat.get('title') or ''} {other_feat.get('snippet') or ''}")
+        shared = topic & other_tokens
+        if len(shared) < 2:
+            return None
+    return "live-topic"
+
+
+def _opinion_guard_reason(fa: dict, fb: dict, shared_subject: str, shared_actions: set[str]) -> str | None:
+    def is_opinion(feat: dict) -> bool:
+        section = str(feat.get("section") or "").strip().lower()
+        title = str(feat.get("title") or "").strip()
+        if section == "opinion":
+            return True
+        if re.match(r"^\s*(?:forget|why|the real)\b", title, re.I):
+            return True
+        if _OPINION_START_RE.match(title) and title.endswith("?"):
+            return True
+        return False
+    if not (is_opinion(fa) or is_opinion(fb)):
+        return ""
+    if fa.get("title_norm") and fa.get("title_norm") == fb.get("title_norm"):
+        return ""
+    if shared_subject and shared_actions:
+        if shared_actions - {"forget", "real", "why", "what", "how", "the"}:
+            return ""
+    if shared_subject:
+        concepts_a = _gate_concepts(_gate_full_tokens(fa))
+        concepts_b = _gate_concepts(_gate_full_tokens(fb))
+        if any((concepts_a.get(cat, set()) & concepts_b.get(cat, set())) for cat in ("decision", "case", "fixture", "incident")):
+            return ""
+    return None
+
+
+def _infer_same_event_reason(fa: dict, fb: dict) -> str:
+    full_a, full_b = _gate_full_tokens(fa), _gate_full_tokens(fb)
+    title_a, title_b = _gate_tokens(fa.get("title") or ""), _gate_tokens(fb.get("title") or "")
+    shared_subject = _gate_shared_subject(fa, fb)
+    shared_title_content = sorted(_gate_title_content(fa) & _gate_title_content(fb))
+    same_day = False
+    if fa.get("dt") is not None and fb.get("dt") is not None:
+        same_day = abs((fa["dt"] - fb["dt"]).total_seconds()) <= 24 * 3600
+    shared_places = sorted(set(fa.get("place_names") or set()) & set(fb.get("place_names") or set()))
+    places_non_broad = [
+        place for place in shared_places
+        if str(place).lower() not in _ZERO_WEIGHT_WORDS and str(place).lower() not in _COMMON_FULL_NAME_PLACES
+    ]
+    shared_numbers = sorted(set(fa.get("anchor_numbers") or set()) & set(fb.get("anchor_numbers") or set()))
+    shared_casualty = sorted(set(fa.get("casualty_numbers") or set()) & set(fb.get("casualty_numbers") or set()))
+    full_shared = full_a & full_b
+    concepts_a = _gate_concepts(full_a)
+    concepts_b = _gate_concepts(full_b)
+    common_concepts = {
+        cat: sorted(concepts_a.get(cat, set()) & concepts_b.get(cat, set()))
+        for cat in ("incident", "case", "fixture", "decision")
+    }
+    inc_shared = (full_shared & _ACTION_CATEGORIES["incident"]) | ({common_concepts["incident"][0]} if common_concepts["incident"] else set())
+    case_shared = (full_shared & _ACTION_CATEGORIES["case"]) | ({common_concepts["case"][0]} if common_concepts["case"] else set())
+    fix_shared = (full_shared & _ACTION_CATEGORIES["fixture"]) | ({common_concepts["fixture"][0]} if common_concepts["fixture"] else set())
+    dec_shared = (full_shared & _ACTION_CATEGORIES["decision"]) | ({common_concepts["decision"][0]} if common_concepts["decision"] else set())
+    decision_concepts_a = concepts_a.get("decision", set())
+    decision_concepts_b = concepts_b.get("decision", set())
+    common_decision_concepts = decision_concepts_a & decision_concepts_b
+    any_shared = full_shared & _ALL_ACTIONS | ({c for cat in common_concepts.values() for c in cat} if any(common_concepts.values()) else set())
+    def norm_places(feat: dict) -> set[str]:
+        result = set()
+        for place in feat.get("place_names") or set():
+            low = str(place).lower()
+            low = PLACE_ALIASES.get(low, low)
+            if low == "qld":
+                low = "queensland"
+            result.add(low)
+        return result
+    places_norm_a, places_norm_b = norm_places(fa), norm_places(fb)
+    places_conflict = bool(places_norm_a and places_norm_b and not (places_norm_a & places_norm_b))
+    shared_places_norm = places_norm_a & places_norm_b
+    if inc_shared:
+        if shared_subject and shared_subject.lower() not in _WEAK_TOPIC_WORDS:
+            return "incident: " + shared_subject + "/" + sorted(inc_shared)[0]
+        if shared_casualty or shared_numbers:
+            return "incident: casualty " + ",".join((shared_casualty or shared_numbers)[:2])
+        if same_day and places_non_broad:
+            return "incident: same day " + places_non_broad[0]
+        if shared_title_content and not places_conflict:
+            return "incident: topic " + shared_title_content[0]
+        strong_incident = inc_shared & _STRONG_INCIDENT_TOPICS
+        global_incident = strong_incident & {"supermoon"}
+        named_event_topics = strong_incident & {"supermoon", "cyclon", "cyclone"}
+        gap_hours = 999.0
+        if fa.get("dt") is not None and fb.get("dt") is not None:
+            gap_hours = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
+        time_ok = same_day or (bool(global_incident) and gap_hours <= GROUP_WINDOW_HOURS)
+        if strong_incident and time_ok and not places_conflict and (shared_title_content or named_event_topics):
+            return "incident: event " + sorted(strong_incident)[0]
+    shared_entity_folded = {
+        _fold_word(str(token))
+        for entity in _shared_title_entities(fa, fb)
+        for token in (entity.get("tokens") or set())
+    }
+    topic_only = [
+        token for token in shared_title_content
+        if token not in shared_entity_folded and token not in _BROAD_PLACE_FOLDED and token not in _BROAD_PLACE_TOKENS
+    ]
+    if same_day and shared_places_norm and topic_only:
+        return "incident: " + sorted(shared_places_norm)[0] + "/" + topic_only[0]
+    if case_shared and (shared_subject or shared_title_content):
+        subject = shared_subject or shared_title_content[0]
+        return "case: " + subject + "/" + sorted(case_shared)[0]
+    boxing_a = "box" in full_a and "day" in full_a
+    boxing_b = "box" in full_b and "day" in full_b
+    sport_words = {"test", "cricket", "squad", "selection", "return", "ruled", "miss", "injury", "injured", "changes", "change", "side", "captain", "bowling", "batting", "innings", "match", "player"}
+    if boxing_a and boxing_b and (full_a & sport_words) and (full_b & sport_words):
+        return "fixture: Boxing Day Test"
+    if fix_shared and (shared_subject or shared_title_content or shared_numbers):
+        subject = shared_subject or (shared_title_content[0] if shared_title_content else shared_numbers[0])
+        return "fixture: " + subject + "/" + sorted(fix_shared)[0]
+    vague_decision_words = {"plan", "plans", "planned", "service", "services", "update", "updates", "updated", "demand", "demands", "demanded", "response", "respond", "responds", "responded", "order", "orders", "ordered", "hold", "holds", "held", "cut", "cuts", "cutting", "rate", "rates", "price", "prices", "vote", "votes", "voting", "poll", "polls"}
+    if dec_shared and (shared_subject or shared_title_content or shared_numbers):
+        decision_concepts_mismatch = (decision_concepts_a or decision_concepts_b) and not common_decision_concepts
+        if not decision_concepts_mismatch:
+            if not common_decision_concepts:
+                dec_shared = dec_shared - vague_decision_words
+            if not dec_shared:
+                dec_shared = set()
+            subject = shared_subject or (shared_title_content[0] if shared_title_content else shared_numbers[0])
+            action = sorted(dec_shared)[0] if dec_shared else ""
+            if action:
+                if shared_subject and (full_shared & _EVENT_NOUNS) and not (full_shared & _ACTION_CATEGORIES["decision"]):
+                    return "person+action: " + subject + "/" + action
+                return "decision: " + subject + "/" + action
+    action_shared = any_shared - _EVENT_NOUNS
+    action_shared -= vague_decision_words
+    if (decision_concepts_a or decision_concepts_b) and not common_decision_concepts:
+        action_shared = set()
+    if action_shared and shared_subject:
+        return "person+action: " + shared_subject + "/" + sorted(action_shared)[0]
+    return ""
+
+
+def _same_event_reason(fa: dict, fb: dict, evidence: dict | None = None) -> str:
+    live = _live_guard_reason(fa, fb)
+    if live is None:
+        return ""
+    title_a = _gate_tokens(fa.get("title") or "")
+    title_b = _gate_tokens(fb.get("title") or "")
+    full_a, full_b = _gate_full_tokens(fa), _gate_full_tokens(fb)
+    shared_subject = _gate_shared_subject(fa, fb)
+    full_shared = full_a & full_b
+    shared_actions = full_shared & _ALL_ACTIONS
+    if _opinion_guard_reason(fa, fb, shared_subject, shared_actions) is None:
+        return ""
+    exact = (
+        fa.get("title_norm")
+        and fa.get("title_norm") == fb.get("title_norm")
+        and int(fa.get("title_word_count") or 0) >= 6
+        and int(fb.get("title_word_count") or 0) >= 6
+    )
+    shared_title_nongeneric = {
+        token for token in (title_a & title_b)
+        if token not in _ZERO_WEIGHT_WORDS and token not in _WEAK_TOPIC_WORDS and token not in _GENERIC_FOLDED
+        and len(token) >= 3
+    }
+    if exact and (shared_subject or shared_title_nongeneric or shared_actions):
+        reason = _infer_same_event_reason(fa, fb)
+        return reason or "incident: exact same headline report"
+    reason = _infer_same_event_reason(fa, fb)
+    if reason:
+        return reason
+    named_overlap = {
+        token for token in shared_title_nongeneric
+        if token not in _BROAD_PLACE_TOKENS and token not in _BROAD_PLACE_FOLDED and token not in _ALL_ACTIONS and len(token) >= 3
+    }
+    if (
+        shared_subject
+        and len(named_overlap) >= 2
+        and not _split_reason(fa, fb)
+        and not _snippet_split_reason(fa, fb)
+    ):
+        return "decision: " + shared_subject + "/" + sorted(named_overlap)[0]
+    if live == "live-topic":
+        if (full_shared & _ACTION_CATEGORIES["fixture"]) or (title_a & {"test", "match", "innings", "cricket"} & title_b):
+            return "fixture: live match topic"
+        if full_shared & _ACTION_CATEGORIES["case"]:
+            return "case: live court topic"
+        if full_shared & _ACTION_CATEGORIES["decision"]:
+            return "decision: live topic"
+        return "incident: live topic"
+    return ""
+
+
+def _apply_same_event_gate(fa: dict, fb: dict, evidence: dict) -> dict | None:
+    if evidence.get("named_exception"):
+        reason = "incident: " + str(evidence["named_exception"])
+    elif evidence.get("syndicated"):
+        reason = "incident: syndicated utility item"
+    else:
+        reason = _same_event_reason(fa, fb, evidence)
+        if not reason:
+            return None
+    evidence["same_event"] = reason
+    evidence.setdefault("anchors", []).append("same-event:" + reason)
+    evidence["anchor"] = ",".join(evidence["anchors"])
+    return evidence
+
+
 def _cross_section_allowed(fa: dict, fb: dict) -> bool:
     # Round 11: section labels are a soft signal. Strong cross-section anchors
     # decide every cross-section join, not a fixed section pair.
@@ -1911,7 +2431,7 @@ def _syndicated_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
     }
 
 
-def _full_match(fa: dict, fb: dict) -> dict | None:
+def _full_match_raw(fa: dict, fb: dict) -> dict | None:
     """Return merge evidence when two articles pass the full rule, else None."""
     if fa["dt"] is None or fb["dt"] is None:
         return None
@@ -2054,12 +2574,95 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
     }
 
 
+def _same_event_fallback_evidence(fa: dict, fb: dict) -> dict | None:
+    """Round 12: a same-event join that old word anchors missed (Bunnings, Wilson)."""
+    if fa.get("dt") is None or fb.get("dt") is None:
+        return None
+    if fa.get("outlet") == fb.get("outlet"):
+        if fa.get("link_key") == fb.get("link_key"):
+            return None
+        if _daily_weather_title(fa.get("title") or "") and str(fa.get("published") or "")[:10] != str(fb.get("published") or "")[:10]:
+            return None
+    hours = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
+    if hours > GROUP_WINDOW_HOURS:
+        return None
+    reason = _same_event_reason(fa, fb)
+    if not reason:
+        return None
+    title_pair = f"{fa.get('title') or ''} {fb.get('title') or ''}"
+    if re.search(r"\b(?:superquiz|quiz|quizzes|crossword|sudoku|trivia|horoscope|tv guide|recipe|recipes|cartoon|cartoons)\b|everybody appearing|best of|best-of|best and worst|weather report", title_pair, re.I):
+        return None
+    shared_title = set(fa.get("title_words") or set()) & set(fb.get("title_words") or set())
+    shared = set(fa.get("words") or set()) & set(fb.get("words") or set())
+    shared_anchor_numbers = set(fa.get("anchor_numbers") or set()) & set(fb.get("anchor_numbers") or set())
+    strong_event_branch = reason.startswith("incident: event ")
+    relaxed_incident = reason.startswith("incident: ") and bool(shared_anchor_numbers) and len(shared) >= 4
+    if strong_event_branch:
+        if len(shared_title) < 1:
+            return None
+    elif not relaxed_incident and (len(shared_title) < 2 or not (shared_title & _ALL_ACTIONS)):
+        return None
+    subject = _gate_shared_subject(fa, fb)
+    subject_tokens = {_fold_word(w) for w in re.findall(r"[a-z]+", subject.lower().replace("'s", ""))}
+    shared_entities = _shared_title_entities(fa, fb)
+    subject_from_entity = any(
+        subject_tokens & {_fold_word(str(t)) for t in (entity.get("tokens") or set())}
+        for entity in shared_entities
+    )
+    if not subject_from_entity and not shared_anchor_numbers and not strong_event_branch:
+        return None
+    if len(shared) < 2 and not strong_event_branch:
+        return None
+    split = _split_reason(fa, fb)
+    if split and not split.startswith("names differ"):
+        return None
+    if relaxed_incident and split.startswith("names differ") and not subject_from_entity:
+        return None
+    snip_split = _snippet_split_reason(fa, fb)
+    if snip_split and not snip_split.startswith(("snippet numbers differ", "snippet names differ")):
+        return None
+    shared_words = sorted(shared)
+    display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+    anchors = ["same-event-fallback", "same-event:" + reason]
+    return {
+        "words": shared_words,
+        "words_display": display_words,
+        "names": [],
+        "numbers": sorted(set(fa.get("anchor_numbers") or set()) & set(fb.get("anchor_numbers") or set())),
+        "anchors": anchors,
+        "anchor": ",".join(anchors),
+        "same_event": reason,
+        "strong_anchor": "same-event",
+        "hours": round(hours, 2),
+        "score": (
+            len(shared_words) + 6,
+            len(shared_words),
+            5,
+            -round(hours, 4),
+        ),
+    }
+
+
+def _full_match(fa: dict, fb: dict) -> dict | None:
+    evidence = _full_match_raw(fa, fb)
+    if evidence is None:
+        return _same_event_fallback_evidence(fa, fb)
+    return _apply_same_event_gate(fa, fb, evidence)
+
+
 def _format_merge_line(record: dict) -> str:
     outlets = "+".join(str(item) for item in record.get("outlets", []))
     words = ",".join(str(item) for item in record.get("words_display", record.get("words", [])))
     anchor = str(record.get("anchor") or "")
     hours = record.get("time", record.get("hours", 0))
-    return f"merge: outlets={outlets} words={words} anchor={anchor} time={hours}h"
+    same_event = str(record.get("same_event") or "")
+    if not same_event:
+        for item in record.get("anchors", []):
+            if str(item).startswith("same-event:"):
+                same_event = str(item)[len("same-event:"):]
+                break
+    reason_part = f" same-event={same_event}" if same_event else ""
+    return f"merge: outlets={outlets} words={words} anchor={anchor}{reason_part} time={hours}h"
 
 
 def _story_headline(features: list[dict]) -> str:
@@ -2077,17 +2680,61 @@ def _story_headline(features: list[dict]) -> str:
     )
 
 
-def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], bool]:
-    """Facts written the same way in snippet text from at least two outlets.
+def _fact_support_tokens(text: str) -> set[str]:
+    raw = str(text or "").lower().replace("’", "'")
+    raw = re.sub(r"\bcyber[-\s]?attacks?\b", "cyber attack", raw)
+    raw = re.sub(r"\bcyberattack(?:s|ed|ing)?\b", "cyber attack", raw)
+    tokens = re.findall(r"[a-z0-9]+", raw)
+    result: set[str] = set()
+    for token in tokens:
+        if token:
+            result.add(token)
+            result.add(_fold_word(token))
+    return result
 
-    Headline fragments are never facts: the card already shows the headline.
-    Any fact whose words all appear in that headline is excluded.
+
+def _fact_feature_supports(feat: dict, kind: str, display: str) -> bool:
+    text = f"{feat.get('title') or ''} {feat.get('summary') or ''} {feat.get('snippet') or ''}"
+    tokens = _fact_support_tokens(text)
+    cleaned = str(display or "").lower().replace("’", "'")
+    cleaned = re.sub(r"\bcyber[-\s]?attacks?\b", "cyber attack", cleaned)
+    cleaned = re.sub(r"\bcyberattack(?:s|ed|ing)?\b", "cyber attack", cleaned)
+    parts = re.findall(r"[a-z0-9]+", cleaned)
+    if not parts:
+        return False
+    folded = [_fold_word(part) for part in parts]
+    if kind == "name":
+        if len(folded) == 1:
+            return folded[0] in tokens
+        generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS | _fact_stoplist() | _BROAD_PLACE_TOKENS
+        rare = [part for part in folded if len(part) >= 4 and part not in generic]
+        if rare and any(part in tokens for part in rare):
+            return True
+        return all(part in tokens for part in folded)
+    if kind == "number":
+        return all(part in tokens for part in folded)
+    if kind == "phrase":
+        core = [part for part in folded if part not in _ZERO_WEIGHT_WORDS and part not in _WEAK_TOPIC_WORDS]
+        if not core:
+            core = folded
+        return all(part in tokens for part in core)
+    if kind == "topic":
+        return folded[0] in tokens
+    return False
+
+
+def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], bool]:
+    """Real details supported by at least two outlets and not just headline words.
+
+    Names, contextual number phrases, key phrases and distinctive topic words
+    are candidates. A candidate is kept only when at least two outlets carry it
+    (exact wording, a full-name surname match, a number, or all key words).
     """
     if not features:
         return [], True
     stoplist = _fact_stoplist()
     headline_words: set[str] = set()
-    for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-]*", str(headline or "").lower().replace("’", "'")):
+    for token in re.findall(r"[A-Za-z0-9]+", str(headline or "").lower().replace("’", "'")):
         cleaned = token.strip("'-")
         if cleaned:
             headline_words.add(cleaned)
@@ -2096,117 +2743,130 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     for feat in features:
         for starter in feat.get("sentence_starters") or set():
             starter_keys.add(str(starter).lower().replace("’", "'"))
-    fact_outlets: dict[str, set[str]] = {}
-    fact_snippets: dict[str, int] = {}
-    fact_kind: dict[str, str] = {}
-    fact_display: dict[str, str] = {}
-    first_order: dict[str, int] = {}
-    order = 0
 
     def blocked_name(display: str) -> bool:
         low = display.lower().replace("’", "'")
         folded = _fold_word(low)
         words = [w.lower().replace("’", "'") for w in re.findall(r"[A-Za-z][A-Za-z'’\-]*", display)]
-        forms = {low, folded, low.replace("'", "’"), low.replace("’", "'")}
-        for word in words:
-            forms.add(word)
-            forms.add(word.replace("'", "’"))
-            forms.add(_fold_word(word))
-        if forms & stoplist:
+        if not words:
             return True
+        if len(words) == 1:
+            if words[0] in stoplist or folded in stoplist or folded in COMMON_TITLE_STARTERS_FOLDED:
+                return True
         if low in starter_keys or folded in starter_keys:
             return True
-        if words and (words[0] in starter_keys or _fold_word(words[0]) in starter_keys):
-            return True
-        if len(words) == 1 and (low in COMMON_TITLE_STARTERS or folded in COMMON_TITLE_STARTERS_FOLDED):
-            return True
+        if len(words) >= 2:
+            generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS
+            if not any(w not in generic and w not in stoplist and w not in _BROAD_PLACE_TOKENS for w in words):
+                return True
         return False
 
     def blocked_phrase(display: str) -> bool:
         words = [w.lower().replace("’", "'") for w in re.findall(r"[A-Za-z][A-Za-z'’\-]*", display)]
         if len(words) < 2:
             return True
-        if any(w in stoplist or w in _GENERIC_FOLDED or w in _FACT_PHRASE_PREV for w in words):
+        if any(w in _FACT_PHRASE_PREV for w in words):
             return True
-        if words[0] in starter_keys or _fold_word(words[0]) in starter_keys:
+        generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS
+        specific = [w for w in words if _fold_word(w) not in generic and w not in generic and w not in stoplist and len(w) >= 3]
+        if not specific:
             return True
         return False
 
     def in_headline(display: str) -> bool:
-        tokens = [
-            token.strip("'-")
-            for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-]*", display.lower().replace("’", "'"))
-            if token.strip("'-")
-        ]
+        low = display.lower().replace("’", "'")
+        tokens = [token for token in re.findall(r"[a-z0-9]+", low) if token]
         if not tokens:
             return True
         return all(token in headline_words or _fold_word(token) in headline_words for token in tokens)
 
-    def add_fact(key: str, kind: str, display: str, outlet_id: str) -> None:
-        nonlocal order
-        if kind == "name" and blocked_name(display):
-            return
-        if kind == "phrase" and blocked_phrase(display):
-            return
+    number_words_set = set(NUMBER_WORD_VALUES) | {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
+
+    def valid_fact(kind: str, display: str) -> bool:
+        if not display or not re.search(r"[A-Za-z%]", display) or display.strip().isdigit():
+            return False
         if in_headline(display):
-            return
-        if not re.search(r"[A-Za-z%]", display):
-            return
-        if display.strip().isdigit():
-            return
+            return False
+        if kind == "name" and blocked_name(display):
+            return False
+        if kind == "phrase" and blocked_phrase(display):
+            return False
+        if kind == "topic":
+            low = display.lower().strip()
+            folded = _fold_word(low)
+            if len(low) < 4 or not re.search(r"[A-Za-z]", low):
+                return False
+            if low in stoplist or folded in stoplist or low in number_words_set or folded in _ALL_ACTIONS:
+                return False
+            if low in _GENERIC_FOLDED or folded in _GENERIC_FOLDED or low in _ZERO_WEIGHT_WORDS or low in _WEAK_TOPIC_WORDS:
+                return False
         if kind == "number":
             words = [w.lower().strip(".,") for w in display.split()]
             if words and words[0] in {"million", "billion", "thousand", "hundred"}:
-                return
+                return False
             if len(words) >= 2 and words[-1] in {
                 "vanishes", "vanish", "lost", "lose", "failed", "fail", "including", "died", "die",
                 "killed", "injured", "missing", "found", "located", "adult", "elderly", "including",
             }:
-                return
-        if key not in first_order:
-            first_order[key] = order
-            order += 1
-            fact_kind[key] = kind
-            fact_display[key] = display
-        fact_outlets.setdefault(key, set()).add(outlet_id)
-        fact_snippets[key] = fact_snippets.get(key, 0) + 1
+                return False
+        return True
 
+    candidates: dict[str, tuple[str, list[str], int]] = {}
+    order = 0
     for feat in features:
-        outlet_id = str(feat.get("outlet") or "")
         for key, (kind, display) in (feat.get("facts") or {}).items():
-            add_fact(key, kind, display, outlet_id)
-    chosen = [key for key, outlets in fact_outlets.items() if len(outlets) >= 2]
-    primary = [key for key in chosen if fact_kind[key] in ("name", "number")]
-    phrases = [key for key in chosen if fact_kind[key] == "phrase"]
-    primary.sort(key=lambda key: (-len(fact_outlets[key]), -fact_snippets[key], 0 if fact_kind[key] == "name" else 1, -len(fact_display[key]), first_order[key]))
-    phrases.sort(key=lambda key: (-len(fact_outlets[key]), -len(fact_display[key]), first_order[key]))
+            if key not in candidates:
+                candidates[key] = (kind, [display], order)
+                order += 1
+            elif display not in candidates[key][1]:
+                candidates[key][1].append(display)
+    eligible: list[tuple[str, str, int, set[str]]] = []
+    for key, (kind, displays, first_order) in candidates.items():
+        # Case variants such as VietJet/Vietjet depend on feature order; choose
+        # the most common surface then lexical order so recomputation is stable.
+        counts = {display: displays.count(display) for display in displays}
+        display = sorted(displays, key=lambda item: (-counts[item], item))[0]
+        if not valid_fact(kind, display):
+            continue
+        supporters = {
+            str(feat.get("outlet") or "")
+            for feat in features
+            if _fact_feature_supports(feat, kind, display)
+        }
+        if len(supporters) >= 2:
+            eligible.append((kind, display, first_order, supporters))
+    primary = [item for item in eligible if item[0] in ("name", "number")]
+    phrases = [item for item in eligible if item[0] == "phrase"]
+    topics = [item for item in eligible if item[0] == "topic"]
+    primary.sort(key=lambda item: (-len(item[3]), 0 if item[0] == "name" else 1, -len(item[1]), item[2]))
+    phrases.sort(key=lambda item: (-len(item[3]), -len(item[1]), item[2]))
+    topics.sort(key=lambda item: (-len(item[3]), -len(item[1]), item[2]))
     values: list[str] = []
     seen: set[str] = set()
 
-    def add_value(key: str) -> None:
-        display = fact_display[key]
+    def add_value(display: str) -> None:
         low = display.lower()
         if low in seen or len(values) >= 6:
             return
-        tokens = set(low.split())
+        tokens = set(low.replace("-", " ").split())
         for existing in values:
-            existing_tokens = set(existing.lower().split())
+            existing_tokens = set(existing.lower().replace("-", " ").split())
             if tokens <= existing_tokens or existing_tokens <= tokens:
                 return
         seen.add(low)
         values.append(display)
 
-    if primary:
-        for key in primary:
-            add_value(key)
-    # Phrase facts fill cards that have fewer than two whole-name/number facts.
-    if len(values) < SHARED_FACTS_MIN:
-        for key in phrases:
-            add_value(key)
-            if len(values) >= SHARED_FACTS_MIN:
-                break
+    for _kind, display, _order, _supporters in primary:
+        add_value(display)
+    for _kind, display, _order, _supporters in phrases:
+        if len(values) >= 6:
+            break
+        add_value(display)
+    for _kind, display, _order, _supporters in topics:
+        if len(values) >= 6:
+            break
+        add_value(display)
     return values, len(values) < SHARED_FACTS_MIN
-
 
 def _story_article_entry(feat: dict) -> dict:
     return {
@@ -2413,7 +3073,7 @@ def _story_split_guard(fa: dict, fb: dict) -> str:
     return ""
 
 
-def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | None:
+def _story_pair_evidence_raw(ca: dict, cb: dict, features: list[dict]) -> dict | None:
     if ca["min_dt"] is None or cb["min_dt"] is None:
         return None
     span = (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0
@@ -2452,6 +3112,34 @@ def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | Non
                 ev = _strong_anchor_evidence(fa, fb, gap)
                 if ev and (best_cross is None or ev["score"] > best_cross["score"]):
                     best_cross = ev
+        if not best_cross:
+            for ma in ca["members"]:
+                for mb in cb["members"]:
+                    fa, fb = features[ma], features[mb]
+                    if fa.get("dt") is None or fb.get("dt") is None:
+                        continue
+                    gap = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
+                    if gap > GROUP_WINDOW_HOURS:
+                        continue
+                    reason = _same_event_reason(fa, fb)
+                    if not reason.startswith("incident: event "):
+                        continue
+                    shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
+                    display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+                    best_cross = {
+                        "names": [],
+                        "words": shared_words,
+                        "words_display": display_words,
+                        "anchors": ["same-event:" + reason],
+                        "anchor": "same-event:" + reason,
+                        "strong_anchor": "same-event",
+                        "headline": False,
+                        "hours": round(gap, 2),
+                        "score": (2, 0, len(shared_words), -round(gap, 4)),
+                    }
+                    break
+                if best_cross:
+                    break
         if not best_cross:
             return None
         return {
@@ -2691,6 +3379,39 @@ def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | Non
     }
 
 
+def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | None:
+    evidence = _story_pair_evidence_raw(ca, cb, features)
+    if evidence is None:
+        return None
+    if evidence.get("syndicated"):
+        evidence["same_event"] = "incident: syndicated utility item"
+        return evidence
+    best_reason = ""
+    for ma in ca.get("members", []):
+        for mb in cb.get("members", []):
+            fa, fb = features[ma], features[mb]
+            if fa.get("dt") is None or fb.get("dt") is None:
+                continue
+            gap = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
+            if evidence.get("named_exception"):
+                reason = "incident: " + str(evidence["named_exception"])
+            else:
+                if gap > GROUP_WINDOW_HOURS:
+                    continue
+                reason = _same_event_reason(fa, fb, evidence)
+            if reason:
+                best_reason = reason
+                break
+        if best_reason:
+            break
+    if not best_reason:
+        return None
+    evidence["same_event"] = best_reason
+    evidence.setdefault("anchors", []).append("same-event:" + best_reason)
+    evidence["anchor"] = ",".join(evidence["anchors"])
+    return evidence
+
+
 def _can_merge_clusters(ca: dict, cb: dict) -> bool:
     if ca.get("link_keys", set()) & cb.get("link_keys", set()):
         return False
@@ -2817,6 +3538,7 @@ def _story_merge_pass(
         first_member_b = min(cb["members"], key=lambda m: features[m]["link"])
         record = {
             "outlets": sorted(ca["outlets"] | cb["outlets"]),
+            "same_event": evidence.get("same_event", ""),
             "words": evidence["words"],
             "words_display": evidence["words_display"],
             "anchors": evidence["anchors"],
@@ -3034,6 +3756,7 @@ def _group_articles_impl(
             cluster_of[member] = keep["root"]
         record = {
             "outlets": sorted({features[i]["outlet"], features[j]["outlet"]}),
+            "same_event": evidence.get("same_event", ""),
             "words": evidence["words"],
             "words_display": evidence["words_display"],
             "anchors": evidence["anchors"],

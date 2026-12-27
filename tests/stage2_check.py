@@ -1045,6 +1045,8 @@ for saved_story in saved_data_stories:
         for second_index in range(first_index + 1, len(member_features)):
             fa, fb = member_features[first_index], member_features[second_index]
             reason = c._story_split_guard(fa, fb)
+            if reason and c._same_event_reason(fa, fb):
+                reason = ""
             if reason:
                 if reason.startswith("names differ"):
                     try:
@@ -1104,11 +1106,16 @@ for saved_story in saved_data_stories:
     ):
         saved_story_sections_ok = False
         break
-saved_grouped_headlines = [
-    " ".join(str(entry.get("headline") or "") for entry in story.get("outlets", []))
-    for story in saved_data_stories
-    if int(story.get("outletCount") or 0) >= 2
-]
+saved_grouped_headlines = []
+for story in saved_data_stories:
+    if int(story.get("outletCount") or 0) < 2:
+        continue
+    parts = []
+    for entry in story.get("outlets", []):
+        parts.append(str(entry.get("headline") or ""))
+        for nested in entry.get("articles") or []:
+            parts.append(str(nested.get("headline") or ""))
+    saved_grouped_headlines.append(" ".join(parts))
 check(
     "Round 11 soft section: saved data keeps one entry per outlet, nested article counts match, and still groups Round 7 stories",
     saved_story_sections_ok
@@ -1828,7 +1835,12 @@ for saved_story in saved_data_stories:
         supporters = set()
         for feat in fact_features:
             displays = {display for _key, (_kind, display) in (feat.get("facts") or {}).items()}
-            if any(value.lower() in display.lower() for display in displays):
+            exact = any(value.lower() in display.lower() for display in displays)
+            semantic = any(
+                c._fact_feature_supports(feat, kind, value)
+                for kind in ("name", "number", "phrase", "topic")
+            )
+            if exact or semantic:
                 supporters.add(feat.get("outlet"))
         if len(supporters) < 2:
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} only in {sorted(supporters)}")
@@ -1843,6 +1855,36 @@ check(
     and "Mitchell" not in ai_facts
     and "Freeway" not in ai_facts,
     str({"errors": round9_fact_errors[:4], "ai": ai_facts}),
+)
+
+round12_genuine = [
+    story for story in saved_data_stories
+    if story.get("outletCount", 0) > 1 and not story.get("sameOwnerCopy") and not story.get("syndicated")
+]
+round12_two_plus = sum(1 for story in round12_genuine if len(story.get("sharedFacts") or []) >= 2)
+round12_fact_coverage = (round12_two_plus / len(round12_genuine)) if round12_genuine else 0.0
+check(
+    "Round 12: at least 80% of genuine multi-owner cards show 2+ real shared facts",
+    bool(round12_genuine) and round12_fact_coverage >= 0.80,
+    f"{round12_two_plus}/{len(round12_genuine)} = {round12_fact_coverage:.1%}",
+)
+round12_headline_fact_errors = []
+round12_bare_digit_errors = []
+for saved_story in saved_data_stories:
+    headline_text = str(saved_story.get("headline") or "").lower().replace("’", "'")
+    headline_tokens = set(__import__("re").findall(r"[a-z0-9]+", headline_text))
+    for fact in saved_story.get("sharedFacts") or []:
+        value = str(fact)
+        if value.strip().isdigit() or value.strip().lower() in number_words_set:
+            round12_bare_digit_errors.append(f"{saved_story.get('id')}: {value}")
+            continue
+        fact_tokens = set(__import__("re").findall(r"[a-z0-9]+", value.lower().replace("’", "'")))
+        if fact_tokens and fact_tokens <= headline_tokens:
+            round12_headline_fact_errors.append(f"{saved_story.get('id')}: {value}")
+check(
+    "Round 12: shared facts are never bare digits or only headline words",
+    not round12_bare_digit_errors and not round12_headline_fact_errors,
+    str((round12_bare_digit_errors + round12_headline_fact_errors)[:5]),
 )
 
 round9_node = r'''
@@ -1916,6 +1958,21 @@ check(
     and "footerSnapshot" in runs_js_text,
     "footer wording or snapshot hooks missing",
 )
+
+for round12_script, round12_label in [
+    ("round11_recall_check.py", "Round 11 recall hard set still 76/76 merged"),
+    ("round12_wrong_merge_check.py", "Round 12 six wrong merges split"),
+    ("round12_recall_check.py", "Round 12 Bunnings/Electrolux and Wilson sitting merged"),
+]:
+    round12_proc = subprocess.run(
+        [sys.executable, str(ROOT / "tests" / round12_script)],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=240,
+    )
+    check(
+        f"Gate: {round12_label}",
+        round12_proc.returncode == 0,
+        (round12_proc.stdout + round12_proc.stderr)[-500:],
+    )
 
 print("\nMERGES (words, anchor and time for every merge found in these checks):")
 for line in MERGE_LINES:

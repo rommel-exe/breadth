@@ -202,7 +202,7 @@ def audit_articles(articles: list[dict]) -> dict:
         "samples": {
             "urlDuplicates": url_duplicates[:10],
             "titleDuplicates": title_duplicates[:10],
-            "titleFollowUps": title_follow_ups[:10],
+            "titleFollowUps": title_follow_ups[:20],
             "nearPairs": near_pairs[:10],
         },
     }

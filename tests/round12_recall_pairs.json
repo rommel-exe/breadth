@@ -1,0 +1,58 @@
+{
+  "events": [
+    {
+      "id": "bunnings-electrolux",
+      "description": "Bunnings / Electrolux card-data breach, one event.",
+      "articles": [
+        {
+          "outlet": "guardian-au",
+          "title": "Bunnings warns all online customers they may have been affected in cyber-attack",
+          "link": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
+          "published": "2026-12-27T04:26:39Z"
+        },
+        {
+          "outlet": "afr",
+          "title": "Bunnings warns of suspected cyberattack; Melbourne to Hobart yacht race cancelled",
+          "link": "https://www.afr.com/politics/federal/boxing-day-sales-australia-v-new-zealand-cricket-test-at-the-mcg-and-the-sydney-to-hobart-starts-after-wild-weather-20261226-p61ot5",
+          "published": "2026-12-25T22:26:57Z"
+        },
+        {
+          "outlet": "smh",
+          "title": "Credit card details leaked in Electrolux hack, Bunnings buyers warned",
+          "link": "https://www.smh.com.au/politics/federal/credit-card-details-leaked-in-electrolux-hack-bunnings-buyers-warned-20261227-p61oxu.html",
+          "published": "2026-12-27T12:44:47Z"
+        },
+        {
+          "outlet": "the-age",
+          "title": "Credit card details leaked in Electrolux hack, Bunnings buyers warned",
+          "link": "https://www.theage.com.au/politics/federal/credit-card-details-leaked-in-electrolux-hack-bunnings-buyers-warned-20261227-p61oxu.html",
+          "published": "2026-12-27T12:44:47Z"
+        }
+      ]
+    },
+    {
+      "id": "wilson-sitting",
+      "description": "Victorian pre-Christmas sitting, one event with different frames.",
+      "articles": [
+        {
+          "outlet": "the-australian",
+          "title": "Jess Wilson’s Christmas Eve bail laws defeat a wake-up call",
+          "link": "https://www.theaustralian.com.au/nation/christmas-eve-setback-a-lesson-in-humility-for-the-wilson-government/news-story/5f77dfe465581747b075efa93e4fd1ec",
+          "published": "2026-12-24T09:22:10Z"
+        },
+        {
+          "outlet": "herald-sun",
+          "title": "Wilson’s ‘adult time’ laws pass parliament; one-strike bail policy blocked",
+          "link": "https://www.heraldsun.com.au/news/victoria/wilson-government-passes-adult-crime-adult-time-youth-justice-laws-on-christmas-eve/news-story/36975552b7e62315c588085dfa70db99",
+          "published": "2026-12-25T00:50:00Z"
+        },
+        {
+          "outlet": "afr",
+          "title": "Wilson government fails to pass key laws in marathon pre-Christmas sitting",
+          "link": "https://www.afr.com/politics/the-first-law-of-the-new-wilson-government-passes-parliament-20261224-p61oo5",
+          "published": "2026-12-24T06:24:38Z"
+        }
+      ]
+    }
+  ]
+}
