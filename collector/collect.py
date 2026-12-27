@@ -451,6 +451,16 @@ _TOKEN_GENERIC_PLACES = frozenset({
     "victoria", "queensland", "tasmania", "wales",
 })
 SHORT_MEANINGFUL_WORDS = frozenset({"ai", "nsw", "act", "rba", "asx", "afl", "nrl", "abc", "bom", "ceo", "hsc"})
+STORY_NAME_NOISE = frozenset({
+    "staff", "nightly", "perthnow", "continue", "test", "get", "world", "read", "watch",
+    "listen", "video", "photo", "photos", "picture", "pictures", "source", "sources",
+    "breaking", "live", "update", "president", "prime", "premier", "mayor", "senator",
+    "governor", "king", "queen", "prince", "princess", "pope", "coach", "captain",
+    "south", "north", "east", "west", "guardian", "herald", "mercury", "courier",
+    "advertiser", "telegraph", "canberra", "times", "financial", "review", "morning",
+    "daily", "australian", "australia", "category", "far", "expert", "alarming", "urgent",
+    "don’t", "don't",
+})
 SHARED_FACTS_MIN = 2
 GROUP_WINDOW_HOURS = 48.0
 MAX_STORY_OUTLETS = 20
@@ -693,6 +703,23 @@ def _snippet_facts(snippet: str) -> dict[str, tuple[str, str]]:
     return facts
 
 
+def _leading_title_name_keys(title: str) -> set[str]:
+    """Name keys that only appear as the first word of a sentence in a title."""
+    leading: set[str] = set()
+    text = str(title or "")
+    for match in _CAP_WORD_RE.finditer(text):
+        prefix = text[:match.start()]
+        before = prefix.lstrip("‘’'\"“”([ ")
+        if before and not re.search(r"[.!?:][\s’'\"”’)\]]*$", prefix):
+            continue
+        raw = match.group(0).strip("'-").lower().replace("’", "'")
+        if raw.endswith("'s"):
+            raw = raw[:-2]
+        if raw:
+            leading.add(raw)
+    return leading
+
+
 def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
     title = str(article.get("title") or "").strip()
     summary = str(article.get("summary") or "").strip()
@@ -713,6 +740,29 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
                 anchor_numbers.add(value)
         except (TypeError, ValueError):
             pass
+    title_norm_tokens = _word_tokens(title)
+    snippet = _snippet_value(article)
+    summary_names = set(_names_from_text(summary, include_broad=False))
+    snippet_names = set(_names_from_text(snippet, include_broad=False))
+    text_story_names = summary_names | snippet_names
+    leading_title_names = _leading_title_name_keys(title)
+    story_names = {
+        name for name in _names_from_text(title, include_broad=False)
+        if name in text_story_names or name not in leading_title_names
+    }
+    story_names.update(text_story_names)
+    text_names_broad = set(_names_from_text(summary, include_broad=True))
+    for value in _names_from_text(snippet, include_broad=True):
+        text_names_broad.add(value)
+    confirmed_split_names = set(_names_from_text(title, include_broad=True)) & text_names_broad
+    story_names = {name for name in story_names if name not in STORY_NAME_NOISE and len(name) >= 2}
+    snippet_raw_names = set(_names_from_text(snippet, include_broad=False))
+    snippet_leading = _leading_title_name_keys(snippet)
+    title_split_names = set(_names_from_text(title, include_broad=True))
+    snippet_split_names = {
+        name for name in snippet_raw_names
+        if name not in snippet_leading or name in title_split_names
+    }
     parse_published_value = parse_iso(str(article.get("published") or ""))
     return {
         "article": article,
@@ -731,12 +781,18 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "word_surfaces": word_surfaces,
         "title_words": set(title_tokens),
         "title_folds": _folded_words(title),
+        "title_norm": " ".join(title_norm_tokens),
+        "title_word_count": len(title_norm_tokens),
         "anchor_names": set(_names_from_text(title, include_broad=False)),
         "name_surfaces": _names_from_text(title, include_broad=False),
+        "story_names": story_names,
         "split_names": set(_names_from_text(title, include_broad=True)),
         "split_numbers": set(title_numbers),
+        "confirmed_split_names": confirmed_split_names,
+        "snippet_split_names": snippet_split_names,
+        "snippet_split_numbers": set(_extract_numbers(snippet, include_words=True)),
         "anchor_numbers": anchor_numbers,
-        "facts": _snippet_facts(_snippet_value(article)),
+        "facts": _snippet_facts(snippet),
     }
 
 
@@ -794,6 +850,30 @@ def _split_reason(fa: dict, fb: dict) -> str:
     return ""
 
 
+def _snippet_split_reason(fa: dict, fb: dict) -> str:
+    nums_a = fa.get("snippet_split_numbers") or set()
+    nums_b = fb.get("snippet_split_numbers") or set()
+    if nums_a and nums_b:
+        only_a, only_b = nums_a - nums_b, nums_b - nums_a
+        if only_a and only_b:
+            return f"snippet numbers differ ({sorted(only_a)} vs {sorted(only_b)})"
+    names_a = fa.get("snippet_split_names") or set()
+    names_b = fb.get("snippet_split_names") or set()
+    if names_a and names_b:
+        only_a, only_b = names_a - names_b, names_b - names_a
+        if only_a and only_b:
+            return f"snippet names differ ({sorted(only_a)} vs {sorted(only_b)})"
+    return ""
+
+
+def _exact_headline_anchor(fa: dict, fb: dict) -> bool:
+    norm_a = str(fa.get("title_norm") or "")
+    norm_b = str(fb.get("title_norm") or "")
+    if not norm_a or norm_a != norm_b:
+        return False
+    return int(fa.get("title_word_count") or 0) >= 6 and int(fb.get("title_word_count") or 0) >= 6
+
+
 def _full_match(fa: dict, fb: dict) -> dict | None:
     """Return merge evidence when two articles pass the full rule, else None."""
     if fa["outlet"] == fb["outlet"]:
@@ -807,9 +887,32 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
         return None
     if _split_reason(fa, fb):
         return None
+    headline_anchor = _exact_headline_anchor(fa, fb)
+    if headline_anchor and _snippet_split_reason(fa, fb):
+        return None
     shared_set = fa["words"] & fb["words"]
     shared_names = sorted(fa["anchor_names"] & fb["anchor_names"])
     shared_numbers = sorted(fa["anchor_numbers"] & fb["anchor_numbers"])
+    if headline_anchor:
+        shared_words = sorted(shared_set)
+        display_words = sorted({fa["word_surfaces"].get(w) or fb["word_surfaces"].get(w) or w for w in shared_words})
+        anchors: list[str] = ["headline"]
+        for name in shared_names:
+            surface = fa["name_surfaces"].get(name) or fb["name_surfaces"].get(name) or name
+            anchors.append("name:" + surface)
+        for number in shared_numbers:
+            anchors.append("number:" + number)
+        return {
+            "words": shared_words,
+            "words_display": display_words,
+            "names": shared_names,
+            "numbers": shared_numbers,
+            "anchors": anchors,
+            "anchor": ",".join(anchors),
+            "headline": True,
+            "hours": round(hours, 2),
+            "score": (len(shared_words) + 4 + (2 if shared_names else 0) + (2 if shared_numbers else 0), len(fa["title_words"] & fb["title_words"]), 4, -round(hours, 4)),
+        }
     if len(shared_set) < 2:
         return None
     if not shared_names and not shared_numbers:
@@ -902,8 +1005,15 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         features,
         key=lambda f: (f["published"] or "", f["outlet"], f["link"], f["title"]),
     )
-    outlet_entries = []
+    outlet_features: list[dict] = []
+    seen_outlets: set[str] = set()
     for feat in ordered:
+        if feat["outlet"] in seen_outlets:
+            continue
+        seen_outlets.add(feat["outlet"])
+        outlet_features.append(feat)
+    outlet_entries = []
+    for feat in outlet_features:
         info = _outlet_details(feat["outlet"], outlets_map)
         outlet_entries.append({
             "outlet": feat["outlet"],
@@ -916,8 +1026,8 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
             "published": feat["published"],
             "section": feat["section"],
         })
-    first = ordered[0]
-    second = ordered[1] if len(ordered) > 1 else None
+    first = outlet_features[0]
+    second = outlet_features[1] if len(outlet_features) > 1 else None
     minutes_ahead = 0
     if second is not None and first["dt"] is not None and second["dt"] is not None:
         minutes_ahead = max(0, int(round(abs((second["dt"] - first["dt"]).total_seconds()) / 60.0)))
@@ -933,7 +1043,7 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
     story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
     return {
         "id": story_id,
-        "headline": _story_headline(ordered),
+        "headline": _story_headline(outlet_features),
         "published": max((feat["published"] for feat in ordered), default=""),
         "section": first["section"],
         "outlets": outlet_entries,
@@ -957,6 +1067,220 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
 
 def _singleton_story(article: dict, outlets_map: dict[str, dict], owner_group_total: int) -> dict:
     return _build_story([_article_feature(article, outlets_map)], outlets_map, owner_group_total)
+
+
+def _cluster_story_profile(members: list[int], features: list[dict]) -> dict:
+    names: set[str] = set()
+    title_words: set[str] = set()
+    title_folds: set[str] = set()
+    all_folds: set[str] = set()
+    word_surfaces: dict[str, str] = {}
+    name_surfaces: dict[str, str] = {}
+    for index in members:
+        feat = features[index]
+        names.update(feat.get("story_names") or set())
+        title_words.update(feat.get("title_words") or set())
+        title_folds.update(feat.get("title_folds") or set())
+        all_folds.update(feat.get("title_folds") or set())
+        all_folds.update(feat.get("title_words") or set())
+        for key, surface in (feat.get("word_surfaces") or {}).items():
+            word_surfaces.setdefault(key, surface)
+        for key, surface in (feat.get("name_surfaces") or {}).items():
+            name_surfaces.setdefault(key, surface)
+    event_cats = {
+        name for name, words in _EVENT_CATEGORY_FOLDED.items() if all_folds & words
+    }
+    return {
+        "story_names": names,
+        "title_words": title_words,
+        "title_folds": title_folds,
+        "event_cats": event_cats,
+        "word_surfaces": word_surfaces,
+        "name_surfaces": name_surfaces,
+    }
+
+
+def _story_split_guard(fa: dict, fb: dict) -> str:
+    reason = _split_reason(fa, fb)
+    if not reason:
+        return ""
+    if not reason.startswith("names differ"):
+        return reason
+    # Story-level merge uses names named in summaries/snippets as confirmed
+    # names; one-sided title words such as a quoted opening word do not name
+    # a different person or place.
+    confirmed_a = set(fa.get("split_names") or set()) & set(fa.get("confirmed_split_names") or set())
+    confirmed_b = set(fb.get("split_names") or set()) & set(fb.get("confirmed_split_names") or set())
+    if confirmed_a and confirmed_b:
+        if (confirmed_a - confirmed_b) or (confirmed_b - confirmed_a):
+            return reason
+    return ""
+
+
+def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | None:
+    if ca["min_dt"] is None or cb["min_dt"] is None:
+        return None
+    span = (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0
+    if span > GROUP_WINDOW_HOURS:
+        return None
+    shared_names = sorted(ca.get("story_names", set()) & cb.get("story_names", set()))
+    if not shared_names:
+        return None
+    shared_title = sorted((ca.get("title_words", set()) & cb.get("title_words", set())) - {
+        _fold_word(name) for name in shared_names
+    })
+    if len(shared_names) >= 2:
+        if len(shared_names) < 4 and len(shared_title) < 1:
+            return None
+        strength = 2
+        shared_words = shared_title
+        anchors = [
+            "name:" + (ca.get("name_surfaces", {}).get(name) or cb.get("name_surfaces", {}).get(name) or name.title())
+            for name in shared_names
+        ]
+    else:
+        # A single shared place name still joins two cards when the same
+        # section, the same event category and two more headline words agree.
+        if len(shared_names[0]) < 3 or ca["section"] != cb["section"] or ca["section"] != "News":
+            return None
+        if not (ca.get("event_cats", set()) & cb.get("event_cats", set())):
+            return None
+        if len(shared_title) < 2:
+            return None
+        strength = 1
+        shared_words = shared_title
+        anchors = [
+            "place:" + (ca.get("name_surfaces", {}).get(shared_names[0]) or cb.get("name_surfaces", {}).get(shared_names[0]) or shared_names[0].title())
+        ] + ["word:" + word for word in shared_words]
+    for member_a in ca["members"]:
+        for member_b in cb["members"]:
+            fa, fb = features[member_a], features[member_b]
+            if _story_split_guard(fa, fb):
+                return None
+            if len(shared_names) >= 2 and _snippet_split_reason(fa, fb):
+                return None
+    surfaces: dict[str, str] = {}
+    for index in ca["members"] + cb["members"]:
+        for key, surface in (features[index].get("word_surfaces") or {}).items():
+            surfaces.setdefault(key, surface)
+    display_words = sorted({surfaces.get(word) or word for word in shared_words})
+    return {
+        "strength": strength,
+        "names": shared_names,
+        "words": shared_words,
+        "words_display": display_words,
+        "anchors": anchors,
+        "anchor": ",".join(anchors),
+        "span": round(span, 2),
+        "hours": round(span, 2),
+        "score": (strength, len(shared_names), len(shared_words), -round(span, 4)),
+    }
+
+
+def _story_merge_pass(
+    clusters: dict[int, dict],
+    cluster_of: dict[int, int],
+    features: list[dict],
+    eligible_indices: set[int],
+    windows: list[tuple[dict, dict]],
+    trace: list[dict] | None,
+    log_fn,
+) -> None:
+    reported_over20: set[tuple[str, str]] = set()
+    while True:
+        roots = sorted(
+            root for root, cluster in clusters.items()
+            if all(member in eligible_indices for member in cluster["members"])
+        )
+        name_index: dict[str, list[int]] = {}
+        for root in roots:
+            for name in clusters[root].get("story_names", set()):
+                name_index.setdefault(name, []).append(root)
+        pairs: set[tuple[int, int]] = set()
+        for ids in name_index.values():
+            if len(ids) < 2:
+                continue
+            for i in range(len(ids)):
+                for j in range(i + 1, len(ids)):
+                    a, b = ids[i], ids[j]
+                    if a > b:
+                        a, b = b, a
+                    pairs.add((a, b))
+        best = None
+        for ra, rb in sorted(pairs):
+            ca, cb = clusters[ra], clusters[rb]
+            evidence = _story_pair_evidence(ca, cb, features)
+            if evidence is None:
+                continue
+            if ca["outlets"] == cb["outlets"]:
+                continue
+            combined_outlets = ca["outlets"] | cb["outlets"]
+            if len(combined_outlets) > MAX_STORY_OUTLETS:
+                pair_key = (min(ca["key"], cb["key"]), max(ca["key"], cb["key"]))
+                if pair_key not in reported_over20:
+                    reported_over20.add(pair_key)
+                    if log_fn:
+                        log_fn(
+                            f"grouping-report: story would have {len(combined_outlets)} outlets, "
+                            f"more than {MAX_STORY_OUTLETS}; kept split by strongest anchor ({evidence['anchor']})"
+                        )
+                continue
+            sort_key = (
+                -evidence["strength"],
+                -len(evidence["names"]),
+                -len(evidence["words"]),
+                evidence["span"],
+                min(ca["key"], cb["key"]),
+                max(ca["key"], cb["key"]),
+            )
+            if best is None or sort_key < best[0]:
+                best = (sort_key, ra, rb, evidence)
+        if best is None:
+            break
+        _, ra, rb, evidence = best
+        ca, cb = clusters[ra], clusters[rb]
+        if ca["key"] <= cb["key"]:
+            keep, drop = ca, cb
+        else:
+            keep, drop = cb, ca
+        combined_members = sorted(keep["members"] + drop["members"])
+        profile = _cluster_story_profile(combined_members, features)
+        combined_links = sorted(features[m]["link"] for m in combined_members)
+        new_cluster = {
+            "root": keep["root"],
+            "members": combined_members,
+            "outlets": ca["outlets"] | cb["outlets"],
+            "section": keep["section"],
+            "min_dt": min(ca["min_dt"], cb["min_dt"]),
+            "max_dt": max(ca["max_dt"], cb["max_dt"]),
+            "key": min(ca["key"], cb["key"]),
+            **profile,
+        }
+        clusters[keep["root"]] = new_cluster
+        del clusters[drop["root"]]
+        for member in combined_members:
+            cluster_of[member] = keep["root"]
+        first_member_a = min(ca["members"], key=lambda m: features[m]["link"])
+        first_member_b = min(cb["members"], key=lambda m: features[m]["link"])
+        record = {
+            "outlets": sorted(ca["outlets"] | cb["outlets"]),
+            "words": evidence["words"],
+            "words_display": evidence["words_display"],
+            "anchors": evidence["anchors"],
+            "anchor": evidence["anchor"],
+            "hours": evidence["hours"],
+            "time": evidence["hours"],
+            "minutes": int(round(evidence["hours"] * 60)),
+            "combined": combined_links,
+            "links": combined_links,
+            "title_a": features[first_member_a]["title"],
+            "title_b": features[first_member_b]["title"],
+            "story_merge": True,
+        }
+        if trace is not None:
+            trace.append(record)
+        if log_fn:
+            log_fn(_format_merge_line(record))
 
 
 def _group_articles_impl(
@@ -983,8 +1307,11 @@ def _group_articles_impl(
                 "published": str(article.get("published") or ""), "dt": parse_iso(str(article.get("published") or "")),
                 "link": _article_story_link(article), "link_key": _article_story_link(article),
                 "words": set(), "word_surfaces": {}, "title_words": set(), "title_folds": set(),
-                "anchor_names": set(), "name_surfaces": {}, "split_names": set(),
-                "split_numbers": set(), "anchor_numbers": set(), "facts": {},
+                "title_norm": "", "title_word_count": 0,
+                "anchor_names": set(), "name_surfaces": {}, "story_names": set(),
+                "split_names": set(), "split_numbers": set(),
+                "snippet_split_names": set(), "snippet_split_numbers": set(),
+                "anchor_numbers": set(), "facts": {},
                 "grouping_ok": False,
             })
     for index, feat in enumerate(features):
@@ -1043,6 +1370,7 @@ def _group_articles_impl(
     cluster_of: dict[int, int] = {}
     for feat in features:
         cid = feat["index"]
+        profile = _cluster_story_profile([cid], features)
         clusters[cid] = {
             "root": cid,
             "members": [cid],
@@ -1051,6 +1379,7 @@ def _group_articles_impl(
             "min_dt": feat["dt"],
             "max_dt": feat["dt"],
             "key": feat["link"],
+            **profile,
         }
         cluster_of[cid] = cid
 
@@ -1100,6 +1429,7 @@ def _group_articles_impl(
         combined_links = sorted(
             features[m]["link"] for m in combined_members
         )
+        profile = _cluster_story_profile(combined_members, features)
         new_cluster = {
             "root": keep["root"],
             "members": combined_members,
@@ -1108,6 +1438,7 @@ def _group_articles_impl(
             "min_dt": min(ca["min_dt"], cb["min_dt"]),
             "max_dt": max(ca["max_dt"], cb["max_dt"]),
             "key": min(ca["key"], cb["key"]),
+            **profile,
         }
         clusters[keep["root"]] = new_cluster
         del clusters[drop["root"]]
@@ -1131,6 +1462,10 @@ def _group_articles_impl(
             trace.append(record)
         if log_fn:
             log_fn(_format_merge_line(record))
+
+    eligible_indices = {feat["index"] for feat in eligible}
+    cutoff = now_dt - timedelta(days=MAX_AGE_DAYS)
+    _story_merge_pass(clusters, cluster_of, features, eligible_indices, [(cutoff, cutoff)], trace, log_fn)
 
     grouped_story_ids: dict[int, int] = {}
     stories: list[dict] = []
@@ -3959,7 +4294,7 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
     }
     for key, value in output.items():
         if key not in (
-            "articles", "outletCounts", "shards", "version", "total", "quality",
+            "articles", "stories", "outletCounts", "shards", "version", "total", "quality",
             "storyCount", "storyIds", "outletStoryCounts", "labelStoryCounts", "ownerGroupTotal",
         ):
             index_doc[key] = value

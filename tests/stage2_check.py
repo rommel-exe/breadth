@@ -138,10 +138,10 @@ check(
     f"multi={len(multi_keys)}",
 )
 check(
-    "every real fixture story has one outlet per article and every merge printed its words, anchor and time",
+    "every real fixture story has one outlet entry per outlet, keeps every article linked, and every merge printed its words, anchor and time",
     all(
         len({entry["outlet"] for entry in story["outlets"]}) == int(story["outletCount"])
-        and len(story["outlets"]) == len(story["articleLinks"])
+        and len(story["outlets"]) <= len(story["articleLinks"])
         for story in real_stories
     )
     and all(
@@ -422,6 +422,148 @@ check(
 
 
 # ---------------------------------------------------------------------------
+# 4c. Review round 3: exact headline anchor and strong anchor story merge
+# ---------------------------------------------------------------------------
+real_case_specs = [
+    (
+        "‘Lost one of our own’: Police officer dies chasing man from station",
+        "Queensland Police have lost one of their own after a chain of events ended in a devastating outcome no one expected.",
+        "A police officer has died while chasing down a man who allegedly fled a police station after a teenager was injured in a driving incident.",
+        "News", "2026-12-27T01:41:00Z", "2026-12-26T13:24:00Z",
+    ),
+    (
+        "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
+        "Legendary UFC star Dustin Poirier has revealed he is suffering from “irreversible” brain damage.",
+        "Legendary UFC star Dustin Poirier has revealed he is suffering from “irreversible” brain damage.",
+        "Sport", "2026-12-24T14:32:00Z", "2026-12-24T14:32:00Z",
+    ),
+    (
+        "These Australians face Christmas locked up in some of the world’s toughest prisons",
+        "Australians facing years behind bars in some of the world’s toughest prisons will spend another Christmas thousands of kilometres from home, separated from their families and facing uncertain futures.",
+        "Australians facing years behind bars in some of the world’s toughest prisons will spend another Christmas thousands of kilometres from home, separated from their families and facing uncertain futures.",
+        "News", "2026-12-24T10:00:00Z", "2026-12-24T10:00:00Z",
+    ),
+    (
+        "Woman dead and son fighting for life after late-night house fire",
+        "Emergency teams were called to the property just after 2am on Sunday.",
+        "Emergency teams were called to the property just after 2am on Sunday.",
+        "News", "2026-12-27T03:51:00Z", "2026-12-27T03:51:00Z",
+    ),
+    (
+        "States just one crisis away from fiscal disaster",
+        "And you thought the federal government had budget problems. A new report reveals the deep problems facing almost every state and territory.",
+        "And you thought the federal government had budget problems. A new report reveals the deep problems facing almost every state and territory.",
+        "Politics", "2026-12-27T02:44:00Z", "2026-12-27T02:44:00Z",
+    ),
+]
+for case_title, first_summary, second_summary, case_section, first_time, second_time in real_case_specs:
+    case_stories, _ = run_group(
+        [
+            article("a", case_title, first_summary, first_time, "real-headline-a", section=case_section),
+            article("b", case_title, second_summary, second_time, "real-headline-b", section=case_section),
+        ],
+        "2026-12-28T00:00:00Z",
+    )
+    check(
+        f"exact headline case groups: {case_title[:55]}",
+        len(case_stories) == 1
+        and case_stories[0]["outletCount"] == 2
+        and len(case_stories[0]["articleLinks"]) == 2,
+        str([(story["outletCount"], story["headline"]) for story in case_stories]),
+    )
+
+short_generic_stories, _ = run_group(
+    [
+        article("a", "Police investigate", "Police investigate a theft in Sydney.", "2026-12-20T01:00:00Z", "short-a"),
+        article("b", "Police investigate", "Police investigate a crash in Perth.", "2026-12-20T02:00:00Z", "short-b"),
+        article("c", "World news live", "World news live from London on the election.", "2026-12-20T01:00:00Z", "world-a"),
+        article("d", "World news live", "World news live from Tokyo on the typhoon.", "2026-12-20T02:00:00Z", "world-b"),
+    ],
+    "2026-12-21T00:00:00Z",
+)
+check(
+    "short generic exact headlines (Police investigate, World news live) stay split",
+    len(short_generic_stories) == 4
+    and all(story["outletCount"] == 1 for story in short_generic_stories),
+    str([(story["outletCount"], story["headline"]) for story in short_generic_stories]),
+)
+
+snippet_guard_stories, _ = run_group(
+    [
+        article("a", "Council approves new harbour bridge repair plan", "Work starts in Sydney with 12 crews on the bridge.", "2026-12-20T01:00:00Z", "snip-guard-a"),
+        article("b", "Council approves new harbour bridge repair plan", "Work starts in Melbourne with 20 crews on the bridge.", "2026-12-20T02:00:00Z", "snip-guard-b"),
+    ],
+    "2026-12-21T00:00:00Z",
+)
+check(
+    "exact headline anchor still splits when snippets name different places or numbers",
+    len(snippet_guard_stories) == 2
+    and all(story["outletCount"] == 1 for story in snippet_guard_stories),
+    str([(story["outletCount"], story["headline"]) for story in snippet_guard_stories]),
+)
+
+cleary_title_a = "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos"
+cleary_title_b = "‘This is my fiance’: Kisses in the snow, diamond sparkles as sports royalty celebrates"
+cleary_summary_a = "Australia’s biggest sporting couple are officially engaged with Nathan Cleary and Mary Fowler sharing the special news on social media."
+cleary_summary_b = "The engagement of Nathan Cleary and Mary Fowler is a star power union not seen in Australia since Lleyton and Bec Hewitt or Jesinta and Buddy Franklin."
+cleary_merge_stories, _ = run_group(
+    [
+        article("a", cleary_title_a, cleary_summary_a, "2026-12-26T13:08:00Z", "cleary-a", section="Sport"),
+        article("b", cleary_title_a, cleary_summary_a, "2026-12-26T15:01:00Z", "cleary-b", section="Sport"),
+        article("c", cleary_title_b, cleary_summary_b, "2026-12-27T01:34:00Z", "cleary-c", section="News"),
+        article("a", cleary_title_b, cleary_summary_b, "2026-12-27T01:34:00Z", "cleary-a2", section="News"),
+    ],
+    "2026-12-28T00:00:00Z",
+)
+cleary_merged = cleary_merge_stories[0] if len(cleary_merge_stories) == 1 else {}
+check(
+    "strong anchor story merge joins the Cleary/Fowler cards across sections and keeps overlapping outlet articles",
+    len(cleary_merge_stories) == 1
+    and cleary_merged.get("outletCount") == 3
+    and len(cleary_merged.get("outlets") or []) == 3
+    and len({entry.get("outlet") for entry in cleary_merged.get("outlets") or []}) == 3
+    and len(cleary_merged.get("articleLinks") or []) == 4,
+    str([(story["outletCount"], len(story["articleLinks"]), [entry.get("outlet") for entry in story["outlets"]]) for story in cleary_merge_stories]),
+)
+
+weather_merge_stories, _ = run_group(
+    [
+        article("a", "Sydney shivers through coldest Christmas in 14 years as storms spark flash floods", "After sweating through a heatwave earlier in the week, Sydneysiders were hit with almost North Pole-like conditions, including some flash flooding and huge surf.", "2026-12-24T22:03:00Z", "weather-a"),
+        article("b", "Sydney shivers through coldest Christmas in 14 years as storms spark flash floods", "After sweating through a heatwave earlier in the week, Sydneysiders were hit with almost North Pole-like conditions, including some flash flooding and huge surf.", "2026-12-24T22:03:00Z", "weather-b"),
+        article("c", "Wild weather floods roads across Sydney on Christmas Day", "Some roads in Sydney are closed or flooded in wild Christmas weather.", "2026-12-25T01:46:00Z", "weather-c"),
+        article("c", "Sydney hit by wild Christmas Day weather", "Some of Sydney’s most popular beaches were closed on Christmas Day as dangerous surf and weather lashed the coast.", "2026-12-25T08:01:00Z", "weather-c2"),
+        article("d", "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach", "Wild footage has emerged of the moment a group of people were lashed by massive waves at a popular beach on Christmas Day.", "2026-12-25T08:01:00Z", "weather-d"),
+    ],
+    "2026-12-26T00:00:00Z",
+)
+weather_merged = weather_merge_stories[0] if len(weather_merge_stories) == 1 else {}
+check(
+    "strong anchor story merge joins the Sydney Christmas weather cards and keeps every article linked",
+    len(weather_merge_stories) == 1
+    and weather_merged.get("outletCount") == 4
+    and len({entry.get("outlet") for entry in weather_merged.get("outlets") or []}) == 4
+    and len(weather_merged.get("articleLinks") or []) == 5,
+    str([(story["outletCount"], len(story["articleLinks"])) for story in weather_merge_stories]),
+)
+
+story_guard_stories, _ = run_group(
+    [
+        article("a", "Nathan Cleary and Mary Fowler celebrate engagement with 2 photos", "Nathan Cleary and Mary Fowler shared engagement photos.", "2026-12-20T01:00:00Z", "story-guard-a"),
+        article("b", "Nathan Cleary and Mary Fowler celebrate engagement with 2 photos", "Nathan Cleary and Mary Fowler shared engagement photos.", "2026-12-20T02:00:00Z", "story-guard-b"),
+        article("c", "Nathan Cleary and Mary Fowler celebrate engagement with 5 photos", "Nathan Cleary and Mary Fowler shared engagement photos.", "2026-12-20T03:00:00Z", "story-guard-c"),
+        article("d", "Nathan Cleary and Mary Fowler celebrate engagement with 5 photos", "Nathan Cleary and Mary Fowler shared engagement photos.", "2026-12-20T04:00:00Z", "story-guard-d"),
+    ],
+    "2026-12-21T00:00:00Z",
+)
+check(
+    "strong anchor story merge keeps the split signal as guard when numbers differ",
+    len(story_guard_stories) == 2
+    and all(story["outletCount"] == 2 for story in story_guard_stories),
+    str([(story["outletCount"], story["headline"]) for story in story_guard_stories]),
+)
+
+
+# ---------------------------------------------------------------------------
 # 5. Two stories that share only common or generic words
 # ---------------------------------------------------------------------------
 common_a = article(
@@ -620,7 +762,7 @@ check(
 )
 
 big_articles = [
-    article(f"o{i:02d}", "Regional rail line reopens after major upgrade", f"Regional rail line reopens after major upgrade, operator {i} reports.", "2026-12-20T01:00:00Z", f"big-{i}")
+    article(f"o{i:02d}", "Regional rail line reopens after major upgrade", "Regional rail line reopens after major upgrade, the operator reports.", "2026-12-20T01:00:00Z", f"big-{i}")
     for i in range(25)
 ]
 big_outlets = [{"id": f"o{i:02d}", "name": f"Outlet {i}", "label": "Centre", "group": f"Group {i}"} for i in range(25)]
@@ -764,6 +906,7 @@ for saved_shard in saved_data_index.get("shards", []):
     saved_data_articles.extend(saved_doc.get("articles", []))
     saved_data_stories.extend(saved_doc.get("stories", []))
 saved_now = saved_data_index.get("updated") or fixed_now
+saved_article_by_link = {item["link"]: item for item in saved_data_articles}
 saved_regrouped = c.group_articles(saved_data_articles, now=saved_now, log_fn=None)
 saved_real_outlets_map = c._load_outlets()
 saved_feature_by_link = {
@@ -777,11 +920,36 @@ for saved_story in saved_data_stories:
     for first_index in range(len(member_features)):
         for second_index in range(first_index + 1, len(member_features)):
             fa, fb = member_features[first_index], member_features[second_index]
-            reason = c._split_reason(fa, fb)
+            reason = c._story_split_guard(fa, fb)
             if reason:
                 saved_split_violations.append({"story": saved_story.get("id"), "reason": reason, "a": fa["title"], "b": fb["title"]})
 check(
-    "saved data matches fresh grouping and no saved grouped story breaks the tightened adversarial split signals",
+    "round 3 saved data groups the Cleary/Fowler engagement and Sydney Christmas weather into one story each",
+    any(
+        all(any(needle in (entry.get("headline") or "") for entry in story.get("outlets", [])) for needle in (
+            "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler",
+            "‘This is my fiance’: Kisses in the snow",
+        ))
+        for story in saved_data_stories
+    )
+    and any(
+        all(any(
+            needle in str(saved_article_by_link.get(link, {}).get("title") or "")
+            for link in story.get("articleLinks", [])
+        ) for needle in (
+            "Sydney shivers through coldest Christmas in 14 years",
+            "Wild weather floods roads across Sydney on Christmas Day",
+            "Sydney hit by wild Christmas Day weather",
+            "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach",
+        ))
+        and int(story.get("outletCount") or 0) == 6
+        and len({entry.get("outlet") for entry in story.get("outlets", [])}) == 6
+        for story in saved_data_stories
+    ),
+    "missing merged Cleary/Fowler or Sydney weather story",
+)
+check(
+    "saved data matches fresh grouping and no saved grouped story breaks the split guard",
     partition(saved_data_stories) == partition(saved_regrouped)
     and not saved_split_violations,
     f"saved={len(saved_data_stories)} regrouped={len(saved_regrouped)} violations={saved_split_violations[:3]}",

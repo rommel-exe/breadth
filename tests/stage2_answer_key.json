@@ -1,7 +1,7 @@
 {
   "handMarked": "2026-12-25 after reading outlets and headlines for each group; strict split rule applied",
   "fixedNow": "2026-12-25T12:00:00Z",
-  "note": "Each link appears in exactly one key. Multi-outlet keys were checked as the same story; single keys must stay single outlet.",
+  "note": "Each link appears in exactly one key. Multi-outlet keys were checked as the same story; single keys must stay single outlet. Round 3 update: merged weather groups, split Qantas and Bicheno groups where the new snippet split guard found different numbers or names, and applied the exact-headline and strong-anchor story merge rules.",
   "groups": [
     {
       "key": "group-01",
@@ -27,18 +27,6 @@
       "handVerdict": "right"
     },
     {
-      "key": "group-03",
-      "outlets": 4,
-      "headline": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
-      "links": [
-        "https://www.adelaidenow.com.au/news/breaking-news/another-30-qantaslink-flights-canned-on-wednesday-amid-pilot-strike/news-story/a06499e2d22d83d9ddeb042e4919178d",
-        "https://www.dailytelegraph.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf",
-        "https://www.heraldsun.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf",
-        "https://www.themercury.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf"
-      ],
-      "handVerdict": "right"
-    },
-    {
       "key": "group-04",
       "outlets": 2,
       "headline": "Bankrupt hospitality tycoon Jon Adgemis spotted shopping at Bondi Dior amid $1.8bn collapse",
@@ -57,19 +45,6 @@
         "https://www.dailytelegraph.com.au/news/national/ben-robertssmith-issues-christmas-message-to-deployed-troops-amid-war-crimes-legal-battle/news-story/52a80a0af876fe3d3208ea8db9a2eb68",
         "https://www.heraldsun.com.au/news/national/ben-robertssmith-issues-christmas-message-to-deployed-troops-amid-war-crimes-legal-battle/news-story/52a80a0af876fe3d3208ea8db9a2eb68",
         "https://www.themercury.com.au/news/national/ben-robertssmith-issues-christmas-message-to-deployed-troops-amid-war-crimes-legal-battle/news-story/52a80a0af876fe3d3208ea8db9a2eb68"
-      ],
-      "handVerdict": "right"
-    },
-    {
-      "key": "group-06",
-      "outlets": 5,
-      "headline": "Bodies of three children found as search continues for missing brothers off Bicheno",
-      "links": [
-        "https://www.adelaidenow.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
-        "https://www.couriermail.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
-        "https://www.dailytelegraph.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
-        "https://www.heraldsun.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
-        "https://www.themercury.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595"
       ],
       "handVerdict": "right"
     },
@@ -148,16 +123,6 @@
       "links": [
         "https://www.adelaidenow.com.au/news/victoria/families-warned-against-wearing-crocs-to-mcg-following-scg-lockout-drama/news-story/570de3777e7931ee54ec5c8e597cbebd",
         "https://www.heraldsun.com.au/news/victoria/families-warned-against-wearing-crocs-to-mcg-following-scg-lockout-drama/news-story/570de3777e7931ee54ec5c8e597cbebd"
-      ],
-      "handVerdict": "right"
-    },
-    {
-      "key": "group-14",
-      "outlets": 2,
-      "headline": "Flash flooding in Sydney as wild Christmas winds, waves lash coastline",
-      "links": [
-        "https://www.smh.com.au/national/nsw/one-shower-after-another-sydney-braces-for-sodden-christmas-as-winds-lash-coastline-20261225-p61or0.html",
-        "https://www.theage.com.au/national/nsw/one-shower-after-another-sydney-braces-for-sodden-christmas-as-winds-lash-coastline-20261225-p61or0.html"
       ],
       "handVerdict": "right"
     },
@@ -291,18 +256,6 @@
       "handVerdict": "right"
     },
     {
-      "key": "group-26",
-      "outlets": 4,
-      "headline": "Sydney shivers through coldest Christmas in 14 years as storms spark flash floods",
-      "links": [
-        "https://www.dailytelegraph.com.au/news/nsw/sydney-shivers-through-coldest-christmas-in-14-years-as-storms-spark-flash-floods/news-story/94958339c4e9caca9dc1af9b544149a5",
-        "https://www.heraldsun.com.au/news/nsw/sydney-shivers-through-coldest-christmas-in-14-years-as-storms-spark-flash-floods/news-story/94958339c4e9caca9dc1af9b544149a5",
-        "https://www.smh.com.au/national/wild-weather-floods-roads-across-sydney-on-christmas-day-20261225-p61oru.html",
-        "https://www.theage.com.au/national/wild-weather-floods-roads-across-sydney-on-christmas-day-20261225-p61oru.html"
-      ],
-      "handVerdict": "right"
-    },
-    {
       "key": "group-27",
       "outlets": 2,
       "headline": "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
@@ -340,18 +293,6 @@
       "links": [
         "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
         "https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9"
-      ],
-      "handVerdict": "right"
-    },
-    {
-      "key": "group-31",
-      "outlets": 4,
-      "headline": "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach",
-      "links": [
-        "https://thewest.com.au/news/damaging-winds-and-flood-alerts-hit-nsw-coast-during-wild-christmas-storm-c-23340356",
-        "https://www.smh.com.au/national/sydney-hit-by-wild-christmas-day-weather-20261225-p61osi.html",
-        "https://www.theage.com.au/national/sydney-hit-by-wild-christmas-day-weather-20261225-p61osi.html",
-        "https://www.theaustralian.com.au/nation/wild-scenes-as-beachgoers-lashed-by-massive-wave-at-popular-sydney-beach/news-story/2a66c9ef59c2a08ece94e3e92d6a1ac9"
       ],
       "handVerdict": "right"
     },
@@ -577,6 +518,73 @@
         "https://www.theguardian.com/tv-and-radio/2026/dec/24/josh-finan-waiting-for-the-out-interview"
       ],
       "handVerdict": "single"
+    },
+    {
+      "key": "single-56",
+      "outlets": 1,
+      "headline": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
+      "links": [
+        "https://www.adelaidenow.com.au/news/breaking-news/another-30-qantaslink-flights-canned-on-wednesday-amid-pilot-strike/news-story/a06499e2d22d83d9ddeb042e4919178d"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-57",
+      "outlets": 1,
+      "headline": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
+      "links": [
+        "https://www.dailytelegraph.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "group-36",
+      "outlets": 2,
+      "headline": "Bodies of three children found as search continues for missing brothers off Bicheno",
+      "links": [
+        "https://www.adelaidenow.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "https://www.dailytelegraph.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-37",
+      "outlets": 2,
+      "headline": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
+      "links": [
+        "https://www.heraldsun.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf",
+        "https://www.themercury.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-38",
+      "outlets": 3,
+      "headline": "Bodies of three children found as search continues for missing brothers off Bicheno",
+      "links": [
+        "https://www.couriermail.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "https://www.heraldsun.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "https://www.themercury.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-39",
+      "outlets": 10,
+      "headline": "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach",
+      "links": [
+        "https://thewest.com.au/news/damaging-winds-and-flood-alerts-hit-nsw-coast-during-wild-christmas-storm-c-23340356",
+        "https://www.dailytelegraph.com.au/news/nsw/sydney-shivers-through-coldest-christmas-in-14-years-as-storms-spark-flash-floods/news-story/94958339c4e9caca9dc1af9b544149a5",
+        "https://www.heraldsun.com.au/news/nsw/sydney-shivers-through-coldest-christmas-in-14-years-as-storms-spark-flash-floods/news-story/94958339c4e9caca9dc1af9b544149a5",
+        "https://www.smh.com.au/national/nsw/one-shower-after-another-sydney-braces-for-sodden-christmas-as-winds-lash-coastline-20261225-p61or0.html",
+        "https://www.smh.com.au/national/sydney-hit-by-wild-christmas-day-weather-20261225-p61osi.html",
+        "https://www.smh.com.au/national/wild-weather-floods-roads-across-sydney-on-christmas-day-20261225-p61oru.html",
+        "https://www.theage.com.au/national/nsw/one-shower-after-another-sydney-braces-for-sodden-christmas-as-winds-lash-coastline-20261225-p61or0.html",
+        "https://www.theage.com.au/national/sydney-hit-by-wild-christmas-day-weather-20261225-p61osi.html",
+        "https://www.theage.com.au/national/wild-weather-floods-roads-across-sydney-on-christmas-day-20261225-p61oru.html",
+        "https://www.theaustralian.com.au/nation/wild-scenes-as-beachgoers-lashed-by-massive-wave-at-popular-sydney-beach/news-story/2a66c9ef59c2a08ece94e3e92d6a1ac9"
+      ],
+      "handVerdict": "right"
     }
   ]
 }
