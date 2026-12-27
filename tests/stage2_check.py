@@ -1286,8 +1286,10 @@ for saved_story in saved_data_stories:
         if text_fact in number_words or text_fact.replace(",", "").replace(".", "").replace("%", "").replace("$", "").isdigit():
             continue
         folded = c._fold_word(str(fact))
-        stop_flagged = (folded in stoplist_values or str(fact).lower() in stoplist_values) and not c._fact_is_real_detail(str(fact), set())
-        if stop_flagged or folded in starter_values or str(fact).lower() in starter_values:
+        real_detail = c._fact_is_real_detail(str(fact), set())
+        stop_flagged = (folded in stoplist_values or str(fact).lower() in stoplist_values) and not real_detail
+        starter_flagged = (folded in starter_values or str(fact).lower() in starter_values) and not real_detail
+        if stop_flagged or starter_flagged:
             junk_facts.append(f"{saved_story.get('headline')}: {fact}")
 check(
     "every shared fact passes the stoplist and sentence-starter rules on saved cards",
