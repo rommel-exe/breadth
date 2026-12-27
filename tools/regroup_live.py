@@ -25,6 +25,7 @@ def main() -> int:
         doc = json.loads((ROOT / "docs" / "data" / shard["file"]).read_text(encoding="utf-8"))
         articles.extend(doc.get("articles", []))
         old_stories.extend(doc.get("stories", []))
+    articles, duplicate_drops = c.drop_same_day_same_title(articles, log_fn=print)
     outlet_counts: dict[str, int] = {}
     for article in articles:
         outlet = article.get("outlet", "unknown")
@@ -40,7 +41,8 @@ def main() -> int:
         return 1
     new_index = json.loads((ROOT / "docs" / "data" / "index.json").read_text(encoding="utf-8"))
     print(
-        f"Regrouped {len(articles)} articles: {len(old_stories)} -> {new_index['storyCount']} stories "
+        f"Regrouped {len(articles)} articles ({len(duplicate_drops)} duplicate copies dropped): "
+        f"{len(old_stories)} -> {new_index['storyCount']} stories "
         f"({len(old_stories) - new_index['storyCount']} overlapping cards collapsed); "
         f"updated={new_index.get('updated')}"
     )

@@ -611,9 +611,20 @@ function renderMultiStoryCard(story) {
   const splitLegend = splitParts.filter((part) => part[1] > 0 || ["left", "split", "right"].includes(part[0])).map((part) => `${part[1]} ${part[0]}`).join(", ");
   const splitMarkup = `<div class="split-bar" role="img" aria-label="Split by label: ${escapeHtml(splitLegend)}">${segmentHtml}</div><p class="split-legend">Split: ${escapeHtml(splitLegend)}</p>`;
   const facts = Array.isArray(story.sharedFacts) ? story.sharedFacts.filter((fact) => String(fact || "").trim()) : [];
+  const supportByFact = new Map(
+    (Array.isArray(story.sharedFactSupport) ? story.sharedFactSupport : [])
+      .filter((item) => item && item.fact)
+      .map((item) => [String(item.fact), item])
+  );
   const factsMarkup = story.sharedFactsFew || facts.length === 0
     ? `<p class="shared-facts few">Outlets share few details on this story.</p>`
-    : `<p class="shared-facts"><strong>Shared facts:</strong> ${facts.map((fact) => escapeHtml(fact)).join(", ")}</p>`;
+    : `<p class="shared-facts"><strong>Shared facts:</strong> ${facts.map((fact) => {
+        const support = supportByFact.get(String(fact));
+        const count = support && Number(support.outlets) > 0 && Number(support.total) > 0
+          ? ` (${Number(support.outlets)} of ${Number(support.total)})`
+          : "";
+        return `${escapeHtml(fact)}${count}`;
+      }).join(", ")}</p>`;
   const outletItems = outlets.map((entry) => {
     const info = outletInfo(entry.outlet);
     const name = entry.outletName || info.name || entry.outlet || "Outlet";

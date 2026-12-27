@@ -65,6 +65,16 @@ async function waitForCards(page, expected, total) {
 }
 
 const { index, stories } = await fetchLiveData(BASE_URL);
+check("deployed index titleDuplicateGroups is 0", Number(index.quality?.titleDuplicateGroups ?? -1) === 0, `got ${index.quality?.titleDuplicateGroups}`);
+for (const title of ["Superquiz, Monday, December 28", "My first job"]) {
+  const matches = stories.filter((story) => String(story.headline || "").trim().toLowerCase() === title.toLowerCase());
+  const outlets = new Set(matches.flatMap((story) => (story.outlets || []).map((entry) => entry.outlet)));
+  check(
+    `duplicate card pair collapsed for "${title}"`,
+    matches.length === 1 && outlets.has("smh") && outlets.has("the-age") && (matches[0].syndicated || matches[0].sameOwnerCopy || Number(matches[0].outletCount) >= 2),
+    `cards=${matches.length}, outlets=${[...outlets].join(",")}`
+  );
+}
 const expectedSearch = stories.filter((story) => storyMatchesSearch(story, "Sydney to Hobart")).length;
 const browser = await chromium.launch({ headless: true });
 try {
@@ -155,7 +165,8 @@ try {
     { timeout: 90000 }
   );
   const boxingFacts = await page.locator("#feed > article.article .shared-facts").allTextContents();
-  check("merged Boxing Day Test card shows shared facts with real details", boxingFacts.some((text) => /Matt Renshaw|four changes/.test(text)), boxingFacts.join(" | ").slice(0, 240));
+  check("merged Boxing Day Test card shows shared facts with real details", boxingFacts.some((text) => /Matt Renshaw|four changes/i.test(text)), boxingFacts.join(" | ").slice(0, 240));
+  check("shared facts show per-fact outlet provenance", boxingFacts.some((text) => /Shared facts:.*\(\d+ of \d+\)/.test(text)), boxingFacts.join(" | ").slice(0, 240));
 
   // Round 11: stale banner follows the 90-minute rule.
   const banner = await page.evaluate(() => {

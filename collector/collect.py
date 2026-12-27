@@ -706,7 +706,8 @@ _BROAD_PLACE_FOLDED = {_fold_word(item) for item in _BROAD_PLACE_TOKENS}
 
 _NUM_DIGITS_RE = re.compile(r"\d+(?:[.,]\d+)*(?:bn|b|m|k)?")
 _NUM_WORD_RE = re.compile(r"\b(" + "|".join(sorted(NUMBER_WORD_VALUES, key=len, reverse=True)) + r")\b", re.I)
-_CAP_WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
+# Round 14: Unicode letter tokens keep words such as Yaoundé whole.
+_CAP_WORD_RE = re.compile(r"[^\W\d_][\w'’\-]*")
 _SPLIT_SENTENCE_END_RE = re.compile(r"[.!?][\"'”’)]*\s*$")
 
 
@@ -972,12 +973,219 @@ _FACT_NAME_ADJECTIVES = frozenset({
     "swiss", "ukrainian", "welsh",
 })
 
+# Round 14 fact deny-list and shape data.
+_FACT_CONTINENTS = frozenset({
+    "africa", "antarctica", "asia", "europe", "north america", "oceania", "south america", "australia",
+})
+_FACT_COUNTRIES = frozenset("""
+afghanistan albania algeria andorra angola argentina armenia australia austria azerbaijan bahamas bahrain bangladesh barbados belarus belgium belize benin bhutan bolivia bosnia and herzegovina botswana brazil brunei bulgaria burkina faso burundi cambodia cameroon canada cape verde central african republic chad chile china colombia comoros congo costa rica croatia cuba cyprus czech republic czechia denmark djibouti dominica dominican republic ecuador egypt el salvador england equatorial guinea eritrea estonia eswatini ethiopia fiji finland france gabon gambia georgia germany ghana greece grenada guatemala guinea guinea-bissau guyana haiti honduras hungary iceland india indonesia iran iraq ireland israel italy ivory coast jamaica japan jordan kazakhstan kenya kiribati kuwait kyrgyzstan laos latvia lebanon lesotho liberia libya liechtenstein lithuania luxembourg madagascar malawi malaysia maldives mali malta marshall islands mauritania mauritius mexico micronesia moldova monaco mongolia montenegro morocco mozambique myanmar namibia nauru nepal netherlands new zealand nicaragua niger nigeria north korea north macedonia norway oman pakistan palau panama papua new guinea paraguay peru philippines poland portugal qatar romania russia rwanda saint kitts and nevis saint lucia saint vincent and the grenadines samoa san marino sao tome and principe saudi arabia scotland senegal serbia seychelles sierra leone singapore slovakia slovenia solomon islands somalia south africa south korea south sudan spain sri lanka sudan suriname sweden switzerland syria taiwan tajikistan tanzania thailand timor-leste togo tonga trinidad and tobago tunisia turkey turkmenistan tuvalu uganda ukraine united arab emirates united kingdom united states uruguay uzbekistan vanuatu vatican vatican city venezuela vietnam wales yemen zambia zimbabwe usa uk us uae
+""".split())
+_FACT_COUNTRIES = _FACT_COUNTRIES | frozenset({
+    "united states", "united kingdom", "new zealand", "south africa", "north korea", "south korea",
+    "saudi arabia", "united arab emirates", "czech republic", "sri lanka", "papua new guinea",
+    "solomon islands", "south sudan", "central african republic", "burkina faso", "cape verde",
+    "costa rica", "dominican republic", "el salvador", "equatorial guinea", "guinea-bissau", "ivory coast",
+    "marshall islands", "saint kitts and nevis", "saint lucia", "saint vincent and the grenadines", "san marino",
+    "sao tome and principe", "sierra leone", "timor-leste", "trinidad and tobago", "north macedonia",
+    "bosnia and herzegovina", "vatican city",
+})
+_FACT_STATES = frozenset({
+    "new south wales", "nsw", "victoria", "queensland", "tasmania", "south australia", "western australia",
+    "northern territory", "australian capital territory", "act", "wales", "scotland", "england",
+})
+_FACT_CITIES = frozenset("""
+sydney melbourne brisbane perth adelaide hobart darwin canberra newcastle wollongong geelong ballarat bendigo
+cairns townsville toowoomba ipswich logan launceston devonport karratha broome bunbury baldivis mandurah geraldton
+kalgoorlie beirut jerusalem kyiv kiev moscow london paris berlin madrid rome vatican washington beijing shanghai
+tokyo delhi mumbai dubai doha riyadh tehran baghdad damascus amman cairo nairobi lagos abuja yaounde yaoundé
+sandringham singapore
+""".split()) | frozenset({
+    "gold coast", "sunshine coast", "alice springs", "port hedland", "port macquarie", "wagga wagga",
+    "albury wodonga", "tel aviv", "vatican city", "new york", "los angeles", "new delhi", "abu dhabi",
+    "porto belo", "hong kong",
+})
+_FACT_OUTLET_NAMES = frozenset({
+    "reuters", "aap", "afp", "ap", "bloomberg", "cnn", "bbc", "abc", "smh", "afr", "news corp",
+    "nine", "seven west media", "guardian australia", "the age", "the sydney morning herald",
+    "herald sun", "the australian", "the west australian", "courier mail", "daily telegraph",
+    "advertiser", "mercury", "canberra times", "australian financial review",
+})
+_FACT_DEMONYMS = frozenset({
+    "african", "africans", "american", "americans", "aussie", "aussies", "australian", "australians",
+    "british", "canadian", "chinese", "chadian", "cameroonian", "dutch", "english", "french", "german",
+    "indian", "irish", "israeli", "italian", "japanese", "kiwi", "kiwis", "lebanese", "russian",
+    "scottish", "spanish", "swiss", "tasmanian", "tasmanians", "ukrainian", "victorian", "victorians",
+    "queenslander", "queenslanders", "sydneysider", "sydneysiders", "welsh", "vietnamese",
+})
+_FACT_PLACE_TYPES = frozenset({
+    "lake", "mount", "mt", "st", "saint", "port", "cape", "point", "bay", "river", "valley", "heights",
+    "island", "islands", "peninsula", "beach", "coast", "hills", "range", "ranges", "strait", "straight",
+    "harbour", "harbor", "airport", "stadium", "park", "road", "street", "highway", "bridge",
+})
+_FACT_NAME_TITLE_PREFIXES = frozenset({
+    "st", "saint", "mount", "mt", "port", "cape", "lake", "king", "queen", "prince", "princess",
+    "pope", "president", "prime", "sir", "dame", "dr", "doctor", "professor", "captain",
+})
+_FACT_TRUNCATED_TOKENS = frozenset({"yaound"})
+_FACT_SINGLE_FRAGMENTS = frozenset({
+    "north", "south", "east", "west", "northern", "southern", "eastern", "western", "upper", "lower",
+    "doctors", "police", "officers", "workers", "residents", "officials", "authorities", "crews",
+    "firefighters", "locals", "locals", "people", "men", "women", "children", "victims", "witnesses",
+    "experts", "scientists", "ministers", "politicians", "players", "fans", "motorists", "drivers",
+    "bowlers", "deadly", "flash", "fears", "surgery", "nasty", "water", "stumps", "philosopher",
+    "destructive", "customer", "retailer", "hawk", "porto", "tel", "sailing",
+})
+_FACT_FIRST_NAMES = frozenset("""
+benjamin marcus jack dustin pat todd mitchell matt alex nathan mary jelena yane bryce herbie andrew grant gadi jess chris anthony scott cameron volodymyr donald josh steve glenn lleyton bec jesinta buddy cate kate king queen prince princess pope saint temba
+""".split())
+_FACT_NON_EVENT_ORDINAL_WORDS = frozenset({
+    "retirement", "retirements", "time", "times", "year", "years", "christmas", "eve", "day", "days",
+    "week", "weeks", "month", "months", "birthday", "birthdays", "anniversary", "anniversaries",
+    "season", "seasons", "decade", "decades", "century", "centuries", "hour", "hours", "minute", "minutes",
+})
+_FACT_HEAD_NOUNS = frozenset("""
+victory win wins loss defeat draw margin lead deficit men women man woman people person child children
+ceasefire truce deal agreement contract ban order plan project scheme bill law laws election poll vote seat seats
+match game clash contest series test tests title titles regime study report review inquiry fire fires crash crashes
+attack attacks incident collision collision storm cyclone flood floods quake earthquake case cases offence offences
+charge charges sentence appeal trial ruling decision deadline closure shutdown strike strikes warning warnings alert
+alerts threat rise surge fall drop jump increase decrease record high low milestone anniversary birthday holiday weekend
+festival concert event meeting summit visit tour trip campaign operation exercise race regatta season round stage phase
+level tier category grade class group team club company firm bank market markets share shares stake cost price budget
+fund funding package bailout lifeline payment fine penalty tax tariff tariffs quota quotas subsidy grant loan damages
+damage bill bills fee fees salary wage wages income profit revenue loss losses debt debts investment sale sales
+purchase partnership merger takeover launch opening expansion cut cuts boost boost firefighter firefighters resident
+residents worker workers customer customers shopper shoppers passenger passengers motorist motorists driver drivers
+athlete athletes player players fan fans officer officers soldier soldiers student students parent parents daughter
+daughters son sons adult adults patient patients bed beds home homes house houses car cars vehicle vehicles job jobs
+point points goal goals run runs wicket wickets try tries try time times day days week weeks month months year years
+body bodies death deaths injury injuries infection infections case cases patient patients doctor doctors nurse nurses
+offender offenders conviction convictions inmate inmates supermaxi supermaxis test tests fifty hundreds thousands
+millions billions per cent percent cent cents dollar dollars tonne tonnes kilogram kilograms kilometre kilometres
+litre litres hour hours minute minutes second seconds attack attacks strike strikes drone drones missile missiles
+airstrike airstrikes jet jets fighter fighters soldier soldiers troop troops officer officers leader leaders minister
+ministers president presidents prime premier premieres premiere show shows film films movie movies episode episodes
+season seasons series character characters actor actors artist artists song songs album albums book books author authors
+company companies group groups brand brands label labels retailer retailers store stores bank banks airline airlines
+airport airports port ports road roads bridge bridges tunnel tunnels station stations line lines service services
+power energy water gas oil mine mines project projects plant plants reactor reactors satellite satellites rocket rockets
+ship ships boat boats yacht yachts ferry ferries plane planes flight flights train trains bus buses truck trucks
+tram trams ambulance ambulances hospital hospitals school schools university universities court courts judge judges
+police force forces army navy base bases camp camps prison prisons jail jail cell cells trial trials inquiry inquiries
+vote votes poll polls seat seats electorate electorates party parties government governments council councils
+budget budgets plan plans scheme schemes reform reforms policy policies law laws act acts amendment amendments
+bill bills tax taxes tariff tariffs fee fees fine fines penalty penalties sentence sentences ruling rulings
+appeal appeals case cases claim claims dispute disputes deal deals agreement agreements contract contracts sale sales
+bid bids offer offers merger takeover partnership stake shares share price prices cost costs loss losses profit profits
+revenue revenues debt debts loan loans grant grants funding fund funds package packages bailout lifelines lifeline
+payment payments damage damages bill bills estimate estimates figure figures number numbers total totals record records
+high highs low lows level levels rate rates rise rises rise fall falls drop drops jump jumps surge surges
+increase increases decrease decreases cut cuts boost boosts gain gains win wins loss losses lead leads margin margins
+victory victories defeat defeats draw draws lead leads point points goal goals run runs wicket wickets try tries
+match matches game games clash clashes contest contests series test tests tour tours tournament tournaments title titles
+cup cups medal medals final finals semi semifinal semifinals quarter quarterfinal quarterfinals round rounds stage stages
+leg legs heat heats race races event events meeting meetings summit summits visit visits trip trips campaign campaigns
+operation operations exercise exercises launch launches opening openings closure closures deadline deadlines shutdown shutdowns
+strike strikes protest protests rally rallies march marches vigil vigils funeral funerals wedding weddings birthday birthdays
+anniversary anniversaries holiday holidays festival festivals concert concerts show shows performance performances
+exhibition exhibitions conference conferences forum forums workshop workshops class classes course courses program programs
+programme programmes scheme schemes drive drives appeal appeals warning warnings alert alerts advice guidance
+post posts manager managers intruder intruders hurdle hurdles river rivers mouth mouths deal deals offshoot offshoots derby derbies
+""".split())
+
+
+def _fact_is_denied_place_or_outlet(text: str) -> bool:
+    raw = re.findall(r"[^\W_]+", str(text or "").lower().replace("’", "'"))
+    if not raw:
+        return False
+    key = " ".join(raw)
+    if key.startswith("the "):
+        key = key[4:]
+    if key in _FACT_CONTINENTS or key in _FACT_COUNTRIES or key in _FACT_STATES or key in _FACT_CITIES or key in _FACT_OUTLET_NAMES:
+        return True
+    if len(raw) == 1 and key in _FACT_DEMONYMS:
+        return True
+    if len(raw) == 1 and (
+        key in _FACT_SINGLE_FRAGMENTS or key in _FACT_PLACE_TYPES or key in _FACT_HEAD_NOUNS or key in _FACT_UNIT_WORDS
+    ):
+        return True
+    if len(raw) == 2 and raw[0] in (_FACT_COUNTRIES | _FACT_STATES | _FACT_CITIES) and raw[1] in {"boat", "boats", "intruder", "intruders"}:
+        return True
+    # A single bare place name is not a detail. A named place with a type
+    # word, such as Lake Chad or Story Bridge, is a detail.
+    if len(raw) <= 2 and key not in _FACT_OUTLET_NAMES:
+        place_words = set(_BROAD_PLACE_TOKENS) | set(PLACE_ALIASES)
+        if all(word in place_words for word in raw) and not any(word in _FACT_PLACE_TYPES for word in raw):
+            return True
+    return False
+
+
+def _fact_is_bare_date_or_weekday(text: str) -> bool:
+    cleaned = str(text or "").strip(" ,.;:")
+    if not cleaned:
+        return False
+    if _FACT_DATE_RE.fullmatch(cleaned):
+        return True
+    date_words = {
+        "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "morning", "afternoon",
+        "evening", "night", "noon", "midnight", "today", "tomorrow", "yesterday", "christmas", "eve", "day",
+        "boxing", "new", "year", "years", "new year's", "new years", "january", "february", "march", "april",
+        "may", "june", "july", "august", "september", "october", "november", "december", "on", "in", "at",
+        "of", "the", "a", "an", "this", "last", "next", "local", "time",
+    }
+    tokens = re.findall(r"[^\W_]+", cleaned.lower().replace("’", "'"))
+    duration_words = {"year", "years", "month", "months", "week", "weeks", "day", "days", "hour", "hours", "minute", "minutes"}
+    month_weekday = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "christmas", "boxing", "eve"}
+    if (
+        any(token in duration_words for token in tokens)
+        and not any(token in month_weekday for token in tokens)
+        and all(token.isdigit() or token in NUMBER_WORD_VALUES or token in duration_words or token == "old" for token in tokens)
+    ):
+        return False
+    if tokens and all(token in date_words or token.isdigit() or token in NUMBER_WORD_VALUES for token in tokens):
+        return True
+    return False
+
+
+def _fact_is_ordinal_without_event(text: str) -> bool:
+    tokens = re.findall(r"[^\W_]+", str(text or "").lower().replace("’", "'"))
+    if not tokens or tokens[0] not in {"first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"}:
+        return False
+    rest = [token for token in tokens[1:] if token not in {"in", "of", "the", "to", "on", "at", "a", "an", "its", "for", "with", "and", "or", "by", "as", "from", "since", "this"}]
+    if not rest:
+        return True
+    return all(token in _FACT_NON_EVENT_ORDINAL_WORDS or token.isdigit() for token in rest)
+
+
+def _fact_is_missing_noun(text: str) -> bool:
+    cleaned = str(text or "").strip()
+    tokens = re.findall(r"[^\s,.;:()]+", cleaned.lower().replace("’", "'"))
+    if not tokens:
+        return True
+    # A number + hyphenated modifier with no head noun: 16-point, 35-run,
+    # two-week, 48-hour. A full phrase such as 24-year-old father is fine.
+    if len(tokens) == 1 and "-" in tokens[0] and re.match(r"^[0-9a-z]+(?:-[0-9a-z]+)+$", tokens[0]):
+        number_words = set(NUMBER_WORD_VALUES) | {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
+        first_part = tokens[0].split("-")[0]
+        if first_part.isdigit() or first_part in number_words:
+            return True
+    # Plural number with a singular truncation: two adult.
+    num_words = set(NUMBER_WORD_VALUES) | {str(i) for i in range(2, 100)}
+    if len(tokens) == 2 and tokens[0] in num_words and tokens[0] != "1":
+        unit = tokens[1]
+        mass_units = {"damage", "cash", "money", "time", "progress", "work", "traffic", "weather", "police", "public"}
+        irregular_plural = {"people", "children", "men", "women", "feet", "teeth", "mice", "geese", "staff", "police"}
+        if unit in _FACT_UNIT_WORDS and not unit.endswith("s") and unit not in mass_units and unit not in irregular_plural:
+            return True
+    return False
+
+
 
 def _fact_name_phrases(snippet: str) -> dict[str, str]:
     """Return exact-surface proper-name phrases (whole names, never fragments)."""
     text = str(snippet or "")
     phrases: dict[str, str] = {}
-    token_re = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
+    token_re = re.compile(r"[^\W_][\w'’\-]*")
     tokens = list(token_re.finditer(text))
     run: list[str] = []
     previous_end = 0
@@ -1003,6 +1211,8 @@ def _fact_name_phrases(snippet: str) -> dict[str, str]:
         if not cleaned:
             run = []
             return
+        while len(cleaned) > 2 and cleaned[0].lower() in {"prime", "minister", "former", "president", "deputy", "chief", "acting", "assistant", "senior"}:
+            cleaned.pop(0)
         first = cleaned[0]
         low_first = first.lower().replace("’", "'")
         folded_first = _fold_word(low_first)
@@ -1052,12 +1262,14 @@ def _fact_name_phrases(snippet: str) -> dict[str, str]:
         gap = text[previous_end:match.start()]
         previous_end = match.end()
         low = raw.lower()
-        cap = raw[:1].isupper() or (raw.isupper() and raw.isalpha() and 2 <= len(raw) <= 5)
+        cap = raw[:1].isupper() or (raw.isupper() and raw.isalpha() and 2 <= len(raw) <= 5) or bool(re.fullmatch(r"\d+[^\W\d_][\w'’\-]*", raw))
         connector = low in _FACT_NAME_CONNECTORS
         possessive = low.replace("’", "'").endswith("'s")
         if possessive:
             if cap and run and gap.strip() == "":
                 run.append(raw)
+                if run[0].lower().replace("’", "'") in _FACT_NAME_TITLE_PREFIXES and len(run) == 2:
+                    continue
                 flush()
             elif cap:
                 flush()
@@ -1189,6 +1401,10 @@ land lands landed landing pull pulls pulled pulling hit hits hitting chase chase
 attack attacks attacked attacking start starts started starting end ends ended ending begin begins began beginning
 relax relaxes relaxed relaxing live lives lived living die dies died dying kill kills killed killing charge charges charged charging
 accuse accuses accused accusing steal steals stole stolen stealing go goes going depart departs departed departing
+score scores scored scoring win wins won winning lose loses lost losing beat beats beaten beating
+lift lifts lifted lifting rise rises rose risen plan plans planned planning appeal appeals appealed appealing
+sell sells sold selling sign signs signed signing warn warns warned
+launch launches launched launching suffer suffers suffered suffering
 """.split())
 _FACT_END_WORDS = frozenset("""
 a an the and or but nor for of to in on at by with from into onto over under about above across after against along amid among around as before behind below beneath beside between beyond during except inside like near off out outside past per since than through throughout till toward towards under until up upon via with within without down""".split())
@@ -1200,6 +1416,10 @@ damage damages crews crew firefighters firefighter officers officer soldiers sol
 daughters daughter sons son adults adult patients patient beds bed seats seat votes vote seats tonnes tonne kilograms
 million billion thousand hundred thousandths cubic litres litre millilitres millilitre gigawatts megawatts watts kilowatts
 decade decades retirement retirements history siblings sibling supermaxi supermaxis test tests fifty inmates inmate christmas offenders offender convictions conviction
+motorists fans spectators revellers supporters attendees pilgrims demonstrators protesters wounded injured missing dead killed
+airstrikes jets drones missiles troops bodies changes volunteers staff families players athletes seasons matches titles medals hurdle hurdles
+boats yachts ferries businesses stores shops clinics hospitals schools universities units devices phones glasses weapons guns knives bombs explosions quakes floods fires storms cyclones warnings alerts buildings properties projects deals contracts agreements bans cuts
+supremes party parties beach beaches river rivers mouth mouths deal deals post posts manager managers intruder intruders offshoot offshoots plane planes aircraft
 """.split())
 
 
@@ -1229,15 +1449,43 @@ def _fact_has_number_unit(text: str) -> bool:
 def _fact_is_real_detail(display: str, headline_tokens: set[str] | None = None) -> bool:
     """True only for a phrase a person would say aloud as a real detail."""
     text = str(display or "").strip()
-    if not text or not re.search(r"[A-Za-z0-9]", text):
+    if not text or not re.search(r"[^\W_]", text):
         return False
-    words = re.findall(r"[A-Za-z][A-Za-z'’-]*|[0-9]+[0-9,.]*%?", text)
+    if "…" in text or "..." in text:
+        return False
+    words = re.findall(r"[^\W\d_][\w'’\-]*|[0-9]+(?:[.,][0-9]+)*(?:%|[A-Za-z]+)?", text)
     if not words:
         return False
-    lowered = [word.lower().strip("'’-") for word in words]
+    lowered = [word.lower().strip("'’\"-") for word in words]
+    if any(not word for word in lowered):
+        return False
     folded = [_fold_word(word) for word in lowered]
-    raw_all = set(re.findall(r"[a-z0-9]+", text.lower().replace("’", "'")))
+    raw_all = set(re.findall(r"[^\W_]+", text.lower().replace("’", "'")))
     if not raw_all:
+        return False
+    if any(token in _FACT_TRUNCATED_TOKENS for token in raw_all):
+        return False
+    alpha_words = [word for word in words if re.search(r"[^\W\d_]", word)]
+    if alpha_words and all(word.isupper() and len(re.findall(r"[^\W\d_]", word)) > 1 for word in alpha_words):
+        return False
+    acronym_tokens = [word for word in words if word.isalpha() and word.isupper() and 2 <= len(word) <= 5]
+    if len(acronym_tokens) >= 2 and len(words) >= 3 and not any(token in {"and", "&"} for token in lowered):
+        return False
+    if _fact_is_denied_place_or_outlet(text):
+        return False
+    if _fact_is_bare_date_or_weekday(text):
+        return False
+    if re.fullmatch(r"No\.?\s*\d+", text.strip(), re.I):
+        return False
+    if _fact_is_missing_noun(text):
+        return False
+    if _fact_is_ordinal_without_event(text):
+        return False
+    if len(words) <= 2 and lowered[-1] in {"figure", "figures", "star", "stars", "boss", "bosses", "icon", "icons", "official", "officials", "crew", "crews", "act", "time", "move", "bid", "budget"} and not _fact_has_number_unit(text) and not _fact_has_date(text):
+        return False
+    if len(words) >= 2 and lowered[-1] in _FACT_FIRST_NAMES and lowered[0] not in _FACT_NAME_TITLE_PREFIXES and not _fact_has_number_unit(text) and not _fact_has_date(text):
+        return False
+    if "and" in lowered and all(token == "and" or token in (_FACT_STATES | _FACT_COUNTRIES | {"north", "south", "east", "west"}) for token in lowered):
         return False
     place_acronyms = {"nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt", "uk", "us", "usa", "eu", "un", "mcg", "scg", "nrl", "afl", "nbl", "abc", "sbs", "asx", "rba"}
     place_names = set(_BROAD_PLACE_TOKENS) | set(PLACE_ALIASES) | {"brisbane", "melbourne", "sydney", "perth", "adelaide", "hobart", "darwin", "canberra", "queensland", "nsw", "victoria", "tasmania", "netherlands", "nepal", "norfolk", "beaudesert", "derwent", "storm", "bay"}
@@ -1252,16 +1500,30 @@ def _fact_is_real_detail(display: str, headline_tokens: set[str] | None = None) 
         if (
             len(words) == 2
             and all(word[:1].isupper() for word in words)
+            and not any("-" in word for word in words)
+            and not any(word.lower() in _FACT_FIRST_NAMES for word in words)
             and not _fact_has_date(text)
             and not _fact_has_number_unit(text)
         ):
-            partial_generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS | _fact_stoplist() | _FACT_GENERIC_EXTRA | COMMON_TITLE_STARTERS_FOLDED | COMMON_TITLE_STARTERS | STORY_NAME_NOISE
+            partial_generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS | _fact_stoplist() | _FACT_GENERIC_EXTRA | COMMON_TITLE_STARTERS_FOLDED | COMMON_TITLE_STARTERS | STORY_NAME_NOISE | _FACT_PLACE_TYPES | _FACT_NAME_TITLE_PREFIXES
             in_headline = [
                 token for token in raw_all
                 if (token in ht or _fold_word(token) in ht) and token not in partial_generic and _fold_word(token) not in partial_generic
             ]
             if len(in_headline) == 1:
                 return False
+    if (
+        lowered and lowered[0] in _FACT_NAME_TITLE_PREFIXES and len(words) >= 2 and any(word[:1].isupper() for word in words[1:])
+        and not any(word in _FACT_VERB_WORDS or _fold_word(word) in _FACT_VERB_WORDS for word in lowered)
+        and not (lowered[0] in {"president", "prime", "minister"} and "of" in lowered)
+    ):
+        return True
+    if (
+        lowered and lowered[0] in {"former", "current", "retired", "interim", "world", "national", "defending", "reigning", "undisputed", "deputy", "assistant", "acting", "chief"}
+        and lowered[-1] in {"champion", "coach", "captain", "leader", "minister", "president", "director", "boss", "manager", "officer"}
+        and len(words) >= 2
+    ):
+        return True
     if (lowered[0].isdigit() or lowered[0] in NUMBER_WORD_VALUES) and not _fact_has_number_unit(text):
         return False
     first = lowered[0]
@@ -1272,6 +1534,8 @@ def _fact_is_real_detail(display: str, headline_tokens: set[str] | None = None) 
     if last in _FACT_END_WORDS or _fold_word(last) in _FACT_END_WORDS or last in _FACT_AUX_WORDS:
         return False
     for word, word_fold in zip(lowered, folded):
+        if word in {"plane", "planes", "aircraft"}:
+            continue
         if word in _FACT_VERB_WORDS or word_fold in _FACT_VERB_WORDS:
             return False
     if _fact_has_date(text) or _fact_has_number_unit(text):
@@ -1296,37 +1560,104 @@ def _fact_is_real_detail(display: str, headline_tokens: set[str] | None = None) 
 
 
 def _fact_number_unit_phrases(text: str) -> list[str]:
-    """Extract number + unit phrases such as "Two seriously injured people"."""
+    """Extract number + unit phrases such as "Two seriously injured people".
+
+    Round 14 keeps the head noun: 16-point victory, two adult men, 35-run win,
+    two-week continuous ceasefire, 48-hour Christmas truce.
+    """
     raw = str(text or "")
     number_words = "first|second|third|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion"
-    number_re = re.compile(rf"(?:[$£€]\s*)?\b(?:\d[\d,]*(?:\.\d+)?|(?:{number_words}))\b", re.I)
-    units = _FACT_UNIT_WORDS | {"decade", "decades", "retirement", "retirements", "history", "generation", "generations", "seasons", "matches", "titles", "medals", "volunteers", "staff", "families", "players", "athletes", "soldiers", "officers"}
+    number_re = re.compile(rf"(?:[$£€]\s*)?(?<![^\W_])(?:\d[\d,]*(?:\.\d+)?|(?:{number_words}))\b", re.I)
+    units = _FACT_UNIT_WORDS | {
+        "decade", "decades", "retirement", "retirements", "history", "generation", "generations", "seasons",
+        "matches", "titles", "medals", "volunteers", "staff", "families", "players", "athletes", "soldiers",
+        "officers", "bodies", "motorists", "changes", "wounded", "injured", "missing", "dead", "killed",
+        "airstrikes", "jets", "drones", "missiles", "soldiers", "troops", "passengers", "customers",
+        "fans", "spectators", "revellers", "supporters", "attendees", "pilgrims", "demonstrators", "protesters",
+        "hurdle", "hurdles", "boats", "yachts", "ferries", "deal", "deals", "wins", "victories", "losses", "post", "posts",
+    }
+    token_re = re.compile(r"[^\W_][\w'’\-]*")
+    # Modifier words that may sit between a number unit and its head noun.
+    modifiers = {
+        "christmas", "eve", "day", "night", "morning", "afternoon", "evening", "annual", "early", "late",
+        "daily", "other", "more", "new", "old", "young", "local", "national", "state", "federal", "first",
+        "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "continuous",
+        "temporary", "tentative", "fragile", "delicate", "immediate", "emergency", "major", "minor", "deadly",
+        "serious", "injured", "missing", "confirmed", "single", "former", "current", "senior", "junior",
+        "international", "domestic", "online", "home", "away", "early", "later", "final", "first",
+        "point", "run", "year", "month", "week", "day", "hour", "minute", "second", "vehicle", "adult",
+        "other", "continuous", "christmas", "early", "two",
+    }
+    blocked = _fact_stoplist() | _FACT_PHRASE_PREV | _FACT_AUX_WORDS | _FACT_VERB_WORDS | _FACT_END_WORDS
+    number_word_set = set(NUMBER_WORD_VALUES) | {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
     found: list[str] = []
     for match in number_re.finditer(raw):
+        if match.group(0).lower().strip() in {"one", "first", "second", "third"} and match.group(0).lower().strip() != "one":
+            pass
         if match.group(0).lower().strip() == "one":
             continue
-        tail = raw[match.end():match.end() + 90]
+        start_pos = match.start()
+        if start_pos > 0 and raw[start_pos - 1] in "$£€":
+            start_pos -= 1
+        before = raw[:start_pos]
+        half = re.search(r"\bhalf\s+(?:a\s+)?$", before, re.I)
+        if half and match.group(0).lower().strip() in {"million", "billion", "thousand", "hundred"}:
+            start_pos = start_pos - (len(before) - half.start())
+        tail = raw[match.end():match.end() + 130]
         if tail[:1].isdigit():
             continue
-        tokens = list(re.finditer(r"[A-Za-z]+", tail))
+        tokens = list(token_re.finditer(tail))
         if not tokens:
             continue
         chosen_end = None
-        for index, token in enumerate(tokens[:6]):
+        chosen_index = None
+        for index, token in enumerate(tokens[:7]):
             word = token.group(0).lower()
             if word in units:
                 end = token.end()
                 if word in {"year", "month", "week", "day"} and index + 2 < len(tokens) and tokens[index + 1].group(0).lower() == "old":
                     end = tokens[index + 2].end()
+                    chosen_index = index + 2
                 elif index + 1 < len(tokens) and tokens[index + 1].group(0).lower() in {"old", "earlier", "ago"}:
                     end = tokens[index + 1].end()
+                    chosen_index = index + 1
+                else:
+                    chosen_index = index
                 chosen_end = end
                 break
-        if chosen_end is None:
+        if chosen_end is None or chosen_index is None:
             continue
-        phrase = raw[match.start():match.end() + chosen_end].strip(" ,.;:")
+        # Add a head noun after the unit (one word, or modifier + head noun).
+        rest = tail[chosen_end:]
+        words_after: list[tuple[str, str]] = []
+        pos = 0
+        for _ in range(2):
+            step = re.match(r"\s+([^\W\d_][\w'’\-]*)", rest[pos:])
+            if not step:
+                break
+            word = step.group(1)
+            low = word.lower()
+            if low in _FACT_AUX_WORDS or low in _FACT_END_WORDS or low in number_word_set:
+                break
+            if (low in _FACT_VERB_WORDS and low not in _FACT_HEAD_NOUNS) or (low in blocked and low not in _FACT_HEAD_NOUNS and low not in modifiers):
+                break
+            words_after.append((word, low))
+            pos += step.end()
+        append = ""
+        if words_after:
+            first_word, first_low = words_after[0]
+            if first_low in _FACT_HEAD_NOUNS:
+                append = first_word
+            elif len(words_after) >= 2:
+                second_word, second_low = words_after[1]
+                if second_low in _FACT_HEAD_NOUNS and (first_low in modifiers or (first_low not in blocked and first_low not in _FACT_VERB_WORDS)):
+                    append = first_word + " " + second_word
+        phrase = raw[start_pos:match.end() + chosen_end]
+        if append:
+            phrase += " " + append
+        phrase = phrase.strip(" ,.;:")
         phrase = re.sub(r"\s+", " ", phrase)
-        if phrase and re.search(r"[A-Za-z]", phrase):
+        if phrase and re.search(r"[^\W\d_]", phrase):
             found.append(phrase)
     return found
 
@@ -1340,6 +1671,19 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
     for match in re.finditer(r"\bNo\.\s*\d+(?:\s+in\s+the\s+world)?", text):
         phrase = re.sub(r"\s+", " ", match.group(0).strip())
         facts.setdefault("rank:" + phrase.lower(), ("number", phrase))
+    for match in re.finditer(r"\b\d+(?:[-–]\d+)+\s+(?:victory|win|loss|draw|defeat|lead|margin|series|triumph)\b", text, re.I):
+        phrase = re.sub(r"\s+", " ", match.group(0).strip())
+        facts.setdefault("score:" + phrase.lower(), ("number", phrase))
+    for match in re.finditer(r"\b(?:former|current|retired|interim|world|national|defending|reigning|undisputed|deputy|assistant|acting|chief)\s+(?:[^\W\d_][\w'’\-]*\s+){0,2}(?:champion|coach|captain|leader|minister|president|director|boss|manager|officer)\b", text, re.I):
+        phrase = re.sub(r"\s+", " ", match.group(0).strip())
+        facts.setdefault("role:" + phrase.lower(), ("phrase", phrase))
+    known_places = set(_FACT_CITIES) | {"queensland", "nsw", "victoria", "tasmania", "south australia", "western australia", "northern territory"}
+    for match in re.finditer(r"\b([a-z][a-z'’\-]+\s+[a-z][a-z'’\-]+)\s+in\s+([A-Z][a-z'’\-]+)\b", text):
+        head_word = match.group(1).split()[-1].lower().rstrip(".,")
+        place = match.group(2)
+        if head_word in _FACT_HEAD_NOUNS and place.lower() in known_places:
+            phrase = f"{match.group(1)} in {place}"
+            facts.setdefault("placeevent:" + phrase.lower(), ("phrase", phrase))
     for match in _NUM_DIGITS_RE.finditer(text):
         raw = match.group(0)
         value = _normal_number(raw)
@@ -1349,8 +1693,13 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
             continue
         if _fact_number_is_contextual_year(text, match.start(), match.end(), value):
             continue
+        if match.start() > 0 and text[match.start() - 1] in "-–":
+            continue
         phrase = _fact_number_phrase(text, match, raw)
         if phrase:
+            reordered = re.fullmatch(r"(wounded|injured|killed|arrested|charged|missing)\s+(\d[\d,]*)", phrase, re.I)
+            if reordered:
+                phrase = f"{reordered.group(2)} {reordered.group(1).lower()}"
             facts.setdefault("num:" + phrase.lower(), ("number", phrase))
     for match in _NUM_WORD_RE.finditer(text):
         raw = match.group(0)
@@ -1359,25 +1708,76 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
         phrase = _fact_number_phrase(text, match, raw, word_number=True)
         if phrase:
             facts.setdefault("word:" + phrase.lower(), ("number", phrase))
-    for match in _FACT_DATE_RE.finditer(text):
+    date_re = _FACT_DATE_RE
+    date_word_re = re.compile(r"[^\W\d_][\w'’\-]*")
+    for match in date_re.finditer(text):
         surface = match.group(0).strip(" ,.;:")
         if surface:
             facts.setdefault("date:" + surface.lower(), ("date", surface))
+            rest = text[match.end():match.end() + 70]
+            words_after: list[str] = []
+            pos = 0
+            for _ in range(2):
+                step = re.match(r"\s+([^\W\d_][\w'’\-]*)", rest[pos:])
+                if not step:
+                    break
+                word = step.group(1)
+                low_word = word.lower()
+                if low_word in _FACT_END_WORDS or low_word in _FACT_AUX_WORDS or low_word in _FACT_VERB_WORDS:
+                    break
+                words_after.append(word)
+                pos += step.end()
+            phrase = None
+            if len(words_after) >= 2 and words_after[1].lower() in _FACT_HEAD_NOUNS:
+                phrase = f"{surface} {words_after[0]} {words_after[1]}"
+            elif words_after and words_after[0].lower() in _FACT_HEAD_NOUNS:
+                phrase = f"{surface} {words_after[0]}"
+            if phrase:
+                facts.setdefault("datephrase:" + phrase.lower(), ("date", phrase))
     for _low_key, surface in _fact_name_phrases(text).items():
         facts.setdefault("name:" + surface.lower(), ("name", surface))
+    named_noun_bad = {
+        "several", "some", "many", "most", "more", "both", "all", "each", "every", "other", "another",
+        "such", "these", "those", "their", "its", "his", "her", "new", "national", "former", "current",
+        "early", "late", "first", "second", "third", "last", "next", "police", "doctors", "experts",
+    }
     for low, surface in _names_from_text(text, include_broad=True).items():
         cleaned_surface = re.sub(r"(?:’s|'s)$", "", str(surface or "").strip())
+        cleaned_surface = re.sub(r"[’'\"“”‘]+$", "", cleaned_surface)
         if len(cleaned_surface) < 2:
             continue
         if "-" in cleaned_surface and cleaned_surface.rsplit("-", 1)[-1].lower() in _FACT_NAME_HYPHEN_SUFFIXES:
             continue
         if cleaned_surface.lower() in {"supporters", "some", "legendary", "superstar", "many", "several"}:
             continue
-        if not re.search(r"[A-Za-z][A-Za-z'’-]+\s", cleaned_surface):
-            preceded = list(re.finditer(rf"[A-Z][A-Za-z'’-]*\s+{re.escape(cleaned_surface)}\b", text))
-            total = list(re.finditer(rf"\b{re.escape(cleaned_surface)}\b", text))
+        if not re.search(r"[^\W\d_][\w'’\-]+\s", cleaned_surface):
+            preceded = list(re.finditer(rf"[A-Z][\w'’\-]*\s+{re.escape(cleaned_surface)}(?![^\W\d_])", text))
+            total = list(re.finditer(rf"(?<![^\W\d_]){re.escape(cleaned_surface)}(?![^\W\d_])", text))
             if preceded and len(preceded) == len(total):
                 continue
+            if cleaned_surface.lower() in named_noun_bad:
+                continue
+            if cleaned_surface[:1].isupper() and not cleaned_surface.isupper():
+                for occurrence in re.finditer(rf"(?<![^\W\d_]){re.escape(cleaned_surface)}(?![^\W\d_])(?!['’]s)", text):
+                    step = re.match(r"\s+([^\W\d_][\w'’\-]*)", text[occurrence.end():occurrence.end() + 60])
+                    if not step:
+                        continue
+                    noun = step.group(1).strip("’'\"“”‘")
+                    low_noun = noun.lower()
+                    step2 = re.match(r"\s+([^\W\d_][\w'’\-]*)", text[occurrence.end() + step.end():occurrence.end() + step.end() + 50])
+                    noun2 = step2.group(1).strip("’'\"“”‘") if step2 else ""
+                    low2 = noun2.lower()
+                    valid2 = bool(noun2) and low2 in _FACT_HEAD_NOUNS and low2 not in _FACT_VERB_WORDS and low2 not in _FACT_END_WORDS
+                    if low_noun in _FACT_HEAD_NOUNS and low_noun not in _FACT_VERB_WORDS and low_noun not in _FACT_END_WORDS:
+                        phrase = f"{cleaned_surface} {noun}"
+                        if valid2:
+                            phrase = f"{phrase} {noun2}"
+                        facts.setdefault("namednoun:" + phrase.lower(), ("phrase", phrase))
+                        break
+                    if valid2 and low_noun not in named_noun_bad and low_noun not in _FACT_END_WORDS and low_noun not in _FACT_AUX_WORDS and low_noun not in _FACT_VERB_WORDS and low_noun not in _FACT_PHRASE_PREV:
+                        phrase = f"{cleaned_surface} {noun} {noun2}"
+                        facts.setdefault("namednoun:" + phrase.lower(), ("phrase", phrase))
+                        break
         facts.setdefault("name:" + low, ("name", cleaned_surface))
     return facts
 
@@ -1489,7 +1889,7 @@ def _non_news_item_kind(title: str, link: str = "") -> str:
     low_link = str(link or "").lower()
     if re.search(r"\bcartoons?\b|\bcartoon gallery\b", low_title) or re.search(r"/cartoons?(?:/|$|\?)|/cartoon-gallery", low_link):
         return "cartoon gallery"
-    if re.search(r"\b(?:crossword|sudoku|codeword|kenken|word search|quiz|comics?|horoscope|tv guide|weather map)\b", low_title) or re.search(r"\bdon[’']?t get cross\b", low_title):
+    if re.search(r"\b(?:crossword|sudoku|codeword|kenken|word search|superquiz|quiz|comics?|horoscope|tv guide|weather map)\b", low_title) or re.search(r"\bdon[’']?t get cross\b", low_title):
         return "crossword or puzzle"
     if re.search(r"/puzzles?(?:/|$|\?)|/crossword|/sudoku|/quiz|/games(?:/|$)|/tv-guide|/weather-map", low_link):
         return "crossword or puzzle"
@@ -1594,7 +1994,7 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "snippet_split_names": snippet_split_names,
         "snippet_split_numbers": set(_extract_numbers(snippet, include_words=True)),
         "anchor_numbers": anchor_numbers,
-        "facts": _snippet_facts(snippet),
+        "facts": _snippet_facts(f"{title}. {snippet}" if title and snippet else (title or snippet)),
         "place_names": place_names,
         "people_terms": people_terms,
         "event_types": event_types,
@@ -1924,7 +2324,7 @@ _EVENT_FOLDED_SYNONYMS = {
     "stole": "steal", "stolen": "steal", "goe": "leave", "go": "leave",
     "depart": "leave", "leav": "leave", "left": "leave",
 }
-_FACT_GENERIC_EXTRA = frozenset({"bbq", "aussies", "aussie", "australians", "australian", "aussie", "summer", "christmas", "eve", "boxing"})
+_FACT_GENERIC_EXTRA = frozenset({"bbq", "aussies", "aussie", "australians", "australian", "aussie", "summer", "christmas", "eve", "boxing", "adult", "adults", "large", "deadly"})
 
 
 def _event_fold_token(token: str) -> str:
@@ -2731,6 +3131,37 @@ def _syndicated_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
     }
 
 
+def _same_headline_same_time_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
+    """Round 14: cross-outlet copies with the exact same headline and time."""
+    if fa.get("outlet") == fb.get("outlet"):
+        return None
+    title_a = str(fa.get("title_norm") or "").strip()
+    title_b = str(fb.get("title_norm") or "").strip()
+    if not title_a or title_a != title_b:
+        return None
+    published_a = str(fa.get("published") or "")
+    published_b = str(fb.get("published") or "")
+    if not published_a or published_a != published_b:
+        return None
+    if fa.get("link_key") and fa.get("link_key") == fb.get("link_key"):
+        return None
+    shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
+    display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+    anchors = ["same-title-same-time"]
+    return {
+        "words": shared_words,
+        "words_display": display_words,
+        "names": [],
+        "numbers": [],
+        "anchors": anchors,
+        "anchor": ",".join(anchors),
+        "strong_anchor": True,
+        "same_headline_same_time": True,
+        "hours": round(hours, 2),
+        "score": (len(shared_words) + 14, 9, 7, -round(hours, 4)),
+    }
+
+
 def _full_match_raw(fa: dict, fb: dict) -> dict | None:
     """Return merge evidence when two articles pass the full rule, else None."""
     if fa["dt"] is None or fb["dt"] is None:
@@ -2746,6 +3177,9 @@ def _full_match_raw(fa: dict, fb: dict) -> dict | None:
     syndicated = _syndicated_evidence(fa, fb, hours)
     if syndicated:
         return syndicated
+    exact_copy = _same_headline_same_time_evidence(fa, fb, hours)
+    if exact_copy:
+        return exact_copy
     # Round 11: a strong headline anchor is a soft-section join for any two
     # sections, and also helps same-section cards missed by the old gates.
     strong = _strong_anchor_evidence(fa, fb, hours)
@@ -2965,6 +3399,11 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
     evidence = _full_match_raw(fa, fb)
     if evidence is None:
         return _same_event_fallback_evidence(fa, fb)
+    if evidence.get("same_headline_same_time"):
+        evidence.setdefault("same_event", "incident: same headline and time")
+        evidence.setdefault("anchors", []).append("same-event:incident: same headline and time")
+        evidence["anchor"] = ",".join(evidence["anchors"])
+        return evidence
     return _apply_same_event_gate(fa, fb, evidence)
 
 
@@ -3002,7 +3441,7 @@ def _fact_support_tokens(text: str) -> set[str]:
     raw = str(text or "").lower().replace("’", "'")
     raw = re.sub(r"\bcyber[-\s]?attacks?\b", "cyber attack", raw)
     raw = re.sub(r"\bcyberattack(?:s|ed|ing)?\b", "cyber attack", raw)
-    tokens = re.findall(r"[a-z0-9]+", raw)
+    tokens = re.findall(r"[^\W_]+", raw)
     result: set[str] = set()
     for token in tokens:
         if token:
@@ -3017,11 +3456,11 @@ def _fact_feature_supports(feat: dict, kind: str, display: str) -> bool:
     cleaned = str(display or "").lower().replace("’", "'")
     cleaned = re.sub(r"\bcyber[-\s]?attacks?\b", "cyber attack", cleaned)
     cleaned = re.sub(r"\bcyberattack(?:s|ed|ing)?\b", "cyber attack", cleaned)
-    parts = re.findall(r"[a-z0-9]+", cleaned)
+    parts = re.findall(r"[^\W_]+", cleaned)
     if not parts:
         return False
     folded = [_fold_word(part) for part in parts]
-    if kind == "name":
+    if kind in ("name", "phrase"):
         if len(folded) == 1:
             return folded[0] in tokens
         generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS | _fact_stoplist() | _BROAD_PLACE_TOKENS
@@ -3044,18 +3483,11 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     if not features:
         return [], True
     headline_tokens: set[str] = set()
-    for token in re.findall(r"[A-Za-z0-9]+", str(headline or "").lower().replace("’", "'")):
+    for token in re.findall(r"[^\W_]+", str(headline or "").lower().replace("’", "'")):
         cleaned = token.strip("'-")
         if cleaned:
             headline_tokens.add(cleaned)
             headline_tokens.add(_fold_word(cleaned))
-    for feat in features:
-        for title in (feat.get("title") or "",):
-            for token in re.findall(r"[A-Za-z0-9]+", str(title or "").lower().replace("’", "'")):
-                cleaned = token.strip("'-")
-                if cleaned:
-                    headline_tokens.add(cleaned)
-                    headline_tokens.add(_fold_word(cleaned))
     outlets = {str(feat.get("outlet") or "") for feat in features if feat.get("outlet")}
     groups = {str(feat.get("outletGroup") or feat.get("outlet") or "") for feat in features if feat.get("outlet")}
     genuine = len(outlets) >= 2 and len(groups) >= 2
@@ -3063,7 +3495,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     order = 0
     for feat in features:
         for key, (kind, display) in (feat.get("facts") or {}).items():
-            if kind not in ("name", "number", "date"):
+            if kind not in ("name", "number", "date", "phrase"):
                 continue
             if key not in candidates:
                 candidates[key] = (kind, [display], order)
@@ -3085,7 +3517,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
             eligible.append((kind, display, first_order, supporters))
     shared = [item for item in eligible if len(item[3]) >= 2]
     single = [item for item in eligible if len(item[3]) == 1]
-    kind_rank = {"name": 0, "date": 1, "number": 2}
+    kind_rank = {"name": 0, "phrase": 0, "date": 1, "number": 2}
     shared.sort(key=lambda item: (-len(item[3]), -len(item[1]), kind_rank.get(item[0], 3), item[2]))
     single.sort(key=lambda item: (-len(item[1]), kind_rank.get(item[0], 3), item[2]))
     values: list[str] = []
@@ -3111,6 +3543,37 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
                 break
             add_value(display)
     return values, len(values) < SHARED_FACTS_MIN
+
+
+def _shared_fact_support(features: list[dict], facts: list[str]) -> list[dict]:
+    """Round 14 provenance: how many outlets carry each rendered fact."""
+    if not facts or not features:
+        return []
+    total = len({str(feat.get("outlet") or "") for feat in features if feat.get("outlet")})
+    result: list[dict] = []
+    for fact in facts:
+        kind = "name"
+        found_kind = None
+        for feat in features:
+            for key_kind, display in (feat.get("facts") or {}).values():
+                if str(display) == str(fact):
+                    found_kind = key_kind
+                    break
+            if found_kind:
+                break
+        if found_kind:
+            kind = found_kind
+        elif _fact_has_date(str(fact)):
+            kind = "date"
+        elif _fact_has_number_unit(str(fact)):
+            kind = "number"
+        supporters = {
+            str(feat.get("outlet") or "")
+            for feat in features
+            if _fact_feature_supports(feat, kind, str(fact))
+        }
+        result.append({"fact": str(fact), "outlets": len(supporters), "total": total})
+    return result
 
 def _story_article_entry(feat: dict) -> dict:
     return {
@@ -3181,6 +3644,7 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         shared_facts, facts_few = [], True
     else:
         shared_facts, facts_few = _shared_facts(ordered, headline)
+    shared_fact_support = _shared_fact_support(ordered, shared_facts)
     links = sorted({feat["link"] for feat in features})
     story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
     story = {
@@ -3202,6 +3666,7 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         "minutesAhead": minutes_ahead,
         "split": split,
         "sharedFacts": shared_facts,
+        "sharedFactSupport": shared_fact_support,
         "sharedFactsFew": facts_few,
         "articleLinks": links,
     }
@@ -6533,6 +6998,39 @@ def drop_same_day_same_title(articles: list[dict], log_fn=print) -> tuple[list[d
             dropped_records.append(dropped_record)
             log_fn(
                 f"duplicate-same-day-same-title: outlet={dropped_record['outlet']} "
+                f"title={dropped_record['title']} kept={dropped_record['kept']} "
+                f"dropped={dropped_record['dropped']}"
+            )
+    # Cross-day exact title + identical non-empty summary copies are the same
+    # article fetched again later. Keep the newest copy so titleDuplicateGroups
+    # stays at zero. Empty-summary weather follow-ups are not grouped here.
+    copy_groups: dict[tuple[str, str, str], list[tuple[int, dict]]] = {}
+    for index, article in enumerate(articles):
+        if index in dropped_indexes or not isinstance(article, dict):
+            continue
+        outlet = str(article.get("outlet") or "")
+        title = _quality_title_key(article.get("title"))
+        summary = _quality_summary_key(article.get("summary"))
+        if outlet and title and summary:
+            copy_groups.setdefault((outlet, title, summary), []).append((index, article))
+    for key, items in copy_groups.items():
+        if len(items) < 2:
+            continue
+        keep_index, keep_article = max(items, key=lambda pair: _same_day_keep_rank(pair[1], pair[0]))
+        outlet, _title_key, _summary_key = key
+        for index, article in items:
+            if index == keep_index:
+                continue
+            dropped_indexes.add(index)
+            dropped_record = {
+                "outlet": outlet,
+                "title": keep_article.get("title") or article.get("title") or "",
+                "kept": keep_article.get("link") or "",
+                "dropped": article.get("link") or "",
+            }
+            dropped_records.append(dropped_record)
+            log_fn(
+                f"duplicate-same-title-same-summary: outlet={dropped_record['outlet']} "
                 f"title={dropped_record['title']} kept={dropped_record['kept']} "
                 f"dropped={dropped_record['dropped']}"
             )

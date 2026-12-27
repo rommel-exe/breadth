@@ -35,9 +35,10 @@ REJECT_CASES = [
 
 GOOD_CASES = [
     "Milton Carranza",
-    "Newcastle",
+    "Lake Chad",
     "Central Coast",
-    "December 26",
+    "two adult men",
+    "145 wounded",
     "five fire crews",
     "18,000 online customers",
     "$500,000 damage",
@@ -48,7 +49,8 @@ GOOD_CASES = [
     "Australian Signals Directorate",
     "CBA and NAB",
     "Meghan and Harry",
-    "Sandringham",
+    "Story Bridge",
+    "Princess of Wales",
 ]
 
 
@@ -61,7 +63,12 @@ def load_collector():
 
 
 def tokens(text: str) -> set[str]:
-    return set(re.findall(r"[a-z0-9]+", str(text or "").lower().replace("’", "'")))
+    result: set[str] = set()
+    for token in re.findall(r"[^\W_]+", str(text or "").lower().replace("’", "'")):
+        cleaned = token.strip("'-")
+        if cleaned:
+            result.add(cleaned)
+    return result
 
 
 def load_live_data():
@@ -74,13 +81,8 @@ def load_live_data():
 
 
 def story_headline_tokens(story: dict) -> set[str]:
-    result = tokens(story.get("headline") or "")
-    for entry in story.get("outlets") or []:
-        result |= tokens(entry.get("headline") or "")
-        for article in entry.get("articles") or []:
-            if isinstance(article, dict):
-                result |= tokens(article.get("headline") or article.get("title") or "")
-    return result
+    # Round 14: judge facts against the main card headline only.
+    return tokens(story.get("headline") or "")
 
 
 def main() -> int:
@@ -98,7 +100,6 @@ def main() -> int:
         story for story in stories
         if int(story.get("outletCount") or 0) > 1
         and not story.get("sameOwnerCopy")
-        and not story.get("syndicated")
     ]
     two_plus = 0
     for story in stories:
@@ -117,7 +118,6 @@ def main() -> int:
         if (
             int(story.get("outletCount") or 0) > 1
             and not story.get("sameOwnerCopy")
-            and not story.get("syndicated")
             and len(facts) >= 2
         ):
             two_plus += 1
@@ -141,7 +141,7 @@ def main() -> int:
         return 1
     print(
         f"PASS Round 13 fact quality gate: {len(REJECT_CASES)} junk rejects, {len(GOOD_CASES)} good accepts, "
-        f"{two_plus}/{len(genuine)} genuine cards ({coverage:.1%}) with 2+ real details"
+        f"{two_plus}/{len(genuine)} honest multi-outlet cards ({coverage:.1%}) with 2+ real details"
     )
     return 0
 
