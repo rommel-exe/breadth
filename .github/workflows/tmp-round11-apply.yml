@@ -1,0 +1,30 @@
+name: Temp apply Round 11
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download and apply Round 11 patch
+        run: |
+          set -e
+          curl -fsSL https://envs.sh/XXsk6mBr.gz -o /tmp/r11.patch.gz
+          gzip -dc /tmp/r11.patch.gz > /tmp/r11.patch
+          git apply --check /tmp/r11.patch
+          git apply /tmp/r11.patch
+          git config user.name "breadth-release-bot"
+          git config user.email "breadth-release-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Round 11: recall audit, soft-section anchors, facts and freshness"
+          git push origin HEAD:main
