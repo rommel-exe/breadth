@@ -11,8 +11,11 @@ import re
 import sys
 import urllib.parse
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
+
+SUMMARY_SHORT_LIMIT = 40
+PAIR_GAP_HOURS = 24
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "docs" / "data"
@@ -101,6 +104,77 @@ def date_span_days(dates: list[str]) -> int:
     return (max(parsed) - min(parsed)).days
 
 
+def parse_published(value: str | None) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def evaluate_title_pair(first: dict, second: dict) -> dict:
+    """Allow a cross-day same-title pair only when it cannot show a duplicate."""
+    link_a = normalize_url(first.get("link"))
+    link_b = normalize_url(second.get("link"))
+    summary_a = normalize_summary(first.get("summary"))
+    summary_b = normalize_summary(second.get("summary"))
+    day_a = str(first.get("published") or "")[:10]
+    day_b = str(second.get("published") or "")[:10]
+    time_a = parse_published(first.get("published"))
+    time_b = parse_published(second.get("published"))
+    reasons: list[str] = []
+    if not link_a or not link_b:
+        reasons.append("missing link")
+    elif link_a == link_b:
+        reasons.append("same link")
+    if not day_a or not day_b or time_a is None or time_b is None:
+        reasons.append("missing or invalid published time")
+        same_day = day_a == day_b if day_a and day_b else False
+        gap_hours = None
+    else:
+        same_day = day_a == day_b
+        gap_hours = abs((time_b - time_a).total_seconds()) / 3600
+        if same_day:
+            reasons.append("same day")
+        elif gap_hours <= PAIR_GAP_HOURS:
+            reasons.append(f"gap 24 hours or less ({gap_hours:.1f} hours)")
+    summaries_empty = not summary_a and not summary_b
+    both_short = len(summary_a) < SUMMARY_SHORT_LIMIT and len(summary_b) < SUMMARY_SHORT_LIMIT
+    summaries_differ = summary_a != summary_b
+    if not summaries_differ:
+        if summary_a:
+            reasons.append("matching summary with real text")
+        else:
+            summary_note = "both summaries empty"
+    if summaries_differ:
+        summary_note = (
+            f"both summaries under 40 characters ({len(summary_a)} and {len(summary_b)})"
+            if both_short else "summaries differ"
+        )
+    allowed = not reasons
+    if allowed:
+        if not summaries_differ and summaries_empty:
+            summary_note = "both summaries empty"
+        reason = f"different links; {summary_note}; gap {gap_hours:.1f} hours over 24"
+    else:
+        reason = "; ".join(reasons)
+    return {
+        "allowed": allowed,
+        "reason": reason,
+        "linksDiffer": bool(link_a and link_b and link_a != link_b),
+        "summariesEmpty": summaries_empty,
+        "summaryLengths": [len(summary_a), len(summary_b)],
+        "summariesEqual": summary_a == summary_b,
+        "sameDay": same_day,
+        "gapHours": round(gap_hours, 2) if gap_hours is not None else None,
+    }
+
+
 def raw_variant_flags(link: str | None) -> dict[str, bool]:
     text = link or ""
     parsed = urllib.parse.urlsplit(text)
@@ -143,7 +217,27 @@ def audit_articles(articles: list[dict]) -> dict:
         dates = sorted({str(item.get("published") or "")[:10] for item in group})
         summaries_differ = len({normalize_summary(item.get("summary")) for item in group}) > 1
         span_days = date_span_days(dates)
-        allowed = len(dates) >= 2 and span_days > 1 and summaries_differ
+        ordered = sorted(group, key=lambda item: str(item.get("published") or ""))
+        pair_checks = [
+            evaluate_title_pair(ordered[index], ordered[index + 1])
+            for index in range(len(ordered) - 1)
+        ]
+        if len(ordered) > 2:
+            pair_checks.extend(
+                evaluate_title_pair(ordered[first], ordered[second])
+                for first in range(len(ordered))
+                for second in range(first + 2, len(ordered))
+            )
+        allowed = all(pair["allowed"] for pair in pair_checks)
+        if allowed:
+            reason = pair_checks[0]["reason"]
+        else:
+            seen_reasons: list[str] = []
+            for pair in pair_checks:
+                if not pair["allowed"] and pair["reason"] not in seen_reasons:
+                    seen_reasons.append(pair["reason"])
+            reason = "; ".join(seen_reasons)
+        first_pair = pair_checks[0]
         record = {
             "outlet": outlet,
             "title": key,
@@ -151,6 +245,12 @@ def audit_articles(articles: list[dict]) -> dict:
             "dates": dates,
             "spanDays": span_days,
             "summariesDiffer": summaries_differ,
+            "linksDiffer": first_pair["linksDiffer"],
+            "summariesEmpty": first_pair["summariesEmpty"],
+            "summaryLengths": first_pair["summaryLengths"],
+            "sameDay": first_pair["sameDay"],
+            "gapHours": first_pair["gapHours"],
+            "reason": reason,
             "allowed": allowed,
         }
         if allowed:
@@ -161,13 +261,19 @@ def audit_articles(articles: list[dict]) -> dict:
     if title_follow_ups:
         info_lines.append(
             f"INFO: allowed same-title follow-up groups: {len(title_follow_ups)} "
-            f"({sum(group['count'] for group in title_follow_ups)} stories; dates more than one day apart and summaries differ)"
+            f"({sum(group['count'] for group in title_follow_ups)} stories; different links, summaries empty or under 40 characters, gap over 24 hours)"
         )
         for group in title_follow_ups:
             info_lines.append(
-                f"INFO: allowed same-title follow-up: {group['outlet']} | {group['count']} stories | "
-                f"dates {', '.join(group['dates'])} | summaries differ"
+                f"INFO: allowed same-title follow-up: {group['outlet']} | {group['title']} | "
+                f"{group['count']} stories | dates {', '.join(group['dates'])} | reason: {group['reason']}"
             )
+    reject_lines = []
+    for group in title_duplicates:
+        reject_lines.append(
+            f"REJECT: same-title duplicate: {group['outlet']} | {group['title']} | "
+            f"{group['count']} stories | dates {', '.join(group['dates'])} | reason: {group['reason']}"
+        )
 
     near_pairs = []
     for outlet, items in by_outlet.items():
@@ -215,6 +321,7 @@ def audit_articles(articles: list[dict]) -> dict:
         "withinOutletTitleFollowUpArticles": sum(group["count"] for group in title_follow_ups),
         "withinOutletNearTitlePairs": len(near_pairs),
         "infoLines": info_lines,
+        "rejectLines": reject_lines,
         "savedUrlVariantFlags": flags,
         "crossOutletTitleGroupsKeptSeparate": cross_title_groups,
         "crossOutletUrlGroupsKeptSeparate": cross_url_groups,
@@ -231,6 +338,8 @@ def main() -> int:
     report = audit_articles(load_articles())
     print(json.dumps(report, ensure_ascii=False, indent=2))
     for line in report.get("infoLines", []):
+        print(line, file=sys.stderr)
+    for line in report.get("rejectLines", []):
         print(line, file=sys.stderr)
     has_within_duplicates = (
         report["withinOutletUrlDuplicateGroups"] > 0

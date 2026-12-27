@@ -4415,16 +4415,161 @@ raise SystemExit(rc)
         r9_dup_cli_results[0][1] == 0 and r9_dup_cli_results[0][2] == 0
         and "INFO: allowed same-title follow-up groups: 1 (2 stories" in r9_dup_cli_results[0][3]
         and r9_dup_cli_results[1][1] == 1 and r9_dup_cli_results[1][2] == 1
-        and r9_dup_cli_results[1][3] == "",
+        and "REJECT: same-title duplicate" in r9_dup_cli_results[1][3]
+        and "same day" in r9_dup_cli_results[1][3],
         str(r9_dup_cli_results),
     )
+
+    # Round 11: cross-day empty/short summary guard and clear pair reasons.
+    r11_herald_titles = {
+        "weather report for moorabbin",
+        "weather report for macedon ranges",
+        "weather report for albury wodonga",
+        "weather report for mildura",
+        "weather report for whittlesea",
+    }
+    r11_herald_pairs = [
+        a for a in articles
+        if a.get("outlet") == "herald-sun"
+        and duplicate_module.normalize_title(a.get("title")) in r11_herald_titles
+    ]
+    r11_herald_report = duplicate_module.audit_articles(r11_herald_pairs)
+    check(
+        "round 11: five real Herald Sun weather report pairs pass with different links, empty summaries and gap over 24 hours",
+        len(r11_herald_pairs) == 10
+        and r11_herald_report["withinOutletUrlDuplicateGroups"] == 0
+        and r11_herald_report["withinOutletTitleDuplicateGroups"] == 0
+        and r11_herald_report["withinOutletTitleFollowUpGroups"] == 5
+        and r11_herald_report["withinOutletTitleFollowUpArticles"] == 10
+        and len(r11_herald_report["infoLines"]) == 6
+        and all(
+            group["allowed"] and group["linksDiffer"] and group["summariesEmpty"]
+            and group["gapHours"] > 24 and "both summaries empty" in group["reason"]
+            for group in r11_herald_report["samples"]["titleFollowUps"]
+        )
+        and all(
+            any(title in line for line in r11_herald_report["infoLines"])
+            for title in r11_herald_titles
+        ),
+        str(r11_herald_report),
+    )
+
+    def r11_pair(title: str, link_a: str, link_b: str, pub_a: str, pub_b: str,
+                 sum_a: str = "", sum_b: str = "") -> list[dict]:
+        return [
+            {"outlet": "herald-sun", "title": title, "link": link_a, "published": pub_a, "summary": sum_a},
+            {"outlet": "herald-sun", "title": title, "link": link_b, "published": pub_b, "summary": sum_b},
+        ]
+
+    r11_same_link = r11_pair(
+        "Same link pair test",
+        "https://www.heraldsun.com.au/news/x/news-story/abc",
+        "https://m.heraldsun.com.au/news/x/story/abc/amp?utm_source=test",
+        "2026-12-25T10:00:00Z", "2026-12-27T10:00:00Z",
+    )
+    r11_same_day = r11_pair(
+        "Same day pair test",
+        "https://www.heraldsun.com.au/news/a/news-story/a",
+        "https://www.heraldsun.com.au/news/b/news-story/b",
+        "2026-12-27T01:00:00Z", "2026-12-27T11:00:00Z",
+    )
+    r11_matching_summary = r11_pair(
+        "Matching summary pair test",
+        "https://www.heraldsun.com.au/news/c/news-story/c",
+        "https://www.heraldsun.com.au/news/d/news-story/d",
+        "2026-12-25T10:00:00Z", "2026-12-27T10:00:00Z",
+        "Rain and strong winds today.", "Rain and strong winds today.",
+    )
+    r11_gap_24 = r11_pair(
+        "Gap 24 hour pair test",
+        "https://www.heraldsun.com.au/news/e/news-story/e",
+        "https://www.heraldsun.com.au/news/f/news-story/f",
+        "2026-12-25T10:00:00Z", "2026-12-26T10:00:00Z",
+        "First short summary.", "Second short summary.",
+    )
+    r11_same_link_report = duplicate_module.audit_articles(r11_same_link)
+    r11_same_day_report = duplicate_module.audit_articles(r11_same_day)
+    r11_matching_summary_report = duplicate_module.audit_articles(r11_matching_summary)
+    r11_gap_24_report = duplicate_module.audit_articles(r11_gap_24)
+    check(
+        "round 11: same-link copy still fails even across two days with empty summaries",
+        r11_same_link_report["withinOutletUrlDuplicateGroups"] == 1
+        and r11_same_link_report["withinOutletTitleDuplicateGroups"] == 1
+        and r11_same_link_report["withinOutletTitleFollowUpGroups"] == 0
+        and "same link" in r11_same_link_report["samples"]["titleDuplicates"][0]["reason"],
+        str(r11_same_link_report),
+    )
+    check(
+        "round 11: same-day same-title pair still fails",
+        r11_same_day_report["withinOutletTitleDuplicateGroups"] == 1
+        and r11_same_day_report["withinOutletTitleFollowUpGroups"] == 0
+        and "same day" in r11_same_day_report["samples"]["titleDuplicates"][0]["reason"],
+        str(r11_same_day_report),
+    )
+    check(
+        "round 11: cross-day pair with a real matching summary still fails",
+        r11_matching_summary_report["withinOutletTitleDuplicateGroups"] == 1
+        and r11_matching_summary_report["withinOutletTitleFollowUpGroups"] == 0
+        and "matching summary with real text" in r11_matching_summary_report["samples"]["titleDuplicates"][0]["reason"],
+        str(r11_matching_summary_report),
+    )
+    check(
+        "round 11: cross-day pair with a gap of 24 hours or less still fails",
+        r11_gap_24_report["withinOutletTitleDuplicateGroups"] == 1
+        and r11_gap_24_report["withinOutletTitleFollowUpGroups"] == 0
+        and "gap 24 hours or less" in r11_gap_24_report["samples"]["titleDuplicates"][0]["reason"],
+        str(r11_gap_24_report),
+    )
+
+    r11_original_load = duplicate_module.load_articles
+    r11_allowed_err = io.StringIO()
+    try:
+        duplicate_module.load_articles = lambda: r11_herald_pairs
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(r11_allowed_err):
+            r11_allowed_rc = duplicate_module.main()
+    finally:
+        duplicate_module.load_articles = r11_original_load
+    l11_allowed_err = r11_allowed_err.getvalue()
+    check(
+        "round 11: allowed weather pairs print why each pair passed",
+        r11_allowed_rc == 0
+        and l11_allowed_err.count("INFO: allowed same-title follow-up:") == 5
+        and all(title in l11_allowed_err for title in r11_herald_titles)
+        and "reason: different links; both summaries empty; gap" in l11_allowed_err,
+        l11_allowed_err,
+    )
+    r11_original_load = duplicate_module.load_articles
+    r11_reject_err = io.StringIO()
+    try:
+        duplicate_module.load_articles = lambda: r11_same_link + r11_same_day + r11_matching_summary + r11_gap_24
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(r11_reject_err):
+            r11_reject_rc = duplicate_module.main()
+    finally:
+        duplicate_module.load_articles = r11_original_load
+    r11_reject_err_text = r11_reject_err.getvalue()
+    check(
+        "round 11: rejected pairs print the reason they failed",
+        r11_reject_rc == 1
+        and r11_reject_err_text.count("REJECT: same-title duplicate:") == 4
+        and "same link" in r11_reject_err_text
+        and "same day" in r11_reject_err_text
+        and "matching summary with real text" in r11_reject_err_text
+        and "gap 24 hours or less" in r11_reject_err_text,
+        r11_reject_err_text,
+    )
+
     check(
         "saved data duplicate audit separates allowed follow-ups from violations and has no URL or near-title duplicates",
         r7_dup_report["withinOutletUrlDuplicateGroups"] == 0
         and r7_dup_report["withinOutletNearTitlePairs"] == 0
-        and all(group["allowed"] and group["spanDays"] > 1 and group["summariesDiffer"] for group in r7_dup_report["samples"]["titleFollowUps"])
-        and all(not group["allowed"] for group in r7_dup_report["samples"]["titleDuplicates"])
-        and all(line.startswith("INFO:") for line in r7_dup_report["infoLines"]),
+        and all(
+            group["allowed"] and group["gapHours"] > 24 and group["linksDiffer"]
+            and (group["summariesEmpty"] or group["summariesDiffer"]) and group["reason"]
+            for group in r7_dup_report["samples"]["titleFollowUps"]
+        )
+        and all(not group["allowed"] and group["reason"] for group in r7_dup_report["samples"]["titleDuplicates"])
+        and all(line.startswith("INFO:") for line in r7_dup_report["infoLines"])
+        and all(line.startswith("REJECT:") for line in r7_dup_report["rejectLines"]),
         str({key: r7_dup_report[key] for key in ("totalArticles", "withinOutletUrlDuplicateGroups", "withinOutletTitleDuplicateGroups", "withinOutletTitleFollowUpGroups", "withinOutletTitleFollowUpArticles", "withinOutletNearTitlePairs")}),
     )
     r8_follow_ups = r7_dup_report["samples"]["titleFollowUps"]
@@ -5709,12 +5854,17 @@ console.log(JSON.stringify({
         r10_audit_rc = -1
         r10_audit_report = {"error": str(exc)}
     check(
-        "live saved-data duplicate audit exits 0 after same-day repair",
+        "live saved-data duplicate audit exits 0 after same-day repair and allows the daily weather pairs with reasons",
         r10_audit_rc == 0 and r10_audit_report.get("withinOutletTitleDuplicateGroups") == 0
         and r10_audit_report.get("withinOutletUrlDuplicateGroups") == 0
         and r10_audit_report.get("withinOutletNearTitlePairs") == 0
-        and r10_audit_report.get("withinOutletTitleFollowUpGroups") == 1
-        and "INFO: allowed same-title follow-up" in r10_audit_err.getvalue(),
+        and r10_audit_report.get("withinOutletTitleFollowUpGroups") >= 6
+        and sum(
+            1 for group in r10_audit_report.get("samples", {}).get("titleFollowUps", [])
+            if group.get("outlet") == "herald-sun" and group.get("allowed")
+        ) == 5
+        and "INFO: allowed same-title follow-up" in r10_audit_err.getvalue()
+        and "reason: different links; both summaries empty; gap" in r10_audit_err.getvalue(),
         r10_audit_err.getvalue() + str(r10_audit_report)[:600],
     )
 

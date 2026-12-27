@@ -183,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"PASS  {label}")
             if label == "Duplicate audit":
                 for line in stderr.splitlines():
-                    if line.strip().startswith("INFO:"):
+                    if line.strip().startswith(("INFO:", "REJECT:")):
                         print(f"      {line.strip()}")
             if label == "Stage 2 grouping":
                 for line in stdout.splitlines():
@@ -198,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
             if label == "README checks":
                 print(f"      {detail}")
             if label == "Duplicate audit":
-                info_lines = [line.strip() for line in stderr.splitlines() if line.strip().startswith("INFO:")]
+                info_lines = [line.strip() for line in stderr.splitlines() if line.strip().startswith(("INFO:", "REJECT:"))]
                 try:
                     report = json.loads(stdout)
                 except (ValueError, TypeError):
@@ -217,10 +217,10 @@ def main(argv: list[str] | None = None) -> int:
                     for group in report.get("samples", {}).get("titleDuplicates", []):
                         print(
                             "      violation: {outlet} | {title} | {count} stories | dates {dates} | "
-                            "spanDays {span} | summariesDiffer {differ}".format(
+                            "spanDays {span} | summariesDiffer {differ} | reason: {reason}".format(
                                 outlet=group.get("outlet"), title=group.get("title"), count=group.get("count"),
                                 dates=", ".join(group.get("dates", [])), span=group.get("spanDays"),
-                                differ=group.get("summariesDiffer"),
+                                differ=group.get("summariesDiffer"), reason=group.get("reason"),
                             )
                         )
                     for line in info_lines:
