@@ -130,9 +130,19 @@ function renderDataQuality(index, outletsData, healthData) {
   const followText = Number.isFinite(Number(quality.titleFollowUpGroups))
     ? `${runNumber(quality.titleFollowUpGroups)} group${runNumber(quality.titleFollowUpGroups) === 1 ? "" : "s"}, ${runNumber(quality.titleFollowUpStories)} stories`
     : "Not available";
+  const ungroupedOutlets = outletList
+    .filter((outlet) => outlet && outlet.id && !String(outlet.group || "").trim())
+    .map((outlet) => outlet.name || outlet.id)
+    .sort((a, b) => a.localeCompare(b));
+  const ungroupedText = ungroupedOutlets.length
+    ? `${ungroupedOutlets.join(", ")} (counted as its own group)`
+    : "None. An outlet without a group counts as its own group.";
   const detailRows = [
     ["Last update", index.updated ? runMelbourneTime(index.updated) : "Not available"],
     ["Stories", String(totalStories)],
+    ["Grouped stories", countText(quality.groupedStories, "stories")],
+    ["Single-outlet stories", countText(quality.singleOutletStories, "stories")],
+    ["Ungrouped outlets", ungroupedText],
     ["Oldest story", quality.oldestPublished ? runMelbourneDate(quality.oldestPublished) : "Not available"],
     ["Default-section stories", countText(quality.defaultSectionCount, "stories")],
     ["Duplicate links", countText(quality.duplicateLinks, "extra stories")],

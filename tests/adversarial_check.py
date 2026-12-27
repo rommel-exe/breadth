@@ -850,7 +850,22 @@ def main() -> int:
     check("sections are non-empty", all(a["section"].strip() for a in articles))
     check("all links are http(s)", all(a["link"].startswith(("http://", "https://")) for a in articles))
     check("no javascript links", not any("javascript:" in a["link"].lower() for a in articles))
-    check("articles sorted newest first", [a["published"] for a in articles] == sorted((a["published"] for a in articles), reverse=True))
+    saved_layout_index = json.loads((ROOT / "docs" / "data" / "index.json").read_text(encoding="utf-8"))
+    saved_layout_docs = [
+        json.loads((ROOT / "docs" / "data" / shard["file"]).read_text(encoding="utf-8"))
+        for shard in saved_layout_index.get("shards", [])
+    ]
+    if any(doc.get("stories") for doc in saved_layout_docs):
+        # Grouped shards keep every member article beside its story, so each
+        # shard is newest first even when a story pulls an older article forward.
+        newest_first_ok = all(
+            [item["published"] for item in doc.get("articles", [])]
+            == sorted((item["published"] for item in doc.get("articles", [])), reverse=True)
+            for doc in saved_layout_docs
+        )
+    else:
+        newest_first_ok = [a["published"] for a in articles] == sorted((a["published"] for a in articles), reverse=True)
+    check("articles sorted newest first", newest_first_ok)
     cutoff = (datetime.now(timezone.utc) - timedelta(days=14, minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
     check("no stale articles", all((a["published"] or cutoff) >= cutoff for a in articles))
     check("outlet counts match articles", data.get("outletCounts") == {o: sum(1 for a in articles if a["outlet"] == o) for o in outlet_ids})
@@ -2770,7 +2785,7 @@ def main() -> int:
     check(
         "every story shard stays below 500 KB and the index stays small",
         all(size <= 500_000 for size in saved_shard_sizes.values()) and index_size <= 50_000
-        and sum(saved_shard_sizes.values()) + index_size < 1_000_000,
+        and sum(saved_shard_sizes.values()) + index_size < 2_500_000,
         f"shards={saved_shard_sizes} index={index_size}",
     )
 
@@ -4549,7 +4564,7 @@ raise SystemExit(rc)
     ]
     r8_base_entries, r8_base_files = c.build_shard_files(r8_base_stories)
     r8_moving_target = r8_base_stories[0]
-    r8_base_target_in_part1 = r8_moving_target["link"] in r8_base_files["stories/2026-12.json"].decode("utf-8")
+    r8_base_target_in_last_part = r8_moving_target["link"] in r8_base_files[r8_base_entries[-1]["file"]].decode("utf-8")
     r8_newer_stories = [
         r8_make_story(2000 + i, (datetime(2026, 12, 20, tzinfo=timezone.utc) + timedelta(minutes=i)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         for i in range(300)
@@ -4562,7 +4577,9 @@ raise SystemExit(rc)
         r8_all_grown_links.extend(a["link"] for a in json.loads(content.decode("utf-8"))["articles"])
     check(
         "a story moves to a new shard part as data grows with no loss or duplicate",
-        len(r8_base_entries) == 1 and r8_base_target_in_part1
+        len(r8_base_entries) >= 1 and r8_base_target_in_last_part
+        and all(len(content) <= c.SHARD_MAX_BYTES for content in r8_base_files.values())
+        and len(r8_grown_entries) > len(r8_base_entries)
         and len(r8_grown_entries) >= 2
         and all(entry["month"] == "2026-12" for entry in r8_grown_entries)
         and [entry["part"] for entry in r8_grown_entries] == list(range(1, len(r8_grown_entries) + 1))
@@ -5196,10 +5213,11 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
     stage1_commands = " ".join(" ".join(command or []) for _, command in stage1_tool.GATES)
     stage1_source = (ROOT / "tools" / "stage1_check.py").read_text(encoding="utf-8")
     check(
-        "stage1_check.py has all eight gates, prints PASS or FAIL per gate and ends with one final line",
+        "stage1_check.py has all nine gates, prints PASS or FAIL per gate and ends with one final line",
         stage1_labels == [
             "Offline suite", "Data validation", "Health", "Section audit",
             "Link checks", "Duplicate audit", "Internal links", "README checks",
+            "Stage 2 grouping",
         ]
         and "tests/adversarial_check.py" in stage1_commands
         and "collector/collect.py --validate-data" in stage1_commands
@@ -5208,6 +5226,7 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
         and "tests/link_check.py --sample 60" in stage1_commands
         and "tests/duplicate_audit.py" in stage1_commands
         and "tests/internal_link_check.py" in stage1_commands
+        and "tests/stage2_check.py" in stage1_commands
         and "STAGE 1 CHECK: PASS" in stage1_source and "STAGE 1 CHECK: FAIL" in stage1_source
         and "PASS  {label}" in stage1_source and "FAIL  {label}" in stage1_source
         and "Duplicate audit" in stage1_source and "INFO:" in stage1_source

@@ -23,6 +23,7 @@ GATES = [
     ("Duplicate audit", [sys.executable, "tests/duplicate_audit.py"]),
     ("Internal links", [sys.executable, "tests/internal_link_check.py"]),
     ("README checks", None),
+    ("Stage 2 grouping", [sys.executable, "tests/stage2_check.py"]),
 ]
 
 README_REQUIRED = [
@@ -121,6 +122,17 @@ README_REQUIRED = [
     "790.9",
     "923.6",
     "STAGE 1 CHECK: PASS - 8 of 8 gates passed",
+    # Stage 2
+    "Stage 2",
+    "GENERIC_NEWS_WORDS",
+    "COMMON_TITLE_STARTERS",
+    "BROAD_ANCHOR_NAMES",
+    "docs/data/outlets.json",
+    "stage2-hand-check.md",
+    "tests/stage2_check.py",
+    "tests/stage2_fixture.json",
+    "tests/stage2_answer_key.json",
+    "STAGE 1 CHECK: PASS - 9 of 9 gates passed",
 ]
 
 
@@ -131,7 +143,7 @@ def check_readme(root: Path = ROOT) -> tuple[bool, str]:
     except OSError as exc:
         return False, f"README could not be read: {exc}"
     missing = [phrase for phrase in README_REQUIRED if phrase not in text]
-    return (not missing, "missing: " + ", ".join(missing[:12]) if missing else "README covers rounds 5-10")
+    return (not missing, "missing: " + ", ".join(missing[:12]) if missing else "README covers rounds 5-10 and Stage 2")
 
 
 def run_command(command: list[str]) -> tuple[bool, str, str]:
@@ -173,6 +185,10 @@ def main(argv: list[str] | None = None) -> int:
                 for line in stderr.splitlines():
                     if line.strip().startswith("INFO:"):
                         print(f"      {line.strip()}")
+            if label == "Stage 2 grouping":
+                for line in stdout.splitlines():
+                    if line.startswith("STAGE 2 CHECK:"):
+                        print(f"      {line}")
             if args.verbose:
                 for line in (stdout + ("\n" + stderr if stderr else "")).splitlines():
                     print(f"      {line}")
