@@ -4039,17 +4039,17 @@ raise SystemExit(rc)
     if probe is not None and "_error" not in probe:
         relative = probe.get("relative", {})
         expected_relative = {
-            "summerHours": "3 hours ago", "summerMinutes": "30 min ago", "summerToday": "Today",
+            "summerHours": "3 h ago", "summerMinutes": "30 min ago", "summerToday": "Today",
             "summerYesterday": "Yesterday", "summerTwoDays": "2 days ago", "summerFuture": "Today",
-            "winterHours": "2 hours ago", "winterYesterday": "Yesterday",
-            "aprilBefore": "2 hours ago", "aprilAfter": "2 hours ago", "aprilToday": "Today",
+            "winterHours": "2 h ago", "winterYesterday": "Yesterday",
+            "aprilBefore": "2 h ago", "aprilAfter": "2 h ago", "aprilToday": "Today",
             "aprilYesterday": "Yesterday", "aprilSameLocalDay": "Today",
-            "springHours": "2 hours ago", "springYesterday": "Yesterday",
+            "springHours": "2 h ago", "springYesterday": "Yesterday",
             "bad": "Time unknown", "empty": "Time unknown",
         }
         wrong_relative = {key: (relative.get(key), value) for key, value in expected_relative.items() if relative.get(key) != value}
         check(
-            "relative labels show today, yesterday and hours ago across AEDT, AEST and April change",
+            "relative labels show today, yesterday and hours/minutes ago across AEDT, AEST and April change",
             not wrong_relative,
             str(wrong_relative),
         )
@@ -4059,7 +4059,7 @@ raise SystemExit(rc)
             zones.get("aedtOffset") == zones.get("aedtUtc") == "5 Apr, 2:30 am AEDT"
             and zones.get("aestOffset") == zones.get("aestUtc") == "5 Apr, 3:30 am AEST"
             and zones.get("perth") == zones.get("perthUtc") == "5 Apr, 3:00 am AEST"
-            and zones.get("perthRelative") == "2 hours ago",
+            and zones.get("perthRelative") == "2 h ago",
             str(zones),
         )
         clocks = probe.get("aprilClocks", {})
@@ -6013,8 +6013,8 @@ console.log(JSON.stringify({
                 "left": pair["leftArticle"].get("title"), "right": pair["rightArticle"].get("title"),
             })
     check(
-        "round 7 hard set of 30 real pairs gets all 9 joins and 21 splits right",
-        len(hard_set.get("pairs", [])) == 30
+        "round 7 hard set of 35 real pairs gets all 14 joins and 21 splits right",
+        len(hard_set.get("pairs", [])) == 35
         and hard_joined == hard_set.get("expectedJoin")
         and hard_split == hard_set.get("expectedSplit")
         and not hard_failures,

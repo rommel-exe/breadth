@@ -1,72 +1,72 @@
 # Breadth Stage 2 hand check: 50 grouped stories
 
-Generated from saved data: `docs/data/index.json` updated `2026-12-27T10:45:24Z`. 1375 articles, 999 stories, 181 grouped stories (34 with 4 or more outlets).
+Generated from saved data: `docs/data/index.json` updated `2026-12-27T12:40:35Z`. 1423 articles, 1025 stories, 183 grouped stories (36 with 4 or more outlets).
 
-Selection: all 34 stories with 4 or more outlets, plus 16 random stories from the other 147 grouped stories (fixed seed 20261225). Every list below is a grouped story (2 or more outlets).
+Selection: all 36 stories with 4 or more outlets, plus 14 random stories from the other 147 grouped stories (fixed seed 20261225). Every list below is a grouped story (2 or more outlets).
 
 How to use this list: read each story's outlets, headlines, shared facts and merge reason. Mark **right** or **wrong** for each story in the table below. A wrong mark means the rule needs a fix; the hard gate is 0 wrong merges in these 50. Merge reason lines show the outlets joined, shared words, anchor (name or number) and hours apart at the merge.
 
 | # | Outlets | Headline | Verdict |
 |---:|---:|---|---|
-| 1 | 9 | Bodies of three children found as search continues for missing brothers off Bicheno | [ ] right / [ ] wrong |
-| 2 | 8 | Elderly woman dies after man pulled from house fire in Logan | [ ] right / [ ] wrong |
-| 3 | 7 | Alleged Xmas intruder rescued after chase | [ ] right / [ ] wrong |
-| 4 | 7 | Police arrest driver after man allegedly stabbed in chest with spear gun | [ ] right / [ ] wrong |
-| 5 | 7 | Police hunt rider after tunnel escape | [ ] right / [ ] wrong |
-| 6 | 7 | Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues | [ ] right / [ ] wrong |
-| 7 | 7 | Sydney shivers through coldest Christmas in 14 years as storms spark flash floods | [ ] right / [ ] wrong |
-| 8 | 6 | Customer card details exposed in cyberattack on popular fashion label | [ ] right / [ ] wrong |
-| 9 | 6 | Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple | [ ] right / [ ] wrong |
-| 10 | 6 | UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition | [ ] right / [ ] wrong |
-| 11 | 5 | Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights | [ ] right / [ ] wrong |
-| 12 | 5 | Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG | [ ] right / [ ] wrong |
-| 13 | 5 | Crackdown targets alleged NDIS scammers | [ ] right / [ ] wrong |
-| 14 | 5 | Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline | [ ] right / [ ] wrong |
-| 15 | 5 | Fraser-McGurk unleashes another six-hitting blitz in Renegades win | [ ] right / [ ] wrong |
-| 16 | 5 | Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy | [ ] right / [ ] wrong |
-| 17 | 5 | Jelena Dokic announces engagement to partner Yane Veselinov | [ ] right / [ ] wrong |
-| 18 | 5 | Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls | [ ] right / [ ] wrong |
-| 19 | 5 | Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead | [ ] right / [ ] wrong |
-| 20 | 5 | ‘Lost one of our own’: Police officer dies chasing man from station | [ ] right / [ ] wrong |
-| 21 | 5 | ‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate | [ ] right / [ ] wrong |
-| 22 | 4 | Bedggood timing Darn Spicy’s Magic Millions prep to the minute | [ ] right / [ ] wrong |
-| 23 | 4 | Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle | [ ] right / [ ] wrong |
-| 24 | 4 | Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026 | [ ] right / [ ] wrong |
-| 25 | 4 | Disbelief over totally insane blunder as Aussie triggers meltdown | [ ] right / [ ] wrong |
-| 26 | 4 | Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding | [ ] right / [ ] wrong |
-| 27 | 4 | Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery | [ ] right / [ ] wrong |
-| 28 | 4 | KPMG International approves financial lifeline to stem partner exodus at Australian branch | [ ] right / [ ] wrong |
-| 29 | 4 | Organised retail gangs shift tactics to target toys and meat in Christmas surge | [ ] right / [ ] wrong |
-| 30 | 4 | Queen Camilla misses royal family Christmas church service after falling ill with flu | [ ] right / [ ] wrong |
-| 31 | 4 | Syd-Hob turns brutal as boats retire | [ ] right / [ ] wrong |
-| 32 | 4 | Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race | [ ] right / [ ] wrong |
-| 33 | 4 | These Australians face Christmas locked up in some of the world’s toughest prisons | [ ] right / [ ] wrong |
-| 34 | 4 | ‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day | [ ] right / [ ] wrong |
-| 35 | 3 | Bridge closes until January 18 as council begins 24-hour maintenance blitz | [ ] right / [ ] wrong |
-| 36 | 3 | Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria | [ ] right / [ ] wrong |
-| 37 | 3 | Six people taken to hospital after Carrara two-vehicle crash | [ ] right / [ ] wrong |
-| 38 | 3 | Supermaxis eye Sydney to Hobart glory as brutal history warns favourites face greatest peril | [ ] right / [ ] wrong |
-| 39 | 2 | Aussie sporting icon shares big news | [ ] right / [ ] wrong |
-| 40 | 2 | Best of cartoons, December 28, 2026 | [ ] right / [ ] wrong |
-| 41 | 2 | Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers | [ ] right / [ ] wrong |
-| 42 | 2 | Christmas Day king tide inundates Brisbane bayside and coastal streets | [ ] right / [ ] wrong |
-| 43 | 2 | Crosscourt: Ex-Adelaide 36ers coach Mike Wells reveals emotional reason behind shock exit, Sydney, Melbourne welcome back injured stars | [ ] right / [ ] wrong |
-| 44 | 2 | Democrats ramp up pressure on DoJ to release additional Epstein documents | [ ] right / [ ] wrong |
-| 45 | 2 | France is about to be taught a very painful lesson | [ ] right / [ ] wrong |
+| 1 | 10 | Bodies of three children found as search continues for missing brothers off Bicheno | [ ] right / [ ] wrong |
+| 2 | 9 | Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria | [ ] right / [ ] wrong |
+| 3 | 8 | Elderly woman dies after man pulled from house fire in Logan | [ ] right / [ ] wrong |
+| 4 | 7 | Alleged Xmas intruder rescued after chase | [ ] right / [ ] wrong |
+| 5 | 7 | Police arrest driver after man allegedly stabbed in chest with spear gun | [ ] right / [ ] wrong |
+| 6 | 7 | Police hunt rider after tunnel escape | [ ] right / [ ] wrong |
+| 7 | 7 | Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues | [ ] right / [ ] wrong |
+| 8 | 7 | Sydney shivers through coldest Christmas in 14 years as storms spark flash floods | [ ] right / [ ] wrong |
+| 9 | 6 | Customer card details exposed in cyberattack on popular fashion label | [ ] right / [ ] wrong |
+| 10 | 6 | Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple | [ ] right / [ ] wrong |
+| 11 | 6 | UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition | [ ] right / [ ] wrong |
+| 12 | 5 | Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights | [ ] right / [ ] wrong |
+| 13 | 5 | Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG | [ ] right / [ ] wrong |
+| 14 | 5 | Crackdown targets alleged NDIS scammers | [ ] right / [ ] wrong |
+| 15 | 5 | Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline | [ ] right / [ ] wrong |
+| 16 | 5 | Fraser-McGurk unleashes another six-hitting blitz in Renegades win | [ ] right / [ ] wrong |
+| 17 | 5 | Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy | [ ] right / [ ] wrong |
+| 18 | 5 | Jelena Dokic announces engagement to partner Yane Veselinov | [ ] right / [ ] wrong |
+| 19 | 5 | Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls | [ ] right / [ ] wrong |
+| 20 | 5 | Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead | [ ] right / [ ] wrong |
+| 21 | 5 | ‘Lost one of our own’: Police officer dies chasing man from station | [ ] right / [ ] wrong |
+| 22 | 5 | ‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate | [ ] right / [ ] wrong |
+| 23 | 4 | Bedggood timing Darn Spicy’s Magic Millions prep to the minute | [ ] right / [ ] wrong |
+| 24 | 4 | Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle | [ ] right / [ ] wrong |
+| 25 | 4 | Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026 | [ ] right / [ ] wrong |
+| 26 | 4 | Disbelief over totally insane blunder as Aussie triggers meltdown | [ ] right / [ ] wrong |
+| 27 | 4 | Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding | [ ] right / [ ] wrong |
+| 28 | 4 | Head-on crash in regional NSW leaves one dead, five injured | [ ] right / [ ] wrong |
+| 29 | 4 | Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery | [ ] right / [ ] wrong |
+| 30 | 4 | KPMG International approves financial lifeline to stem partner exodus at Australian branch | [ ] right / [ ] wrong |
+| 31 | 4 | Organised retail gangs shift tactics to target toys and meat in Christmas surge | [ ] right / [ ] wrong |
+| 32 | 4 | Queen Camilla misses royal family Christmas church service after falling ill with flu | [ ] right / [ ] wrong |
+| 33 | 4 | Syd-Hob turns brutal as boats retire | [ ] right / [ ] wrong |
+| 34 | 4 | Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race | [ ] right / [ ] wrong |
+| 35 | 4 | These Australians face Christmas locked up in some of the world’s toughest prisons | [ ] right / [ ] wrong |
+| 36 | 4 | ‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day | [ ] right / [ ] wrong |
+| 37 | 3 | Australia faces spin crisis ahead of India tour after another batting collapse | [ ] right / [ ] wrong |
+| 38 | 3 | Man fighting for life following suspected stolen vehicle crash in Perth’s eastern suburbs | [ ] right / [ ] wrong |
+| 39 | 3 | NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown | [ ] right / [ ] wrong |
+| 40 | 3 | Nacim Dilmi out to secure black type win with Probability Theory at Gosford | [ ] right / [ ] wrong |
+| 41 | 2 | AI cameras catch 2000 Perth drivers in two weeks | [ ] right / [ ] wrong |
+| 42 | 2 | Carey takes epic catch with broken finger | [ ] right / [ ] wrong |
+| 43 | 2 | Chris Hemsworth and Elsa Pataky surprise sick children at Gold Coast University Hospital | [ ] right / [ ] wrong |
+| 44 | 2 | Christmas Day king tide inundates Brisbane bayside and coastal streets | [ ] right / [ ] wrong |
+| 45 | 2 | Former Wimbledon player and Open coach denies attacking man with tennis racquet | [ ] right / [ ] wrong |
 | 46 | 2 | Jake Paul knocked out cold in boxing bout | [ ] right / [ ] wrong |
 | 47 | 2 | Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage | [ ] right / [ ] wrong |
 | 48 | 2 | Queen Camilla to miss Christmas church service due to illness | [ ] right / [ ] wrong |
 | 49 | 2 | Schofield eager to cap dream year with Summer Cup triumph | [ ] right / [ ] wrong |
-| 50 | 2 | Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas | [ ] right / [ ] wrong |
+| 50 | 2 | The Age year in pictures 2026 | [ ] right / [ ] wrong |
 
 ---
 
 ## Story 1: Bodies of three children found as search continues for missing brothers off Bicheno
 
-- Story id: `s_3c19cec630df`
-- Outlets: 9; owner groups: 3 of 5 (News Corp, Guardian, Nine)
-- First to publish: The Australian, 1145 min ahead of the second outlet
-- Shared facts: five
+- Story id: `s_f3e9db0b5437`
+- Outlets: 10; owner groups: 4 of 5 (News Corp, Guardian, Seven West Media, Nine)
+- First to publish: The Australian, 19 h 5 min ahead of the second outlet
+- Shared facts: Bicheno
 - Merge reason(s):
   - `merge: outlets=courier-mail+herald-sun words=air,bicheno,board,bodies,concern,continues,found,hold,including,major,missing,old,overdue,sea,search,significant,unaccounted,vessel,waters anchor=headline,name:Bicheno,number:15,number:3 time=0.0h` — "Bodies of three children found as search continues for missing brothers off Bicheno" / "Bodies of three children found as search continues for missing brothers off Bicheno"
   - `merge: outlets=courier-mail+the-australian words=authorities,boat,bodies,carrying,coast,east,failed,located,return,tasmanian,waters anchor=headline-prefix:bodies of three children located by tasmanian authorities after boat carrying five time=8.48h` — "Bodies of three children located by Tasmanian authorities after boat carrying five lost" / "Bodies of three children located by Tasmanian authorities after boat carrying five vanishes"
@@ -77,10 +77,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
   - `merge: outlets=smh+the-age words=accident,boat,bodies,bringing,coast,confirmed,dead,death,found,missing,rises,tasmanian,toll,total anchor=headline,number:5 time=0.0h` — "Bodies of two men missing in Tasmania boat accident found as death toll rises to five" / "Bodies of two men missing in Tasmania boat accident found as death toll rises to five"
   - `merge: outlets=guardian-au words=aged,app,bicheno,boat,bodies,checking,cray,daily,email,found,free,get,group,missing,podcast,pots,search,set anchor=number:3 time=17.56h` — "Bodies of three children found in search for missing boat off Tasmania’s east coast" / "Two men found dead after bodies of three children located in search for missing boat off Tasmania"
   - `merge: outlets=courier-mail+daily-telegraph words=air,bicheno,bodies,continues,found,major,missing,overdue,sea,search,waters anchor=headline,name:Bicheno,number:3 time=0.0h` — "Bodies of three children found as search continues for missing brothers off Bicheno" / "Bodies of three children found as search continues for missing brothers off Bicheno"
+  - `merge: outlets=the-australian+the-west-australian words=accident,boat,recreational,state,worst anchor=named-exception:casualty-update-event-words-time-casualty-number time=36.86h` — "Bodies of three children located by Tasmanian authorities after boat carrying five vanishes" / "Death toll rises after family boating tragedy"
   - `merge: outlets=courier-mail+smh words=boat,bodies,coast,east,located,tasmanian anchor=name:Tasmanian,number:3 time=19.0h` — "Bodies of three children located by Tasmanian authorities after boat carrying five vanishes" / "Two men found dead after Tasmanian boating tragedy that also claimed lives of three children"
   - `merge: outlets=daily-telegraph+guardian-au words=bicheno,boat,bodies,found,located,missing,search anchor=number:3 time=11.0h` — "Bodies of three children found as search continues for missing brothers off Bicheno" / "Two men found dead after bodies of three children located in search for missing boat off Tasmania"
-  - `merge: outlets=advertiser+courier-mail+daily-telegraph+guardian-au+herald-sun+mercury+smh+the-age+the-australian words=boat,bodies,children,dead,found,located,men,missing,peopl,search anchor=casualty-place:tasmania,event:boat,people:child time=38.08h` — "Bodies of three children found as search continues for missing brothers off Bicheno" / "Bodies of three children located by Tasmanian authorities after boat carrying five vanishes"
-  - `merge: outlets=advertiser+courier-mail+daily-telegraph+guardian-au+herald-sun+mercury+smh+the-age+the-australian words=accident,boat,bodies,dead,found,men,missing anchor=casualty-place:tasmania,event:boat,people:man time=38.08h` — "Bodies of two men missing in Tasmania boat accident found as death toll rises to five" / "Bodies of three children found as search continues for missing brothers off Bicheno"
+  - `merge: outlets=advertiser+courier-mail+daily-telegraph+guardian-au+herald-sun+mercury+smh+the-age+the-australian+the-west-australian words=boating,bodies,children,dead,found,located,men,missing,peopl,search anchor=casualty-place:tasmania,event:boat,people:child time=38.08h` — "Death toll rises after family boating tragedy" / "Bodies of three children found as search continues for missing brothers off Bicheno"
+  - `merge: outlets=advertiser+courier-mail+daily-telegraph+guardian-au+herald-sun+mercury+smh+the-age+the-australian+the-west-australian words=accident,boat,bodies,dead,death,found,men,missing,rises,toll anchor=casualty-place:tasmania,event:boat,people:man time=38.08h` — "Bodies of two men missing in Tasmania boat accident found as death toll rises to five" / "Death toll rises after family boating tragedy"
 - Outlets and their own headlines:
   - **The Australian** (Leans right, News Corp): [Bodies of three children located by Tasmanian authorities after boat carrying five vanishes](https://www.theaustralian.com.au/breaking-news/major-search-launched-off-tasmania-after-boat-carrying-two-men-and-three-children-vanishes/news-story/03d43d7e332092d60fbe8a06be8e329f)
     - Two more bodies have been located following the discovery of three children in waters off Tasmania’s east coast, in what is the worst recreational boating accident in the state since the 1990s.
@@ -102,6 +103,8 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
     - UPDATE: The bodies of three children have been located in the search for a boat overdue from waters near Bicheno, with police continuing its major air and sea search for two adult men.
   - **Herald Sun** (Leans right, News Corp): [Bodies of three children found as search continues for missing brothers off Bicheno](https://www.heraldsun.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595)
     - Police hold “significant concern” for an overdue vessel from waters near Bicheno, with five people on board including children under 15 years old among those unaccounted for. A major air and sea...
+  - **The West Australian** (Leans right, Seven West Media): [Death toll rises after family boating tragedy](https://thewest.com.au/news/death-toll-rises-after-family-boating-tragedy-c-23340459)
+    - A state is mourning its worst recreational boating accident in decades after the death toll from a cray expedition rose to five.
   - **The Sydney Morning Herald** (Leans left, Nine): [Bodies of two men missing in Tasmania boat accident found as death toll rises to five](https://www.smh.com.au/national/bodies-of-two-men-missing-in-tasmania-boat-accident-found-as-death-toll-rises-to-five-20261225-p61os0.html)
     - Police have found the bodies of two men missing after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five.
     - Updates on this card: 2
@@ -113,7 +116,45 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 2: Elderly woman dies after man pulled from house fire in Logan
+## Story 2: Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria
+
+- Story id: `s_85c49d0c5536`
+- Outlets: 9; owner groups: 3 of 5 (News Corp, Seven West Media, Nine)
+- First to publish: Herald Sun, level with the second outlet
+- Shared facts: Kangaroo Lake, Bayswater North
+- Merge reason(s):
+  - `merge: outlets=herald-sun+mercury words=authorities,concerns,continue,grave,holding,kangaroo,kayaker,lake,missing,mystic,northern,old,park,safety,search anchor=headline,name:Kangaroo,name:Lake,name:Mystic,name:Park,number:24 time=0.0h` — "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria" / "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria"
+  - `merge: outlets=herald-sun+the-australian words=authorities,concerns,continue,grave,holding,kangaroo,kayaker,lake,missing,mystic,northern,old,park,safety,search anchor=headline,name:Kangaroo,name:Lake,name:Mystic,name:Park,number:24 time=3.02h` — "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria" / "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria"
+  - `merge: outlets=smh+the-age words=baby,bayswater,birth,celebrating,kayak,life,loses,missing,newborn,north,old,partner,tragedy,went anchor=headline,number:24,number:6 time=0.0h` — "Father loses life in kayak tragedy just six weeks after birth of daughter" / "Father loses life in kayak tragedy just six weeks after birth of daughter"
+  - `merge: outlets=advertiser+herald-sun words=bayswater,dead,fears,going,kangaroo,kayaking,lake,man,missing,north,northwest,young anchor=named-exception:kangaroo-lake-young-dad-kayaker time=0.5h` — "Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake" / "Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake"
+  - `merge: outlets=the-australian+the-west-australian words=continue,kangaroo,kayaker,lake,missing,mystic,northern,park,search anchor=named-exception:kangaroo-lake-young-dad-kayaker time=8.51h` — "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria" / "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria"
+  - `merge: outlets=herald-sun+the-west-australian words=kangaroo,kayaking,lake,missing,young anchor=named-exception:kangaroo-lake-young-dad-kayaker time=10.72h` — "Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake" / "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria"
+  - `merge: outlets=daily-telegraph+the-west-australian words=kayaking,missing,trip,young anchor=named-exception:kangaroo-lake-young-dad-kayaker time=0.08h` — "Young dad missing after kayaking trip" / "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria"
+  - `merge: outlets=herald-sun+smh words=bayswater,kayaking,missing,north anchor=named-exception:kangaroo-lake-young-dad-kayaker time=13.87h` — "Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake" / "Father loses life in kayak tragedy just six weeks after birth of daughter"
+  - `merge: outlets=courier-mail+daily-telegraph words=dad,kayaking,young anchor=name:Young time=1.44h` — "Young dad missing after kayaking trip" / "Young dad dies in kayak tragedy in Victoria’s northwest"
+- Outlets and their own headlines:
+  - **Herald Sun** (Leans right, News Corp): [Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria](https://www.heraldsun.com.au/news/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d)
+    - Police are continuing a search for a missing kayaker at Kangaroo Lake in northern Victoria, with authorities holding grave concerns for the 24-year-old man’s safety.
+    - Updates on this card: 2
+      - [Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake](https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/fears-for-bayswater-north-man-who-is-missing-after-going-kayaking-on-kangaroo-lake/news-story/739433c88c020d90e4ebb65169f83b8c)
+  - **The Mercury** (Leans right, News Corp): [Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria](https://www.themercury.com.au/news/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d)
+    - Police are continuing a search for a missing kayaker at Kangaroo Lake in northern Victoria, with authorities holding grave concerns for the 24-year-old man’s safety.
+  - **The Advertiser** (Leans right, News Corp): [Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake](https://www.adelaidenow.com.au/news/victoria/fears-for-bayswater-north-man-who-is-missing-after-going-kayaking-on-kangaroo-lake/news-story/739433c88c020d90e4ebb65169f83b8c)
+    - A young father is missing, feared dead after going kayaking in Victoria’s northwest on Boxing Day.
+  - **The Australian** (Leans right, News Corp): [Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria](https://www.theaustralian.com.au/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d)
+    - Police are continuing a search for a missing kayaker at Kangaroo Lake in northern Victoria, with authorities holding grave concerns for the 24-year-old man’s safety.
+  - **The Daily Telegraph** (Leans right, News Corp): [Young dad missing after kayaking trip](https://www.dailytelegraph.com.au/news/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d)
+  - **The West Australian** (Leans right, Seven West Media): [Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria](https://thewest.com.au/news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria-c-23344405)
+    - A family Christmas visit has ended in heartbreak as emergency crews search for a missing young father after a Boxing Day kayaking trip.
+  - **The Courier-Mail** (Leans right, News Corp): [Young dad dies in kayak tragedy in Victoria’s northwest](https://www.couriermail.com.au/news/victoria/fears-for-bayswater-north-man-who-is-missing-after-going-kayaking-on-kangaroo-lake/news-story/739433c88c020d90e4ebb65169f83b8c)
+  - **The Sydney Morning Herald** (Leans left, Nine): [Father loses life in kayak tragedy just six weeks after birth of daughter](https://www.smh.com.au/national/victoria/father-loses-life-in-kayak-tragedy-just-six-weeks-after-birth-of-daughter-20261227-p61oxa.html)
+    - The 24-year-old Bayswater North father was celebrating Christmas with his partner and newborn baby when he went missing while kayaking.
+  - **The Age** (Leans left, Nine): [Father loses life in kayak tragedy just six weeks after birth of daughter](https://www.theage.com.au/national/victoria/father-loses-life-in-kayak-tragedy-just-six-weeks-after-birth-of-daughter-20261227-p61oxa.html)
+    - The 24-year-old Bayswater North father was celebrating Christmas with his partner and newborn baby when he went missing while kayaking.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 3: Elderly woman dies after man pulled from house fire in Logan
 
 - Story id: `s_2a0fba1b6807`
 - Outlets: 8; owner groups: 3 of 5 (News Corp, Seven West Media, Nine)
@@ -152,7 +193,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 3: Alleged Xmas intruder rescued after chase
+## Story 4: Alleged Xmas intruder rescued after chase
 
 - Story id: `s_b6faba34045a`
 - Outlets: 7; owner groups: 2 of 5 (News Corp, Seven West Media)
@@ -179,12 +220,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 4: Police arrest driver after man allegedly stabbed in chest with spear gun
+## Story 5: Police arrest driver after man allegedly stabbed in chest with spear gun
 
 - Story id: `s_facd6953ea18`
 - Outlets: 7; owner groups: 2 of 5 (News Corp, Seven West Media)
-- First to publish: The Courier-Mail, 31 min ahead of the second outlet
-- Shared facts: Outlets share few details on this story.
+- First to publish: The Courier-Mail, 0 h 31 min ahead of the second outlet
+- Shared facts: Newcastle, Jeep
 - Merge reason(s):
   - `merge: outlets=advertiser+courier-mail words=arrest,assault,chest,driver,fled,gun,jeep,newcastle,old,scene,spear,stabbed anchor=headline,number:65 time=0.52h` — "Police arrest driver after man allegedly stabbed in chest with spear gun" / "Police arrest driver after man allegedly stabbed in chest with spear gun"
   - `merge: outlets=advertiser+the-australian words=arrest,assault,chest,driver,fled,gun,jeep,newcastle,old,scene,spear,stabbed anchor=headline,number:65 time=3.32h` — "Police arrest driver after man allegedly stabbed in chest with spear gun" / "Police arrest driver after man allegedly stabbed in chest with spear gun"
@@ -211,11 +252,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 5: Police hunt rider after tunnel escape
+## Story 6: Police hunt rider after tunnel escape
 
 - Story id: `s_ec44630ac263`
 - Outlets: 7; owner groups: 2 of 5 (News Corp, Seven West Media)
-- First to publish: The Mercury, 180 min ahead of the second outlet
+- First to publish: The Mercury, 3 h ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=mercury+the-australian words=acacia,brisbane,calamvale,city,disappearing,escape,hills,hunt,led,motorcyclist,network,rider,ridge,south,sunnybank,track,tunnel,underway anchor=headline,name:Acacia,name:Calamvale,name:Hills,name:Ridge,name:Sunnybank time=3.0h` — "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape" / "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape"
@@ -223,7 +264,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
   - `merge: outlets=daily-telegraph+herald-sun words=escape,hunt,rider,tunnel anchor=headline time=0.16h` — "Police hunt rider after tunnel escape" / "Police hunt rider after tunnel escape"
   - `merge: outlets=advertiser+herald-sun words=escape,hunt,rider,tunnel anchor=headline time=0.18h` — "Police hunt rider after tunnel escape" / "Police hunt rider after tunnel escape"
   - `merge: outlets=courier-mail+daily-telegraph words=escape,hunt,rider,tunnel anchor=headline time=0.28h` — "Police hunt rider after tunnel escape" / "Police hunt rider after tunnel escape"
-  - `merge: outlets=advertiser+courier-mail+daily-telegraph+herald-sun+mercury+the-australian+the-west-australian words=escape,rider,tunnel anchor=empty-snippet-title:escap,rider,tunnel time=11.92h` — "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape" / "Police hunt rider after tunnel escape"
+  - `merge: outlets=advertiser+courier-mail+daily-telegraph+herald-sun+mercury+the-australian+the-west-australian words=escape,rider,tunnel anchor=place:Brisbane,word:escap,word:rider,word:tunnel time=11.92h` — "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape" / "Police hunt rider after tunnel escape"
 - Outlets and their own headlines:
   - **The Mercury** (Leans right, News Corp): [Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape](https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61)
     - A police hunt was underway on Sunday evening after a motorcyclist led officers through Brisbane’s south before disappearing into the city’s tunnel network.
@@ -235,15 +276,16 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
     - A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane’s tunnel network during a police pursuit.
   - **The Daily Telegraph** (Leans right, News Corp): [Police hunt rider after tunnel escape](https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61)
   - **The Courier-Mail** (Leans right, News Corp): [Police hunt rider after tunnel escape](https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61)
+    - A police hunt was underway on Sunday evening after a motorcyclist led officers through Brisbane’s south before disappearing into the city’s tunnel network.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 6: Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues
+## Story 7: Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues
 
 - Story id: `s_20bfca2bd422`
 - Outlets: 7; owner groups: 2 of 5 (News Corp, Nine)
-- First to publish: The Courier-Mail, 31 min ahead of the second outlet
-- Shared facts: Roosters, Dolphins, Herbie, Farnworth
+- First to publish: The Courier-Mail, 0 h 31 min ahead of the second outlet
+- Shared facts: Dolphins, Herbie Farnworth
 - Merge reason(s):
   - `merge: outlets=daily-telegraph+herald-sun words=agreed,blow,club,continues,deal,delivered,dolphins,exodus,fans,farnworth,gift,herbie,join,landed,major,market,player,roosters,sign,superstar,sydney,ultimate anchor=headline,name:Dolphins,name:Farnworth,name:Herbie,name:Roosters,name:Sydney time=0.0h` — "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues" / "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues"
   - `merge: outlets=advertiser+daily-telegraph words=agreed,blow,club,continues,deal,delivered,dolphins,exodus,fans,farnworth,gift,herbie,join,landed,major,market,player,roosters,sign,superstar,sydney,ultimate anchor=headline,name:Dolphins,name:Farnworth,name:Herbie,name:Roosters,name:Sydney time=0.48h` — "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues" / "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues"
@@ -269,11 +311,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 7: Sydney shivers through coldest Christmas in 14 years as storms spark flash floods
+## Story 8: Sydney shivers through coldest Christmas in 14 years as storms spark flash floods
 
 - Story id: `s_a2647961d796`
 - Outlets: 7; owner groups: 4 of 5 (Seven West Media, News Corp, Guardian, Nine)
-- First to publish: The West Australian, 879 min ahead of the second outlet
+- First to publish: The West Australian, 14 h 39 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=daily-telegraph+herald-sun words=almost,celebrated,coldest,conditions,earlier,flash,floods,heatwave,hit,huge,including,north,pole,shivers,spark,storms,surf,sweating,sydney,sydneysiders anchor=headline,name:Sydney,number:14 time=0.0h` — "Sydney shivers through coldest Christmas in 14 years as storms spark flash floods" / "Sydney shivers through coldest Christmas in 14 years as storms spark flash floods"
@@ -321,12 +363,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 8: Customer card details exposed in cyberattack on popular fashion label
+## Story 9: Customer card details exposed in cyberattack on popular fashion label
 
 - Story id: `s_db6e2182c3b9`
 - Outlets: 6; owner groups: 4 of 5 (News Corp, Guardian, Seven West Media, Nine)
-- First to publish: Herald Sun, 462 min ahead of the second outlet
-- Shared facts: 32000
+- First to publish: Herald Sun, 7 h 42 min ahead of the second outlet
+- Shared facts: 32,000
 - Merge reason(s):
   - `merge: outlets=smh+the-age words=apologised,card,customer,cyberattack,details,exposed,fashion,hackers,information,label,personal,popular,potentially,shoppers,stole,supr anchor=headline,name:Customer,number:32000 time=0.0h` — "Customer card details exposed in cyberattack on popular fashion label" / "Customer card details exposed in cyberattack on popular fashion label"
   - `merge: outlets=smh+the-west-australian words=apologised,card,customers,details,fashion,label,popular,potentially anchor=number:32000 time=1.26h` — "Card details stolen in major hack on popular label" / "Customer card details exposed in cyberattack on popular fashion label"
@@ -348,7 +390,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 9: Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple
+## Story 10: Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple
 
 - Story id: `s_e6a0c75e9d18`
 - Outlets: 6; owner groups: 4 of 5 (Nine, News Corp, Guardian, Seven West Media)
@@ -379,12 +421,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 10: UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition
+## Story 11: UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition
 
 - Story id: `s_27011636a132`
 - Outlets: 6; owner groups: 2 of 5 (Seven West Media, News Corp)
-- First to publish: The West Australian, 899 min ahead of the second outlet
-- Shared facts: UFC, Dustin, Poirier
+- First to publish: The West Australian, 14 h 59 min ahead of the second outlet
+- Shared facts: Dustin Poirier
 - Merge reason(s):
   - `merge: outlets=advertiser+courier-mail words=blame,brain,condition,damage,dustin,icon,illegal,irreversible,legendary,poirier,reveals,star,suffers anchor=headline,name:UFC time=0.0h` — "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition" / "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition"
   - `merge: outlets=advertiser+daily-telegraph words=blame,brain,condition,damage,dustin,icon,illegal,irreversible,legendary,poirier,reveals,star,suffers anchor=headline,name:UFC time=0.0h` — "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition" / "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition"
@@ -407,12 +449,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 11: Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights
+## Story 12: Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights
 
 - Story id: `s_30b014e9f77e`
 - Outlets: 5; owner groups: 1 of 5 (News Corp)
 - First to publish: The Daily Telegraph, level with the second outlet
-- Shared facts: Outlets share few details on this story.
+- Shared facts: Qantas, 36, 30, QantasLink
 - Merge reason(s):
   - `merge: outlets=herald-sun+mercury words=airports,cancel,canned,chaos,descended,dozens,face,flights,holiday,pilot,plans,qantas,qantaslink,strikes,travellers anchor=headline,name:Qantas,number:36 time=0.0h` — "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights" / "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights"
   - `merge: outlets=advertiser+daily-telegraph words=airports,cancel,cancelled,chaos,coast,continues,dozens,east,face,flights,pilot,qantas,strikes,travellers anchor=headline,name:Qantas,number:30 time=0.5h` — "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights" / "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights"
@@ -435,11 +477,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 12: Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG
+## Story 13: Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG
 
-- Story id: `s_492ad347a33d`
-- Outlets: 5; owner groups: 3 of 5 (Seven West Media, Nine, News Corp)
-- First to publish: The West Australian, 324 min ahead of the second outlet
+- Story id: `s_71c4d903a82f`
+- Outlets: 5; owner groups: 3 of 5 (Seven West Media, News Corp, Nine)
+- First to publish: The West Australian, 1 h 13 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=smh+the-age words=bowlers,called,carey,catch,continue,cummins,fighting,gives,hope,keeper,kept,knock,late,pat,pursuit,series,stoic,stumps,test,thrilling,wear,win,zealand anchor=headline,name:Carey’s,name:Stumps,name:Test,number:2 time=0.0h` — "Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG" / "Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG"
@@ -452,12 +494,16 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
   - `merge: outlets=smh+the-age+the-west-australian words=test anchor=name:Australia,name:Cummins,name:Pat time=5.88h` — "Captain's knock saves Aussies with Test series on line" / "NZ openers dig in after Cummins heroics with bat"
   - `merge: outlets=mercury+smh+the-age+the-australian+the-west-australian words=catch,stumps anchor=name:Australia,name:Carey time=6.61h` — "Australia off-spinner Todd Murphy praises bravery of Alex Carey after another catch up to the stumps" / "Captain's knock saves Aussies with Test series on line"
   - `merge: outlets=mercury+smh+the-age+the-australian+the-west-australian words=hope anchor=name:Australia,name:Carey,name:Murphy,name:Todd time=6.61h` — "Australia off-spinner Todd Murphy praises bravery of Alex Carey after another catch up to the stumps" / "The courageous Carey act that has given Australia hope to break down Black Caps"
+  - `merge: outlets=mercury+smh+the-age+the-australian+the-west-australian words=keep,knock,todd anchor=place:Murphy,word:keep,word:knock,word:todd time=6.61h` — "Australia off-spinner Todd Murphy praises bravery of Alex Carey after another catch up to the stumps" / "Todd Murphy knocked over with one that keeps low"
 - Outlets and their own headlines:
   - **The West Australian** (Leans right, Seven West Media): [NZ openers dig in after Cummins heroics with bat](https://thewest.com.au/sport/cricket/kiwis-ram-home-advantage-over-flailing-aussies-at-mcg-c-23343740)
     - A Pat Cummins-inspired Australia are clinging to the Trans-Tasman Trophy, with New Zealand taking the spoils on a tight second day of the third Test at the MCG.
     - Updates on this card: 3
       - [Captain's knock saves Aussies with Test series on line](https://thewest.com.au/sport/cricket/captains-knock-saves-aussies-with-test-series-on-line-c-23344044)
       - [Australia off-spinner Todd Murphy praises bravery of Alex Carey after another catch up to the stumps](https://thewest.com.au/sport/australian-cricket-team/australia-off-spinner-todd-murphy-praises-bravery-of-alex-carey-after-another-catch-up-to-the-stumps-c-23344352)
+  - **The Australian** (Leans right, News Corp): [Todd Murphy knocked over with one that keeps low](https://www.theaustralian.com.au/sport/cricket/todd-murphy-knocked-over-with-one-that-keeps-low/video/0465a3cfb950cfa064b2080045d8f255)
+    - Updates on this card: 2
+      - [Healy in awe of Carey’s stunning catch](https://www.theaustralian.com.au/sport/cricket/healy-in-awe-of-careys-stunning-catch/video/ac0a3164a172c75f5998cd524c9fc78c)
   - **The Sydney Morning Herald** (Leans left, Nine): [Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG](https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-third-test-live-smith-green-set-about-vital-rescue-mission-20261227-p61ouu.html)
     - Pat Cummins’ fighting knock has kept Australia in the Boxing Day Test but stoic New Zealand continue to wear down the bowlers in pursuit of a series win.
     - Updates on this card: 3
@@ -469,15 +515,14 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
       - [Captain’s runs keep Australia alive but they can’t win without his wickets](https://www.theage.com.au/sport/cricket/pat-cummins-shows-his-batters-the-way-but-needs-to-find-it-with-the-ball-20261227-p61ow1.html)
       - [The courageous Carey act that has given Australia hope to break down Black Caps](https://www.theage.com.au/sport/cricket/the-courageous-alex-carey-act-that-has-given-australia-hope-to-break-down-black-caps-20261227-p61owx.html)
   - **The Mercury** (Leans right, News Corp): [Healy in awe of Carey’s stunning catch](https://www.themercury.com.au/sport/cricket/healy-in-awe-of-careys-stunning-catch/video/ac0a3164a172c75f5998cd524c9fc78c)
-  - **The Australian** (Leans right, News Corp): [Healy in awe of Carey’s stunning catch](https://www.theaustralian.com.au/sport/cricket/healy-in-awe-of-careys-stunning-catch/video/ac0a3164a172c75f5998cd524c9fc78c)
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 13: Crackdown targets alleged NDIS scammers
+## Story 14: Crackdown targets alleged NDIS scammers
 
 - Story id: `s_3de908276255`
 - Outlets: 5; owner groups: 3 of 5 (News Corp, Seven West Media, Nine)
-- First to publish: The Daily Telegraph, 311 min ahead of the second outlet
+- First to publish: The Daily Telegraph, 5 h 11 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=smh+the-age words=crackdown,disability,fraud,major,scammers,stealing,targets anchor=name:Crackdown,name:NDIS time=0.0h` — "Crackdown targets alleged NDIS scammers" / "Crackdown targets alleged NDIS scammers"
@@ -498,12 +543,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 14: Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline
+## Story 15: Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline
 
 - Story id: `s_fa2b600db2bf`
 - Outlets: 5; owner groups: 1 of 5 (News Corp)
-- First to publish: The Mercury, 439 min ahead of the second outlet
-- Shared facts: Emmanuel, Macron, Iran, France, Paris, Tehran
+- First to publish: The Mercury, 7 h 19 min ahead of the second outlet
+- Shared facts: Iran, France, Paris, Tehran
 - Merge reason(s):
   - `merge: outlets=advertiser+courier-mail words=acts,attacks,carrying,continue,cyber,cyberattacks,emmanuel,france,french,global,hostile,iran,large,macron,offline,paris,president,scale,systems,tehran anchor=headline,name:Emmanuel,name:Iran,name:Macron time=0.0h` — "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline" / "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
   - `merge: outlets=advertiser+daily-telegraph words=acts,attacks,carrying,continue,cyber,cyberattacks,emmanuel,france,french,global,hostile,iran,large,macron,offline,paris,president,scale,systems,tehran anchor=headline,name:Emmanuel,name:Iran,name:Macron time=0.0h` — "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline" / "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
@@ -523,11 +568,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 15: Fraser-McGurk unleashes another six-hitting blitz in Renegades win
+## Story 16: Fraser-McGurk unleashes another six-hitting blitz in Renegades win
 
 - Story id: `s_d43061a1d7a5`
 - Outlets: 5; owner groups: 1 of 5 (News Corp)
-- First to publish: The Daily Telegraph, 548 min ahead of the second outlet
+- First to publish: The Daily Telegraph, 9 h 8 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=advertiser+mercury words=blitz,fraser,hitting,mcgurk,renegades,unleashes,win anchor=headline,name:Fraser-McGurk,name:Renegades,number:6 time=0.3h` — "Fraser-McGurk unleashes another six-hitting blitz in Renegades win" / "Fraser-McGurk unleashes another six-hitting blitz in Renegades win"
@@ -543,12 +588,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 16: Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy
+## Story 17: Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy
 
 - Story id: `s_ba094e31339d`
 - Outlets: 5; owner groups: 1 of 5 (News Corp)
 - First to publish: The Advertiser, level with the second outlet
-- Shared facts: 13, five, two, Carey, Zealand
+- Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=advertiser+courier-mail words=academy,alex,back,bring,carey,concerns,cricket,exclusive,final,gillespie,india,jason,leaves,melbourne,playing,reason,rest,test,tour,zealand anchor=headline,name:Academy,name:Alex,name:Carey,name:Gillespie,name:Jason,name:Melbourne,name:Rest,number:13 time=0.0h` — "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy" / "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy"
   - `merge: outlets=advertiser+daily-telegraph words=academy,alex,back,bring,carey,concerns,cricket,exclusive,final,gillespie,india,jason,leaves,melbourne,playing,reason,rest,test,tour,zealand anchor=headline,name:Academy,name:Alex,name:Carey,name:Gillespie,name:Jason,name:Melbourne,name:Rest,number:13 time=0.0h` — "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy" / "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy"
@@ -568,12 +613,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 17: Jelena Dokic announces engagement to partner Yane Veselinov
+## Story 18: Jelena Dokic announces engagement to partner Yane Veselinov
 
 - Story id: `s_45b7cb18b89f`
 - Outlets: 5; owner groups: 3 of 5 (News Corp, Seven West Media, Nine)
-- First to publish: The Mercury, 565 min ahead of the second outlet
-- Shared facts: Dokic, Yane, Veselinov
+- First to publish: The Mercury, 9 h 25 min ahead of the second outlet
+- Shared facts: Yane Veselinov
 - Merge reason(s):
   - `merge: outlets=smh+the-age words=announces,dokic,engagement,favourite,jelena,legend,partner,tennis,veselinov,yane anchor=headline,name:Dokic,name:Jelena time=0.0h` — "Tennis legend Jelena Dokic announces engagement" / "Tennis legend Jelena Dokic announces engagement"
   - `merge: outlets=mercury+the-west-australian words=announces,dokic,engagement,jelena,partner,post,sharing,veselinov,yane anchor=headline,name:Dokic,name:Jelena,name:Veselinov,name:Yane time=11.29h` — "Jelena Dokic announces engagement to partner Yane Veselinov" / "Jelena Dokic announces engagement to partner Yane Veselinov"
@@ -593,12 +638,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 18: Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls
+## Story 19: Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls
 
 - Story id: `s_ffd2568044bc`
 - Outlets: 5; owner groups: 1 of 5 (News Corp)
-- First to publish: The Daily Telegraph, 144 min ahead of the second outlet
-- Shared facts: 24, two, Riyadh, Houthi, Iran-backed, Saudi, Yemen
+- First to publish: The Daily Telegraph, 2 h 24 min ahead of the second outlet
+- Shared facts: 24, Riyadh, Houthi, Saudi, Yemen
 - Merge reason(s):
   - `merge: outlets=advertiser+courier-mail words=authorities,backed,dead,deadly,debris,falls,group,houthi,injured,intercepted,iran,killed,missile,riyadh,saudi,strikes,wounded,yemen anchor=headline,name:Houthi,name:Riyadh time=0.8h` — "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls" / "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls"
   - `merge: outlets=courier-mail+herald-sun words=authorities,backed,dead,deadly,debris,falls,group,houthi,injured,intercepted,iran,killed,missile,riyadh,saudi,strikes,wounded,yemen anchor=headline,name:Houthi,name:Riyadh time=1.0h` — "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls" / "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls"
@@ -617,7 +662,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 19: Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead
+## Story 20: Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead
 
 - Story id: `s_eefa9ccca838`
 - Outlets: 5; owner groups: 2 of 5 (News Corp, Nine)
@@ -642,11 +687,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 20: ‘Lost one of our own’: Police officer dies chasing man from station
+## Story 21: ‘Lost one of our own’: Police officer dies chasing man from station
 
 - Story id: `s_29898e83e0c5`
 - Outlets: 5; owner groups: 2 of 5 (News Corp, Seven West Media)
-- First to publish: The Courier-Mail, 61 min ahead of the second outlet
+- First to publish: The Courier-Mail, 1 h 1 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=herald-sun+mercury words=chasing,died,dies,driving,fled,incident,injured,lost,station,teenager anchor=headline time=0.0h` — "‘Lost one of our own’: Police officer dies chasing man from station" / "‘Lost one of our own’: Police officer dies chasing man from station"
@@ -670,12 +715,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 21: ‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate
+## Story 22: ‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate
 
 - Story id: `s_7f300565fd47`
 - Outlets: 5; owner groups: 3 of 5 (News Corp, Seven West Media, Nine)
-- First to publish: The Mercury, 773 min ahead of the second outlet
-- Shared facts: Jafer, Chohan
+- First to publish: The Mercury, 12 h 53 min ahead of the second outlet
+- Shared facts: Jafer Chohan
 - Merge reason(s):
   - `merge: outlets=smh+the-age words=blood,brutal,chohan,collision,confirmed,english,facial,fracture,import,jafer,left,legspinner,scans,sickening,sixers,suffered,surgery,turf,undergo anchor=headline,name:Sixers time=0.0h` — "Sixers import to undergo surgery after brutal SCG collision" / "Sixers import to undergo surgery after brutal SCG collision"
   - `merge: outlets=advertiser+mercury words=chohan,collision,facial,fracture,jafer,pretty,scary,sickening,sixers,spinner,suffers,sydney,teammate anchor=headline,name:Chohan,name:Jafer,name:Pretty,name:Sixers,name:Sydney time=25.48h` — "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate" / "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate"
@@ -697,11 +742,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 22: Bedggood timing Darn Spicy’s Magic Millions prep to the minute
+## Story 23: Bedggood timing Darn Spicy’s Magic Millions prep to the minute
 
 - Story id: `s_6303a5134179`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 7 min ahead of the second outlet
+- First to publish: The Courier-Mail, 0 h 7 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=courier-mail+daily-telegraph words=bedggood,darn,magic,prep,spicy anchor=headline,name:Bedggood,name:Darn,name:Magic,name:Spicy’s time=0.12h` — "Bedggood timing Darn Spicy’s Magic Millions prep to the minute" / "Bedggood timing Darn Spicy’s Magic Millions prep to the minute"
@@ -715,12 +760,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 23: Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle
+## Story 24: Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle
 
 - Story id: `s_b489d96f3694`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
 - First to publish: The Courier-Mail, level with the second outlet
-- Shared facts: Cross, Roberts-Smith
+- Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=courier-mail+daily-telegraph words=battle,ben,crimes,cross,defence,deployed,describing,issues,legal,message,personal,personnel,recipient,roberts,smith,tough,troops,war anchor=headline,name:Ben,name:Roberts-Smith time=0.0h` — "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle" / "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle"
   - `merge: outlets=courier-mail+herald-sun words=battle,ben,crimes,cross,defence,deployed,describing,issues,legal,message,personal,personnel,recipient,roberts,smith,tough,troops,war anchor=headline,name:Ben,name:Roberts-Smith time=0.0h` — "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle" / "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle"
@@ -737,11 +782,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 24: Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026
+## Story 25: Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026
 
 - Story id: `s_89331b25a249`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 30 min ahead of the second outlet
+- First to publish: The Courier-Mail, 0 h 30 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=herald-sun+mercury words=beers,big,brandy,breakneck,dads,end,festive,hurtling,old,readying,red,rituals,saving,speed,tiktok,visit,worth anchor=headline,name:Brandy,name:TikTok time=0.0h` — "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026" / "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026"
@@ -759,11 +804,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 25: Disbelief over totally insane blunder as Aussie triggers meltdown
+## Story 26: Disbelief over totally insane blunder as Aussie triggers meltdown
 
 - Story id: `s_4492f8d1a0d0`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 21 min ahead of the second outlet
+- First to publish: The Courier-Mail, 0 h 21 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=courier-mail+daily-telegraph words=blunder,disbelief,insane,meltdown,totally,triggers anchor=headline,name:Disbelief time=0.35h` — "Disbelief over totally insane blunder as Aussie triggers meltdown" / "Disbelief over totally insane blunder as Aussie triggers meltdown"
@@ -777,19 +822,22 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 26: Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding
+## Story 27: Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding
 
-- Story id: `s_229ffd9ae249`
+- Story id: `s_c952ccb18e34`
 - Outlets: 4; owner groups: 3 of 5 (News Corp, Seven West Media, Guardian)
-- First to publish: The Courier-Mail, 300 min ahead of the second outlet
+- First to publish: The Courier-Mail, 5 h ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=courier-mail+the-australian words=braces,cyclone,expected,far,north anchor=name:Far,name:North time=5.0h` — "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding" / "Far North Queensland braces for Cyclone Owen as emergency crews deploy before landfall"
   - `merge: outlets=the-australian+the-west-australian words=braces,cyclone,far,north,season anchor=name:Far,name:North time=5.19h` — "Far North Queensland braces for Cyclone Owen as emergency crews deploy before landfall" / "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast"
-  - `merge: outlets=courier-mail+guardian-au+the-australian+the-west-australian words=brace,cyclone,danger,season anchor=place:Queensland,word:brac,word:cyclon,word:danger,word:season time=18.41h` — "First cyclone of the season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger" / "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast"
+  - `merge: outlets=courier-mail+the-australian+the-west-australian words=braces,cyclone,landfall anchor=empty-snippet-title:brac,cyclon,landfall time=24.16h` — "Qld braces for impact as cyclone set to form before making landfall" / "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast"
+  - `merge: outlets=courier-mail+guardian-au+the-australian+the-west-australian words=brace,cyclone,danger,season anchor=place:Queensland,word:brac,word:cyclon,word:danger,word:season time=24.16h` — "First cyclone of the season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger" / "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast"
 - Outlets and their own headlines:
   - **The Courier-Mail** (Leans right, News Corp): [Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding](https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223)
     - Queenslanders are bracing for a Category 2 cyclone expected to cross the far north coast within the next 48 hours, bringing destructive 130km winds and flash flooding.
+    - Updates on this card: 2
+      - [Qld braces for impact as cyclone set to form before making landfall](https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3)
   - **The Australian** (Leans right, News Corp): [Far North Queensland braces for Cyclone Owen as emergency crews deploy before landfall](https://www.theaustralian.com.au/nation/far-north-queensland-braces-for-cyclone-owen-as-emergency-crews-deploy-before-landfall/news-story/3d405bab623a5d9715a586e105e4540f)
     - Remote communities in Far North Queensland are bracing for the state’s first cyclone of the 2026 season, with emergency crews deployed and police doorknocking residents ahead of an expected…
   - **The West Australian** (Leans right, Seven West Media): [Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast](https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446)
@@ -799,11 +847,33 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 27: Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery
+## Story 28: Head-on crash in regional NSW leaves one dead, five injured
+
+- Story id: `s_4bfb2a683b4b`
+- Outlets: 4; owner groups: 3 of 5 (News Corp, ACM, Nine)
+- First to publish: The Daily Telegraph, 10 h 28 min ahead of the second outlet
+- Shared facts: Bega Valley
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=bega,crash,dead,head,injured,killed,leaves,regional,valley anchor=headline,name:Head-on time=0.0h` — "Head-on crash in regional NSW leaves one dead, five injured" / "Head-on crash in regional NSW leaves one dead, five injured"
+  - `merge: outlets=canberra-times+daily-telegraph words=closed,collision,fatal,highway,mountains,snowy anchor=named-exception:nsw-snowy-mountains-fatal-crash time=10.47h` — "Snowy Mountains Highway closed after fatal head-on collision at Stony Creek kills male driver" / "One dead, five injured: highway closed after collision on NSW South Coast"
+  - `merge: outlets=canberra-times+smh words=crash,dead,injured anchor=named-exception:nsw-bega-valley-one-dead-five-injured-crash time=3.48h` — "One dead, five injured: highway closed after collision on NSW South Coast" / "Head-on crash in regional NSW leaves one dead, five injured"
+- Outlets and their own headlines:
+  - **The Daily Telegraph** (Leans right, News Corp): [Snowy Mountains Highway closed after fatal head-on collision at Stony Creek kills male driver](https://www.dailytelegraph.com.au/news/nsw/snowy-mountains-highway-closed-after-fatal-headon-collision-at-stony-creek-kills-male-driver/news-story/b00828ddc41e61a2cc3d03f767691f9d)
+    - A man has died and a woman is in a serious condition following a two-vehicle collision in the Bega Valley on Sunday afternoon.
+  - **The Canberra Times** (Leans left, ACM): [One dead, five injured: highway closed after collision on NSW South Coast](https://www.canberratimes.com.au/story/9414275/children-among-patients-treated-after-two-car-highway-crash?src=rss)
+    - Fatal crash closes Snowy Mountains Highway as police investigate scene.
+  - **The Sydney Morning Herald** (Leans left, Nine): [Head-on crash in regional NSW leaves one dead, five injured](https://www.smh.com.au/national/head-on-crash-in-regional-nsw-leaves-one-dead-five-injured-20261227-p61oxh.html)
+    - A man has been killed and five others injured in a head-on crash in the Bega Valley.
+  - **The Age** (Leans left, Nine): [Head-on crash in regional NSW leaves one dead, five injured](https://www.theage.com.au/national/head-on-crash-in-regional-nsw-leaves-one-dead-five-injured-20261227-p61oxh.html)
+    - A man has been killed and five others injured in a head-on crash in the Bega Valley.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 29: Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery
 
 - Story id: `s_a036acbae5be`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, 30 min ahead of the second outlet
+- First to publish: The Advertiser, 0 h 30 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=daily-telegraph+mercury words=brutally,cold,comeback,fighter,horror,jake,knocked,mocked,mockery,nightmare,paul,ringwalk,show,turned anchor=headline,name:Jake,name:KO’ed,name:Paul time=0.0h` — "Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery" / "Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery"
@@ -821,12 +891,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 28: KPMG International approves financial lifeline to stem partner exodus at Australian branch
+## Story 30: KPMG International approves financial lifeline to stem partner exodus at Australian branch
 
 - Story id: `s_6df7ce934969`
 - Outlets: 4; owner groups: 2 of 5 (News Corp, Nine)
-- First to publish: The Courier-Mail, 144 min ahead of the second outlet
-- Shared facts: Outlets share few details on this story.
+- First to publish: The Courier-Mail, 2 h 24 min ahead of the second outlet
+- Shared facts: KPMG
 - Merge reason(s):
   - `merge: outlets=courier-mail+the-australian words=approves,audit,bailout,branch,chiefs,client,consulting,crisis,exodus,financial,following,giant,hit,international,lifeline,mishandling,offshoot,partner,protracted,scandal,sensitive,stem anchor=headline,name:International,name:KPMG time=4.0h` — "KPMG International approves financial lifeline to stem partner exodus at Australian branch" / "KPMG International approves financial lifeline to stem partner exodus at Australian branch"
   - `merge: outlets=afr+the-australian words=approve,bailout,following,hit,partners,scandal anchor=name:KPMG time=1.59h` — "KPMG global bosses approve bailout of scandal-hit Australia business" / "KPMG International approves financial lifeline to stem partner exodus at Australian branch"
@@ -842,11 +912,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 29: Organised retail gangs shift tactics to target toys and meat in Christmas surge
+## Story 31: Organised retail gangs shift tactics to target toys and meat in Christmas surge
 
 - Story id: `s_83a8706f1710`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 30 min ahead of the second outlet
+- First to publish: The Courier-Mail, 0 h 30 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=advertiser+herald-sun words=accessories,changing,clothing,crime,cuts,gangs,meat,methods,organised,period,premium,retail,rising,sharply,shift,shoplifters,surge,tactics,target,thefts,toys,trading anchor=headline,name:Organised time=0.48h` — "Organised retail gangs shift tactics to target toys and meat in Christmas surge" / "Organised retail gangs shift tactics to target toys and meat in Christmas surge"
@@ -864,12 +934,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 30: Queen Camilla misses royal family Christmas church service after falling ill with flu
+## Story 32: Queen Camilla misses royal family Christmas church service after falling ill with flu
 
 - Story id: `s_6095309c51cd`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, 31 min ahead of the second outlet
-- Shared facts: Camilla
+- First to publish: The Advertiser, 0 h 31 min ahead of the second outlet
+- Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=daily-telegraph+mercury words=attend,camilla,church,falling,flu,ill,misses,queen,royal,service anchor=headline,name:Camilla,name:Queen time=0.0h` — "Queen Camilla misses royal family Christmas church service after falling ill with flu" / "Queen Camilla misses royal family Christmas church service after falling ill with flu"
   - `merge: outlets=daily-telegraph+herald-sun words=attend,camilla,church,falling,flu,ill,misses,queen,royal,service anchor=headline,name:Camilla,name:Queen time=0.33h` — "Queen Camilla misses royal family Christmas church service after falling ill with flu" / "Queen Camilla misses royal family Christmas church service after falling ill with flu"
@@ -886,11 +956,11 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 31: Syd-Hob turns brutal as boats retire
+## Story 33: Syd-Hob turns brutal as boats retire
 
 - Story id: `s_6e800fff99cc`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 7 min ahead of the second outlet
+- First to publish: The Courier-Mail, 0 h 7 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=advertiser+daily-telegraph words=boats,brutal,hob,retire,syd,turns anchor=headline,name:Syd-Hob time=0.05h` — "Syd-Hob turns brutal as boats retire" / "Syd-Hob turns brutal as boats retire"
@@ -904,12 +974,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 32: Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race
+## Story 34: Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race
 
 - Story id: `s_79171110f5f6`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, 31 min ahead of the second outlet
-- Shared facts: Hobart
+- First to publish: The Advertiser, 0 h 31 min ahead of the second outlet
+- Shared facts: 2026, Hobart
 - Merge reason(s):
   - `merge: outlets=herald-sun+mercury words=claimed,competitors,conditions,continue,couple,every,far,hobart,race,retirements,ruled,sydney,test,wild,yacht anchor=headline,name:Every,name:Hobart,name:Sydney time=0.0h` — "Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race" / "Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race"
   - `merge: outlets=advertiser+herald-sun words=claimed,competitors,conditions,continue,couple,every,far,hobart,race,retirements,ruled,sydney,test,wild,yacht anchor=headline,name:Every,name:Hobart,name:Sydney time=0.52h` — "Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race" / "Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race"
@@ -926,7 +996,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 33: These Australians face Christmas locked up in some of the world’s toughest prisons
+## Story 35: These Australians face Christmas locked up in some of the world’s toughest prisons
 
 - Story id: `s_06c4fe660fe2`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
@@ -948,12 +1018,12 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 34: ‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day
+## Story 36: ‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day
 
 - Story id: `s_b99d9e01c137`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 59 min ahead of the second outlet
-- Shared facts: six, Geelong, Jen, Brock
+- First to publish: The Courier-Mail, 0 h 59 min ahead of the second outlet
+- Shared facts: Geelong
 - Merge reason(s):
   - `merge: outlets=herald-sun+mercury words=baby,birth,brock,geelong,gives,jen,midnight,miracle,mum,past,santa,welcomed anchor=headline,name:Geelong,name:Santa,number:6 time=0.0h` — "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day" / "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day"
   - `merge: outlets=courier-mail+herald-sun words=baby,birth,brock,geelong,gives,jen,midnight,miracle,mum,past,santa,welcomed anchor=headline,name:Geelong,name:Santa,number:6 time=0.98h` — "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day" / "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day"
@@ -969,128 +1039,127 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 35: Bridge closes until January 18 as council begins 24-hour maintenance blitz
+## Story 37: Australia faces spin crisis ahead of India tour after another batting collapse
 
-- Story id: `s_d9b514b96600`
-- Outlets: 3; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, level with the second outlet
-- Shared facts: three, Bridge
-- Merge reason(s):
-  - `merge: outlets=advertiser+daily-telegraph words=begins,blitz,bridge,brisbane,calls,closes,council,essential,iconic,maintenance,story anchor=headline,name:Bridge,number:24 time=0.0h` — "Bridge closes until January 18 as council begins 24-hour maintenance blitz" / "Bridge closes until January 18 as council begins 24-hour maintenance blitz"
-  - `merge: outlets=advertiser+herald-sun words=begins,blitz,bridge,brisbane,calls,closes,council,essential,iconic,maintenance,story anchor=headline,name:Bridge,number:24 time=0.0h` — "Bridge closes until January 18 as council begins 24-hour maintenance blitz" / "Bridge closes until January 18 as council begins 24-hour maintenance blitz"
-- Outlets and their own headlines:
-  - **The Advertiser** (Leans right, News Corp): [Bridge closes until January 18 as council begins 24-hour maintenance blitz](https://www.adelaidenow.com.au/motoring/on-the-road/bridge-closes-until-january-18-as-council-begins-24hour-maintenance-blitz/news-story/dfc07ce02e67cb25674bb33b782d8da2)
-    - Brisbane’s iconic Story Bridge will be closed for three weeks as council does what it calls “essential maintenance.”...
-  - **The Daily Telegraph** (Leans right, News Corp): [Bridge closes until January 18 as council begins 24-hour maintenance blitz](https://www.dailytelegraph.com.au/motoring/on-the-road/bridge-closes-until-january-18-as-council-begins-24hour-maintenance-blitz/news-story/dfc07ce02e67cb25674bb33b782d8da2)
-    - Brisbane’s iconic Story Bridge will be closed for three weeks as council does what it calls “essential maintenance.”...
-  - **Herald Sun** (Leans right, News Corp): [Bridge closes until January 18 as council begins 24-hour maintenance blitz](https://www.heraldsun.com.au/motoring/on-the-road/bridge-closes-until-january-18-as-council-begins-24hour-maintenance-blitz/news-story/dfc07ce02e67cb25674bb33b782d8da2)
-    - Brisbane’s iconic Story Bridge will be closed for three weeks as council does what it calls “essential maintenance.”...
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 36: Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria
-
-- Story id: `s_c82500b71b56`
+- Story id: `s_7c9bc4e6acc3`
 - Outlets: 3; owner groups: 2 of 5 (News Corp, Seven West Media)
-- First to publish: Herald Sun, 18 min ahead of the second outlet
+- First to publish: Herald Sun, 2 h 53 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
-  - `merge: outlets=advertiser+herald-sun words=bayswater,dead,fears,going,kangaroo,kayaking,lake,missing,north,northwest,young anchor=headline,name:Bayswater,name:Fears,name:Kangaroo,name:Lake,name:North time=0.5h` — "Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake" / "Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake"
-  - `merge: outlets=herald-sun+the-west-australian words=continue,kangaroo,kayaker,lake,missing,mystic,northern,park,search anchor=headline,name:Kangaroo,name:Lake,name:Mystic,name:Park time=11.52h` — "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria" / "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria"
-  - `merge: outlets=advertiser+herald-sun+the-west-australian words=missing anchor=name:Kangaroo,name:Lake,name:Victoria time=11.52h` — "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria" / "Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake"
+  - `merge: outlets=herald-sun+the-australian words=ahead,batting,collapse,crisis,doctor,faces,india,need,spin,tour anchor=headline,name:India time=2.88h` — "Australia faces spin crisis ahead of India tour after another batting collapse" / "Australia faces spin crisis ahead of India tour after another batting collapse"
+  - `merge: outlets=herald-sun+the-australian+the-west-australian words=ahead,batting,collapse,crisis,faces,india,spin,tour anchor=headline,cross-section:News+Sport,name:India time=8.41h` — "Australia faces spin crisis ahead of India tour after another batting collapse" / "Australia faces spin crisis ahead of India tour after another batting collapse"
 - Outlets and their own headlines:
-  - **Herald Sun** (Leans right, News Corp): [Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria](https://www.heraldsun.com.au/news/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d)
-    - Police are continuing a search for a missing kayaker at Kangaroo Lake in northern Victoria, with authorities holding grave concerns for the 24-year-old man’s safety.
-    - Updates on this card: 2
-      - [Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake](https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/fears-for-bayswater-north-man-who-is-missing-after-going-kayaking-on-kangaroo-lake/news-story/739433c88c020d90e4ebb65169f83b8c)
-  - **The Advertiser** (Leans right, News Corp): [Fears for Bayswater North man who is missing after going kayaking on Kangaroo Lake](https://www.adelaidenow.com.au/news/victoria/fears-for-bayswater-north-man-who-is-missing-after-going-kayaking-on-kangaroo-lake/news-story/739433c88c020d90e4ebb65169f83b8c)
-    - A young father is missing, feared dead after going kayaking in Victoria’s northwest on Boxing Day.
-  - **The West Australian** (Leans right, Seven West Media): [Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria](https://thewest.com.au/news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria-c-23344405)
-    - A family Christmas visit has ended in heartbreak as emergency crews search for a missing young father after a Boxing Day kayaking trip.
+  - **Herald Sun** (Leans right, News Corp): [Australia faces spin crisis ahead of India tour after another batting collapse](https://www.heraldsun.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8)
+    - The Aussies are in need of a spin doctor.
+  - **The Australian** (Leans right, News Corp): [Australia faces spin crisis ahead of India tour after another batting collapse](https://www.theaustralian.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8)
+    - The Aussies are in need of a spin doctor.
+  - **The West Australian** (Leans right, Seven West Media): [Australia faces spin crisis ahead of India tour after another batting collapse](https://thewest.com.au/news/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse-c-23344243)
+    - Australia was ripped apart by a part-time spinner at the MCG, exposing a frightening weakness that threatens to detonate the upcoming India tour.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 37: Six people taken to hospital after Carrara two-vehicle crash
+## Story 38: Man fighting for life following suspected stolen vehicle crash in Perth’s eastern suburbs
 
-- Story id: `s_554e30cc6d07`
+- Story id: `s_d0680945eed7`
+- Outlets: 3; owner groups: 2 of 5 (Seven West Media, News Corp)
+- First to publish: The West Australian, 0 h 34 min ahead of the second outlet
+- Shared facts: Outlets share few details on this story.
+- Merge reason(s):
+  - `merge: outlets=daily-telegraph+the-west-australian words=crash,fights,life anchor=empty-snippet-title:crash,fight,lif time=45.15h` — "Pedestrian fights for life after Boxing Day car crash" / "Man fighting for life following suspected stolen vehicle crash in Perth’s eastern suburbs"
+  - `merge: outlets=courier-mail+daily-telegraph+the-west-australian words=car,crash anchor=empty-snippet-title:car,crash time=45.15h` — "Car bursts into flames in Christmas Day crash" / "Man fighting for life following suspected stolen vehicle crash in Perth’s eastern suburbs"
+- Outlets and their own headlines:
+  - **The West Australian** (Leans right, Seven West Media): [Man fighting for life following suspected stolen vehicle crash in Perth’s eastern suburbs](https://thewest.com.au/news/crime/man-fighting-for-life-following-suspected-stolen-vehicle-crash-in-perths-eastern-suburbs-c-23340678)
+    - A man is fighting for life following a suspected stolen vehicle crash in Perth’s eastern suburbs.
+  - **The Courier-Mail** (Leans right, News Corp): [Car bursts into flames in Christmas Day crash](https://www.couriermail.com.au/news/queensland/drivers-escape-injury-after-car-bursts-into-flames-in-christmas-day-inala-crash/news-story/86a972f0f479592da97c89ca142f5f04)
+  - **The Daily Telegraph** (Leans right, News Corp): [Pedestrian fights for life after Boxing Day car crash](https://www.dailytelegraph.com.au/news/cairns/pedestrian-fights-for-life-after-being-hit-by-car-at-mareeba/news-story/7db651473fc5eedd5b61c710151c2c7d)
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 39: NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown
+
+- Story id: `s_97c443091907`
 - Outlets: 3; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 164 min ahead of the second outlet
-- Shared facts: Outlets share few details on this story.
+- First to publish: The Courier-Mail, 0 h 59 min ahead of the second outlet
+- Shared facts: 825,000
 - Merge reason(s):
-  - `merge: outlets=courier-mail+herald-sun words=carrara,crash,hospital,taken,vehicle anchor=headline,name:Carrara,number:2,number:6 time=5.71h` — "Six people taken to hospital after Carrara two-vehicle crash" / "Six people taken to hospital after Carrara two-vehicle crash"
-  - `merge: outlets=courier-mail+mercury words=carrara,crash,hospital,taken anchor=name:Carrara time=2.73h` — "Six people taken to hospital after Carrara two-vehicle crash" / "Six taken to hospital after Carrara crash"
+  - `merge: outlets=courier-mail+herald-sun words=bars,battery,behind,bike,cashing,crackdown,crippling,dealers,devices,dodgy,face,fines,flogging,jail,notice,put,retailers,rush,safety,sales,summer,uncertified anchor=headline,number:825000 time=0.98h` — "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown" / "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown"
+  - `merge: outlets=daily-telegraph+herald-sun words=bars,behind,bike,cashing,crippling,dealers,devices,dodgy,face,fines,flogging,jail,notice,put,retailers,rush,sales,summer,uncertified anchor=number:825000 time=11.19h` — "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown" / "Dodgy e-bike sellers face $825k fines or two years jail"
 - Outlets and their own headlines:
-  - **The Courier-Mail** (Leans right, News Corp): [Six people taken to hospital after Carrara two-vehicle crash](https://www.couriermail.com.au/news/gold-coast/six-people-taken-to-hospital-after-carrara-twovehicle-crash/news-story/1fac00bf6cd2e99480facd41522a48e3)
-  - **The Mercury** (Leans right, News Corp): [Six taken to hospital after Carrara crash](https://www.themercury.com.au/news/gold-coast/six-people-taken-to-hospital-after-carrara-twovehicle-crash/news-story/1fac00bf6cd2e99480facd41522a48e3)
-  - **Herald Sun** (Leans right, News Corp): [Six people taken to hospital after Carrara two-vehicle crash](https://www.heraldsun.com.au/news/gold-coast/six-people-taken-to-hospital-after-carrara-twovehicle-crash/news-story/1fac00bf6cd2e99480facd41522a48e3)
+  - **The Courier-Mail** (Leans right, News Corp): [NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown](https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d)
+    - Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices.
+  - **Herald Sun** (Leans right, News Corp): [NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown](https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d)
+    - Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices.
+  - **The Daily Telegraph** (Leans right, News Corp): [Dodgy e-bike sellers face $825k fines or two years jail](https://www.dailytelegraph.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d)
+    - Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 38: Supermaxis eye Sydney to Hobart glory as brutal history warns favourites face greatest peril
+## Story 40: Nacim Dilmi out to secure black type win with Probability Theory at Gosford
 
-- Story id: `s_3842b3fba17f`
+- Story id: `s_1b3a6a24d22f`
 - Outlets: 3; owner groups: 1 of 5 (News Corp)
-- First to publish: The Mercury, 89 min ahead of the second outlet
-- Shared facts: Hobart, Grant, Wharington
+- First to publish: The Daily Telegraph, level with the second outlet
+- Shared facts: 3, Probability Theory, Microphone, Tuesday Group
 - Merge reason(s):
-  - `merge: outlets=daily-telegraph+mercury words=favourites,hobart,supermaxis,sydney anchor=name:Hobart,name:Sydney time=1.48h` — "Supermaxis eye Sydney to Hobart glory as brutal history warns favourites face greatest peril" / "Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start"
-  - `merge: outlets=daily-telegraph+mercury+the-australian words= anchor=name:Grant,name:Hobart,name:Sydney,name:Wharington time=7.98h` — "Sailing veteran Grant Wharington tackles Sydney Hobart alongside daughter" / "Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start"
+  - `merge: outlets=daily-telegraph+herald-sun words=belle,black,dilmi,get,gosford,group,heads,keen,mare,microphone,nacim,old,probability,secure,stakes,talented,theory,trainer,turf,type,valuable,win anchor=headline,name:Dilmi,name:Gosford,name:Nacim,name:Probability,name:Theory time=0.0h` — "Nacim Dilmi out to secure black type win with Probability Theory at Gosford" / "Nacim Dilmi out to secure black type win with Probability Theory at Gosford"
+  - `merge: outlets=advertiser+daily-telegraph+herald-sun words=dilmi anchor=name:Gosford,name:Probability time=11.15h` — "Dilmi hoping Probability of Gosford stakes success is high" / "Nacim Dilmi out to secure black type win with Probability Theory at Gosford"
 - Outlets and their own headlines:
-  - **The Mercury** (Leans right, News Corp): [Supermaxis eye Sydney to Hobart glory as brutal history warns favourites face greatest peril](https://www.themercury.com.au/news/nsw/supermaxis-eye-sydney-to-hobart-glory-as-brutal-history-warns-favourites-face-greatest-peril/news-story/4f63c3ff6def7b70baf07a3ea2b4ef25)
-    - From capsized supermaxis to shredded sails and shock jury penalties, eight decades of the Sydney to Hobart yacht race have proved one brutal truth - being the pre-race favourite is often the most...
-  - **The Daily Telegraph** (Leans right, News Corp): [Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start](https://www.dailytelegraph.com.au/newslocal/sydney-to-hobart-latest-weather-and-news-ahead-of-boxing-day-with-new-favourite-installed/news-story/e8f80d6309385582426e9b8db1b38e23)
-    - Sydney to Hobart skipper Grant Wharington reckons “every dog will have its day’’ in the battle for line honours between four supermaxis but right now the weather gods are favouring the one few...
-  - **The Australian** (Leans right, News Corp): [Sailing veteran Grant Wharington tackles Sydney Hobart alongside daughter](https://www.theaustralian.com.au/nation/sailing-veteran-grant-wharington-tackles-sydney-hobart-alongside-daughter/news-story/915f669059f888b2b73a9518920ba77e)
-    - He’s been involved in some of the great moments of the Sydney Hobart and one of the most dramatic capsizes in history but Grant Wharington just can’t stay away from the famed ocean race…
+  - **The Daily Telegraph** (Leans right, News Corp): [Nacim Dilmi out to secure black type win with Probability Theory at Gosford](https://www.dailytelegraph.com.au/sport/horse-racing/nsw-racing/nacim-dilmi-out-to-secure-black-type-win-with-probability-theory-at-gosford/news-story/54b100292e20a69cdef7654723e4c94e)
+    - Trainer Nacim Dilmi is keen to get a valuable black type win with talented mare Probability Theory. The four-year-old daughter of Microphone heads to Tuesday’s Group 3 Belle Of The Turf Stakes at...
+  - **Herald Sun** (Leans right, News Corp): [Nacim Dilmi out to secure black type win with Probability Theory at Gosford](https://www.heraldsun.com.au/sport/horse-racing/nsw-racing/nacim-dilmi-out-to-secure-black-type-win-with-probability-theory-at-gosford/news-story/54b100292e20a69cdef7654723e4c94e)
+    - Trainer Nacim Dilmi is keen to get a valuable black type win with talented mare Probability Theory. The four-year-old daughter of Microphone heads to Tuesday’s Group 3 Belle Of The Turf Stakes at...
+  - **The Advertiser** (Leans right, News Corp): [Dilmi hoping Probability of Gosford stakes success is high](https://www.adelaidenow.com.au/sport/horse-racing/nsw-racing/nacim-dilmi-out-to-secure-black-type-win-with-probability-theory-at-gosford/news-story/54b100292e20a69cdef7654723e4c94e)
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 39: Aussie sporting icon shares big news
+## Story 41: AI cameras catch 2000 Perth drivers in two weeks
 
-- Story id: `s_dc5cb6f54792`
-- Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 1 min ahead of the second outlet
-- Shared facts: Outlets share few details on this story.
+- Story id: `s_b847b9fdea57`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: 2000, Mitchell Freeway
 - Merge reason(s):
-  - `merge: outlets=courier-mail+daily-telegraph words=big,icon,shares,sporting anchor=headline time=0.02h` — "Aussie sporting icon shares big news" / "Aussie sporting icon shares big news"
+  - `merge: outlets=smh+the-age words=cameras,catch,caught,debate,drivers,freeway,mitchell,perth,traffic anchor=headline,name:Perth,number:2 time=0.0h` — "AI cameras catch 2000 Perth drivers in two weeks" / "AI cameras catch 2000 Perth drivers in two weeks"
 - Outlets and their own headlines:
-  - **The Courier-Mail** (Leans right, News Corp): [Aussie sporting icon shares big news](https://www.couriermail.com.au/entertainment/jelena-dokic-announces-engagement-to-partner-yane-veselinov/news-story/64e9ada5d4fcb82f2313748744eeb4f3)
-  - **The Daily Telegraph** (Leans right, News Corp): [Aussie sporting icon shares big news](https://www.dailytelegraph.com.au/entertainment/jelena-dokic-announces-engagement-to-partner-yane-veselinov/news-story/64e9ada5d4fcb82f2313748744eeb4f3)
+  - **The Sydney Morning Herald** (Leans left, Nine): [AI cameras catch 2000 Perth drivers in two weeks](https://www.smh.com.au/national/ai-cameras-catch-2000-perth-drivers-in-two-weeks-20261227-p61oxs.html)
+    - In just two weeks, AI traffic cameras on the Mitchell Freeway have caught more than 2000 drivers. There's debate over where they should go next.
+  - **The Age** (Leans left, Nine): [AI cameras catch 2000 Perth drivers in two weeks](https://www.theage.com.au/national/ai-cameras-catch-2000-perth-drivers-in-two-weeks-20261227-p61oxs.html)
+    - In just two weeks, AI traffic cameras on the Mitchell Freeway have caught more than 2000 drivers. There's debate over where they should go next.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 40: Best of cartoons, December 28, 2026
+## Story 42: Carey takes epic catch with broken finger
 
-- Story id: `s_f3ab753b51be`
+- Story id: `s_b77187c51450`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
-  - `merge: outlets=smh+the-age words=artists,best,cartoonists,cartoons,illustrators,interpreted,talented anchor=headline time=0.0h` — "Best of cartoons, December 28, 2026" / "Best of cartoons, December 28, 2026"
+  - `merge: outlets=smh+the-age words=alex,boland,bowling,broken,carey,catch,comes,epic,finger,scott,sharp,stumps,takes anchor=headline,name:Carey time=0.0h` — "Carey takes epic catch with broken finger" / "Carey takes epic catch with broken finger"
 - Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [Best of cartoons, December 28, 2026](https://www.smh.com.au/politics/federal/best-of-cartoons-december-28-2026-20261227-p61oxr.html)
-    - The news of the day as interpreted by our talented artists, illustrators and cartoonists.
-  - **The Age** (Leans left, Nine): [Best of cartoons, December 28, 2026](https://www.theage.com.au/politics/federal/best-of-cartoons-december-28-2026-20261227-p61oxr.html)
-    - The news of the day as interpreted by our talented artists, illustrators and cartoonists.
+  - **The Sydney Morning Herald** (Leans left, Nine): [Carey takes epic catch with broken finger](https://www.smh.com.au/national/carey-takes-epic-catch-with-broken-finger-20261227-p61oxf.html)
+    - Alex Carey comes up to the stumps and takes a sharp catch with a broken finger off Scott Boland's bowling.
+  - **The Age** (Leans left, Nine): [Carey takes epic catch with broken finger](https://www.theage.com.au/national/carey-takes-epic-catch-with-broken-finger-20261227-p61oxf.html)
+    - Alex Carey comes up to the stumps and takes a sharp catch with a broken finger off Scott Boland's bowling.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 41: Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers
+## Story 43: Chris Hemsworth and Elsa Pataky surprise sick children at Gold Coast University Hospital
 
-- Story id: `s_b49e7a01c1e5`
-- Outlets: 2; owner groups: 2 of 5 (Seven West Media, News Corp)
-- First to publish: The West Australian, 518 min ahead of the second outlet
+- Story id: `s_83aa956a34c5`
+- Outlets: 2; owner groups: 1 of 5 (News Corp)
+- First to publish: The Mercury, 11 h 4 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
-  - `merge: outlets=the-australian+the-west-australian words=perth anchor=name:Melbourne,name:Scorchers,name:Stars time=8.63h` — "Perth Scorchers v Melbourne Stars highlights" / "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers"
+  - `merge: outlets=courier-mail+mercury words=chris,hemsworth,hospital,sick,surprise anchor=name:Chris,name:Hemsworth time=11.06h` — "Chris Hemsworth and Elsa Pataky surprise sick children at Gold Coast University Hospital" / "Chris Hemsworth surprises sick kids in Christmas Day hospital stop"
 - Outlets and their own headlines:
-  - **The West Australian** (Leans right, Seven West Media): [Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers](https://thewest.com.au/sport/perth-scorchers/big-bash-league-finn-allen-half-century-leads-melbourne-stars-to-9-179-c-23342431)
-    - Melbourne Stars have snapped their eight-game losing streak to Perth Scorchers and delivered boom recruit Finn Allen the last laugh over his former side in a 31-run win at Optus Stadium.
-  - **The Australian** (Leans right, News Corp): [Perth Scorchers v Melbourne Stars highlights](https://www.theaustralian.com.au/sport/cricket/perth-scorchers-v-melbourne-stars-highlights/video/0650d07f0fda33cb7f181b16d04e7252)
+  - **The Mercury** (Leans right, News Corp): [Chris Hemsworth and Elsa Pataky surprise sick children at Gold Coast University Hospital](https://www.themercury.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0)
+    - Hollywood superstar Chris Hemsworth has swapped Thor’s hammer for a sack of Christmas presents, surprising sick children on the Gold Coast alongside wife Elsa Pataky.
+  - **The Courier-Mail** (Leans right, News Corp): [Chris Hemsworth surprises sick kids in Christmas Day hospital stop](https://www.couriermail.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0)
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 42: Christmas Day king tide inundates Brisbane bayside and coastal streets
+## Story 44: Christmas Day king tide inundates Brisbane bayside and coastal streets
 
 - Story id: `s_00f15ff48ae0`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
@@ -1106,50 +1175,19 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 43: Crosscourt: Ex-Adelaide 36ers coach Mike Wells reveals emotional reason behind shock exit, Sydney, Melbourne welcome back injured stars
+## Story 45: Former Wimbledon player and Open coach denies attacking man with tennis racquet
 
-- Story id: `s_718e98bfdce6`
-- Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, 699 min ahead of the second outlet
-- Shared facts: Outlets share few details on this story.
-- Merge reason(s):
-  - `merge: outlets=advertiser+herald-sun words=behind,exit,reason,shock anchor=place:Wells,word:behind,word:exit,word:reason,word:shock time=11.64h` — "‘It really hurt me’: Real reason behind Wells’ shock Sixers exit" / "Crosscourt: Ex-Adelaide 36ers coach Mike Wells reveals emotional reason behind shock exit, Sydney, Melbourne welcome back injured stars"
-- Outlets and their own headlines:
-  - **The Advertiser** (Leans right, News Corp): [Crosscourt: Ex-Adelaide 36ers coach Mike Wells reveals emotional reason behind shock exit, Sydney, Melbourne welcome back injured stars](https://www.adelaidenow.com.au/sport/basketball/nbl/crosscourt-exadelaide-36ers-coach-mike-wells-reveals-emotional-reason-behind-shock-exit-sydney-melbourne-welcome-back-injured-stars/news-story/65a06aeeac62287f80dad5cad6013f16)
-    - Former Adelaide coach Mike Wells has lifted the lid on his shock off-season departure, dismissing speculation he was effectively sacked, while revealing the emotional family decision behind his exit.
-  - **Herald Sun** (Leans right, News Corp): [‘It really hurt me’: Real reason behind Wells’ shock Sixers exit](https://www.heraldsun.com.au/sport/basketball/nbl/crosscourt-exadelaide-36ers-coach-mike-wells-reveals-emotional-reason-behind-shock-exit-sydney-melbourne-welcome-back-injured-stars/news-story/65a06aeeac62287f80dad5cad6013f16)
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 44: Democrats ramp up pressure on DoJ to release additional Epstein documents
-
-- Story id: `s_352c6bde8055`
-- Outlets: 2; owner groups: 2 of 5 (Guardian, Nine)
-- First to publish: Guardian Australia, 274 min ahead of the second outlet
-- Shared facts: Trump, House
-- Merge reason(s):
-  - `merge: outlets=afr+guardian-au words=pressure anchor=name:House,name:Trump,name:White time=4.56h` — "Trump aide says Cuba is shaky, isolated as pressure grows" / "Democrats ramp up pressure on DoJ to release additional Epstein documents"
-- Outlets and their own headlines:
-  - **Guardian Australia** (Leans left, Guardian): [Democrats ramp up pressure on DoJ to release additional Epstein documents](https://www.theguardian.com/us-news/2026/dec/26/democrats-doj-epstein-documents)
-    - Robert Garcia accuses Trump administration of ‘clear intent to double down on its illegal White House cover-up’ Prominent Democratic lawmakers are ramping up pressure on the justice department to…
-  - **Australian Financial Review** (Split, Nine): [Trump aide says Cuba is shaky, isolated as pressure grows](https://www.afr.com/world/central-america/trump-aide-says-cuba-is-shaky-isolated-as-pressure-grows-20261227-p61ovl)
-    - Mike Waltz, whom US President Donald Trump has tapped as the next White House press secretary, made the remarks in a video posted to X.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 45: France is about to be taught a very painful lesson
-
-- Story id: `s_0377a4b9eaa9`
+- Story id: `s_2e13fbbd01ff`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Paris
+- Shared facts: 65
 - Merge reason(s):
-  - `merge: outlets=smh+the-age words=alarm,bells,easy,financial,france,lesson,louder,painful,paris,ringing,taught,way anchor=headline,name:France time=0.0h` — "France is about to be taught a very painful lesson" / "France is about to be taught a very painful lesson"
+  - `merge: outlets=smh+the-age words=aid,attacking,coach,dellavedova,denies,former,old,open,peter,player,racquet,strike,tennis,used,uses,walking,wimbledon anchor=headline,name:Former,name:Open,name:Wimbledon,number:63,number:65 time=0.0h` — "Former Wimbledon player and Open coach denies attacking man with tennis racquet" / "Former Wimbledon player and Open coach denies attacking man with tennis racquet"
 - Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [France is about to be taught a very painful lesson](https://www.smh.com.au/business/the-economy/france-is-about-to-be-taught-a-very-painful-lesson-20261225-p61od2.html)
-    - The financial alarm bells are ringing louder in Paris and there is no easy way out.
-  - **The Age** (Leans left, Nine): [France is about to be taught a very painful lesson](https://www.theage.com.au/business/the-economy/france-is-about-to-be-taught-a-very-painful-lesson-20261225-p61od2.html)
-    - The financial alarm bells are ringing louder in Paris and there is no easy way out.
+  - **The Sydney Morning Herald** (Leans left, Nine): [Former Wimbledon player and Open coach denies attacking man with tennis racquet](https://www.smh.com.au/national/victoria/former-wimbledon-player-and-open-coach-denies-attacking-man-with-tennis-racquet-20261227-p61o2z.html)
+    - Peter Dellavedova, 65, is alleged to have used a racquet to strike a 63-year-old who uses a walking aid.
+  - **The Age** (Leans left, Nine): [Former Wimbledon player and Open coach denies attacking man with tennis racquet](https://www.theage.com.au/national/victoria/former-wimbledon-player-and-open-coach-denies-attacking-man-with-tennis-racquet-20261227-p61o2z.html)
+    - Peter Dellavedova, 65, is alleged to have used a racquet to strike a 63-year-old who uses a walking aid.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
@@ -1158,7 +1196,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Story id: `s_7d978aaf1286`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Cedric, Doumbe
+- Shared facts: Cedric Doumbe
 - Merge reason(s):
   - `merge: outlets=smh+the-age words=bout,cedric,cold,doumbe,emphatically,jake,knocked,midway,paul anchor=headline,name:Jake,name:Paul time=0.0h` — "Jake Paul knocked out cold in boxing bout" / "Jake Paul knocked out cold in boxing bout"
 - Outlets and their own headlines:
@@ -1173,7 +1211,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 
 - Story id: `s_ff6850ad7fb8`
 - Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, 29 min ahead of the second outlet
+- First to publish: The Advertiser, 0 h 29 min ahead of the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
   - `merge: outlets=advertiser+daily-telegraph words=assaulted,car,escaped,footage,hit,mining,narrowly,rampage,shocking,stolen,tasered,town,west anchor=headline time=0.48h` — "Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage" / "Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage"
@@ -1190,7 +1228,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Story id: `s_c06b03c628aa`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Camilla, Sandringham
+- Shared facts: Sandringham
 - Merge reason(s):
   - `merge: outlets=smh+the-age words=advised,camilla,church,doctors,due,illness,miss,prioritise,queen,rest,sandringham,service,skipping anchor=headline,name:Camilla,name:Queen time=0.0h` — "Queen Camilla to miss Christmas church service due to illness" / "Queen Camilla to miss Christmas church service due to illness"
 - Outlets and their own headlines:
@@ -1206,7 +1244,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Story id: `s_fab7776a74f7`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Schofield, Tavi
+- Shared facts: 2026, Tavi Time
 - Merge reason(s):
   - `merge: outlets=smh+the-age words=cap,chad,confident,cup,dream,eager,feature,give,race,right,run,schofield,summer,takes,tavi,triumph,win anchor=headline,name:Cup,name:Schofield,name:Summer time=0.0h` — "Schofield eager to cap dream year with Summer Cup triumph" / "Schofield eager to cap dream year with Summer Cup triumph"
 - Outlets and their own headlines:
@@ -1217,19 +1255,19 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 50: Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas
+## Story 50: The Age year in pictures 2026
 
-- Story id: `s_bc6f7823d75d`
+- Story id: `s_17fee45af97f`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Outlets share few details on this story.
+- Shared facts: Age
 - Merge reason(s):
-  - `merge: outlets=smh+the-age words=add,anymore,biggest,cinemas,habits,jumanji,landed,mean,movie,offering,releases,superhero,take,viewing,winning anchor=headline,name:Add,name:Jumanji,name:Take time=0.0h` — "Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas" / "Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas"
+  - `merge: outlets=smh+the-age words=age,award,contributors,photographers,photos,pictures,regular,staff,winning anchor=headline,name:Age time=0.0h` — "The Age year in pictures 2026" / "The Age year in pictures 2026"
 - Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas](https://www.smh.com.au/culture/movies/take-a-superhero-movie-add-a-jumanji-that-s-the-winning-offering-this-boxing-day-in-cinemas-20261225-p61nz5.html)
-    - Some of the year’s biggest movie releases once landed on Boxing Day – but not anymore. What does that mean for our viewing habits?
-  - **The Age** (Leans left, Nine): [Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas](https://www.theage.com.au/culture/movies/take-a-superhero-movie-add-a-jumanji-that-s-the-winning-offering-this-boxing-day-in-cinemas-20261225-p61nz5.html)
-    - Some of the year’s biggest movie releases once landed on Boxing Day – but not anymore. What does that mean for our viewing habits?
+  - **The Sydney Morning Herald** (Leans left, Nine): [The Age year in pictures 2026](https://www.smh.com.au/national/victoria/the-age-year-in-pictures-2026-20261225-p61nq8.html)
+    - The year in photos from our award-winning staff photographers and regular contributors at The Age.
+  - **The Age** (Leans left, Nine): [The Age year in pictures 2026](https://www.theage.com.au/national/victoria/the-age-year-in-pictures-2026-20261225-p61nq8.html)
+    - The year in photos from our award-winning staff photographers and regular contributors at The Age.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 

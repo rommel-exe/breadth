@@ -120,8 +120,11 @@ function renderDataQuality(index, outletsData, healthData) {
   const rows = Object.entries(counts)
     .map(([id, count]) => [names.get(id) || id, runNumber(count)])
     .sort((a, b) => a[0].localeCompare(b[0]));
-  const totalStories = Number.isFinite(Number(index.total)) ? Number(index.total) : rows.reduce((sum, row) => sum + row[1], 0);
+  const totalArticles = Number.isFinite(Number(index.total)) ? Number(index.total) : rows.reduce((sum, row) => sum + row[1], 0);
   const quality = index.quality && typeof index.quality === "object" ? index.quality : {};
+  const totalStories = Number.isFinite(Number(index.storyCount))
+    ? Number(index.storyCount)
+    : (Number.isFinite(Number(quality.storyCount)) ? Number(quality.storyCount) : totalArticles);
   const countText = (value, unit) => {
     const count = Number(value);
     if (!Number.isFinite(count)) return "Not available";
@@ -139,9 +142,11 @@ function renderDataQuality(index, outletsData, healthData) {
     : "None. An outlet without a group counts as its own group.";
   const detailRows = [
     ["Last update", index.updated ? runMelbourneTime(index.updated) : "Not available"],
+    ["Articles", String(totalArticles)],
     ["Stories", String(totalStories)],
     ["Grouped stories", countText(quality.groupedStories, "stories")],
     ["Single-outlet stories", countText(quality.singleOutletStories, "stories")],
+    ["Syndicated items", countText(quality.syndicatedStories ?? 0, "items")],
     ["Ungrouped outlets", ungroupedText],
     ["Oldest story", quality.oldestPublished ? runMelbourneDate(quality.oldestPublished) : "Not available"],
     ["Default-section stories", countText(quality.defaultSectionCount, "stories")],
@@ -160,6 +165,8 @@ function renderDataQuality(index, outletsData, healthData) {
     : backupNotes.length
       ? backupNotes.map((row) => `<p class="quality-note"><strong>${escapeRunText(row.name)}:</strong> ${escapeRunText(row.text)}</p>`).join("")
       : '<p class="quality-note-empty">No Google backup notes today.</p>';
+  const footerSnapshot = document.getElementById("footerSnapshot");
+  if (footerSnapshot) footerSnapshot.textContent = index.updated ? runMelbourneTime(index.updated) : "Not available";
   wrap.innerHTML = `<dl class="quality-list">${detail}</dl>
     <h3 class="quality-subhead">Outlet notes</h3>
     <div class="quality-notes">${notesHtml}</div>

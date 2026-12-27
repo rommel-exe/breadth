@@ -80,6 +80,22 @@ function itemLabel(item, outletId) {
   return info.label || "Unrated";
 }
 
+function storyLabel(story) {
+  if (story && story.syndicated) return "Syndicated";
+  const outlets = story && Array.isArray(story.outlets) ? story.outlets : [];
+  const counts = new Map();
+  for (const entry of outlets) {
+    if (!entry) continue;
+    const label = entry.label || outletInfo(entry.outlet).label || "Unrated";
+    counts.set(label, (counts.get(label) || 0) + 1);
+  }
+  if (!counts.size) return "Unrated";
+  let top = 0;
+  for (const count of counts.values()) top = Math.max(top, count);
+  const winners = [...counts.entries()].filter(([, count]) => count === top).map(([label]) => label);
+  return winners.length === 1 ? winners[0] : "Split";
+}
+
 function melbourneZoneLabel(date) {
   let offset = "";
   try {
@@ -109,8 +125,18 @@ function melbourneDayNumber(date) {
   return Math.floor(Date.UTC(pick("year"), pick("month") - 1, pick("day")) / 86400000);
 }
 
+function formatDurationMinutes(totalMinutes) {
+  const minutes = Math.max(0, Math.round(Number(totalMinutes) || 0));
+  if (minutes >= 60) {
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    return rest ? `${hours} h ${rest} min` : `${hours} h`;
+  }
+  return `${minutes} min`;
+}
+
 // Relative day labels follow the Melbourne calendar day, not the reader's zone.
-// Under 6 hours old: minutes or hours ago. Same Melbourne day after that:
+// Under 6 hours old: minutes or hours and minutes ago. Same Melbourne day after that:
 // Today. Previous Melbourne day: Yesterday. Older: N days ago.
 function formatRelativeLabel(iso, now = new Date()) {
   if (!iso) return "Time unknown";
@@ -132,8 +158,7 @@ function formatRelativeLabel(iso, now = new Date()) {
       return `${minutes} min ago`;
     }
     if (elapsedMs < RELATIVE_HOURS_LIMIT * 60 * 60 * 1000) {
-      const hours = Math.floor(elapsedMs / 3600000);
-      return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+      return `${formatDurationMinutes(Math.floor(elapsedMs / 60000))} ago`;
     }
     return "Today";
   }
@@ -191,6 +216,8 @@ function renderStats(data) {
   `;
   const updated = data.updated ? formatTime(data.updated) : "not yet";
   $("headerMeta").textContent = `Last updated ${updated}`;
+  const snapshot = $("snapshotTime");
+  if (snapshot) snapshot.textContent = updated;
   renderHealth(data);
 }
 
@@ -310,21 +337,16 @@ function renderChips() {
     for (const item of state.articles) {
       const outlets = itemOutletIds(item);
       if (state.outlet !== "all" && !outlets.includes(state.outlet)) continue;
-      let labels;
-      if (isStory(item)) {
-        labels = new Set(item.outlets.map((entry) => (entry && entry.label) || outletInfo(entry && entry.outlet).label || "Unrated"));
-      } else {
-        labels = new Set([outletInfo(item.outlet).label || "Unrated"]);
-      }
-      for (const label of labels) {
-        labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
-      }
+      const label = isStory(item)
+        ? storyLabel(item)
+        : (outletInfo(item.outlet).label || "Unrated");
+      labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
     }
   }
   if (state.label !== "all" && !labelCounts.has(state.label)) {
     state.label = "all";
   }
-  const labelOrder = ["Leans left", "Split", "Leans right", "Centre", "Unrated"];
+  const labelOrder = ["Leans left", "Split", "Leans right", "Centre", "Unrated", "Syndicated"];
   const allLabelsActive = state.label === "all";
   const labelTotal = [...labelCounts.values()].reduce((sum, count) => sum + count, 0);
   const labelButtons = [`<button type="button" class="chip ${allLabelsActive ? "active" : ""}" data-label="all" aria-pressed="${allLabelsActive}" aria-label="All labels, ${articleCount(labelTotal)}">All labels</button>`];
@@ -388,7 +410,7 @@ function filteredArticles() {
     if (isStory(item)) {
       const outlets = item.outlets || [];
       if (state.outlet !== "all" && !outlets.some((entry) => entry && entry.outlet === state.outlet)) return false;
-      if (state.label !== "all" && !outlets.some((entry) => ((entry && entry.label) || outletInfo(entry && entry.outlet).label || "Unrated") === state.label)) return false;
+      if (state.label !== "all" && storyLabel(item) !== state.label) return false;
       if (!query) return true;
       const parts = [item.headline || "", ...(Array.isArray(item.sharedFacts) ? item.sharedFacts : [])];
       for (const entry of outlets) {
@@ -530,7 +552,7 @@ function renderMultiStoryCard(story) {
   const firstName = first.outletName || firstInfo.name || "First outlet";
   const minutesAhead = Number(first.minutesAhead != null ? first.minutesAhead : (story.minutesAhead || 0)) || 0;
   const firstLine = minutesAhead > 0
-    ? `First to publish: ${firstName}, ${minutesAhead} min ahead of second outlet`
+    ? `First to publish: ${firstName}, ${formatDurationMinutes(minutesAhead)} ahead of second outlet`
     : `First to publish: ${firstName}, level with the second outlet`;
   const split = story.split && typeof story.split === "object" ? story.split : {};
   const splitParts = [["left", Number(split.left) || 0], ["split", Number(split.split) || 0], ["right", Number(split.right) || 0], ["centre", Number(split.centre) || 0], ["unrated", Number(split.unrated) || 0]];
@@ -608,7 +630,36 @@ function renderMultiStoryCard(story) {
     `;
 }
 
+function renderSyndicatedStoryCard(story) {
+  const outlets = Array.isArray(story.outlets) ? story.outlets.filter((entry) => entry && typeof entry === "object") : [];
+  const primary = outlets[0] || {};
+  const href = safeHttpsUrl(primary.link);
+  const headlineHtml = escapeHtml(story.headline || primary.headline || "");
+  const headlineMarkup = href
+    ? externalLink(href, headlineHtml)
+    : `<span class="plain-title">${headlineHtml}</span>`;
+  const absoluteTime = formatTime(story.published || primary.published);
+  const relativeTime = formatRelativeLabel(story.published || primary.published);
+  const section = String(story.section || primary.section || "").trim() || "Section not stated";
+  const snippet = String(primary.snippet || "").trim();
+  const names = outlets.map((entry) => entry.outletName || outletInfo(entry.outlet).name || entry.outlet).filter(Boolean);
+  const sourceLine = names.length ? `Same syndicated item from ${names.join(", ")}.` : "Same syndicated item from more than one outlet.";
+  return `
+      <article class="article story-card syndicated-card" aria-label="${escapeHtml(`Syndicated item: ${story.headline || ""}`)}">
+        <div class="article-top story-top">
+          <span class="story-count">Syndicated item</span>
+          <span class="section">${escapeHtml(section)}</span>
+          <span class="time"><time datetime="${escapeHtml(story.published || primary.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
+        </div>
+        <h2 dir="auto">${headlineMarkup}</h2>
+        <p class="story-first">${escapeHtml(sourceLine)}</p>
+        ${snippet ? `<p dir="auto">${escapeHtml(snippet)}</p>` : ""}
+      </article>
+    `;
+}
+
 function renderStoryCard(story, index) {
+  if (story && story.syndicated) return renderSyndicatedStoryCard(story);
   const outlets = Array.isArray(story.outlets) ? story.outlets.filter((entry) => entry && typeof entry === "object") : [];
   if (outlets.length <= 1) {
     const article = storyOutletArticle(story, outlets[0] || {});

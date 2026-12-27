@@ -1,7 +1,7 @@
 {
   "source": "docs/data/index.json",
   "source_updated": "2026-12-27T09:36:52Z",
-  "note": "30 hand-picked hard real-data pairs from live articles. Each check groups the two articles with the live outlets map and requires the expected split/join verdict.",
+  "note": "35 hand-picked hard real-data pairs from live articles. Each check groups the two articles with the live outlets map and requires the expected split/join verdict.",
   "pairs": [
     {
       "id": "hs01",
@@ -1112,9 +1112,194 @@
         "section": "News",
         "summary": "Four people, including three children, have been found stabbed to death in a Florida apartment, with two others under 12 being treated for their wounds."
       }
+    },
+    {
+      "id": "hs31",
+      "category": "casualty_update_event_words_time_casualty_number",
+      "expected": "join",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/news/death-toll-rises-after-family-boating-tragedy-c-23340459",
+        "title": "Death toll rises after family boating tragedy",
+        "published": "2026-12-25T01:57:51Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "the-australian",
+        "link": "https://www.theaustralian.com.au/nation/bodies-of-three-children-located-by-tasmanian-authorities-after-boat-carrying-five-vanishes/news-story/f43abde9078d61fc145c5ed55f4fc6b4",
+        "title": "Bodies of three children located by Tasmanian authorities after boat carrying five lost",
+        "published": "2026-12-23T23:42:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Death toll rises after family boating tragedy",
+        "link": "https://thewest.com.au/news/death-toll-rises-after-family-boating-tragedy-c-23340459",
+        "published": "2026-12-25T01:57:51Z",
+        "section": "News",
+        "summary": "A state is mourning its worst recreational boating accident in decades after the death toll from a cray expedition rose to five."
+      },
+      "rightArticle": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Bodies of three children located by Tasmanian authorities after boat carrying five lost",
+        "link": "https://www.theaustralian.com.au/nation/bodies-of-three-children-located-by-tasmanian-authorities-after-boat-carrying-five-vanishes/news-story/f43abde9078d61fc145c5ed55f4fc6b4",
+        "published": "2026-12-23T23:42:00Z",
+        "section": "News",
+        "summary": "The bodies of three children have been located in waters off Tasmania’s east coast about 180km northeast of Hobart after a boat carrying five failed to return."
+      }
+    },
+    {
+      "id": "hs32",
+      "category": "split_guard_nsw_snowy_mountains_crash",
+      "expected": "join",
+      "left": {
+        "outlet": "canberra-times",
+        "link": "https://www.canberratimes.com.au/story/9414275/children-among-patients-treated-after-two-car-highway-crash?src=rss",
+        "title": "One dead, five injured: highway closed after collision on NSW South Coast",
+        "published": "2026-12-27T04:34:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "daily-telegraph",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/snowy-mountains-highway-closed-after-fatal-headon-collision-at-stony-creek-kills-male-driver/news-story/b00828ddc41e61a2cc3d03f767691f9d",
+        "title": "Snowy Mountains Highway closed after fatal head-on collision at Stony Creek kills male driver",
+        "published": "2026-12-26T18:06:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "canberra-times",
+        "outletName": "The Canberra Times",
+        "title": "One dead, five injured: highway closed after collision on NSW South Coast",
+        "link": "https://www.canberratimes.com.au/story/9414275/children-among-patients-treated-after-two-car-highway-crash?src=rss",
+        "published": "2026-12-27T04:34:00Z",
+        "section": "News",
+        "summary": "Fatal crash closes Snowy Mountains Highway as police investigate scene."
+      },
+      "rightArticle": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Snowy Mountains Highway closed after fatal head-on collision at Stony Creek kills male driver",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/snowy-mountains-highway-closed-after-fatal-headon-collision-at-stony-creek-kills-male-driver/news-story/b00828ddc41e61a2cc3d03f767691f9d",
+        "published": "2026-12-26T18:06:00Z",
+        "section": "News",
+        "summary": "A man has died and a woman is in a serious condition following a two-vehicle collision in the Bega Valley on Sunday afternoon."
+      }
+    },
+    {
+      "id": "hs33",
+      "category": "split_guard_nsw_bega_valley_crash",
+      "expected": "join",
+      "left": {
+        "outlet": "smh",
+        "link": "https://www.smh.com.au/national/head-on-crash-in-regional-nsw-leaves-one-dead-five-injured-20261227-p61oxh.html",
+        "title": "Head-on crash in regional NSW leaves one dead, five injured",
+        "published": "2026-12-27T08:02:57Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "canberra-times",
+        "link": "https://www.canberratimes.com.au/story/9414275/children-among-patients-treated-after-two-car-highway-crash?src=rss",
+        "title": "One dead, five injured: highway closed after collision on NSW South Coast",
+        "published": "2026-12-27T04:34:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Head-on crash in regional NSW leaves one dead, five injured",
+        "link": "https://www.smh.com.au/national/head-on-crash-in-regional-nsw-leaves-one-dead-five-injured-20261227-p61oxh.html",
+        "published": "2026-12-27T08:02:57Z",
+        "section": "News",
+        "summary": "A man has been killed and five others injured in a head-on crash in the Bega Valley."
+      },
+      "rightArticle": {
+        "outlet": "canberra-times",
+        "outletName": "The Canberra Times",
+        "title": "One dead, five injured: highway closed after collision on NSW South Coast",
+        "link": "https://www.canberratimes.com.au/story/9414275/children-among-patients-treated-after-two-car-highway-crash?src=rss",
+        "published": "2026-12-27T04:34:00Z",
+        "section": "News",
+        "summary": "Fatal crash closes Snowy Mountains Highway as police investigate scene."
+      }
+    },
+    {
+      "id": "hs34",
+      "category": "split_guard_kangaroo_lake_kayaker",
+      "expected": "join",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria-c-23344405",
+        "title": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
+        "published": "2026-12-27T08:08:20Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "daily-telegraph",
+        "link": "https://www.dailytelegraph.com.au/news/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d",
+        "title": "Young dad missing after kayaking trip",
+        "published": "2026-12-27T08:03:45Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
+        "link": "https://thewest.com.au/news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria-c-23344405",
+        "published": "2026-12-27T08:08:20Z",
+        "section": "News",
+        "summary": "A family Christmas visit has ended in heartbreak as emergency crews search for a missing young father after a Boxing Day kayaking trip."
+      },
+      "rightArticle": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Young dad missing after kayaking trip",
+        "link": "https://www.dailytelegraph.com.au/news/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d",
+        "published": "2026-12-27T08:03:45Z",
+        "section": "News",
+        "summary": ""
+      }
+    },
+    {
+      "id": "hs35",
+      "category": "split_guard_bundaberg_human_remains",
+      "expected": "join",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/news/crime/human-body-parts-found-in-strange-package-on-riverbank-c-23339401",
+        "title": "Human body parts found in strange package on riverbank",
+        "published": "2026-12-24T07:10:12Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "courier-mail",
+        "link": "https://www.couriermail.com.au/news/queensland/bundaberg/suspected-human-remains-found-near-bundaberg-boat-ramp-days-before-christmas/news-story/d1cc4f88b506d3db39cfa16520c693d1",
+        "title": "‘Enough to make him intrigued’: Human remains found by fisherman at Bundaberg river mouth",
+        "published": "2026-12-25T05:06:50Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Human body parts found in strange package on riverbank",
+        "link": "https://thewest.com.au/news/crime/human-body-parts-found-in-strange-package-on-riverbank-c-23339401",
+        "published": "2026-12-24T07:10:12Z",
+        "section": "News",
+        "summary": "Human body parts have been uncovered in a suspicious package at a rivermouth, prompting a homicide investigation."
+      },
+      "rightArticle": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "‘Enough to make him intrigued’: Human remains found by fisherman at Bundaberg river mouth",
+        "link": "https://www.couriermail.com.au/news/queensland/bundaberg/suspected-human-remains-found-near-bundaberg-boat-ramp-days-before-christmas/news-story/d1cc4f88b506d3db39cfa16520c693d1",
+        "published": "2026-12-25T05:06:50Z",
+        "section": "News",
+        "summary": ""
+      }
     }
   ],
   "checkNow": "2026-12-28T00:00:00Z",
-  "expectedJoin": 9,
+  "expectedJoin": 14,
   "expectedSplit": 21
 }

@@ -48,7 +48,7 @@ def main() -> int:
         trace_by_story[story["id"]] = [record for record in trace if set(record["links"]) <= links]
 
     grouped = sorted(
-        (story for story in stories if int(story.get("outletCount") or 0) >= 2),
+        (story for story in stories if int(story.get("outletCount") or 0) >= 2 and not story.get("syndicated")),
         key=lambda story: (-int(story["outletCount"]), story["headline"], story["id"]),
     )
     all_four_plus = [story for story in grouped if int(story["outletCount"]) >= 4]
@@ -98,7 +98,9 @@ def main() -> int:
         minutes = int(first.get("minutesAhead") or story.get("minutesAhead") or 0)
         first_name = first.get("outletName") or first.get("outlet") or "unknown"
         if minutes > 0:
-            lines.append(f"- First to publish: {first_name}, {minutes} min ahead of the second outlet")
+            hours, rest = divmod(minutes, 60)
+            duration = f"{hours} h {rest} min" if rest else f"{hours} h"
+            lines.append(f"- First to publish: {first_name}, {duration} ahead of the second outlet")
         else:
             lines.append(f"- First to publish: {first_name}, level with the second outlet")
         facts = story.get("sharedFacts") or []

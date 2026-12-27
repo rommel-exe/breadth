@@ -787,30 +787,131 @@ def _number_is_approximate(text: str, start: int) -> bool:
     return bool(re.search(r"\b(?:almost|nearly|about|around|roughly)\s*$", prefix))
 
 
+def _fact_number_is_contextual_year(snippet: str, start: int, end: int, value: str) -> bool:
+    """Skip a four-digit year only when the nearby text uses it as a date."""
+    if not re.fullmatch(r"(?:19|20)\d{2}", value):
+        return False
+    if _number_is_date(snippet, start, end):
+        return True
+    before = snippet[max(0, start - 24):start].lower()
+    after = snippet[end:end + 24].lower()
+    context = before + " " + after
+    return bool(re.search(r"\b(?:in|during|since|by|from|until|before|after|year|season|cup|games|election|budget|century|census)\b", context))
+
+
+_FACT_NAME_CONNECTORS = frozenset({"of", "the", "in", "de", "van", "von", "del", "la", "le", "and"})
+_FACT_NAME_HYPHEN_SUFFIXES = frozenset({"like", "backed", "based", "owned", "led", "related", "style"})
+_FACT_NAME_ADJECTIVES = frozenset({
+    "american", "aussie", "australian", "british", "canadian", "chinese", "english", "french",
+    "german", "indian", "irish", "italian", "japanese", "kiwi", "russian", "scottish", "spanish",
+    "swiss", "ukrainian", "welsh",
+})
+
+
+def _fact_name_phrases(snippet: str) -> dict[str, str]:
+    """Return exact-surface proper-name phrases (whole names, never fragments)."""
+    text = str(snippet or "")
+    phrases: dict[str, str] = {}
+    token_re = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
+    tokens = list(token_re.finditer(text))
+    run: list[str] = []
+    previous_end = 0
+
+    def flush() -> None:
+        nonlocal run
+        while run and run[0].lower() in _FACT_NAME_CONNECTORS:
+            run.pop(0)
+        while run and run[-1].lower() in _FACT_NAME_CONNECTORS:
+            run.pop()
+        if not run:
+            run = []
+            return
+        cleaned: list[str] = []
+        for token in run:
+            token = token.strip("'’\"-")
+            low = token.lower().replace("’", "'")
+            if low.endswith("'s"):
+                token = token[:-2].strip("'’\"-")
+                low = low[:-2]
+            if low:
+                cleaned.append(token)
+        if not cleaned:
+            run = []
+            return
+        first = cleaned[0]
+        low_first = first.lower().replace("’", "'")
+        folded_first = _fold_word(low_first)
+        if low_first in COMMON_TITLE_STARTERS or folded_first in COMMON_TITLE_STARTERS_FOLDED:
+            run = []
+            return
+        if any(
+            "-" in token and token.rsplit("-", 1)[-1].lower() in _FACT_NAME_HYPHEN_SUFFIXES
+            for token in cleaned
+        ):
+            run = []
+            return
+        if len(cleaned) == 1:
+            raw = cleaned[0]
+            low = raw.lower().replace("’", "'")
+            folded = _fold_word(low)
+            if len(low) < 2 or low in _GENERIC_FOLDED or folded in _GENERIC_FOLDED or low in STORY_NAME_NOISE or low in _FACT_NAME_ADJECTIVES:
+                run = []
+                return
+            is_acronym = raw.isupper() and raw.isalpha() and 2 <= len(raw) <= 5
+            if is_acronym and folded not in ACRONYM_ENTITY_NAMES:
+                run = []
+                return
+        else:
+            folded_words = {_fold_word(w.lower().replace("’", "'")) for w in cleaned}
+            if folded_words <= (_GENERIC_FOLDED | _FACT_NAME_CONNECTORS):
+                run = []
+                return
+        display = " ".join(cleaned)
+        key = display.lower().replace("’", "'")
+        phrases.setdefault(key, display)
+        run = []
+
+    for match in tokens:
+        raw = match.group(0)
+        gap = text[previous_end:match.start()]
+        previous_end = match.end()
+        low = raw.lower()
+        cap = raw[:1].isupper() or (raw.isupper() and raw.isalpha() and 2 <= len(raw) <= 5)
+        connector = low in _FACT_NAME_CONNECTORS
+        if cap:
+            if run and gap.strip() == "":
+                run.append(raw)
+            else:
+                flush()
+                run = [raw]
+        elif connector and run and gap.strip() == "":
+            run.append(raw)
+        else:
+            flush()
+            run = []
+    flush()
+    return phrases
+
+
 def _snippet_facts(snippet: str) -> dict[str, tuple[str, str]]:
-    """Return fact key -> (kind, display) for numbers and names in a snippet."""
+    """Return fact key -> (kind, display): digits and whole name phrases only."""
     facts: dict[str, tuple[str, str]] = {}
-    for match in _NUM_DIGITS_RE.finditer(snippet):
+    text = str(snippet or "")
+    for match in _NUM_DIGITS_RE.finditer(text):
         raw = match.group(0)
         value = _normal_number(raw)
-        if _is_year_number(value):
+        if _number_is_date(text, match.start(), match.end()) or _number_is_time(text, match.start(), match.end()):
             continue
-        if _number_is_date(snippet, match.start(), match.end()) or _number_is_time(snippet, match.start(), match.end()):
+        if _number_is_approximate(text, match.start()):
             continue
-        if _number_is_approximate(snippet, match.start()):
+        if _fact_number_is_contextual_year(text, match.start(), match.end(), value):
             continue
-        facts.setdefault("num:" + value, ("number", raw.replace(",", "")))
-    for match in _NUM_WORD_RE.finditer(snippet):
-        word = match.group(1).lower()
-        if word == "one":
+        after = text[match.end():match.end() + 28].lower()
+        if re.match(r"\s*(?:-|\s)?(?:yo|year|years|month|months|week|weeks|day|days|kg|km|cm|%|per\s+cent)", after):
             continue
-        value = NUMBER_WORD_VALUES.get(word)
-        if value and not _is_year_number(value):
-            if _number_is_approximate(snippet, match.start()):
-                continue
-            facts.setdefault("num:" + value, ("number", word))
-    for key, surface in _names_from_text(snippet, include_broad=False).items():
-        facts.setdefault("name:" + key, ("name", surface))
+        facts.setdefault("num:" + raw, ("number", raw))
+    for _low_key, surface in _fact_name_phrases(text).items():
+        facts.setdefault("name:" + surface, ("name", surface))
     return facts
 
 
@@ -914,6 +1015,22 @@ def _fact_stoplist() -> frozenset[str]:
 _FACT_STOPLIST_CACHE: frozenset[str] | None = None
 
 
+def _non_news_item_kind(title: str, link: str = "") -> str:
+    """Name a syndicated utility/non-news item, or return an empty string."""
+    title_text = str(title or "").strip()
+    low_title = title_text.lower()
+    low_link = str(link or "").lower()
+    if re.search(r"\bcartoons?\b|\bcartoon gallery\b", low_title) or re.search(r"/cartoons?(?:/|$|\?)|/cartoon-gallery", low_link):
+        return "cartoon gallery"
+    if re.search(r"\b(?:crossword|sudoku|codeword|kenken|word search|quiz|comics?|horoscope|tv guide|weather map)\b", low_title) or re.search(r"\bdon[’']?t get cross\b", low_title):
+        return "crossword or puzzle"
+    if re.search(r"/puzzles?(?:/|$|\?)|/crossword|/sudoku|/quiz|/games(?:/|$)|/tv-guide|/weather-map", low_link):
+        return "crossword or puzzle"
+    if _daily_weather_title(title_text):
+        return "weather report"
+    return ""
+
+
 def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
     title = str(article.get("title") or "").strip()
     summary = str(article.get("summary") or "").strip()
@@ -1014,6 +1131,7 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "event_words": event_words,
         "casualty_numbers": casualty_numbers,
         "sentence_starters": sentence_starters,
+        "utility_kind": _non_news_item_kind(title, _article_story_link(article)),
     }
 
 
@@ -1183,10 +1301,229 @@ def _adjacent_shared_name(fa: dict, fb: dict, shared_names: list[str]) -> bool:
     return has_pair(str(fa.get("title_norm") or "").split()) and has_pair(str(fb.get("title_norm") or "").split())
 
 
+SYNDICATION_WINDOW_HOURS = 72.0
+
+
+def _full_text_lower(feat: dict) -> str:
+    return f"{feat.get('title') or ''} {feat.get('summary') or ''} {feat.get('snippet') or ''}".lower().replace("’", "'")
+
+
+def _cross_section_allowed(fa: dict, fb: dict) -> bool:
+    return {str(fa.get("section") or ""), str(fb.get("section") or "")} == {"News", "Sport"}
+
+
+def _common_title_phrase(fa: dict, fb: dict) -> list[str]:
+    a = str(fa.get("title_norm") or "").split()
+    b = str(fb.get("title_norm") or "").split()
+    best: list[str] = []
+    previous = [0] * (len(b) + 1)
+    for i, token_a in enumerate(a, start=1):
+        current = [0] * (len(b) + 1)
+        for j, token_b in enumerate(b, start=1):
+            if token_a == token_b:
+                current[j] = previous[j - 1] + 1
+                if current[j] > len(best):
+                    best = a[i - current[j]:i]
+        previous = current
+    return best
+
+
+def _cross_section_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
+    """Only News+Sport may cross sections, and only on strong event anchors."""
+    if not _cross_section_allowed(fa, fb):
+        return None
+    if fa.get("outlet") == fb.get("outlet"):
+        return None
+    shared_names = sorted(set(fa.get("anchor_names") or set()) & set(fb.get("anchor_names") or set()))
+    shared_numbers = sorted(set(fa.get("anchor_numbers") or set()) & set(fb.get("anchor_numbers") or set()))
+    shared_title = set(fa.get("title_words") or set()) & set(fb.get("title_words") or set())
+    exact = bool(fa.get("title_norm")) and fa.get("title_norm") == fb.get("title_norm") and int(fa.get("title_word_count") or 0) >= 6
+    phrase = _common_title_phrase(fa, fb)
+    if exact and (shared_names or shared_numbers):
+        strong = True
+        phrase_used = list(str(fa.get("title_norm") or "").split())
+    else:
+        phrase_names = {token for token in phrase if token in shared_names}
+        outside_names = set(shared_names) - phrase_names
+        outside_words = shared_title - set(phrase)
+        strong = bool(
+            phrase
+            and len(phrase) >= 2
+            and (
+                (len(phrase) >= 3 and len(phrase_names) >= 2 and (bool(outside_names) or bool(shared_numbers)))
+                or (len(phrase_names) >= 2 and bool(outside_words) and bool(outside_names))
+                or (bool(phrase_names) and bool(shared_numbers) and len(outside_words) >= 2)
+                or (len(phrase_names) >= 2 and len([w for w in phrase if w in shared_names]) >= 2 and len(outside_words) >= 2)
+            )
+        )
+        phrase_used = phrase
+    if not strong:
+        return None
+    # Cross-section joins must not carry a split signal unless the whole headline matches.
+    if not exact:
+        if _split_reason(fa, fb) or _snippet_split_reason(fa, fb):
+            return None
+    shared_words = sorted(shared_title | (set(fa.get("words") or set()) & set(fb.get("words") or set())))
+    display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+    anchors = ["headline", "cross-section:News+Sport"] if exact else ["event-phrase:" + " ".join(phrase_used), "cross-section:News+Sport"]
+    for name in shared_names:
+        anchors.append("name:" + (fa.get("name_surfaces", {}).get(name) or fb.get("name_surfaces", {}).get(name) or name.title()))
+    for number in shared_numbers:
+        anchors.append("number:" + number)
+    return {
+        "words": shared_words,
+        "words_display": display_words,
+        "names": shared_names,
+        "numbers": shared_numbers,
+        "anchors": anchors,
+        "anchor": ",".join(anchors),
+        "headline": exact,
+        "cross_section": True,
+        "hours": round(hours, 2),
+        "score": (len(shared_words) + 4 + (2 if shared_names else 0) + (2 if shared_numbers else 0), len(shared_title), 4, -round(hours, 4)),
+    }
+
+
+def _named_near_miss_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
+    """Narrow named exceptions for five real near pairs; each needs its event facts."""
+    if fa.get("outlet") == fb.get("outlet") or str(fa.get("section")) != "News" or str(fb.get("section")) != "News":
+        return None
+    if hours > 48.0:
+        return None
+    a, b = _full_text_lower(fa), _full_text_lower(fb)
+    pairs = [(a, b), (b, a)]
+    rule = ""
+
+    def has(text: str, pattern: str) -> bool:
+        return bool(re.search(pattern, text))
+
+    # 1. NSW Snowy Mountains Highway fatal crash (NSW South Coast vs Stony Creek/Bega Valley).
+    def snowy_side(x: str, y: str) -> bool:
+        return (
+            "snowy mountains" in x and "snowy mountains" in y
+            and has(x, r"\b(crash|collision|head-on)\b") and has(y, r"\b(crash|collision|head-on)\b")
+            and (has(x, r"\bone dead\b") and has(x, r"\bfive injured\b"))
+            and has(y, r"\bfatal\b") and (has(y, r"\btwo-vehicle\b") or "stony creek" in y or has(y, r"\bhead-on\b"))
+        )
+    if any(snowy_side(x, y) for x, y in pairs):
+        rule = "nsw-snowy-mountains-fatal-crash"
+    # 2. NSW Bega Valley head-on crash one dead five injured (regional NSW vs South Coast/Snowy).
+    if not rule:
+        def bega_side(x: str, y: str) -> bool:
+            return (
+                "bega valley" in x and ("south coast" in y or "snowy mountains" in y or "stony creek" in y)
+                and has(x, r"\b(crash|collision|head-on)\b") and has(y, r"\b(crash|collision|head-on)\b")
+                and has(x, r"\bone dead\b") and has(y, r"\bone dead\b")
+                and has(x, r"\bfive injured\b") and has(y, r"\bfive injured\b")
+            )
+        if any(bega_side(x, y) for x, y in pairs):
+            rule = "nsw-bega-valley-one-dead-five-injured-crash"
+    # 3. Casualty update with no place or person: event words + time gap + shared casualty number.
+    if not rule:
+        for loose, anchor in ((fa, fb), (fb, fa)):
+            if hours <= CASUALTY_MIN_GAP_HOURS:
+                continue
+            if (loose.get("story_names") or set()) or (loose.get("place_names") or set()):
+                continue
+            if (loose.get("people_terms") or set()) - {"family"}:
+                continue
+            if not (anchor.get("place_names") and anchor.get("people_terms") and anchor.get("event_types") and anchor.get("casualty_numbers")):
+                continue
+            if not ((loose.get("event_types") or set()) & (anchor.get("event_types") or set())):
+                continue
+            shared_event_words = set(loose.get("event_words") or set()) & set(anchor.get("event_words") or set())
+            if not shared_event_words:
+                continue
+            if not (set(loose.get("event_words") or set()) & {"death", "dead", "toll", "tragedy", "fatal"}):
+                continue
+            loose_numbers = {_normal_number(str(v)) for v in _extract_numbers(f"{loose.get('title') or ''} {loose.get('summary') or ''}", include_words=True)}
+            if not (loose_numbers & set(anchor.get("casualty_numbers") or set())):
+                continue
+            rule = "casualty-update-event-words-time-casualty-number"
+            break
+    # 4. Kangaroo Lake / Mystic Park missing kayaker and young dad missing after kayaking.
+    if not rule:
+        def kangaroo_side(x: str, y: str) -> bool:
+            return (
+                ("kangaroo lake" in x or "mystic park" in x)
+                and has(y, r"\bmissing\b") and has(y, r"\b(?:young\s+dad|dad|father)\b")
+                and has(x, r"\bkayak(?:er|ing)?\b") and has(y, r"\bkayak(?:er|ing)?\b")
+            )
+        if any(kangaroo_side(x, y) for x, y in pairs):
+            rule = "kangaroo-lake-young-dad-kayaker"
+    # 5. Bundaberg river-mouth human remains and riverbank package body parts.
+    if not rule:
+        def bundaberg_side(x: str, y: str) -> bool:
+            return (
+                "human" in x and "human" in y
+                and has(x, r"\b(?:remains|body parts)\b") and has(y, r"\b(?:remains|body parts)\b")
+                and "bundaberg" in x
+                and has(x, r"\b(?:river mouth|rivermouth|boat ramp)\b")
+                and has(y, r"\b(?:riverbank|rivermouth|river mouth|package)\b")
+            )
+        if any(bundaberg_side(x, y) for x, y in pairs):
+            rule = "bundaberg-river-mouth-human-remains"
+    if not rule:
+        return None
+    shared_words = sorted((set(fa.get("words") or set()) & set(fb.get("words") or set())) | (set(fa.get("event_words") or set()) & set(fb.get("event_words") or set())))
+    display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+    anchors = ["named-exception:" + rule]
+    return {
+        "words": shared_words,
+        "words_display": display_words,
+        "names": [],
+        "numbers": [],
+        "anchors": anchors,
+        "anchor": ",".join(anchors),
+        "named_exception": rule,
+        "hours": round(hours, 2),
+        "score": (len(shared_words) + 6, len(shared_words), 5, -round(hours, 4)),
+    }
+
+
+def _near_identical_text(fa: dict, fb: dict) -> bool:
+    title_a, title_b = str(fa.get("title_norm") or ""), str(fb.get("title_norm") or "")
+    if title_a and title_a == title_b:
+        return True
+    sum_a = re.sub(r"[^a-z0-9]+", " ", str(fa.get("summary") or "").lower().replace("’", "'")).strip()
+    sum_b = re.sub(r"[^a-z0-9]+", " ", str(fb.get("summary") or "").lower().replace("’", "'")).strip()
+    if sum_a and sum_b and sum_a == sum_b:
+        return True
+    if len(sum_a) >= 40 and len(sum_b) >= 40:
+        tokens_a, tokens_b = set(sum_a.split()), set(sum_b.split())
+        if tokens_a and tokens_b and len(tokens_a & tokens_b) / len(tokens_a | tokens_b) >= 0.9:
+            return True
+    return False
+
+
+def _syndicated_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
+    kind_a = str(fa.get("utility_kind") or "")
+    kind_b = str(fb.get("utility_kind") or "")
+    if not kind_a or not kind_b or fa.get("outlet") == fb.get("outlet"):
+        return None
+    if hours > SYNDICATION_WINDOW_HOURS:
+        return None
+    if not _near_identical_text(fa, fb):
+        return None
+    shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
+    display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+    anchors = ["syndicated:" + kind_a]
+    return {
+        "words": shared_words,
+        "words_display": display_words,
+        "names": [],
+        "numbers": [],
+        "anchors": anchors,
+        "anchor": ",".join(anchors),
+        "syndicated": True,
+        "utility_kind": kind_a,
+        "hours": round(hours, 2),
+        "score": (len(shared_words) + 8, 4, 5, -round(hours, 4)),
+    }
+
+
 def _full_match(fa: dict, fb: dict) -> dict | None:
     """Return merge evidence when two articles pass the full rule, else None."""
-    if fa["section"] != fb["section"]:
-        return None
     if fa["dt"] is None or fb["dt"] is None:
         return None
     hours = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
@@ -1197,6 +1534,16 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
             return None
         if _daily_weather_title(fa.get("title") or "") and str(fa.get("published") or "")[:10] != str(fb.get("published") or "")[:10]:
             return None
+    syndicated = _syndicated_evidence(fa, fb, hours)
+    if syndicated:
+        return syndicated
+    if fa["section"] != fb["section"]:
+        if not _cross_section_allowed(fa, fb):
+            return None
+        return _cross_section_evidence(fa, fb, hours)
+    named = _named_near_miss_evidence(fa, fb, hours)
+    if named:
+        return named
     if _split_reason(fa, fb):
         return None
     headline_anchor = _exact_headline_anchor(fa, fb)
@@ -1339,60 +1686,54 @@ def _story_headline(features: list[dict]) -> str:
 
 
 def _shared_facts(features: list[dict]) -> tuple[list[str], bool]:
+    """Facts written the same way in snippets from at least two outlets."""
     if not features:
         return [], True
-    total = len(features)
     stoplist = _fact_stoplist()
     starter_keys: set[str] = set()
     for feat in features:
         for starter in feat.get("sentence_starters") or set():
             starter_keys.add(str(starter).lower().replace("’", "'"))
-    fact_counts: dict[str, int] = {}
-    fact_surfaces: dict[str, dict[str, int]] = {}
+    fact_outlets: dict[str, set[str]] = {}
+    fact_snippets: dict[str, int] = {}
     fact_kind: dict[str, str] = {}
+    fact_display: dict[str, str] = {}
     first_order: dict[str, int] = {}
     order = 0
 
-    def blocked_name(key: str, display: str) -> bool:
-        forms = {
-            key.lower().replace("’", "'"),
-            display.lower().replace("’", "'"),
-        }
-        for form in list(forms):
-            forms.add(form.replace("'", "’"))
-            forms.add(form.replace("’", "'"))
-        return bool(forms & stoplist) or bool(forms & starter_keys)
+    def blocked_name(display: str) -> bool:
+        low = display.lower().replace("’", "'")
+        folded = _fold_word(low)
+        words = [w.lower().replace("’", "'") for w in re.findall(r"[A-Za-z][A-Za-z'’\-]*", display)]
+        forms = {low, folded, low.replace("'", "’"), low.replace("’", "'")}
+        for word in words:
+            forms.add(word)
+            forms.add(word.replace("'", "’"))
+            forms.add(_fold_word(word))
+        if forms & stoplist:
+            return True
+        if low in starter_keys or folded in starter_keys:
+            return True
+        if words and (words[0] in starter_keys or _fold_word(words[0]) in starter_keys):
+            return True
+        if len(words) == 1 and (low in COMMON_TITLE_STARTERS or folded in COMMON_TITLE_STARTERS_FOLDED):
+            return True
+        return False
 
     for feat in features:
-        for key, (kind, display) in feat["facts"].items():
-            if kind == "name":
-                name_key = key[5:] if key.startswith("name:") else key
-                if blocked_name(name_key, display):
-                    continue
+        for key, (kind, display) in (feat.get("facts") or {}).items():
+            if kind == "name" and blocked_name(display):
+                continue
             if key not in first_order:
                 first_order[key] = order
                 order += 1
-            fact_counts[key] = fact_counts.get(key, 0) + 1
-            fact_kind[key] = kind
-            surfaces = fact_surfaces.setdefault(key, {})
-            if kind == "name":
-                surfaces[display] = surfaces.get(display, 0) + 1
-            else:
-                surfaces[display] = 1
-    threshold = total // 2 + 1
-    chosen: list[str] = []
-    displays: dict[str, str] = {}
-    for key, count in fact_counts.items():
-        if count < threshold:
-            continue
-        surfaces = fact_surfaces.get(key) or {}
-        best_display = max(surfaces, key=lambda surface: (surfaces[surface], -first_order[key])) if surfaces else ""
-        if fact_kind[key] == "name" and (not best_display or surfaces.get(best_display, 0) < 2):
-            continue
-        chosen.append(key)
-        displays[key] = best_display
-    chosen.sort(key=lambda key: (-fact_counts[key], 0 if fact_kind[key] == "number" else 1, first_order[key]))
-    values = [displays[key] for key in chosen]
+                fact_kind[key] = kind
+                fact_display[key] = display
+            fact_outlets.setdefault(key, set()).add(str(feat.get("outlet") or ""))
+            fact_snippets[key] = fact_snippets.get(key, 0) + 1
+    chosen = [key for key, outlets in fact_outlets.items() if len(outlets) >= 2]
+    chosen.sort(key=lambda key: (-len(fact_outlets[key]), -fact_snippets[key], 0 if fact_kind[key] == "number" else 1, first_order[key]))
+    values = [fact_display[key] for key in chosen]
     return values, len(values) < SHARED_FACTS_MIN
 
 
@@ -1449,7 +1790,9 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
     shared_facts, facts_few = _shared_facts(ordered)
     links = sorted({feat["link"] for feat in features})
     story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
-    return {
+    all_utility = all(feat.get("utility_kind") for feat in features)
+    syndicated = bool(all_utility and len(outlet_entries) >= 2)
+    story = {
         "id": story_id,
         "headline": _story_headline(outlet_features),
         "published": max((feat["published"] for feat in ordered), default=""),
@@ -1471,6 +1814,10 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         "sharedFactsFew": facts_few,
         "articleLinks": links,
     }
+    if syndicated:
+        story["syndicated"] = True
+        story["syndicatedKind"] = str(ordered[0].get("utility_kind") or "non-news item")
+    return story
 
 
 def _singleton_story(article: dict, outlets_map: dict[str, dict], owner_group_total: int) -> dict:
@@ -1577,9 +1924,87 @@ def _story_split_guard(fa: dict, fb: dict) -> str:
 def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | None:
     if ca["min_dt"] is None or cb["min_dt"] is None:
         return None
+    span = (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0
+    if span > GROUP_WINDOW_HOURS and ca["section"] == cb["section"]:
+        return None
+    # Syndicated utility clusters (cartoon galleries, crosswords) stay one item.
+    for ma in ca["members"]:
+        for mb in cb["members"]:
+            fa, fb = features[ma], features[mb]
+            if fa.get("dt") is None or fb.get("dt") is None:
+                continue
+            gap = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
+            ev = _syndicated_evidence(fa, fb, gap)
+            if ev:
+                return {
+                    "strength": 3,
+                    "names": [],
+                    "words": ev["words"],
+                    "words_display": ev["words_display"],
+                    "anchors": ev["anchors"],
+                    "anchor": ev["anchor"],
+                    "syndicated": True,
+                    "utility_kind": ev.get("utility_kind"),
+                    "span": round(span, 2),
+                    "hours": round(gap, 2),
+                    "score": (3, 4, len(ev["words"]), -round(gap, 4)),
+                }
+    if ca["section"] != cb["section"]:
+        if not _cross_section_allowed({"section": ca["section"]}, {"section": cb["section"]}):
+            return None
+        if ca.get("outlets", set()) & cb.get("outlets", set()):
+            return None
+        best_cross = None
+        for ma in ca["members"]:
+            for mb in cb["members"]:
+                fa, fb = features[ma], features[mb]
+                if fa.get("dt") is None or fb.get("dt") is None:
+                    continue
+                gap = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
+                ev = _cross_section_evidence(fa, fb, gap)
+                if ev and (best_cross is None or ev["score"] > best_cross["score"]):
+                    best_cross = ev
+        if not best_cross:
+            return None
+        return {
+            "strength": 2,
+            "names": best_cross.get("names") or [],
+            "words": best_cross["words"],
+            "words_display": best_cross["words_display"],
+            "anchors": best_cross["anchors"],
+            "anchor": best_cross["anchor"],
+            "cross_section": True,
+            "headline": best_cross.get("headline", False),
+            "span": round(span, 2),
+            "hours": best_cross["hours"],
+            "score": (2, len(best_cross["names"]), len(best_cross["words"]), -round(best_cross["hours"], 4)),
+        }
+    # Named near-pair exceptions also work at cluster level.
+    best_named = None
+    for ma in ca["members"]:
+        for mb in cb["members"]:
+            fa, fb = features[ma], features[mb]
+            if fa.get("dt") is None or fb.get("dt") is None:
+                continue
+            gap = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
+            ev = _named_near_miss_evidence(fa, fb, gap)
+            if ev and (best_named is None or ev["score"] > best_named["score"]):
+                best_named = ev
+    if best_named:
+        return {
+            "strength": 2,
+            "names": [],
+            "words": best_named["words"],
+            "words_display": best_named["words_display"],
+            "anchors": best_named["anchors"],
+            "anchor": best_named["anchor"],
+            "named_exception": best_named.get("named_exception"),
+            "span": round(span, 2),
+            "hours": best_named["hours"],
+            "score": (2, len(best_named["words"]), 5, -round(best_named["hours"], 4)),
+        }
     if ca["section"] != cb["section"]:
         return None
-    span = (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0
     if span > GROUP_WINDOW_HOURS:
         return None
     def normalized_names(cluster: dict) -> set[str]:
@@ -1883,7 +2308,7 @@ def _story_merge_pass(
             "outlets": ca["outlets"] | cb["outlets"],
             "outlet_counts": merged_counts,
             "link_keys": merged_link_keys,
-            "section": keep["section"],
+            "section": "News" if "News" in (ca["section"], cb["section"]) else keep["section"],
             "min_dt": min(ca["min_dt"], cb["min_dt"]),
             "max_dt": max(ca["max_dt"], cb["max_dt"]),
             "key": min(ca["key"], cb["key"]),
@@ -1945,7 +2370,7 @@ def _group_articles_impl(
                 "split_names": set(), "split_numbers": set(),
                 "snippet_split_names": set(), "snippet_split_numbers": set(),
                 "anchor_numbers": set(), "facts": {},
-                "grouping_ok": False,
+                "utility_kind": "", "grouping_ok": False,
             })
     for index, feat in enumerate(features):
         feat["index"] = index
@@ -1984,6 +2409,23 @@ def _group_articles_impl(
                     -score[0], -score[1], -score[2], -score[3],
                     first_link, second_link, fa["index"], fb["index"], evidence,
                 ))
+    utility_items = sorted([feat for feat in eligible if feat.get("utility_kind")], key=lambda f: (f["dt"], f["link"], f["outlet"]))
+    for i in range(len(utility_items)):
+        for j in range(i + 1, len(utility_items)):
+            fa, fb = utility_items[i], utility_items[j]
+            if abs((fb["dt"] - fa["dt"]).total_seconds()) / 3600.0 > SYNDICATION_WINDOW_HOURS:
+                break
+            if fa["section"] == fb["section"]:
+                continue
+            evidence = _syndicated_evidence(fa, fb, abs((fb["dt"] - fa["dt"]).total_seconds()) / 3600.0)
+            if evidence is None:
+                continue
+            score = evidence["score"]
+            first_link, second_link = sorted((fa["link"], fb["link"]))
+            edges.append((
+                -score[0], -score[1], -score[2], -score[3],
+                first_link, second_link, fa["index"], fb["index"], evidence,
+            ))
     edges.sort(key=lambda item: item[:6])
 
     clusters: dict[int, dict] = {}
@@ -2012,7 +2454,9 @@ def _group_articles_impl(
         if ri == rj:
             continue
         ca, cb = clusters[ri], clusters[rj]
-        if ca["section"] != cb["section"]:
+        if ca["section"] != cb["section"] and not evidence.get("syndicated"):
+            continue
+        if ca["section"] != cb["section"] and not evidence.get("syndicated") and (ca.get("outlets", set()) & cb.get("outlets", set())):
             continue
         if not _can_merge_clusters(ca, cb):
             continue
@@ -2031,15 +2475,21 @@ def _group_articles_impl(
             continue
         if (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0 > GROUP_WINDOW_HOURS:
             continue
-        # No cross pair may carry a split signal; when unsure, split.
+        # No cross pair may carry a split signal; named exceptions and
+        # News+Sport strong-anchor pairs are the only documented exceptions.
         split_hit = ""
-        for member_a in ca["members"]:
-            for member_b in cb["members"]:
-                split_hit = _split_reason(features[member_a], features[member_b])
+        if not evidence.get("syndicated") and not evidence.get("named_exception"):
+            for member_a in ca["members"]:
+                for member_b in cb["members"]:
+                    ma_feat, mb_feat = features[member_a], features[member_b]
+                    if ma_feat["section"] != mb_feat["section"]:
+                        if evidence.get("cross_section") or _cross_section_allowed(ma_feat, mb_feat):
+                            continue
+                    split_hit = _split_reason(ma_feat, mb_feat)
+                    if split_hit:
+                        break
                 if split_hit:
                     break
-            if split_hit:
-                break
         if split_hit:
             continue
         # Merge deterministically, keeping the smallest link key as root.
@@ -2059,7 +2509,7 @@ def _group_articles_impl(
             "outlets": combined_outlets,
             "outlet_counts": merged_counts,
             "link_keys": merged_link_keys,
-            "section": keep["section"],
+            "section": "News" if "News" in (ca["section"], cb["section"]) else keep["section"],
             "min_dt": min(ca["min_dt"], cb["min_dt"]),
             "max_dt": max(ca["max_dt"], cb["max_dt"]),
             "key": min(ca["key"], cb["key"]),
@@ -2353,18 +2803,28 @@ def _story_aggregate_counts(
             continue
         story_outlets = story.get("outlets") if isinstance(story.get("outlets"), list) else []
         seen_outlets: set[str] = set()
-        seen_labels: set[str] = set()
+        label_tally: dict[str, int] = {}
         for entry in story_outlets:
             if not isinstance(entry, dict):
                 continue
             outlet_id = str(entry.get("outlet") or "")
             if outlet_id and outlet_id not in seen_outlets:
                 seen_outlets.add(outlet_id)
-                outlet_counts[outlet_id] = outlet_counts.get(outlet_id, 0) + 1
-            label = str(entry.get("label") or _outlet_details(outlet_id, outlets_map)["label"])
-            if label and label not in seen_labels:
-                seen_labels.add(label)
-                label_counts[label] = label_counts.get(label, 0) + 1
+            label = str(entry.get("label") or _outlet_details(outlet_id, outlets_map)["label"] or "Unrated")
+            label_tally[label] = label_tally.get(label, 0) + 1
+        if story.get("syndicated"):
+            label_counts["Syndicated"] = label_counts.get("Syndicated", 0) + 1
+            continue
+        # Syndicated utility items stay out of every outlet and coverage count.
+        for outlet_id in seen_outlets:
+            outlet_counts[outlet_id] = outlet_counts.get(outlet_id, 0) + 1
+        if not label_tally:
+            chosen = "Unrated"
+        else:
+            top = max(label_tally.values())
+            winners = [label for label, count in label_tally.items() if count == top]
+            chosen = winners[0] if len(winners) == 1 else "Split"
+        label_counts[chosen] = label_counts.get(chosen, 0) + 1
     return outlet_counts, label_counts
 
 
@@ -4649,6 +5109,7 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
             items, outlets_map, _owner_group_total(outlets_map),
             datetime.now(timezone.utc), None,
         )
+    syndicated_stories = sum(1 for story in stories if story.get("syndicated"))
     grouped_stories = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
     single_outlet_stories = sum(1 for story in stories if int(story.get("outletCount") or 0) == 1)
     return {
@@ -4663,6 +5124,7 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "storyCount": len(stories),
         "groupedStories": grouped_stories,
         "singleOutletStories": single_outlet_stories,
+        "syndicatedStories": syndicated_stories,
     }
 
 

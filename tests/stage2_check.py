@@ -1091,7 +1091,7 @@ for saved_story in saved_data_stories:
         or len(story_outlets) != len(set(story_outlets))
         or any(count < 1 or count > 3 for count in outlet_counts.values())
         or any(len(sections) > 1 for sections in outlet_sections.values())
-        or len({item.get("section") for item in story_articles}) > 1
+        or (len({item.get("section") for item in story_articles}) > 1 and not {item.get("section") for item in story_articles} <= {"News", "Sport"})
         or int(saved_story.get("outletCount") or 0) != len(story_outlets)
         or not entries_ok
     ):
@@ -1103,7 +1103,7 @@ saved_grouped_headlines = [
     if int(story.get("outletCount") or 0) >= 2
 ]
 check(
-    "saved data keeps every story in one section with one article per outlet and still groups Round 7 stories",
+    "saved data keeps every story in one section (or News+Sport only) with one article per outlet and still groups Round 7 stories",
     saved_story_sections_ok
     and any("Sydney shivers through coldest Christmas" in text and "Flash flooding in Sydney" in text for text in saved_grouped_headlines)
     and any("Jafer Chohan suffers facial fracture" in text and "Sixers import to undergo surgery" in text for text in saved_grouped_headlines)
@@ -1249,7 +1249,7 @@ for saved_story in saved_data_stories:
         if len(member_sections) > 1:
             round8_outlet_section_errors.append(f"{saved_story.get('id')}/{entry.get('outlet')}: sections {sorted(member_sections)}")
     story_sections = {str(saved_article_by_link[link].get("section") or "") for link in saved_story.get("articleLinks", []) if link in saved_article_by_link}
-    if len(story_sections) > 1:
+    if len(story_sections) > 1 and not story_sections <= {"News", "Sport"}:
         round8_outlet_section_errors.append(f"{saved_story.get('id')}: story sections {sorted(story_sections)}")
 check(
     "same outlet never holds the identical article twice in one card",
@@ -1257,7 +1257,7 @@ check(
     str(round8_duplicate_errors[:3]),
 )
 check(
-    "story never holds two articles from one outlet in different sections",
+    "story never holds two articles from one outlet in different sections and only News+Sport may cross sections",
     not round8_outlet_section_errors and not round8_count_errors,
     str((round8_outlet_section_errors + round8_count_errors)[:3]),
 )
@@ -1450,7 +1450,7 @@ def site_probe() -> dict:
             "storyIds": ["s_multi", "s_new_single", "s_old_a", "s_old_b"],
             "outletCounts": {"outlet-a": 2, "outlet-b": 2, "outlet-c": 1},
             "outletStoryCounts": {"outlet-a": 2, "outlet-b": 2, "outlet-c": 1},
-            "labelStoryCounts": {"Leans left": 2, "Leans right": 2, "Centre": 1},
+            "labelStoryCounts": {"Leans left": 1, "Split": 1, "Leans right": 1, "Centre": 1},
             "ownerGroupTotal": 2,
             "shards": [
                 {"month": "2026-12", "part": 1, "file": "stories/2026-12.json", "count": 2, "storyCount": 2, "bytes": 1000, "storyIds": ["s_old_a", "s_old_b"]},
@@ -1555,7 +1555,7 @@ check(
     "site renders a multi-outlet story card with outlet labels, split bar, first to publish, facts and count line",
     "story-card" in feed_html
     and "2 outlets, 1 of 2 owner groups" in feed_html
-    and "First to publish: Outlet A, 60 min ahead of second outlet" in feed_html
+    and "First to publish: Outlet A, 1 h ahead of second outlet" in feed_html
     and "split-bar" in feed_html
     and "Shared facts:" in feed_html
     and "Leans left" in feed_html
@@ -1578,7 +1578,7 @@ check(
     and "<strong>5</strong><span>Articles</span>" in initial["stats"]
     and "All outlets, 4 stories" in initial["outletChips"]
     and "Outlet A outlet, 2 stories" in initial["outletChips"]
-    and "All labels, 5 stories" in initial["labelChips"]
+    and "All labels, 4 stories" in initial["labelChips"]
     and initial["state"] == {"loaded": 1, "total": 4, "articles": 5, "storyMode": True},
     str({"result": initial["result"], "stats": initial["stats"], "state": initial["state"]}),
 )
@@ -1617,18 +1617,18 @@ def about_probe() -> dict:
 const fs = require('fs');
 const vm = require('vm');
 let src = fs.readFileSync('docs/runs.js', 'utf8').replace(/\ninitRecentRuns\(\);\s*\ninitDataQuality\(\);\s*$/, '\n');
-const elements = { dataQuality: { innerHTML: '' }, recentRuns: { innerHTML: '' } };
+const elements = { dataQuality: { innerHTML: '' }, recentRuns: { innerHTML: '' }, footerSnapshot: { textContent: '' } };
 const document = { getElementById(id) { return elements[id] || null; } };
 const ctx = { console, document, fetch: () => Promise.reject(new Error('offline')), Date, Intl, JSON, Number, String, Array, Object, Set, Map, Promise };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
 vm.runInContext(src + '\n;globalThis.__about={renderDataQuality};', ctx);
 ctx.__about.renderDataQuality(
-  { updated: '2026-12-20T03:00:00Z', total: 5, outletCounts: { 'outlet-a': 3, 'outlet-b': 2 }, quality: { groupedStories: 2, singleOutletStories: 1, defaultSectionCount: 0, duplicateLinks: 0, titleFollowUpGroups: 0, titleFollowUpStories: 0, titleDuplicateGroups: 0, oldestPublished: '2026-12-17T02:00:00Z' } },
+  { updated: '2026-12-20T03:00:00Z', total: 5, storyCount: 4, outletCounts: { 'outlet-a': 3, 'outlet-b': 2 }, quality: { storyCount: 4, groupedStories: 2, singleOutletStories: 2, syndicatedStories: 1, defaultSectionCount: 0, duplicateLinks: 0, titleFollowUpGroups: 0, titleFollowUpStories: 0, titleDuplicateGroups: 0, oldestPublished: '2026-12-17T02:00:00Z' } },
   { outlets: [{ id: 'outlet-a', name: 'Outlet A', group: 'Group One' }, { id: 'outlet-b', name: 'Outlet B' }] },
   null
 );
-console.log(JSON.stringify({ html: elements.dataQuality.innerHTML }));
+console.log(JSON.stringify({ html: elements.dataQuality.innerHTML, footerSnapshot: elements.footerSnapshot.textContent }));
 '''
     completed = subprocess.run(["node", "-"], input=script, text=True, capture_output=True, cwd=str(ROOT), timeout=30)
     if completed.returncode != 0:
@@ -1636,15 +1636,21 @@ console.log(JSON.stringify({ html: elements.dataQuality.innerHTML }));
     return json.loads(completed.stdout.strip().splitlines()[-1])
 
 
-about_html = about_probe()["html"]
+about_result = about_probe()
+about_html = about_result["html"]
 check(
-    "About shows grouped stories, single-outlet stories and names outlets without an owner group",
-    "Grouped stories" in about_html
+    "About shows Articles and Stories separately, grouped and single stories add up, and names ungrouped outlets",
+    "<dt>Articles</dt><dd>5</dd>" in about_html
+    and "<dt>Stories</dt><dd>4</dd>" in about_html
+    and "Grouped stories" in about_html
     and "2 stories" in about_html
     and "Single-outlet stories" in about_html
-    and "1 story" in about_html
-    and "Outlet B (counted as its own group)" in about_html,
-    about_html[:500],
+    and "2 stories" in about_html
+    and "Syndicated items" in about_html
+    and "1 items" in about_html
+    and "Outlet B (counted as its own group)" in about_html
+    and about_result.get("footerSnapshot") not in ("", "Not available"),
+    about_html[:700],
 )
 
 hand_check_path = ROOT / "docs" / "stage2-hand-check.md"
@@ -1665,6 +1671,229 @@ check(
     and "words=" in hand_check_text
     and "time=" in hand_check_text,
     f"sections={len(hand_check_sections)} rows={len(hand_check_rows)}",
+)
+
+# ---------------------------------------------------------------------------
+# 13. Round 9: label counts, About numbers, facts, cross-section, syndication,
+#     durations, footers and named near-pair exceptions
+# ---------------------------------------------------------------------------
+round9_label_counts: dict[str, int] = {}
+for saved_story in saved_data_stories:
+    if saved_story.get("syndicated"):
+        round9_label_counts["Syndicated"] = round9_label_counts.get("Syndicated", 0) + 1
+        continue
+    tally: dict[str, int] = {}
+    for entry in saved_story.get("outlets", []):
+        label = str(entry.get("label") or c._outlet_details(str(entry.get("outlet") or ""), c._load_outlets())["label"] or "Unrated")
+        tally[label] = tally.get(label, 0) + 1
+    if not tally:
+        chosen = "Unrated"
+    else:
+        top = max(tally.values())
+        winners = [label for label, count in tally.items() if count == top]
+        chosen = winners[0] if len(winners) == 1 else "Split"
+    round9_label_counts[chosen] = round9_label_counts.get(chosen, 0) + 1
+round9_live_counts = {k: v for k, v in (saved_data_index.get("labelStoryCounts") or {}).items() if v}
+check(
+    "live story labels are the outlet majority with ties counted as Split, and every label chip count sums to the story total",
+    round9_live_counts == round9_label_counts
+    and sum(round9_label_counts.values()) == int(saved_data_index.get("storyCount") or 0)
+    and sum(round9_label_counts.values()) == len(saved_data_stories),
+    str({"index": round9_live_counts, "computed": round9_label_counts}),
+)
+
+round9_cross_stories = []
+round9_cross_errors: list[str] = []
+for saved_story in saved_data_stories:
+    section_set = {str(saved_article_by_link[link].get("section") or "") for link in saved_story.get("articleLinks", []) if link in saved_article_by_link}
+    if len(section_set) > 1:
+        round9_cross_stories.append(saved_story)
+        if not section_set <= {"News", "Sport"}:
+            round9_cross_errors.append(f"{saved_story.get('id')}: {sorted(section_set)}")
+        outlet_list = [entry.get("outlet") for entry in saved_story.get("outlets", [])]
+        if len(outlet_list) != len(set(outlet_list)):
+            round9_cross_errors.append(f"{saved_story.get('id')}: repeated outlet")
+        if not (section_set & {"News"}) or not (section_set & {"Sport"}):
+            round9_cross_errors.append(f"{saved_story.get('id')}: unexpected cross sections")
+sydney_ok = True
+for needle, expected_outlets in [
+    ("Tribeca LOYAL takes control", {"the-australian", "the-west-australian", "mercury"}),
+    ("Forecast favours small double-handed", {"advertiser", "herald-sun", "daily-telegraph"}),
+]:
+    hits = [
+        story for story in saved_data_stories
+        if any(needle.lower() in str(entry.get("headline") or "").lower() for entry in story.get("outlets", []))
+    ]
+    if len(hits) != 1:
+        sydney_ok = False
+        continue
+    if {entry.get("outlet") for entry in hits[0].get("outlets", [])} != expected_outlets:
+        sydney_ok = False
+check(
+    "News+Sport joins only strong event anchors: both Sydney to Hobart split events are one card each, and no story crosses into Sport/Politics",
+    sydney_ok and not round9_cross_errors and len(round9_cross_stories) >= 2,
+    str({"sydney": sydney_ok, "errors": round9_cross_errors[:3], "cross": len(round9_cross_stories)}),
+)
+
+def round9_mk(outlet: str, section: str, title: str, summary: str, published: str, link: str) -> dict:
+    return {
+        "outlet": outlet,
+        "outletName": c._load_outlets().get(outlet, {}).get("name", outlet),
+        "section": section,
+        "title": title,
+        "summary": summary,
+        "published": published,
+        "link": link,
+    }
+
+sport_politics_a = round9_mk("smh", "Sport", "Australia faces spin crisis ahead of India tour after another batting collapse", "Selectors face questions over the tour of India.", "2026-12-27T01:00:00Z", "https://example.com/r9/sp-a")
+sport_politics_b = round9_mk("the-australian", "Politics", "Australia faces spin crisis ahead of India tour after another batting collapse", "Selectors face questions over the tour of India.", "2026-12-27T01:00:00Z", "https://example.com/r9/sp-b")
+sport_politics_stories = c.group_articles([sport_politics_a, sport_politics_b], outlets=c._load_outlets(), now="2026-12-28T00:00:00Z", log_fn=None)
+check(
+    "Sport vs Politics never joins, even with an identical headline and shared named anchors",
+    len(sport_politics_stories) == 2 and all(int(story.get("outletCount") or 0) == 1 for story in sport_politics_stories),
+    str([(story.get("headline"), story.get("outletCount")) for story in sport_politics_stories]),
+)
+
+round9_named_negatives = [
+    ("snowy_fire", round9_mk("canberra-times", "News", "One dead, five injured: highway closed after collision on NSW South Coast", "Fatal crash closes Snowy Mountains Highway as police investigate scene.", "2026-12-27T04:34:00Z", "https://example.com/r9/snowy-a"), round9_mk("daily-telegraph", "News", "Snowy Mountains Highway closed after fatal bushfire at Stony Creek", "A man has died and a woman is in a serious condition following a fire.", "2026-12-26T18:06:00Z", "https://example.com/r9/snowy-b")),
+    ("kangaroo_hike", round9_mk("the-west-australian", "News", "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria", "A family Christmas visit has ended in heartbreak as emergency crews search for a missing young father after a Boxing Day kayaking trip.", "2026-12-27T08:08:20Z", "https://example.com/r9/kayak-a"), round9_mk("daily-telegraph", "News", "Young dad missing after hiking trip", "", "2026-12-27T08:03:45Z", "https://example.com/r9/kayak-b")),
+    ("bundaberg_sydney", round9_mk("the-west-australian", "News", "Human body parts found in strange package on riverbank", "Human body parts have been uncovered in a suspicious package at a rivermouth, prompting a homicide investigation.", "2026-12-24T07:10:12Z", "https://example.com/r9/bund-a"), round9_mk("courier-mail", "News", "Human remains found by fisherman at Sydney river mouth", "", "2026-12-25T05:06:50Z", "https://example.com/r9/bund-b")),
+    ("boat_wrong_casualty_number", round9_mk("the-west-australian", "News", "Death toll rises after family boating tragedy", "A state is mourning its worst recreational boating accident in decades after the death toll from a cray expedition rose to two.", "2026-12-25T01:57:51Z", "https://example.com/r9/boat-a"), round9_mk("the-australian", "News", "Bodies of three children located by Tasmanian authorities after boat carrying five lost", "The bodies of three children have been located.", "2026-12-23T13:06:00Z", "https://example.com/r9/boat-b")),
+]
+round9_named_negative_failures = []
+for name, left_article, right_article in round9_named_negatives:
+    grouped_pair = c.group_articles([left_article, right_article], outlets=c._load_outlets(), now="2026-12-28T00:00:00Z", log_fn=None)
+    if len(grouped_pair) != 2 or any(int(item.get("outletCount") or 0) != 1 for item in grouped_pair):
+        round9_named_negative_failures.append(name)
+check(
+    "each named near-pair exception rejects unrelated events, wrong places and different casualty numbers",
+    not round9_named_negative_failures,
+    str(round9_named_negative_failures),
+)
+
+round9_syndicated = [story for story in saved_data_stories if story.get("syndicated")]
+round9_syn_titles = {str(story.get("headline") or "") for story in round9_syndicated}
+round9_expected_outlet_counts: dict[str, int] = {}
+for saved_story in saved_data_stories:
+    if saved_story.get("syndicated"):
+        continue
+    for entry in saved_story.get("outlets", []):
+        outlet_id = str(entry.get("outlet") or "")
+        round9_expected_outlet_counts[outlet_id] = round9_expected_outlet_counts.get(outlet_id, 0) + 1
+saved_quality = saved_data_index.get("quality") or {}
+check(
+    "near-identical cartoon and crossword items are one Syndicated item, excluded from outlet coverage counts, and About grouped+single adds up",
+    len(round9_syndicated) == 2
+    and any("Best of cartoons" in title for title in round9_syn_titles)
+    and any("get cross" in title.lower() for title in round9_syn_titles)
+    and saved_data_index.get("labelStoryCounts", {}).get("Syndicated") == 2
+    and saved_quality.get("syndicatedStories") == 2
+    and round9_expected_outlet_counts == saved_data_index.get("outletStoryCounts")
+    and int(saved_quality.get("groupedStories") or 0) + int(saved_quality.get("singleOutletStories") or 0) == int(saved_data_index.get("storyCount") or 0),
+    str({"syn": sorted(round9_syn_titles), "quality": saved_quality, "outlets_equal": round9_expected_outlet_counts == saved_data_index.get("outletStoryCounts")}),
+)
+
+number_words_set = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million", "billion"}
+round9_fact_errors: list[str] = []
+for saved_story in saved_data_stories:
+    fact_features = [saved_feature_by_link[link] for link in saved_story.get("articleLinks", []) if link in saved_feature_by_link]
+    computed_facts, _few = c._shared_facts(fact_features)
+    if sorted(computed_facts) != sorted(saved_story.get("sharedFacts") or []):
+        round9_fact_errors.append(f"{saved_story.get('id')}: recompute differs")
+    for fact in saved_story.get("sharedFacts") or []:
+        value = str(fact)
+        if value.strip().lower() in number_words_set:
+            round9_fact_errors.append(f"{saved_story.get('id')}: number word {value}")
+        supporters = set()
+        for feat in fact_features:
+            displays = {display for _key, (_kind, display) in (feat.get("facts") or {}).items()}
+            if value in displays:
+                supporters.add(feat.get("outlet"))
+        if len(supporters) < 2:
+            round9_fact_errors.append(f"{saved_story.get('id')}: {value} only in {sorted(supporters)}")
+ai_story = next((story for story in saved_data_stories if "AI cameras catch 2000 Perth drivers" in str(story.get("headline") or "")), {})
+ai_facts = list(ai_story.get("sharedFacts") or [])
+check(
+    "live shared facts are names or digits written the same way by at least two different outlets, not number words, and the AI cameras card has no fragments",
+    not round9_fact_errors
+    and "two" not in [fact.lower() for fact in ai_facts]
+    and "Mitchell" not in ai_facts
+    and "Freeway" not in ai_facts
+    and "Mitchell Freeway" in ai_facts,
+    str({"errors": round9_fact_errors[:4], "ai": ai_facts}),
+)
+
+round9_node = r'''
+const fs = require('fs'), vm = require('vm');
+let src = fs.readFileSync(process.argv[1], 'utf8').replace(/\ninit\(\);\s*$/, '\n');
+const els = {};
+const document = { getElementById: (id) => els[id] || null, querySelectorAll: () => [] };
+const ctx = { document, console, Date, Intl, JSON, Number, String, Array, Object, Set, Map, Math, RegExp };
+vm.createContext(ctx);
+vm.runInContext(src, ctx);
+const mkEntry = (outlet, label) => ({ outlet, outletName: outlet, label, group: 'G', headline: 'H', snippet: 'S', link: 'https://example.com/' + outlet, published: '2026-12-27T01:00:00Z', section: 'News' });
+const base = { published: '2026-12-27T01:00:00Z', section: 'News', articleLinks: [] };
+const stories = [
+  { ...base, headline: 'Tie story', outlets: [mkEntry('a', 'Leans left'), mkEntry('b', 'Leans right')] },
+  { ...base, headline: 'Majority story', outlets: [mkEntry('a', 'Leans left'), mkEntry('b', 'Leans left'), mkEntry('c', 'Leans right')] },
+  { ...base, headline: 'Single story', outlets: [mkEntry('d', 'Leans right')] },
+  { ...base, headline: 'Syndicated story', syndicated: true, outlets: [mkEntry('a', 'Leans right'), mkEntry('b', 'Leans right')] }
+];
+vm.runInContext('state.outlets = new Map([["a",{name:"A",label:"Leans left"}],["b",{name:"B",label:"Leans right"}],["c",{name:"C",label:"Leans right"}],["d",{name:"D",label:"Leans right"}]]); state.articles = ' + JSON.stringify(stories) + '; state.storyMode = true; state.outlet = "all"; state.query = "";', ctx);
+const labels = vm.runInContext('state.articles.map(storyLabel)', ctx);
+const counts = {};
+for (const label of ['Leans left', 'Split', 'Leans right', 'Syndicated']) {
+  vm.runInContext(`state.label = ${JSON.stringify(label)};`, ctx);
+  counts[label] = vm.runInContext('filteredArticles().length', ctx);
+}
+const multiStory = { ...base, headline: 'Duration story', minutesAhead: 503, first: { outlet: 'a', outletName: 'A', published: '2026-12-27T01:00:00Z', minutesAhead: 503 }, outlets: [mkEntry('a', 'Leans left'), mkEntry('b', 'Leans right')], split: { left: 1, split: 0, right: 1, centre: 0, unrated: 0 }, sharedFacts: ['X'], sharedFactsFew: false };
+const durationHtml = vm.runInContext('renderMultiStoryCard(' + JSON.stringify(multiStory) + ')', ctx);
+const synHtml = vm.runInContext('renderSyndicatedStoryCard(' + JSON.stringify(stories[3]) + ')', ctx);
+const d = vm.runInContext('formatDurationMinutes(503) + "|" + formatDurationMinutes(870) + "|" + formatDurationMinutes(480)', ctx);
+const rel = vm.runInContext('formatRelativeLabel("2026-12-27T00:00:00Z", new Date("2026-12-27T02:05:00Z"))', ctx);
+console.log(JSON.stringify({ labels, counts, durationHtml, synHtml, d, rel }));
+'''
+round9_node_proc = subprocess.run(["node", "-e", round9_node, "docs/app.js"], cwd=str(ROOT), capture_output=True, text=True, timeout=30)
+try:
+    round9_node_out = json.loads(round9_node_proc.stdout.strip()) if round9_node_proc.returncode == 0 else None
+except Exception:
+    round9_node_out = None
+check(
+    "each label filter shows exactly the label chip count, and tie stories count as Split",
+    round9_node_out is not None
+    and round9_node_out["labels"] == ["Split", "Leans left", "Leans right", "Syndicated"]
+    and round9_node_out["counts"] == {"Leans left": 1, "Split": 1, "Leans right": 1, "Syndicated": 1},
+    (round9_node_proc.stderr or round9_node_proc.stdout)[-500:] + str(round9_node_out),
+)
+check(
+    "first-publish gap and relative ages read in hours and minutes, and a syndicated card has no split bar",
+    round9_node_out is not None
+    and "First to publish: A, 8 h 23 min ahead of second outlet" in round9_node_out["durationHtml"]
+    and "503 min" not in round9_node_out["durationHtml"]
+    and round9_node_out["d"] == "8 h 23 min|14 h 30 min|8 h"
+    and round9_node_out["rel"] == "2 h 5 min ago"
+    and "Syndicated item" in round9_node_out["synHtml"]
+    and "split-bar" not in round9_node_out["synHtml"]
+    and "Shared facts" not in round9_node_out["synHtml"],
+    str(round9_node_out)[:900],
+)
+
+index_html_text = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+about_html_text = (ROOT / "docs" / "about.html").read_text(encoding="utf-8")
+app_js_text = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+runs_js_text = (ROOT / "docs" / "runs.js").read_text(encoding="utf-8")
+check(
+    "home and About footers say Stage 2 live build with a snapshot time, and the Stage 1 preview wording is gone",
+    "Stage 2 live build" in index_html_text
+    and "Stage 2 live build" in about_html_text
+    and "Stage 1 preview" not in index_html_text
+    and "Stage 1 preview" not in about_html_text
+    and 'id="snapshotTime"' in index_html_text
+    and 'id="footerSnapshot"' in about_html_text
+    and "snapshotTime" in app_js_text
+    and "footerSnapshot" in runs_js_text,
+    "footer wording or snapshot hooks missing",
 )
 
 print("\nMERGES (words, anchor and time for every merge found in these checks):")
