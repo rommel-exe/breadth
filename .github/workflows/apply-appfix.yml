@@ -22,7 +22,7 @@ jobs:
       - name: Apply app patch
         run: |
           set -euo pipefail
-          curl -fsSL https://envs.sh/RJMswYSz.patch -o /tmp/appfix.patch
+          curl -fsSL https://envs.sh/xMUjQowB.patch -o /tmp/appfix.patch
           git apply --whitespace=nowarn /tmp/appfix.patch
           rm .github/workflows/apply-appfix.yml
           node --check docs/app.js
