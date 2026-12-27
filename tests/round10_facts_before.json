@@ -1,0 +1,201 @@
+{
+  "updated": "2026-12-27T12:40:35Z",
+  "stories": 1025,
+  "genuine": 54,
+  "genuine_with_2plus": 5,
+  "junk_digits": [
+    "103",
+    "36",
+    "51",
+    "96"
+  ],
+  "weakest": [
+    {
+      "headline": "Alleged Xmas intruder rescued after chase",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "outletCount": 7,
+      "facts": []
+    },
+    {
+      "headline": "Australia faces spin crisis ahead of India tour after another batting collapse",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "outletCount": 3,
+      "facts": []
+    },
+    {
+      "headline": "Australia vs NZ third Test LIVE: Stumps called on day two after \u2019keeper Carey\u2019s late thrilling catch gives Australia hope at MCG",
+      "owners": [
+        "Seven West Media",
+        "News Corp",
+        "Nine"
+      ],
+      "outletCount": 5,
+      "facts": []
+    },
+    {
+      "headline": "Australian sport royalty Cleary and Fowler announce engagement",
+      "owners": [
+        "Nine",
+        "Seven West Media"
+      ],
+      "outletCount": 2,
+      "facts": []
+    },
+    {
+      "headline": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+      "owners": [
+        "Seven West Media",
+        "News Corp"
+      ],
+      "outletCount": 2,
+      "facts": []
+    },
+    {
+      "headline": "China threatens retaliation after Trump signs bill restricting chips",
+      "owners": [
+        "Nine",
+        "Seven West Media"
+      ],
+      "outletCount": 2,
+      "facts": []
+    },
+    {
+      "headline": "Crackdown targets alleged NDIS scammers",
+      "owners": [
+        "News Corp",
+        "Seven West Media",
+        "Nine"
+      ],
+      "outletCount": 5,
+      "facts": []
+    },
+    {
+      "headline": "Democrats ramp up pressure on DoJ to release additional Epstein documents",
+      "owners": [
+        "Guardian",
+        "Nine"
+      ],
+      "outletCount": 2,
+      "facts": []
+    },
+    {
+      "headline": "Elderly woman dies after man pulled from house fire in Logan",
+      "owners": [
+        "News Corp",
+        "Seven West Media",
+        "Nine"
+      ],
+      "outletCount": 8,
+      "facts": []
+    },
+    {
+      "headline": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+      "owners": [
+        "Seven West Media",
+        "News Corp"
+      ],
+      "outletCount": 2,
+      "facts": []
+    },
+    {
+      "headline": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+      "owners": [
+        "News Corp",
+        "Seven West Media",
+        "Guardian"
+      ],
+      "outletCount": 4,
+      "facts": []
+    },
+    {
+      "headline": "Harry Potter and the Philosopher\u2019s Stone HBO TV series remake captures the magic of wizarding world",
+      "owners": [
+        "Seven West Media",
+        "Guardian",
+        "Nine"
+      ],
+      "outletCount": 3,
+      "facts": []
+    },
+    {
+      "headline": "Human body parts found in strange package on riverbank",
+      "owners": [
+        "Seven West Media",
+        "News Corp"
+      ],
+      "outletCount": 2,
+      "facts": []
+    },
+    {
+      "headline": "Israel says top Hezbollah military commander killed in air strike",
+      "owners": [
+        "News Corp",
+        "Guardian"
+      ],
+      "outletCount": 2,
+      "facts": []
+    },
+    {
+      "headline": "Jake Paul\u2019s boxing career at a crossroads after brutal knockout by C\u00e9dric Doumb\u00e9",
+      "owners": [
+        "Guardian",
+        "News Corp",
+        "Seven West Media"
+      ],
+      "outletCount": 3,
+      "facts": []
+    },
+    {
+      "headline": "Man charged over $500,000 Christmas Eve house fire in Perth\u2019s south",
+      "owners": [
+        "Seven West Media",
+        "Nine"
+      ],
+      "outletCount": 3,
+      "facts": []
+    },
+    {
+      "headline": "Man fighting for life following suspected stolen vehicle crash in Perth\u2019s eastern suburbs",
+      "owners": [
+        "Seven West Media",
+        "News Corp"
+      ],
+      "outletCount": 3,
+      "facts": []
+    },
+    {
+      "headline": "Middle East energy giant returns with $615 million deal for piece of Browse gas project",
+      "owners": [
+        "Seven West Media",
+        "Nine",
+        "News Corp"
+      ],
+      "outletCount": 3,
+      "facts": []
+    },
+    {
+      "headline": "Police hunt rider after tunnel escape",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "outletCount": 7,
+      "facts": []
+    },
+    {
+      "headline": "Pope Leo appeals for unity in \u2018complicated\u2019 world on Christmas Eve",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "outletCount": 2,
+      "facts": []
+    }
+  ]
+}

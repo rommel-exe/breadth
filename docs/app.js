@@ -639,6 +639,34 @@ function renderMultiStoryCard(story) {
     `;
 }
 
+function renderSameOwnerCopyCard(story) {
+  const outlets = Array.isArray(story.outlets) ? story.outlets.filter((entry) => entry && typeof entry === "object") : [];
+  const primary = outlets[0] || {};
+  const href = safeHttpsUrl(primary.link);
+  const headlineHtml = escapeHtml(story.headline || primary.headline || "");
+  const headlineMarkup = href
+    ? externalLink(href, headlineHtml)
+    : `<span class="plain-title">${headlineHtml}</span>`;
+  const absoluteTime = formatTime(story.published || primary.published);
+  const relativeTime = formatRelativeLabel(story.published || primary.published);
+  const section = String(story.section || primary.section || "").trim() || "Section not stated";
+  const owner = String(story.copyOwner || (Array.isArray(story.ownerGroups) ? story.ownerGroups[0] : "") || "One owner").trim();
+  const outletCount = Number(story.outletCount) || outlets.length;
+  const snippet = String(primary.snippet || "").trim();
+  return `
+      <article class="article story-card same-owner-copy-card" aria-label="${escapeHtml(`Same owner copy: ${story.headline || ""}`)}">
+        <div class="article-top story-top">
+          <span class="story-count">Same owner copy</span>
+          <span class="section">${escapeHtml(section)}</span>
+          <span class="time"><time datetime="${escapeHtml(story.published || primary.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
+        </div>
+        <h2 dir="auto">${headlineMarkup}</h2>
+        <p class="story-first">Same owner copy from ${escapeHtml(owner)}, on ${outletCount} outlets. Not counted as multi-outlet coverage.</p>
+        ${snippet ? `<p dir="auto">${escapeHtml(snippet)}</p>` : ""}
+      </article>
+    `;
+}
+
 function renderSyndicatedStoryCard(story) {
   const outlets = Array.isArray(story.outlets) ? story.outlets.filter((entry) => entry && typeof entry === "object") : [];
   const primary = outlets[0] || {};
@@ -669,6 +697,7 @@ function renderSyndicatedStoryCard(story) {
 
 function renderStoryCard(story, index) {
   if (story && story.syndicated) return renderSyndicatedStoryCard(story);
+  if (story && story.sameOwnerCopy) return renderSameOwnerCopyCard(story);
   const outlets = Array.isArray(story.outlets) ? story.outlets.filter((entry) => entry && typeof entry === "object") : [];
   if (outlets.length <= 1) {
     const article = storyOutletArticle(story, outlets[0] || {});

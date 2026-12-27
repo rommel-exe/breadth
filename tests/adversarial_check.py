@@ -866,7 +866,16 @@ def main() -> int:
     else:
         newest_first_ok = [a["published"] for a in articles] == sorted((a["published"] for a in articles), reverse=True)
     check("articles sorted newest first", newest_first_ok)
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=14, minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Check staleness at the saved snapshot time, not at test-run time, so a
+    # saved snapshot does not turn stale while tests are being written.
+    updated_text = str(saved_layout_index.get("updated") or "")
+    try:
+        reference = datetime.fromisoformat(updated_text.replace("Z", "+00:00"))
+        if reference.tzinfo is None:
+            reference = reference.replace(tzinfo=timezone.utc)
+    except ValueError:
+        reference = datetime.now(timezone.utc)
+    cutoff = (reference - timedelta(days=14, minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
     check("no stale articles", all((a["published"] or cutoff) >= cutoff for a in articles))
     check("outlet counts match articles", data.get("outletCounts") == {o: sum(1 for a in articles if a["outlet"] == o) for o in outlet_ids})
 

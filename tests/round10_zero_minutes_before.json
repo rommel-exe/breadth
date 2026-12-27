@@ -1,0 +1,124 @@
+[
+  {
+    "headline": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
+    "owners": [
+      "News Corp",
+      "Seven West Media",
+      "Nine"
+    ],
+    "outlets": 9,
+    "old": 0,
+    "gap": 18,
+    "first": "Herald Sun",
+    "sameOwnerCopy": false
+  },
+  {
+    "headline": "Elderly woman dies after man pulled from house fire in Logan",
+    "owners": [
+      "News Corp",
+      "Seven West Media",
+      "Nine"
+    ],
+    "outlets": 8,
+    "old": 0,
+    "gap": 46,
+    "first": "Herald Sun",
+    "sameOwnerCopy": false
+  },
+  {
+    "headline": "Loved the first Harry Potter film? The new show does it better",
+    "owners": [
+      "Nine",
+      "News Corp"
+    ],
+    "outlets": 3,
+    "old": 0,
+    "gap": 126,
+    "first": "The Sydney Morning Herald",
+    "sameOwnerCopy": false
+  },
+  {
+    "headline": "Nacim Dilmi out to secure black type win with Probability Theory at Gosford",
+    "owners": [
+      "News Corp"
+    ],
+    "outlets": 3,
+    "old": 0,
+    "gap": 669,
+    "first": "The Daily Telegraph",
+    "sameOwnerCopy": true
+  },
+  {
+    "headline": "Seasickness and sleep deprivation won\u2019t deter Sydney to Hobart odd couple",
+    "owners": [
+      "Nine",
+      "News Corp",
+      "Guardian",
+      "Seven West Media"
+    ],
+    "outlets": 6,
+    "old": 0,
+    "gap": 2075,
+    "first": "The Sydney Morning Herald",
+    "sameOwnerCopy": false
+  },
+  {
+    "headline": "Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead",
+    "owners": [
+      "News Corp",
+      "Nine"
+    ],
+    "outlets": 5,
+    "old": 0,
+    "gap": 525,
+    "first": "The Advertiser",
+    "sameOwnerCopy": false
+  },
+  {
+    "headline": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+    "owners": [
+      "Nine",
+      "Seven West Media"
+    ],
+    "outlets": 3,
+    "old": 0,
+    "gap": 398,
+    "first": "The Sydney Morning Herald",
+    "sameOwnerCopy": false
+  },
+  {
+    "headline": "Alleged Xmas intruder rescued after chase",
+    "owners": [
+      "News Corp",
+      "Seven West Media"
+    ],
+    "outlets": 7,
+    "old": 0,
+    "gap": 497,
+    "first": "Herald Sun",
+    "sameOwnerCopy": false
+  },
+  {
+    "headline": "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal",
+    "owners": [
+      "News Corp",
+      "Seven West Media"
+    ],
+    "outlets": 3,
+    "old": 0,
+    "gap": 499,
+    "first": "Herald Sun",
+    "sameOwnerCopy": false
+  },
+  {
+    "headline": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
+    "owners": [
+      "News Corp"
+    ],
+    "outlets": 5,
+    "old": 0,
+    "gap": 2698,
+    "first": "The Daily Telegraph",
+    "sameOwnerCopy": true
+  }
+]

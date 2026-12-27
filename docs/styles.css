@@ -265,6 +265,13 @@ h1 {
   white-space: nowrap;
 }
 
+.chip-note {
+  margin: 10px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

@@ -799,7 +799,14 @@ def _fact_number_is_contextual_year(snippet: str, start: int, end: int, value: s
     return bool(re.search(r"\b(?:in|during|since|by|from|until|before|after|year|season|cup|games|election|budget|century|census)\b", context))
 
 
-_FACT_NAME_CONNECTORS = frozenset({"of", "the", "in", "de", "van", "von", "del", "la", "le", "and"})
+_FACT_NAME_CONNECTORS = frozenset({"of", "the", "in", "de", "van", "von", "del", "la", "le", "and", "to", "for", "vs", "v", "&"})
+_FACT_PHRASE_PREV = frozenset({
+    "of", "to", "in", "on", "at", "for", "from", "with", "and", "or", "is", "are", "was", "were",
+    "has", "have", "had", "will", "would", "after", "before", "as", "by", "that", "this", "its",
+    "than", "about", "into", "over", "under", "up", "out", "off", "not", "no", "but", "if", "when",
+    "while", "who", "which", "what", "where", "why", "how", "their", "his", "her", "they", "we", "you",
+    "it", "he", "she", "an", "the", "a",
+})
 _FACT_NAME_HYPHEN_SUFFIXES = frozenset({"like", "backed", "based", "owned", "led", "related", "style"})
 _FACT_NAME_ADJECTIVES = frozenset({
     "american", "aussie", "australian", "british", "canadian", "chinese", "english", "french",
@@ -851,14 +858,12 @@ def _fact_name_phrases(snippet: str) -> dict[str, str]:
             run = []
             return
         if len(cleaned) == 1:
+            # A fact name must be a full name or full place name. One word such
+            # as "Hobart" is not a full name; only known acronyms pass.
             raw = cleaned[0]
-            low = raw.lower().replace("’", "'")
-            folded = _fold_word(low)
-            if len(low) < 2 or low in _GENERIC_FOLDED or folded in _GENERIC_FOLDED or low in STORY_NAME_NOISE or low in _FACT_NAME_ADJECTIVES:
-                run = []
-                return
+            folded = _fold_word(raw.lower().replace("’", "'"))
             is_acronym = raw.isupper() and raw.isalpha() and 2 <= len(raw) <= 5
-            if is_acronym and folded not in ACRONYM_ENTITY_NAMES:
+            if not is_acronym or folded not in ACRONYM_ENTITY_NAMES:
                 run = []
                 return
         else:
@@ -893,10 +898,85 @@ def _fact_name_phrases(snippet: str) -> dict[str, str]:
     return phrases
 
 
-def _snippet_facts(snippet: str) -> dict[str, tuple[str, str]]:
-    """Return fact key -> (kind, display): digits and whole name phrases only."""
+def _fact_number_phrase(text: str, match: re.Match, raw: str, word_number: bool = False) -> str | None:
+    """Return the number plus the words or unit around it; never a bare digit."""
+    stoplist = _fact_stoplist()
+    blocked = stoplist | _GENERIC_FOLDED | _FACT_PHRASE_PREV
+    after = text[match.end():]
+    if re.match(r"[A-Za-z0-9]", after) and not re.match(r"(?:km/h\b|km\b|kg\b|%|m\b)", after, re.I):
+        return None
+    unit = re.match(r"\s*(-[A-Za-z]+(?:-[A-Za-z]+)*|%|per\s+cent\b|km/h\b|[A-Za-z][A-Za-z0-9./-]*)", after, re.I)
+    phrase = None
+    if unit:
+        word = unit.group(1).strip()
+        low = word.lower().lstrip("-")
+        if len(low) >= 2 and low not in blocked and low not in NUMBER_WORD_VALUES:
+            phrase = raw + word if word.startswith("-") else raw + " " + word
+            classifier = re.search(r"([A-Za-z]+)\s+$", text[:match.start()])
+            if classifier and classifier.group(1).lower() in {"category", "level", "stage", "grade", "class", "tier", "phase", "round"}:
+                phrase = classifier.group(1) + " " + phrase
+            rest = after[unit.end():]
+            if word_number:
+                extra = re.match(r"\s+([A-Za-z][A-Za-z-]*)", rest)
+                if extra:
+                    extra_low = extra.group(1).lower()
+                    if len(extra_low) >= 3 and extra_low not in blocked and extra_low not in NUMBER_WORD_VALUES:
+                        phrase += " " + extra.group(1)
+                    elif low.endswith("ly"):
+                        phrase = None
+                elif low.endswith("ly"):
+                    phrase = None
+            elif re.match(r"-(?:year|month|week|day)-old$", word, re.I):
+                noun = re.match(r"\s+([A-Za-z][A-Za-z-]*)", rest)
+                if noun and len(noun.group(1)) >= 3 and noun.group(1).lower() not in blocked:
+                    phrase += " " + noun.group(1)
+                else:
+                    phrase = None
+    if not phrase:
+        before = text[:match.start()]
+        prev = re.search(r"([A-Za-z][A-Za-z-]*)\s+$", before)
+        if prev:
+            low = prev.group(1).lower()
+            if len(low) >= 3 and low not in blocked:
+                phrase = prev.group(1) + " " + raw
+    if not phrase:
+        return None
+    phrase = phrase.strip(" ,.;:")
+    if not re.search(r"[A-Za-z%]", phrase) or phrase == raw:
+        return None
+    return phrase
+
+
+def _fact_key_phrases(text: str) -> dict[str, tuple[str, str]]:
+    """Whole 2-3 word phrases from headline or snippet, never bare words or numbers."""
+    stoplist = _fact_stoplist()
+    blocked = stoplist | _GENERIC_FOLDED | _FACT_PHRASE_PREV
     facts: dict[str, tuple[str, str]] = {}
-    text = str(snippet or "")
+    for clause in re.split(r"[.!?,;:()\"“”‘’|–—]", str(text or "")):
+        words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", clause)
+        for size in (3, 2):
+            for start in range(len(words) - size + 1):
+                group = words[start:start + size]
+                if any(re.search(r"\d", w) for w in group):
+                    continue
+                lows = [w.lower().strip("'’-") for w in group]
+                if any(len(w) < 3 or w in blocked or w in NUMBER_WORD_VALUES for w in lows):
+                    continue
+                if any(w.endswith("'s") for w in lows):
+                    continue
+                phrase = " ".join(group)
+                if re.fullmatch(r"[\d\W]+", phrase):
+                    continue
+                if not re.search(r"[A-Za-z]{3}", phrase):
+                    continue
+                facts.setdefault("phrase:" + phrase.lower(), ("phrase", phrase))
+    return facts
+
+
+def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
+    """Return fact key -> (kind, display): full names, contextual number phrases and key phrases."""
+    facts: dict[str, tuple[str, str]] = {}
+    text = str(text or "")
     for match in _NUM_DIGITS_RE.finditer(text):
         raw = match.group(0)
         value = _normal_number(raw)
@@ -906,12 +986,20 @@ def _snippet_facts(snippet: str) -> dict[str, tuple[str, str]]:
             continue
         if _fact_number_is_contextual_year(text, match.start(), match.end(), value):
             continue
-        after = text[match.end():match.end() + 28].lower()
-        if re.match(r"\s*(?:-|\s)?(?:yo|year|years|month|months|week|weeks|day|days|kg|km|cm|%|per\s+cent)", after):
+        phrase = _fact_number_phrase(text, match, raw)
+        if phrase:
+            facts.setdefault("num:" + phrase.lower(), ("number", phrase))
+    for match in _NUM_WORD_RE.finditer(text):
+        raw = match.group(0)
+        if raw.lower() == "one":
             continue
-        facts.setdefault("num:" + raw, ("number", raw))
+        phrase = _fact_number_phrase(text, match, raw, word_number=True)
+        if phrase:
+            facts.setdefault("word:" + phrase.lower(), ("number", phrase))
     for _low_key, surface in _fact_name_phrases(text).items():
         facts.setdefault("name:" + surface, ("name", surface))
+    for key, value in _fact_key_phrases(text).items():
+        facts.setdefault(key, value)
     return facts
 
 
@@ -1124,7 +1212,7 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "snippet_split_names": snippet_split_names,
         "snippet_split_numbers": set(_extract_numbers(snippet, include_words=True)),
         "anchor_numbers": anchor_numbers,
-        "facts": _snippet_facts(snippet),
+        "facts": _snippet_facts(f"{title}. {snippet}"),
         "place_names": place_names,
         "people_terms": people_terms,
         "event_types": event_types,
@@ -1685,8 +1773,12 @@ def _story_headline(features: list[dict]) -> str:
     )
 
 
-def _shared_facts(features: list[dict]) -> tuple[list[str], bool]:
-    """Facts written the same way in snippets from at least two outlets."""
+def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], bool]:
+    """Facts written the same way in text from at least two outlets.
+
+    The story headline is on the card for every outlet, so its full names and
+    contextual number phrases count as shared by all outlets.
+    """
     if not features:
         return [], True
     stoplist = _fact_stoplist()
@@ -1720,20 +1812,73 @@ def _shared_facts(features: list[dict]) -> tuple[list[str], bool]:
             return True
         return False
 
+    def blocked_phrase(display: str) -> bool:
+        words = [w.lower().replace("’", "'") for w in re.findall(r"[A-Za-z][A-Za-z'’\-]*", display)]
+        if len(words) < 2:
+            return True
+        if any(w in stoplist or w in _GENERIC_FOLDED or w in _FACT_PHRASE_PREV for w in words):
+            return True
+        if words[0] in starter_keys or _fold_word(words[0]) in starter_keys:
+            return True
+        return False
+
+    def add_fact(key: str, kind: str, display: str, outlet_id: str) -> None:
+        nonlocal order
+        if kind == "name" and blocked_name(display):
+            return
+        if kind == "phrase" and blocked_phrase(display):
+            return
+        if not re.search(r"[A-Za-z%]", display):
+            return
+        if display.strip().isdigit():
+            return
+        if key not in first_order:
+            first_order[key] = order
+            order += 1
+            fact_kind[key] = kind
+            fact_display[key] = display
+        fact_outlets.setdefault(key, set()).add(outlet_id)
+        fact_snippets[key] = fact_snippets.get(key, 0) + 1
+
     for feat in features:
+        outlet_id = str(feat.get("outlet") or "")
         for key, (kind, display) in (feat.get("facts") or {}).items():
-            if kind == "name" and blocked_name(display):
-                continue
-            if key not in first_order:
-                first_order[key] = order
-                order += 1
-                fact_kind[key] = kind
-                fact_display[key] = display
-            fact_outlets.setdefault(key, set()).add(str(feat.get("outlet") or ""))
-            fact_snippets[key] = fact_snippets.get(key, 0) + 1
+            add_fact(key, kind, display, outlet_id)
+    if headline:
+        headline_facts = _snippet_facts(headline)
+        for key, (kind, display) in headline_facts.items():
+            for feat in features:
+                add_fact(key, kind, display, str(feat.get("outlet") or ""))
     chosen = [key for key, outlets in fact_outlets.items() if len(outlets) >= 2]
-    chosen.sort(key=lambda key: (-len(fact_outlets[key]), -fact_snippets[key], 0 if fact_kind[key] == "number" else 1, first_order[key]))
-    values = [fact_display[key] for key in chosen]
+    primary = [key for key in chosen if fact_kind[key] in ("name", "number")]
+    phrases = [key for key in chosen if fact_kind[key] == "phrase"]
+    primary.sort(key=lambda key: (-len(fact_outlets[key]), -fact_snippets[key], 0 if fact_kind[key] == "name" else 1, -len(fact_display[key]), first_order[key]))
+    phrases.sort(key=lambda key: (-len(fact_outlets[key]), -len(fact_display[key]), first_order[key]))
+    values: list[str] = []
+    seen: set[str] = set()
+
+    def add_value(key: str) -> None:
+        display = fact_display[key]
+        low = display.lower()
+        if low in seen or len(values) >= 6:
+            return
+        tokens = set(low.split())
+        for existing in values:
+            existing_tokens = set(existing.lower().split())
+            if tokens <= existing_tokens or existing_tokens <= tokens:
+                return
+        seen.add(low)
+        values.append(display)
+
+    if primary:
+        for key in primary:
+            add_value(key)
+    # Phrase facts fill cards that have fewer than two whole-name/number facts.
+    if len(values) < SHARED_FACTS_MIN:
+        for key in phrases:
+            add_value(key)
+            if len(values) >= SHARED_FACTS_MIN:
+                break
     return values, len(values) < SHARED_FACTS_MIN
 
 
@@ -1777,24 +1922,40 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         })
     first = outlet_features[0]
     second = outlet_features[1] if len(outlet_features) > 1 else None
-    minutes_ahead = 0
-    if second is not None and first["dt"] is not None and second["dt"] is not None:
-        minutes_ahead = max(0, int(round(abs((second["dt"] - first["dt"]).total_seconds()) / 60.0)))
     groups = []
+    group_by_outlet: dict[str, str] = {}
     for entry in outlet_entries:
+        group_by_outlet[entry["outlet"]] = entry["group"]
         if entry["group"] not in groups:
             groups.append(entry["group"])
-    split = {"left": 0, "split": 0, "right": 0, "centre": 0, "unrated": 0}
-    for entry in outlet_entries:
-        split[_label_bucket(entry["label"])] += 1
-    shared_facts, facts_few = _shared_facts(ordered)
-    links = sorted({feat["link"] for feat in features})
-    story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
     all_utility = all(feat.get("utility_kind") for feat in features)
     syndicated = bool(all_utility and len(outlet_entries) >= 2)
+    same_owner_copy = bool(not syndicated and len(outlet_entries) >= 2 and len(groups) == 1)
+    # Compare the first outlet with the first later outlet publication. Equal
+    # timestamps (for example SMH and The Age copies) must not hide a real gap.
+    minutes_ahead = 0
+    later_outlet = None
+    if first["dt"] is not None:
+        for feat in outlet_features[1:]:
+            if feat["dt"] is not None and feat["dt"] > first["dt"]:
+                later_outlet = feat
+                break
+    if later_outlet is not None and first["dt"] is not None:
+        minutes_ahead = max(0, int(round((later_outlet["dt"] - first["dt"]).total_seconds() / 60.0)))
+    split = {"left": 0, "split": 0, "right": 0, "centre": 0, "unrated": 0}
+    if not same_owner_copy:
+        for entry in outlet_entries:
+            split[_label_bucket(entry["label"])] += 1
+    headline = _story_headline(outlet_features)
+    if same_owner_copy or syndicated:
+        shared_facts, facts_few = [], True
+    else:
+        shared_facts, facts_few = _shared_facts(ordered, headline)
+    links = sorted({feat["link"] for feat in features})
+    story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
     story = {
         "id": story_id,
-        "headline": _story_headline(outlet_features),
+        "headline": headline,
         "published": max((feat["published"] for feat in ordered), default=""),
         "section": first["section"],
         "outlets": outlet_entries,
@@ -1817,6 +1978,11 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
     if syndicated:
         story["syndicated"] = True
         story["syndicatedKind"] = str(ordered[0].get("utility_kind") or "non-news item")
+    elif same_owner_copy:
+        story["sameOwnerCopy"] = True
+        story["copyOwner"] = groups[0]
+        title_norms = {" ".join(_word_tokens(entry.get("headline") or "")) for entry in outlet_entries}
+        story["copyReason"] = "identical headline" if len(title_norms) == 1 else "near-identical text"
     return story
 
 
@@ -5110,8 +5276,18 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
             datetime.now(timezone.utc), None,
         )
     syndicated_stories = sum(1 for story in stories if story.get("syndicated"))
-    grouped_stories = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
-    single_outlet_stories = sum(1 for story in stories if int(story.get("outletCount") or 0) == 1)
+    same_owner_copy_stories = sum(1 for story in stories if story.get("sameOwnerCopy") and not story.get("syndicated"))
+    single_outlet_stories = sum(
+        1 for story in stories
+        if int(story.get("outletCount") or 0) == 1 and not story.get("syndicated") and not story.get("sameOwnerCopy")
+    )
+    genuine_multi_outlet_stories = sum(
+        1 for story in stories
+        if int(story.get("outletCount") or 0) >= 2
+        and not story.get("syndicated")
+        and not story.get("sameOwnerCopy")
+        and int(story.get("ownerGroupCount") or 0) >= 2
+    )
     return {
         "oldestPublished": oldest_published,
         "defaultSectionCount": default_count,
@@ -5122,10 +5298,58 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "titleDuplicateGroups": title_duplicate_groups,
         "titleDuplicateStories": title_duplicate_stories,
         "storyCount": len(stories),
-        "groupedStories": grouped_stories,
+        # Honest split: these four add up to storyCount.
         "singleOutletStories": single_outlet_stories,
+        "genuineMultiOutletStories": genuine_multi_outlet_stories,
+        "sameOwnerCopyStories": same_owner_copy_stories,
         "syndicatedStories": syndicated_stories,
+        # Kept as an alias for older readers; it means genuine multi-owner now.
+        "groupedStories": genuine_multi_outlet_stories,
     }
+
+
+def minutes_ahead_problem(story: dict) -> str | None:
+    """Return an error when minutesAhead is 0 but another owner is over a minute later."""
+    if not isinstance(story, dict):
+        return None
+    if story.get("syndicated") or story.get("sameOwnerCopy") or int(story.get("outletCount") or 0) < 2:
+        return None
+    outlets = [entry for entry in (story.get("outlets") or []) if isinstance(entry, dict)]
+    if len(outlets) < 2:
+        return None
+
+    def entry_dt(entry: dict) -> datetime | None:
+        published = entry.get("published")
+        if not published:
+            articles = entry.get("articles") or []
+            if articles and isinstance(articles[0], dict):
+                published = articles[0].get("published")
+        return parse_iso(str(published or ""))
+
+    timed = [(entry, entry_dt(entry)) for entry in outlets]
+    timed = [(entry, dt) for entry, dt in timed if dt is not None]
+    if len(timed) < 2:
+        return None
+    first_entry, first_dt = min(timed, key=lambda pair: pair[1])
+    later = [(entry, dt) for entry, dt in timed if dt > first_dt]
+    if not later:
+        return None
+    other_entry, other_dt = min(later, key=lambda pair: pair[1])
+    gap_seconds = (other_dt - first_dt).total_seconds()
+    if gap_seconds <= 60:
+        return None
+    try:
+        actual = int(story.get("minutesAhead") if story.get("minutesAhead") is not None else (story.get("first") or {}).get("minutesAhead") or 0)
+    except (TypeError, ValueError):
+        actual = 0
+    if actual == 0:
+        expected = max(1, int(round(gap_seconds / 60.0)))
+        return (
+            f"story {story.get('id') or story.get('headline')} has minutesAhead 0 but "
+            f"outlet {other_entry.get('outletName') or other_entry.get('outlet')} from another owner "
+            f"first published {expected} minutes later"
+        )
+    return None
 
 
 def validate_shard_layout(index_data: dict, index_path: Path | None = None) -> list[str]:
@@ -5233,6 +5457,9 @@ def validate_shard_layout(index_data: dict, index_path: Path | None = None) -> l
                     errors.append(f"story {story_id or story_index} has no headline")
                 if not isinstance(story.get("sharedFacts"), list):
                     errors.append(f"story {story_id or story_index} has no sharedFacts list")
+                time_problem = minutes_ahead_problem(story)
+                if time_problem:
+                    errors.append(time_problem)
                 story_outlets = story.get("outlets")
                 if not isinstance(story_outlets, list) or not story_outlets:
                     errors.append(f"story {story_id or story_index} has no outlets list")
@@ -5502,6 +5729,10 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
         f"Grouping: {len(stories)} stories from {len(articles)} articles "
         f"({grouped_count} grouped, {single_count} single outlet)"
     )
+    time_errors = [problem for story in stories if (problem := minutes_ahead_problem(story))]
+    if time_errors:
+        report_validation_failures(time_errors)
+        return False
     try:
         shard_entries, shard_files = _build_shard_files_grouped(articles, stories)
     except ValueError as exc:

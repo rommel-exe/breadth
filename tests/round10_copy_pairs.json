@@ -1,0 +1,2382 @@
+{
+  "snapshot": "2026-12-27T12:40:35Z",
+  "description": "Real article pairs from the live snapshot. same_owner_copy pairs must mark a story as Same owner copy (owner once); genuine_multi_owner pairs must stay grouped multi-outlet.",
+  "pairs": [
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_b847b9fdea57",
+      "story_headline": "AI cameras catch 2000 Perth drivers in two weeks",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "AI cameras catch 2000 Perth drivers in two weeks",
+        "summary": "In just two weeks, AI traffic cameras on the Mitchell Freeway have caught more than 2000 drivers. There's debate over where they should go next.",
+        "snippet": "In just two weeks, AI traffic cameras on the Mitchell Freeway have caught more than 2000 drivers. There's debate over where they should go next.",
+        "link": "https://www.smh.com.au/national/ai-cameras-catch-2000-perth-drivers-in-two-weeks-20261227-p61oxs.html",
+        "published": "2026-12-27T10:24:37Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "AI cameras catch 2000 Perth drivers in two weeks",
+        "summary": "In just two weeks, AI traffic cameras on the Mitchell Freeway have caught more than 2000 drivers. There's debate over where they should go next.",
+        "snippet": "In just two weeks, AI traffic cameras on the Mitchell Freeway have caught more than 2000 drivers. There's debate over where they should go next.",
+        "link": "https://www.theage.com.au/national/ai-cameras-catch-2000-perth-drivers-in-two-weeks-20261227-p61oxs.html",
+        "published": "2026-12-27T10:24:37Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_4492f8d1a0d0",
+      "story_headline": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.couriermail.com.au/sport/football/disbelief-over-totally-insane-blunder-as-aussie-triggers-meltdown/news-story/a3004b4b7e1eef6f02cda534de87bcae",
+        "published": "2026-12-27T01:51:34Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/sport/football/disbelief-over-totally-insane-blunder-as-aussie-triggers-meltdown/news-story/a3004b4b7e1eef6f02cda534de87bcae",
+        "published": "2026-12-27T02:12:49Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_4492f8d1a0d0",
+      "story_headline": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+      "a": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/sport/football/disbelief-over-totally-insane-blunder-as-aussie-triggers-meltdown/news-story/a3004b4b7e1eef6f02cda534de87bcae",
+        "published": "2026-12-27T02:12:49Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/sport/football/disbelief-over-totally-insane-blunder-as-aussie-triggers-meltdown/news-story/a3004b4b7e1eef6f02cda534de87bcae",
+        "published": "2026-12-27T07:48:40Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_4492f8d1a0d0",
+      "story_headline": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+      "a": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/sport/football/disbelief-over-totally-insane-blunder-as-aussie-triggers-meltdown/news-story/a3004b4b7e1eef6f02cda534de87bcae",
+        "published": "2026-12-27T07:48:40Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Disbelief over totally insane blunder as Aussie triggers meltdown",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.heraldsun.com.au/sport/football/disbelief-over-totally-insane-blunder-as-aussie-triggers-meltdown/news-story/a3004b4b7e1eef6f02cda534de87bcae",
+        "published": "2026-12-27T09:27:52Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_675734674cd1",
+      "story_headline": "How this school held on to its selective program (and senior enrolments are soaring)",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "How this school held on to its selective program (and senior enrolments are soaring)",
+        "summary": "Search our interactive to see if your school also has a surge in year 11 enrolments.",
+        "snippet": "Search our interactive to see if your school also has a surge in year 11 enrolments.",
+        "link": "https://www.smh.com.au/national/victoria/how-this-school-held-on-to-its-selective-program-and-senior-enrolments-are-soaring-20261227-p61jx3.html",
+        "published": "2026-12-27T08:56:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "How this school held on to its selective program (and senior enrolments are soaring)",
+        "summary": "Search our interactive to see if your school also has a surge in year 11 enrolments.",
+        "snippet": "Search our interactive to see if your school also has a surge in year 11 enrolments.",
+        "link": "https://www.theage.com.au/national/victoria/how-this-school-held-on-to-its-selective-program-and-senior-enrolments-are-soaring-20261227-p61jx3.html",
+        "published": "2026-12-27T08:56:00Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_73107dd4b452",
+      "story_headline": "Black Caps on top after day two at MCG",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Black Caps on top after day two at MCG",
+        "summary": "Pat Cummins reached a half-century but New Zealand remain in control against Australia in the Boxing Day Test.",
+        "snippet": "Pat Cummins reached a half-century but New Zealand remain in control against Australia in the Boxing Day Test.",
+        "link": "https://www.smh.com.au/national/black-caps-on-top-after-day-two-at-mcg-20261227-p61oxo.html",
+        "published": "2026-12-27T08:53:54Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "Black Caps on top after day two at MCG",
+        "summary": "Pat Cummins reached a half-century but New Zealand remain in control against Australia in the Boxing Day Test.",
+        "snippet": "Pat Cummins reached a half-century but New Zealand remain in control against Australia in the Boxing Day Test.",
+        "link": "https://www.theage.com.au/national/black-caps-on-top-after-day-two-at-mcg-20261227-p61oxo.html",
+        "published": "2026-12-27T08:53:54Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_0d7fb52be5a2",
+      "story_headline": "Unpredictable conditions in 'brutal' Sydney-Hobart",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Unpredictable conditions in 'brutal' Sydney-Hobart",
+        "summary": "The annual yacht race has delivered some difficult conditions for sailors, as wild weather continues down to Hobart.",
+        "snippet": "The annual yacht race has delivered some difficult conditions for sailors, as wild weather continues down to Hobart.",
+        "link": "https://www.smh.com.au/sport/unpredictable-conditions-in-brutal-sydney-hobart-20261227-p61oxp.html",
+        "published": "2026-12-27T08:53:50Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "Unpredictable conditions in 'brutal' Sydney-Hobart",
+        "summary": "The annual yacht race has delivered some difficult conditions for sailors, as wild weather continues down to Hobart.",
+        "snippet": "The annual yacht race has delivered some difficult conditions for sailors, as wild weather continues down to Hobart.",
+        "link": "https://www.theage.com.au/sport/unpredictable-conditions-in-brutal-sydney-hobart-20261227-p61oxp.html",
+        "published": "2026-12-27T08:53:50Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "near-identical text",
+      "owner": "News Corp",
+      "story_id": "s_554e30cc6d07",
+      "story_headline": "Six people taken to hospital after Carrara two-vehicle crash",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Six people taken to hospital after Carrara two-vehicle crash",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.couriermail.com.au/news/gold-coast/six-people-taken-to-hospital-after-carrara-twovehicle-crash/news-story/1fac00bf6cd2e99480facd41522a48e3",
+        "published": "2026-12-27T03:09:54Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Six taken to hospital after Carrara crash",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.themercury.com.au/news/gold-coast/six-people-taken-to-hospital-after-carrara-twovehicle-crash/news-story/1fac00bf6cd2e99480facd41522a48e3",
+        "published": "2026-12-27T05:53:46Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "near-identical text",
+      "owner": "News Corp",
+      "story_id": "s_554e30cc6d07",
+      "story_headline": "Six people taken to hospital after Carrara two-vehicle crash",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Six taken to hospital after Carrara crash",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.themercury.com.au/news/gold-coast/six-people-taken-to-hospital-after-carrara-twovehicle-crash/news-story/1fac00bf6cd2e99480facd41522a48e3",
+        "published": "2026-12-27T05:53:46Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Six people taken to hospital after Carrara two-vehicle crash",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.heraldsun.com.au/news/gold-coast/six-people-taken-to-hospital-after-carrara-twovehicle-crash/news-story/1fac00bf6cd2e99480facd41522a48e3",
+        "published": "2026-12-27T08:52:34Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_6303a5134179",
+      "story_headline": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.couriermail.com.au/sport/horse-racing/vic-racing/trainer-gavin-bedggood-timing-darn-spicys-2027-magic-millions-2yo-classic-preparation-to-the-minute/news-story/96c504a56c7ae26c0960abaa820a809d",
+        "published": "2026-12-27T01:21:23Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/sport/horse-racing/vic-racing/trainer-gavin-bedggood-timing-darn-spicys-2027-magic-millions-2yo-classic-preparation-to-the-minute/news-story/96c504a56c7ae26c0960abaa820a809d",
+        "published": "2026-12-27T01:28:25Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_6303a5134179",
+      "story_headline": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+      "a": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/sport/horse-racing/vic-racing/trainer-gavin-bedggood-timing-darn-spicys-2027-magic-millions-2yo-classic-preparation-to-the-minute/news-story/96c504a56c7ae26c0960abaa820a809d",
+        "published": "2026-12-27T01:28:25Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/sport/horse-racing/vic-racing/trainer-gavin-bedggood-timing-darn-spicys-2027-magic-millions-2yo-classic-preparation-to-the-minute/news-story/96c504a56c7ae26c0960abaa820a809d",
+        "published": "2026-12-27T02:47:50Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_6303a5134179",
+      "story_headline": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+      "a": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/sport/horse-racing/vic-racing/trainer-gavin-bedggood-timing-darn-spicys-2027-magic-millions-2yo-classic-preparation-to-the-minute/news-story/96c504a56c7ae26c0960abaa820a809d",
+        "published": "2026-12-27T02:47:50Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Bedggood timing Darn Spicy\u2019s Magic Millions prep to the minute",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.heraldsun.com.au/sport/horse-racing/vic-racing/trainer-gavin-bedggood-timing-darn-spicys-2027-magic-millions-2yo-classic-preparation-to-the-minute/news-story/96c504a56c7ae26c0960abaa820a809d",
+        "published": "2026-12-27T08:47:05Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_2e13fbbd01ff",
+      "story_headline": "Former Wimbledon player and Open coach denies attacking man with tennis racquet",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Former Wimbledon player and Open coach denies attacking man with tennis racquet",
+        "summary": "Peter Dellavedova, 65, is alleged to have used a racquet to strike a 63-year-old who uses a walking aid.",
+        "snippet": "Peter Dellavedova, 65, is alleged to have used a racquet to strike a 63-year-old who uses a walking aid.",
+        "link": "https://www.smh.com.au/national/victoria/former-wimbledon-player-and-open-coach-denies-attacking-man-with-tennis-racquet-20261227-p61o2z.html",
+        "published": "2026-12-27T08:39:48Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "Former Wimbledon player and Open coach denies attacking man with tennis racquet",
+        "summary": "Peter Dellavedova, 65, is alleged to have used a racquet to strike a 63-year-old who uses a walking aid.",
+        "snippet": "Peter Dellavedova, 65, is alleged to have used a racquet to strike a 63-year-old who uses a walking aid.",
+        "link": "https://www.theage.com.au/national/victoria/former-wimbledon-player-and-open-coach-denies-attacking-man-with-tennis-racquet-20261227-p61o2z.html",
+        "published": "2026-12-27T08:39:48Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_93f5784b0ebf",
+      "story_headline": "Calls for transparency over South Australia death in custody",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Calls for transparency over South Australia death in custody",
+        "summary": "Police have returned to the scene of a death in custody at Mile End, as Indigenous rights advocates call for transparency.",
+        "snippet": "Police have returned to the scene of a death in custody at Mile End, as Indigenous rights advocates call for transparency.",
+        "link": "https://www.smh.com.au/national/calls-for-transparency-over-south-australia-death-in-custody-20261227-p61oxm.html",
+        "published": "2026-12-27T08:13:09Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "Calls for transparency over South Australia death in custody",
+        "summary": "Police have returned to the scene of a death in custody at Mile End, as Indigenous rights advocates call for transparency.",
+        "snippet": "Police have returned to the scene of a death in custody at Mile End, as Indigenous rights advocates call for transparency.",
+        "link": "https://www.theage.com.au/national/calls-for-transparency-over-south-australia-death-in-custody-20261227-p61oxm.html",
+        "published": "2026-12-27T08:13:09Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_5c44376cedad",
+      "story_headline": "\u2018This is my fiance\u2019: Kisses in the snow, diamond sparkles as sports royalty celebrates",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "\u2018This is my fiance\u2019: Kisses in the snow, diamond sparkles as sports royalty celebrates",
+        "summary": "The engagement of Nathan Cleary and Mary Fowler is a star power union not seen in Australia since Lleyton and Bec Hewitt or Jesinta and Buddy Franklin.",
+        "snippet": "The engagement of Nathan Cleary and Mary Fowler is a star power union not seen in Australia since Lleyton and Bec Hewitt or Jesinta and Buddy Franklin.",
+        "link": "https://www.smh.com.au/national/this-is-my-fiance-mary-fowler-and-nathan-cleary-announce-engagement-20261227-p61ovh.html",
+        "published": "2026-12-27T01:34:04Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "\u2018This is my fiance\u2019: Kisses in the snow, diamond sparkles as sports royalty celebrates",
+        "summary": "The engagement of Nathan Cleary and Mary Fowler is a star power union not seen in Australia since Lleyton and Bec Hewitt or Jesinta and Buddy Franklin.",
+        "snippet": "The engagement of Nathan Cleary and Mary Fowler is a star power union not seen in Australia since Lleyton and Bec Hewitt or Jesinta and Buddy Franklin.",
+        "link": "https://www.theage.com.au/national/this-is-my-fiance-mary-fowler-and-nathan-cleary-announce-engagement-20261227-p61ovh.html",
+        "published": "2026-12-27T01:34:04Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_2e2417e5c33a",
+      "story_headline": "NSW cracks down on driver\u2019s licence demerit point scammers",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "NSW cracks down on driver\u2019s licence demerit point scammers",
+        "summary": "Demerit dodgers are blaming their traffic offences on people who are overseas, in jail or even dead. They\u2019ve been getting away with it, until now.",
+        "snippet": "Demerit dodgers are blaming their traffic offences on people who are overseas, in jail or even dead. They\u2019ve been getting away with it, until now.",
+        "link": "https://www.smh.com.au/national/nsw-cracks-down-on-driver-s-licence-demerit-point-scammers-20261227-p61oxj.html",
+        "published": "2026-12-27T08:07:59Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "NSW cracks down on driver\u2019s licence demerit point scammers",
+        "summary": "Demerit dodgers are blaming their traffic offences on people who are overseas, in jail or even dead. They\u2019ve been getting away with it, until now.",
+        "snippet": "Demerit dodgers are blaming their traffic offences on people who are overseas, in jail or even dead. They\u2019ve been getting away with it, until now.",
+        "link": "https://www.theage.com.au/national/nsw-cracks-down-on-driver-s-licence-demerit-point-scammers-20261227-p61oxj.html",
+        "published": "2026-12-27T08:07:59Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_94eff43ecfc2",
+      "story_headline": "AUS v NZL | 3rd Test, Day 2 Highlights",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "AUS v NZL | 3rd Test, Day 2 Highlights",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.themercury.com.au/sport/cricket/aus-v-nzl-3rd-test-day-2-highlights/video/32a67fad541450abce81a4e3a11a875a",
+        "published": "2026-12-27T08:05:00Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "AUS v NZL | 3rd Test, Day 2 Highlights",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/sport/cricket/aus-v-nzl-3rd-test-day-2-highlights/video/32a67fad541450abce81a4e3a11a875a",
+        "published": "2026-12-27T08:05:00Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_d04389e59605",
+      "story_headline": "\u2018I love that he has troubles of his own\u2019: Bill Hader dons the Cat\u2019s hat",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "\u2018I love that he has troubles of his own\u2019: Bill Hader dons the Cat\u2019s hat",
+        "summary": "Bill Hader loved playing the Cat in the Hat in a major new animated feature. But this isn\u2019t the first time he\u2019s tackled the role.",
+        "snippet": "Bill Hader loved playing the Cat in the Hat in a major new animated feature. But this isn\u2019t the first time he\u2019s tackled the role.",
+        "link": "https://www.smh.com.au/culture/movies/i-love-that-he-has-troubles-of-his-own-bill-hader-dons-the-cat-s-hat-20261227-p61nnx.html",
+        "published": "2026-12-27T08:00:00Z",
+        "section": "Culture"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "\u2018I love that he has troubles of his own\u2019: Bill Hader dons the Cat\u2019s hat",
+        "summary": "Bill Hader loved playing the Cat in the Hat in a major new animated feature. But this isn\u2019t the first time he\u2019s tackled the role.",
+        "snippet": "Bill Hader loved playing the Cat in the Hat in a major new animated feature. But this isn\u2019t the first time he\u2019s tackled the role.",
+        "link": "https://www.theage.com.au/culture/movies/i-love-that-he-has-troubles-of-his-own-bill-hader-dons-the-cat-s-hat-20261227-p61nnx.html",
+        "published": "2026-12-27T08:00:00Z",
+        "section": "Culture"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "near-identical text",
+      "owner": "News Corp",
+      "story_id": "s_cb7d3a6bae09",
+      "story_headline": "Jared Kushner backs Vladimir Putin talking points as Ukraine peace negotiations face backlash",
+      "a": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Jared Kushner backs Vladimir Putin talking points as Ukraine peace negotiations face backlash",
+        "summary": "Mr Kushner insists that he and Mr Witkoff have made \u201ca lot of progress\u201d in the peace talks. Strangely, US Secretary of State Marco Rubio disagrees.",
+        "snippet": "Mr Kushner insists that he and Mr Witkoff have made \u201ca lot of progress\u201d in the peace talks. Strangely, US Secretary of State Marco Rubio disagrees.",
+        "link": "https://www.adelaidenow.com.au/news/world/jared-kushner-backs-vladimir-putin-talking-points-as-ukraine-peace-negotiations-face-backlash/news-story/c7723420265ac2b4893d5134044afbc3",
+        "published": "2026-12-26T20:34:00Z",
+        "section": "World"
+      },
+      "b": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Jared Kushner backs Vladimir Putin talking points as Ukraine peace negotiations face backlash",
+        "summary": "Mr Kushner insists that he and Mr Witkoff have made \u201ca lot of progress\u201d in the peace talks. Strangely, US Secretary of State Marco Rubio disagrees.",
+        "snippet": "Mr Kushner insists that he and Mr Witkoff have made \u201ca lot of progress\u201d in the peace talks. Strangely, US Secretary of State Marco Rubio disagrees.",
+        "link": "https://www.themercury.com.au/news/world/jared-kushner-backs-vladimir-putin-talking-points-as-ukraine-peace-negotiations-face-backlash/news-story/c7723420265ac2b4893d5134044afbc3",
+        "published": "2026-12-26T20:44:00Z",
+        "section": "World"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "near-identical text",
+      "owner": "News Corp",
+      "story_id": "s_cb7d3a6bae09",
+      "story_headline": "Jared Kushner backs Vladimir Putin talking points as Ukraine peace negotiations face backlash",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Jared Kushner backs Vladimir Putin talking points as Ukraine peace negotiations face backlash",
+        "summary": "Mr Kushner insists that he and Mr Witkoff have made \u201ca lot of progress\u201d in the peace talks. Strangely, US Secretary of State Marco Rubio disagrees.",
+        "snippet": "Mr Kushner insists that he and Mr Witkoff have made \u201ca lot of progress\u201d in the peace talks. Strangely, US Secretary of State Marco Rubio disagrees.",
+        "link": "https://www.themercury.com.au/news/world/jared-kushner-backs-vladimir-putin-talking-points-as-ukraine-peace-negotiations-face-backlash/news-story/c7723420265ac2b4893d5134044afbc3",
+        "published": "2026-12-26T20:44:00Z",
+        "section": "World"
+      },
+      "b": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Wild US plan to end Ukraine bloodbath",
+        "summary": "Mr Kushner insists that he and Mr Witkoff have made \u201ca lot of progress\u201d in the peace talks. Strangely, US Secretary of State Marco Rubio disagrees.",
+        "snippet": "Mr Kushner insists that he and Mr Witkoff have made \u201ca lot of progress\u201d in the peace talks. Strangely, US Secretary of State Marco Rubio disagrees.",
+        "link": "https://www.couriermail.com.au/news/world/jared-kushner-backs-vladimir-putin-talking-points-as-ukraine-peace-negotiations-face-backlash/news-story/c7723420265ac2b4893d5134044afbc3",
+        "published": "2026-12-27T07:52:30Z",
+        "section": "World"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_afd2d422c0bf",
+      "story_headline": "They didn\u2019t know many of their neighbours before a fire destroyed their home. Now they have hugged everyone in town",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "They didn\u2019t know many of their neighbours before a fire destroyed their home. Now they have hugged everyone in town",
+        "summary": "A Dereel couple whose home was razed by fire have been embraced by the town. They are now urging Victorians to check their fire plans as the heat returns.",
+        "snippet": "A Dereel couple whose home was razed by fire have been embraced by the town. They are now urging Victorians to check their fire plans as the heat returns.",
+        "link": "https://www.smh.com.au/national/victoria/they-didn-t-know-many-of-their-neighbours-before-a-fire-destroyed-their-home-now-they-have-hugged-everyone-in-town-20261227-p61owy.html",
+        "published": "2026-12-27T07:44:16Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "They didn\u2019t know many of their neighbours before a fire destroyed their home. Now they have hugged everyone in town",
+        "summary": "A Dereel couple whose home was razed by fire have been embraced by the town. They are now urging Victorians to check their fire plans as the heat returns.",
+        "snippet": "A Dereel couple whose home was razed by fire have been embraced by the town. They are now urging Victorians to check their fire plans as the heat returns.",
+        "link": "https://www.theage.com.au/national/victoria/they-didn-t-know-many-of-their-neighbours-before-a-fire-destroyed-their-home-now-they-have-hugged-everyone-in-town-20261227-p61owy.html",
+        "published": "2026-12-27T07:44:16Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_b77187c51450",
+      "story_headline": "Carey takes epic catch with broken finger",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Carey takes epic catch with broken finger",
+        "summary": "Alex Carey comes up to the stumps and takes a sharp catch with a broken finger off Scott Boland's bowling.",
+        "snippet": "Alex Carey comes up to the stumps and takes a sharp catch with a broken finger off Scott Boland's bowling.",
+        "link": "https://www.smh.com.au/national/carey-takes-epic-catch-with-broken-finger-20261227-p61oxf.html",
+        "published": "2026-12-27T07:33:14Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "Carey takes epic catch with broken finger",
+        "summary": "Alex Carey comes up to the stumps and takes a sharp catch with a broken finger off Scott Boland's bowling.",
+        "snippet": "Alex Carey comes up to the stumps and takes a sharp catch with a broken finger off Scott Boland's bowling.",
+        "link": "https://www.theage.com.au/national/carey-takes-epic-catch-with-broken-finger-20261227-p61oxf.html",
+        "published": "2026-12-27T07:33:14Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_193ae152f520",
+      "story_headline": "Stony Creek Monday tips, quaddie: $14 value bet",
+      "a": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Stony Creek Monday tips, quaddie: $14 value bet",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/sport/horse-racing/tips/daniel-sankeys-best-bets-quaddie-picks-for-stony-creek-horse-racing-on-monday-december-28-2026/news-story/178aa34c51db840cbed0eb63d637293d",
+        "published": "2026-12-27T07:09:20Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Stony Creek Monday tips, quaddie: $14 value bet",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/sport/horse-racing/tips/daniel-sankeys-best-bets-quaddie-picks-for-stony-creek-horse-racing-on-monday-december-28-2026/news-story/178aa34c51db840cbed0eb63d637293d",
+        "published": "2026-12-27T07:24:00Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_6e800fff99cc",
+      "story_headline": "Syd-Hob turns brutal as boats retire",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Syd-Hob turns brutal as boats retire",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.couriermail.com.au/sport/sydney-to-hobart-2026-tribeca-loyal-takes-control-as-two-boats-retire/news-story/8b0d959ba78971a9b4d7d70392b8b569",
+        "published": "2026-12-27T04:18:45Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Syd-Hob turns brutal as boats retire",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/sport/sydney-to-hobart-2026-tribeca-loyal-takes-control-as-two-boats-retire/news-story/8b0d959ba78971a9b4d7d70392b8b569",
+        "published": "2026-12-27T04:25:53Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_6e800fff99cc",
+      "story_headline": "Syd-Hob turns brutal as boats retire",
+      "a": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Syd-Hob turns brutal as boats retire",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/sport/sydney-to-hobart-2026-tribeca-loyal-takes-control-as-two-boats-retire/news-story/8b0d959ba78971a9b4d7d70392b8b569",
+        "published": "2026-12-27T04:25:53Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Syd-Hob turns brutal as boats retire",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/sport/sydney-to-hobart-2026-tribeca-loyal-takes-control-as-two-boats-retire/news-story/8b0d959ba78971a9b4d7d70392b8b569",
+        "published": "2026-12-27T04:28:37Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_6e800fff99cc",
+      "story_headline": "Syd-Hob turns brutal as boats retire",
+      "a": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Syd-Hob turns brutal as boats retire",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/sport/sydney-to-hobart-2026-tribeca-loyal-takes-control-as-two-boats-retire/news-story/8b0d959ba78971a9b4d7d70392b8b569",
+        "published": "2026-12-27T04:28:37Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Syd-Hob turns brutal as boats retire",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.heraldsun.com.au/sport/sydney-to-hobart-2026-tribeca-loyal-takes-control-as-two-boats-retire/news-story/8b0d959ba78971a9b4d7d70392b8b569",
+        "published": "2026-12-27T07:10:05Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_994de6f3baa0",
+      "story_headline": "Murphy claims first wicket on home soil",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Murphy claims first wicket on home soil",
+        "summary": "Australian spinner Todd Murphy takes his first Test wicket on home soil as New Zealand burn a review.",
+        "snippet": "Australian spinner Todd Murphy takes his first Test wicket on home soil as New Zealand burn a review.",
+        "link": "https://www.smh.com.au/national/murphy-claims-first-wicket-on-home-soil-20261227-p61ox8.html",
+        "published": "2026-12-27T06:50:24Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "Murphy claims first wicket on home soil",
+        "summary": "Australian spinner Todd Murphy takes his first Test wicket on home soil as New Zealand burn a review.",
+        "snippet": "Australian spinner Todd Murphy takes his first Test wicket on home soil as New Zealand burn a review.",
+        "link": "https://www.theage.com.au/national/murphy-claims-first-wicket-on-home-soil-20261227-p61ox8.html",
+        "published": "2026-12-27T06:50:24Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "near-identical text",
+      "owner": "News Corp",
+      "story_id": "s_718e98bfdce6",
+      "story_headline": "Crosscourt: Ex-Adelaide 36ers coach Mike Wells reveals emotional reason behind shock exit, Sydney, Melbourne welcome back injured stars",
+      "a": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Crosscourt: Ex-Adelaide 36ers coach Mike Wells reveals emotional reason behind shock exit, Sydney, Melbourne welcome back injured stars",
+        "summary": "Former Adelaide coach Mike Wells has lifted the lid on his shock off-season departure, dismissing speculation he was effectively sacked, while revealing the emotional family decision behind his exit.",
+        "snippet": "Former Adelaide coach Mike Wells has lifted the lid on his shock off-season departure, dismissing speculation he was effectively sacked, while revealing the emotional family decision behind his exit.",
+        "link": "https://www.adelaidenow.com.au/sport/basketball/nbl/crosscourt-exadelaide-36ers-coach-mike-wells-reveals-emotional-reason-behind-shock-exit-sydney-melbourne-welcome-back-injured-stars/news-story/65a06aeeac62287f80dad5cad6013f16",
+        "published": "2026-12-26T19:11:00Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "\u2018It really hurt me\u2019: Real reason behind Wells\u2019 shock Sixers exit",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.heraldsun.com.au/sport/basketball/nbl/crosscourt-exadelaide-36ers-coach-mike-wells-reveals-emotional-reason-behind-shock-exit-sydney-melbourne-welcome-back-injured-stars/news-story/65a06aeeac62287f80dad5cad6013f16",
+        "published": "2026-12-27T06:49:33Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_920f9bc68305",
+      "story_headline": "Boland and Carey bring the MCG to its feet",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Boland and Carey bring the MCG to its feet",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.themercury.com.au/sport/boland-and-carey-bring-the-mcg-to-its-feet/video/d78a689175dea7df8c00f0f0b1b3f6cf",
+        "published": "2026-12-27T06:46:15Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Boland and Carey bring the MCG to its feet",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/sport/cricket/boland-and-carey-bring-the-mcg-to-its-feet/video/d78a689175dea7df8c00f0f0b1b3f6cf",
+        "published": "2026-12-27T06:46:15Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_c7226817417e",
+      "story_headline": "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms",
+        "summary": "Light winds continue to slow the line honours contenders as the 2026 race to Hobart becomes a drawn-out affair.",
+        "snippet": "Light winds continue to slow the line honours contenders as the 2026 race to Hobart becomes a drawn-out affair.",
+        "link": "https://www.smh.com.au/sport/sailing/sydney-to-hobart-yacht-race-live-updates-91-boats-prepare-for-81st-boxing-day-race-20261226-p61olw.html",
+        "published": "2026-12-27T06:41:47Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms",
+        "summary": "Light winds continue to slow the line honours contenders as the 2026 race to Hobart becomes a drawn-out affair.",
+        "snippet": "Light winds continue to slow the line honours contenders as the 2026 race to Hobart becomes a drawn-out affair.",
+        "link": "https://www.theage.com.au/sport/sailing/sydney-to-hobart-yacht-race-live-updates-91-boats-prepare-for-81st-boxing-day-race-20261226-p61olw.html",
+        "published": "2026-12-27T06:41:47Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_e7f3ca356742",
+      "story_headline": "Murphy strikes on home soil at the MCG",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Murphy strikes on home soil at the MCG",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.themercury.com.au/sport/cricket/murphy-strikes-on-home-soil-at-the-mcg/video/8475d9c317fc3ce63e70ed94101f7326",
+        "published": "2026-12-27T06:05:00Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Murphy strikes on home soil at the MCG",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/sport/cricket/murphy-strikes-on-home-soil-at-the-mcg/video/8475d9c317fc3ce63e70ed94101f7326",
+        "published": "2026-12-27T06:05:00Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_2635a81bcd40",
+      "story_headline": "Ship\u2019s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Ship\u2019s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour",
+        "summary": "A complex operation likened to using a bath tub to lift the rusting MV Cape Don from the water will take place in an exclusion zone on the harbour.",
+        "snippet": "A complex operation likened to using a bath tub to lift the rusting MV Cape Don from the water will take place in an exclusion zone on the harbour.",
+        "link": "https://www.smh.com.au/national/nsw/ship-s-fate-sealed-as-semi-submersible-sails-in-to-scoop-it-out-of-sydney-harbour-20261227-p61nk3.html",
+        "published": "2026-12-27T05:45:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "Ship\u2019s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour",
+        "summary": "A complex operation likened to using a bath tub to lift the rusting MV Cape Don from the water will take place in an exclusion zone on the harbour.",
+        "snippet": "A complex operation likened to using a bath tub to lift the rusting MV Cape Don from the water will take place in an exclusion zone on the harbour.",
+        "link": "https://www.theage.com.au/national/nsw/ship-s-fate-sealed-as-semi-submersible-sails-in-to-scoop-it-out-of-sydney-harbour-20261227-p61nk3.html",
+        "published": "2026-12-27T05:45:00Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_44d0af740349",
+      "story_headline": "\u2018A whole new meaning to the word brother\u2019: Family mourn Tasmanians who died at sea",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "\u2018A whole new meaning to the word brother\u2019: Family mourn Tasmanians who died at sea",
+        "summary": "Adrian and Andrew Slater are being remembered for how they lived, not died, after they were found on Christmas Day off the north-east Tasmanian coast.",
+        "snippet": "Adrian and Andrew Slater are being remembered for how they lived, not died, after they were found on Christmas Day off the north-east Tasmanian coast.",
+        "link": "https://www.smh.com.au/national/a-whole-new-meaning-to-the-word-brother-family-mourn-tasmanians-who-died-at-sea-20261227-p61our.html",
+        "published": "2026-12-27T05:34:30Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "\u2018A whole new meaning to the word brother\u2019: Family mourn Tasmanians who died at sea",
+        "summary": "Adrian and Andrew Slater are being remembered for how they lived, not died, after they were found on Christmas Day off the north-east Tasmanian coast.",
+        "snippet": "Adrian and Andrew Slater are being remembered for how they lived, not died, after they were found on Christmas Day off the north-east Tasmanian coast.",
+        "link": "https://www.theage.com.au/national/a-whole-new-meaning-to-the-word-brother-family-mourn-tasmanians-who-died-at-sea-20261227-p61our.html",
+        "published": "2026-12-27T05:34:30Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_7e18be4a9694",
+      "story_headline": "From boardroom to Bass Strait: Phil Waugh\u2019s tumultuous end to 2026",
+      "a": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "From boardroom to Bass Strait: Phil Waugh\u2019s tumultuous end to 2026",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/news/nsw/rugby-australia-boss-phil-waugh-battles-brutal-sydney-to-hobart-in-escape-from-boardroom-pressure/news-story/54e457f3ebed5d9125b1a20a3901f1b4",
+        "published": "2026-12-27T05:30:24Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "From boardroom to Bass Strait: Phil Waugh\u2019s tumultuous end to 2026",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.themercury.com.au/news/nsw/rugby-australia-boss-phil-waugh-battles-brutal-sydney-to-hobart-in-escape-from-boardroom-pressure/news-story/54e457f3ebed5d9125b1a20a3901f1b4",
+        "published": "2026-12-27T05:32:04Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_7e18be4a9694",
+      "story_headline": "From boardroom to Bass Strait: Phil Waugh\u2019s tumultuous end to 2026",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "From boardroom to Bass Strait: Phil Waugh\u2019s tumultuous end to 2026",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.themercury.com.au/news/nsw/rugby-australia-boss-phil-waugh-battles-brutal-sydney-to-hobart-in-escape-from-boardroom-pressure/news-story/54e457f3ebed5d9125b1a20a3901f1b4",
+        "published": "2026-12-27T05:32:04Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "From boardroom to Bass Strait: Phil Waugh\u2019s tumultuous end to 2026",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/newslocal/sport/rugby-australia-boss-phil-waugh-battles-brutal-sydney-to-hobart-in-escape-from-boardroom-pressure/news-story/54e457f3ebed5d9125b1a20a3901f1b4",
+        "published": "2026-12-27T05:34:04Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_463a8a9b6b8a",
+      "story_headline": "Aussies finally get first breakthrough on Day Two",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Aussies finally get first breakthrough on Day Two",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.themercury.com.au/sport/aussies-finally-get-first-breakthrough-on-day-two/video/08a6fe6f668d0362566e6cb63a51cecf",
+        "published": "2026-12-27T05:31:18Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Aussies finally get first breakthrough on Day Two",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/sport/cricket/aussies-finally-get-first-breakthrough-on-day-two/video/08a6fe6f668d0362566e6cb63a51cecf",
+        "published": "2026-12-27T05:31:18Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_54ee9ae25bb9",
+      "story_headline": "The Velociraptors are multiplying. Run",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "The Velociraptors are multiplying. Run",
+        "summary": "Skulls unearthed decades ago that were thought to be one Velociraptor species were recently re-examined. Researchers now say there were four.",
+        "snippet": "Skulls unearthed decades ago that were thought to be one Velociraptor species were recently re-examined. Researchers now say there were four.",
+        "link": "https://www.smh.com.au/world/north-america/the-velociraptors-are-multiplying-run-20261227-p61lgz.html",
+        "published": "2026-12-27T05:30:00Z",
+        "section": "World"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "The Velociraptors are multiplying. Run",
+        "summary": "Skulls unearthed decades ago that were thought to be one Velociraptor species were recently re-examined. Researchers now say there were four.",
+        "snippet": "Skulls unearthed decades ago that were thought to be one Velociraptor species were recently re-examined. Researchers now say there were four.",
+        "link": "https://www.theage.com.au/world/north-america/the-velociraptors-are-multiplying-run-20261227-p61lgz.html",
+        "published": "2026-12-27T05:30:00Z",
+        "section": "World"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "Nine",
+      "story_id": "s_f14672432b0f",
+      "story_headline": "\u2018Devastating day\u2019: Celebrated Sydney restaurant forced to cancel bookings",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "\u2018Devastating day\u2019: Celebrated Sydney restaurant forced to cancel bookings",
+        "summary": "Christmas dinner was cancelled and New Year\u2019s Eve celebrations have been called off after damage to an award-winning waterfront eatery.",
+        "snippet": "Christmas dinner was cancelled and New Year\u2019s Eve celebrations have been called off after damage to an award-winning waterfront eatery.",
+        "link": "https://www.smh.com.au/national/nsw/devastating-day-celebrated-sydney-restaurant-forced-to-cancel-bookings-20261227-p61own.html",
+        "published": "2026-12-27T05:11:19Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-age",
+        "outletName": "The Age",
+        "title": "\u2018Devastating day\u2019: Celebrated Sydney restaurant forced to cancel bookings",
+        "summary": "Christmas dinner was cancelled and New Year\u2019s Eve celebrations have been called off after damage to an award-winning waterfront eatery.",
+        "snippet": "Christmas dinner was cancelled and New Year\u2019s Eve celebrations have been called off after damage to an award-winning waterfront eatery.",
+        "link": "https://www.theage.com.au/national/nsw/devastating-day-celebrated-sydney-restaurant-forced-to-cancel-bookings-20261227-p61own.html",
+        "published": "2026-12-27T05:11:19Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "identical headline",
+      "owner": "News Corp",
+      "story_id": "s_dc5cb6f54792",
+      "story_headline": "Aussie sporting icon shares big news",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Aussie sporting icon shares big news",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.couriermail.com.au/entertainment/jelena-dokic-announces-engagement-to-partner-yane-veselinov/news-story/64e9ada5d4fcb82f2313748744eeb4f3",
+        "published": "2026-12-27T05:02:50Z",
+        "section": "Culture"
+      },
+      "b": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Aussie sporting icon shares big news",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.dailytelegraph.com.au/entertainment/jelena-dokic-announces-engagement-to-partner-yane-veselinov/news-story/64e9ada5d4fcb82f2313748744eeb4f3",
+        "published": "2026-12-27T05:04:19Z",
+        "section": "Culture"
+      }
+    },
+    {
+      "kind": "same_owner_copy",
+      "expected": true,
+      "reason": "near-identical text",
+      "owner": "News Corp",
+      "story_id": "s_97c443091907",
+      "story_headline": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+        "summary": "Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices.",
+        "snippet": "Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices.",
+        "link": "https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "published": "2026-12-26T16:32:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+        "summary": "Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices.",
+        "snippet": "Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices.",
+        "link": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "published": "2026-12-26T17:31:00Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_95e3d6ed5f95",
+      "story_headline": "Thunder make bold call to retire Bancroft",
+      "a": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Thunder make bold call to retire Bancroft",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/sport/cricket/thunder-make-bold-call-to-retire-bancroft/video/97ab08270fe007827891156cc0781ac4",
+        "published": "2026-12-27T09:47:00Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "He was fine with it: Thunder defend bold Bancroft call",
+        "summary": "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades.",
+        "snippet": "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades.",
+        "link": "https://thewest.com.au/sport/cricket/he-was-fine-with-it-thunder-defend-bold-bancroft-call-c-23344677",
+        "published": "2026-12-27T12:33:36Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media",
+        "Guardian"
+      ],
+      "story_id": "s_c952ccb18e34",
+      "story_headline": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+        "summary": "Queenslanders are bracing for a Category 2 cyclone expected to cross the far north coast within the next 48 hours, bringing destructive 130km winds and flash flooding.",
+        "snippet": "Queenslanders are bracing for a Category 2 cyclone expected to cross the far north coast within the next 48 hours, bringing destructive 130km winds and flash flooding.",
+        "link": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+        "published": "2026-12-26T11:57:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+        "summary": "A tropical low threatening to become the first cyclone of the season is bearing down on the far north as extreme heat pushes fire danger higher in the southeast.",
+        "snippet": "A tropical low threatening to become the first cyclone of the season is bearing down on the far north as extreme heat pushes fire danger higher in the southeast.",
+        "link": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+        "published": "2026-12-26T22:08:21Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "Guardian"
+      ],
+      "story_id": "s_f4138280f691",
+      "story_headline": "'Anyone's game' ahead of tricky Sydney to Hobart finish",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "'Anyone's game' ahead of tricky Sydney to Hobart finish",
+        "summary": "The leading contenders in the Sydney to Hobart yacht race are expecting tricky, light winds in a battle to the finish line that could go down to the wire.",
+        "snippet": "The leading contenders in the Sydney to Hobart yacht race are expecting tricky, light winds in a battle to the finish line that could go down to the wire.",
+        "link": "https://thewest.com.au/sport/sailing/supermaxis-duel-for-lead-as-sydney-to-hobart-picks-up-c-23343035",
+        "published": "2026-12-26T16:34:18Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Sydney to Hobart is \u2018anyone\u2019s game\u2019 as crews deal with broken gear ahead of tricky finish",
+        "summary": "Tribeca Loyal takes narrow lead into Bass Straight followed by InfoTrack Crews are expecting a slow run into Hobart on Monday The pre-race favourite Tribeca Loyal has narrowly led the Sydney to\u2026",
+        "snippet": "Tribeca Loyal takes narrow lead into Bass Straight followed by InfoTrack Crews are expecting a slow run into Hobart on Monday The pre-race favourite Tribeca Loyal has narrowly led the Sydney to\u2026",
+        "link": "https://www.theguardian.com/sport/2026/dec/26/sydney-to-hobart-yacht-race-tribeca-loyal-wild-thing-infotrack",
+        "published": "2026-12-27T06:21:51Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_b6faba34045a",
+      "story_headline": "Alleged Xmas intruder rescued after chase",
+      "a": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Accused Christmas Eve intruder rescued in Diggers Rest",
+        "summary": "It appears Santa wasn\u2019t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police.",
+        "snippet": "It appears Santa wasn\u2019t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police.",
+        "link": "https://www.heraldsun.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+        "published": "2026-12-24T13:06:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Accused Christmas Eve intruder rescued in Diggers Rest",
+        "summary": "A bad Santa wannabe jumping roofs on Christmas Eve in an alleged break and enter plot found himself in a tight situation by the end of the night.",
+        "snippet": "A bad Santa wannabe jumping roofs on Christmas Eve in an alleged break and enter plot found himself in a tight situation by the end of the night.",
+        "link": "https://thewest.com.au/news/accused-christmas-eve-intruder-rescued-in-diggers-rest-c-23340171",
+        "published": "2026-12-24T21:29:31Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Guardian"
+      ],
+      "story_id": "s_4d3dba18e572",
+      "story_headline": "As Christian executions and arrests rise, the faithful celebrate Christmas in Iran",
+      "a": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "As Christian executions and arrests rise, the faithful celebrate Christmas in Iran",
+        "summary": "We\u2019ll celebrate Christmas in secret again, in an underground church,\u201d Majid, an Iranian who converted from Islam to Christianity in 2019, tells The Australian.",
+        "snippet": "We\u2019ll celebrate Christmas in secret again, in an underground church,\u201d Majid, an Iranian who converted from Islam to Christianity in 2019, tells The Australian.",
+        "link": "https://www.theaustralian.com.au/world/as-christian-executions-and-arrests-rise-the-faithful-celebrate-christmas-in-iran/news-story/fb7bc1dfc9af7a6750e8d33c95095a97",
+        "published": "2026-12-24T19:35:00Z",
+        "section": "World"
+      },
+      "b": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Iran designates Australian navy as terrorist organisation in political retaliation",
+        "summary": "Move is in response to Australia\u2019s classification of the Islamic Revolutionary Guards Corps as a state sponsor of terrorism Get our breaking news email, free app or daily news podcast The Iranian\u2026",
+        "snippet": "Move is in response to Australia\u2019s classification of the Islamic Revolutionary Guards Corps as a state sponsor of terrorism Get our breaking news email, free app or daily news podcast The Iranian\u2026",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
+        "published": "2026-12-26T02:14:08Z",
+        "section": "World"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_7c9bc4e6acc3",
+      "story_headline": "Australia faces spin crisis ahead of India tour after another batting collapse",
+      "a": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+        "summary": "The Aussies are in need of a spin doctor.",
+        "snippet": "The Aussies are in need of a spin doctor.",
+        "link": "https://www.heraldsun.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+        "published": "2026-12-26T19:00:00Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+        "summary": "Australia was ripped apart by a part-time spinner at the MCG, exposing a frightening weakness that threatens to detonate the upcoming India tour.",
+        "snippet": "Australia was ripped apart by a part-time spinner at the MCG, exposing a frightening weakness that threatens to detonate the upcoming India tour.",
+        "link": "https://thewest.com.au/news/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse-c-23344243",
+        "published": "2026-12-27T06:17:32Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "News Corp",
+        "Nine"
+      ],
+      "story_id": "s_71c4d903a82f",
+      "story_headline": "Australia vs NZ third Test LIVE: Stumps called on day two after \u2019keeper Carey\u2019s late thrilling catch gives Australia hope at MCG",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "NZ openers dig in after Cummins heroics with bat",
+        "summary": "A Pat Cummins-inspired Australia are clinging to the Trans-Tasman Trophy, with New Zealand taking the spoils on a tight second day of the third Test at the MCG.",
+        "snippet": "A Pat Cummins-inspired Australia are clinging to the Trans-Tasman Trophy, with New Zealand taking the spoils on a tight second day of the third Test at the MCG.",
+        "link": "https://thewest.com.au/sport/cricket/kiwis-ram-home-advantage-over-flailing-aussies-at-mcg-c-23343740",
+        "published": "2026-12-27T01:39:39Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Todd Murphy knocked over with one that keeps low",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/sport/cricket/todd-murphy-knocked-over-with-one-that-keeps-low/video/0465a3cfb950cfa064b2080045d8f255",
+        "published": "2026-12-27T02:52:24Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Nine",
+        "Seven West Media"
+      ],
+      "story_id": "s_08da7c99ac20",
+      "story_headline": "Australian sport royalty Cleary and Fowler announce engagement",
+      "a": {
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "title": "Australian sport royalty Cleary and Fowler announce engagement",
+        "summary": "Penrith captain Nathan Cleary has popped the question to Manchester City star Mary Fowler after more than three years of dating.",
+        "snippet": "Penrith captain Nathan Cleary has popped the question to Manchester City star Mary Fowler after more than three years of dating.",
+        "link": "https://www.afr.com/life-and-luxury/arts-and-culture/australian-sport-royalty-cleary-and-fowler-announce-engagement-20261227-p61ovz",
+        "published": "2026-12-26T23:26:43Z",
+        "section": "Culture"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Mary Fowler, Nathan Cleary engagement: Aussie sporting power couple announce happy news",
+        "summary": "Australian sporting power couple Mary Fowler and Nathan Cleary have announced their engagement after more than three years together.",
+        "snippet": "Australian sporting power couple Mary Fowler and Nathan Cleary have announced their engagement after more than three years together.",
+        "link": "https://thewest.com.au/entertainment/mary-fowler-nathan-cleary-engagement-aussie-sporting-power-couple-announce-happy-news-c-23343657",
+        "published": "2026-12-27T01:31:08Z",
+        "section": "Culture"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "News Corp"
+      ],
+      "story_id": "s_b49e7a01c1e5",
+      "story_headline": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+        "summary": "Melbourne Stars have snapped their eight-game losing streak to Perth Scorchers and delivered boom recruit Finn Allen the last laugh over his former side in a 31-run win at Optus Stadium.",
+        "snippet": "Melbourne Stars have snapped their eight-game losing streak to Perth Scorchers and delivered boom recruit Finn Allen the last laugh over his former side in a 31-run win at Optus Stadium.",
+        "link": "https://thewest.com.au/sport/perth-scorchers/big-bash-league-finn-allen-half-century-leads-melbourne-stars-to-9-179-c-23342431",
+        "published": "2026-12-26T12:15:15Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Perth Scorchers v Melbourne Stars highlights",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/sport/cricket/perth-scorchers-v-melbourne-stars-highlights/video/0650d07f0fda33cb7f181b16d04e7252",
+        "published": "2026-12-26T20:53:00Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Guardian",
+        "Seven West Media",
+        "Nine"
+      ],
+      "story_id": "s_f3e9db0b5437",
+      "story_headline": "Bodies of three children found as search continues for missing brothers off Bicheno",
+      "a": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Bodies of three children located by Tasmanian authorities after boat carrying five vanishes",
+        "summary": "Two more bodies have been located following the discovery of three children in waters off Tasmania\u2019s east coast, in what is the worst recreational boating accident in the state since the 1990s.",
+        "snippet": "Two more bodies have been located following the discovery of three children in waters off Tasmania\u2019s east coast, in what is the worst recreational boating accident in the state since the 1990s.",
+        "link": "https://www.theaustralian.com.au/breaking-news/major-search-launched-off-tasmania-after-boat-carrying-two-men-and-three-children-vanishes/news-story/03d43d7e332092d60fbe8a06be8e329f",
+        "published": "2026-12-23T13:06:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Bodies of three children found in search for missing boat off Tasmania\u2019s east coast",
+        "summary": "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno Get our breaking news email, free app or daily news podcast The bodies of\u2026",
+        "snippet": "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno Get our breaking news email, free app or daily news podcast The bodies of\u2026",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/24/three-bodies-found-in-search-for-missing-boat-carrying-children-off-tasmanias-east-coast",
+        "published": "2026-12-24T08:50:31Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "Guardian"
+      ],
+      "story_id": "s_0c9bf0523cde",
+      "story_headline": "British ace to skip Australian Open to protect comeback",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "British ace to skip Australian Open to protect comeback",
+        "summary": "Former British No.1 Jack Draper, who shot to No.4 in the world before being bedevilled by injuries, has withdrawn from Australian Open qualifying.",
+        "snippet": "Former British No.1 Jack Draper, who shot to No.4 in the world before being bedevilled by injuries, has withdrawn from Australian Open qualifying.",
+        "link": "https://thewest.com.au/sport/tennis/british-ace-to-skip-australian-open-to-protect-comeback-c-23340012",
+        "published": "2026-12-24T18:45:26Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+        "summary": "Briton has not played since August due to bone bruising Draper plans to \u2018build up gradually\u2019 rather than play slam Jack Draper will miss the upcoming Australian Open as he works his way back from\u2026",
+        "snippet": "Briton has not played since August due to bone bruising Draper plans to \u2018build up gradually\u2019 rather than play slam Jack Draper will miss the upcoming Australian Open as he works his way back from\u2026",
+        "link": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury",
+        "published": "2026-12-24T20:45:53Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Nine",
+        "Seven West Media"
+      ],
+      "story_id": "s_ef19117c79ba",
+      "story_headline": "China threatens retaliation after Trump signs bill restricting chips",
+      "a": {
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "title": "China threatens retaliation after Trump signs bill restricting chips",
+        "summary": "Beijing threatens retaliation after Trump signs bill; five bodies found off Tasmania; Cummins, Hazlewood back in third test against NZ. How the day unfolded.",
+        "snippet": "Beijing threatens retaliation after Trump signs bill; five bodies found off Tasmania; Cummins, Hazlewood back in third test against NZ. How the day unfolded.",
+        "link": "https://www.afr.com/politics/federal/australia-news-live-updates-russia-ukraine-hold-christmas-truce-as-kremlin-plays-down-longer-pause-20261225-p61oqr",
+        "published": "2026-12-24T13:14:09Z",
+        "section": "Politics"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Trump to sign China AI chip bill despite misgivings",
+        "summary": "US President Donald Trump says he plans to sign a sweeping package of legislation designed to make it more difficult for Chinese firms to access AI chips.",
+        "snippet": "US President Donald Trump says he plans to sign a sweeping package of legislation designed to make it more difficult for Chinese firms to access AI chips.",
+        "link": "https://thewest.com.au/politics/trump-to-sign-china-ai-chip-bill-despite-misgivings-c-23340064",
+        "published": "2026-12-24T20:13:39Z",
+        "section": "Politics"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "Nine"
+      ],
+      "story_id": "s_231c37a377d3",
+      "story_headline": "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Composed Cotton leads revived 36ers past Wildcats",
+        "summary": "The Adelaide 36ers had four players score at least 20 points in their 103-96 victory over Perth.",
+        "snippet": "The Adelaide 36ers had four players score at least 20 points in their 103-96 victory over Perth.",
+        "link": "https://thewest.com.au/sport/basketball/composed-cotton-leads-revived-36ers-past-wildcats-c-23339745",
+        "published": "2026-12-24T10:27:20Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash",
+        "summary": "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers\u2019 rejuvenation continued with a 103-96 victory over the Perth Wildcats.",
+        "snippet": "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers\u2019 rejuvenation continued with a 103-96 victory over the Perth Wildcats.",
+        "link": "https://www.smh.com.au/national/western-australia/composed-cotton-leads-revived-36ers-past-wildcats-in-christmas-eve-clash-20261225-p61ori.html",
+        "published": "2026-12-24T23:24:37Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media",
+        "Nine"
+      ],
+      "story_id": "s_3de908276255",
+      "story_headline": "Crackdown targets alleged NDIS scammers",
+      "a": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "NDIS fraud crackdown delivers record convictions as taskforce nets millions in stolen funds",
+        "summary": "NDIS fraudsters have been arrested and hauled before the country\u2019s courts in record numbers, with the government\u2019s anti-rort task force helping deliver a sweep of convictions this year as it\u2026",
+        "snippet": "NDIS fraudsters have been arrested and hauled before the country\u2019s courts in record numbers, with the government\u2019s anti-rort task force helping deliver a sweep of convictions this year as it\u2026",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/ndis-fraud-crackdown-delivers-record-convictions-as-taskforce-nets-millions-in-stolen-funds/news-story/fa7dd0900cbb09df16472f4bbe34e420",
+        "published": "2026-12-26T14:18:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "NDIS crackdown \u2018bearing fruit\u2019 as fraud catchers record best year",
+        "summary": "A taskforce charged with cracking down on fraudsters rorting the NDIS has recorded its best year to date, according to the government.",
+        "snippet": "A taskforce charged with cracking down on fraudsters rorting the NDIS has recorded its best year to date, according to the government.",
+        "link": "https://thewest.com.au/news/ndis-crackdown-bearing-fruit-as-fraud-catchers-record-best-year-c-23343527",
+        "published": "2026-12-26T23:17:31Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Guardian",
+        "Seven West Media",
+        "Nine"
+      ],
+      "story_id": "s_db6e2182c3b9",
+      "story_headline": "Customer card details exposed in cyberattack on popular fashion label",
+      "a": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Supre issues apology, payment details of up to 32k customers breached",
+        "summary": "Fashion retailer Supr\u00e9 has apologised to its customers after they detected \u201cunauthorised activity\u201d on their website on Thursday.",
+        "snippet": "Fashion retailer Supr\u00e9 has apologised to its customers after they detected \u201cunauthorised activity\u201d on their website on Thursday.",
+        "link": "https://www.heraldsun.com.au/business/economy/retail/supre-issues-apology-payment-details-of-up-to-32k-customers-breached/news-story/cb8432af226b09e3eb7f7b0efeb1f680",
+        "published": "2026-12-24T14:57:00Z",
+        "section": "Business"
+      },
+      "b": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Supr\u00e9 apologises to 32,000 online shoppers after hackers stole credit card details over six weeks",
+        "summary": "The investigation follows a separate breach at fashion retailer Supr\u00e9, which apologised to 32,000 online shoppers after hackers stole credit card details over six weeks Get our breaking news email\u2026",
+        "snippet": "The investigation follows a separate breach at fashion retailer Supr\u00e9, which apologised to 32,000 online shoppers after hackers stole credit card details over six weeks Get our breaking news email\u2026",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
+        "published": "2026-12-24T22:38:37Z",
+        "section": "Business"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Guardian",
+        "Nine"
+      ],
+      "story_id": "s_352c6bde8055",
+      "story_headline": "Democrats ramp up pressure on DoJ to release additional Epstein documents",
+      "a": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Democrats ramp up pressure on DoJ to release additional Epstein documents",
+        "summary": "Robert Garcia accuses Trump administration of \u2018clear intent to double down on its illegal White House cover-up\u2019 Prominent Democratic lawmakers are ramping up pressure on the justice department to\u2026",
+        "snippet": "Robert Garcia accuses Trump administration of \u2018clear intent to double down on its illegal White House cover-up\u2019 Prominent Democratic lawmakers are ramping up pressure on the justice department to\u2026",
+        "link": "https://www.theguardian.com/us-news/2026/dec/26/democrats-doj-epstein-documents",
+        "published": "2026-12-26T17:24:42Z",
+        "section": "World"
+      },
+      "b": {
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "title": "Trump aide says Cuba is shaky, isolated as pressure grows",
+        "summary": "Mike Waltz, whom US President Donald Trump has tapped as the next White House press secretary, made the remarks in a video posted to X.",
+        "snippet": "Mike Waltz, whom US President Donald Trump has tapped as the next White House press secretary, made the remarks in a video posted to X.",
+        "link": "https://www.afr.com/world/central-america/trump-aide-says-cuba-is-shaky-isolated-as-pressure-grows-20261227-p61ovl",
+        "published": "2026-12-26T21:58:32Z",
+        "section": "World"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media",
+        "Nine"
+      ],
+      "story_id": "s_2a0fba1b6807",
+      "story_headline": "Elderly woman dies after man pulled from house fire in Logan",
+      "a": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Elderly woman fighting for life after pair pulled from house fire in Logan",
+        "summary": "Two seriously injured people have been pulled from a house fire that took five fire crews to battle the blaze.",
+        "snippet": "Two seriously injured people have been pulled from a house fire that took five fire crews to battle the blaze.",
+        "link": "https://www.heraldsun.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+        "published": "2026-12-26T14:34:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Elderly woman dies after man pulled from house fire in Logan",
+        "summary": "An elderly woman is dead and a man is fighting for life after they were pulled from a burning home in a suburb in southeastern Queensland.",
+        "snippet": "An elderly woman is dead and a man is fighting for life after they were pulled from a burning home in a suburb in southeastern Queensland.",
+        "link": "https://thewest.com.au/news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan-c-23343789",
+        "published": "2026-12-27T01:54:08Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_972a7072576c",
+      "story_headline": "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal",
+      "a": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal",
+        "summary": "Convicted mushroom killer Erin Patterson is set to see out her third Christmas in a maximum-security prison as she nervously awaits the first hurdle in her latest court bid.",
+        "snippet": "Convicted mushroom killer Erin Patterson is set to see out her third Christmas in a maximum-security prison as she nervously awaits the first hurdle in her latest court bid.",
+        "link": "https://www.heraldsun.com.au/news/breaking-news/erin-patterson-convicted-mushroom-poisoner-awaits-decision-on-first-step-of-high-court-appeal/news-story/9a243ffd5beb720a76321f964ff4a534",
+        "published": "2026-12-24T14:29:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal",
+        "summary": "Convicted triple murderer Erin Patterson is set to see out her third Christmas in a prison where she has something in common with two other notorious inmates.",
+        "snippet": "Convicted triple murderer Erin Patterson is set to see out her third Christmas in a prison where she has something in common with two other notorious inmates.",
+        "link": "https://thewest.com.au/news/erin-patterson-convicted-mushroom-poisoner-awaits-decision-on-first-step-of-high-court-appeal-c-23340238",
+        "published": "2026-12-24T22:47:57Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "News Corp"
+      ],
+      "story_id": "s_445f414b947c",
+      "story_headline": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+        "summary": "The stepdaughter of disgraced Bachelor star Sam Wood has broken her social media silence as he awaits sentencing for domestic violence offences.",
+        "snippet": "The stepdaughter of disgraced Bachelor star Sam Wood has broken her social media silence as he awaits sentencing for domestic violence offences.",
+        "link": "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+        "published": "2026-12-24T05:18:16Z",
+        "section": "Culture"
+      },
+      "b": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Sam Wood\u2019s stepdaughter breaks social media silence, sharing family update",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+        "published": "2026-12-25T00:18:00Z",
+        "section": "Culture"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Nine"
+      ],
+      "story_id": "s_5e158844732e",
+      "story_headline": "Father dies after being hit by rubbish truck on Christmas Eve",
+      "a": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Man dies after being hit by garbage truck in Melbourne\u2019s west",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/pedestrian-dies-after-being-struck-by-garbage-truck-in-melbournes-west/news-story/d752b3c2d61b8df8c27a3a63b8e7583e",
+        "published": "2026-12-25T00:14:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Father dies after being hit by rubbish truck on Christmas Eve",
+        "summary": "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home.",
+        "snippet": "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home.",
+        "link": "https://www.smh.com.au/national/father-dies-after-being-hit-by-rubbish-truck-on-christmas-eve-20261225-p61osg.html",
+        "published": "2026-12-25T07:24:02Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Nine"
+      ],
+      "story_id": "s_8b8b62001e70",
+      "story_headline": "Former NSW Liberal candidate Scott Yung charged over unlawful election donations",
+      "a": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Former Liberal candidate Scott Yung charged over unlawful NSW election donations",
+        "summary": "Former Liberal Party candidate Scott Yung has been hit with criminal charges by the NSW Electoral Commission over alleged unlawful campaign contributions tied to his 2019 state election bid for...",
+        "snippet": "Former Liberal Party candidate Scott Yung has been hit with criminal charges by the NSW Electoral Commission over alleged unlawful campaign contributions tied to his 2019 state election bid for...",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/former-liberal-candidate-scott-yung-charged-over-unlawful-nsw-election-donations/news-story/1669f4860b367e027c69ba75a333c4cd",
+        "published": "2026-12-26T18:42:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Former NSW Liberal candidate Scott Yung charged over unlawful election donations",
+        "summary": "The state\u2019s electoral commission has launched legal action against Yung, who ran for the Liberals against Chris Minns in the 2019 state poll.",
+        "snippet": "The state\u2019s electoral commission has launched legal action against Yung, who ran for the Liberals against Chris Minns in the 2019 state poll.",
+        "link": "https://www.smh.com.au/national/nsw/former-nsw-liberal-candidate-scott-yung-charged-over-unlawful-election-donations-20261227-p61ox7.html",
+        "published": "2026-12-27T07:06:26Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "Guardian",
+        "Nine"
+      ],
+      "story_id": "s_ba3a046c0221",
+      "story_headline": "Harry Potter and the Philosopher\u2019s Stone HBO TV series remake captures the magic of wizarding world",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Harry Potter and the Philosopher\u2019s Stone HBO TV series remake captures the magic of wizarding world",
+        "summary": "Millions and millions have been spent, the excitement has been building, as has the controversy. Finally, the new Harry Potter series is here. This is our verdict.",
+        "snippet": "Millions and millions have been spent, the excitement has been building, as has the controversy. Finally, the new Harry Potter series is here. This is our verdict.",
+        "link": "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292",
+        "published": "2026-12-25T08:01:00Z",
+        "section": "Culture"
+      },
+      "b": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Harry Potter and the Philosopher\u2019s Stone review \u2013 the most magical TV imaginable",
+        "summary": "Bigger, better and far more fun than the films, the starry (and goosebump-inducing) new series about The Boy Who Lived casts a spectacular spell indeed It\u2019s been six years and 40,000 auditions in the\u2026",
+        "snippet": "Bigger, better and far more fun than the films, the starry (and goosebump-inducing) new series about The Boy Who Lived casts a spectacular spell indeed It\u2019s been six years and 40,000 auditions in the\u2026",
+        "link": "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review",
+        "published": "2026-12-25T10:45:50Z",
+        "section": "Culture"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "ACM",
+        "Nine"
+      ],
+      "story_id": "s_4bfb2a683b4b",
+      "story_headline": "Head-on crash in regional NSW leaves one dead, five injured",
+      "a": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Snowy Mountains Highway closed after fatal head-on collision at Stony Creek kills male driver",
+        "summary": "A man has died and a woman is in a serious condition following a two-vehicle collision in the Bega Valley on Sunday afternoon.",
+        "snippet": "A man has died and a woman is in a serious condition following a two-vehicle collision in the Bega Valley on Sunday afternoon.",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/snowy-mountains-highway-closed-after-fatal-headon-collision-at-stony-creek-kills-male-driver/news-story/b00828ddc41e61a2cc3d03f767691f9d",
+        "published": "2026-12-26T18:06:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "canberra-times",
+        "outletName": "The Canberra Times",
+        "title": "One dead, five injured: highway closed after collision on NSW South Coast",
+        "summary": "Fatal crash closes Snowy Mountains Highway as police investigate scene.",
+        "snippet": "Fatal crash closes Snowy Mountains Highway as police investigate scene.",
+        "link": "https://www.canberratimes.com.au/story/9414275/children-among-patients-treated-after-two-car-highway-crash?src=rss",
+        "published": "2026-12-27T04:34:00Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Nine",
+        "Seven West Media"
+      ],
+      "story_id": "s_c4a44d412284",
+      "story_headline": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+        "summary": "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson.",
+        "snippet": "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson.",
+        "link": "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+        "published": "2026-12-24T23:36:41Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Todd Murphy to become Australia\u2019s fourth spinner in as many Tests against New Zealand on Boxing Day",
+        "summary": "Todd Murphy has been locked in to become Australia\u2019s fourth spinner in as many Test matches, with the Victorian among a suite of changes in a new-look side which will take on New Zealand at the MCG.",
+        "snippet": "Todd Murphy has been locked in to become Australia\u2019s fourth spinner in as many Test matches, with the Victorian among a suite of changes in a new-look side which will take on New Zealand at the MCG.",
+        "link": "https://thewest.com.au/sport/cricket/todd-murphy-to-become-australias-fourth-spinner-in-as-many-tests-against-new-zealand-on-boxing-day--c-23340489",
+        "published": "2026-12-25T06:15:02Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "News Corp"
+      ],
+      "story_id": "s_51656d7cceec",
+      "story_headline": "Human body parts found in strange package on riverbank",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Human body parts found in strange package on riverbank",
+        "summary": "Human body parts have been uncovered in a suspicious package at a rivermouth, prompting a homicide investigation.",
+        "snippet": "Human body parts have been uncovered in a suspicious package at a rivermouth, prompting a homicide investigation.",
+        "link": "https://thewest.com.au/news/crime/human-body-parts-found-in-strange-package-on-riverbank-c-23339401",
+        "published": "2026-12-24T07:10:12Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "\u2018Enough to make him intrigued\u2019: Human remains found by fisherman at Bundaberg river mouth",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.couriermail.com.au/news/queensland/bundaberg/suspected-human-remains-found-near-bundaberg-boat-ramp-days-before-christmas/news-story/d1cc4f88b506d3db39cfa16520c693d1",
+        "published": "2026-12-25T05:06:50Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Guardian"
+      ],
+      "story_id": "s_a454f5f7515a",
+      "story_headline": "Israel says top Hezbollah military commander killed in air strike",
+      "a": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Israel says top Hezbollah military commander killed in air strike",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/world/israel-says-it-targets-hezbollah-official-in-the-first-strike-near-beirut-in-months/news-story/d610cf7e355e19fb4c4292780e27be03",
+        "published": "2026-12-27T01:17:43Z",
+        "section": "World"
+      },
+      "b": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Hezbollah says top commander killed in Israeli strike near Beirut",
+        "summary": "Abu Issa killed in first such strike on a senior Hezbollah figure under Israel\u2019s new leadership The Israeli military killed Hezbollah\u2019s military commander south of Beirut, the Iran-backed militant\u2026",
+        "snippet": "Abu Issa killed in first such strike on a senior Hezbollah figure under Israel\u2019s new leadership The Israeli military killed Hezbollah\u2019s military commander south of Beirut, the Iran-backed militant\u2026",
+        "link": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+        "published": "2026-12-27T05:40:00Z",
+        "section": "World"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Guardian",
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_f8fe59d2002d",
+      "story_headline": "Jake Paul\u2019s boxing career at a crossroads after brutal knockout by C\u00e9dric Doumb\u00e9",
+      "a": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Jake Paul\u2019s boxing career at a crossroads after brutal knockout by C\u00e9dric Doumb\u00e9",
+        "summary": "Frenchman flattens Paul with one second left in sixth Anthony Joshua watches from ringside in Dubai Cameron beats Mayer again to retain unified titles In pictures: Jake Paul\u2019s Christmas knockout\u2026",
+        "snippet": "Frenchman flattens Paul with one second left in sixth Anthony Joshua watches from ringside in Dubai Cameron beats Mayer again to retain unified titles In pictures: Jake Paul\u2019s Christmas knockout\u2026",
+        "link": "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement",
+        "published": "2026-12-24T23:25:20Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e",
+        "published": "2026-12-25T00:10:00Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media",
+        "Nine"
+      ],
+      "story_id": "s_45b7cb18b89f",
+      "story_headline": "Jelena Dokic announces engagement to partner Yane Veselinov",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Jelena Dokic announces engagement to partner Yane Veselinov",
+        "summary": "Jelena Dokic has announced her engagement to partner Yane Veselinov, sharing the news in an Instagram post on Sunday.",
+        "snippet": "Jelena Dokic has announced her engagement to partner Yane Veselinov, sharing the news in an Instagram post on Sunday.",
+        "link": "https://www.themercury.com.au/entertainment/jelena-dokic-announces-engagement-to-partner-yane-veselinov/news-story/64e9ada5d4fcb82f2313748744eeb4f3",
+        "published": "2026-12-26T17:57:00Z",
+        "section": "Culture"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Jelena Dokic announces engagement to partner Yane Veselinov",
+        "summary": "One of Australia\u2019s best-known former tennis stars has revealed she is engaged, sharing the happy news with fans in a heartfelt social media post.",
+        "snippet": "One of Australia\u2019s best-known former tennis stars has revealed she is engaged, sharing the happy news with fans in a heartfelt social media post.",
+        "link": "https://thewest.com.au/entertainment/jelena-dokic-announces-engagement-to-partner-yane-veselinov-c-23344104",
+        "published": "2026-12-27T05:14:22Z",
+        "section": "Culture"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Nine"
+      ],
+      "story_id": "s_6df7ce934969",
+      "story_headline": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
+        "summary": "KPMG\u2019s international chiefs have approved a bailout for the audit and consulting giant\u2019s scandal-hit Australian offshoot, following a protracted crisis around the mishandling of sensitive client...",
+        "snippet": "KPMG\u2019s international chiefs have approved a bailout for the audit and consulting giant\u2019s scandal-hit Australian offshoot, following a protracted crisis around the mishandling of sensitive client...",
+        "link": "https://www.couriermail.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb",
+        "published": "2026-12-24T19:00:00Z",
+        "section": "Business"
+      },
+      "b": {
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "title": "KPMG global bosses approve bailout of scandal-hit Australia business",
+        "summary": "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving.",
+        "snippet": "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving.",
+        "link": "https://www.afr.com/companies/professional-services/kpmg-global-bosses-approve-bailout-of-scandal-hit-australia-business-20261225-p61or7",
+        "published": "2026-12-24T21:24:19Z",
+        "section": "Business"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Nine",
+        "News Corp"
+      ],
+      "story_id": "s_d32f9f832848",
+      "story_headline": "Loved the first Harry Potter film? The new show does it better",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Loved the first Harry Potter film? The new show does it better",
+        "summary": "The story of the boy wizard has been given new life in this laugh-out-loud and moving adaptation.",
+        "snippet": "The story of the boy wizard has been given new life in this laugh-out-loud and moving adaptation.",
+        "link": "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+        "published": "2026-12-25T08:00:00Z",
+        "section": "Culture"
+      },
+      "b": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "First impressions of the new Harry Potter show",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a",
+        "published": "2026-12-25T10:06:25Z",
+        "section": "Culture"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "Nine"
+      ],
+      "story_id": "s_aec576ae9607",
+      "story_headline": "Man charged over $500,000 Christmas Eve house fire in Perth\u2019s south",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Man, 37, charged over Christmas Eve house fire which left property with $500,000 damage bill",
+        "summary": "Emergency services rushed to the scene following reports of a house fire in Booragoon on Thursday evening.",
+        "snippet": "Emergency services rushed to the scene following reports of a house fire in Booragoon on Thursday evening.",
+        "link": "https://thewest.com.au/news/crime/man-37-charged-over-christmas-eve-house-fire-which-left-property-with-500000-damage-bill-c-23340393",
+        "published": "2026-12-25T01:40:42Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Man charged over $500,000 Christmas Eve house fire in Perth\u2019s south",
+        "summary": "Emergency services rushed to the scene but half a million dollars of damage was caused by the time the fire was extinguished.",
+        "snippet": "Emergency services rushed to the scene but half a million dollars of damage was caused by the time the fire was extinguished.",
+        "link": "https://www.smh.com.au/national/western-australia/man-charged-over-500-000-christmas-eve-house-fire-in-perth-s-south-20261225-p61os9.html",
+        "published": "2026-12-25T06:01:30Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "News Corp"
+      ],
+      "story_id": "s_d0680945eed7",
+      "story_headline": "Man fighting for life following suspected stolen vehicle crash in Perth\u2019s eastern suburbs",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Man fighting for life following suspected stolen vehicle crash in Perth\u2019s eastern suburbs",
+        "summary": "A man is fighting for life following a suspected stolen vehicle crash in Perth\u2019s eastern suburbs.",
+        "snippet": "A man is fighting for life following a suspected stolen vehicle crash in Perth\u2019s eastern suburbs.",
+        "link": "https://thewest.com.au/news/crime/man-fighting-for-life-following-suspected-stolen-vehicle-crash-in-perths-eastern-suburbs-c-23340678",
+        "published": "2026-12-25T05:32:56Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Car bursts into flames in Christmas Day crash",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.couriermail.com.au/news/queensland/drivers-escape-injury-after-car-bursts-into-flames-in-christmas-day-inala-crash/news-story/86a972f0f479592da97c89ca142f5f04",
+        "published": "2026-12-25T06:07:01Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Seven West Media",
+        "Nine",
+        "News Corp"
+      ],
+      "story_id": "s_20cf914f0254",
+      "story_headline": "Middle East energy giant returns with $615 million deal for piece of Browse gas project",
+      "a": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Middle East energy giant returns with $615 million deal for piece of Browse gas project",
+        "summary": "The purchase of the 10.67 per cent stake comes just six weeks after the Abu Dhabi investor agreed a $2 billion entry into the North West Shelf.",
+        "snippet": "The purchase of the 10.67 per cent stake comes just six weeks after the Abu Dhabi investor agreed a $2 billion entry into the North West Shelf.",
+        "link": "https://thewest.com.au/business/mergers-and-acquisitions/middle-east-energy-giant-returns-with-615-million-deal-for-piece-of-browse-gas-project-c-23338043",
+        "published": "2026-12-24T00:43:51Z",
+        "section": "Business"
+      },
+      "b": {
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "title": "Abu Dhabi\u2019s XRG adds Woodside\u2019s $30b Browse to Australian gas plans",
+        "summary": "The $400 million deal comes less than two weeks after ADNOC\u2019s investment arm took a major stake in the North West Shelf LNG facility.",
+        "snippet": "The $400 million deal comes less than two weeks after ADNOC\u2019s investment arm took a major stake in the North West Shelf LNG facility.",
+        "link": "https://www.afr.com/companies/energy/abu-dhabi-s-xrg-adds-woodside-s-30b-browse-to-australian-gas-plans-20261224-p61oo0",
+        "published": "2026-12-24T03:10:53Z",
+        "section": "Business"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_facd6953ea18",
+      "story_headline": "Police arrest driver after man allegedly stabbed in chest with spear gun",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Police arrest driver after man allegedly stabbed in chest with spear gun",
+        "summary": "A man has been arrested after a 65-year-old man was allegedly stabbed in the chest with a spear gun. NSW Police arrested a man in Newcastle after he fled the scene of an alleged assault in a Jeep...",
+        "snippet": "A man has been arrested after a 65-year-old man was allegedly stabbed in the chest with a spear gun. NSW Police arrested a man in Newcastle after he fled the scene of an alleged assault in a Jeep...",
+        "link": "https://www.couriermail.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+        "published": "2026-12-26T14:40:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Police arrest driver after man allegedly stabbed in chest with spear gun",
+        "summary": "Police have arrested a 39-year-old man after a 65-year-old was allegedly stabbed in the chest with a spear gun.",
+        "snippet": "Police have arrested a 39-year-old man after a 65-year-old was allegedly stabbed in the chest with a spear gun.",
+        "link": "https://thewest.com.au/news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun-c-23343901",
+        "published": "2026-12-27T02:59:18Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media",
+        "Nine"
+      ],
+      "story_id": "s_85c49d0c5536",
+      "story_headline": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
+      "a": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
+        "summary": "Police are continuing a search for a missing kayaker at Kangaroo Lake in northern Victoria, with authorities holding grave concerns for the 24-year-old man\u2019s safety.",
+        "snippet": "Police are continuing a search for a missing kayaker at Kangaroo Lake in northern Victoria, with authorities holding grave concerns for the 24-year-old man\u2019s safety.",
+        "link": "https://www.heraldsun.com.au/news/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d",
+        "published": "2026-12-26T20:37:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
+        "summary": "A family Christmas visit has ended in heartbreak as emergency crews search for a missing young father after a Boxing Day kayaking trip.",
+        "snippet": "A family Christmas visit has ended in heartbreak as emergency crews search for a missing young father after a Boxing Day kayaking trip.",
+        "link": "https://thewest.com.au/news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria-c-23344405",
+        "published": "2026-12-27T08:08:20Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_ec44630ac263",
+      "story_headline": "Police hunt rider after tunnel escape",
+      "a": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+        "summary": "A police hunt was underway on Sunday evening after a motorcyclist led officers through Brisbane\u2019s south before disappearing into the city\u2019s tunnel network.",
+        "snippet": "A police hunt was underway on Sunday evening after a motorcyclist led officers through Brisbane\u2019s south before disappearing into the city\u2019s tunnel network.",
+        "link": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+        "published": "2026-12-26T21:57:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+        "summary": "A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane\u2019s tunnel network during a police pursuit.",
+        "snippet": "A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane\u2019s tunnel network during a police pursuit.",
+        "link": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+        "published": "2026-12-27T09:32:41Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_63d354b6406d",
+      "story_headline": "Pope Leo appeals for unity in \u2018complicated\u2019 world on Christmas Eve",
+      "a": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Pope Leo appeals for unity in \u2018complicated\u2019 world on Christmas Eve",
+        "summary": "Thousands of Catholic faithful gathered at the Vatican on Thursday (December 24) as Pope Leo lamented the \"tangled threads\" of world affairs during a Christmas Eve Mass in St. Peter's Basilica,...",
+        "snippet": "Thousands of Catholic faithful gathered at the Vatican on Thursday (December 24) as Pope Leo lamented the \"tangled threads\" of world affairs during a Christmas Eve Mass in St. Peter's Basilica,...",
+        "link": "https://www.theaustralian.com.au/news/pope-leo-appeals-for-unity-in-complicated-world-on-christmas-eve/video/e214b9b0ce6ea5d37811b448f9a19510",
+        "published": "2026-12-24T19:08:00Z",
+        "section": "News"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Pope Leo's Christmas Eve message appeals for unity",
+        "summary": "Pope Leo has spoken about the risks posed by AI in his Christmas Day sermon in St Peter's Basilica.",
+        "snippet": "Pope Leo has spoken about the risks posed by AI in his Christmas Day sermon in St Peter's Basilica.",
+        "link": "https://thewest.com.au/news/christmas/pope-leos-christmas-eve-message-appeals-for-unity-c-23340191",
+        "published": "2026-12-24T22:16:11Z",
+        "section": "News"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "Nine",
+        "News Corp",
+        "Guardian",
+        "Seven West Media"
+      ],
+      "story_id": "s_e6a0c75e9d18",
+      "story_headline": "Seasickness and sleep deprivation won\u2019t deter Sydney to Hobart odd couple",
+      "a": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Seasickness and sleep deprivation won\u2019t deter Sydney to Hobart odd couple",
+        "summary": "Annie Stevenson and Peter Winter will sail the smallest boat in this year\u2019s race down Australia\u2019s east coast.",
+        "snippet": "Annie Stevenson and Peter Winter will sail the smallest boat in this year\u2019s race down Australia\u2019s east coast.",
+        "link": "https://www.smh.com.au/sport/sailing/seasickness-and-sleep-deprivation-won-t-deter-sydney-to-hobart-odd-couple-20261225-p61ok8.html",
+        "published": "2026-12-25T02:33:00Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "\u2018Hi, this is my fiance\u2019: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+        "summary": "Australia\u2019s biggest sporting couple are officially engaged with Nathan Cleary and Mary Fowler sharing the special news on social media.",
+        "snippet": "Australia\u2019s biggest sporting couple are officially engaged with Nathan Cleary and Mary Fowler sharing the special news on social media.",
+        "link": "https://www.adelaidenow.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb",
+        "published": "2026-12-26T13:08:00Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Seven West Media"
+      ],
+      "story_id": "s_3dc2f62535dc",
+      "story_headline": "Stunning catch sends Steve Smith on his way",
+      "a": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Stunning catch sends Steve Smith on his way",
+        "summary": "",
+        "snippet": "",
+        "link": "https://www.theaustralian.com.au/sport/cricket/stunning-catch-sends-steve-smith-on-his-way/video/74e9d425b54bdf171a0f781cec34847f",
+        "published": "2026-12-26T23:35:01Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "New Zealand\u2019s Glenn Phillips takes catch of the summer to dismiss Steve Smith in Boxing Day Test",
+        "summary": "New Zealand\u2019s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia\u2019s collapse on the second day of the Boxing Day Test. WATCH IT HERE.",
+        "snippet": "New Zealand\u2019s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia\u2019s collapse on the second day of the Boxing Day Test. WATCH IT HERE.",
+        "link": "https://thewest.com.au/sport/cricket/new-zealands-glenn-phillips-takes-catch-of-the-summer-to-dismiss-steve-smith-in-boxing-day-test-c-23343578",
+        "published": "2026-12-27T00:10:42Z",
+        "section": "Sport"
+      }
+    },
+    {
+      "kind": "genuine_multi_owner",
+      "expected": false,
+      "reason": "different owners",
+      "owners": [
+        "News Corp",
+        "Nine"
+      ],
+      "story_id": "s_20bfca2bd422",
+      "story_headline": "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues",
+      "a": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues",
+        "summary": "The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028.",
+        "snippet": "The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028.",
+        "link": "https://www.couriermail.com.au/sport/nrl/sydney-roosters-sign-herbie-farnworth-on-major-deal-from-2028-as-dolphins-exodus-continues/news-story/a82494adc429f1d6fadaf6b0949e2719",
+        "published": "2026-12-24T14:42:00Z",
+        "section": "Sport"
+      },
+      "b": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Roosters land Herbie Farnworth as Tedesco\u2019s successor on $1.2m-a-year deal",
+        "summary": "The reigning premiers have set their fullback succession plan in motion by landing one of the NRL\u2019s most in-demand stars.",
+        "snippet": "The reigning premiers have set their fullback succession plan in motion by landing one of the NRL\u2019s most in-demand stars.",
+        "link": "https://www.smh.com.au/sport/nrl/roosters-land-herbie-farnworth-as-tedesco-s-successor-on-1-2m-a-year-deal-20261225-p61os2.html",
+        "published": "2026-12-25T03:57:23Z",
+        "section": "Sport"
+      }
+    }
+  ]
+}

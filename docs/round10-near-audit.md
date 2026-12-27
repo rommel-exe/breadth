@@ -1,0 +1,28 @@
+# Round 10 near-miss audit (honest genuine multi-owner set)
+
+Live snapshot: 2026-12-27T12:40:35Z. Genuine multi-owner stories: 54. Same-owner copy cards and syndicated cards are excluded.
+
+Method: same section, disjoint outlet sets, span within 48 hours. Every such genuine multi-owner pair is listed, not only those with 2+ shared headline words or the top 100. A pair is marked **YES** when the collector's rules say it would merge; no manual exceptions are used. Pairs with overlapping outlets cannot merge because a story cannot hold the same outlet twice.
+
+Same-section genuine pairs with disjoint outlet sets (the near-audit universe): 15; at 2+ shared words: 0; at 3+ shared words: 0. Every one is listed: 15. Pairs that still should merge: 0.
+
+| # | Words | Hours | Section | Shared words | Headline A | Headline B | Should merge? | Exact rule |
+|---:|---:|---:|---|---|---|---|---|---|
+| 1 | 1 | 13.26 | Sport | continu | Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues | British ace to skip Australian Open to protect comeback | no | no shared named anchor: shared title words ['continu']; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 2 | 1 | 24.16 | News | head | Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding | Head-on crash in regional NSW leaves one dead, five injured | no | no shared named anchor: shared title words ['head']; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 3 | 1 | 28.62 | Business | hit | KPMG International approves financial lifeline to stem partner exodus at Australian branch | WA iron ore: Fortescue seals deal with China’s iron ore cartel CMRG | no | no shared named anchor: shared title words ['hit']; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 4 | 0 | 12.27 | News |  | Father dies after being hit by rubbish truck on Christmas Eve | Pope Leo appeals for unity in ‘complicated’ world on Christmas Eve | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 5 | 0 | 16.47 | News |  | Father dies after being hit by rubbish truck on Christmas Eve | Ukraine, Russia trade blame as Christmas truce begins | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 6 | 0 | 17.71 | News |  | Former NSW Liberal candidate Scott Yung charged over unlawful election donations | ‘Lost one of our own’: Police officer dies chasing man from station | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 7 | 0 | 18.65 | News |  | Head-on crash in regional NSW leaves one dead, five injured | ‘Lost one of our own’: Police officer dies chasing man from station | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 8 | 0 | 24.16 | News |  | Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding | Former NSW Liberal candidate Scott Yung charged over unlawful election donations | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 9 | 0 | 24.23 | News |  | Father dies after being hit by rubbish truck on Christmas Eve | Human body parts found in strange package on riverbank | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 10 | 0 | 26.97 | World |  | Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead | Trump won’t veto US chip export control bill despite ‘problems’ | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 11 | 0 | 33.40 | News |  | Father dies after being hit by rubbish truck on Christmas Eve | Taylor demands answers on cyber outages as Labor shutters websites for holidays | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 12 | 0 | 44.13 | World |  | Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead | World news live: Chilling footage shows what Iran is building | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 13 | 0 | 45.15 | World |  | As Christian executions and arrests rise, the faithful celebrate Christmas in Iran | Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 14 | 0 | 45.50 | Culture |  | Loved the first Harry Potter film? The new show does it better | Australian sport royalty Cleary and Fowler announce engagement | no | no shared named anchor: shared title words []; no shared name/place and neither story has an empty snippet for the title-only fallback |
+| 15 | 0 | 45.50 | Culture |  | Loved the first Harry Potter film? The new show does it better | Harry Potter and the Philosopher’s Stone HBO TV series remake captures the magic of wizarding world | no | multi-name rule needs 3 shared names or at least 1 shared headline word |
+
+Totals: 15 genuine multi-owner pairs listed; should-have-merged: 0.
+

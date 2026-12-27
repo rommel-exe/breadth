@@ -1,0 +1,182 @@
+#!/usr/bin/env node
+// Permanent deployed-build browser check (Round 10).
+// Run: node tests/deployed_browser_check.mjs
+import { chromium } from "playwright";
+
+const BASE_URL = (process.env.BROWSER_BASE_URL || "https://rommel-exe.github.io/breadth/").replace(/\/?$/, "/");
+const failures = [];
+const checks = [];
+function check(name, condition, detail = "") {
+  if (condition) {
+    checks.push(name);
+    console.log(`PASS: ${name}`);
+  } else {
+    failures.push(`${name}${detail ? ` (${detail})` : ""}`);
+    console.log(`FAIL: ${name}${detail ? ` (${detail})` : ""}`);
+  }
+}
+function num(text) {
+  const match = String(text || "").replace(/,/g, "").match(/\d+/);
+  return match ? Number(match[0]) : NaN;
+}
+function storyMatchesSearch(story, query) {
+  const parts = [story.headline || "", ...(Array.isArray(story.sharedFacts) ? story.sharedFacts : [])];
+  for (const entry of story.outlets || []) {
+    parts.push(entry.headline || "", entry.outletName || "", entry.snippet || "");
+    for (const update of entry.articles || []) {
+      parts.push(update.headline || "", update.snippet || "", update.title || "");
+    }
+  }
+  return parts.join(" ").toLowerCase().includes(query.toLowerCase());
+}
+async function fetchLiveData(base) {
+  const indexResponse = await fetch(new URL("data/index.json", base));
+  if (!indexResponse.ok) throw new Error(`index HTTP ${indexResponse.status}`);
+  const index = await indexResponse.json();
+  const stories = [];
+  for (const shard of index.shards || []) {
+    const response = await fetch(new URL(`data/${shard.file}`, base));
+    if (!response.ok) throw new Error(`shard ${shard.file} HTTP ${response.status}`);
+    const doc = await response.json();
+    stories.push(...(doc.stories || []));
+  }
+  return { index, stories };
+}
+async function scrollWidthOk(page) {
+  return page.evaluate(() => {
+    const doc = document.documentElement;
+    const body = document.body;
+    return Math.max(doc.scrollWidth, body ? body.scrollWidth : 0) <= Math.max(doc.clientWidth, body ? body.clientWidth : 0) + 1;
+  });
+}
+async function cardCount(page) {
+  return page.locator("#feed > article.article").count();
+}
+async function waitForCards(page, expected, total) {
+  await page.waitForFunction(
+    ({ expected, total }) => {
+      const cards = document.querySelectorAll("#feed > article.article").length;
+      const result = document.getElementById("resultCount")?.textContent || "";
+      return cards === expected && result.includes(`of ${total} total`) && !document.querySelector("#feed .loading-older");
+    },
+    { expected, total },
+    { timeout: 90000 }
+  );
+}
+
+const { index, stories } = await fetchLiveData(BASE_URL);
+const expectedSearch = stories.filter((story) => storyMatchesSearch(story, "Sydney to Hobart")).length;
+const browser = await chromium.launch({ headless: true });
+try {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, cacheEnabled: false });
+  const page = await context.newPage();
+  await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#labelChips .chip[data-label]", { timeout: 60000 });
+  await page.waitForFunction(() => document.querySelectorAll("#outletChips .chip").length > 1, null, { timeout: 60000 });
+
+  const note = await page.locator("#outletChipNote").textContent().catch(() => "");
+  check("outlet chip explanation line is present", /outlet chip counts a story under every outlet/i.test(note || ""), String(note || "").slice(0, 100));
+
+  const chipData = await page.locator("#labelChips .chip[data-label]").evaluateAll((buttons) =>
+    buttons.map((button) => ({
+      label: button.dataset.label,
+      count: button.querySelector(".count") ? Number(button.querySelector(".count").textContent.replace(/,/g, "")) : null,
+    }))
+  );
+  const labeled = chipData.filter((item) => item.label !== "all" && Number.isFinite(item.count));
+  check("label chips carry counts", labeled.length > 0, JSON.stringify(labelChipsForLog(labeled)));
+  let firstPublishChecked = 0;
+  for (const item of labeled) {
+    await page.evaluate((label) => {
+      const button = [...document.querySelectorAll("#labelChips .chip[data-label]")].find((b) => b.dataset.label === label);
+      if (button) button.click();
+    }, item.label);
+    await waitForCards(page, item.count, index.storyCount);
+    const actual = await cardCount(page);
+    check(`label chip "${item.label}" card count equals chip number`, actual === item.count, `chip ${item.count}, cards ${actual}`);
+    const expectedFromIndex = Number(index.labelStoryCounts?.[item.label]);
+    check(`label chip "${item.label}" matches deployed index`, !Number.isFinite(expectedFromIndex) || expectedFromIndex === item.count, `index ${expectedFromIndex}, chip ${item.count}`);
+    const firstTexts = await page.locator("#feed > article.article .story-first").allTextContents();
+    for (const text of firstTexts) {
+      if (!text.trim().startsWith("First to publish:")) continue;
+      firstPublishChecked += 1;
+      const hasUnit = /\b\d+\s*(?:min|h)\b/.test(text) || /level with the second outlet/i.test(text);
+      if (!hasUnit) {
+        check("first-publish time has a unit", false, text.slice(0, 120));
+      }
+    }
+  }
+  check("first-publish lines were checked", firstPublishChecked > 0, `checked ${firstPublishChecked}`);
+  check("first-publish times have a unit (min or h)", !failures.some((item) => item.startsWith("first-publish time has a unit")));
+
+  // Search check.
+  await page.evaluate(() => {
+    const all = [...document.querySelectorAll("#labelChips .chip[data-label]")].find((b) => b.dataset.label === "all");
+    if (all) all.click();
+  });
+  await page.waitForFunction(() => !document.querySelector("#feed .loading-older"), null, { timeout: 60000 }).catch(() => {});
+  await page.fill("#search", "Sydney to Hobart");
+  await page.waitForFunction(
+    ({ expected, total }) => {
+      const cards = document.querySelectorAll("#feed > article.article").length;
+      const result = document.getElementById("resultCount")?.textContent || "";
+      return cards === expected && result.includes(`of ${total} total`);
+    },
+    { expected: expectedSearch, total: index.storyCount },
+    { timeout: 90000 }
+  );
+  const searchCards = await cardCount(page);
+  check('search "Sydney to Hobart" returns the expected count', searchCards === expectedSearch, `expected ${expectedSearch}, cards ${searchCards}`);
+
+  // About numbers add up.
+  await page.goto(new URL("about.html", BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 });
+  const quality = await page.locator("#dataQuality dl.quality-list > div").evaluateAll((rows) => {
+    const out = {};
+    for (const row of rows) {
+      const dt = row.querySelector("dt")?.textContent?.trim() || "";
+      const dd = row.querySelector("dd")?.textContent?.trim() || "";
+      out[dt] = dd;
+    }
+    return out;
+  });
+  const totalStories = num(quality["Stories"]);
+  const categories = [
+    ["single outlet", num(quality["Single-outlet stories"])],
+    ["genuine multi-outlet", num(Object.entries(quality).find(([key]) => key.startsWith("Genuine multi-outlet stories"))?.[1])],
+    ["same-owner copy", num(quality["Same-owner copy cards"])],
+    ["syndicated non-news", num(quality["Syndicated non-news cards"])],
+  ];
+  const categorySum = categories.reduce((sum, [, value]) => sum + value, 0);
+  check("About story categories add up to Stories", Number.isFinite(totalStories) && totalStories === categorySum, `${categories.map(([name, value]) => `${name}=${value}`).join(", ")}, sum=${categorySum}, stories=${totalStories}`);
+  const q = index.quality || {};
+  check("About single-outlet story count matches index", categories[0][1] === Number(q.singleOutletStories), `${categories[0][1]} vs ${q.singleOutletStories}`);
+  check("About genuine multi-outlet count matches index", categories[1][1] === Number(q.genuineMultiOutletStories), `${categories[1][1]} vs ${q.genuineMultiOutletStories}`);
+  check("About same-owner copy count matches index", categories[2][1] === Number(q.sameOwnerCopyStories), `${categories[2][1]} vs ${q.sameOwnerCopyStories}`);
+  check("About syndicated non-news count matches index", categories[3][1] === Number(q.syndicatedStories), `${categories[3][1]} vs ${q.syndicatedStories}`);
+
+  // No horizontal overflow at desktop and 390x844 on home and About.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#feed > article.article", { timeout: 60000 });
+  check("no horizontal overflow at desktop width (home)", await scrollWidthOk(page));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(200);
+  check("no horizontal overflow at 390x844 (home)", await scrollWidthOk(page));
+  await page.goto(new URL("about.html", BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 });
+  check("no horizontal overflow at 390x844 (About)", await scrollWidthOk(page));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.waitForTimeout(200);
+  check("no horizontal overflow at desktop width (About)", await scrollWidthOk(page));
+} finally {
+  await browser.close();
+}
+if (failures.length) {
+  console.error(`\nDeployed browser check FAILED (${failures.length}):\n- ${failures.join("\n- ")}`);
+  process.exit(1);
+}
+console.log(`\nDeployed browser check passed (${checks.length} checks) on ${BASE_URL}`);
+function labelChipsForLog(items) {
+  return items.map((item) => `${item.label}=${item.count}`);
+}

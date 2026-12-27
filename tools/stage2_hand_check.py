@@ -48,7 +48,11 @@ def main() -> int:
         trace_by_story[story["id"]] = [record for record in trace if set(record["links"]) <= links]
 
     grouped = sorted(
-        (story for story in stories if int(story.get("outletCount") or 0) >= 2 and not story.get("syndicated")),
+        (story for story in stories
+         if int(story.get("outletCount") or 0) >= 2
+         and not story.get("syndicated")
+         and not story.get("sameOwnerCopy")
+         and int(story.get("ownerGroupCount") or 0) >= 2),
         key=lambda story: (-int(story["outletCount"]), story["headline"], story["id"]),
     )
     all_four_plus = [story for story in grouped if int(story["outletCount"]) >= 4]
@@ -64,15 +68,16 @@ def main() -> int:
         return 1
 
     lines: list[str] = []
-    lines.append("# Breadth Stage 2 hand check: 50 grouped stories")
+    lines.append("# Breadth Stage 2 hand check: 50 genuine multi-outlet stories")
     lines.append("")
     lines.append(f"Generated from saved data: `docs/data/index.json` updated `{index.get('updated')}`. "
-                 f"{len(articles)} articles, {len(stories)} stories, {len(grouped)} grouped stories "
-                 f"({sum(1 for s in grouped if s['outletCount'] >= 4)} with 4 or more outlets).")
+                 f"{len(articles)} articles, {len(stories)} stories, {len(grouped)} genuine multi-outlet stories "
+                 f"(2+ different owners; same-owner copies and syndicated cards excluded; "
+                 f"{sum(1 for s in grouped if s['outletCount'] >= 4)} with 4 or more outlets).")
     lines.append("")
     lines.append(f"Selection: all {len(all_four_plus)} stories with 4 or more outlets, plus "
-                 f"{len(sample)} random stories from the other {len(rest)} grouped stories "
-                 f"(fixed seed {SEED}). Every list below is a grouped story (2 or more outlets).")
+                 f"{len(sample)} random stories from the other {len(rest)} genuine multi-outlet stories "
+                 f"(fixed seed {SEED}). Every list below has 2 or more different owners.")
     lines.append("")
     lines.append("How to use this list: read each story's outlets, headlines, shared facts and merge reason. "
                  "Mark **right** or **wrong** for each story in the table below. A wrong mark means the "

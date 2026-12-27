@@ -248,7 +248,7 @@ sport_a = article(
     "The Lions beat the Magpies 96 to 68 at the MCG.", "2026-12-20T05:00:00Z", "sport-a", section="Sport",
 )
 sport_b = article(
-    "b", "Lions down Magpies 96-68 in grand final",
+    "c", "Lions down Magpies 96-68 in grand final",
     "The Lions beat the Magpies 96 to 68 at the MCG.", "2026-12-20T06:00:00Z", "sport-b", section="Sport",
 )
 sport_same, _ = run_group([sport_a, sport_b], "2026-12-21T00:00:00Z")
@@ -262,7 +262,8 @@ check(
     "sports reports with the same teams and score merge using the team name anchors",
     len(sport_same) == 1
     and sport_same[0]["outletCount"] == 2
-    and any(fact in ("96", "68") for fact in sport_facts)
+    and not sport_same[0].get("sameOwnerCopy")
+    and any("96" in fact and any(ch.isalpha() for ch in fact) for fact in sport_facts)
     and len(sport_same[0]["outlets"]) == 2,
     str([(s["outletCount"], s["sharedFacts"]) for s in sport_same]),
 )
@@ -1163,7 +1164,8 @@ for saved_story in saved_data_stories:
     outlet_ids = [entry.get("outlet") for entry in outlet_entries]
     for entry in outlet_entries:
         info = c._outlet_details(entry.get("outlet"), saved_real_outlets_map)
-        expected_split[c._label_bucket(entry.get("label") or info.get("label"))] += 1
+        if not saved_story.get("sameOwnerCopy"):
+            expected_split[c._label_bucket(entry.get("label") or info.get("label"))] += 1
         if info.get("group") not in story_groups:
             story_groups.append(info.get("group"))
     earliest = min(story_articles, key=lambda item: (item.get("published") or "", item.get("outlet") or "", item.get("link") or "", item.get("title") or ""))
@@ -1172,7 +1174,13 @@ for saved_story in saved_data_stories:
         outlet_links[entry.get("outlet")] = [str(a.get("link") or "") for a in (entry.get("articles") or []) if isinstance(a, dict)]
     counts_ok = all(1 <= len(outlet_links.get(outlet, [])) <= 3 for outlet in outlet_ids)
     links_ok = sorted(link for links in outlet_links.values() for link in links) == sorted(saved_story.get("articleLinks") or [])
-    expected_facts, expected_few = c._shared_facts([saved_feature_by_link[link] for link in (saved_story.get("articleLinks") or []) if link in saved_feature_by_link])
+    if saved_story.get("sameOwnerCopy") or saved_story.get("syndicated"):
+        expected_facts, expected_few = [], True
+    else:
+        expected_facts, expected_few = c._shared_facts(
+            [saved_feature_by_link[link] for link in (saved_story.get("articleLinks") or []) if link in saved_feature_by_link],
+            saved_story.get("headline") or "",
+        )
     if (
         saved_story.get("split") != expected_split
         or int(saved_story.get("outletCount") or 0) != len(outlet_entries)
@@ -1624,7 +1632,7 @@ ctx.globalThis = ctx;
 vm.createContext(ctx);
 vm.runInContext(src + '\n;globalThis.__about={renderDataQuality};', ctx);
 ctx.__about.renderDataQuality(
-  { updated: '2026-12-20T03:00:00Z', total: 5, storyCount: 4, outletCounts: { 'outlet-a': 3, 'outlet-b': 2 }, quality: { storyCount: 4, groupedStories: 2, singleOutletStories: 2, syndicatedStories: 1, defaultSectionCount: 0, duplicateLinks: 0, titleFollowUpGroups: 0, titleFollowUpStories: 0, titleDuplicateGroups: 0, oldestPublished: '2026-12-17T02:00:00Z' } },
+  { updated: '2026-12-20T03:00:00Z', total: 5, storyCount: 4, outletCounts: { 'outlet-a': 3, 'outlet-b': 2 }, quality: { storyCount: 4, groupedStories: 2, genuineMultiOutletStories: 2, singleOutletStories: 1, sameOwnerCopyStories: 0, syndicatedStories: 1, defaultSectionCount: 0, duplicateLinks: 0, titleFollowUpGroups: 0, titleFollowUpStories: 0, titleDuplicateGroups: 0, oldestPublished: '2026-12-17T02:00:00Z' } },
   { outlets: [{ id: 'outlet-a', name: 'Outlet A', group: 'Group One' }, { id: 'outlet-b', name: 'Outlet B' }] },
   null
 );
@@ -1639,15 +1647,17 @@ console.log(JSON.stringify({ html: elements.dataQuality.innerHTML, footerSnapsho
 about_result = about_probe()
 about_html = about_result["html"]
 check(
-    "About shows Articles and Stories separately, grouped and single stories add up, and names ungrouped outlets",
+    "About shows Articles and Stories separately, honest story categories add up, and names ungrouped outlets",
     "<dt>Articles</dt><dd>5</dd>" in about_html
     and "<dt>Stories</dt><dd>4</dd>" in about_html
-    and "Grouped stories" in about_html
-    and "2 stories" in about_html
     and "Single-outlet stories" in about_html
+    and "Genuine multi-outlet stories (2+ different owners)" in about_html
+    and "Same-owner copy cards" in about_html
+    and "Syndicated non-news cards" in about_html
+    and "1 story" in about_html
     and "2 stories" in about_html
-    and "Syndicated items" in about_html
-    and "1 items" in about_html
+    and "0 cards" in about_html
+    and "1 cards" in about_html
     and "Outlet B (counted as its own group)" in about_html
     and about_result.get("footerSnapshot") not in ("", "Not available"),
     about_html[:700],
@@ -1783,14 +1793,14 @@ for saved_story in saved_data_stories:
         round9_expected_outlet_counts[outlet_id] = round9_expected_outlet_counts.get(outlet_id, 0) + 1
 saved_quality = saved_data_index.get("quality") or {}
 check(
-    "near-identical cartoon and crossword items are one Syndicated item, excluded from outlet coverage counts, and About grouped+single adds up",
+    "near-identical cartoon and crossword items are one Syndicated item, excluded from outlet coverage counts, and honest story categories add up",
     len(round9_syndicated) == 2
     and any("Best of cartoons" in title for title in round9_syn_titles)
     and any("get cross" in title.lower() for title in round9_syn_titles)
     and saved_data_index.get("labelStoryCounts", {}).get("Syndicated") == 2
     and saved_quality.get("syndicatedStories") == 2
     and round9_expected_outlet_counts == saved_data_index.get("outletStoryCounts")
-    and int(saved_quality.get("groupedStories") or 0) + int(saved_quality.get("singleOutletStories") or 0) == int(saved_data_index.get("storyCount") or 0),
+    and sum(int(saved_quality.get(key) or 0) for key in ("singleOutletStories", "genuineMultiOutletStories", "sameOwnerCopyStories", "syndicatedStories")) == int(saved_data_index.get("storyCount") or 0),
     str({"syn": sorted(round9_syn_titles), "quality": saved_quality, "outlets_equal": round9_expected_outlet_counts == saved_data_index.get("outletStoryCounts")}),
 )
 
@@ -1798,29 +1808,40 @@ number_words_set = {"zero", "one", "two", "three", "four", "five", "six", "seven
 round9_fact_errors: list[str] = []
 for saved_story in saved_data_stories:
     fact_features = [saved_feature_by_link[link] for link in saved_story.get("articleLinks", []) if link in saved_feature_by_link]
-    computed_facts, _few = c._shared_facts(fact_features)
+    if saved_story.get("sameOwnerCopy") or saved_story.get("syndicated"):
+        computed_facts = []
+    else:
+        computed_facts, _few = c._shared_facts(fact_features, saved_story.get("headline") or "")
     if sorted(computed_facts) != sorted(saved_story.get("sharedFacts") or []):
         round9_fact_errors.append(f"{saved_story.get('id')}: recompute differs")
+    headline_text = str(saved_story.get("headline") or "")
     for fact in saved_story.get("sharedFacts") or []:
         value = str(fact)
+        if value.strip().isdigit():
+            round9_fact_errors.append(f"{saved_story.get('id')}: bare digit {value}")
         if value.strip().lower() in number_words_set:
             round9_fact_errors.append(f"{saved_story.get('id')}: number word {value}")
+        if len(value.split()) == 1 and value.lower() == "hobart":
+            round9_fact_errors.append(f"{saved_story.get('id')}: lone Hobart")
+        if value.lower() in headline_text.lower():
+            continue
         supporters = set()
         for feat in fact_features:
             displays = {display for _key, (_kind, display) in (feat.get("facts") or {}).items()}
-            if value in displays:
+            if any(value.lower() in display.lower() for display in displays):
                 supporters.add(feat.get("outlet"))
         if len(supporters) < 2:
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} only in {sorted(supporters)}")
 ai_story = next((story for story in saved_data_stories if "AI cameras catch 2000 Perth drivers" in str(story.get("headline") or "")), {})
 ai_facts = list(ai_story.get("sharedFacts") or [])
 check(
-    "live shared facts are names or digits written the same way by at least two different outlets, not number words, and the AI cameras card has no fragments",
+    "live shared facts are full phrases, never bare digits or lone Hobart, and the AI cameras card is a same-owner copy with no fragments",
     not round9_fact_errors
+    and bool(ai_story.get("sameOwnerCopy"))
+    and not ai_facts
     and "two" not in [fact.lower() for fact in ai_facts]
     and "Mitchell" not in ai_facts
-    and "Freeway" not in ai_facts
-    and "Mitchell Freeway" in ai_facts,
+    and "Freeway" not in ai_facts,
     str({"errors": round9_fact_errors[:4], "ai": ai_facts}),
 )
 
