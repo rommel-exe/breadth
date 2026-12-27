@@ -394,6 +394,10 @@ function filteredArticles() {
       for (const entry of outlets) {
         if (!entry) continue;
         parts.push(entry.headline || "", entry.outletName || entry.name || outletInfo(entry.outlet).name || "", entry.snippet || "");
+        for (const update of Array.isArray(entry.articles) ? entry.articles : []) {
+          if (!update) continue;
+          parts.push(update.headline || "", update.snippet || "", update.title || "");
+        }
       }
       return parts.join(" ").toLowerCase().includes(query);
     }
@@ -552,16 +556,37 @@ function renderMultiStoryCard(story) {
       ? `<span class="time"><time datetime="${escapeHtml(entry.published)}" title="${escapeHtml(formatTime(entry.published))}">${escapeHtml(formatRelativeLabel(entry.published))}</time></span>`
       : "";
     const snippet = String(entry.snippet || "").trim();
+    const updates = Array.isArray(entry.articles) ? entry.articles.filter((item) => item && typeof item === "object") : [];
+    const updateCount = Math.max(Number(entry.articleCount) || 0, updates.length, 1);
+    const updateBadge = updateCount > 1
+      ? `<span class="outlet-updates">${updateCount} updates</span>`
+      : "";
+    const extraUpdates = updates.slice(1).map((item) => {
+      const updateHref = safeHttpsUrl(item.link);
+      const updateHeadline = escapeHtml(item.headline || item.title || "");
+      const updateMarkup = updateHref
+        ? externalLink(updateHref, updateHeadline)
+        : `<span class="plain-title">${updateHeadline}</span>`;
+      const updateTime = item.published
+        ? `<span class="time"><time datetime="${escapeHtml(item.published)}" title="${escapeHtml(formatTime(item.published))}">${escapeHtml(formatRelativeLabel(item.published))}</time></span>`
+        : "";
+      return `<li>${updateMarkup}${updateTime ? ` ${updateTime}` : ""}</li>`;
+    }).join("");
+    const updatesMarkup = extraUpdates
+      ? `<ul class="story-updates" aria-label="${escapeHtml(name)} updates">${extraUpdates}</ul>`
+      : "";
     return `
         <li class="story-outlet">
           <div class="story-outlet-top">
             <span class="outlet">${escapeHtml(name)}</span>
+            ${updateBadge}
             <span class="badge ${labelClass(label)}"><span class="sr-only">Outlet label: </span>${escapeHtml(label)}</span>
             ${group ? `<span class="outlet-group">${escapeHtml(group)}</span>` : ""}
             ${ownTime}
           </div>
           <h3 class="story-outlet-headline">${ownMarkup}</h3>
           ${snippet ? `<p class="snippet" dir="auto">${escapeHtml(snippet)}</p>` : ""}
+          ${updatesMarkup}
         </li>
     `;
   }).join("");

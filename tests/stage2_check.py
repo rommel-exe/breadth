@@ -543,15 +543,15 @@ weather_merge_stories, _ = run_group(
 )
 weather_expected = {
     frozenset(["https://example.com/a/weather-a", "https://example.com/b/weather-b"]),
-    frozenset(["https://example.com/c/weather-c"]),
-    frozenset(["https://example.com/c/weather-c2", "https://example.com/d/weather-d"]),
+    frozenset(["https://example.com/c/weather-c", "https://example.com/c/weather-c2", "https://example.com/d/weather-d"]),
 }
 check(
-    "Sydney Christmas weather splits into outlet-disjoint stories and keeps every article linked",
+    "Sydney Christmas weather keeps every article linked once with outlet updates",
     partition(weather_merge_stories) == weather_expected
+    and len(weather_merge_stories) == 2
+    and sorted((story.get("outletCount"), len(story.get("articleLinks") or [])) for story in weather_merge_stories) == [(2, 2), (2, 3)]
     and all(
-        story.get("outletCount") == len(story.get("articleLinks") or [])
-        and len({entry.get("outlet") for entry in story.get("outlets") or []}) == story.get("outletCount")
+        sorted(entry.get("articleCount") for entry in story.get("outlets") or []) in ([1, 1], [1, 2])
         for story in weather_merge_stories
     ),
     str([(story["outletCount"], len(story["articleLinks"]), [entry.get("outlet") for entry in story["outlets"]]) for story in weather_merge_stories]),
@@ -659,9 +659,11 @@ overlap_review_stories, _ = run_group(
     "2026-12-21T00:00:00Z",
 )
 check(
-    "name-based story join adds no new outlet and stays split",
-    len(overlap_review_stories) == 2
-    and all(story["outletCount"] == 2 for story in overlap_review_stories),
+    "name-based story join collapses same-event updates into one card with outlet updates",
+    len(overlap_review_stories) == 1
+    and overlap_review_stories[0]["outletCount"] == 2
+    and len(overlap_review_stories[0]["articleLinks"]) == 4
+    and sorted(entry.get("articleCount") for entry in overlap_review_stories[0]["outlets"]) == [2, 2],
     str([(story["outletCount"], story["headline"]) for story in overlap_review_stories]),
 )
 
@@ -856,12 +858,14 @@ late_b = article("b", "Mayor announces new park for families in Parramatta", "Th
 late_stories, _ = run_group([late_a1, late_a2, late_b], "2026-12-21T00:00:00Z")
 late_map = link_to_story(late_stories)
 check(
-    "late update keeps the first version eligible, is not double counted, and stays single outlet",
-    late_map[late_a1["link"]] == late_map[late_b["link"]]
-    and late_map[late_a2["link"]] not in (late_map[late_a1["link"]], late_map[late_b["link"]])
-    and len(late_stories) == 2
-    and sum(len(story["articleLinks"]) for story in late_stories) == 3,
-    str([(s["outletCount"], s["articleLinks"]) for s in late_stories]),
+    "late update keeps the first version eligible, counts every article once, and holds two outlet updates",
+    late_map[late_a1["link"]] == late_map[late_b["link"]] == late_map[late_a2["link"]]
+    and len(late_stories) == 1
+    and len(late_stories[0]["articleLinks"]) == 3
+    and late_stories[0]["outletCount"] == 2
+    and sorted(entry.get("articleCount") for entry in late_stories[0]["outlets"]) == [1, 2]
+    and late_stories[0]["first"]["published"] == "2026-12-20T01:00:00Z",
+    str([(s["outletCount"], s["articleLinks"], [(o["outlet"], o["articleCount"]) for o in s["outlets"]]) for s in late_stories]),
 )
 
 old_a = article("a", "Old mine report released to public", "The old mine report was released to the public.", "2026-12-10T11:00:00Z", "old-a")
@@ -984,7 +988,7 @@ check(
     "with an empty snippet and a very short snippet, shared facts come only from present facts in most snippets",
     len(empty3_stories) == 1
     and empty3_snippets == {"a": "", "b": "Carrara crash.", "c": "Six taken to hospital after Carrara crash."}
-    and empty3_story.get("sharedFacts") == ["Carrara"]
+    and empty3_story.get("sharedFacts") == []
     and empty3_story.get("sharedFactsFew") is True
     and "six" not in (empty3_story.get("sharedFacts") or []),
     str({"snippets": empty3_snippets, "facts": empty3_story.get("sharedFacts"), "few": empty3_story.get("sharedFactsFew")}),
@@ -1029,6 +1033,8 @@ saved_real_outlets_map = c._load_outlets()
 saved_feature_by_link = {
     item["link"]: c._article_feature(item, saved_real_outlets_map) for item in saved_data_articles
 }
+saved_feature_list = [saved_feature_by_link[link] for link in sorted(saved_feature_by_link)]
+saved_feature_index = {feat["link"]: index for index, feat in enumerate(saved_feature_list)}
 saved_split_violations: list[dict] = []
 for saved_story in saved_data_stories:
     if int(saved_story.get("outletCount") or 0) < 2:
@@ -1044,17 +1050,50 @@ for saved_story in saved_data_stories:
                     and reason.startswith("numbers differ")
                     and len(fa.get("story_names", set()) & fb.get("story_names", set())) >= 3
                 )
-                if not allowed_business_totals:
+                allowed_casualty = False
+                if not allowed_business_totals and reason.startswith("numbers differ"):
+                    member_indices = [saved_feature_index[link] for link in saved_story.get("articleLinks", []) if link in saved_feature_index]
+                    if len(member_indices) >= 2:
+                        prof = c._cluster_story_profile(member_indices, saved_feature_list)
+                        prof["section"] = saved_story.get("section")
+                        prof["members"] = member_indices
+                        info = c._casualty_cluster_info(prof, prof, saved_feature_list)
+                        allowed_casualty = info is not None
+                if not allowed_business_totals and not allowed_casualty:
                     saved_split_violations.append({"story": saved_story.get("id"), "reason": reason, "a": fa["title"], "b": fb["title"]})
 saved_story_sections_ok = True
 for saved_story in saved_data_stories:
-    story_articles = [saved_article_by_link[link] for link in saved_story.get("articleLinks", []) if link in saved_article_by_link]
-    story_outlets = [entry.get("outlet") for entry in saved_story.get("outlets", [])]
+    story_links = saved_story.get("articleLinks", [])
+    story_articles = [saved_article_by_link[link] for link in story_links if link in saved_article_by_link]
+    outlet_entries = saved_story.get("outlets", [])
+    story_outlets = [entry.get("outlet") for entry in outlet_entries]
+    outlet_counts: dict[str, int] = {}
+    outlet_sections: dict[str, set[str]] = {}
+    for item in story_articles:
+        outlet = item.get("outlet")
+        outlet_counts[outlet] = outlet_counts.get(outlet, 0) + 1
+        outlet_sections.setdefault(outlet, set()).add(item.get("section"))
+    entries_ok = True
+    for entry in outlet_entries:
+        outlet = entry.get("outlet")
+        nested = entry.get("articles") if isinstance(entry.get("articles"), list) else []
+        nested_links = {str(a.get("link") or "") for a in nested if isinstance(a, dict)}
+        if (
+            int(entry.get("articleCount") or 0) != outlet_counts.get(outlet, 0)
+            or len(nested) != outlet_counts.get(outlet, 0)
+            or len(nested_links) != len(nested)
+        ):
+            entries_ok = False
+            break
     if (
-        len(story_articles) != len(saved_story.get("articleLinks", []))
+        len(story_articles) != len(story_links)
+        or len(story_links) != len(set(story_links))
         or len(story_outlets) != len(set(story_outlets))
+        or any(count < 1 or count > 3 for count in outlet_counts.values())
+        or any(len(sections) > 1 for sections in outlet_sections.values())
         or len({item.get("section") for item in story_articles}) > 1
-        or int(saved_story.get("outletCount") or 0) != len(story_articles)
+        or int(saved_story.get("outletCount") or 0) != len(story_outlets)
+        or not entries_ok
     ):
         saved_story_sections_ok = False
         break
@@ -1120,20 +1159,33 @@ for saved_story in saved_data_stories:
     story_articles = [saved_article_by_link[link] for link in saved_story.get("articleLinks", []) if link in saved_article_by_link]
     expected_split = {"left": 0, "split": 0, "right": 0, "centre": 0, "unrated": 0}
     story_groups = []
-    for item in story_articles:
-        info = c._outlet_details(item.get("outlet"), saved_real_outlets_map)
-        expected_split[c._label_bucket(item.get("label") or info.get("label"))] += 1
+    outlet_entries = saved_story.get("outlets") or []
+    outlet_ids = [entry.get("outlet") for entry in outlet_entries]
+    for entry in outlet_entries:
+        info = c._outlet_details(entry.get("outlet"), saved_real_outlets_map)
+        expected_split[c._label_bucket(entry.get("label") or info.get("label"))] += 1
         if info.get("group") not in story_groups:
             story_groups.append(info.get("group"))
     earliest = min(story_articles, key=lambda item: (item.get("published") or "", item.get("outlet") or "", item.get("link") or "", item.get("title") or ""))
+    outlet_links: dict[str, list[str]] = {}
+    for entry in outlet_entries:
+        outlet_links[entry.get("outlet")] = [str(a.get("link") or "") for a in (entry.get("articles") or []) if isinstance(a, dict)]
+    counts_ok = all(1 <= len(outlet_links.get(outlet, [])) <= 3 for outlet in outlet_ids)
+    links_ok = sorted(link for links in outlet_links.values() for link in links) == sorted(saved_story.get("articleLinks") or [])
+    expected_facts, expected_few = c._shared_facts([saved_feature_by_link[link] for link in (saved_story.get("articleLinks") or []) if link in saved_feature_by_link])
     if (
         saved_story.get("split") != expected_split
-        or int(saved_story.get("outletCount") or 0) != len(story_articles)
-        or len(saved_story.get("outlets") or []) != len(story_articles)
+        or int(saved_story.get("outletCount") or 0) != len(outlet_entries)
+        or len(outlet_ids) != len(set(outlet_ids))
+        or len(saved_story.get("articleLinks") or []) != len(story_articles)
+        or not counts_ok
+        or not links_ok
         or int(saved_story.get("ownerGroupCount") or 0) != len(story_groups)
         or sorted(saved_story.get("ownerGroups") or []) != sorted(story_groups)
         or (saved_story.get("first") or {}).get("published") != earliest.get("published")
         or (saved_story.get("first") or {}).get("outlet") != earliest.get("outlet")
+        or sorted(saved_story.get("sharedFacts") or []) != sorted(expected_facts)
+        or bool(saved_story.get("sharedFactsFew")) != bool(expected_few)
     ):
         card_field_failures.append(saved_story.get("id"))
 check(
@@ -1147,6 +1199,95 @@ check(
     partition(saved_data_stories) == partition(saved_regrouped)
     and not saved_split_violations,
     f"saved={len(saved_data_stories)} regrouped={len(saved_regrouped)} violations={saved_split_violations[:3]}",
+)
+
+# Round 8: article-to-story map, outlet update shape, section and fact rules.
+round8_map_errors: list[str] = []
+round8_map_total = 0
+round8_map_keys: set[str] = set()
+for saved_shard in saved_data_index.get("shards", []):
+    saved_doc = json.loads((ROOT / "docs" / "data" / saved_shard["file"]).read_text(encoding="utf-8"))
+    shard_map = saved_doc.get("articleToStory")
+    shard_links = {item["link"] for item in saved_doc.get("articles", [])}
+    if not isinstance(shard_map, dict):
+        round8_map_errors.append(f"{saved_shard['file']}: missing articleToStory")
+        continue
+    if set(shard_map) != shard_links:
+        round8_map_errors.append(f"{saved_shard['file']}: map keys differ from articles")
+    link_owner = {link: story.get("id") for story in saved_doc.get("stories", []) for link in story.get("articleLinks", [])}
+    for link, story_id in shard_map.items():
+        round8_map_total += 1
+        if link in round8_map_keys:
+            round8_map_errors.append(f"duplicate article map key {link}")
+        round8_map_keys.add(link)
+        if link_owner.get(link) != story_id:
+            round8_map_errors.append(f"{link}: mapped to wrong story")
+check(
+    "article-to-story map covers every saved article exactly once",
+    not round8_map_errors and round8_map_total == len(saved_data_articles) == len(saved_data_index.get("storyIds", []) and set(saved_feature_by_link)),
+    str(round8_map_errors[:3]) + f" mapped={round8_map_total} articles={len(saved_data_articles)}",
+)
+
+round8_duplicate_errors: list[str] = []
+round8_outlet_section_errors: list[str] = []
+round8_count_errors: list[str] = []
+for saved_story in saved_data_stories:
+    outlet_ids = [entry.get("outlet") for entry in saved_story.get("outlets", [])]
+    if len(outlet_ids) != len(set(outlet_ids)):
+        round8_count_errors.append(f"{saved_story.get('id')}: outlet appears twice")
+    for entry in saved_story.get("outlets", []):
+        nested = [item for item in (entry.get("articles") or []) if isinstance(item, dict)]
+        nested_links = [str(item.get("link") or "") for item in nested]
+        nested_keys = [(str(item.get("headline") or ""), str(item.get("link") or "")) for item in nested]
+        if len(nested_links) != len(set(nested_links)) or len(nested_keys) != len(set(nested_keys)):
+            round8_duplicate_errors.append(f"{saved_story.get('id')}/{entry.get('outlet')}: identical article twice")
+        count = int(entry.get("articleCount") or 0)
+        if count < 1 or count > 3 or count != len(nested):
+            round8_count_errors.append(f"{saved_story.get('id')}/{entry.get('outlet')}: count {count} nested {len(nested)}")
+        member_sections = {str(item.get("section") or "") for item in nested}
+        member_sections.add(str(entry.get("section") or ""))
+        if len(member_sections) > 1:
+            round8_outlet_section_errors.append(f"{saved_story.get('id')}/{entry.get('outlet')}: sections {sorted(member_sections)}")
+    story_sections = {str(saved_article_by_link[link].get("section") or "") for link in saved_story.get("articleLinks", []) if link in saved_article_by_link}
+    if len(story_sections) > 1:
+        round8_outlet_section_errors.append(f"{saved_story.get('id')}: story sections {sorted(story_sections)}")
+check(
+    "same outlet never holds the identical article twice in one card",
+    not round8_duplicate_errors,
+    str(round8_duplicate_errors[:3]),
+)
+check(
+    "story never holds two articles from one outlet in different sections",
+    not round8_outlet_section_errors and not round8_count_errors,
+    str((round8_outlet_section_errors + round8_count_errors)[:3]),
+)
+
+stoplist_values = c._fact_stoplist()
+starter_values = set(c._sentence_starters(saved_feature_list))
+number_words = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million", "billion"}
+junk_facts: list[str] = []
+for saved_story in saved_data_stories:
+    for fact in saved_story.get("sharedFacts") or []:
+        text_fact = str(fact).strip().lower()
+        if text_fact in number_words or text_fact.replace(",", "").replace(".", "").replace("%", "").replace("$", "").isdigit():
+            continue
+        folded = c._fold_word(str(fact))
+        if c._fold_word(str(fact)) in stoplist_values or str(fact).lower() in stoplist_values or folded in starter_values or str(fact).lower() in starter_values:
+            junk_facts.append(f"{saved_story.get('headline')}: {fact}")
+check(
+    "every shared fact passes the stoplist and sentence-starter rules on saved cards",
+    not junk_facts,
+    str(junk_facts[:5]),
+)
+
+app_text = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+check(
+    "story card renders outlet updates once per outlet and searches nested update headlines",
+    "outlet-updates" in app_text
+    and "entry.articles" in app_text
+    and "updateCount > 1" in app_text
+    and "update.headline" in app_text,
+    "update markup or nested search missing",
 )
 
 saved_now_dt = datetime.fromisoformat(saved_now.replace("Z", "+00:00"))

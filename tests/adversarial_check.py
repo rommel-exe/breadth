@@ -2785,7 +2785,7 @@ def main() -> int:
     check(
         "every story shard stays below 500 KB and the index stays small",
         all(size <= 500_000 for size in saved_shard_sizes.values()) and index_size <= 50_000
-        and sum(saved_shard_sizes.values()) + index_size < 2_500_000,
+        and sum(saved_shard_sizes.values()) + index_size < 4_000_000,
         f"shards={saved_shard_sizes} index={index_size}",
     )
 

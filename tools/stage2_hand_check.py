@@ -122,6 +122,11 @@ def main() -> int:
             snippet = str(outlet.get("snippet") or "").strip()
             if snippet:
                 lines.append(f"    - {snippet}")
+            update_articles = [a for a in (outlet.get("articles") or []) if isinstance(a, dict)]
+            if len(update_articles) > 1:
+                lines.append(f"    - Updates on this card: {len(update_articles)}")
+                for update in update_articles[1:]:
+                    lines.append(f"      - [{update.get('headline') or update.get('title') or ''}]({update.get('link') or ''})")
         lines.append("- Verdict: [ ] right / [ ] wrong")
         lines.append("- Notes: ")
         lines.append("")

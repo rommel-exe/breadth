@@ -331,6 +331,37 @@ h1 {
   color: var(--ink);
 }
 
+.outlet-updates {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.story-updates {
+  margin: 8px 0 0;
+  padding: 0 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.story-updates li {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.story-updates a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
