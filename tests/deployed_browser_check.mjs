@@ -173,14 +173,14 @@ try {
   const staleContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, cacheEnabled: false, bypassCSP: true });
   const stalePage = await staleContext.newPage();
   const staleUpdated = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
-  await stalePage.route("**/data/index.json", (route) =>
+  await stalePage.route("**/data/index.json*", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...index, updated: staleUpdated }) })
   );
   await stalePage.goto(BASE_URL, { waitUntil: "domcontentloaded" });
   await stalePage.waitForSelector("#feed > article.article", { timeout: 60000 });
   await stalePage.waitForFunction(() => {
     const node = document.getElementById("staleBanner");
-    return !!node && !node.hidden && /out of date/i.test(node.textContent || "");
+    return !!node && !node.hidden && /This page may be out of date\. The newest data is 6 hours \d+ minutes? old/.test(node.textContent || "");
   }, null, { timeout: 60000 });
   const staleProof = await stalePage.evaluate(() => {
     const node = document.getElementById("staleBanner");
@@ -197,10 +197,10 @@ try {
   check(
     "deterministic stale test renders the amber banner with the plain age text",
     staleProof.hidden === false
-      && /This page may be out of date\. The newest data is \d+ hours? \d+ minutes? old/.test(staleProof.text)
+      && /This page may be out of date\. The newest data is 6 hours \d+ minutes? old/.test(staleProof.text)
       && staleProof.background === "rgb(58, 47, 18)"
       && staleProof.border === "rgb(240, 180, 41)"
-      && /data is \d+ hours? \d+ minutes? old/.test(staleProof.header),
+      && /data is 6 hours \d+ minutes? old/.test(staleProof.header),
     JSON.stringify(staleProof).slice(0, 320)
   );
   await staleContext.close();
