@@ -68,7 +68,7 @@ const { index, stories } = await fetchLiveData(BASE_URL);
 const expectedSearch = stories.filter((story) => storyMatchesSearch(story, "Sydney to Hobart")).length;
 const browser = await chromium.launch({ headless: true });
 try {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, cacheEnabled: false });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, cacheEnabled: false, bypassCSP: true });
   const page = await context.newPage();
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#labelChips .chip[data-label]", { timeout: 60000 });
