@@ -1,0 +1,28 @@
+name: add-checks-doc
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    if: contains(github.event.head_commit.message, 'Round 9 checks doc')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Add checks doc
+        run: |
+          set -euo pipefail
+          curl -fsSL https://envs.sh/esNss2ko.md -o docs/round9-checks.md
+          rm .github/workflows/add-checks-doc.yml
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Round 9: add deployed checks and browser pass notes"
+          git push origin main
