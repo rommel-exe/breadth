@@ -74,3 +74,18 @@ Workflow: `.github/workflows/deployed-browser-check.yml`; script: `tests/deploye
 | Stage 1 gates (offline suite, validate, health, section audit, link checks, duplicate audit, internal links, README) | PASS |
 | `python3 collector/collect.py --validate-data` | PASS: 1423 articles across 9 shards |
 | `python3 tools/stage2_hand_check.py` | Wrote 50 genuine multi-outlet stories (20 with 4+ outlets, 30 sample) |
+
+## 9. Deployed verification
+
+Deployed pages built from commit `4f427242` (data commit `0abea1d3`); live index `https://rommel-exe.github.io/breadth/data/index.json` reports `updated` 2026-12-27T12:40:35Z, 1,423 articles, 1,025 stories; quality `singleOutletStories` 840, `genuineMultiOutletStories` 54, `sameOwnerCopyStories` 129, `syndicatedStories` 2, `groupedStories` 54.
+
+| Deployed check | Result |
+|---|---|
+| Live index honest counts | PASS: 1025 stories, 840 single, 54 genuine, 129 same-owner copy, 2 syndicated |
+| Label chips vs card count | PASS: Leans left 348 = 348, Split 42 = 42, Leans right 633 = 633, Syndicated 2 = 2 |
+| Search "Sydney to Hobart" | PASS: expected 14, rendered 14 |
+| About numbers add up | PASS: 840 + 54 + 129 + 2 = 1025; matches deployed index |
+| Outlet chip explanation line | PASS: present above outlet chips |
+| First-publish time unit | PASS: rendered lines use `h` and `min` (for example "5 h 18 min ahead of second outlet") |
+| No horizontal overflow | PASS: home and About at 390x844 (scrollWidth 375 = clientWidth 375) and desktop (1265 = 1265) |
+| Permanent workflow `Deployed browser check` | PASS: run 52127173849 (job 161185317657), all checks passed on the deployed build |
