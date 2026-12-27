@@ -1006,7 +1006,10 @@ def _fact_name_phrases(snippet: str) -> dict[str, str]:
         first = cleaned[0]
         low_first = first.lower().replace("’", "'")
         folded_first = _fold_word(low_first)
-        if low_first in COMMON_TITLE_STARTERS or folded_first in COMMON_TITLE_STARTERS_FOLDED:
+        if len(cleaned) > 4:
+            run = []
+            return
+        if (low_first in COMMON_TITLE_STARTERS or folded_first in COMMON_TITLE_STARTERS_FOLDED) and not (low_first in {"new", "national"} and len(cleaned) > 1):
             run = []
             return
         if any(
@@ -1178,7 +1181,7 @@ homes home houses house cars car vehicles vehicle jobs job points point goals go
 damage damages crews crew firefighters firefighter officers officer soldiers soldier students student children child
 daughters daughter sons son adults adult patients patient beds bed seats seat votes vote seats tonnes tonne kilograms
 million billion thousand hundred thousandths cubic litres litre millilitres millilitre gigawatts megawatts watts kilowatts
-decade decades retirement retirements history siblings sibling supermaxi supermaxis test tests fifty inmates inmate christmas
+decade decades retirement retirements history siblings sibling supermaxi supermaxis test tests fifty inmates inmate christmas offenders offender convictions conviction
 """.split())
 
 
@@ -1335,6 +1338,11 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
         cleaned_surface = re.sub(r"(?:’s|'s)$", "", str(surface or "").strip())
         if len(cleaned_surface) < 2:
             continue
+        if not re.search(r"[A-Za-z][A-Za-z'’-]+\s", cleaned_surface):
+            preceded = list(re.finditer(rf"[A-Z][A-Za-z'’-]*\s+{re.escape(cleaned_surface)}\b", text))
+            total = list(re.finditer(rf"\b{re.escape(cleaned_surface)}\b", text))
+            if preceded and len(preceded) == len(total):
+                continue
         facts.setdefault("name:" + low, ("name", cleaned_surface))
     return facts
 
