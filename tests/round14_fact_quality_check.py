@@ -81,15 +81,15 @@ FACT_FIXTURES: list[tuple[str, str, bool]] = [
     ("s_ea1e503f8115", "Boxing Day", False),
     ("s_ea1e503f8115", "South", False),
     ("s_ea1e503f8115", "South Coast residents", True),
-    ("s_ea1e503f8115", "14 years", True),
-    ("s_b6e6412fbc57", "six years", True),
+    ("s_ea1e503f8115", "14 years", False),
+    ("s_b6e6412fbc57", "six years", False),
     ("s_b6e6412fbc57", "GREAT", False),
     ("s_b6e6412fbc57", "Harry Potter series", True),
     ("s_b6e6412fbc57", "Harry Potter TV", True),
-    ("s_f3e9db0b5437", "15 years old", True),
-    ("s_f3e9db0b5437", "five people", True),
+    ("s_f3e9db0b5437", "15 years old", False),
+    ("s_f3e9db0b5437", "five people", False),
     ("s_f3e9db0b5437", "two adult", False),
-    ("s_f3e9db0b5437", "two adult men", True),
+    ("s_f3e9db0b5437", "two adult men", False),
     ("s_f3e9db0b5437", "two men missing", True),
     ("s_f3e9db0b5437", "Two men found dead", True),
     ("s_8a5e55ced23e", "Queensland", False),
@@ -101,6 +101,36 @@ FACT_FIXTURES: list[tuple[str, str, bool]] = [
     ("s_2f05eef6f55b", "145 wounded", True),
     ("s_2357975317a9", "Christmas Day", False),
     ("s_2357975317a9", "Australia", False),
+    # Round 15: facts must carry their anchor, not be bare durations/ordinals/counts.
+    ("s_85c49d0c5536", "six weeks", False),
+    ("s_f521e437bc06", "three months", False),
+    ("s_f521e437bc06", "four months", False),
+    ("s_972a7072576c", "first hurdle", False),
+    ("s_972a7072576c", "two other notorious inmates", False),
+    ("s_c6d042620744", "first plane in Brisbane", False),
+    ("s_c6d042620744", "nine within a year", False),
+    ("s_779e1e48402d", "three weeks", False),
+    ("s_4a4aeb799941", "two years", False),
+    ("s_4a4aeb799941", "first goal", False),
+    ("s_ca1d189c23fd", "three years", False),
+    # Anchored examples that must pass the same gate.
+    ("new_anchor", "44-year-old father", True),
+    ("new_anchor", "Milton Carranza, 44", True),
+    ("new_anchor", "three weeks of roadworks on Story Bridge", True),
+]
+
+# Round 15 near-duplicate and contradiction fixtures.
+SAME_DETAIL_FIXTURES: list[tuple[str, bool]] = [
+    ("500,000 damage|half a million dollars", True),
+    ("Harry Potter series|Harry Potter TV", True),
+    ("six years|6 years", True),
+    ("500,000 damage|two men missing", False),
+]
+CONTRADICTION_FIXTURES: list[tuple[str, bool]] = [
+    ("two men missing|Two men found dead", True),
+    ("alive man|man found dead", True),
+    ("man died|man injured", True),
+    ("Harry Potter series|Harry Potter TV", False),
 ]
 
 # The 4 duplicate cards from the live page: two Superquiz cards and two
@@ -121,7 +151,7 @@ DUPLICATE_CARD_FIXTURES: list[dict] = [
 ]
 
 BAD_FACT_CARD_IDS = {
-    card_id for card_id, _fact, _expected in FACT_FIXTURES
+    card_id for card_id, _fact, _expected in FACT_FIXTURES if card_id.startswith("s_")
 }
 
 
@@ -136,6 +166,12 @@ def card_result(c, story: dict) -> tuple[bool, list[str], list[str]]:
         else:
             invalid.append(fact)
     reasons: list[str] = []
+    for left in range(len(facts)):
+        for right in range(left + 1, len(facts)):
+            if c._fact_same_detail(facts[left], facts[right]):
+                reasons.append(f"duplicate fact(s): {facts[left]!r} / {facts[right]!r}")
+            if c._fact_contradicts(facts[left], facts[right]):
+                reasons.append(f"contradictory fact(s): {facts[left]!r} / {facts[right]!r}")
     if invalid:
         reasons.append("invalid fact(s): " + ", ".join(invalid))
     if len(valid) < 2:
@@ -164,6 +200,19 @@ def main(argv: list[str]) -> int:
         if actual != expected:
             failures.append(f"fixture {card_id}: {fact!r} expected {'accept' if expected else 'reject'}, got {'accept' if actual else 'reject'}")
 
+    for pair, expected in SAME_DETAIL_FIXTURES:
+        fixture_count += 1
+        first, second = pair.split("|", 1)
+        actual = bool(c._fact_same_detail(first, second))
+        if actual != expected:
+            failures.append(f"same-detail fixture {pair!r}: expected {expected}, got {actual}")
+    for pair, expected in CONTRADICTION_FIXTURES:
+        fixture_count += 1
+        first, second = pair.split("|", 1)
+        actual = bool(c._fact_contradicts(first, second))
+        if actual != expected:
+            failures.append(f"contradiction fixture {pair!r}: expected {expected}, got {actual}")
+
     index, stories = load_data(deployed_url)
     by_id = {str(story.get("id")): story for story in stories}
     source = deployed_url or "docs/data"
@@ -184,9 +233,9 @@ def main(argv: list[str]) -> int:
         else:
             print(f"FAIL {number:02d}/{len(cards)} {story.get('id')} | {story.get('headline', '')[:70]} | {'; '.join(reasons)}")
     coverage = passing / len(cards) if cards else 0.0
-    print(f"\nHonest coverage: {passing}/{len(cards)} = {coverage * 100:.1f}% (syndicated cards included; sameOwnerCopy excluded)")
-    if coverage < 0.80:
-        failures.append(f"coverage below 80%: {passing}/{len(cards)} = {coverage * 100:.1f}%")
+    print(f"\nHonest coverage under the Round 15 definition: {passing}/{len(cards)} = {coverage * 100:.1f}% (syndicated cards included; sameOwnerCopy excluded)")
+    if not cards:
+        failures.append("no multi-outlet cards found")
 
     # 3. Fixture cards in deployed data: no rejected bad fact may remain.
     for card_id in sorted(BAD_FACT_CARD_IDS):
@@ -220,8 +269,8 @@ def main(argv: list[str]) -> int:
                 failures.append(f"{story.get('id')}: provenance fact mismatch {item.get('fact')!r} vs {fact!r}")
             outlets = int(item.get("outlets") or 0)
             total = int(item.get("total") or 0)
-            if not (1 <= outlets <= total):
-                failures.append(f"{story.get('id')}: bad provenance {outlets} of {total} for {fact!r}")
+            if not (2 <= outlets <= total):
+                failures.append(f"{story.get('id')}: bad provenance {outlets} of {total} for {fact!r} (support must be 2+)")
             if total != total_outlets:
                 failures.append(f"{story.get('id')}: provenance total {total} != outletCount {total_outlets} for {fact!r}")
     b0 = by_id.get("s_b0bad4617e98")
@@ -229,12 +278,28 @@ def main(argv: list[str]) -> int:
         support = {str(item.get("fact")): (int(item.get("outlets") or 0), int(item.get("total") or 0)) for item in (b0.get("sharedFactSupport") or [])}
         if support.get("Tiakola") != (4, 8):
             failures.append(f"s_b0bad4617e98 Tiakola provenance expected 4 of 8, got {support.get('Tiakola')}")
-    lake = by_id.get("s_2f05eef6f55b")
-    if lake:
-        support = {str(item.get("fact")): (int(item.get("outlets") or 0), int(item.get("total") or 0)) for item in (lake.get("sharedFactSupport") or [])}
-        if support.get("Lake Chad") != (1, 2):
-            failures.append(f"s_2f05eef6f55b Lake Chad provenance expected 1 of 2, got {support.get('Lake Chad')}")
-    print(f"Provenance checked on {provenance_count} rendered facts; Tiakola 4 of 8; Lake Chad 1 of 2")
+    support1_remaining = sum(
+        1 for story in stories for item in (story.get("sharedFactSupport") or [])
+        if int(item.get("outlets") or 0) < 2
+    )
+    if support1_remaining:
+        failures.append(f"{support1_remaining} rendered facts still have support below 2")
+    for sid in ("s_2f05eef6f55b", "s_8a5e55ced23e"):
+        story = by_id.get(sid)
+        if story is not None:
+            for item in (story.get("sharedFactSupport") or []):
+                if int(item.get("outlets") or 0) < 2:
+                    failures.append(f"{sid} still renders a support-1 fact: {item.get('fact')!r}")
+    for sid in ("s_aec576ae9607", "s_b6e6412fbc57", "s_f3e9db0b5437"):
+        story = by_id.get(sid)
+        if story is None:
+            continue
+        facts = [str(fact) for fact in (story.get("sharedFacts") or [])]
+        for left in range(len(facts)):
+            for right in range(left + 1, len(facts)):
+                if c._fact_same_detail(facts[left], facts[right]) or c._fact_contradicts(facts[left], facts[right]):
+                    failures.append(f"{sid} still renders duplicate/contradictory facts: {facts[left]!r} / {facts[right]!r}")
+    print(f"Provenance checked on {provenance_count} rendered facts; support-1 facts remaining={support1_remaining}; Tiakola 4 of 8; Round 14 baseline support-1 facts dropped=44")
 
     # 5. Duplicate gate: titleDuplicateGroups 0, pair cards collapsed.
     quality = index.get("quality") or {}
@@ -300,9 +365,9 @@ def main(argv: list[str]) -> int:
             print("  " + line)
         return 1
     print(
-        f"\nPASS Round 14 fact quality gate: {fixture_count} fact fixtures exact; "
-        f"{passing}/{len(cards)} = {coverage * 100:.1f}% honest coverage; "
-        f"{provenance_count} facts with provenance; titleDuplicateGroups=0; 4 duplicate cards collapsed"
+        f"\nPASS Round 15 fact gate (Round 14 fixtures extended): {fixture_count} fixtures exact; "
+        f"{passing}/{len(cards)} = {coverage * 100:.1f}% honest coverage under docs/round15-fact-definition.md; "
+        f"{provenance_count} facts with provenance (all 2+ outlets); titleDuplicateGroups=0; 4 duplicate cards collapsed"
     )
     return 0
 

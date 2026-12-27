@@ -180,7 +180,33 @@ try {
     `age ${ageMinutes.toFixed(1)}m, hidden ${banner.hidden}, text ${banner.text.slice(0, 120)}`
   );
 
-  // Round 12: deterministic stale-banner proof with an old updated timestamp.
+  // Round 15: injected old timestamp just over 90 minutes proves the stale banner renders.
+  const over90Context = await browser.newContext({ viewport: { width: 1280, height: 900 }, cacheEnabled: false, bypassCSP: true });
+  const over90Page = await over90Context.newPage();
+  const over90Updated = new Date(Date.now() - 95 * 60 * 1000).toISOString();
+  await over90Page.route("**/data/index.json*", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...index, updated: over90Updated }) })
+  );
+  await over90Page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+  await over90Page.waitForSelector("#feed > article.article", { timeout: 60000 });
+  await over90Page.waitForFunction(() => {
+    const node = document.getElementById("staleBanner");
+    return !!node && !node.hidden && /This page may be out of date/.test(node.textContent || "");
+  }, null, { timeout: 60000 });
+  const over90Proof = await over90Page.evaluate(() => {
+    const node = document.getElementById("staleBanner");
+    return { hidden: node ? node.hidden : true, text: node ? node.textContent || "" : "", header: document.getElementById("headerMeta")?.textContent || "" };
+  });
+  check(
+    "injected timestamp 95 minutes old renders the stale banner (over 90 minutes)",
+    over90Proof.hidden === false
+      && /This page may be out of date\. The newest data is 1 hour \d+ minutes? old/.test(over90Proof.text)
+      && /data is 1 hour \d+ minutes? old/.test(over90Proof.header),
+    JSON.stringify(over90Proof).slice(0, 240)
+  );
+  await over90Context.close();
+
+  // Round 12: deterministic stale-banner proof with an injected 6-hour-old timestamp.
   const staleContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, cacheEnabled: false, bypassCSP: true });
   const stalePage = await staleContext.newPage();
   const staleUpdated = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
@@ -206,7 +232,7 @@ try {
     };
   });
   check(
-    "deterministic stale test renders the amber banner with the plain age text",
+    "injected 6-hour-old timestamp renders the amber stale banner with plain age text",
     staleProof.hidden === false
       && /This page may be out of date\. The newest data is 6 hours \d+ minutes? old/.test(staleProof.text)
       && staleProof.background === "rgb(58, 47, 18)"

@@ -1094,6 +1094,181 @@ post posts manager managers intruder intruders hurdle hurdles river rivers mouth
 """.split())
 
 
+
+_FACT_DURATION_WORDS = frozenset("""
+year years month months week weeks day days hour hours minute minutes second seconds
+decade decades century centuries millennium millennia fortnight fortnights
+""".split())
+_FACT_ORDINALS = frozenset("""
+first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth
+""".split())
+_FACT_BARE_FILLER = frozenset("""
+a an the about around more than over under at least nearly almost only just up to as of in on within for after before
+and or to by from this that these those his her its their our your my some any each every per
+""".split())
+_FACT_GENERIC_PEOPLE_WORDS = frozenset("""
+people person persons men women man woman adult adults child children kid kids inmate inmates prisoner prisoners
+resident residents worker workers passenger passengers motorist motorists occupant occupants victim victims
+individual individuals member members pedestrian pedestrians driver drivers
+""".split())
+_FACT_GENERIC_PEOPLE_MODIFIERS = frozenset("""
+other others adult young elderly local foreign notorious early late
+more than about around nearly almost just only several some many few
+""".split())
+_FACT_GENERIC_ORDINAL_OBJECTS = frozenset("""
+goal goals hurdle hurdles plane planes step steps win wins game games match matches time times
+day days year years month months week weeks half chance attempt try round leg term quarter
+""".split())
+_FACT_MONEY_TAIL_WORDS = frozenset("""
+damage dollar dollars cash money cost costs bill bills fee fees price payout loss losses fine fines
+""".split())
+_FACT_MEDIA_TAIL_WORDS = frozenset("""
+tv series show shows film films movie movies adaptation adaptations program programme season seasons
+""".split())
+_FACT_POLARITY_WORDS = frozenset("""
+missing found dead died die dies killed kill alive survived survive injured injury wounded hurt
+""".split())
+
+
+def _fact_canonical_tokens(text: str) -> list[str]:
+    """Normalise a fact for equality, subset and number-word comparisons."""
+    raw = str(text or "").lower().replace("’", "'")
+    raw = re.sub(r"\bhalf\s+(?:a\s+)?million\b", "500000", raw)
+    raw = re.sub(r"\bhalf\s+(?:a\s+)?billion\b", "500000000", raw)
+    raw = re.sub(r"\bhalf\s+(?:a\s+)?thousand\b", "500", raw)
+    tokens = re.findall(r"[a-z0-9]+(?:[.,][0-9]+)?", raw)
+    number_words = dict(NUMBER_WORD_VALUES)
+    number_words.update({"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+                         "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"})
+    result: list[str] = []
+    for token in tokens:
+        clean = token.strip(".,")
+        if re.fullmatch(r"\d[\d,]*(?:\.\d+)?", clean):
+            try:
+                value = float(clean.replace(",", ""))
+                result.append(str(int(value)) if value == int(value) else str(value))
+                continue
+            except ValueError:
+                pass
+        if clean in number_words:
+            result.append(number_words[clean])
+            continue
+        if clean in _FACT_MEDIA_TAIL_WORDS or clean in _FACT_MONEY_TAIL_WORDS or clean in _FACT_POLARITY_WORDS:
+            result.append(clean)
+            continue
+        result.append(_fold_word(clean))
+    return result
+
+
+def _fact_number_values(tokens: list[str]) -> set[str]:
+    return {token for token in tokens if re.fullmatch(r"\d+(?:\.\d+)?", token)}
+
+
+def _fact_same_detail(first: str, second: str) -> bool:
+    """True when two fact phrases carry the same detail, including money/media tails."""
+    a = _fact_canonical_tokens(first)
+    b = _fact_canonical_tokens(second)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    set_a, set_b = set(a), set(b)
+    if set_a <= set_b or set_b <= set_a:
+        return True
+    nums_a, nums_b = _fact_number_values(a), _fact_number_values(b)
+    rest_a = [token for token in a if not re.fullmatch(r"\d+(?:\.\d+)?", token)]
+    rest_b = [token for token in b if not re.fullmatch(r"\d+(?:\.\d+)?", token)]
+    if nums_a and nums_a == nums_b and rest_a and rest_b:
+        if set(rest_a) <= _FACT_MONEY_TAIL_WORDS and set(rest_b) <= _FACT_MONEY_TAIL_WORDS:
+            return True
+    media_a = set(a) & _FACT_MEDIA_TAIL_WORDS
+    media_b = set(b) & _FACT_MEDIA_TAIL_WORDS
+    if media_a and media_b:
+        base_a = set(a) - _FACT_MEDIA_TAIL_WORDS
+        base_b = set(b) - _FACT_MEDIA_TAIL_WORDS
+        if base_a and base_a == base_b:
+            return True
+    return False
+
+
+def _fact_contradicts(first: str, second: str) -> bool:
+    """True for missing/found-dead, alive/dead and died/injured pairs on one card."""
+    a = set(_fact_canonical_tokens(first))
+    b = set(_fact_canonical_tokens(second))
+    if not a or not b:
+        return False
+    polarity = {
+        "missing", "found", "dead", "died", "die", "dies", "killed", "kill",
+        "alive", "survived", "survive", "injured", "injury", "wounded", "hurt",
+    }
+    core_a = a - polarity
+    core_b = b - polarity
+    if not core_a or core_a != core_b:
+        return False
+    missing_a, missing_b = "missing" in a, "missing" in b
+    dead_a, dead_b = bool(a & {"dead", "died", "die", "dies", "killed", "kill", "found"}), bool(b & {"dead", "died", "die", "dies", "killed", "kill", "found"})
+    alive_a, alive_b = bool(a & {"alive", "survived", "survive"}), bool(b & {"alive", "survived", "survive"})
+    injured_a, injured_b = bool(a & {"injured", "injury", "wounded", "hurt"}), bool(b & {"injured", "injury", "wounded", "hurt"})
+    if (missing_a and dead_b) or (missing_b and dead_a):
+        return True
+    if (alive_a and dead_b) or (alive_b and dead_a):
+        return True
+    if (dead_a and injured_b) or (dead_b and injured_a):
+        return True
+    return False
+
+
+def _fact_lacks_anchor(text: str) -> bool:
+    """Reject bare durations, ordinal phrases and generic person/quantity counts."""
+    tokens = [token.strip(".,") for token in re.findall(r"[a-z0-9]+(?:[.,][0-9]+)?", str(text or "").lower().replace("’", "'"))]
+    tokens = [token for token in tokens if token]
+    if not tokens:
+        return True
+    number_words = dict(NUMBER_WORD_VALUES)
+    number_words.update({"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+                         "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"})
+
+    def is_number(token: str) -> bool:
+        return bool(re.fullmatch(r"\d[\d,]*(?:\.\d+)?|\d+", token) or token in number_words)
+
+    core = [token for token in tokens if token not in _FACT_BARE_FILLER]
+    has_number = any(is_number(token) for token in tokens)
+    if has_number and core:
+        duration_core = [token for token in core if token not in {"old", "ago", "earlier", "later", "on", "out", "more", "than"}]
+        if any(token in _FACT_DURATION_WORDS for token in duration_core) and all(
+            is_number(token) or token in _FACT_DURATION_WORDS or token in {"old", "ago", "earlier", "later"}
+            for token in duration_core
+        ):
+            return True
+    if has_number:
+        people = [token for token in tokens if token in _FACT_GENERIC_PEOPLE_WORDS]
+        if people:
+            rest = [
+                token for token in tokens
+                if not is_number(token)
+                and token not in _FACT_GENERIC_PEOPLE_WORDS
+                and token not in _FACT_GENERIC_PEOPLE_MODIFIERS
+                and token not in _FACT_BARE_FILLER
+            ]
+            if not rest:
+                return True
+    if tokens[0] in _FACT_ORDINALS:
+        rest = [token for token in tokens[1:] if token not in _FACT_BARE_FILLER]
+        if any(token in {"goal", "goals", "hurdle", "hurdles", "plane", "planes"} for token in rest):
+            return True
+        if rest and all(
+            token in _FACT_GENERIC_ORDINAL_OBJECTS
+            or token in _FACT_NON_EVENT_ORDINAL_WORDS
+            or token in _FACT_BARE_FILLER
+            or is_number(token)
+            for token in rest
+        ):
+            # A place name after "first plane in Brisbane" does not rescue it.
+            if not any(token in {"goal", "goals", "hurdle", "hurdles", "plane", "planes"} for token in rest):
+                return True
+    return False
+
+
 def _fact_is_denied_place_or_outlet(text: str) -> bool:
     raw = re.findall(r"[^\W_]+", str(text or "").lower().replace("’", "'"))
     if not raw:
@@ -1479,6 +1654,8 @@ def _fact_is_real_detail(display: str, headline_tokens: set[str] | None = None) 
         return False
     if _fact_is_missing_noun(text):
         return False
+    if _fact_lacks_anchor(text):
+        return False
     if _fact_is_ordinal_without_event(text):
         return False
     if len(words) <= 2 and lowered[-1] in {"figure", "figures", "star", "stars", "boss", "bosses", "icon", "icons", "official", "officials", "crew", "crews", "act", "time", "move", "bid", "budget"} and not _fact_has_number_unit(text) and not _fact_has_date(text):
@@ -1704,6 +1881,10 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
     for match in _NUM_WORD_RE.finditer(text):
         raw = match.group(0)
         if raw.lower() == "one":
+            continue
+        if raw.lower() in {"million", "billion", "thousand", "hundred"} and re.search(
+            r"\bhalf\s+(?:a\s+)?$", text[:match.start()], re.I
+        ):
             continue
         phrase = _fact_number_phrase(text, match, raw, word_number=True)
         if phrase:
@@ -3515,33 +3696,23 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
         }
         if supporters:
             eligible.append((kind, display, first_order, supporters))
+    # Round 15: a fact must be carried by two or more outlets. No single-outlet
+    # fallback is allowed, because that is not a shared fact.
     shared = [item for item in eligible if len(item[3]) >= 2]
-    single = [item for item in eligible if len(item[3]) == 1]
     kind_rank = {"name": 0, "phrase": 0, "date": 1, "number": 2}
     shared.sort(key=lambda item: (-len(item[3]), -len(item[1]), kind_rank.get(item[0], 3), item[2]))
-    single.sort(key=lambda item: (-len(item[1]), kind_rank.get(item[0], 3), item[2]))
     values: list[str] = []
-    seen: set[str] = set()
 
     def add_value(display: str) -> None:
-        low = display.lower()
-        if low in seen or len(values) >= 6:
+        if len(values) >= 6:
             return
-        tokens = set(low.replace("-", " ").split())
         for existing in values:
-            existing_tokens = set(existing.lower().replace("-", " ").split())
-            if tokens <= existing_tokens or existing_tokens <= tokens:
+            if _fact_same_detail(display, existing) or _fact_contradicts(display, existing):
                 return
-        seen.add(low)
         values.append(display)
 
     for _kind, display, _order, _supporters in shared:
         add_value(display)
-    if genuine and len(values) < SHARED_FACTS_MIN:
-        for _kind, display, _order, _supporters in single:
-            if len(values) >= SHARED_FACTS_MIN:
-                break
-            add_value(display)
     return values, len(values) < SHARED_FACTS_MIN
 
 
@@ -3645,6 +3816,16 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
     else:
         shared_facts, facts_few = _shared_facts(ordered, headline)
     shared_fact_support = _shared_fact_support(ordered, shared_facts)
+    # Round 15: drop any fact that does not have two independent outlet
+    # supporters, from both sharedFacts and sharedFactSupport, before writing.
+    kept_pairs = [
+        (fact, support)
+        for fact, support in zip(shared_facts, shared_fact_support)
+        if int(support.get("outlets") or 0) >= 2
+    ]
+    shared_facts = [pair[0] for pair in kept_pairs]
+    shared_fact_support = [pair[1] for pair in kept_pairs]
+    facts_few = len(shared_facts) < SHARED_FACTS_MIN
     links = sorted({feat["link"] for feat in features})
     story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
     story = {
