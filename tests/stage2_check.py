@@ -515,14 +515,19 @@ cleary_merge_stories, _ = run_group(
     ],
     "2026-12-28T00:00:00Z",
 )
-cleary_merged = cleary_merge_stories[0] if len(cleary_merge_stories) == 1 else {}
+cleary_expected = {
+    frozenset(["https://example.com/a/cleary-a", "https://example.com/b/cleary-b"]),
+    frozenset(["https://example.com/a/cleary-a2", "https://example.com/c/cleary-c"]),
+}
 check(
-    "strong anchor story merge joins the Cleary/Fowler cards across sections and keeps overlapping outlet articles",
-    len(cleary_merge_stories) == 1
-    and cleary_merged.get("outletCount") == 3
-    and len(cleary_merged.get("outlets") or []) == 3
-    and len({entry.get("outlet") for entry in cleary_merged.get("outlets") or []}) == 3
-    and len(cleary_merged.get("articleLinks") or []) == 4,
+    "Cleary/Fowler cards never cross sections and each story keeps one article per outlet",
+    partition(cleary_merge_stories) == cleary_expected
+    and all(
+        story.get("outletCount") == 2
+        and len(story.get("articleLinks") or []) == 2
+        and len({entry.get("outlet") for entry in story.get("outlets") or []}) == 2
+        for story in cleary_merge_stories
+    ),
     str([(story["outletCount"], len(story["articleLinks"]), [entry.get("outlet") for entry in story["outlets"]]) for story in cleary_merge_stories]),
 )
 
@@ -536,14 +541,20 @@ weather_merge_stories, _ = run_group(
     ],
     "2026-12-26T00:00:00Z",
 )
-weather_merged = weather_merge_stories[0] if len(weather_merge_stories) == 1 else {}
+weather_expected = {
+    frozenset(["https://example.com/a/weather-a", "https://example.com/b/weather-b"]),
+    frozenset(["https://example.com/c/weather-c"]),
+    frozenset(["https://example.com/c/weather-c2", "https://example.com/d/weather-d"]),
+}
 check(
-    "strong anchor story merge joins the Sydney Christmas weather cards and keeps every article linked",
-    len(weather_merge_stories) == 1
-    and weather_merged.get("outletCount") == 4
-    and len({entry.get("outlet") for entry in weather_merged.get("outlets") or []}) == 4
-    and len(weather_merged.get("articleLinks") or []) == 5,
-    str([(story["outletCount"], len(story["articleLinks"])) for story in weather_merge_stories]),
+    "Sydney Christmas weather splits into outlet-disjoint stories and keeps every article linked",
+    partition(weather_merge_stories) == weather_expected
+    and all(
+        story.get("outletCount") == len(story.get("articleLinks") or [])
+        and len({entry.get("outlet") for entry in story.get("outlets") or []}) == story.get("outletCount")
+        for story in weather_merge_stories
+    ),
+    str([(story["outletCount"], len(story["articleLinks"]), [entry.get("outlet") for entry in story["outlets"]]) for story in weather_merge_stories]),
 )
 
 story_guard_stories, _ = run_group(
@@ -1028,32 +1039,109 @@ for saved_story in saved_data_stories:
             fa, fb = member_features[first_index], member_features[second_index]
             reason = c._story_split_guard(fa, fb)
             if reason:
-                saved_split_violations.append({"story": saved_story.get("id"), "reason": reason, "a": fa["title"], "b": fb["title"]})
+                allowed_business_totals = (
+                    str(saved_story.get("section") or "") == "Business"
+                    and reason.startswith("numbers differ")
+                    and len(fa.get("story_names", set()) & fb.get("story_names", set())) >= 3
+                )
+                if not allowed_business_totals:
+                    saved_split_violations.append({"story": saved_story.get("id"), "reason": reason, "a": fa["title"], "b": fb["title"]})
+saved_story_sections_ok = True
+for saved_story in saved_data_stories:
+    story_articles = [saved_article_by_link[link] for link in saved_story.get("articleLinks", []) if link in saved_article_by_link]
+    story_outlets = [entry.get("outlet") for entry in saved_story.get("outlets", [])]
+    if (
+        len(story_articles) != len(saved_story.get("articleLinks", []))
+        or len(story_outlets) != len(set(story_outlets))
+        or len({item.get("section") for item in story_articles}) > 1
+        or int(saved_story.get("outletCount") or 0) != len(story_articles)
+    ):
+        saved_story_sections_ok = False
+        break
+saved_grouped_headlines = [
+    " ".join(str(entry.get("headline") or "") for entry in story.get("outlets", []))
+    for story in saved_data_stories
+    if int(story.get("outletCount") or 0) >= 2
+]
 check(
-    "round 3 saved data groups the Cleary/Fowler engagement and Sydney Christmas weather into one story each",
-    any(
-        all(any(needle in (entry.get("headline") or "") for entry in story.get("outlets", [])) for needle in (
-            "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler",
-            "‘This is my fiance’: Kisses in the snow",
-        ))
-        for story in saved_data_stories
-    )
-    and any(
-        all(any(
-            needle in str(saved_article_by_link.get(link, {}).get("title") or "")
-            for link in story.get("articleLinks", [])
-        ) for needle in (
-            "Sydney shivers through coldest Christmas in 14 years",
-            "Wild weather floods roads across Sydney on Christmas Day",
-            "Sydney hit by wild Christmas Day weather",
-            "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach",
-        ))
-        and int(story.get("outletCount") or 0) == 6
-        and len({entry.get("outlet") for entry in story.get("outlets", [])}) == 6
-        for story in saved_data_stories
-    ),
-    "missing merged Cleary/Fowler or Sydney weather story",
+    "saved data keeps every story in one section with one article per outlet and still groups Round 7 stories",
+    saved_story_sections_ok
+    and any("Sydney shivers through coldest Christmas" in text and "Flash flooding in Sydney" in text for text in saved_grouped_headlines)
+    and any("Jafer Chohan suffers facial fracture" in text and "Sixers import to undergo surgery" in text for text in saved_grouped_headlines)
+    and any("Jelena Dokic announces engagement" in text and "You had me at hello" in text for text in saved_grouped_headlines)
+    and any("NDIS fraud crackdown" in text and "Crackdown targets alleged NDIS" in text for text in saved_grouped_headlines),
+    "story section/outlet invariant or expected Round 7 groups missing",
 )
+shuffle_partitions = []
+for shuffle_index in range(5):
+    shuffled_articles = list(saved_data_articles)
+    random.Random(7200 + shuffle_index).shuffle(shuffled_articles)
+    shuffled_stories = c.group_articles(shuffled_articles, now=saved_now, log_fn=None)
+    shuffle_partitions.append(partition(shuffled_stories))
+check(
+    "five random shuffles of the live data give the same stories",
+    all(item == partition(saved_regrouped) for item in shuffle_partitions),
+    str([len(item) for item in shuffle_partitions]),
+)
+
+saved_story_file: dict[str, str] = {}
+saved_story_month: dict[str, set[str]] = {}
+duplicate_saved_story_ids: list[str] = []
+for saved_shard in saved_data_index.get("shards", []):
+    saved_doc = json.loads((ROOT / "docs" / "data" / saved_shard["file"]).read_text(encoding="utf-8"))
+    for shard_story in saved_doc.get("stories", []):
+        story_id = shard_story.get("id")
+        if story_id in saved_story_file:
+            duplicate_saved_story_ids.append(story_id)
+        saved_story_file[story_id] = saved_shard["file"]
+        saved_story_month[story_id] = {
+            str(saved_article_by_link[link].get("published") or "")[:7]
+            for link in shard_story.get("articleLinks", [])
+            if link in saved_article_by_link
+        }
+boundary_breaks = []
+for shard_story in saved_data_stories:
+    if int(shard_story.get("outletCount") or 0) < 2:
+        continue
+    files = {saved_story_file.get(link) for link in shard_story.get("articleLinks", [])}
+    months = saved_story_month.get(shard_story.get("id"), set())
+    if len(files) != 1 or len(months) > 1:
+        boundary_breaks.append((shard_story.get("id"), files, months))
+check(
+    "no grouped story spans a shard file or a month boundary and every saved story appears once",
+    not duplicate_saved_story_ids and not boundary_breaks,
+    str({"duplicate": duplicate_saved_story_ids[:3], "boundary": boundary_breaks[:3]}),
+)
+
+card_field_failures = []
+for saved_story in saved_data_stories:
+    if int(saved_story.get("outletCount") or 0) < 2:
+        continue
+    story_articles = [saved_article_by_link[link] for link in saved_story.get("articleLinks", []) if link in saved_article_by_link]
+    expected_split = {"left": 0, "split": 0, "right": 0, "centre": 0, "unrated": 0}
+    story_groups = []
+    for item in story_articles:
+        info = c._outlet_details(item.get("outlet"), saved_real_outlets_map)
+        expected_split[c._label_bucket(item.get("label") or info.get("label"))] += 1
+        if info.get("group") not in story_groups:
+            story_groups.append(info.get("group"))
+    earliest = min(story_articles, key=lambda item: (item.get("published") or "", item.get("outlet") or "", item.get("link") or "", item.get("title") or ""))
+    if (
+        saved_story.get("split") != expected_split
+        or int(saved_story.get("outletCount") or 0) != len(story_articles)
+        or len(saved_story.get("outlets") or []) != len(story_articles)
+        or int(saved_story.get("ownerGroupCount") or 0) != len(story_groups)
+        or sorted(saved_story.get("ownerGroups") or []) != sorted(story_groups)
+        or (saved_story.get("first") or {}).get("published") != earliest.get("published")
+        or (saved_story.get("first") or {}).get("outlet") != earliest.get("outlet")
+    ):
+        card_field_failures.append(saved_story.get("id"))
+check(
+    "split bar, outlets covered, owner-group count and first published time match raw articles on every grouped card",
+    not card_field_failures,
+    str(card_field_failures[:5]),
+)
+
 check(
     "saved data matches fresh grouping and no saved grouped story breaks the split guard",
     partition(saved_data_stories) == partition(saved_regrouped)

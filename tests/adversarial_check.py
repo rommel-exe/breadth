@@ -5988,6 +5988,38 @@ console.log(JSON.stringify({
         and "STAGE 1 CHECK: PASS - 8 of 8 gates passed" in readme_text,
         readme_text[-800:],
     )
+    # 48. Round 7 hard set of 30 real live-data article pairs.
+    hard_set = json.loads((ROOT / "tests" / "round7_hard_set.json").read_text(encoding="utf-8"))
+    hard_outlets = c._load_outlets()
+    hard_failures = []
+    hard_joined = 0
+    hard_split = 0
+    for pair in hard_set.get("pairs", []):
+        hard_stories = c.group_articles(
+            [copy.deepcopy(pair["leftArticle"]), copy.deepcopy(pair["rightArticle"])],
+            outlets=hard_outlets,
+            now=hard_set.get("checkNow", "2026-12-28T00:00:00Z"),
+            log_fn=None,
+        )
+        got = "join" if len(hard_stories) == 1 else "split"
+        if got == "join":
+            hard_joined += 1
+        else:
+            hard_split += 1
+        if got != pair["expected"]:
+            hard_failures.append({
+                "id": pair.get("id"), "category": pair.get("category"),
+                "expected": pair["expected"], "got": got,
+                "left": pair["leftArticle"].get("title"), "right": pair["rightArticle"].get("title"),
+            })
+    check(
+        "round 7 hard set of 30 real pairs gets all 9 joins and 21 splits right",
+        len(hard_set.get("pairs", [])) == 30
+        and hard_joined == hard_set.get("expectedJoin")
+        and hard_split == hard_set.get("expectedSplit")
+        and not hard_failures,
+        str(hard_failures[:4]),
+    )
     check(
         "offline test suite made no unexpected network calls",
         _NETWORK_GUARD["blocked"] == guard_calls_after_self_test and _NETWORK_GUARD["active"],

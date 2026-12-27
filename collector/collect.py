@@ -458,6 +458,8 @@ human wild stop prominent best top major minor emergency dead missing found lost
 
 COMMON_TITLE_STARTERS_FOLDED = frozenset(_fold_word(word) for word in COMMON_TITLE_STARTERS)
 
+ACRONYM_ENTITY_NAMES = frozenset({"kpmg", "ndis"})
+
 BROAD_ANCHOR_NAMES = frozenset({
     "australia", "australian", "australians", "nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt",
     "new south wales", "victoria", "queensland", "western australia", "south australia",
@@ -480,7 +482,10 @@ STORY_NAME_NOISE = frozenset({
     "don’t", "don't", "stadium", "stadiums", "park", "parks", "beach", "beaches", "oval",
     "ground", "grounds", "bank", "company", "companies", "group", "groups", "ltd", "limited",
     "corp", "corporation", "holdings", "resources", "mining", "energy", "airlines", "retail",
-    "council", "commission", "authority", "department", "association",
+    "council", "commission", "authority", "department", "association", "former",
+    "highway", "road", "street", "freeway", "motorway", "avenue", "lane", "crescent",
+    "parade", "drive", "terrace", "boulevard", "tollway",
+    "bbl", "scg", "nrl", "afl", "nbl", "wnbl", "rba", "asx", "abc", "sbs", "ceo", "hsc",
 })
 SHARED_FACTS_MIN = 2
 GROUP_WINDOW_HOURS = 48.0
@@ -488,7 +493,7 @@ MAX_STORY_OUTLETS = 20
 OUTLETS_PATH = ROOT / "docs" / "data" / "outlets.json"
 DEFAULT_OWNER_GROUP_TOTAL = 5
 
-_NUM_DIGITS_RE = re.compile(r"\d+(?:[.,]\d+)*")
+_NUM_DIGITS_RE = re.compile(r"\d+(?:[.,]\d+)*(?:bn|b|m|k)?")
 _NUM_WORD_RE = re.compile(r"\b(" + "|".join(sorted(NUMBER_WORD_VALUES, key=len, reverse=True)) + r")\b", re.I)
 _CAP_WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
 _SPLIT_SENTENCE_END_RE = re.compile(r"[.!?][\"'”’)]*\s*$")
@@ -560,11 +565,23 @@ def _meaningful_tokens(text: str) -> dict[str, str]:
 
 
 def _normal_number(raw: str) -> str:
-    text = str(raw or "").strip().replace(",", "")
+    text = str(raw or "").strip().replace(",", "").lower()
+    suffix = ""
+    for candidate in ("bn", "b", "m", "k"):
+        if text.endswith(candidate) and text[: -len(candidate)].replace(".", "", 1).isdigit():
+            suffix = candidate
+            text = text[: -len(candidate)]
+            break
     if "." in text:
         text = text.rstrip("0").rstrip(".")
     if len(text) > 1 and text.startswith("0") and "." not in text:
         text = text.lstrip("0") or "0"
+    if suffix:
+        try:
+            value = float(text) * {"k": 1000, "m": 1000000, "b": 1000000000, "bn": 1000000000}[suffix]
+            return str(int(round(value)))
+        except ValueError:
+            return text + suffix
     return text
 
 
@@ -613,6 +630,12 @@ def _number_is_date(text: str, start: int, end: int) -> bool:
     if re.search(r"\d{1,2}/\d{1,2}", near):
         return True
     return False
+
+
+def _number_is_time(text: str, start: int, end: int) -> bool:
+    """True when a number is a clock time such as 2am or 6.30pm."""
+    after = text[end:end + 8]
+    return bool(re.match(r"\s*(?:a\.?m\.?|p\.?m\.?)(?:\b|$)", after, re.I))
 
 
 def _number_is_casualty_count(text: str, start: int, end: int) -> bool:
@@ -670,6 +693,7 @@ def _names_from_text(text: str, include_broad: bool = False) -> dict[str, str]:
         low = raw.lower().replace("’", "'")
         if low.endswith("'s"):
             low = low[:-2]
+        low = low.strip("'")
         folded = _fold_word(low)
         at_start = not text[:match.start()].strip() or bool(_SPLIT_SENTENCE_END_RE.search(text[:match.start()]))
         previous_end = match.end()
@@ -685,7 +709,7 @@ def _names_from_text(text: str, include_broad: bool = False) -> dict[str, str]:
             continue
         if low in COMMON_TITLE_STARTERS or folded in COMMON_TITLE_STARTERS_FOLDED:
             continue
-        if is_acronym and not include_broad:
+        if is_acronym and not include_broad and folded not in ACRONYM_ENTITY_NAMES:
             continue
         if not include_broad and low in BROAD_ANCHOR_NAMES:
             continue
@@ -703,6 +727,11 @@ def _snippet_value(article: dict) -> str:
         return word_boundary_trim(summary, SUMMARY_LIMIT)
 
 
+def _number_is_approximate(text: str, start: int) -> bool:
+    prefix = text[:start].rstrip("$£€ ").lower()
+    return bool(re.search(r"\b(?:almost|nearly|about|around|roughly)\s*$", prefix))
+
+
 def _snippet_facts(snippet: str) -> dict[str, tuple[str, str]]:
     """Return fact key -> (kind, display) for numbers and names in a snippet."""
     facts: dict[str, tuple[str, str]] = {}
@@ -711,6 +740,10 @@ def _snippet_facts(snippet: str) -> dict[str, tuple[str, str]]:
         value = _normal_number(raw)
         if _is_year_number(value):
             continue
+        if _number_is_date(snippet, match.start(), match.end()) or _number_is_time(snippet, match.start(), match.end()):
+            continue
+        if _number_is_approximate(snippet, match.start()):
+            continue
         facts.setdefault("num:" + value, ("number", raw.replace(",", "")))
     for match in _NUM_WORD_RE.finditer(snippet):
         word = match.group(1).lower()
@@ -718,6 +751,8 @@ def _snippet_facts(snippet: str) -> dict[str, tuple[str, str]]:
             continue
         value = NUMBER_WORD_VALUES.get(word)
         if value and not _is_year_number(value):
+            if _number_is_approximate(snippet, match.start()):
+                continue
             facts.setdefault("num:" + value, ("number", word))
     for key, surface in _names_from_text(snippet, include_broad=False).items():
         facts.setdefault("name:" + key, ("name", surface))
@@ -780,6 +815,19 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
     snippet_raw_names = set(_names_from_text(snippet, include_broad=False))
     snippet_leading = _leading_title_name_keys(snippet)
     title_split_names = set(_names_from_text(title, include_broad=True))
+    quoted_title_words = {
+        _fold_word(match.group(1))
+        for match in re.finditer(r"[‘\"]([A-Za-z][A-Za-z’'\-]*)[’\"]", title)
+    }
+    split_names = set()
+    for name in title_split_names:
+        if name in STORY_NAME_NOISE or name in BROAD_ANCHOR_NAMES:
+            continue
+        if _fold_word(name) in quoted_title_words:
+            continue
+        if name in leading_title_names and name not in text_names_broad:
+            continue
+        split_names.add(_fold_word(name))
     snippet_split_names = {
         name for name in snippet_raw_names
         if name not in snippet_leading or name in title_split_names
@@ -807,7 +855,7 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "anchor_names": set(_names_from_text(title, include_broad=False)),
         "name_surfaces": _names_from_text(title, include_broad=False),
         "story_names": story_names,
-        "split_names": set(_names_from_text(title, include_broad=True)),
+        "split_names": split_names,
         "split_numbers": set(title_numbers),
         "confirmed_split_names": confirmed_split_names,
         "snippet_split_names": snippet_split_names,
@@ -838,6 +886,10 @@ def _label_bucket(label: str) -> str:
 
 
 def _split_reason(fa: dict, fb: dict) -> str:
+    # Two outlets with the exact same headline are the same report even when
+    # one summary is empty and the other confirms a place name in the title.
+    if fa.get("title_norm") and fa.get("title_norm") == fb.get("title_norm"):
+        return ""
     nums_a, nums_b = fa["split_numbers"], fb["split_numbers"]
     if nums_a and nums_b:
         only_a, only_b = nums_a - nums_b, nums_b - nums_a
@@ -867,11 +919,17 @@ def _split_reason(fa: dict, fb: dict) -> str:
     names_a, names_b = fa["split_names"], fb["split_names"]
     if names_a and names_b:
         only_a, only_b = names_a - names_b, names_b - names_a
-        # A title that adds a different person, team or place (even on one
-        # side only) is unsure coverage and splits. This blocks a race report
-        # ("Sydney to Hobart...") joining a Sydney weather story via "Sydney".
-        if only_a or only_b:
-            return f"names differ ({sorted(only_a)} vs {sorted(only_b)})"
+        # When both titles name a different person, team or place, the two
+        # reports do not cover the same event. A one-sided extra detail (a
+        # partner, suburb or venue) is not a split signal by itself.
+        if only_a and only_b:
+            shared_anchors = sorted(fa["anchor_names"] & fb["anchor_names"])
+            shared_title = (fa["title_words"] & fb["title_words"]) - {
+                _fold_word(name) for name in shared_anchors
+            }
+            same_named_subject = _adjacent_shared_name(fa, fb, shared_anchors) and len(shared_title) >= 2
+            if not same_named_subject and _common_title_prefix(fa, fb) < 6:
+                return f"names differ ({sorted(only_a)} vs {sorted(only_b)})"
     return ""
 
 
@@ -899,6 +957,33 @@ def _exact_headline_anchor(fa: dict, fb: dict) -> bool:
     return int(fa.get("title_word_count") or 0) >= 6 and int(fb.get("title_word_count") or 0) >= 6
 
 
+def _common_title_prefix(fa: dict, fb: dict) -> int:
+    """Count shared leading words in two normalised headlines."""
+    a = str(fa.get("title_norm") or "").split()
+    b = str(fb.get("title_norm") or "").split()
+    count = 0
+    for left, right in zip(a, b):
+        if left != right:
+            break
+        count += 1
+    return count
+
+
+def _adjacent_shared_name(fa: dict, fb: dict, shared_names: list[str]) -> bool:
+    """True when two shared names sit side by side in both headlines."""
+    names = set(shared_names)
+    if len(names) < 2:
+        return False
+
+    def has_pair(tokens: list[str]) -> bool:
+        return any(
+            tokens[i] in names and tokens[i + 1] in names and tokens[i] != tokens[i + 1]
+            for i in range(len(tokens) - 1)
+        )
+
+    return has_pair(str(fa.get("title_norm") or "").split()) and has_pair(str(fb.get("title_norm") or "").split())
+
+
 def _full_match(fa: dict, fb: dict) -> dict | None:
     """Return merge evidence when two articles pass the full rule, else None."""
     if fa["outlet"] == fb["outlet"]:
@@ -913,11 +998,29 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
     if _split_reason(fa, fb):
         return None
     headline_anchor = _exact_headline_anchor(fa, fb)
-    if headline_anchor and _snippet_split_reason(fa, fb):
-        return None
     shared_set = fa["words"] & fb["words"]
+    prefix_len = _common_title_prefix(fa, fb)
+    if not headline_anchor and prefix_len >= 6 and len(shared_set) >= 8:
+        shared_words = sorted(shared_set)
+        display_words = sorted({fa["word_surfaces"].get(w) or fb["word_surfaces"].get(w) or w for w in shared_words})
+        anchors = ["headline-prefix:" + " ".join(str(fa.get("title_norm") or "").split()[:prefix_len])]
+        return {
+            "words": shared_words,
+            "words_display": display_words,
+            "names": [],
+            "numbers": [],
+            "anchors": anchors,
+            "anchor": ",".join(anchors),
+            "headline": True,
+            "hours": round(hours, 2),
+            "score": (len(shared_words) + 4 + prefix_len, len(fa["title_words"] & fb["title_words"]), 4, -round(hours, 4)),
+        }
     shared_names = sorted(fa["anchor_names"] & fb["anchor_names"])
     shared_numbers = sorted(fa["anchor_numbers"] & fb["anchor_numbers"])
+    # Snippet counts can change as a story updates. An exact headline with a
+    # shared name anchor is stronger evidence than a differing snippet detail.
+    if headline_anchor and not shared_names and _snippet_split_reason(fa, fb):
+        return None
     if headline_anchor:
         shared_words = sorted(shared_set)
         display_words = sorted({fa["word_surfaces"].get(w) or fb["word_surfaces"].get(w) or w for w in shared_words})
@@ -949,12 +1052,44 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
     # some shared word appears in both titles. Sports reports can share only
     # the two team names in both titles (two name anchors) with the score
     # numbers; allow that, as long as the two shared names are in both titles.
-    if non_anchor_words:
-        if not (shared_title - anchor_word_keys):
+    if not shared_names:
+        # A number alone is weak evidence (a column and a news report can both
+        # say "four changes"); require two more shared headline words, and
+        # three when the number is small and easy to match by accident.
+        number_title_words = len(shared_title - anchor_word_keys)
+        if number_title_words < 2:
+            return None
+        try:
+            small_numbers_only = all(abs(float(number)) < 10 for number in shared_numbers)
+        except (TypeError, ValueError):
+            small_numbers_only = False
+        if small_numbers_only and number_title_words < 3:
+            return None
+    elif non_anchor_words:
+        title_non_anchor = shared_title - anchor_word_keys
+        if not title_non_anchor:
+            # A player's full name can be the only shared headline words when
+            # both titles describe the same selection or injury update.
+            if not (
+                fa["section"] == "Sport"
+                and len(shared_names) >= 2
+                and len(shared_title & anchor_word_keys) >= 2
+                and len(non_anchor_words) >= 2
+                and _adjacent_shared_name(fa, fb, shared_names)
+            ):
+                return None
+        if len(shared_names) == 1 and not shared_numbers and len(non_anchor_words) < 2:
             return None
     else:
         shared_title_anchors = shared_title & anchor_word_keys
         if fa["section"] != "Sport" or len(shared_names) < 2 or len(shared_title_anchors) < 2:
+            return None
+        # Two shared names can be the only shared title words (for example a
+        # player's full name in two headlines). Without a shared number, also
+        # require at least two shared non-anchor words from the summaries.
+        if not shared_numbers and not (
+            len(non_anchor_words) >= 2 and _adjacent_shared_name(fa, fb, shared_names)
+        ):
             return None
     shared_words = sorted(shared_set)
     title_shared = len(fa["title_words"] & fb["title_words"])
@@ -1145,6 +1280,8 @@ def _story_split_guard(fa: dict, fb: dict) -> str:
 def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | None:
     if ca["min_dt"] is None or cb["min_dt"] is None:
         return None
+    if ca["section"] != cb["section"]:
+        return None
     span = (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0
     if span > GROUP_WINDOW_HOURS:
         return None
@@ -1164,26 +1301,36 @@ def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | Non
             for name in shared_names
         ]
     else:
-        # A single shared place name still joins two cards when the same
-        # section, the same event category and two more headline words agree.
-        if len(shared_names[0]) < 3 or ca["section"] != cb["section"] or ca["section"] != "News":
+        # A single shared place or entity name still joins two cards when the
+        # same section, the same event category and more headline words agree.
+        section = ca["section"]
+        if len(shared_names[0]) < 3 or section != cb["section"] or section not in ("News", "Business"):
             return None
         if not (ca.get("event_cats", set()) & cb.get("event_cats", set())):
             return None
-        if len(shared_title) < 2:
+        needed_title = 2 if section == "News" else 1
+        if len(shared_title) < needed_title:
+            return None
+        if section == "Business" and len(shared_title) < 2 and len(shared_names[0]) < 4:
             return None
         strength = 1
         shared_words = shared_title
         anchors = [
             "place:" + (ca.get("name_surfaces", {}).get(shared_names[0]) or cb.get("name_surfaces", {}).get(shared_names[0]) or shared_names[0].title())
         ] + ["word:" + word for word in shared_words]
+    business_deal_totals = (
+        ca["section"] == "Business" and cb["section"] == "Business" and len(shared_names) >= 3
+    )
     for member_a in ca["members"]:
         for member_b in cb["members"]:
             fa, fb = features[member_a], features[member_b]
-            if _story_split_guard(fa, fb):
-                return None
+            split_reason = _story_split_guard(fa, fb)
+            if split_reason:
+                if not (business_deal_totals and split_reason.startswith("numbers differ")):
+                    return None
             if len(shared_names) >= 2 and _snippet_split_reason(fa, fb):
-                return None
+                if not business_deal_totals:
+                    return None
     surfaces: dict[str, str] = {}
     for index in ca["members"] + cb["members"]:
         for key, surface in (features[index].get("word_surfaces") or {}).items():
@@ -1237,7 +1384,7 @@ def _story_merge_pass(
             evidence = _story_pair_evidence(ca, cb, features)
             if evidence is None:
                 continue
-            if ca["outlets"] == cb["outlets"]:
+            if ca["outlets"] & cb["outlets"]:
                 continue
             if evidence["strength"] >= 2 and (ca["outlets"] <= cb["outlets"] or cb["outlets"] <= ca["outlets"]):
                 continue

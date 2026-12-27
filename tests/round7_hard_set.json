@@ -1,0 +1,1120 @@
+{
+  "source": "docs/data/index.json",
+  "source_updated": "2026-12-27T09:36:52Z",
+  "note": "30 hand-picked hard real-data pairs from live articles. Each check groups the two articles with the live outlets map and requires the expected split/join verdict.",
+  "pairs": [
+    {
+      "id": "hs01",
+      "category": "same_place_different_event",
+      "expected": "split",
+      "left": {
+        "outlet": "courier-mail",
+        "link": "https://www.couriermail.com.au/news/gold-coast/gold-coast-king-tides-ease-after-christmas-eve-supermoon-causes-minor-flooding/news-story/f8ce9352366de315748c3a3b77ad7105",
+        "title": "Gold Coast king tides ease after Christmas Eve supermoon causes minor flooding",
+        "published": "2026-12-26T19:00:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/news/wear-comfortable-shoes-gold-coast-shopping-centres-unveil-major-boxing-day-discounts/news-story/e3aaf3a13bbbc11498000b51df7a8406",
+        "title": "‘Wear comfortable shoes’: Gold Coast shopping centres unveil major Boxing Day discounts",
+        "published": "2026-12-24T22:00:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Gold Coast king tides ease after Christmas Eve supermoon causes minor flooding",
+        "link": "https://www.couriermail.com.au/news/gold-coast/gold-coast-king-tides-ease-after-christmas-eve-supermoon-causes-minor-flooding/news-story/f8ce9352366de315748c3a3b77ad7105",
+        "published": "2026-12-26T19:00:00Z",
+        "section": "News",
+        "summary": "King tides which inudated low-lying Gold Coast suburbs are set to recede this week after a rare supermoon caused flooding in Budds Beach, Labrador and Runaway Bay."
+      },
+      "rightArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "‘Wear comfortable shoes’: Gold Coast shopping centres unveil major Boxing Day discounts",
+        "link": "https://www.heraldsun.com.au/news/wear-comfortable-shoes-gold-coast-shopping-centres-unveil-major-boxing-day-discounts/news-story/e3aaf3a13bbbc11498000b51df7a8406",
+        "published": "2026-12-24T22:00:00Z",
+        "section": "News",
+        "summary": "Senior marketing manager Kate Haplin said shoppers could expect savings across fashion, footwear, beauty, electronics and homewares, with some retailers offering discounts of up to 70 per cent."
+      }
+    },
+    {
+      "id": "hs02",
+      "category": "same_place_different_event",
+      "expected": "split",
+      "left": {
+        "outlet": "smh",
+        "link": "https://www.smh.com.au/national/nsw/one-shower-after-another-sydney-braces-for-sodden-christmas-as-winds-lash-coastline-20261225-p61or0.html",
+        "title": "Flash flooding in Sydney as wild Christmas winds, waves lash coastline",
+        "published": "2026-12-25T00:45:33Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "advertiser",
+        "link": "https://www.adelaidenow.com.au/news/nsw/sydney-to-hobart-forecast-favours-small-doublehanded-yachts-for-potential-overall-upset/news-story/4e173c76e2adaaf1d283b3493633fd5d",
+        "title": "Sydney to Hobart forecast favours small double-handed yachts for potential overall upset",
+        "published": "2026-12-24T09:43:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Flash flooding in Sydney as wild Christmas winds, waves lash coastline",
+        "link": "https://www.smh.com.au/national/nsw/one-shower-after-another-sydney-braces-for-sodden-christmas-as-winds-lash-coastline-20261225-p61or0.html",
+        "published": "2026-12-25T00:45:33Z",
+        "section": "News",
+        "summary": "The wild weather could wreak further havoc on Boxing Day, as emergency crews warned South Coast residents might have to flee their homes."
+      },
+      "rightArticle": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Sydney to Hobart forecast favours small double-handed yachts for potential overall upset",
+        "link": "https://www.adelaidenow.com.au/news/nsw/sydney-to-hobart-forecast-favours-small-doublehanded-yachts-for-potential-overall-upset/news-story/4e173c76e2adaaf1d283b3493633fd5d",
+        "published": "2026-12-24T09:43:00Z",
+        "section": "News",
+        "summary": "It’s the David and Goliath scenario some skippers fear the most - having their thunder stolen by a smaller, slower boat who flies at the end of the Hobart."
+      }
+    },
+    {
+      "id": "hs03",
+      "category": "same_place_different_event",
+      "expected": "split",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+        "title": "Elderly woman fighting for life after pair pulled from house fire in Logan",
+        "published": "2026-12-26T14:34:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "courier-mail",
+        "link": "https://www.couriermail.com.au/news/queensland/holland-park-west-woman-dies-after-being-hit-by-car-on-logan-road/news-story/ed22968b0819e6c981ba49ff7a3d2f38",
+        "title": "Holland Park West woman dies after being hit by car on Logan Road",
+        "published": "2026-12-24T11:49:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Elderly woman fighting for life after pair pulled from house fire in Logan",
+        "link": "https://www.heraldsun.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+        "published": "2026-12-26T14:34:00Z",
+        "section": "News",
+        "summary": "Two seriously injured people have been pulled from a house fire that took five fire crews to battle the blaze."
+      },
+      "rightArticle": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Holland Park West woman dies after being hit by car on Logan Road",
+        "link": "https://www.couriermail.com.au/news/queensland/holland-park-west-woman-dies-after-being-hit-by-car-on-logan-road/news-story/ed22968b0819e6c981ba49ff7a3d2f38",
+        "published": "2026-12-24T11:49:00Z",
+        "section": "News",
+        "summary": "Initial investigations indicate around 7pm, a 59-year-old Holland Park West woman was crossing Logan Road when she was struck by a silver Toyota Yaris."
+      }
+    },
+    {
+      "id": "hs04",
+      "category": "same_sport_different_match",
+      "expected": "split",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/sport/perth-scorchers/big-bash-league-finn-allen-half-century-leads-melbourne-stars-to-9-179-c-23342431",
+        "title": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+        "published": "2026-12-26T12:15:15Z",
+        "section": "Sport"
+      },
+      "right": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/sport/cricket/bbl16-live-melbourne-renegades-host-hobart-hurricanes-on-christmas-eve/news-story/b982094fc7bea00a504a789166f4a48e",
+        "title": "Fraser-McGurk unleashes another six-hitting blitz in Renegades win",
+        "published": "2026-12-25T04:02:02Z",
+        "section": "Sport"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+        "link": "https://thewest.com.au/sport/perth-scorchers/big-bash-league-finn-allen-half-century-leads-melbourne-stars-to-9-179-c-23342431",
+        "published": "2026-12-26T12:15:15Z",
+        "section": "Sport",
+        "summary": "Melbourne Stars have snapped their eight-game losing streak to Perth Scorchers and delivered boom recruit Finn Allen the last laugh over his former side in a 31-run win at Optus Stadium."
+      },
+      "rightArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Fraser-McGurk unleashes another six-hitting blitz in Renegades win",
+        "link": "https://www.heraldsun.com.au/sport/cricket/bbl16-live-melbourne-renegades-host-hobart-hurricanes-on-christmas-eve/news-story/b982094fc7bea00a504a789166f4a48e",
+        "published": "2026-12-25T04:02:02Z",
+        "section": "Sport",
+        "summary": ""
+      }
+    },
+    {
+      "id": "hs05",
+      "category": "same_sport_different_match",
+      "expected": "split",
+      "left": {
+        "outlet": "the-australian",
+        "link": "https://www.theaustralian.com.au/sport/cricket/sixers-v-heat-bbl-highlights/video/fe11f7bd5572d064ea8d276eeae8a7c1",
+        "title": "Sixers v Heat | BBL Highlights",
+        "published": "2026-12-26T10:59:00Z",
+        "section": "Sport"
+      },
+      "right": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/sport/perth-scorchers/big-bash-league-finn-allen-half-century-leads-melbourne-stars-to-9-179-c-23342431",
+        "title": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+        "published": "2026-12-26T12:15:15Z",
+        "section": "Sport"
+      },
+      "leftArticle": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Sixers v Heat | BBL Highlights",
+        "link": "https://www.theaustralian.com.au/sport/cricket/sixers-v-heat-bbl-highlights/video/fe11f7bd5572d064ea8d276eeae8a7c1",
+        "published": "2026-12-26T10:59:00Z",
+        "section": "Sport",
+        "summary": ""
+      },
+      "rightArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+        "link": "https://thewest.com.au/sport/perth-scorchers/big-bash-league-finn-allen-half-century-leads-melbourne-stars-to-9-179-c-23342431",
+        "published": "2026-12-26T12:15:15Z",
+        "section": "Sport",
+        "summary": "Melbourne Stars have snapped their eight-game losing streak to Perth Scorchers and delivered boom recruit Finn Allen the last laugh over his former side in a 31-run win at Optus Stadium."
+      }
+    },
+    {
+      "id": "hs06",
+      "category": "court_stage_difference",
+      "expected": "split",
+      "left": {
+        "outlet": "smh",
+        "link": "https://www.smh.com.au/national/western-australia/man-charged-over-500-000-christmas-eve-house-fire-in-perth-s-south-20261225-p61os9.html",
+        "title": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
+        "published": "2026-12-25T06:01:30Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879",
+        "title": "Lonsdale caterer Emmanuel Mahramas jailed over $1.4m arson attack on rival bakery Down South Bakery",
+        "published": "2026-12-26T13:35:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
+        "link": "https://www.smh.com.au/national/western-australia/man-charged-over-500-000-christmas-eve-house-fire-in-perth-s-south-20261225-p61os9.html",
+        "published": "2026-12-25T06:01:30Z",
+        "section": "News",
+        "summary": "Emergency services rushed to the scene but half a million dollars of damage was caused by the time the fire was extinguished."
+      },
+      "rightArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Lonsdale caterer Emmanuel Mahramas jailed over $1.4m arson attack on rival bakery Down South Bakery",
+        "link": "https://www.heraldsun.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879",
+        "published": "2026-12-26T13:35:00Z",
+        "section": "News",
+        "summary": "A former snack bar owner who set fire to a neighbouring bakery out of “jealousy” and caused $1.4m in damages has been sentenced to five years in prison."
+      }
+    },
+    {
+      "id": "hs07",
+      "category": "court_stage_difference",
+      "expected": "split",
+      "left": {
+        "outlet": "advertiser",
+        "link": "https://www.adelaidenow.com.au/news/south-australia/girl-11-spends-christmas-in-hospital-after-driver-charged-over-kapunda-headon-crash/news-story/64323938e2cf1bfe57a10532467c5add",
+        "title": "Girl, 11, spends Christmas in hospital after driver charged over Kapunda head-on crash",
+        "published": "2026-12-26T19:04:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "courier-mail",
+        "link": "https://www.couriermail.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233",
+        "title": "Two teenagers charged over violent attack on Westfield Coomera security guard",
+        "published": "2026-12-24T14:01:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Girl, 11, spends Christmas in hospital after driver charged over Kapunda head-on crash",
+        "link": "https://www.adelaidenow.com.au/news/south-australia/girl-11-spends-christmas-in-hospital-after-driver-charged-over-kapunda-headon-crash/news-story/64323938e2cf1bfe57a10532467c5add",
+        "published": "2026-12-26T19:04:00Z",
+        "section": "News",
+        "summary": "An 11-year-old girl has spent Christmas in hospital with “incredibly serious injuries” after she was involved in a head-on vehicle collision near Kapunda on Wednesday evening."
+      },
+      "rightArticle": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Two teenagers charged over violent attack on Westfield Coomera security guard",
+        "link": "https://www.couriermail.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233",
+        "published": "2026-12-24T14:01:00Z",
+        "section": "News",
+        "summary": "The two teenagers behind the violent attack on a Gold Coast shopping centre security guard have been sentenced but a victims advocacy group has described the outcome as lenient and putting victims..."
+      }
+    },
+    {
+      "id": "hs08",
+      "category": "court_stage_difference",
+      "expected": "join",
+      "left": {
+        "outlet": "smh",
+        "link": "https://www.smh.com.au/national/nsw/former-nsw-liberal-candidate-scott-yung-charged-over-unlawful-election-donations-20261227-p61ox7.html",
+        "title": "Former NSW Liberal candidate Scott Yung charged over unlawful election donations",
+        "published": "2026-12-27T07:06:26Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "daily-telegraph",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/former-liberal-candidate-scott-yung-charged-over-unlawful-nsw-election-donations/news-story/1669f4860b367e027c69ba75a333c4cd",
+        "title": "Former Liberal candidate Scott Yung charged over unlawful NSW election donations",
+        "published": "2026-12-26T18:42:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Former NSW Liberal candidate Scott Yung charged over unlawful election donations",
+        "link": "https://www.smh.com.au/national/nsw/former-nsw-liberal-candidate-scott-yung-charged-over-unlawful-election-donations-20261227-p61ox7.html",
+        "published": "2026-12-27T07:06:26Z",
+        "section": "News",
+        "summary": "The state’s electoral commission has launched legal action against Yung, who ran for the Liberals against Chris Minns in the 2019 state poll."
+      },
+      "rightArticle": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Former Liberal candidate Scott Yung charged over unlawful NSW election donations",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/former-liberal-candidate-scott-yung-charged-over-unlawful-nsw-election-donations/news-story/1669f4860b367e027c69ba75a333c4cd",
+        "published": "2026-12-26T18:42:00Z",
+        "section": "News",
+        "summary": "Former Liberal Party candidate Scott Yung has been hit with criminal charges by the NSW Electoral Commission over alleged unlawful campaign contributions tied to his 2019 state election bid for..."
+      }
+    },
+    {
+      "id": "hs09",
+      "category": "political_parties",
+      "expected": "split",
+      "left": {
+        "outlet": "the-australian",
+        "link": "https://www.theaustralian.com.au/nation/politics/labor-warns-of-push-by-stung-china-after-pacific-security-tilt/news-story/27372189ba69d513e9e61fbef61707e1",
+        "title": "Labor warns of push by stung China after Pacific security tilt",
+        "published": "2026-12-25T01:20:00Z",
+        "section": "Politics"
+      },
+      "right": {
+        "outlet": "afr",
+        "link": "https://www.afr.com/politics/the-rich-listers-who-backed-the-victorian-liberals-to-help-crush-labor-20261224-p61ohi",
+        "title": "The Rich Listers who backed the Victorian Liberals to help crush Labor",
+        "published": "2026-12-24T04:21:15Z",
+        "section": "Politics"
+      },
+      "leftArticle": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Labor warns of push by stung China after Pacific security tilt",
+        "link": "https://www.theaustralian.com.au/nation/politics/labor-warns-of-push-by-stung-china-after-pacific-security-tilt/news-story/27372189ba69d513e9e61fbef61707e1",
+        "published": "2026-12-25T01:20:00Z",
+        "section": "Politics",
+        "summary": "Foreign Minister Penny Wong has warned that China will fight back in the Pacific after Beijing suffered a horror year of strategic setbacks caused by Australia’s success in striking treaty deals…"
+      },
+      "rightArticle": {
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "title": "The Rich Listers who backed the Victorian Liberals to help crush Labor",
+        "link": "https://www.afr.com/politics/the-rich-listers-who-backed-the-victorian-liberals-to-help-crush-labor-20261224-p61ohi",
+        "published": "2026-12-24T04:21:15Z",
+        "section": "Politics",
+        "summary": "Political parties and candidates contesting the Victorian election amassed a $12 million war chest from declared donors in the past four years."
+      }
+    },
+    {
+      "id": "hs10",
+      "category": "political_parties",
+      "expected": "split",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/politics/coalition-faces-fine-balance-in-new-parliament-year-c-23339913",
+        "title": "Coalition faces 'fine balance' in new parliament year",
+        "published": "2026-12-24T16:35:50Z",
+        "section": "Politics"
+      },
+      "right": {
+        "outlet": "afr",
+        "link": "https://www.afr.com/politics/the-rich-listers-who-backed-the-victorian-liberals-to-help-crush-labor-20261224-p61ohi",
+        "title": "The Rich Listers who backed the Victorian Liberals to help crush Labor",
+        "published": "2026-12-24T04:21:15Z",
+        "section": "Politics"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Coalition faces 'fine balance' in new parliament year",
+        "link": "https://thewest.com.au/politics/coalition-faces-fine-balance-in-new-parliament-year-c-23339913",
+        "published": "2026-12-24T16:35:50Z",
+        "section": "Politics",
+        "summary": "A state government will enter the new year with a swag of wins and losses, and will need to figure out how to deal with a new crossbench to pass its laws."
+      },
+      "rightArticle": {
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "title": "The Rich Listers who backed the Victorian Liberals to help crush Labor",
+        "link": "https://www.afr.com/politics/the-rich-listers-who-backed-the-victorian-liberals-to-help-crush-labor-20261224-p61ohi",
+        "published": "2026-12-24T04:21:15Z",
+        "section": "Politics",
+        "summary": "Political parties and candidates contesting the Victorian election amassed a $12 million war chest from declared donors in the past four years."
+      }
+    },
+    {
+      "id": "hs11",
+      "category": "political_parties",
+      "expected": "split",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/politics/state-politics/basil-zempilas-eyes-one-nation-preference-deal-and-coalition-with-nationals-to-topple-wa-labor-in-2029-c-23306865",
+        "title": "Basil Zempilas eyes One Nation preference deal and Coalition with Nationals to topple WA Labor in 2029",
+        "published": "2026-12-26T12:00:00Z",
+        "section": "Politics"
+      },
+      "right": {
+        "outlet": "guardian-au",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb",
+        "title": "Victorian Coalition fury as One Nation joins with Greens and Labor to thwart bid to rush new bail laws",
+        "published": "2026-12-24T06:24:28Z",
+        "section": "Politics"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Basil Zempilas eyes One Nation preference deal and Coalition with Nationals to topple WA Labor in 2029",
+        "link": "https://thewest.com.au/politics/state-politics/basil-zempilas-eyes-one-nation-preference-deal-and-coalition-with-nationals-to-topple-wa-labor-in-2029-c-23306865",
+        "published": "2026-12-26T12:00:00Z",
+        "section": "Politics",
+        "summary": "In an exclusive end-of-year interview with The West Australian, Basil Zempilas said he would not be shackled by history, saying he would do whatever was needed to get rid of the third-term Labor…"
+      },
+      "rightArticle": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Victorian Coalition fury as One Nation joins with Greens and Labor to thwart bid to rush new bail laws",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb",
+        "published": "2026-12-24T06:24:28Z",
+        "section": "Politics",
+        "summary": "Attorney general accuses One Nation of ‘getting into bed’ with progressive parties as debate on bill delayed until February Get our breaking news email, free app or daily news podcast The Victorian…"
+      }
+    },
+    {
+      "id": "hs12",
+      "category": "weather_different_towns",
+      "expected": "split",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/news/gold-coast/gold-coast-king-tides-ease-after-christmas-eve-supermoon-causes-minor-flooding/news-story/f8ce9352366de315748c3a3b77ad7105",
+        "title": "Gold Coast king tides ease after Christmas Eve supermoon causes minor flooding",
+        "published": "2026-12-26T20:00:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "courier-mail",
+        "link": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+        "title": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+        "published": "2026-12-26T11:57:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Gold Coast king tides ease after Christmas Eve supermoon causes minor flooding",
+        "link": "https://www.heraldsun.com.au/news/gold-coast/gold-coast-king-tides-ease-after-christmas-eve-supermoon-causes-minor-flooding/news-story/f8ce9352366de315748c3a3b77ad7105",
+        "published": "2026-12-26T20:00:00Z",
+        "section": "News",
+        "summary": "King tides which inudated low-lying Gold Coast suburbs are set to recede this week after a rare supermoon caused flooding in Budds Beach, Labrador and Runaway Bay."
+      },
+      "rightArticle": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+        "link": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+        "published": "2026-12-26T11:57:00Z",
+        "section": "News",
+        "summary": "Queenslanders are bracing for a Category 2 cyclone expected to cross the far north coast within the next 48 hours, bringing destructive 130km winds and flash flooding."
+      }
+    },
+    {
+      "id": "hs13",
+      "category": "weather_different_towns",
+      "expected": "split",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/leader/mildura/hyperlocal/heres-what-you-can-expect-with-todays-mildura-weather/news-story/9eaaf32f6457f726a4204b34dcbce69c",
+        "title": "Weather report for Mildura",
+        "published": "2026-12-27T08:50:38Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "mercury",
+        "link": "https://www.themercury.com.au/news/hobart-south/hyperlocal/heres-what-you-can-expect-with-todays-hobart-weather/news-story/7105b4a22e624746c95b7cf140338b42",
+        "title": "Weather report for Hobart",
+        "published": "2026-12-27T05:51:20Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Weather report for Mildura",
+        "link": "https://www.heraldsun.com.au/leader/mildura/hyperlocal/heres-what-you-can-expect-with-todays-mildura-weather/news-story/9eaaf32f6457f726a4204b34dcbce69c",
+        "published": "2026-12-27T08:50:38Z",
+        "section": "News",
+        "summary": ""
+      },
+      "rightArticle": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Weather report for Hobart",
+        "link": "https://www.themercury.com.au/news/hobart-south/hyperlocal/heres-what-you-can-expect-with-todays-hobart-weather/news-story/7105b4a22e624746c95b7cf140338b42",
+        "published": "2026-12-27T05:51:20Z",
+        "section": "News",
+        "summary": ""
+      }
+    },
+    {
+      "id": "hs14",
+      "category": "weather_different_towns",
+      "expected": "split",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/leader/hyperlocal/heres-what-you-can-expect-with-todays-moorabbin-weather/news-story/ab552988d92702b6bfcd478104b5d661",
+        "title": "Weather report for Moorabbin",
+        "published": "2026-12-27T08:51:29Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "mercury",
+        "link": "https://www.themercury.com.au/news/north-west-coast/hyperlocal/heres-what-you-can-expect-with-todays-burnie-weather/news-story/fff1f939da1437fe4a700e6510344d84",
+        "title": "Weather report for Burnie",
+        "published": "2026-12-27T05:51:21Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Weather report for Moorabbin",
+        "link": "https://www.heraldsun.com.au/leader/hyperlocal/heres-what-you-can-expect-with-todays-moorabbin-weather/news-story/ab552988d92702b6bfcd478104b5d661",
+        "published": "2026-12-27T08:51:29Z",
+        "section": "News",
+        "summary": ""
+      },
+      "rightArticle": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Weather report for Burnie",
+        "link": "https://www.themercury.com.au/news/north-west-coast/hyperlocal/heres-what-you-can-expect-with-todays-burnie-weather/news-story/fff1f939da1437fe4a700e6510344d84",
+        "published": "2026-12-27T05:51:21Z",
+        "section": "News",
+        "summary": ""
+      }
+    },
+    {
+      "id": "hs15",
+      "category": "prices_and_percentages",
+      "expected": "join",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "title": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+        "published": "2026-12-26T17:31:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "daily-telegraph",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "title": "Dodgy e-bike sellers face $825k fines or two years jail",
+        "published": "2026-12-27T04:42:11Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+        "link": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "published": "2026-12-26T17:31:00Z",
+        "section": "News",
+        "summary": "Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices."
+      },
+      "rightArticle": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Dodgy e-bike sellers face $825k fines or two years jail",
+        "link": "https://www.dailytelegraph.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "published": "2026-12-27T04:42:11Z",
+        "section": "News",
+        "summary": "Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices."
+      }
+    },
+    {
+      "id": "hs16",
+      "category": "prices_and_percentages",
+      "expected": "split",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "title": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+        "published": "2026-12-26T17:31:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "smh",
+        "link": "https://www.smh.com.au/national/western-australia/man-charged-over-500-000-christmas-eve-house-fire-in-perth-s-south-20261225-p61os9.html",
+        "title": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
+        "published": "2026-12-25T06:01:30Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+        "link": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "published": "2026-12-26T17:31:00Z",
+        "section": "News",
+        "summary": "Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices."
+      },
+      "rightArticle": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
+        "link": "https://www.smh.com.au/national/western-australia/man-charged-over-500-000-christmas-eve-house-fire-in-perth-s-south-20261225-p61os9.html",
+        "published": "2026-12-25T06:01:30Z",
+        "section": "News",
+        "summary": "Emergency services rushed to the scene but half a million dollars of damage was caused by the time the fire was extinguished."
+      }
+    },
+    {
+      "id": "hs17",
+      "category": "prices_and_percentages",
+      "expected": "split",
+      "left": {
+        "outlet": "mercury",
+        "link": "https://www.themercury.com.au/news/tasmania/capsizing-causes-nearly-50-per-cent-of-tasmanian-boat-deaths-mast-data-reveals/news-story/90960451fd6a436d6148ecabfdc53ba8",
+        "title": "Capsizing causes nearly 50 per cent of Tasmanian boat deaths, MAST data reveals",
+        "published": "2026-12-26T12:53:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "courier-mail",
+        "link": "https://www.couriermail.com.au/news/queensland/gympie/baby-theodore-crowned-gympies-cutest-baby-for-2026-after-tight-community-vote/news-story/1f1c957017e00de94dd5d4b5f9c4f039",
+        "title": "Weeks-old baby wins Gympie’s cutest title by 1%",
+        "published": "2026-12-24T19:03:49Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Capsizing causes nearly 50 per cent of Tasmanian boat deaths, MAST data reveals",
+        "link": "https://www.themercury.com.au/news/tasmania/capsizing-causes-nearly-50-per-cent-of-tasmanian-boat-deaths-mast-data-reveals/news-story/90960451fd6a436d6148ecabfdc53ba8",
+        "published": "2026-12-26T12:53:00Z",
+        "section": "News",
+        "summary": "According to the report by Marine and Safety Tasmania (MAST), nearly 50 per cent of recreational boating fatalities are a result of the boat capsizing or capsizing as a result of swamping. The..."
+      },
+      "rightArticle": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Weeks-old baby wins Gympie’s cutest title by 1%",
+        "link": "https://www.couriermail.com.au/news/queensland/gympie/baby-theodore-crowned-gympies-cutest-baby-for-2026-after-tight-community-vote/news-story/1f1c957017e00de94dd5d4b5f9c4f039",
+        "published": "2026-12-24T19:03:49Z",
+        "section": "News",
+        "summary": ""
+      }
+    },
+    {
+      "id": "hs18",
+      "category": "numbers_match_by_accident",
+      "expected": "split",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/news/crime/three-children-among-four-killed-in-florida-stabbing-c-23343151",
+        "title": "Three children, one woman killed in US mass stabbing",
+        "published": "2026-12-26T19:50:39Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "the-australian",
+        "link": "https://www.theaustralian.com.au/nation/bodies-of-three-children-located-by-tasmanian-authorities-after-boat-carrying-five-vanishes/news-story/f43abde9078d61fc145c5ed55f4fc6b4",
+        "title": "Bodies of three children located by Tasmanian authorities after boat carrying five lost",
+        "published": "2026-12-23T23:42:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Three children, one woman killed in US mass stabbing",
+        "link": "https://thewest.com.au/news/crime/three-children-among-four-killed-in-florida-stabbing-c-23343151",
+        "published": "2026-12-26T19:50:39Z",
+        "section": "News",
+        "summary": "Four people, including three children, have been found stabbed to death in a Florida apartment, with two others under 12 being treated for their wounds."
+      },
+      "rightArticle": {
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "title": "Bodies of three children located by Tasmanian authorities after boat carrying five lost",
+        "link": "https://www.theaustralian.com.au/nation/bodies-of-three-children-located-by-tasmanian-authorities-after-boat-carrying-five-vanishes/news-story/f43abde9078d61fc145c5ed55f4fc6b4",
+        "published": "2026-12-23T23:42:00Z",
+        "section": "News",
+        "summary": "The bodies of three children have been located in waters off Tasmania’s east coast about 180km northeast of Hobart after a boat carrying five failed to return."
+      }
+    },
+    {
+      "id": "hs19",
+      "category": "numbers_match_by_accident",
+      "expected": "split",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/news/police/11yo-charged-with-animal-cruelty-over-death-of-baby-swan-in-cbd-lake--c-23339843",
+        "title": "11yo charged with animal cruelty over death of baby swan in CBD lake",
+        "published": "2026-12-24T23:26:16Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "advertiser",
+        "link": "https://www.adelaidenow.com.au/news/south-australia/girl-11-spends-christmas-in-hospital-after-driver-charged-over-kapunda-headon-crash/news-story/64323938e2cf1bfe57a10532467c5add",
+        "title": "Girl, 11, spends Christmas in hospital after driver charged over Kapunda head-on crash",
+        "published": "2026-12-26T19:04:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "11yo charged with animal cruelty over death of baby swan in CBD lake",
+        "link": "https://thewest.com.au/news/police/11yo-charged-with-animal-cruelty-over-death-of-baby-swan-in-cbd-lake--c-23339843",
+        "published": "2026-12-24T23:26:16Z",
+        "section": "News",
+        "summary": "An 11-year-old boy has been charged with animal cruelty over an incident that left a baby swan so badly injured it had to be euthanised."
+      },
+      "rightArticle": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Girl, 11, spends Christmas in hospital after driver charged over Kapunda head-on crash",
+        "link": "https://www.adelaidenow.com.au/news/south-australia/girl-11-spends-christmas-in-hospital-after-driver-charged-over-kapunda-headon-crash/news-story/64323938e2cf1bfe57a10532467c5add",
+        "published": "2026-12-26T19:04:00Z",
+        "section": "News",
+        "summary": "An 11-year-old girl has spent Christmas in hospital with “incredibly serious injuries” after she was involved in a head-on vehicle collision near Kapunda on Wednesday evening."
+      }
+    },
+    {
+      "id": "hs20",
+      "category": "similar_names",
+      "expected": "split",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+        "title": "Sam Wood’s stepdaughter breaks social media silence, sharing family update",
+        "published": "2026-12-25T00:18:00Z",
+        "section": "Culture"
+      },
+      "right": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+        "title": "Trailer confirms Sam Neill's posthumous Zelda role",
+        "published": "2026-12-25T01:30:46Z",
+        "section": "Culture"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Sam Wood’s stepdaughter breaks social media silence, sharing family update",
+        "link": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+        "published": "2026-12-25T00:18:00Z",
+        "section": "Culture",
+        "summary": ""
+      },
+      "rightArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Trailer confirms Sam Neill's posthumous Zelda role",
+        "link": "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+        "published": "2026-12-25T01:30:46Z",
+        "section": "Culture",
+        "summary": "Sam Neill's final film role - as King Rhoam in The Legend Of Zelda movie - has been confirmed by the release of the trailer."
+      }
+    },
+    {
+      "id": "hs21",
+      "category": "similar_names",
+      "expected": "join",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/sport/cricket/todd-murphy-to-become-australias-fourth-spinner-in-as-many-tests-against-new-zealand-on-boxing-day--c-23340489",
+        "title": "Todd Murphy to become Australia’s fourth spinner in as many Tests against New Zealand on Boxing Day",
+        "published": "2026-12-25T06:15:02Z",
+        "section": "Sport"
+      },
+      "right": {
+        "outlet": "smh",
+        "link": "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+        "title": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+        "published": "2026-12-24T23:36:41Z",
+        "section": "Sport"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Todd Murphy to become Australia’s fourth spinner in as many Tests against New Zealand on Boxing Day",
+        "link": "https://thewest.com.au/sport/cricket/todd-murphy-to-become-australias-fourth-spinner-in-as-many-tests-against-new-zealand-on-boxing-day--c-23340489",
+        "published": "2026-12-25T06:15:02Z",
+        "section": "Sport",
+        "summary": "Todd Murphy has been locked in to become Australia’s fourth spinner in as many Test matches, with the Victorian among a suite of changes in a new-look side which will take on New Zealand at the MCG."
+      },
+      "rightArticle": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+        "link": "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+        "published": "2026-12-24T23:36:41Z",
+        "section": "Sport",
+        "summary": "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson."
+      }
+    },
+    {
+      "id": "hs22",
+      "category": "live_blogs",
+      "expected": "split",
+      "left": {
+        "outlet": "daily-telegraph",
+        "link": "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+        "published": "2026-12-24T13:58:00Z",
+        "section": "Business"
+      },
+      "right": {
+        "outlet": "mercury",
+        "link": "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+        "title": "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+        "published": "2026-12-24T06:00:00Z",
+        "section": "Business"
+      },
+      "leftArticle": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+        "link": "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "published": "2026-12-24T13:58:00Z",
+        "section": "Business",
+        "summary": "CBA and NAB will keep workers at their desks over Christmas as they brace themselves for possible hack attacks amid an onslaught of AI fuelled cyber assaults."
+      },
+      "rightArticle": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+        "link": "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+        "published": "2026-12-24T06:00:00Z",
+        "section": "Business",
+        "summary": "As global cyber attacks continue, French President Emmanuel Macron has accused Iran of “hostile acts” against France, after Paris accused Tehran of carrying out large-scale cyberattacks against..."
+      }
+    },
+    {
+      "id": "hs23",
+      "category": "live_blogs",
+      "expected": "split",
+      "left": {
+        "outlet": "daily-telegraph",
+        "link": "https://www.dailytelegraph.com.au/business/work/leaders-companies/finance-cybersecurity-live-smarttraveller-warns-travellers-may-lose-access-to-money/live-coverage/8798c3a9c97d3b42770b03db3720011d",
+        "title": "Finance, cybersecurity live: Iran fury as France accuses Tehran of massive hack",
+        "published": "2026-12-22T20:21:00Z",
+        "section": "Business"
+      },
+      "right": {
+        "outlet": "mercury",
+        "link": "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+        "title": "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+        "published": "2026-12-24T06:00:00Z",
+        "section": "Business"
+      },
+      "leftArticle": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Finance, cybersecurity live: Iran fury as France accuses Tehran of massive hack",
+        "link": "https://www.dailytelegraph.com.au/business/work/leaders-companies/finance-cybersecurity-live-smarttraveller-warns-travellers-may-lose-access-to-money/live-coverage/8798c3a9c97d3b42770b03db3720011d",
+        "published": "2026-12-22T20:21:00Z",
+        "section": "Business",
+        "summary": "French President Emmanuel Macron has accused Iran of “hostile acts” against France, after Paris accused Tehran of carrying out large-scale cyberattacks against refrigerators."
+      },
+      "rightArticle": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+        "link": "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+        "published": "2026-12-24T06:00:00Z",
+        "section": "Business",
+        "summary": "As global cyber attacks continue, French President Emmanuel Macron has accused Iran of “hostile acts” against France, after Paris accused Tehran of carrying out large-scale cyberattacks against..."
+      }
+    },
+    {
+      "id": "hs24",
+      "category": "live_blogs",
+      "expected": "join",
+      "left": {
+        "outlet": "courier-mail",
+        "link": "https://www.couriermail.com.au/news/world/world-news-live/live-coverage/f22216823e4409ab52cd7873aadf58ac",
+        "title": "World news live: Chilling footage shows what Iran is building",
+        "published": "2026-12-23T23:55:00Z",
+        "section": "World"
+      },
+      "right": {
+        "outlet": "mercury",
+        "link": "https://www.themercury.com.au/news/world/world-news-live/live-coverage/f22216823e4409ab52cd7873aadf58ac",
+        "title": "World news live: Chilling footage shows what Iran is building",
+        "published": "2026-12-24T04:00:00Z",
+        "section": "World"
+      },
+      "leftArticle": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "World news live: Chilling footage shows what Iran is building",
+        "link": "https://www.couriermail.com.au/news/world/world-news-live/live-coverage/f22216823e4409ab52cd7873aadf58ac",
+        "published": "2026-12-23T23:55:00Z",
+        "section": "World",
+        "summary": "Donald Trump is considering a “warning shot” to force Cuba to bend to the US’ will."
+      },
+      "rightArticle": {
+        "outlet": "mercury",
+        "outletName": "The Mercury",
+        "title": "World news live: Chilling footage shows what Iran is building",
+        "link": "https://www.themercury.com.au/news/world/world-news-live/live-coverage/f22216823e4409ab52cd7873aadf58ac",
+        "published": "2026-12-24T04:00:00Z",
+        "section": "World",
+        "summary": "Originally published as World news live: Trump’s stunning back down on China chip export plan Donald Trump said he would be “Mr veto” refusing to sign bills into law which were backed by the…"
+      }
+    },
+    {
+      "id": "hs25",
+      "category": "live_blogs",
+      "expected": "join",
+      "left": {
+        "outlet": "daily-telegraph",
+        "link": "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+        "published": "2026-12-24T13:58:00Z",
+        "section": "Business"
+      },
+      "right": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+        "published": "2026-12-24T13:58:00Z",
+        "section": "Business"
+      },
+      "leftArticle": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+        "link": "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "published": "2026-12-24T13:58:00Z",
+        "section": "Business",
+        "summary": "CBA and NAB will keep workers at their desks over Christmas as they brace themselves for possible hack attacks amid an onslaught of AI fuelled cyber assaults."
+      },
+      "rightArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+        "link": "https://www.heraldsun.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "published": "2026-12-24T13:58:00Z",
+        "section": "Business",
+        "summary": "Smartraveller has issued an urgent warning for Australians travelling this Christmas, urging holidaymakers to carry backup cash, printed tickets and even burner phones as the nation’s cyber crisis..."
+      }
+    },
+    {
+      "id": "hs26",
+      "category": "syndicated_changed_headline",
+      "expected": "join",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+        "title": "Elderly woman fighting for life after pair pulled from house fire in Logan",
+        "published": "2026-12-26T14:34:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "courier-mail",
+        "link": "https://www.couriermail.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+        "title": "Elderly woman dies after man pulled from house fire in Logan",
+        "published": "2026-12-26T15:20:00Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Elderly woman fighting for life after pair pulled from house fire in Logan",
+        "link": "https://www.heraldsun.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+        "published": "2026-12-26T14:34:00Z",
+        "section": "News",
+        "summary": "Two seriously injured people have been pulled from a house fire that took five fire crews to battle the blaze."
+      },
+      "rightArticle": {
+        "outlet": "courier-mail",
+        "outletName": "The Courier-Mail",
+        "title": "Elderly woman dies after man pulled from house fire in Logan",
+        "link": "https://www.couriermail.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+        "published": "2026-12-26T15:20:00Z",
+        "section": "News",
+        "summary": "Two seriously injured people have been pulled from a house fire that took five fire crews to battle the blaze."
+      }
+    },
+    {
+      "id": "hs27",
+      "category": "syndicated_changed_headline",
+      "expected": "join",
+      "left": {
+        "outlet": "advertiser",
+        "link": "https://www.adelaidenow.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "title": "Bodies of three children found as search continues for missing brothers off Bicheno",
+        "published": "2026-12-24T08:35:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "guardian-au",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/25/brothers-dead-bodies-of-three-children-located-search-missing-boat-bicheno-tasmania-ntwnfb",
+        "title": "Two men found dead after bodies of three children located in search for missing boat off Tasmania",
+        "published": "2026-12-25T02:23:50Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "Bodies of three children found as search continues for missing brothers off Bicheno",
+        "link": "https://www.adelaidenow.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "published": "2026-12-24T08:35:00Z",
+        "section": "News",
+        "summary": "UPDATE: Three bodies have been located in the search for a boat overdue from waters near Bicheno, with police continuing its major air and sea search for two adult men."
+      },
+      "rightArticle": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Two men found dead after bodies of three children located in search for missing boat off Tasmania",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/25/brothers-dead-bodies-of-three-children-located-search-missing-boat-bicheno-tasmania-ntwnfb",
+        "published": "2026-12-25T02:23:50Z",
+        "section": "News",
+        "summary": "The men, aged 62 and 57, were among a group of five which set out from Bicheno to check cray pots on 23 December Get our breaking news email, free app or daily news podcast Authorities have found the…"
+      }
+    },
+    {
+      "id": "hs28",
+      "category": "syndicated_changed_headline",
+      "expected": "join",
+      "left": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/business/card-details-stolen-in-major-hack-on-popular-label-c-23340441",
+        "title": "Card details stolen in major hack on popular label",
+        "published": "2026-12-25T01:34:49Z",
+        "section": "Business"
+      },
+      "right": {
+        "outlet": "smh",
+        "link": "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+        "title": "Customer card details exposed in cyberattack on popular fashion label",
+        "published": "2026-12-25T02:50:13Z",
+        "section": "Business"
+      },
+      "leftArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Card details stolen in major hack on popular label",
+        "link": "https://thewest.com.au/business/card-details-stolen-in-major-hack-on-popular-label-c-23340441",
+        "published": "2026-12-25T01:34:49Z",
+        "section": "Business",
+        "summary": "A loved fashion label has apologised to more than 32,000 customers who potentially had credit card details stolen when placing online orders."
+      },
+      "rightArticle": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Customer card details exposed in cyberattack on popular fashion label",
+        "link": "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+        "published": "2026-12-25T02:50:13Z",
+        "section": "Business",
+        "summary": "Supré has apologised to more than 32,000 shoppers after hackers potentially stole their card details and personal information."
+      }
+    },
+    {
+      "id": "hs29",
+      "category": "syndicated_changed_headline",
+      "expected": "join",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/business/economy/retail/supre-issues-apology-payment-details-of-up-to-32k-customers-breached/news-story/cb8432af226b09e3eb7f7b0efeb1f680",
+        "title": "Supre issues apology, payment details of up to 32k customers breached",
+        "published": "2026-12-24T14:57:00Z",
+        "section": "Business"
+      },
+      "right": {
+        "outlet": "guardian-au",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
+        "title": "Supré apologises to 32,000 online shoppers after hackers stole credit card details over six weeks",
+        "published": "2026-12-24T22:38:37Z",
+        "section": "Business"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "Supre issues apology, payment details of up to 32k customers breached",
+        "link": "https://www.heraldsun.com.au/business/economy/retail/supre-issues-apology-payment-details-of-up-to-32k-customers-breached/news-story/cb8432af226b09e3eb7f7b0efeb1f680",
+        "published": "2026-12-24T14:57:00Z",
+        "section": "Business",
+        "summary": "Fashion retailer Supré has apologised to its customers after they detected “unauthorised activity” on their website on Thursday."
+      },
+      "rightArticle": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Supré apologises to 32,000 online shoppers after hackers stole credit card details over six weeks",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
+        "published": "2026-12-24T22:38:37Z",
+        "section": "Business",
+        "summary": "The investigation follows a separate breach at fashion retailer Supré, which apologised to 32,000 online shoppers after hackers stole credit card details over six weeks Get our breaking news email…"
+      }
+    },
+    {
+      "id": "hs30",
+      "category": "syndicated_changed_headline",
+      "expected": "split",
+      "left": {
+        "outlet": "herald-sun",
+        "link": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "title": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+        "published": "2026-12-26T17:31:00Z",
+        "section": "News"
+      },
+      "right": {
+        "outlet": "the-west-australian",
+        "link": "https://thewest.com.au/news/crime/three-children-among-four-killed-in-florida-stabbing-c-23343151",
+        "title": "Three children, one woman killed in US mass stabbing",
+        "published": "2026-12-26T19:50:39Z",
+        "section": "News"
+      },
+      "leftArticle": {
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "title": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+        "link": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+        "published": "2026-12-26T17:31:00Z",
+        "section": "News",
+        "summary": "Dodgy e-bike dealers cashing in on the summer sales rush have been put on notice, with retailers facing crippling fines of up to $825,000 or two years behind bars for flogging uncertified devices."
+      },
+      "rightArticle": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Three children, one woman killed in US mass stabbing",
+        "link": "https://thewest.com.au/news/crime/three-children-among-four-killed-in-florida-stabbing-c-23343151",
+        "published": "2026-12-26T19:50:39Z",
+        "section": "News",
+        "summary": "Four people, including three children, have been found stabbed to death in a Florida apartment, with two others under 12 being treated for their wounds."
+      }
+    }
+  ],
+  "checkNow": "2026-12-28T00:00:00Z",
+  "expectedJoin": 9,
+  "expectedSplit": 21
+}
