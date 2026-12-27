@@ -1286,7 +1286,8 @@ for saved_story in saved_data_stories:
         if text_fact in number_words or text_fact.replace(",", "").replace(".", "").replace("%", "").replace("$", "").isdigit():
             continue
         folded = c._fold_word(str(fact))
-        if c._fold_word(str(fact)) in stoplist_values or str(fact).lower() in stoplist_values or folded in starter_values or str(fact).lower() in starter_values:
+        stop_flagged = (folded in stoplist_values or str(fact).lower() in stoplist_values) and not c._fact_is_real_detail(str(fact), set())
+        if stop_flagged or folded in starter_values or str(fact).lower() in starter_values:
             junk_facts.append(f"{saved_story.get('headline')}: {fact}")
 check(
     "every shared fact passes the stoplist and sentence-starter rules on saved cards",
@@ -1822,6 +1823,17 @@ for saved_story in saved_data_stories:
     if sorted(computed_facts) != sorted(saved_story.get("sharedFacts") or []):
         round9_fact_errors.append(f"{saved_story.get('id')}: recompute differs")
     headline_text = str(saved_story.get("headline") or "")
+    saved_headline_tokens = set(__import__("re").findall(r"[a-z0-9]+", headline_text.lower().replace("’", "'")))
+    for saved_entry in saved_story.get("outlets") or []:
+        saved_headline_tokens |= set(__import__("re").findall(
+            r"[a-z0-9]+", str(saved_entry.get("headline") or "").lower().replace("’", "'")
+        ))
+        for saved_nested in saved_entry.get("articles") or []:
+            if isinstance(saved_nested, dict):
+                saved_headline_tokens |= set(__import__("re").findall(
+                    r"[a-z0-9]+",
+                    str(saved_nested.get("headline") or saved_nested.get("title") or "").lower().replace("’", "'"),
+                ))
     for fact in saved_story.get("sharedFacts") or []:
         value = str(fact)
         if value.strip().isdigit():
@@ -1830,6 +1842,8 @@ for saved_story in saved_data_stories:
             round9_fact_errors.append(f"{saved_story.get('id')}: number word {value}")
         if len(value.split()) == 1 and value.lower() == "hobart":
             round9_fact_errors.append(f"{saved_story.get('id')}: lone Hobart")
+        if not c._fact_is_real_detail(value, saved_headline_tokens):
+            round9_fact_errors.append(f"{saved_story.get('id')}: {value} is not a real detail")
         if value.lower() in headline_text.lower():
             continue
         supporters = set()
@@ -1842,7 +1856,9 @@ for saved_story in saved_data_stories:
             )
             if exact or semantic:
                 supporters.add(feat.get("outlet"))
-        if len(supporters) < 2:
+        if not supporters:
+            round9_fact_errors.append(f"{saved_story.get('id')}: {value} has no supporting outlet")
+        elif len(supporters) < 2 and not c._fact_is_real_detail(value, saved_headline_tokens):
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} only in {sorted(supporters)}")
 ai_story = next((story for story in saved_data_stories if "AI cameras catch 2000 Perth drivers" in str(story.get("headline") or "")), {})
 ai_facts = list(ai_story.get("sharedFacts") or [])
@@ -1963,6 +1979,8 @@ for round12_script, round12_label in [
     ("round11_recall_check.py", "Round 11 recall hard set still 76/76 merged"),
     ("round12_wrong_merge_check.py", "Round 12 six wrong merges split"),
     ("round12_recall_check.py", "Round 12 Bunnings/Electrolux and Wilson sitting merged"),
+    ("round13_fact_quality_check.py", "Round 13 real facts only and 80%+ genuine coverage"),
+    ("round13_recall_check.py", "Round 13 restored merges and same-outlet updates"),
 ]:
     round12_proc = subprocess.run(
         [sys.executable, str(ROOT / "tests" / round12_script)],

@@ -1,0 +1,195 @@
+{
+  "events": [
+    {
+      "id": "newspoll",
+      "description": "Newspoll Labor slump, one poll and one card.",
+      "same_story": [
+        {
+          "outlet": "the-west-australian",
+          "title": "Newspoll: Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM",
+          "link": "https://thewest.com.au/politics/federal-politics/newspoll-labor-vote-hits-record-low-25-per-cent-as-anthony-albanese-trails-angus-taylor-as-preferred-pm-c-23344651",
+          "published": "2026-12-27T12:50:27Z"
+        },
+        {
+          "outlet": "the-australian",
+          "title": "Newspoll: women, youth and part-timers abandon Anthony Albanese in new quarterly analysis of polls",
+          "link": "https://www.theaustralian.com.au/nation/politics/newspoll-women-youth-and-parttimers-abandon-anthony-albanese-in-new-quarterly-analysis-of-polls/news-story/50656f027ea090ef56540a7fdea0d53b",
+          "published": "2026-12-27T01:01:00Z"
+        },
+        {
+          "outlet": "herald-sun",
+          "title": "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide",
+          "link": "https://www.heraldsun.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e",
+          "published": "2026-12-26T22:40:00Z"
+        },
+        {
+          "outlet": "advertiser",
+          "title": "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide",
+          "link": "https://www.adelaidenow.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e",
+          "published": "2026-12-26T22:10:00Z"
+        },
+        {
+          "outlet": "courier-mail",
+          "title": "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide",
+          "link": "https://www.couriermail.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e",
+          "published": "2026-12-26T21:40:00Z"
+        }
+      ]
+    },
+    {
+      "id": "rubbish-truck-death",
+      "description": "Father killed by rubbish/garbage truck on Christmas Eve, one death.",
+      "same_story": [
+        {
+          "outlet": "herald-sun",
+          "title": "Man dies after being hit by garbage truck in Melbourne’s west",
+          "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/pedestrian-dies-after-being-struck-by-garbage-truck-in-melbournes-west/news-story/d752b3c2d61b8df8c27a3a63b8e7583e",
+          "published": "2026-12-25T00:14:00Z"
+        },
+        {
+          "outlet": "smh",
+          "title": "Father dies after being hit by rubbish truck on Christmas Eve",
+          "link": "https://www.smh.com.au/national/father-dies-after-being-hit-by-rubbish-truck-on-christmas-eve-20261225-p61osg.html",
+          "published": "2026-12-25T07:24:02Z"
+        },
+        {
+          "outlet": "the-age",
+          "title": "Father dies after being hit by rubbish truck on Christmas Eve",
+          "link": "https://www.theage.com.au/national/father-dies-after-being-hit-by-rubbish-truck-on-christmas-eve-20261225-p61osg.html",
+          "published": "2026-12-25T07:24:02Z"
+        }
+      ]
+    },
+    {
+      "id": "boxing-day-four-changes",
+      "description": "Australia confirms four changes for the Boxing Day Test, one XI announcement.",
+      "same_story": [
+        {
+          "outlet": "courier-mail",
+          "title": "Heat turned on misfiring batters as four Boxing Day changes locked in",
+          "link": "https://www.couriermail.com.au/sport/cricket/australia-make-four-changes-for-boxing-day-test-as-pat-cummins-josh-hazlewood-return/news-story/34f1341047fa0781591cf68be941e180",
+          "published": "2026-12-25T05:00:14Z"
+        },
+        {
+          "outlet": "smh",
+          "title": "Australia makes four changes for Boxing Day",
+          "link": "https://www.smh.com.au/national/australia-makes-four-changes-for-boxing-day-20261225-p61orn.html",
+          "published": "2026-12-24T23:58:27Z"
+        },
+        {
+          "outlet": "the-age",
+          "title": "Australia makes four changes for Boxing Day",
+          "link": "https://www.theage.com.au/national/australia-makes-four-changes-for-boxing-day-20261225-p61orn.html",
+          "published": "2026-12-24T23:58:27Z"
+        },
+        {
+          "outlet": "smh",
+          "title": "Four changes as Australia try to prevent 40-year first",
+          "link": "https://www.smh.com.au/sport/cricket/four-changes-as-australia-try-to-prevent-40-year-first-20261225-p61orp.html",
+          "published": "2026-12-25T00:20:40Z"
+        },
+        {
+          "outlet": "the-age",
+          "title": "Four changes as Australia try to prevent 40-year first",
+          "link": "https://www.theage.com.au/sport/cricket/four-changes-as-australia-try-to-prevent-40-year-first-20261225-p61orp.html",
+          "published": "2026-12-25T00:20:40Z"
+        },
+        {
+          "outlet": "smh",
+          "title": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+          "link": "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+          "published": "2026-12-24T23:36:41Z"
+        },
+        {
+          "outlet": "the-age",
+          "title": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+          "link": "https://www.theage.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+          "published": "2026-12-24T23:36:41Z"
+        }
+      ]
+    },
+    {
+      "id": "kayak-death",
+      "description": "Father dies after kayak capsizes on Central Coast lake, one death.",
+      "same_story": [
+        {
+          "outlet": "herald-sun",
+          "title": "Christmas Eve tragedy as man dies after kayak capsizes",
+          "link": "https://www.heraldsun.com.au/news/nsw/father-dies-and-7yearold-daughter-rescued-after-kayak-capsizes-on-central-coast-lake/news-story/3ebf3f51e2995fc7a6a8f8c9f715a5e2",
+          "published": "2026-12-25T03:03:42Z"
+        },
+        {
+          "outlet": "daily-telegraph",
+          "title": "Father dies and 7-year-old daughter rescued after kayak capsizes on Central Coast lake",
+          "link": "https://www.dailytelegraph.com.au/news/nsw/father-dies-and-7yearold-daughter-rescued-after-kayak-capsizes-on-central-coast-lake/news-story/3ebf3f51e2995fc7a6a8f8c9f715a5e2",
+          "published": "2026-12-24T13:03:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wa-road-toll-update",
+      "description": "WA road toll hits 200: second West Australian article nests as an update; Baldivis death stays separate.",
+      "same_story": [
+        {
+          "outlet": "the-west-australian",
+          "title": "WA road toll: Authorities issue desperate plea to drivers as toll hits grim figure for first time in 18 years",
+          "link": "https://thewest.com.au/politics/state-politics/wa-road-toll-authorities-issue-desperate-plea-to-drivers-as-toll-hits-grim-figure-for-first-time-in-18-years-c-23339028",
+          "published": "2026-12-24T08:22:46Z"
+        },
+        {
+          "outlet": "the-west-australian",
+          "title": "WA road toll hits 200 for first time in 18 years after horror crashes claim three lives before Christmas",
+          "link": "https://thewest.com.au/news/disaster-and-emergency/wa-road-toll-hits-200-for-first-time-in-18-years-after-horror-crashes-claim-three-lives-before-christmas-c-23338950",
+          "published": "2026-12-24T04:08:39Z"
+        }
+      ],
+      "separate": [
+        {
+          "outlet": "the-west-australian",
+          "title": "Man killed after car leaves road and hits tree in Baldivis as WA road toll climbs to 10-year high",
+          "link": "https://thewest.com.au/news/disaster-and-emergency/man-killed-after-car-leaves-road-and-hits-tree-in-baldivis-as-wa-road-toll-climbs-to-10-year-high-c-23337944",
+          "published": "2026-12-23T23:17:04Z"
+        }
+      ],
+      "same_outlet_update": true
+    },
+    {
+      "id": "bunbury-fire-tanker-update",
+      "description": "Woman charged over stealing and bogging fire tanker in Bunbury: same-outlet update.",
+      "same_story": [
+        {
+          "outlet": "the-west-australian",
+          "title": "Woman charged after allegedly stealing a fire vehicle then bogging it in sand in Bunbury",
+          "link": "https://thewest.com.au/news/crime/woman-charged-after-allegedly-stealing-a-fire-vehicle-then-bogging-it-in-sand-in-bunbury-c-23339269",
+          "published": "2026-12-24T06:27:10Z"
+        },
+        {
+          "outlet": "the-west-australian",
+          "title": "Woman accused of stealing then bogging fire tanker while firefighters fought yacht blaze",
+          "link": "https://thewest.com.au/news/court-justice/woman-accused-of-stealing-then-bogging-fire-tanker-while-firefighters-fought-yacht-blaze-c-23338042",
+          "published": "2026-12-23T23:24:17Z"
+        }
+      ],
+      "same_outlet_update": true
+    },
+    {
+      "id": "green-day-two-update",
+      "description": "Cameron Green day two at the Boxing Day Test: same-outlet update.",
+      "same_story": [
+        {
+          "outlet": "the-australian",
+          "title": "Green goes as Australia flounder on day two!",
+          "link": "https://www.theaustralian.com.au/sport/cricket/green-goes-as-australia-flounder-on-day-two/video/948e3adaab3fe87d981a2b4fe19f606b",
+          "published": "2026-12-26T23:49:00Z"
+        },
+        {
+          "outlet": "the-australian",
+          "title": "Green departs as Kiwis fire up on Day Two",
+          "link": "https://www.theaustralian.com.au/sport/cricket/green-departs-as-kiwis-fire-up-on-day-two/video/5042df06316bd408f404b9d83c067638",
+          "published": "2026-12-26T23:41:15Z"
+        }
+      ],
+      "same_outlet_update": true
+    }
+  ]
+}
