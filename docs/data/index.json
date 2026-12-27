@@ -1,121 +1,130 @@
 {
   "version": 2,
-  "updated": "2026-12-26T22:57:57Z",
-  "total": 1758,
+  "updated": "2026-12-27T02:24:19Z",
+  "total": 1885,
   "outletCounts": {
-    "guardian-au": 264,
-    "canberra-times": 36,
-    "the-age": 141,
-    "smh": 140,
-    "afr": 31,
-    "the-west-australian": 290,
-    "the-australian": 176,
-    "herald-sun": 160,
-    "daily-telegraph": 129,
-    "courier-mail": 140,
-    "advertiser": 134,
-    "mercury": 117
+    "guardian-au": 273,
+    "canberra-times": 37,
+    "the-age": 150,
+    "smh": 149,
+    "afr": 35,
+    "the-west-australian": 309,
+    "the-australian": 189,
+    "herald-sun": 175,
+    "daily-telegraph": 142,
+    "courier-mail": 156,
+    "advertiser": 144,
+    "mercury": 126
   },
   "shards": [
     {
       "month": "2026-12",
       "part": 1,
       "file": "stories/2026-12.json",
-      "count": 626,
-      "bytes": 499352,
-      "newest": "2026-12-26T22:53:03Z",
-      "oldest": "2026-12-25T20:26:52Z"
+      "count": 625,
+      "bytes": 499701,
+      "newest": "2026-12-27T02:19:00Z",
+      "oldest": "2026-12-26T02:34:36Z"
     },
     {
       "month": "2026-12",
       "part": 2,
       "file": "stories/2026-12-2.json",
-      "count": 612,
-      "bytes": 499934,
-      "newest": "2026-12-25T20:21:00Z",
-      "oldest": "2026-12-24T21:02:00Z"
+      "count": 616,
+      "bytes": 499657,
+      "newest": "2026-12-26T02:25:27Z",
+      "oldest": "2026-12-25T01:52:08Z"
     },
     {
       "month": "2026-12",
       "part": 3,
       "file": "stories/2026-12-3.json",
-      "count": 520,
-      "bytes": 421415,
-      "newest": "2026-12-24T21:02:00Z",
+      "count": 612,
+      "bytes": 499121,
+      "newest": "2026-12-25T01:48:16Z",
+      "oldest": "2026-12-22T19:22:00Z"
+    },
+    {
+      "month": "2026-12",
+      "part": 4,
+      "file": "stories/2026-12-4.json",
+      "count": 32,
+      "bytes": 24019,
+      "newest": "2026-12-22T16:22:00Z",
       "oldest": "2026-12-13T14:00:06Z"
     }
   ],
   "quality": {
     "oldestPublished": "2026-12-13T14:00:06Z",
-    "defaultSectionCount": 29,
+    "defaultSectionCount": 31,
     "duplicateLinkGroups": 0,
     "duplicateLinks": 0,
     "titleFollowUpGroups": 1,
     "titleFollowUpStories": 2,
-    "titleDuplicateGroups": 20,
-    "titleDuplicateStories": 45
+    "titleDuplicateGroups": 21,
+    "titleDuplicateStories": 47
   },
   "lastRun": {
-    "at": "2026-12-26T22:56:44Z",
-    "finished": "2026-12-26T22:57:57Z",
-    "new": 135,
+    "at": "2026-12-27T02:23:15Z",
+    "finished": "2026-12-27T02:24:19Z",
+    "new": 127,
     "rejected": 0,
     "pruned": 0,
     "brokenRemoved": 0,
     "sectionsFixed": 0,
-    "summariesFixed": 10,
-    "repaired": 13,
-    "total": 1758,
+    "summariesFixed": 18,
+    "repaired": 20,
+    "total": 1885,
     "outlets": 12,
     "perFeed": [
       {
         "outlet": "guardian-au",
         "name": "Guardian Australia",
         "type": "direct",
-        "items": 124,
-        "new": 22
+        "items": 126,
+        "new": 9
       },
       {
         "outlet": "canberra-times",
         "name": "The Canberra Times",
         "type": "direct",
         "items": 20,
-        "new": 0
+        "new": 1
       },
       {
         "outlet": "the-age",
         "name": "The Age",
         "type": "direct",
         "items": 20,
-        "new": 11
+        "new": 9
       },
       {
         "outlet": "smh",
         "name": "The Sydney Morning Herald",
         "type": "direct",
         "items": 20,
-        "new": 11
+        "new": 9
       },
       {
         "outlet": "afr",
         "name": "Australian Financial Review",
         "type": "direct",
         "items": 20,
-        "new": 3
+        "new": 4
       },
       {
         "outlet": "the-west-australian",
         "name": "The West Australian",
         "type": "direct",
         "items": 100,
-        "new": 15
+        "new": 19
       },
       {
         "outlet": "the-australian",
         "name": "The Australian",
         "type": "bing",
         "items": 14,
-        "new": 16,
+        "new": 13,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -127,7 +136,7 @@
         "name": "Herald Sun",
         "type": "bing",
         "items": 14,
-        "new": 10,
+        "new": 15,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -139,7 +148,7 @@
         "name": "The Daily Telegraph",
         "type": "bing",
         "items": 14,
-        "new": 9,
+        "new": 13,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -151,7 +160,7 @@
         "name": "The Courier-Mail",
         "type": "bing",
         "items": 14,
-        "new": 13,
+        "new": 16,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -163,7 +172,7 @@
         "name": "The Advertiser",
         "type": "bing",
         "items": 14,
-        "new": 9,
+        "new": 10,
         "fallback": {
           "type": "google-news",
           "items": 20,
@@ -175,7 +184,7 @@
         "name": "The Mercury",
         "type": "bing",
         "items": 14,
-        "new": 18,
+        "new": 9,
         "fallback": {
           "type": "google-news",
           "items": 20,
