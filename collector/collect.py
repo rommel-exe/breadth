@@ -1012,6 +1012,9 @@ def _fact_name_phrases(snippet: str) -> dict[str, str]:
         if (low_first in COMMON_TITLE_STARTERS or folded_first in COMMON_TITLE_STARTERS_FOLDED) and not (low_first in {"new", "national"} and len(cleaned) > 1):
             run = []
             return
+        if low_first in {"supporters", "some", "legendary", "superstar", "many", "several"}:
+            run = []
+            return
         if any(
             "-" in token and token.rsplit("-", 1)[-1].lower() in _FACT_NAME_HYPHEN_SUFFIXES
             for token in cleaned
@@ -1019,6 +1022,9 @@ def _fact_name_phrases(snippet: str) -> dict[str, str]:
             run = []
             return
         if any(token.lower() in {"in", "at", "on", "to", "for", "from", "with"} for token in cleaned[1:]):
+            run = []
+            return
+        if len(cleaned) == 2 and cleaned[0].lower() in {"mcg", "scg"}:
             run = []
             return
         if len(cleaned) == 1:
@@ -1048,6 +1054,18 @@ def _fact_name_phrases(snippet: str) -> dict[str, str]:
         low = raw.lower()
         cap = raw[:1].isupper() or (raw.isupper() and raw.isalpha() and 2 <= len(raw) <= 5)
         connector = low in _FACT_NAME_CONNECTORS
+        possessive = low.replace("’", "'").endswith("'s")
+        if possessive:
+            if cap and run and gap.strip() == "":
+                run.append(raw)
+                flush()
+            elif cap:
+                flush()
+                run = [raw]
+                flush()
+            else:
+                flush()
+            continue
         if cap:
             if run and gap.strip() == "":
                 run.append(raw)
@@ -1231,6 +1249,19 @@ def _fact_is_real_detail(display: str, headline_tokens: set[str] | None = None) 
         ht = {str(token).lower() for token in headline_tokens} | {_fold_word(str(token)) for token in headline_tokens}
         if all(token in ht or _fold_word(token) in ht for token in raw_all):
             return False
+        if (
+            len(words) == 2
+            and all(word[:1].isupper() for word in words)
+            and not _fact_has_date(text)
+            and not _fact_has_number_unit(text)
+        ):
+            partial_generic = _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS | _fact_stoplist() | _FACT_GENERIC_EXTRA | COMMON_TITLE_STARTERS_FOLDED | COMMON_TITLE_STARTERS | STORY_NAME_NOISE
+            in_headline = [
+                token for token in raw_all
+                if (token in ht or _fold_word(token) in ht) and token not in partial_generic and _fold_word(token) not in partial_generic
+            ]
+            if len(in_headline) == 1:
+                return False
     if (lowered[0].isdigit() or lowered[0] in NUMBER_WORD_VALUES) and not _fact_has_number_unit(text):
         return False
     first = lowered[0]
@@ -1256,7 +1287,7 @@ def _fact_is_real_detail(display: str, headline_tokens: set[str] | None = None) 
             continue
         if low in _FACT_VERB_WORDS or low in _FACT_AUX_WORDS:
             continue
-        if low in COMMON_TITLE_STARTERS or _fold_word(low) in COMMON_TITLE_STARTERS_FOLDED or low in STORY_NAME_NOISE:
+        if low in COMMON_TITLE_STARTERS or _fold_word(low) in COMMON_TITLE_STARTERS_FOLDED or (low in STORY_NAME_NOISE and low not in place_acronyms and low not in place_names and low not in ACRONYM_ENTITY_NAMES):
             continue
         if len(clean) == 1:
             continue
@@ -1337,6 +1368,10 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
     for low, surface in _names_from_text(text, include_broad=True).items():
         cleaned_surface = re.sub(r"(?:’s|'s)$", "", str(surface or "").strip())
         if len(cleaned_surface) < 2:
+            continue
+        if "-" in cleaned_surface and cleaned_surface.rsplit("-", 1)[-1].lower() in _FACT_NAME_HYPHEN_SUFFIXES:
+            continue
+        if cleaned_surface.lower() in {"supporters", "some", "legendary", "superstar", "many", "several"}:
             continue
         if not re.search(r"[A-Za-z][A-Za-z'’-]+\s", cleaned_surface):
             preceded = list(re.finditer(rf"[A-Z][A-Za-z'’-]*\s+{re.escape(cleaned_surface)}\b", text))
