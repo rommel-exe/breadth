@@ -4,6 +4,13 @@ name: Deployed browser check
 # The job goes red if any chip count, search count, About sum, first-publish
 # unit or mobile/desktop overflow check is wrong.
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "tests/deployed_browser_check.mjs"
+      - ".github/workflows/deployed-browser-check.yml"
   workflow_run:
     workflows:
       - "pages build and deployment"
@@ -17,6 +24,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   deployed-browser:
@@ -31,6 +39,40 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      - name: Wait for GitHub Pages deployment of this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+
+          sha = os.environ["GITHUB_SHA"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          deadline = time.time() + 300
+          while time.time() < deadline:
+              request = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}/actions/runs?head_sha={sha}&per_page=20",
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                  },
+              )
+              data = json.load(urllib.request.urlopen(request))
+              runs = [r for r in data.get("workflow_runs", []) if r.get("name") == "pages build and deployment"]
+              for run in runs:
+                  if run.get("status") == "completed":
+                      if run.get("conclusion") == "success":
+                          print("Pages deployment succeeded for", sha)
+                          raise SystemExit(0)
+                      print("Pages deployment failed:", run.get("conclusion"))
+                      raise SystemExit(1)
+              time.sleep(5)
+          print("Timed out waiting for the Pages deployment of", sha)
+          raise SystemExit(1)
+          PY
 
       - name: Install Playwright Chromium
         run: |
