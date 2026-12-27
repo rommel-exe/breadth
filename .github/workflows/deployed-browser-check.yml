@@ -9,7 +9,10 @@ on:
       - main
     paths:
       - "docs/**"
+      - "collector/collect.py"
       - "tests/deployed_browser_check.mjs"
+      - "tests/round13_fact_quality_check.py"
+      - "tests/round14_fact_quality_check.py"
       - ".github/workflows/deployed-browser-check.yml"
   workflow_run:
     workflows:
@@ -73,6 +76,9 @@ jobs:
           print("Timed out waiting for the Pages deployment of", sha)
           raise SystemExit(1)
           PY
+
+      - name: Run Round 14 fact and duplicate gate on deployed data
+        run: python3 tests/round14_fact_quality_check.py --deployed-url https://rommel-exe.github.io/breadth/
 
       - name: Install Playwright Chromium
         run: |
