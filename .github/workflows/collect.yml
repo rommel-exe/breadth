@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [collect-now]
   push:
     branches: [main]
     paths:
