@@ -4604,7 +4604,10 @@ raise SystemExit(rc)
         str({key: r7_dup_report[key] for key in ("totalArticles", "withinOutletUrlDuplicateGroups", "withinOutletTitleDuplicateGroups", "withinOutletTitleFollowUpGroups", "withinOutletTitleFollowUpArticles", "withinOutletNearTitlePairs")}),
     )
     r8_follow_ups = r7_dup_report["samples"]["titleFollowUps"]
-    r8_title_dup = next((group for group in r8_follow_ups if group["outlet"] == "daily-telegraph"), None)
+    r8_title_dup = next(
+        (group for group in r8_follow_ups if group["outlet"] == "daily-telegraph" and group.get("summariesDiffer")),
+        None,
+    )
     check(
         "the Daily Telegraph same-title follow-up is allowed with different links, two dates and different summaries (URL dedupe unchanged)",
         r8_title_dup is not None and r8_title_dup["count"] == 2 and len(r8_title_dup["dates"]) >= 2
