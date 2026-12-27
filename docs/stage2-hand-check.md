@@ -1,8 +1,8 @@
 # Breadth Stage 2 hand check: 50 grouped stories
 
-Generated from saved data: `docs/data/index.json` updated `2026-12-27T07:29:51Z`. 1214 articles, 983 stories, 146 grouped stories (21 with 4 or more outlets).
+Generated from saved data: `docs/data/index.json` updated `2026-12-27T07:29:51Z`. 1214 articles, 985 stories, 146 grouped stories (20 with 4 or more outlets).
 
-Selection: all 21 stories with 4 or more outlets, plus 29 random stories from the other 125 grouped stories (fixed seed 20261225). Every list below is a grouped story (2 or more outlets).
+Selection: all 20 stories with 4 or more outlets, plus 30 random stories from the other 126 grouped stories (fixed seed 20261225). Every list below is a grouped story (2 or more outlets).
 
 How to use this list: read each story's outlets, headlines, shared facts and merge reason. Mark **right** or **wrong** for each story in the table below. A wrong mark means the rule needs a fix; the hard gate is 0 wrong merges in these 50. Merge reason lines show the outlets joined, shared words, anchor (name or number) and hours apart at the merge.
 
@@ -22,42 +22,42 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 | 12 | 4 | Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle | [ ] right / [ ] wrong |
 | 13 | 4 | Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026 | [ ] right / [ ] wrong |
 | 14 | 4 | Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery | [ ] right / [ ] wrong |
-| 15 | 4 | Loved the first Harry Potter film? The new show does it better | [ ] right / [ ] wrong |
-| 16 | 4 | Organised retail gangs shift tactics to target toys and meat in Christmas surge | [ ] right / [ ] wrong |
-| 17 | 4 | Queen Camilla misses royal family Christmas church service after falling ill with flu | [ ] right / [ ] wrong |
-| 18 | 4 | Syd-Hob turns brutal as boats retire | [ ] right / [ ] wrong |
-| 19 | 4 | These Australians face Christmas locked up in some of the world’s toughest prisons | [ ] right / [ ] wrong |
-| 20 | 4 | Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls | [ ] right / [ ] wrong |
-| 21 | 4 | ‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day | [ ] right / [ ] wrong |
-| 22 | 3 | Accused Christmas Eve intruder rescued in Diggers Rest | [ ] right / [ ] wrong |
-| 23 | 3 | From boardroom to Bass Strait: Phil Waugh’s tumultuous end to 2026 | [ ] right / [ ] wrong |
-| 24 | 3 | Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by the water | [ ] right / [ ] wrong |
-| 25 | 3 | Two teenagers charged over violent attack on Westfield Coomera security guard | [ ] right / [ ] wrong |
-| 26 | 2 | 'Anyone's game' ahead of tricky Sydney to Hobart finish | [ ] right / [ ] wrong |
-| 27 | 2 | Aussie sporting icon shares big news | [ ] right / [ ] wrong |
-| 28 | 2 | Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights | [ ] right / [ ] wrong |
-| 29 | 2 | Aussies finally get first breakthrough on Day Two | [ ] right / [ ] wrong |
-| 30 | 2 | Bodies of three children found as search continues for missing brothers off Bicheno | [ ] right / [ ] wrong |
-| 31 | 2 | Christmas Day king tide inundates Brisbane bayside and coastal streets | [ ] right / [ ] wrong |
+| 15 | 4 | Organised retail gangs shift tactics to target toys and meat in Christmas surge | [ ] right / [ ] wrong |
+| 16 | 4 | Queen Camilla misses royal family Christmas church service after falling ill with flu | [ ] right / [ ] wrong |
+| 17 | 4 | Syd-Hob turns brutal as boats retire | [ ] right / [ ] wrong |
+| 18 | 4 | These Australians face Christmas locked up in some of the world’s toughest prisons | [ ] right / [ ] wrong |
+| 19 | 4 | Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls | [ ] right / [ ] wrong |
+| 20 | 4 | ‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day | [ ] right / [ ] wrong |
+| 21 | 3 | Accused Christmas Eve intruder rescued in Diggers Rest | [ ] right / [ ] wrong |
+| 22 | 3 | From boardroom to Bass Strait: Phil Waugh’s tumultuous end to 2026 | [ ] right / [ ] wrong |
+| 23 | 3 | Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by the water | [ ] right / [ ] wrong |
+| 24 | 3 | The theatre was bombed, but Ukraine’s Christmas show will go on | [ ] right / [ ] wrong |
+| 25 | 3 | ‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi | [ ] right / [ ] wrong |
+| 26 | 2 | Among the ashes, Craig still hopes his best mate will come home | [ ] right / [ ] wrong |
+| 27 | 2 | Are we ready for a world without work? | [ ] right / [ ] wrong |
+| 28 | 2 | Aussie sporting icon shares big news | [ ] right / [ ] wrong |
+| 29 | 2 | Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG | [ ] right / [ ] wrong |
+| 30 | 2 | Can Albanese recover from this slump? History and the polls have an answer | [ ] right / [ ] wrong |
+| 31 | 2 | Deputy mayor elected to Redland council’s big chair | [ ] right / [ ] wrong |
 | 32 | 2 | Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks this summer | [ ] right / [ ] wrong |
-| 33 | 2 | Dutch court bans sale of Meta smart glasses over personal privacy concerns | [ ] right / [ ] wrong |
-| 34 | 2 | Eisenkot stands ground as Israel protests turn violent again | [ ] right / [ ] wrong |
-| 35 | 2 | Father dies after being hit by rubbish truck on Christmas Eve | [ ] right / [ ] wrong |
-| 36 | 2 | Middle East energy giant returns with $615 million deal for piece of Browse gas project | [ ] right / [ ] wrong |
+| 33 | 2 | Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie | [ ] right / [ ] wrong |
+| 34 | 2 | Families warned against wearing Crocs to MCG following SCG lockout drama | [ ] right / [ ] wrong |
+| 35 | 2 | Man drowns off Phillip Island | [ ] right / [ ] wrong |
+| 36 | 2 | Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026 | [ ] right / [ ] wrong |
 | 37 | 2 | Murphy claims first wicket on home soil | [ ] right / [ ] wrong |
-| 38 | 2 | Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage | [ ] right / [ ] wrong |
-| 39 | 2 | Police release CCTV of e-bike riders riding near Canley Hotel at the time Jason Buhach was shot dead | [ ] right / [ ] wrong |
-| 40 | 2 | Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour | [ ] right / [ ] wrong |
-| 41 | 2 | Stunning catch sends Steve Smith on his way | [ ] right / [ ] wrong |
-| 42 | 2 | Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas | [ ] right / [ ] wrong |
+| 38 | 2 | OpenAI reveals why bots went rogue and staged a virtual wedding | [ ] right / [ ] wrong |
+| 39 | 2 | Pharmacy prescribing, AI management: The new courses at Sydney’s universities in 2027 | [ ] right / [ ] wrong |
+| 40 | 2 | Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple | [ ] right / [ ] wrong |
+| 41 | 2 | States just one crisis away from fiscal disaster | [ ] right / [ ] wrong |
+| 42 | 2 | Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms | [ ] right / [ ] wrong |
 | 43 | 2 | The 26 coolest scientific achievements of 2026 | [ ] right / [ ] wrong |
-| 44 | 2 | The European river cruise that goes sideways | [ ] right / [ ] wrong |
-| 45 | 2 | VietJet Australia’s first plane arrives to take on Qantas and Virgin | [ ] right / [ ] wrong |
-| 46 | 2 | West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls | [ ] right / [ ] wrong |
+| 44 | 2 | The Age year in pictures 2026 | [ ] right / [ ] wrong |
+| 45 | 2 | Vaughany gets behind the VERY expensive tools! | [ ] right / [ ] wrong |
+| 46 | 2 | VietJet Australia’s first plane arrives to take on Qantas and Virgin | [ ] right / [ ] wrong |
 | 47 | 2 | Why Lindt cancelled its Christmas party for first time in its 181-year history | [ ] right / [ ] wrong |
 | 48 | 2 | Woman dead and son fighting for life after late-night house fire | [ ] right / [ ] wrong |
-| 49 | 2 | ‘A whole new meaning to the word brother’: Family mourn Tasmanians who died at sea | [ ] right / [ ] wrong |
-| 50 | 2 | ‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress | [ ] right / [ ] wrong |
+| 49 | 2 | You can shove your batteries and toilet paper. There is only one thing I’m stockpiling | [ ] right / [ ] wrong |
+| 50 | 2 | ‘A whole new meaning to the word brother’: Family mourn Tasmanians who died at sea | [ ] right / [ ] wrong |
 
 ---
 
@@ -400,28 +400,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 15: Loved the first Harry Potter film? The new show does it better
-
-- Story id: `s_5fb59db895b0`
-- Outlets: 4; owner groups: 3 of 5 (Nine, News Corp, Seven West Media)
-- First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Outlets share few details on this story.
-- Merge reason(s):
-  - `merge: outlets=smh+the-age words=adaptation,better,film,given,harry,laugh,life,loud,loved,moving,potter,show,story,wizard anchor=headline,name:Harry,name:Loved,name:Potter time=0.0h` — "Loved the first Harry Potter film? The new show does it better" / "Loved the first Harry Potter film? The new show does it better"
-  - `merge: outlets=courier-mail+smh+the-age words=show anchor=name:Harry,name:Potter time=2.11h` — "First impressions of the new Harry Potter show" / "Loved the first Harry Potter film? The new show does it better"
-  - `merge: outlets=courier-mail+smh+the-age+the-west-australian words=show anchor=name:Harry,name:Potter time=35.43h` — "JK Rowling backs Harry Potter show's Snape casting" / "First impressions of the new Harry Potter show"
-- Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [Loved the first Harry Potter film? The new show does it better](https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html)
-    - The story of the boy wizard has been given new life in this laugh-out-loud and moving adaptation.
-  - **The Age** (Leans left, Nine): [Loved the first Harry Potter film? The new show does it better](https://www.theage.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html)
-    - The story of the boy wizard has been given new life in this laugh-out-loud and moving adaptation.
-  - **The Courier-Mail** (Leans right, News Corp): [First impressions of the new Harry Potter show](https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a)
-  - **The West Australian** (Leans right, Seven West Media): [JK Rowling backs Harry Potter show's Snape casting](https://thewest.com.au/entertainment/jk-rowling-backs-harry-potter-shows-snape-casting-c-23343139)
-    - Best-selling author slams social media criticism of the casting of British actor Paapa Essiedu as Professor Severus Snape in the new Harry Potter TV show.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 16: Organised retail gangs shift tactics to target toys and meat in Christmas surge
+## Story 15: Organised retail gangs shift tactics to target toys and meat in Christmas surge
 
 - Story id: `s_83a8706f1710`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
@@ -443,7 +422,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 17: Queen Camilla misses royal family Christmas church service after falling ill with flu
+## Story 16: Queen Camilla misses royal family Christmas church service after falling ill with flu
 
 - Story id: `s_6095309c51cd`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
@@ -465,7 +444,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 18: Syd-Hob turns brutal as boats retire
+## Story 17: Syd-Hob turns brutal as boats retire
 
 - Story id: `s_6e800fff99cc`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
@@ -483,7 +462,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 19: These Australians face Christmas locked up in some of the world’s toughest prisons
+## Story 18: These Australians face Christmas locked up in some of the world’s toughest prisons
 
 - Story id: `s_06c4fe660fe2`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
@@ -505,7 +484,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 20: Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls
+## Story 19: Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls
 
 - Story id: `s_31626c60a835`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
@@ -527,7 +506,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 21: ‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day
+## Story 20: ‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day
 
 - Story id: `s_b99d9e01c137`
 - Outlets: 4; owner groups: 1 of 5 (News Corp)
@@ -548,7 +527,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 22: Accused Christmas Eve intruder rescued in Diggers Rest
+## Story 21: Accused Christmas Eve intruder rescued in Diggers Rest
 
 - Story id: `s_956fd32c94fc`
 - Outlets: 3; owner groups: 2 of 5 (News Corp, Seven West Media)
@@ -567,7 +546,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 23: From boardroom to Bass Strait: Phil Waugh’s tumultuous end to 2026
+## Story 22: From boardroom to Bass Strait: Phil Waugh’s tumultuous end to 2026
 
 - Story id: `s_7e18be4a9694`
 - Outlets: 3; owner groups: 1 of 5 (News Corp)
@@ -583,7 +562,7 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 24: Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by the water
+## Story 23: Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by the water
 
 - Story id: `s_bd2dd20e39ff`
 - Outlets: 3; owner groups: 1 of 5 (News Corp)
@@ -602,42 +581,77 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 25: Two teenagers charged over violent attack on Westfield Coomera security guard
+## Story 24: The theatre was bombed, but Ukraine’s Christmas show will go on
 
-- Story id: `s_655751e9cc5f`
+- Story id: `s_286b549b59f3`
+- Outlets: 3; owner groups: 2 of 5 (Seven West Media, Nine)
+- First to publish: The West Australian, 1686 min ahead of the second outlet
+- Shared facts: Ukraine's, Kyiv's, Opera, House, Russian
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=attack,ballet,based,bombed,composer,damaged,famous,house,killed,kyiv,life,member,opera,orchestra,premiere,russian,show,song,theatre,ukraine anchor=headline,name:Ukraine’s time=0.0h` — "The theatre was bombed, but Ukraine’s Christmas show will go on" / "The theatre was bombed, but Ukraine’s Christmas show will go on"
+  - `merge: outlets=smh+the-age+the-west-australian words=theatre anchor=name:House,name:Kyiv,name:Opera,name:Russian,name:Ukraine’s time=28.11h` — "The theatre was bombed, but Ukraine’s Christmas show will go on" / "Ukraine's Christmas Eve ballet at theatre hit by drone"
+- Outlets and their own headlines:
+  - **The West Australian** (Leans right, Seven West Media): [Ukraine's Christmas Eve ballet at theatre hit by drone](https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387)
+    - Ukraine's ballerinas are dancing this Christmas, just weeks after Kyiv's National Opera House was damaged in a Russian drone attack that killed a musician.
+  - **The Sydney Morning Herald** (Leans left, Nine): [The theatre was bombed, but Ukraine’s Christmas show will go on](https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html)
+    - A ballet based on the life of the composer of Ukraine’s most famous song will premiere weeks after a Russian attack damaged Kyiv’s Opera House and killed a member of the orchestra.
+  - **The Age** (Leans left, Nine): [The theatre was bombed, but Ukraine’s Christmas show will go on](https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html)
+    - A ballet based on the life of the composer of Ukraine’s most famous song will premiere weeks after a Russian attack damaged Kyiv’s Opera House and killed a member of the orchestra.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 25: ‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi
+
+- Story id: `s_3303a89c3672`
 - Outlets: 3; owner groups: 1 of 5 (News Corp)
-- First to publish: The Courier-Mail, 59 min ahead of the second outlet
-- Shared facts: two, Gold, Coast
+- First to publish: The Courier-Mail, level with the second outlet
+- Shared facts: Bondi
 - Merge reason(s):
-  - `merge: outlets=herald-sun+mercury words=advocacy,attack,behind,centre,coast,coomera,described,gold,group,guard,lenient,outcome,putting,security,sentenced,shopping,teenagers,victims,violent,westfield anchor=headline,name:Coomera,name:Westfield,number:2 time=0.0h` — "Two teenagers charged over violent attack on Westfield Coomera security guard" / "Two teenagers charged over violent attack on Westfield Coomera security guard"
-  - `merge: outlets=courier-mail+herald-sun words=advocacy,attack,behind,centre,coast,coomera,described,gold,group,guard,lenient,outcome,putting,security,sentenced,shopping,teenagers,victims,violent,westfield anchor=headline,name:Coomera,name:Westfield,number:2 time=0.98h` — "Two teenagers charged over violent attack on Westfield Coomera security guard" / "Two teenagers charged over violent attack on Westfield Coomera security guard"
+  - `merge: outlets=courier-mail+daily-telegraph words=anti,bondi,bystanders,eradicating,fight,future,gun,keeping,minimise,must,nation,prevent,prominent,risk,semitism,stop,strong,terror,unified,united,urge,weapons,wrong anchor=headline,name:Bondi time=0.0h` — "‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi" / "‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi"
+  - `merge: outlets=courier-mail+mercury words=bondi,bystanders,eradicating,fight,future,gun,keeping,minimise,must,nation,prevent,prominent,risk,stop,strong,terror,unified,united,urge,weapons,wrong anchor=name:Bondi time=0.0h` — "‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi" / "‘Stop being bystanders’: Prominent Australians urge unified fight against antisemitism after Bondi"
 - Outlets and their own headlines:
-  - **The Courier-Mail** (Leans right, News Corp): [Two teenagers charged over violent attack on Westfield Coomera security guard](https://www.couriermail.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233)
-    - The two teenagers behind the violent attack on a Gold Coast shopping centre security guard have been sentenced but a victims advocacy group has described the outcome as lenient and putting victims...
-  - **Herald Sun** (Leans right, News Corp): [Two teenagers charged over violent attack on Westfield Coomera security guard](https://www.heraldsun.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233)
-    - The two teenagers behind the violent attack on a Gold Coast shopping centre security guard have been sentenced but a victims advocacy group has described the outcome as lenient and putting victims...
-  - **The Mercury** (Leans right, News Corp): [Two teenagers charged over violent attack on Westfield Coomera security guard](https://www.themercury.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233)
-    - The two teenagers behind the violent attack on a Gold Coast shopping centre security guard have been sentenced but a victims advocacy group has described the outcome as lenient and putting victims...
+  - **The Courier-Mail** (Leans right, News Corp): [‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi](https://www.couriermail.com.au/news/nsw/stop-being-bystanders-prominent-australians-urge-unified-fight-against-antisemitism-after-bondi/news-story/b0303acb8597a0f254edd6955f49bf2a)
+    - “To minimise the risk of a future act of terror like Bondi, the Australian nation must be united in eradicating anti-Semitism, keeping our gun laws strong to prevent weapons being in the wrong…
+  - **The Daily Telegraph** (Leans right, News Corp): [‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi](https://www.dailytelegraph.com.au/news/nsw/stop-being-bystanders-prominent-australians-urge-unified-fight-against-antisemitism-after-bondi/news-story/b0303acb8597a0f254edd6955f49bf2a)
+    - “To minimise the risk of a future act of terror like Bondi, the Australian nation must be united in eradicating anti-Semitism, keeping our gun laws strong to prevent weapons being in the wrong…
+  - **The Mercury** (Leans right, News Corp): [‘Stop being bystanders’: Prominent Australians urge unified fight against antisemitism after Bondi](https://www.themercury.com.au/news/nsw/stop-being-bystanders-prominent-australians-urge-unified-fight-against-antisemitism-after-bondi/news-story/b0303acb8597a0f254edd6955f49bf2a)
+    - “To minimise the risk of a future act of terror like Bondi, the Australian nation must be united in eradicating antisemitism, keeping our gun laws strong to prevent weapons being in the wrong…
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 26: 'Anyone's game' ahead of tricky Sydney to Hobart finish
+## Story 26: Among the ashes, Craig still hopes his best mate will come home
 
-- Story id: `s_f4138280f691`
-- Outlets: 2; owner groups: 2 of 5 (Seven West Media, Guardian)
-- First to publish: The West Australian, 828 min ahead of the second outlet
-- Shared facts: Sydney, Hobart
+- Story id: `s_9d7b3781b768`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Craig, Richards, Enfield, Spook
 - Merge reason(s):
-  - `merge: outlets=guardian-au+the-west-australian words=ahead,anyone,finish,game,tricky anchor=name:Hobart,name:Sydney time=13.79h` — "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish" / "'Anyone's game' ahead of tricky Sydney to Hobart finish"
+  - `merge: outlets=smh+the-age words=almost,ashes,best,bushfires,come,craig,dog,enfield,everything,grouse,home,hopes,lost,mate,richards,spook,still,wants anchor=headline,name:Craig time=0.0h` — "Among the ashes, Craig still hopes his best mate will come home" / "Among the ashes, Craig still hopes his best mate will come home"
 - Outlets and their own headlines:
-  - **The West Australian** (Leans right, Seven West Media): ['Anyone's game' ahead of tricky Sydney to Hobart finish](https://thewest.com.au/sport/sailing/supermaxis-duel-for-lead-as-sydney-to-hobart-picks-up-c-23343035)
-    - The leading contenders in the Sydney to Hobart yacht race are expecting tricky, light winds in a battle to the finish line that could go down to the wire.
-  - **Guardian Australia** (Leans left, Guardian): [Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish](https://www.theguardian.com/sport/2026/dec/26/sydney-to-hobart-yacht-race-tribeca-loyal-wild-thing-infotrack)
-    - Tribeca Loyal takes narrow lead into Bass Straight followed by InfoTrack Crews are expecting a slow run into Hobart on Monday The pre-race favourite Tribeca Loyal has narrowly led the Sydney to…
+  - **The Sydney Morning Herald** (Leans left, Nine): [Among the ashes, Craig still hopes his best mate will come home](https://www.smh.com.au/national/victoria/among-the-ashes-craig-still-hopes-his-best-mate-will-come-home-20261225-p61ord.html)
+    - Craig Richards has lost almost everything in the Enfield bushfires. But all he wants is for his “grouse” dog Spook to come home.
+  - **The Age** (Leans left, Nine): [Among the ashes, Craig still hopes his best mate will come home](https://www.theage.com.au/national/victoria/among-the-ashes-craig-still-hopes-his-best-mate-will-come-home-20261225-p61ord.html)
+    - Craig Richards has lost almost everything in the Enfield bushfires. But all he wants is for his “grouse” dog Spook to come home.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 27: Aussie sporting icon shares big news
+## Story 27: Are we ready for a world without work?
+
+- Story id: `s_3510d20d0bcd`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Outlets share few details on this story.
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=brace,optimists,ready,right,work,world anchor=headline time=0.0h` — "Are we ready for a world without work?" / "Are we ready for a world without work?"
+- Outlets and their own headlines:
+  - **The Sydney Morning Herald** (Leans left, Nine): [Are we ready for a world without work?](https://www.smh.com.au/business/the-economy/are-we-ready-for-a-world-without-work-20261225-p61oad.html)
+    - If the optimists are right about AI, brace yourselves.
+  - **The Age** (Leans left, Nine): [Are we ready for a world without work?](https://www.theage.com.au/business/the-economy/are-we-ready-for-a-world-without-work-20261225-p61oad.html)
+    - If the optimists are right about AI, brace yourselves.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 28: Aussie sporting icon shares big news
 
 - Story id: `s_dc5cb6f54792`
 - Outlets: 2; owner groups: 1 of 5 (News Corp)
@@ -651,65 +665,51 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 28: Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights
+## Story 29: Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG
 
-- Story id: `s_c54c5f00e794`
-- Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: Herald Sun, level with the second outlet
-- Shared facts: 36, QantasLink
-- Merge reason(s):
-  - `merge: outlets=herald-sun+mercury words=airports,cancel,canned,chaos,descended,dozens,face,flights,holiday,pilot,plans,qantas,qantaslink,strikes,travellers anchor=headline,name:Qantas,number:36 time=0.0h` — "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights" / "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights"
-- Outlets and their own headlines:
-  - **Herald Sun** (Leans right, News Corp): [Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights](https://www.heraldsun.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf)
-    - Christmas plans for thousands of holiday travellers have descended into chaos as 36 Christmas flights have been canned amid the QantasLink pilot strike.
-  - **The Mercury** (Leans right, News Corp): [Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights](https://www.themercury.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf)
-    - Christmas plans for thousands of holiday travellers have descended into chaos as 36 Christmas flights have been canned amid the QantasLink pilot strike.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 29: Aussies finally get first breakthrough on Day Two
-
-- Story id: `s_463a8a9b6b8a`
-- Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: The Mercury, level with the second outlet
-- Shared facts: Outlets share few details on this story.
-- Merge reason(s):
-  - `merge: outlets=mercury+the-australian words=breakthrough,finally,get anchor=headline,number:2 time=0.0h` — "Aussies finally get first breakthrough on Day Two" / "Aussies finally get first breakthrough on Day Two"
-- Outlets and their own headlines:
-  - **The Mercury** (Leans right, News Corp): [Aussies finally get first breakthrough on Day Two](https://www.themercury.com.au/sport/aussies-finally-get-first-breakthrough-on-day-two/video/08a6fe6f668d0362566e6cb63a51cecf)
-  - **The Australian** (Leans right, News Corp): [Aussies finally get first breakthrough on Day Two](https://www.theaustralian.com.au/sport/cricket/aussies-finally-get-first-breakthrough-on-day-two/video/08a6fe6f668d0362566e6cb63a51cecf)
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 30: Bodies of three children found as search continues for missing brothers off Bicheno
-
-- Story id: `s_60e5bc8136a2`
-- Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, 409 min ahead of the second outlet
-- Shared facts: three, two, Bicheno
-- Merge reason(s):
-  - `merge: outlets=advertiser+daily-telegraph words=adult,air,bicheno,boat,bodies,continues,found,located,major,missing,overdue,sea,search,waters anchor=headline,name:Bicheno,number:3 time=6.82h` — "Bodies of three children found as search continues for missing brothers off Bicheno" / "Bodies of three children found as search continues for missing brothers off Bicheno"
-- Outlets and their own headlines:
-  - **The Advertiser** (Leans right, News Corp): [Bodies of three children found as search continues for missing brothers off Bicheno](https://www.adelaidenow.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595)
-    - UPDATE: Three bodies have been located in the search for a boat overdue from waters near Bicheno, with police continuing its major air and sea search for two adult men.
-  - **The Daily Telegraph** (Leans right, News Corp): [Bodies of three children found as search continues for missing brothers off Bicheno](https://www.dailytelegraph.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595)
-    - UPDATE: The bodies of three children have been located in the search for a boat overdue from waters near Bicheno, with police continuing its major air and sea search for two adult men.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 31: Christmas Day king tide inundates Brisbane bayside and coastal streets
-
-- Story id: `s_00f15ff48ae0`
+- Story id: `s_0314c58bc162`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Fuelled
+- Shared facts: 3, 109, 228, two, Zealand, Test, Follow
 - Merge reason(s):
-  - `merge: outlets=smh+the-age words=avoid,bayside,brisbane,brought,coastal,driving,fuelled,inundates,king,lapping,lines,motorists,property,saltwater,streets,supermoon,tide,warned anchor=headline,name:Brisbane time=0.0h` — "Christmas Day king tide inundates Brisbane bayside and coastal streets" / "Christmas Day king tide inundates Brisbane bayside and coastal streets"
+  - `merge: outlets=smh+the-age words=along,bowling,called,carey,catch,continues,earlier,ended,follow,gives,hope,keeper,late,stumps,test,thrilling,zealand anchor=headline,name:Carey’s,name:Stumps,name:Test,number:109,number:2,number:228 time=0.0h` — "Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG" / "Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG"
 - Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [Christmas Day king tide inundates Brisbane bayside and coastal streets](https://www.smh.com.au/national/queensland/christmas-day-king-tide-inundates-brisbane-bayside-and-coastal-streets-20261225-p61os5.html)
-    - Fuelled by the Christmas Eve supermoon, the tide brought saltwater lapping up to property lines as motorists were warned to avoid driving through it.
-  - **The Age** (Leans left, Nine): [Christmas Day king tide inundates Brisbane bayside and coastal streets](https://www.theage.com.au/national/queensland/christmas-day-king-tide-inundates-brisbane-bayside-and-coastal-streets-20261225-p61os5.html)
-    - Fuelled by the Christmas Eve supermoon, the tide brought saltwater lapping up to property lines as motorists were warned to avoid driving through it.
+  - **The Sydney Morning Herald** (Leans left, Nine): [Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG](https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-third-test-live-smith-green-set-about-vital-rescue-mission-20261227-p61ouu.html)
+    - New Zealand ended day two on 3-109 after bowling out Australia for 228 earlier in the day as the Boxing Day Test continues. Follow along live.
+  - **The Age** (Leans left, Nine): [Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG](https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-third-test-live-smith-green-set-about-vital-rescue-mission-20261227-p61ouu.html)
+    - New Zealand ended day two on 3-109 after bowling out Australia for 228 earlier in the day as the Boxing Day Test continues. Follow along live.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 30: Can Albanese recover from this slump? History and the polls have an answer
+
+- Story id: `s_7d5efe7bcb14`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Anthony, Albanese, History
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=albanese,answer,anthony,history,polls,recover,skids,slump,suggests,turn anchor=headline,name:Albanese,name:History time=0.0h` — "Can Albanese recover from this slump? History and the polls have an answer" / "Can Albanese recover from this slump? History and the polls have an answer"
+- Outlets and their own headlines:
+  - **The Sydney Morning Herald** (Leans left, Nine): [Can Albanese recover from this slump? History and the polls have an answer](https://www.smh.com.au/politics/federal/can-albanese-recover-from-this-slump-history-and-the-polls-have-an-answer-20261225-p61ncg.html)
+    - Anthony Albanese and Labor are on the skids in the polls. History suggests there may be time to turn it around.
+  - **The Age** (Leans left, Nine): [Can Albanese recover from this slump? History and the polls have an answer](https://www.theage.com.au/politics/federal/can-albanese-recover-from-this-slump-history-and-the-polls-have-an-answer-20261225-p61ncg.html)
+    - Anthony Albanese and Labor are on the skids in the polls. History suggests there may be time to turn it around.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 31: Deputy mayor elected to Redland council’s big chair
+
+- Story id: `s_882353517908`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Julie, Talty, Melissa, Millar, Jos, Mitchell
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=big,businesswoman,chair,citing,council,culture,deputy,elected,former,intimidation,jos,julie,mayor,melissa,millar,mitchell,pipped,redland,replace,resigned,talty anchor=headline,name:Deputy,name:Redland time=0.0h` — "Deputy mayor elected to Redland council’s big chair" / "Deputy mayor elected to Redland council’s big chair"
+- Outlets and their own headlines:
+  - **The Sydney Morning Herald** (Leans left, Nine): [Deputy mayor elected to Redland council’s big chair](https://www.smh.com.au/national/queensland/deputy-mayor-elected-to-redland-council-s-big-chair-20261225-p61orj.html)
+    - Julie Talty has pipped businesswoman Melissa Millar to replace former mayor Jos Mitchell, who resigned in October citing a culture of intimidation.
+  - **The Age** (Leans left, Nine): [Deputy mayor elected to Redland council’s big chair](https://www.theage.com.au/national/queensland/deputy-mayor-elected-to-redland-council-s-big-chair-20261225-p61orj.html)
+    - Julie Talty has pipped businesswoman Melissa Millar to replace former mayor Jos Mitchell, who resigned in October citing a culture of intimidation.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
@@ -729,66 +729,67 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 33: Dutch court bans sale of Meta smart glasses over personal privacy concerns
+## Story 33: Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie
 
-- Story id: `s_1aae61323d75`
-- Outlets: 2; owner groups: 2 of 5 (Guardian, Seven West Media)
-- First to publish: Guardian Australia, 302 min ahead of the second outlet
-- Shared facts: Dutch, Meta
+- Story id: `s_874479ea979f`
+- Outlets: 2; owner groups: 1 of 5 (News Corp)
+- First to publish: The Mercury, 1482 min ahead of the second outlet
+- Shared facts: three, Doomsday, Dune, Part, Dunesday, Barbenheimer
 - Merge reason(s):
-  - `merge: outlets=guardian-au+the-west-australian words=glasses,sales,smart anchor=name:Dutch,name:Meta time=5.04h` — "Dutch court orders Meta to halt sales of smart glasses" / "Dutch court bans sale of Meta smart glasses over personal privacy concerns"
+  - `merge: outlets=courier-mail+mercury words=barbenheimer,dunesday anchor=name:Barbenheimer,name:Doomsday,name:Dune,name:Dunesday,name:Part time=24.69h` — "‘Dunesday’ smashes ‘Barbenheimer’ record" / "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie"
 - Outlets and their own headlines:
-  - **Guardian Australia** (Leans left, Guardian): [Dutch court bans sale of Meta smart glasses over personal privacy concerns](https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns)
-    - Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’ A Dutch court on Thursday ordered an immediate ban on the sale of Meta glasses in the…
-  - **The West Australian** (Leans right, Seven West Media): [Dutch court orders Meta to halt sales of smart glasses](https://thewest.com.au/technology/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-c-23340040)
-    - A Dutch court has ordered an immediate ban on the sale of Meta glasses in the Netherlands, citing privacy concerns.
+  - **The Mercury** (Leans right, News Corp): [Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie](https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd)
+    - Doomsday and Dune: Part Three, ‘Dunesday’ has officially beaten out ‘Barbenheimer’ at the box office, with fans hitting the cinemas in droves to see the popular double-barrel sequel films.
+  - **The Courier-Mail** (Leans right, News Corp): [‘Dunesday’ smashes ‘Barbenheimer’ record](https://www.couriermail.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd)
+    - Doomsday and Dune: Part Three, ‘Dunesday’ has officially beaten out ‘Barbenheimer’ at the box office, with fans hitting the cinemas in droves to see the popular double-barrel sequel films.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 34: Eisenkot stands ground as Israel protests turn violent again
+## Story 34: Families warned against wearing Crocs to MCG following SCG lockout drama
 
-- Story id: `s_4a129e649def`
-- Outlets: 2; owner groups: 2 of 5 (Nine, Guardian)
-- First to publish: Australian Financial Review, 80 min ahead of the second outlet
-- Shared facts: Israeli
+- Story id: `s_17dfbe9e1068`
+- Outlets: 2; owner groups: 1 of 5 (News Corp)
+- First to publish: The Advertiser, 30 min ahead of the second outlet
+- Shared facts: Melbourne, Club, Crocs
 - Merge reason(s):
-  - `merge: outlets=afr+guardian-au words=protest anchor=name:Israel,name:Israeli time=1.34h` — "Large protest against new government in Israel erupts into ‘severe violence’" / "Eisenkot stands ground as Israel protests turn violent again"
+  - `merge: outlets=advertiser+herald-sun words=ahead,ban,club,cricket,crocs,drama,enforcing,following,lockout,melbourne,test,warned,wearing anchor=headline,name:Crocs time=0.5h` — "Families warned against wearing Crocs to MCG following SCG lockout drama" / "Families warned against wearing Crocs to MCG following SCG lockout drama"
 - Outlets and their own headlines:
-  - **Australian Financial Review** (Split, Nine): [Eisenkot stands ground as Israel protests turn violent again](https://www.afr.com/world/middle-east/eisenkot-stands-ground-as-israel-protests-turns-violent-again-20261227-p61ow4)
-    - The Israeli prime minister has called the developments a “direct and immediate threat” to the stability of society and says the incitement is based on lies.
-  - **Guardian Australia** (Leans left, Guardian): [Large protest against new government in Israel erupts into ‘severe violence’](https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent)
-    - Gadi Eisenkot warns against ‘dangerous incitement’ and says several people arrested for threatening elected officials and ‘plotting murder’ Israeli police reported “severe violence” as they struggled…
+  - **The Advertiser** (Leans right, News Corp): [Families warned against wearing Crocs to MCG following SCG lockout drama](https://www.adelaidenow.com.au/news/victoria/families-warned-against-wearing-crocs-to-mcg-following-scg-lockout-drama/news-story/570de3777e7931ee54ec5c8e597cbebd)
+    - The Melbourne Cricket Club has warned they will be enforcing a ban on Crocs ahead of the Boxing Day test at the MCG.
+  - **Herald Sun** (Leans right, News Corp): [Families warned against wearing Crocs to MCG following SCG lockout drama](https://www.heraldsun.com.au/news/victoria/families-warned-against-wearing-crocs-to-mcg-following-scg-lockout-drama/news-story/570de3777e7931ee54ec5c8e597cbebd)
+    - The Melbourne Cricket Club has warned they will be enforcing a ban on Crocs ahead of the Boxing Day test at the MCG.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 35: Father dies after being hit by rubbish truck on Christmas Eve
+## Story 35: Man drowns off Phillip Island
 
-- Story id: `s_4988f821f2c7`
+- Story id: `s_aba155068aee`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: 51, Milton, Carranza, Melbourne
+- Shared facts: Phillip, Island
 - Merge reason(s):
-  - `merge: outlets=smh+the-age words=carranza,chasing,dies,hit,home,killed,melbourne,milton,rubbish,truck anchor=headline,number:51 time=0.0h` — "Father dies after being hit by rubbish truck on Christmas Eve" / "Father dies after being hit by rubbish truck on Christmas Eve"
+  - `merge: outlets=smh+the-age words=died,drowns,getting,island,phillip,swimming,trouble anchor=name:Island,name:Phillip time=0.0h` — "Man drowns off Phillip Island" / "Man drowns off Phillip Island"
 - Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [Father dies after being hit by rubbish truck on Christmas Eve](https://www.smh.com.au/national/father-dies-after-being-hit-by-rubbish-truck-on-christmas-eve-20261225-p61osg.html)
-    - Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home.
-  - **The Age** (Leans left, Nine): [Father dies after being hit by rubbish truck on Christmas Eve](https://www.theage.com.au/national/father-dies-after-being-hit-by-rubbish-truck-on-christmas-eve-20261225-p61osg.html)
-    - Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home.
+  - **The Sydney Morning Herald** (Leans left, Nine): [Man drowns off Phillip Island](https://www.smh.com.au/national/man-drowns-off-phillip-island-20261225-p61osf.html)
+    - A man has died after getting into trouble while swimming off Phillip Island.
+  - **The Age** (Leans left, Nine): [Man drowns off Phillip Island](https://www.theage.com.au/national/man-drowns-off-phillip-island-20261225-p61osf.html)
+    - A man has died after getting into trouble while swimming off Phillip Island.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 36: Middle East energy giant returns with $615 million deal for piece of Browse gas project
+## Story 36: Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026
 
-- Story id: `s_15a29d17aa28`
-- Outlets: 2; owner groups: 2 of 5 (Seven West Media, News Corp)
-- First to publish: The West Australian, 1498 min ahead of the second outlet
+- Story id: `s_e5703ebd789b`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
-  - `merge: outlets=herald-sun+the-west-australian words=gas,giant,project anchor=name:Abu,name:Browse,name:Dhabi time=24.97h` — "Woodside sells stake in Browse gas project to Abu Dhabi giant" / "Middle East energy giant returns with $615 million deal for piece of Browse gas project"
+  - `merge: outlets=smh+the-age words=50m,beach,best,block,century,favourite,houses,mid,open,outdoor,plan,showers,stunner,vibes,views,water anchor=headline,name:Block,name:Mid-century,number:50 time=0.0h` — "Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026" / "Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026"
 - Outlets and their own headlines:
-  - **The West Australian** (Leans right, Seven West Media): [Middle East energy giant returns with $615 million deal for piece of Browse gas project](https://thewest.com.au/business/mergers-and-acquisitions/middle-east-energy-giant-returns-with-615-million-deal-for-piece-of-browse-gas-project-c-23338043)
-    - The purchase of the 10.67 per cent stake comes just six weeks after the Abu Dhabi investor agreed a $2 billion entry into the North West Shelf.
-  - **Herald Sun** (Leans right, News Corp): [Woodside sells stake in Browse gas project to Abu Dhabi giant](https://www.heraldsun.com.au/business/woodside-sells-1067pc-stake-in-australian-gas-project-browse-to-abu-dhabis-xrg-for-400m/news-story/51e033d6636df8b3d6cc0aa75d3285c5)
+  - **The Sydney Morning Herald** (Leans left, Nine): [Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026](https://www.smh.com.au/property/news/mid-century-vibes-the-block-and-a-50m-stunner-best-beach-houses-of-2026-20261225-p61mc9.html)
+    - From open-plan living to outdoor showers and water views, here are our favourite beach houses of this year.
+  - **The Age** (Leans left, Nine): [Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026](https://www.theage.com.au/property/news/mid-century-vibes-the-block-and-a-50m-stunner-best-beach-houses-of-2026-20261225-p61mc9.html)
+    - From open-plan living to outdoor showers and water views, here are our favourite beach houses of this year.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
@@ -808,83 +809,83 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 38: Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage
+## Story 38: OpenAI reveals why bots went rogue and staged a virtual wedding
 
-- Story id: `s_ff6850ad7fb8`
-- Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, 29 min ahead of the second outlet
-- Shared facts: West
-- Merge reason(s):
-  - `merge: outlets=advertiser+daily-telegraph words=assaulted,car,escaped,footage,hit,mining,narrowly,rampage,shocking,stolen,tasered,town,west anchor=headline time=0.48h` — "Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage" / "Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage"
-- Outlets and their own headlines:
-  - **The Advertiser** (Leans right, News Corp): [Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage](https://www.adelaidenow.com.au/news/western-australia/police-officers-allegedly-assaulted-tasered-and-hit-by-a-stolen-car-in-shocking-new-footage-from-wa-rampage/news-story/2c66f406144a6edbb427d84a251fe918)
-    - A police officer has narrowly escaped after he was charged at by a car in a West Australian mining town on Tuesday evening.
-  - **The Daily Telegraph** (Leans right, News Corp): [Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage](https://www.dailytelegraph.com.au/news/western-australia/police-officers-allegedly-assaulted-tasered-and-hit-by-a-stolen-car-in-shocking-new-footage-from-wa-rampage/news-story/2c66f406144a6edbb427d84a251fe918)
-    - A police officer has narrowly escaped after he was charged at by a car in a West Australian mining town on Tuesday evening.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 39: Police release CCTV of e-bike riders riding near Canley Hotel at the time Jason Buhach was shot dead
-
-- Story id: `s_1701ad3a9c03`
-- Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: The Daily Telegraph, 650 min ahead of the second outlet
-- Shared facts: Sydney, 170, two
-- Merge reason(s):
-  - `merge: outlets=daily-telegraph+herald-sun words=170m,arrested,buhach,canley,corner,executing,hitman,hotel,jason,murder,pub,samuela,scene,sydney,teenager,veitamani,western anchor=headline,name:Buhach,name:Canley,name:Hotel,name:Jason,name:Samuela,name:Veitamani,number:170 time=0.0h` — "Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene" / "Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene"
-  - `merge: outlets=daily-telegraph+herald-sun words= anchor=name:Buhach,name:Canley,name:Hotel,name:Jason,name:Sydney time=10.83h` — "Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene" / "Police release CCTV of e-bike riders riding near Canley Hotel at the time Jason Buhach was shot dead"
-- Outlets and their own headlines:
-  - **The Daily Telegraph** (Leans right, News Corp): [Police release CCTV of e-bike riders riding near Canley Hotel at the time Jason Buhach was shot dead](https://www.dailytelegraph.com.au/news/nsw/police-release-cctv-of-ebike-riders-after-alleged-murder-of-jason-buhach-at-canley-hotel/news-story/e78c85744916361069f0f526e3489800)
-    - Police have released fresh CCTV footage and a call for public assistance after the alleged “execution-style” shooting of underworld figure Jason Buhach at a western Sydney pub.
-  - **Herald Sun** (Leans right, News Corp): [Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene](https://www.heraldsun.com.au/news/nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d)
-    - The teenager accused of executing a father of two at a western Sydney pub was arrested just 170m around the corner from the murder scene.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 40: Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour
-
-- Story id: `s_2635a81bcd40`
-- Outlets: 2; owner groups: 1 of 5 (Nine)
-- First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Cape
-- Merge reason(s):
-  - `merge: outlets=smh+the-age words=bath,cape,complex,exclusion,fate,harbour,lift,likened,operation,place,rusting,sails,scoop,sealed,semi,ship,submersible,sydney,take,tub,using,water,zone anchor=headline,name:Harbour,name:Ship’s,name:Sydney time=0.0h` — "Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour" / "Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour"
-- Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour](https://www.smh.com.au/national/nsw/ship-s-fate-sealed-as-semi-submersible-sails-in-to-scoop-it-out-of-sydney-harbour-20261227-p61nk3.html)
-    - A complex operation likened to using a bath tub to lift the rusting MV Cape Don from the water will take place in an exclusion zone on the harbour.
-  - **The Age** (Leans left, Nine): [Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour](https://www.theage.com.au/national/nsw/ship-s-fate-sealed-as-semi-submersible-sails-in-to-scoop-it-out-of-sydney-harbour-20261227-p61nk3.html)
-    - A complex operation likened to using a bath tub to lift the rusting MV Cape Don from the water will take place in an exclusion zone on the harbour.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 41: Stunning catch sends Steve Smith on his way
-
-- Story id: `s_c24dc265fa96`
-- Outlets: 2; owner groups: 2 of 5 (News Corp, Seven West Media)
-- First to publish: The Australian, 36 min ahead of the second outlet
-- Shared facts: Outlets share few details on this story.
-- Merge reason(s):
-  - `merge: outlets=the-australian+the-west-australian words=catch anchor=name:Smith,name:Steve time=0.59h` — "New Zealand’s Glenn Phillips takes catch of the summer to dismiss Steve Smith in Boxing Day Test" / "Stunning catch sends Steve Smith on his way"
-- Outlets and their own headlines:
-  - **The Australian** (Leans right, News Corp): [Stunning catch sends Steve Smith on his way](https://www.theaustralian.com.au/sport/cricket/stunning-catch-sends-steve-smith-on-his-way/video/74e9d425b54bdf171a0f781cec34847f)
-  - **The West Australian** (Leans right, Seven West Media): [New Zealand’s Glenn Phillips takes catch of the summer to dismiss Steve Smith in Boxing Day Test](https://thewest.com.au/sport/cricket/new-zealands-glenn-phillips-takes-catch-of-the-summer-to-dismiss-steve-smith-in-boxing-day-test-c-23343578)
-    - New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test. WATCH IT HERE.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 42: Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas
-
-- Story id: `s_bc6f7823d75d`
+- Story id: `s_16fc594cb701`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
 - Shared facts: Outlets share few details on this story.
 - Merge reason(s):
-  - `merge: outlets=smh+the-age words=add,anymore,biggest,cinemas,habits,jumanji,landed,mean,movie,offering,releases,superhero,take,viewing,winning anchor=headline,name:Add,name:Jumanji,name:Take time=0.0h` — "Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas" / "Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas"
+  - `merge: outlets=smh+the-age words=bots,employee,experimental,giant,incident,letters,love,modified,openai,poetry,powerful,reveals,rogue,staged,tech,tool,virtual,wedding,went,wrote anchor=headline,name:OpenAI time=0.0h` — "OpenAI reveals why bots went rogue and staged a virtual wedding" / "OpenAI reveals why bots went rogue and staged a virtual wedding"
 - Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas](https://www.smh.com.au/culture/movies/take-a-superhero-movie-add-a-jumanji-that-s-the-winning-offering-this-boxing-day-in-cinemas-20261225-p61nz5.html)
-    - Some of the year’s biggest movie releases once landed on Boxing Day – but not anymore. What does that mean for our viewing habits?
-  - **The Age** (Leans left, Nine): [Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas](https://www.theage.com.au/culture/movies/take-a-superhero-movie-add-a-jumanji-that-s-the-winning-offering-this-boxing-day-in-cinemas-20261225-p61nz5.html)
-    - Some of the year’s biggest movie releases once landed on Boxing Day – but not anymore. What does that mean for our viewing habits?
+  - **The Sydney Morning Herald** (Leans left, Nine): [OpenAI reveals why bots went rogue and staged a virtual wedding](https://www.smh.com.au/business/companies/openai-reveals-why-bots-went-rogue-and-staged-a-virtual-wedding-20261225-p61ora.html)
+    - The tech giant says an employee modified a powerful experimental tool before an incident in which bots also wrote love letters and poetry to one another.
+  - **The Age** (Leans left, Nine): [OpenAI reveals why bots went rogue and staged a virtual wedding](https://www.theage.com.au/business/companies/openai-reveals-why-bots-went-rogue-and-staged-a-virtual-wedding-20261225-p61ora.html)
+    - The tech giant says an employee modified a powerful experimental tool before an incident in which bots also wrote love letters and poetry to one another.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 39: Pharmacy prescribing, AI management: The new courses at Sydney’s universities in 2027
+
+- Story id: `s_db4a0330bd17`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Outlets share few details on this story.
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=courses,forced,impact,management,numbers,offerings,pharmacy,prescribing,revamp,seismic,student,sydney,tightening,universities anchor=headline,name:Pharmacy,name:Sydney’s time=0.0h` — "Pharmacy prescribing, AI management: The new courses at Sydney’s universities in 2027" / "Pharmacy prescribing, AI management: The new courses at Sydney’s universities in 2027"
+- Outlets and their own headlines:
+  - **The Sydney Morning Herald** (Leans left, Nine): [Pharmacy prescribing, AI management: The new courses at Sydney’s universities in 2027](https://www.smh.com.au/national/nsw/pharmacy-prescribing-ai-management-the-new-courses-at-sydney-s-universities-in-2027-20261225-p61i1q.html)
+    - The seismic impact of AI and the tightening of student numbers have forced universities to revamp course offerings for next year.
+  - **The Age** (Leans left, Nine): [Pharmacy prescribing, AI management: The new courses at Sydney’s universities in 2027](https://www.theage.com.au/national/nsw/pharmacy-prescribing-ai-management-the-new-courses-at-sydney-s-universities-in-2027-20261225-p61i1q.html)
+    - The seismic impact of AI and the tightening of student numbers have forced universities to revamp course offerings for next year.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 40: Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple
+
+- Story id: `s_a4ab7c325b33`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Annie, Stevenson, Peter, Winter
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=annie,boat,coast,couple,deprivation,deter,east,hobart,odd,peter,race,sail,seasickness,sleep,smallest,stevenson,sydney,winter,won anchor=headline,name:Hobart,name:Seasickness,name:Sydney time=0.0h` — "Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple" / "Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple"
+- Outlets and their own headlines:
+  - **The Sydney Morning Herald** (Leans left, Nine): [Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple](https://www.smh.com.au/sport/sailing/seasickness-and-sleep-deprivation-won-t-deter-sydney-to-hobart-odd-couple-20261225-p61ok8.html)
+    - Annie Stevenson and Peter Winter will sail the smallest boat in this year’s race down Australia’s east coast.
+  - **The Age** (Leans left, Nine): [Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple](https://www.theage.com.au/sport/sailing/seasickness-and-sleep-deprivation-won-t-deter-sydney-to-hobart-odd-couple-20261225-p61ok8.html)
+    - Annie Stevenson and Peter Winter will sail the smallest boat in this year’s race down Australia’s east coast.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 41: States just one crisis away from fiscal disaster
+
+- Story id: `s_04c0096b577e`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Outlets share few details on this story.
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=almost,away,crisis,deep,disaster,every,facing,fiscal,problems,reveals,states,territory,thought anchor=headline time=0.0h` — "States just one crisis away from fiscal disaster" / "States just one crisis away from fiscal disaster"
+- Outlets and their own headlines:
+  - **The Sydney Morning Herald** (Leans left, Nine): [States just one crisis away from fiscal disaster](https://www.smh.com.au/politics/federal/states-just-one-crisis-away-from-fiscal-disaster-20261227-p61og0.html)
+    - And you thought the federal government had budget problems. A new report reveals the deep problems facing almost every state and territory.
+  - **The Age** (Leans left, Nine): [States just one crisis away from fiscal disaster](https://www.theage.com.au/politics/federal/states-just-one-crisis-away-from-fiscal-disaster-20261227-p61og0.html)
+    - And you thought the federal government had budget problems. A new report reveals the deep problems facing almost every state and territory.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 42: Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms
+
+- Story id: `s_c7226817417e`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Light, Hobart
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=affair,becomes,contenders,continue,drawn,finish,hobart,honours,hurting,light,line,looms,race,slow,sydney,tribeca,winds,yacht anchor=headline,name:Hobart,name:Light,name:Sydney,name:Tribeca,name:Yacht time=0.0h` — "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms" / "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms"
+- Outlets and their own headlines:
+  - **The Sydney Morning Herald** (Leans left, Nine): [Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms](https://www.smh.com.au/sport/sailing/sydney-to-hobart-yacht-race-live-updates-91-boats-prepare-for-81st-boxing-day-race-20261226-p61olw.html)
+    - Light winds continue to slow the line honours contenders as the 2026 race to Hobart becomes a drawn-out affair.
+  - **The Age** (Leans left, Nine): [Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms](https://www.theage.com.au/sport/sailing/sydney-to-hobart-yacht-race-live-updates-91-boats-prepare-for-81st-boxing-day-race-20261226-p61olw.html)
+    - Light winds continue to slow the line honours contenders as the 2026 race to Hobart becomes a drawn-out affair.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
@@ -904,23 +905,37 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 44: The European river cruise that goes sideways
+## Story 44: The Age year in pictures 2026
 
-- Story id: `s_b81443b7c650`
+- Story id: `s_17fee45af97f`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
 - First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Germany
+- Shared facts: Age
 - Merge reason(s):
-  - `merge: outlets=smh+the-age words=alternative,cruise,european,germany,goes,isn,itinerary,overlooked,part,river,sail,sideways anchor=headline,name:European time=0.0h` — "The European river cruise that goes sideways" / "The European river cruise that goes sideways"
+  - `merge: outlets=smh+the-age words=age,award,contributors,photographers,photos,pictures,regular,staff,winning anchor=headline,name:Age time=0.0h` — "The Age year in pictures 2026" / "The Age year in pictures 2026"
 - Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [The European river cruise that goes sideways](https://www.smh.com.au/traveller/inspiration/the-european-river-cruise-that-goes-sideways-20261225-p60vgv.html)
-    - This isn’t just a new river-cruise itinerary, but an alternative sail into an overlooked part of Germany.
-  - **The Age** (Leans left, Nine): [The European river cruise that goes sideways](https://www.theage.com.au/traveller/inspiration/the-european-river-cruise-that-goes-sideways-20261225-p60vgv.html)
-    - This isn’t just a new river-cruise itinerary, but an alternative sail into an overlooked part of Germany.
+  - **The Sydney Morning Herald** (Leans left, Nine): [The Age year in pictures 2026](https://www.smh.com.au/national/victoria/the-age-year-in-pictures-2026-20261225-p61nq8.html)
+    - The year in photos from our award-winning staff photographers and regular contributors at The Age.
+  - **The Age** (Leans left, Nine): [The Age year in pictures 2026](https://www.theage.com.au/national/victoria/the-age-year-in-pictures-2026-20261225-p61nq8.html)
+    - The year in photos from our award-winning staff photographers and regular contributors at The Age.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 45: VietJet Australia’s first plane arrives to take on Qantas and Virgin
+## Story 45: Vaughany gets behind the VERY expensive tools!
+
+- Story id: `s_6e4db2b348eb`
+- Outlets: 2; owner groups: 1 of 5 (News Corp)
+- First to publish: The Mercury, level with the second outlet
+- Shared facts: Outlets share few details on this story.
+- Merge reason(s):
+  - `merge: outlets=mercury+the-australian words=behind,expensive,gets,tools,vaughany anchor=headline,name:Vaughany time=0.0h` — "Vaughany gets behind the VERY expensive tools!" / "Vaughany gets behind the VERY expensive tools!"
+- Outlets and their own headlines:
+  - **The Mercury** (Leans right, News Corp): [Vaughany gets behind the VERY expensive tools!](https://www.themercury.com.au/sport/cricket/vaughany-gets-behind-the-very-expensive-tools/video/7c19ea8b2e4bee36b8add1ef50a8b698)
+  - **The Australian** (Leans right, News Corp): [Vaughany gets behind the VERY expensive tools!](https://www.theaustralian.com.au/sport/cricket/vaughany-gets-behind-the-very-expensive-tools/video/7c19ea8b2e4bee36b8add1ef50a8b698)
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 46: VietJet Australia’s first plane arrives to take on Qantas and Virgin
 
 - Story id: `s_d12a5446bc49`
 - Outlets: 2; owner groups: 2 of 5 (Nine, Seven West Media)
@@ -933,22 +948,6 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
     - Named after a native flower, the aircraft landed in Brisbane on Christmas Eve as the Vietnamese budget carrier prepares to launch domestic services.
   - **The West Australian** (Leans right, Seven West Media): [Vietjet Australia to chase Qantas and Virgin’s corporate customers with plans for at least 10 jets](https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675)
     - Australia’s newest aviation challenger has taken delivery of its first jet and wants another nine within a year. But its boss has little appetite for a fare war.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 46: West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls
-
-- Story id: `s_4fba10f391bf`
-- Outlets: 2; owner groups: 1 of 5 (News Corp)
-- First to publish: The Advertiser, 31 min ahead of the second outlet
-- Shared facts: 90, 10, West, Gate, Bridge
-- Merge reason(s):
-  - `merge: outlets=advertiser+herald-sun words=bridge,closures,delays,dodge,drivers,face,forced,gate,holiday,kick,pay,road,run,tolls,trigger,west,works anchor=headline,name:Bridge,name:Gate,name:West,number:10,number:11,number:90 time=0.52h` — "West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls" / "West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls"
-- Outlets and their own headlines:
-  - **The Advertiser** (Leans right, News Corp): [West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls](https://www.adelaidenow.com.au/news/victoria/west-gate-bridge-closures-trigger-90minute-delays-as-holiday-drivers-face-11-tolls/news-story/36e06fc6c087fa907316bda317e371b0)
-    - Drivers face 90 minute delays or be forced to pay more than $10 to dodge closures on the West Gate Bridge as road works kick off on Boxing Day and run into the New Year.
-  - **Herald Sun** (Leans right, News Corp): [West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls](https://www.heraldsun.com.au/news/victoria/west-gate-bridge-closures-trigger-90minute-delays-as-holiday-drivers-face-11-tolls/news-story/36e06fc6c087fa907316bda317e371b0)
-    - Drivers face 90 minute delays or be forced to pay more than $10 to dodge closures on the West Gate Bridge as road works kick off on Boxing Day and run into the New Year.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
@@ -984,7 +983,23 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 
-## Story 49: ‘A whole new meaning to the word brother’: Family mourn Tasmanians who died at sea
+## Story 49: You can shove your batteries and toilet paper. There is only one thing I’m stockpiling
+
+- Story id: `s_3ac0c9344136`
+- Outlets: 2; owner groups: 1 of 5 (Nine)
+- First to publish: The Sydney Morning Herald, level with the second outlet
+- Shared facts: Outlets share few details on this story.
+- Merge reason(s):
+  - `merge: outlets=smh+the-age words=batteries,evidence,full,garage,paper,scared,shove,stockpiling,thing,toilet,want,world anchor=headline,name:I’m time=0.0h` — "You can shove your batteries and toilet paper. There is only one thing I’m stockpiling" / "You can shove your batteries and toilet paper. There is only one thing I’m stockpiling"
+- Outlets and their own headlines:
+  - **The Sydney Morning Herald** (Leans left, Nine): [You can shove your batteries and toilet paper. There is only one thing I’m stockpiling](https://www.smh.com.au/lifestyle/life-and-relationships/you-can-shove-your-batteries-and-toilet-paper-there-is-only-one-thing-i-m-stockpiling-20261225-p61op7.html)
+    - I just don’t want to be scared of the world or own a garage full of evidence that I am.
+  - **The Age** (Leans left, Nine): [You can shove your batteries and toilet paper. There is only one thing I’m stockpiling](https://www.theage.com.au/lifestyle/life-and-relationships/you-can-shove-your-batteries-and-toilet-paper-there-is-only-one-thing-i-m-stockpiling-20261225-p61op7.html)
+    - I just don’t want to be scared of the world or own a garage full of evidence that I am.
+- Verdict: [ ] right / [ ] wrong
+- Notes: 
+
+## Story 50: ‘A whole new meaning to the word brother’: Family mourn Tasmanians who died at sea
 
 - Story id: `s_44d0af740349`
 - Outlets: 2; owner groups: 1 of 5 (Nine)
@@ -997,22 +1012,6 @@ How to use this list: read each story's outlets, headlines, shared facts and mer
     - Adrian and Andrew Slater are being remembered for how they lived, not died, after they were found on Christmas Day off the north-east Tasmanian coast.
   - **The Age** (Leans left, Nine): [‘A whole new meaning to the word brother’: Family mourn Tasmanians who died at sea](https://www.theage.com.au/national/a-whole-new-meaning-to-the-word-brother-family-mourn-tasmanians-who-died-at-sea-20261227-p61our.html)
     - Adrian and Andrew Slater are being remembered for how they lived, not died, after they were found on Christmas Day off the north-east Tasmanian coast.
-- Verdict: [ ] right / [ ] wrong
-- Notes: 
-
-## Story 50: ‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress
-
-- Story id: `s_302a65273de7`
-- Outlets: 2; owner groups: 1 of 5 (Nine)
-- First to publish: The Sydney Morning Herald, level with the second outlet
-- Shared facts: Virginia, Ollett
-- Merge reason(s):
-  - `merge: outlets=smh+the-age words=bloody,chaos,choosing,dresses,elf,loves,lunch,many,marvellous,much,often,ollett,opting,pressure,season,silly,stress,take,virginia anchor=headline time=0.0h` — "‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress" / "‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress"
-- Outlets and their own headlines:
-  - **The Sydney Morning Herald** (Leans left, Nine): [‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress](https://www.smh.com.au/national/queensland/it-s-bloody-marvellous-the-families-opting-out-of-christmas-chaos-and-stress-20261225-p61glj.html)
-    - Virginia Ollett loves Christmas so much, she often dresses as an elf for lunch. But she, and many others, are choosing to take the pressure and chaos out of the silly season.
-  - **The Age** (Leans left, Nine): [‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress](https://www.theage.com.au/national/queensland/it-s-bloody-marvellous-the-families-opting-out-of-christmas-chaos-and-stress-20261225-p61glj.html)
-    - Virginia Ollett loves Christmas so much, she often dresses as an elf for lunch. But she, and many others, are choosing to take the pressure and chaos out of the silly season.
 - Verdict: [ ] right / [ ] wrong
 - Notes: 
 

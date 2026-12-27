@@ -14,7 +14,7 @@ import random
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -564,6 +564,112 @@ check(
 
 
 # ---------------------------------------------------------------------------
+# 4d. Review round 4 adversarial shapes for the new rule (all must stay split)
+# ---------------------------------------------------------------------------
+round4_shape_specs = {
+    "same suburb, unrelated crimes on the same day (burglary vs car theft)": (
+        "Police investigate burglary at Marrowgate home",
+        "Police are investigating a burglary at a home in Marrowgate.",
+        "Police investigate car theft at Marrowgate home",
+        "Police are investigating a car theft at a home in Marrowgate.",
+        "News",
+    ),
+    "same venue, two events (concert vs protest at the same stadium)": (
+        "Rock concert draws huge crowd at Kestrel Stadium",
+        "A rock concert drew a huge crowd at Kestrel Stadium.",
+        "Protest draws huge crowd at Kestrel Stadium",
+        "A protest drew a huge crowd at Kestrel Stadium.",
+        "News",
+    ),
+    "same politician, policy announcement vs personal legal matter": (
+        "Premier Alex Hartley announces new housing policy",
+        "Premier Alex Hartley has announced a new housing policy.",
+        "Premier Alex Hartley faces court over legal matter",
+        "Premier Alex Hartley is facing court over a legal matter.",
+        "News",
+    ),
+    "same company name, profit result vs court case": (
+        "Kangaroo Bank posts record profit as margins rise",
+        "Kangaroo Bank has posted a record profit as margins rise.",
+        "Kangaroo Bank faces court over record fee breaches",
+        "Kangaroo Bank is facing court over record fee breaches.",
+        "Business",
+    ),
+    "same beach or park, rescue vs drowning": (
+        "Rescue under way as swimmer pulled from water at Willowmere Beach",
+        "A rescue is under way after a swimmer was pulled from the water at Willowmere Beach.",
+        "Drowning toll rises after swimmer dies at Willowmere Beach",
+        "The drowning toll has risen after a swimmer died at Willowmere Beach.",
+        "News",
+    ),
+    "one place name plus News plus two generic words": (
+        "Marrowton news live update police investigate",
+        "Marrowton news live update as police investigate.",
+        "Marrowton news live update police respond",
+        "Marrowton news live update as police respond.",
+        "News",
+    ),
+}
+round4_shape_pairs: dict[str, tuple[dict, dict]] = {}
+for shape_index, (shape_name, (title_a, summary_a, title_b, summary_b, shape_section)) in enumerate(round4_shape_specs.items()):
+    pair_a = article("a", title_a, summary_a, "2026-12-20T01:00:00Z", f"round4-{shape_index}-a", section=shape_section)
+    pair_b = article("b", title_b, summary_b, "2026-12-20T02:00:00Z", f"round4-{shape_index}-b", section=shape_section)
+    round4_shape_pairs[shape_name] = (pair_a, pair_b)
+    shape_stories, shape_trace = run_group([pair_a, pair_b], "2026-12-21T00:00:00Z")
+    check(
+        f"round 4 adversarial shape stays split: {shape_name}",
+        len(shape_stories) == 2
+        and all(story["outletCount"] == 1 for story in shape_stories)
+        and not any(record.get("story_merge") for record in shape_trace),
+        str([(story["outletCount"], story["headline"]) for story in shape_stories]),
+    )
+
+review_casting_stories, _ = run_group(
+    [
+        article("a", "First impressions of the new Harry Potter show", "", "2026-12-20T01:00:00Z", "hp-review", section="Culture"),
+        article("b", "JK Rowling backs Harry Potter show's Snape casting", "Best-selling author slams social media criticism of the casting of British actor Paapa Essiedu as Professor Severus Snape in the new Harry Potter TV show.", "2026-12-20T02:00:00Z", "hp-casting", section="Culture"),
+    ],
+    "2026-12-21T00:00:00Z",
+)
+check(
+    "round 4 review vs casting subtypes stay split on the same show",
+    len(review_casting_stories) == 2
+    and all(story["outletCount"] == 1 for story in review_casting_stories),
+    str([(story["outletCount"], story["headline"]) for story in review_casting_stories]),
+)
+
+overlap_review_stories, _ = run_group(
+    [
+        article("a", "First impressions of the new Harry Potter show", "", "2026-12-20T01:00:00Z", "hp-overlap-a1", section="Culture"),
+        article("b", "Loved the first Harry Potter film? The new show does it better", "The story of the boy wizard has been given new life in this laugh-out-loud and moving adaptation.", "2026-12-20T02:00:00Z", "hp-overlap-b1", section="Culture"),
+        article("a", "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?", "Normally, an author's seal approval is gold for a film or TV adaptation. With the controversial Rowling, it's not so simple.", "2026-12-20T03:00:00Z", "hp-overlap-a2", section="Culture"),
+        article("b", "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?", "Normally, an author's seal approval is gold for a film or TV adaptation. With the controversial Rowling, it's not so simple.", "2026-12-20T04:00:00Z", "hp-overlap-b2", section="Culture"),
+    ],
+    "2026-12-21T00:00:00Z",
+)
+check(
+    "name-based story join adds no new outlet and stays split",
+    len(overlap_review_stories) == 2
+    and all(story["outletCount"] == 2 for story in overlap_review_stories),
+    str([(story["outletCount"], story["headline"]) for story in overlap_review_stories]),
+)
+
+same_outlet_stories, _ = run_group(
+    [
+        article("a", "Everybody appearing at Launceston Magistrates Court, Friday, December 25", "Court list for Launceston Magistrates Court.", "2026-12-20T01:00:00Z", "court-list-a", section="News"),
+        article("a", "Everybody appearing at Burnie Magistrates Court, Friday, December 25", "Court list for Burnie Magistrates Court.", "2026-12-20T02:00:00Z", "court-list-b", section="News"),
+    ],
+    "2026-12-21T00:00:00Z",
+)
+check(
+    "story join never merges two single-outlet stories from the same outlet",
+    len(same_outlet_stories) == 2
+    and all(story["outletCount"] == 1 and len(story["articleLinks"]) == 1 for story in same_outlet_stories),
+    str([(story["outletCount"], story["headline"]) for story in same_outlet_stories]),
+)
+
+
+# ---------------------------------------------------------------------------
 # 5. Two stories that share only common or generic words
 # ---------------------------------------------------------------------------
 common_a = article(
@@ -953,6 +1059,61 @@ check(
     partition(saved_data_stories) == partition(saved_regrouped)
     and not saved_split_violations,
     f"saved={len(saved_data_stories)} regrouped={len(saved_regrouped)} violations={saved_split_violations[:3]}",
+)
+
+saved_now_dt = datetime.fromisoformat(saved_now.replace("Z", "+00:00"))
+round4_saved_articles: list[dict] = []
+round4_saved_links: dict[str, tuple[str, str]] = {}
+saved_shape_outlets = [
+    ("guardian-au", "Guardian Australia"),
+    ("smh", "The Sydney Morning Herald"),
+]
+for shape_index, (shape_name, (title_a, summary_a, title_b, summary_b, shape_section)) in enumerate(round4_shape_specs.items()):
+    pair_links: list[str] = []
+    for side, (title, summary, hour_offset) in enumerate(((title_a, summary_a, 3), (title_b, summary_b, 2))):
+        outlet_id, outlet_name = saved_shape_outlets[side]
+        published = (saved_now_dt - timedelta(hours=hour_offset)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        link = f"https://example.com/round4-saved/{shape_index}-{side}"
+        round4_saved_articles.append({
+            "outlet": outlet_id,
+            "outletName": outlet_name,
+            "title": title,
+            "link": link,
+            "published": published,
+            "section": shape_section,
+            "summary": summary,
+        })
+        pair_links.append(link)
+    round4_saved_links[shape_name] = (pair_links[0], pair_links[1])
+combined_round4_stories = c.group_articles(
+    saved_data_articles + round4_saved_articles,
+    now=saved_now,
+    log_fn=None,
+)
+combined_round4_map = link_to_story(combined_round4_stories)
+combined_round4_by_link = {link: story for story in combined_round4_stories for link in story.get("articleLinks") or []}
+round4_saved_failures: list[dict] = []
+for shape_name, (link_a, link_b) in round4_saved_links.items():
+    story_a = combined_round4_by_link.get(link_a, {})
+    story_b = combined_round4_by_link.get(link_b, {})
+    if not (
+        combined_round4_map.get(link_a)
+        and combined_round4_map.get(link_b)
+        and combined_round4_map[link_a] != combined_round4_map[link_b]
+        and story_a.get("outletCount") == 1
+        and story_b.get("outletCount") == 1
+        and story_a.get("articleLinks") == [link_a]
+        and story_b.get("articleLinks") == [link_b]
+    ):
+        round4_saved_failures.append({
+            "shape": shape_name,
+            "a": [(story_a.get("outletCount"), story_a.get("headline"))],
+            "b": [(story_b.get("outletCount"), story_b.get("headline"))],
+        })
+check(
+    "round 4 adversarial shapes stay single-outlet when added to the saved data",
+    not round4_saved_failures,
+    str(round4_saved_failures[:3]),
 )
 
 

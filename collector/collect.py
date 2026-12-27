@@ -395,10 +395,25 @@ EVENT_CATEGORY_WORDS = {
     "fire": frozenset("fire fires blaze blazes bushfire bushfires flame flames burning burnt smoke".split()),
     "court": frozenset("""court courts charged charge charges arrested arrest jailed jail sentenced sentence
         guilty pleads pleaded plea convicted conviction trial hearing remanded bail assault stabbing stabbed
-        murder robbery theft fraud shooting shot""".split()),
+        murder robbery theft fraud shooting shot legal lawsuit lawsuits sued sue litigation defamation""".split()),
     "weather": frozenset("""weather storm storms flood floods flooding rain rains wind winds heatwave cyclone
         temperature temperatures forecast cold coldest heat""".split()),
     "accident": frozenset("crash crashes collision collisions rollover".split()),
+}
+
+EVENT_SUBTYPE_WORDS = {
+    "burglary": frozenset("burglary burglaries burglar burglars break-in breakin break-in intrusion intruder intruders invasion home-invasion".split()),
+    "theft": frozenset("theft thefts stolen steal steals stealing stole robbery robberies robbed carjack carjacking car-theft".split()),
+    "concert": frozenset("concert concerts gig gigs festival festivals band bands performance performances".split()),
+    "protest": frozenset("protest protests protester protesters rally rallies march marches demonstration demonstrations picket activist activists".split()),
+    "policy": frozenset("policy policies announce announces announced announcement announcements plan plans reform reforms initiative initiatives".split()),
+    "profit": frozenset("profit profits earnings earning revenue revenues dividend dividends".split()),
+    "rescue": frozenset("rescue rescues rescued rescuer rescuers lifeguard lifeguards lifesaver lifesavers lifesaving".split()),
+    "drowning": frozenset("drowning drownings drown drowned drowns".split()),
+    "review": frozenset("review reviews reviewed recap recaps impression impressions adaptation adaptations remake remakes".split()),
+    "casting": frozenset("cast casts casting castings recast recasting actor actors".split()),
+    "housefire": frozenset("house houses housefire housefires".split()),
+    "grassfire": frozenset("grass grassfire grassfires bushfire bushfires bush scrub forest forests ember embers".split()),
 }
 
 COURT_STAGE_WORDS = {
@@ -418,6 +433,9 @@ surgery ruled training recruit recruits recruited loan sacked axed debut
 
 _EVENT_CATEGORY_FOLDED = {
     name: frozenset(_fold_word(word) for word in words) for name, words in EVENT_CATEGORY_WORDS.items()
+}
+_EVENT_SUBTYPE_FOLDED = {
+    name: frozenset(_fold_word(word) for word in words) for name, words in EVENT_SUBTYPE_WORDS.items()
 }
 _COURT_STAGE_FOLDED = {
     name: frozenset(_fold_word(word) for word in words) for name, words in COURT_STAGE_WORDS.items()
@@ -459,7 +477,10 @@ STORY_NAME_NOISE = frozenset({
     "south", "north", "east", "west", "guardian", "herald", "mercury", "courier",
     "advertiser", "telegraph", "canberra", "times", "financial", "review", "morning",
     "daily", "australian", "australia", "category", "far", "expert", "alarming", "urgent",
-    "don’t", "don't",
+    "don’t", "don't", "stadium", "stadiums", "park", "parks", "beach", "beaches", "oval",
+    "ground", "grounds", "bank", "company", "companies", "group", "groups", "ltd", "limited",
+    "corp", "corporation", "holdings", "resources", "mining", "energy", "airlines", "retail",
+    "council", "commission", "authority", "department", "association",
 })
 SHARED_FACTS_MIN = 2
 GROUP_WINDOW_HOURS = 48.0
@@ -824,10 +845,14 @@ def _split_reason(fa: dict, fb: dict) -> str:
             return f"numbers differ ({sorted(only_a)} vs {sorted(only_b)})"
     folds_a = fa.get("title_folds") or set()
     folds_b = fb.get("title_folds") or set()
-    cats_a = {name for name, words in _EVENT_CATEGORY_FOLDED.items() if folds_a & words}
-    cats_b = {name for name, words in _EVENT_CATEGORY_FOLDED.items() if folds_b & words}
+    subtype_a = {name for name, words in _EVENT_SUBTYPE_FOLDED.items() if folds_a & words}
+    subtype_b = {name for name, words in _EVENT_SUBTYPE_FOLDED.items() if folds_b & words}
+    cats_a = {name for name, words in _EVENT_CATEGORY_FOLDED.items() if folds_a & words} | subtype_a
+    cats_b = {name for name, words in _EVENT_CATEGORY_FOLDED.items() if folds_b & words} | subtype_b
     if cats_a and cats_b and cats_a.isdisjoint(cats_b):
         return f"event types differ ({sorted(cats_a)} vs {sorted(cats_b)})"
+    if subtype_a and subtype_b and subtype_a.isdisjoint(subtype_b):
+        return f"event types differ ({sorted(subtype_a)} vs {sorted(subtype_b)})"
     stages_a = {name for name, words in _COURT_STAGE_FOLDED.items() if folds_a & words}
     stages_b = {name for name, words in _COURT_STAGE_FOLDED.items() if folds_b & words}
     if stages_a and stages_b and stages_a.isdisjoint(stages_b):
@@ -1213,6 +1238,8 @@ def _story_merge_pass(
             if evidence is None:
                 continue
             if ca["outlets"] == cb["outlets"]:
+                continue
+            if evidence["strength"] >= 2 and (ca["outlets"] <= cb["outlets"] or cb["outlets"] <= ca["outlets"]):
                 continue
             combined_outlets = ca["outlets"] | cb["outlets"]
             if len(combined_outlets) > MAX_STORY_OUTLETS:

@@ -1,150 +1,296 @@
-# Stage 2 merge list: all 146 grouped stories
+# Stage 2 grouped stories
 
-From saved data `docs/data/index.json` (updated `2026-12-27T07:29:51Z`): 1214 articles, 983 stories, 146 grouped stories. One line per grouped story: its outlets first, then each outlet's own headline, shortened.
+146 grouped stories from saved data `docs/data/index.json` updated `2026-12-27T07:29:51Z`.
 
-1. The Mercury; The Advertiser; The Courier-Mail; The Daily Telegraph; Herald Sun; The Australian — The Mercury: "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems…" | The Advertiser: "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems…" | The Courier-Mail: "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems…" | The Daily Telegraph: "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems…" | Herald Sun: "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems…" | The Australian: "Macron calls on Iran to stop ‘hostile actions’ against France"
-2. The Australian; The Daily Telegraph; Herald Sun; The West Australian; The Sydney Morning Herald; The Age — The Australian: "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach" | The Daily Telegraph: "Sydney shivers through coldest Christmas in 14 years as storms spark flash floo…" | Herald Sun: "Sydney shivers through coldest Christmas in 14 years as storms spark flash floo…" | The West Australian: "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach" | The Sydney Morning Herald: "Flash flooding in Sydney as wild Christmas winds, waves lash coastline" | The Age: "Flash flooding in Sydney as wild Christmas winds, waves lash coastline"
-3. Herald Sun; The Mercury; The Courier-Mail; The Australian; The West Australian — Herald Sun: "Elderly woman fighting for life after pair pulled from house fire in Logan" | The Mercury: "Elderly woman fighting for life after pair pulled from house fire in Logan" | The Courier-Mail: "Elderly woman dies after man pulled from house fire in Logan" | The Australian: "Elderly woman dies after man pulled from house fire in Logan" | The West Australian: "Elderly woman dies after man pulled from house fire in Logan"
-4. The Daily Telegraph; The Mercury; The Advertiser; The Courier-Mail; Herald Sun — The Daily Telegraph: "Fraser-McGurk unleashes another six-hitting blitz in Renegades win" | The Mercury: "Fraser-McGurk unleashes another six-hitting blitz in Renegades win" | The Advertiser: "Fraser-McGurk unleashes another six-hitting blitz in Renegades win" | The Courier-Mail: "Fraser-McGurk unleashes another six-hitting blitz in Renegades win" | Herald Sun: "Fraser-McGurk unleashes another six-hitting blitz in Renegades win"
-5. The Advertiser; The Courier-Mail; The Daily Telegraph; Herald Sun; The Australian — The Advertiser: "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Austral…" | The Courier-Mail: "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Austral…" | The Daily Telegraph: "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Austral…" | Herald Sun: "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Austral…" | The Australian: "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Austral…"
-6. The Courier-Mail; The Advertiser; The Daily Telegraph; The Australian; The West Australian — The Courier-Mail: "Police arrest driver after man allegedly stabbed in chest with spear gun" | The Advertiser: "Police arrest driver after man allegedly stabbed in chest with spear gun" | The Daily Telegraph: "Man in custody after victim allegedly stabbed in chest with spear gun at Wallse…" | The Australian: "Police arrest driver after man allegedly stabbed in chest with spear gun" | The West Australian: "Police arrest driver after man allegedly stabbed in chest with spear gun"
-7. The Courier-Mail; The Advertiser; The Daily Telegraph; Herald Sun; The Australian — The Courier-Mail: "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodu…" | The Advertiser: "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodu…" | The Daily Telegraph: "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodu…" | Herald Sun: "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodu…" | The Australian: "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodu…"
-8. The Advertiser; The Courier-Mail; The Daily Telegraph; Herald Sun; The Mercury — The Advertiser: "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame f…" | The Courier-Mail: "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame f…" | The Daily Telegraph: "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame f…" | Herald Sun: "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame f…" | The Mercury: "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame f…"
-9. The Advertiser; The Daily Telegraph; The West Australian; The Sydney Morning Herald; The Age — The Advertiser: "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with…" | The Daily Telegraph: "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with…" | The West Australian: "Mary Fowler, Nathan Cleary engagement: Aussie sporting power couple announce ha…" | The Sydney Morning Herald: "‘This is my fiance’: Kisses in the snow, diamond sparkles as sports royalty cel…" | The Age: "‘This is my fiance’: Kisses in the snow, diamond sparkles as sports royalty cel…"
-10. The Courier-Mail; Herald Sun; The Mercury; The Australian; The West Australian — The Courier-Mail: "‘Lost one of our own’: Police officer dies chasing man from station" | Herald Sun: "‘Lost one of our own’: Police officer dies chasing man from station" | The Mercury: "‘Lost one of our own’: Police officer dies chasing man from station" | The Australian: "‘Lost one of our own’: Police officer dies chasing man from station" | The West Australian: "‘Lost one of our own’: Police officer dies chasing man from station"
-11. The Advertiser; The Courier-Mail; The Daily Telegraph; The Mercury — The Advertiser: "Alleged Xmas intruder rescued after chase" | The Courier-Mail: "Alleged Xmas intruder rescued after chase" | The Daily Telegraph: "Alleged Xmas intruder rescued after chase" | The Mercury: "Alleged Xmas intruder rescued after chase"
-12. The Courier-Mail; The Daily Telegraph; Herald Sun; The Mercury — The Courier-Mail: "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes l…" | The Daily Telegraph: "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes l…" | Herald Sun: "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes l…" | The Mercury: "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes l…"
-13. The Courier-Mail; The Advertiser; Herald Sun; The Mercury — The Courier-Mail: "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are wor…" | The Advertiser: "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are wor…" | Herald Sun: "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are wor…" | The Mercury: "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are wor…"
-14. The Advertiser; The Daily Telegraph; The Mercury; Herald Sun — The Advertiser: "Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery" | The Daily Telegraph: "Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery" | The Mercury: "Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery" | Herald Sun: "Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery"
-15. The Sydney Morning Herald; The Age; The Courier-Mail; The West Australian — The Sydney Morning Herald: "Loved the first Harry Potter film? The new show does it better" | The Age: "Loved the first Harry Potter film? The new show does it better" | The Courier-Mail: "First impressions of the new Harry Potter show" | The West Australian: "JK Rowling backs Harry Potter show's Snape casting"
-16. The Courier-Mail; The Advertiser; Herald Sun; The Australian — The Courier-Mail: "Organised retail gangs shift tactics to target toys and meat in Christmas surge" | The Advertiser: "Organised retail gangs shift tactics to target toys and meat in Christmas surge" | Herald Sun: "Organised retail gangs shift tactics to target toys and meat in Christmas surge" | The Australian: "Organised retail gangs shift tactics to target toys and meat in Christmas surge"
-17. The Advertiser; The Daily Telegraph; The Mercury; Herald Sun — The Advertiser: "Queen Camilla misses royal family Christmas church service after falling ill wi…" | The Daily Telegraph: "Queen Camilla misses royal family Christmas church service after falling ill wi…" | The Mercury: "Queen Camilla misses royal family Christmas church service after falling ill wi…" | Herald Sun: "Queen Camilla misses royal family Christmas church service after falling ill wi…"
-18. The Courier-Mail; The Advertiser; The Daily Telegraph; Herald Sun — The Courier-Mail: "Syd-Hob turns brutal as boats retire" | The Advertiser: "Syd-Hob turns brutal as boats retire" | The Daily Telegraph: "Syd-Hob turns brutal as boats retire" | Herald Sun: "Syd-Hob turns brutal as boats retire"
-19. The Advertiser; The Courier-Mail; The Daily Telegraph; Herald Sun — The Advertiser: "These Australians face Christmas locked up in some of the world’s toughest pris…" | The Courier-Mail: "These Australians face Christmas locked up in some of the world’s toughest pris…" | The Daily Telegraph: "These Australians face Christmas locked up in some of the world’s toughest pris…" | Herald Sun: "These Australians face Christmas locked up in some of the world’s toughest pris…"
-20. The Daily Telegraph; The Advertiser; The Courier-Mail; Herald Sun — The Daily Telegraph: "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls" | The Advertiser: "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls" | The Courier-Mail: "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls" | Herald Sun: "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls"
-21. The Courier-Mail; Herald Sun; The Mercury; The Advertiser — The Courier-Mail: "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day" | Herald Sun: "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day" | The Mercury: "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day" | The Advertiser: "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day"
-22. Herald Sun; The Australian; The West Australian — Herald Sun: "Accused Christmas Eve intruder rescued in Diggers Rest" | The Australian: "Accused Christmas Eve intruder rescued in Diggers Rest" | The West Australian: "Accused Christmas Eve intruder rescued in Diggers Rest"
-23. The Courier-Mail; The Daily Telegraph; The Mercury — The Courier-Mail: "Bankrupt hospitality tycoon Jon Adgemis spotted shopping at Bondi Dior amid $1.…" | The Daily Telegraph: "Bankrupt hospitality tycoon Jon Adgemis spotted shopping at Bondi Dior amid $1.…" | The Mercury: "Bankrupt hospitality tycoon Jon Adgemis spotted shopping at Bondi Dior amid $1.…"
-24. The Mercury; The Courier-Mail; Herald Sun — The Mercury: "Bodies of three children found as search continues for missing brothers off Bic…" | The Courier-Mail: "Bodies of three children found as search continues for missing brothers off Bic…" | Herald Sun: "Bodies of three children found as search continues for missing brothers off Bic…"
-25. The Advertiser; The Daily Telegraph; Herald Sun — The Advertiser: "Bridge closes until January 18 as council begins 24-hour maintenance blitz" | The Daily Telegraph: "Bridge closes until January 18 as council begins 24-hour maintenance blitz" | Herald Sun: "Bridge closes until January 18 as council begins 24-hour maintenance blitz"
-26. The West Australian; The Sydney Morning Herald; The Age — The West Australian: "Composed Cotton leads revived 36ers past Wildcats" | The Sydney Morning Herald: "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash" | The Age: "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash"
-27. The Advertiser; The Daily Telegraph; Herald Sun — The Advertiser: "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over…" | The Daily Telegraph: "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over…" | Herald Sun: "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over…"
-28. The Advertiser; Herald Sun; The Australian — The Advertiser: "Damaging winds and flood alerts hit NSW coast during wild Christmas storm" | Herald Sun: "Damaging winds and flood alerts hit NSW coast during wild Christmas storm" | The Australian: "Damaging winds and flood alerts hit NSW coast during wild Christmas storm"
-29. The Courier-Mail; Herald Sun; The Mercury — The Courier-Mail: "Drysdale MP Clinton Howe ends six-year beard streak to raise thousands for Food…" | Herald Sun: "Drysdale MP Clinton Howe ends six-year beard streak to raise thousands for Food…" | The Mercury: "Drysdale MP Clinton Howe ends six-year beard streak to raise thousands for Food…"
-30. Herald Sun; The Australian; The West Australian — Herald Sun: "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of Hi…" | The Australian: "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of Hi…" | The West Australian: "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of Hi…"
-31. The Daily Telegraph; The Sydney Morning Herald; The Age — The Daily Telegraph: "Former Liberal candidate Scott Yung charged over unlawful NSW election donations" | The Sydney Morning Herald: "Former NSW Liberal candidate Scott Yung charged over unlawful election donations" | The Age: "Former NSW Liberal candidate Scott Yung charged over unlawful election donations"
-32. The Advertiser; The Mercury; The Daily Telegraph — The Advertiser: "From boardroom to Bass Strait: Phil Waugh’s tumultuous end to 2026" | The Mercury: "From boardroom to Bass Strait: Phil Waugh’s tumultuous end to 2026" | The Daily Telegraph: "From boardroom to Bass Strait: Phil Waugh’s tumultuous end to 2026"
-33. The Courier-Mail; Herald Sun; The Mercury — The Courier-Mail: "Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by…" | Herald Sun: "Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by…" | The Mercury: "Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by…"
-34. The Advertiser; The Sydney Morning Herald; The Age — The Advertiser: "OUT COLD! Jake Paul v Cedric Doumbe: Highlights" | The Sydney Morning Herald: "Jake Paul knocked out cold in boxing bout" | The Age: "Jake Paul knocked out cold in boxing bout"
-35. The Courier-Mail; Herald Sun; The Mercury — The Courier-Mail: "Magnetic Island pair revive historic Santa tradition after record festive cruis…" | Herald Sun: "Magnetic Island pair revive historic Santa tradition after record festive cruis…" | The Mercury: "Magnetic Island pair revive historic Santa tradition after record festive cruis…"
-36. The West Australian; The Sydney Morning Herald; The Age — The West Australian: "Man, 37, charged over Christmas Eve house fire which left property with $500,00…" | The Sydney Morning Herald: "Man charged over $500,000 Christmas Eve house fire in Perth’s south" | The Age: "Man charged over $500,000 Christmas Eve house fire in Perth’s south"
-37. The Daily Telegraph; Herald Sun; The Advertiser — The Daily Telegraph: "Nacim Dilmi out to secure black type win with Probability Theory at Gosford" | Herald Sun: "Nacim Dilmi out to secure black type win with Probability Theory at Gosford" | The Advertiser: "Dilmi hoping Probability of Gosford stakes success is high"
-38. The Advertiser; The Daily Telegraph; The Australian — The Advertiser: "Penrith Panthers champion Nathan Cleary proposes to Matildas star Mary Fowler" | The Daily Telegraph: "Penrith Panthers champion Nathan Cleary proposes to Matildas star Mary Fowler" | The Australian: "Penrith Panthers champion Nathan Cleary proposes to Matildas star Mary Fowler"
-39. The Courier-Mail; Herald Sun; The Mercury — The Courier-Mail: "Police seize cocaine, cannabis and cash in major Townsville drug syndicate bust" | Herald Sun: "Police seize cocaine, cannabis and cash in major Townsville drug syndicate bust" | The Mercury: "Police seize cocaine, cannabis and cash in major Townsville drug syndicate bust"
-40. The Mercury; The Australian; The West Australian — The Mercury: "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire" | The Australian: "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire" | The West Australian: "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire"
-41. The Advertiser; The Daily Telegraph; Herald Sun — The Advertiser: "Sydney to Hobart forecast favours small double-handed yachts for potential over…" | The Daily Telegraph: "Sydney to Hobart forecast favours small double-handed yachts for potential over…" | Herald Sun: "Sydney to Hobart forecast favours small double-handed yachts for potential over…"
-42. The West Australian; The Sydney Morning Herald; The Age — The West Australian: "Ukraine's Christmas Eve ballet at theatre hit by drone" | The Sydney Morning Herald: "The theatre was bombed, but Ukraine’s Christmas show will go on" | The Age: "The theatre was bombed, but Ukraine’s Christmas show will go on"
-43. The Courier-Mail; Herald Sun; The Mercury — The Courier-Mail: "Two teenagers charged over violent attack on Westfield Coomera security guard" | Herald Sun: "Two teenagers charged over violent attack on Westfield Coomera security guard" | The Mercury: "Two teenagers charged over violent attack on Westfield Coomera security guard"
-44. The Advertiser; The Courier-Mail; The Daily Telegraph — The Advertiser: "US military repositions 19 tanker planes to Florida amid rising Cuba invasion f…" | The Courier-Mail: "US military repositions 19 tanker planes to Florida amid rising Cuba invasion f…" | The Daily Telegraph: "US military repositions 19 tanker planes to Florida amid rising Cuba invasion f…"
-45. The Advertiser; The Daily Telegraph; Herald Sun — The Advertiser: "‘Alarming’: Urgent calls for tougher regulation on smart glasses" | The Daily Telegraph: "‘Alarming’: Urgent calls for tougher regulation on smart glasses" | Herald Sun: "‘Alarming’: Urgent calls for tougher regulation on smart glasses"
-46. The Courier-Mail; The Daily Telegraph; The Mercury — The Courier-Mail: "‘Stop being bystanders’: Prominent Australians urge unified fight against anti-…" | The Daily Telegraph: "‘Stop being bystanders’: Prominent Australians urge unified fight against anti-…" | The Mercury: "‘Stop being bystanders’: Prominent Australians urge unified fight against antis…"
-47. The West Australian; Guardian Australia — The West Australian: "'Anyone's game' ahead of tricky Sydney to Hobart finish" | Guardian Australia: "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tri…"
-48. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "'Nasty collision' for Sydney Sixers fielder" | The Age: "'Nasty collision' for Sydney Sixers fielder"
-49. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "700-year-old masterpieces almost sold for $300 expected to fetch millions" | The Age: "700-year-old masterpieces almost sold for $300 expected to fetch millions"
-50. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "All is bright: How the world lights up for Christmas" | The Age: "All is bright: How the world lights up for Christmas"
-51. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Among the ashes, Craig still hopes his best mate will come home" | The Age: "Among the ashes, Craig still hopes his best mate will come home"
-52. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Are we ready for a world without work?" | The Age: "Are we ready for a world without work?"
-53. The Courier-Mail; The Daily Telegraph — The Courier-Mail: "Aussie sporting icon shares big news" | The Daily Telegraph: "Aussie sporting icon shares big news"
-54. Herald Sun; The Mercury — Herald Sun: "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel…" | The Mercury: "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel…"
-55. The Mercury; The Australian — The Mercury: "Aussies finally get first breakthrough on Day Two" | The Australian: "Aussies finally get first breakthrough on Day Two"
-56. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Aussies make possible DRS blunder" | The Age: "Aussies make possible DRS blunder"
-57. Herald Sun; The Australian — Herald Sun: "Australia faces spin crisis ahead of India tour after another batting collapse" | The Australian: "Australia faces spin crisis ahead of India tour after another batting collapse"
-58. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Australia makes four changes for Boxing Day" | The Age: "Australia makes four changes for Boxing Day"
-59. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s…" | The Age: "Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s…"
-60. The Courier-Mail; The Daily Telegraph — The Courier-Mail: "Bedggood timing Darn Spicy’s Magic Millions prep to the minute" | The Daily Telegraph: "Bedggood timing Darn Spicy’s Magic Millions prep to the minute"
-61. The Advertiser; The Daily Telegraph — The Advertiser: "Bodies of three children found as search continues for missing brothers off Bic…" | The Daily Telegraph: "Bodies of three children found as search continues for missing brothers off Bic…"
-62. The Australian; The Courier-Mail — The Australian: "Bodies of three children located by Tasmanian authorities after boat carrying f…" | The Courier-Mail: "Bodies of three children located by Tasmanian authorities after boat carrying f…"
-63. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Bodies of two men missing in Tasmania boat accident found as death toll rises t…" | The Age: "Bodies of two men missing in Tasmania boat accident found as death toll rises t…"
-64. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Can Albanese recover from this slump? History and the polls have an answer" | The Age: "Can Albanese recover from this slump? History and the polls have an answer"
-65. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Catherine knows what a smile and hot meal can mean on Christmas Day. Now she’s…" | The Age: "Catherine knows what a smile and hot meal can mean on Christmas Day. Now she’s…"
-66. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Christmas Day king tide inundates Brisbane bayside and coastal streets" | The Age: "Christmas Day king tide inundates Brisbane bayside and coastal streets"
-67. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Christmas means a new chew toy and a visit from Santa Paws for homeless dogs an…" | The Age: "Christmas means a new chew toy and a visit from Santa Paws for homeless dogs an…"
-68. The West Australian; Guardian Australia — The West Australian: "Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return" | Guardian Australia: "Australia make four changes for Boxing Day Test, with Pat Cummins back as capta…"
-69. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Customer card details exposed in cyberattack on popular fashion label" | The Age: "Customer card details exposed in cyberattack on popular fashion label"
-70. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Deputy mayor elected to Redland council’s big chair" | The Age: "Deputy mayor elected to Redland council’s big chair"
-71. The Courier-Mail; The Daily Telegraph — The Courier-Mail: "Disbelief over totally insane blunder as Aussie triggers meltdown" | The Daily Telegraph: "Disbelief over totally insane blunder as Aussie triggers meltdown"
-72. The Daily Telegraph; Herald Sun — The Daily Telegraph: "Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks…" | Herald Sun: "Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks…"
-73. The Mercury; The Courier-Mail — The Mercury: "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie" | The Courier-Mail: "‘Dunesday’ smashes ‘Barbenheimer’ record"
-74. Guardian Australia; The West Australian — Guardian Australia: "Dutch court bans sale of Meta smart glasses over personal privacy concerns" | The West Australian: "Dutch court orders Meta to halt sales of smart glasses"
-75. Australian Financial Review; Guardian Australia — Australian Financial Review: "Eisenkot stands ground as Israel protests turn violent again" | Guardian Australia: "Large protest against new government in Israel erupts into ‘severe violence’"
-76. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Explorer Sir Ranulph Fiennes given ‘best Christmas present’ in reunion with lov…" | The Age: "Explorer Sir Ranulph Fiennes given ‘best Christmas present’ in reunion with lov…"
-77. The Advertiser; Herald Sun — The Advertiser: "Families warned against wearing Crocs to MCG following SCG lockout drama" | Herald Sun: "Families warned against wearing Crocs to MCG following SCG lockout drama"
-78. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Family pleads for help to bring son home after Gunnamatta Beach tragedy" | The Age: "Family pleads for help to bring son home after Gunnamatta Beach tragedy"
-79. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Father dies after being hit by rubbish truck on Christmas Eve" | The Age: "Father dies after being hit by rubbish truck on Christmas Eve"
-80. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Four changes as Australia try to prevent 40-year first" | The Age: "Four changes as Australia try to prevent 40-year first"
-81. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Fragile ceasefire between Russia and Ukraine appears to hold" | The Age: "Fragile ceasefire between Russia and Ukraine appears to hold"
-82. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "France is about to be taught a very painful lesson" | The Age: "France is about to be taught a very painful lesson"
-83. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "From overwhelming joy to mental health episodes, this is Christmas in a busy ho…" | The Age: "From overwhelming joy to mental health episodes, this is Christmas in a busy ho…"
-84. The West Australian; Guardian Australia — The West Australian: "Harry Potter and the Philosopher’s Stone HBO TV series remake captures the magi…" | Guardian Australia: "Harry Potter and the Philosopher’s Stone review – the most magical TV imaginable"
-85. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Healthscope landlords win from its breakup, but some hospitals still in limbo" | The Age: "Healthscope landlords win from its breakup, but some hospitals still in limbo"
-86. The Daily Telegraph; The Advertiser — The Daily Telegraph: "Hedged eyes back-to-back wins in Christmas Stakes at Sandown" | The Advertiser: "Hedged eyes back-to-back wins in Christmas Stakes at Sandown"
-87. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confi…" | The Age: "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confi…"
-88. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "I spent half my year in Europe, half in Australia. Choosing between the two is…" | The Age: "I spent half my year in Europe, half in Australia. Choosing between the two is…"
-89. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "I’m seeing a mood that goes deeper than politics. It’s on our roads, in our sho…" | The Age: "I’m seeing a mood that goes deeper than politics. It’s on our roads, in our sho…"
-90. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?" | The Age: "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?"
-91. The Mercury; The West Australian — The Mercury: "Jelena Dokic announces engagement to partner Yane Veselinov" | The West Australian: "Jelena Dokic announces engagement to partner Yane Veselinov"
-92. The Courier-Mail; The Australian — The Courier-Mail: "KPMG International approves financial lifeline to stem partner exodus at Austra…" | The Australian: "KPMG International approves financial lifeline to stem partner exodus at Austra…"
-93. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "MCG prepares for Boxing Day blockbuster" | The Age: "MCG prepares for Boxing Day blockbuster"
-94. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Man drowns off Phillip Island" | The Age: "Man drowns off Phillip Island"
-95. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026" | The Age: "Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026"
-96. The West Australian; Herald Sun — The West Australian: "Middle East energy giant returns with $615 million deal for piece of Browse gas…" | Herald Sun: "Woodside sells stake in Browse gas project to Abu Dhabi giant"
-97. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Murphy claims first wicket on home soil" | The Age: "Murphy claims first wicket on home soil"
-98. The Courier-Mail; Herald Sun — The Courier-Mail: "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crac…" | Herald Sun: "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crac…"
-99. The West Australian; The Australian — The West Australian: "NZ coalition talks fail to reach deal before Christmas" | The Australian: "NZ coalition talks stall over – guess who? Yes, Winston Peters"
-100. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "OpenAI reveals why bots went rogue and staged a virtual wedding" | The Age: "OpenAI reveals why bots went rogue and staged a virtual wedding"
-101. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Pharmacy prescribing, AI management: The new courses at Sydney’s universities i…" | The Age: "Pharmacy prescribing, AI management: The new courses at Sydney’s universities i…"
-102. The Advertiser; The Daily Telegraph — The Advertiser: "Police officers allegedly assaulted, tasered and hit by a stolen car in shockin…" | The Daily Telegraph: "Police officers allegedly assaulted, tasered and hit by a stolen car in shockin…"
-103. The Daily Telegraph; Herald Sun — The Daily Telegraph: "Police release CCTV of e-bike riders riding near Canley Hotel at the time Jason…" | Herald Sun: "Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buh…"
-104. The Australian; The West Australian — The Australian: "Pope Leo appeals for unity in ‘complicated’ world on Christmas Eve" | The West Australian: "Pope Leo's Christmas Eve message appeals for unity"
-105. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Pope Leo prays for ‘peace of Christmas’ as Ukraine-Russia truce mostly holds" | The Age: "Pope Leo prays for ‘peace of Christmas’ as Ukraine-Russia truce mostly holds"
-106. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Queen Camilla to miss Christmas church service due to illness" | The Age: "Queen Camilla to miss Christmas church service due to illness"
-107. The Mercury; Herald Sun — The Mercury: "Renshaw to miss Boxing Day Test, replacement locked in" | Herald Sun: "Renshaw to miss Boxing Day Test, replacement locked in"
-108. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Robert Eggers makes Hollywood’s darkest films. But one question left him reeling" | The Age: "Robert Eggers makes Hollywood’s darkest films. But one question left him reeling"
-109. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal" | The Age: "Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal"
-110. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Schofield eager to cap dream year with Summer Cup triumph" | The Age: "Schofield eager to cap dream year with Summer Cup triumph"
-111. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple" | The Age: "Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple"
-112. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbo…" | The Age: "Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbo…"
-113. The Courier-Mail; The Mercury — The Courier-Mail: "Six people taken to hospital after Carrara two-vehicle crash" | The Mercury: "Six taken to hospital after Carrara crash"
-114. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Sixers import to undergo surgery after brutal SCG collision" | The Age: "Sixers import to undergo surgery after brutal SCG collision"
-115. The West Australian; Australian Financial Review — The West Australian: "Sports royalty Cleary and Fowler announce engagement" | Australian Financial Review: "Australian sport royalty Cleary and Fowler announce engagement"
-116. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "States just one crisis away from fiscal disaster" | The Age: "States just one crisis away from fiscal disaster"
-117. The Australian; The West Australian — The Australian: "Stunning catch sends Steve Smith on his way" | The West Australian: "New Zealand’s Glenn Phillips takes catch of the summer to dismiss Steve Smith i…"
-118. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monda…" | The Age: "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monda…"
-119. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing…" | The Age: "Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing…"
-120. The Australian; The Daily Telegraph — The Australian: "Taylor demands answers on cyber outages as Labor shutters websites for holidays" | The Daily Telegraph: "‘Things will get worse: Experts warn Anthony Albanese faces major cyber crisis’"
-121. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "The 26 coolest scientific achievements of 2026" | The Age: "The 26 coolest scientific achievements of 2026"
-122. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "The Age year in pictures 2026" | The Age: "The Age year in pictures 2026"
-123. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "The European river cruise that goes sideways" | The Age: "The European river cruise that goes sideways"
-124. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "The Velociraptors are multiplying. Run" | The Age: "The Velociraptors are multiplying. Run"
-125. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "The best Boxing Day sales to shop in 2026" | The Age: "The best Boxing Day sales to shop in 2026"
-126. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "The best tips from gastroenterologists for avoiding heartburn at Christmas" | The Age: "The best tips from gastroenterologists for avoiding heartburn at Christmas"
-127. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "The uncomfortable question we now need to ask of Cameron Green" | The Age: "The uncomfortable question we now need to ask of Cameron Green"
-128. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "The year’s 11 best archival music finds, from 1920s blues to unreleased Bob Dyl…" | The Age: "The year’s 11 best archival music finds, from 1920s blues to unreleased Bob Dyl…"
-129. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "This is Victoria’s bike theft capital, where one in five stolen bikes were pinc…" | The Age: "This is Victoria’s bike theft capital, where one in five stolen bikes were pinc…"
-130. The Courier-Mail; Herald Sun — The Courier-Mail: "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield" | Herald Sun: "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield"
-131. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Two men found dead after Tasmanian boating tragedy that also claimed lives of t…" | The Age: "Two men found dead after Tasmanian boating tragedy that also claimed lives of t…"
-132. The Advertiser; Herald Sun — The Advertiser: "Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war…" | Herald Sun: "Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war…"
-133. The West Australian; The Australian — The West Australian: "Ukraine, Russia trade blame as Christmas truce begins" | The Australian: "Ukraine and Russia say Christmas truce holds despite violations"
-134. The Mercury; The Australian — The Mercury: "Vaughany gets behind the VERY expensive tools!" | The Australian: "Vaughany gets behind the VERY expensive tools!"
-135. Australian Financial Review; The West Australian — Australian Financial Review: "VietJet Australia’s first plane arrives to take on Qantas and Virgin" | The West Australian: "Vietjet Australia to chase Qantas and Virgin’s corporate customers with plans f…"
-136. The Advertiser; Herald Sun — The Advertiser: "West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11…" | Herald Sun: "West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11…"
-137. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Why I’ll ignore the Christmas ‘bloat’ warnings and aim to eat 47 roast potatoes" | The Age: "Why I’ll ignore the Christmas ‘bloat’ warnings and aim to eat 47 roast potatoes"
-138. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Why Lindt cancelled its Christmas party for first time in its 181-year history" | The Age: "Why Lindt cancelled its Christmas party for first time in its 181-year history"
-139. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "Woman dead and son fighting for life after late-night house fire" | The Age: "Woman dead and son fighting for life after late-night house fire"
-140. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "You can shove your batteries and toilet paper. There is only one thing I’m stoc…" | The Age: "You can shove your batteries and toilet paper. There is only one thing I’m stoc…"
-141. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "‘A whole new meaning to the word brother’: Family mourn Tasmanians who died at…" | The Age: "‘A whole new meaning to the word brother’: Family mourn Tasmanians who died at…"
-142. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "‘An absolute no-go’: Construction halts on $250m north shore apartment complex" | The Age: "‘An absolute no-go’: Construction halts on $250m north shore apartment complex"
-143. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "‘Devastating day’: Celebrated Sydney restaurant forced to cancel bookings" | The Age: "‘Devastating day’: Celebrated Sydney restaurant forced to cancel bookings"
-144. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress" | The Age: "‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress"
-145. The Mercury; The Advertiser — The Mercury: "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture afte…" | The Advertiser: "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture afte…"
-146. The Sydney Morning Herald; The Age — The Sydney Morning Herald: "‘You’ll go until I tell you to stop’: Inside Cheika’s pre-season torture sessio…" | The Age: "‘You’ll go until I tell you to stop’: Inside Cheika’s pre-season torture sessio…"
+- **Syd-Hob turns brutal as boats retire** (4 outlets: The Courier-Mail, The Advertiser, The Daily Telegraph, Herald Sun)
+  - links: 4
+- **Former NSW Liberal candidate Scott Yung charged over unlawful election donations** (3 outlets: The Daily Telegraph, The Sydney Morning Herald, The Age)
+  - links: 3
+- **Australia vs NZ third Test LIVE: Stumps called on day two after ’keeper Carey’s late thrilling catch gives Australia hope at MCG** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Murphy claims first wicket on home soil** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **'Anyone's game' ahead of tricky Sydney to Hobart finish** (2 outlets: The West Australian, Guardian Australia)
+  - links: 2
+- **Six people taken to hospital after Carrara two-vehicle crash** (2 outlets: The Courier-Mail, The Mercury)
+  - links: 2
+- **Ship’s fate sealed as semi-submersible sails in to scoop it out of Sydney Harbour** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **‘A whole new meaning to the word brother’: Family mourn Tasmanians who died at sea** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **From boardroom to Bass Strait: Phil Waugh’s tumultuous end to 2026** (3 outlets: The Advertiser, The Mercury, The Daily Telegraph)
+  - links: 3
+- **Aussies finally get first breakthrough on Day Two** (2 outlets: The Mercury, The Australian)
+  - links: 2
+- **The Velociraptors are multiplying. Run** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Jelena Dokic announces engagement to partner Yane Veselinov** (2 outlets: The Mercury, The West Australian)
+  - links: 2
+- **‘Devastating day’: Celebrated Sydney restaurant forced to cancel bookings** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Aussie sporting icon shares big news** (2 outlets: The Courier-Mail, The Daily Telegraph)
+  - links: 2
+- **Aussies make possible DRS blunder** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **I spent half my year in Europe, half in Australia. Choosing between the two is easy** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire** (3 outlets: The Mercury, The Australian, The West Australian)
+  - links: 3
+- **Woman dead and son fighting for life after late-night house fire** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **The uncomfortable question we now need to ask of Cameron Green** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Vaughany gets behind the VERY expensive tools!** (2 outlets: The Mercury, The Australian)
+  - links: 2
+- **Police arrest driver after man allegedly stabbed in chest with spear gun** (5 outlets: The Courier-Mail, The Advertiser, The Daily Telegraph, The Australian, The West Australian)
+  - links: 5
+- **States just one crisis away from fiscal disaster** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Healthscope landlords win from its breakup, but some hospitals still in limbo** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Disbelief over totally insane blunder as Aussie triggers meltdown** (2 outlets: The Courier-Mail, The Daily Telegraph)
+  - links: 2
+- **This is Victoria’s bike theft capital, where one in five stolen bikes were pinched** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Robert Eggers makes Hollywood’s darkest films. But one question left him reeling** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Elderly woman dies after man pulled from house fire in Logan** (5 outlets: Herald Sun, The Mercury, The Courier-Mail, The Australian, The West Australian)
+  - links: 6
+- **Eisenkot stands ground as Israel protests turn violent again** (2 outlets: Australian Financial Review, Guardian Australia)
+  - links: 2
+- **‘Lost one of our own’: Police officer dies chasing man from station** (5 outlets: The Courier-Mail, Herald Sun, The Mercury, The Australian, The West Australian)
+  - links: 5
+- **Nacim Dilmi out to secure black type win with Probability Theory at Gosford** (3 outlets: The Daily Telegraph, Herald Sun, The Advertiser)
+  - links: 3
+- **‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos** (5 outlets: The Advertiser, The Daily Telegraph, The West Australian, The Sydney Morning Herald, The Age)
+  - links: 5
+- **Bedggood timing Darn Spicy’s Magic Millions prep to the minute** (2 outlets: The Courier-Mail, The Daily Telegraph)
+  - links: 2
+- **Sixers import to undergo surgery after brutal SCG collision** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Stunning catch sends Steve Smith on his way** (2 outlets: The Australian, The West Australian)
+  - links: 2
+- **'Nasty collision' for Sydney Sixers fielder** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Sports royalty Cleary and Fowler announce engagement** (2 outlets: The West Australian, Australian Financial Review)
+  - links: 2
+- **‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate** (2 outlets: The Mercury, The Advertiser)
+  - links: 2
+- **Australia faces spin crisis ahead of India tour after another batting collapse** (2 outlets: Herald Sun, The Australian)
+  - links: 2
+- **Penrith Panthers champion Nathan Cleary proposes to Matildas star Mary Fowler** (3 outlets: The Advertiser, The Daily Telegraph, The Australian)
+  - links: 3
+- **Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls** (4 outlets: The Daily Telegraph, The Advertiser, The Courier-Mail, Herald Sun)
+  - links: 4
+- **NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown** (2 outlets: The Courier-Mail, Herald Sun)
+  - links: 2
+- **Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks this summer** (2 outlets: The Daily Telegraph, Herald Sun)
+  - links: 2
+- **US military repositions 19 tanker planes to Florida amid rising Cuba invasion fears** (3 outlets: The Advertiser, The Courier-Mail, The Daily Telegraph)
+  - links: 3
+- **Bridge closes until January 18 as council begins 24-hour maintenance blitz** (3 outlets: The Advertiser, The Daily Telegraph, Herald Sun)
+  - links: 3
+- **Drysdale MP Clinton Howe ends six-year beard streak to raise thousands for Foodbank** (3 outlets: The Courier-Mail, Herald Sun, The Mercury)
+  - links: 3
+- **‘Alarming’: Urgent calls for tougher regulation on smart glasses** (3 outlets: The Advertiser, The Daily Telegraph, Herald Sun)
+  - links: 3
+- **Harry Potter and the Philosopher’s Stone HBO TV series remake captures the magic of wizarding world** (2 outlets: The West Australian, Guardian Australia)
+  - links: 2
+- **Queen Camilla to miss Christmas church service due to illness** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Loved the first Harry Potter film? The new show does it better** (3 outlets: The Sydney Morning Herald, The Age, The Courier-Mail)
+  - links: 3
+- **Pharmacy prescribing, AI management: The new courses at Sydney’s universities in 2027** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Fragile ceasefire between Russia and Ukraine appears to hold** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Wild scenes as beachgoers lashed by massive wave at popular Sydney beach** (6 outlets: The Australian, The Daily Telegraph, Herald Sun, The West Australian, The Sydney Morning Herald, The Age)
+  - links: 10
+- **MCG prepares for Boxing Day blockbuster** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Father dies after being hit by rubbish truck on Christmas Eve** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Man drowns off Phillip Island** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **From overwhelming joy to mental health episodes, this is Christmas in a busy hospital** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **The Age year in pictures 2026** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Man charged over $500,000 Christmas Eve house fire in Perth’s south** (3 outlets: The West Australian, The Sydney Morning Herald, The Age)
+  - links: 3
+- **Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie** (2 outlets: The Mercury, The Courier-Mail)
+  - links: 2
+- **Christmas Day king tide inundates Brisbane bayside and coastal streets** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Pope Leo prays for ‘peace of Christmas’ as Ukraine-Russia truce mostly holds** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **The theatre was bombed, but Ukraine’s Christmas show will go on** (3 outlets: The West Australian, The Sydney Morning Herald, The Age)
+  - links: 3
+- **Explorer Sir Ranulph Fiennes given ‘best Christmas present’ in reunion with loved ones** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Catherine knows what a smile and hot meal can mean on Christmas Day. Now she’s offering a hand to others** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Schofield eager to cap dream year with Summer Cup triumph** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **France is about to be taught a very painful lesson** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **VietJet Australia’s first plane arrives to take on Qantas and Virgin** (2 outlets: Australian Financial Review, The West Australian)
+  - links: 2
+- **Fraser-McGurk unleashes another six-hitting blitz in Renegades win** (5 outlets: The Daily Telegraph, The Mercury, The Advertiser, The Courier-Mail, Herald Sun)
+  - links: 5
+- **Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Alleged Xmas intruder rescued after chase** (4 outlets: The Advertiser, The Courier-Mail, The Daily Telegraph, The Mercury)
+  - links: 4
+- **Two men found dead after Tasmanian boating tragedy that also claimed lives of three children** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Are we ready for a world without work?** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day** (4 outlets: The Courier-Mail, Herald Sun, The Mercury, The Advertiser)
+  - links: 4
+- **Customer card details exposed in cyberattack on popular fashion label** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Bodies of two men missing in Tasmania boat accident found as death toll rises to five** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Jake Paul knocked out cold in boxing bout** (3 outlets: The Advertiser, The Sydney Morning Herald, The Age)
+  - links: 3
+- **OpenAI reveals why bots went rogue and staged a virtual wedding** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Can Albanese recover from this slump? History and the polls have an answer** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **‘An absolute no-go’: Construction halts on $250m north shore apartment complex** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Seasickness and sleep deprivation won’t deter Sydney to Hobart odd couple** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **The 26 coolest scientific achievements of 2026** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Renshaw to miss Boxing Day Test, replacement locked in** (2 outlets: The Mercury, Herald Sun)
+  - links: 2
+- **Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Middle East energy giant returns with $615 million deal for piece of Browse gas project** (2 outlets: The West Australian, Herald Sun)
+  - links: 2
+- **Family pleads for help to bring son home after Gunnamatta Beach tragedy** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Christmas means a new chew toy and a visit from Santa Paws for homeless dogs and cats** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Deputy mayor elected to Redland council’s big chair** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Among the ashes, Craig still hopes his best mate will come home** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Why I’ll ignore the Christmas ‘bloat’ warnings and aim to eat 47 roast potatoes** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Four changes as Australia try to prevent 40-year first** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Sydney to Hobart forecast favours small double-handed yachts for potential overall upset** (3 outlets: The Advertiser, The Daily Telegraph, Herald Sun)
+  - links: 3
+- **Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return** (2 outlets: The West Australian, Guardian Australia)
+  - links: 2
+- **Australia makes four changes for Boxing Day** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Queen Camilla misses royal family Christmas church service after falling ill with flu** (4 outlets: The Advertiser, The Daily Telegraph, The Mercury, Herald Sun)
+  - links: 4
+- **Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash** (3 outlets: The West Australian, The Sydney Morning Herald, The Age)
+  - links: 3
+- **KPMG International approves financial lifeline to stem partner exodus at Australian branch** (2 outlets: The Courier-Mail, The Australian)
+  - links: 2
+- **Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal** (3 outlets: Herald Sun, The Australian, The West Australian)
+  - links: 3
+- **‘You’ll go until I tell you to stop’: Inside Cheika’s pre-season torture sessions** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **You can shove your batteries and toilet paper. There is only one thing I’m stockpiling** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Pope Leo appeals for unity in ‘complicated’ world on Christmas Eve** (2 outlets: The Australian, The West Australian)
+  - links: 2
+- **The year’s 11 best archival music finds, from 1920s blues to unreleased Bob Dylan** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline** (6 outlets: The Mercury, The Advertiser, The Courier-Mail, The Daily Telegraph, Herald Sun, The Australian)
+  - links: 6
+- **Accused Christmas Eve intruder rescued in Diggers Rest** (3 outlets: Herald Sun, The Australian, The West Australian)
+  - links: 3
+- **Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene** (2 outlets: The Daily Telegraph, Herald Sun)
+  - links: 2
+- **Police officers allegedly assaulted, tasered and hit by a stolen car in shocking new footage from WA rampage** (2 outlets: The Advertiser, The Daily Telegraph)
+  - links: 2
+- **Ukraine, Russia trade blame as Christmas truce begins** (2 outlets: The West Australian, The Australian)
+  - links: 2
+- **Bankrupt hospitality tycoon Jon Adgemis spotted shopping at Bondi Dior amid $1.8bn collapse** (3 outlets: The Courier-Mail, The Daily Telegraph, The Mercury)
+  - links: 3
+- **Organised retail gangs shift tactics to target toys and meat in Christmas surge** (4 outlets: The Courier-Mail, The Advertiser, Herald Sun, The Australian)
+  - links: 4
+- **Dutch court bans sale of Meta smart glasses over personal privacy concerns** (2 outlets: Guardian Australia, The West Australian)
+  - links: 2
+- **‘It’s bloody marvellous’: The families opting out of Christmas chaos and stress** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Hedged eyes back-to-back wins in Christmas Stakes at Sandown** (2 outlets: The Daily Telegraph, The Advertiser)
+  - links: 2
+- **700-year-old masterpieces almost sold for $300 expected to fetch millions** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues** (5 outlets: The Courier-Mail, The Advertiser, The Daily Telegraph, Herald Sun, The Australian)
+  - links: 5
+- **Why Lindt cancelled its Christmas party for first time in its 181-year history** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **I’m seeing a mood that goes deeper than politics. It’s on our roads, in our shops and at our schools** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **All is bright: How the world lights up for Christmas** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **The best tips from gastroenterologists for avoiding heartburn at Christmas** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **The best Boxing Day sales to shop in 2026** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **The European river cruise that goes sideways** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Mid-century vibes, The Block and a $50m stunner: Best beach houses of 2026** (2 outlets: The Sydney Morning Herald, The Age)
+  - links: 2
+- **Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield** (2 outlets: The Courier-Mail, Herald Sun)
+  - links: 2
+- **West Gate Bridge closures trigger 90-minute delays as holiday drivers face $11 tolls** (2 outlets: The Advertiser, Herald Sun)
+  - links: 2
+- **NZ coalition talks fail to reach deal before Christmas** (2 outlets: The West Australian, The Australian)
+  - links: 2
+- **Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by the water** (3 outlets: The Courier-Mail, Herald Sun, The Mercury)
+  - links: 3
+- **Bodies of three children found as search continues for missing brothers off Bicheno** (3 outlets: The Mercury, The Courier-Mail, Herald Sun)
+  - links: 3
+- **Bodies of three children found as search continues for missing brothers off Bicheno** (2 outlets: The Advertiser, The Daily Telegraph)
+  - links: 2
+- **Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026** (4 outlets: The Courier-Mail, The Advertiser, Herald Sun, The Mercury)
+  - links: 4
+- **Two teenagers charged over violent attack on Westfield Coomera security guard** (3 outlets: The Courier-Mail, Herald Sun, The Mercury)
+  - links: 3
+- **Damaging winds and flood alerts hit NSW coast during wild Christmas storm** (3 outlets: The Advertiser, Herald Sun, The Australian)
+  - links: 3
+- **UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition** (5 outlets: The Advertiser, The Courier-Mail, The Daily Telegraph, Herald Sun, The Mercury)
+  - links: 5
+- **Police seize cocaine, cannabis and cash in major Townsville drug syndicate bust** (3 outlets: The Courier-Mail, Herald Sun, The Mercury)
+  - links: 3
+- **Families warned against wearing Crocs to MCG following SCG lockout drama** (2 outlets: The Advertiser, Herald Sun)
+  - links: 2
+- **Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks** (3 outlets: The Advertiser, The Daily Telegraph, Herald Sun)
+  - links: 3
+- **Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery** (4 outlets: The Advertiser, The Daily Telegraph, The Mercury, Herald Sun)
+  - links: 4
+- **Magnetic Island pair revive historic Santa tradition after record festive cruiser run** (3 outlets: The Courier-Mail, Herald Sun, The Mercury)
+  - links: 3
+- **Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle** (4 outlets: The Courier-Mail, The Daily Telegraph, Herald Sun, The Mercury)
+  - links: 4
+- **‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi** (3 outlets: The Courier-Mail, The Daily Telegraph, The Mercury)
+  - links: 3
+- **These Australians face Christmas locked up in some of the world’s toughest prisons** (4 outlets: The Advertiser, The Courier-Mail, The Daily Telegraph, Herald Sun)
+  - links: 4
+- **Taylor demands answers on cyber outages as Labor shutters websites for holidays** (2 outlets: The Australian, The Daily Telegraph)
+  - links: 2
+- **Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy** (5 outlets: The Advertiser, The Courier-Mail, The Daily Telegraph, Herald Sun, The Australian)
+  - links: 5
+- **Bodies of three children located by Tasmanian authorities after boat carrying five lost** (2 outlets: The Australian, The Courier-Mail)
+  - links: 2
+- **Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead** (2 outlets: The Advertiser, Herald Sun)
+  - links: 2
+- **Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights** (2 outlets: Herald Sun, The Mercury)
+  - links: 2
