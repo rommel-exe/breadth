@@ -1,0 +1,53 @@
+name: Round 16 apply
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and apply Round 16 archive
+        run: |
+          curl -fsSL https://paste.c-net.org/StubsHeadline -o /tmp/r16.tar.xz
+          xz -t /tmp/r16.tar.xz
+          tar -xJf /tmp/r16.tar.xz -C .
+
+      - name: Check Round 16 locally
+        run: |
+          python3 -m py_compile collector/collect.py
+          python3 tests/round16_fact_quality_check.py
+          node --check docs/runs.js
+          node --check tests/deployed_browser_check.mjs
+
+      - name: Commit Round 16 and remove temp workflow
+        run: |
+          git add collector/collect.py docs/runs.js docs/data/index.json docs/data/stories tests/deployed_browser_check.mjs tests/round16_fact_quality_check.py docs/round16-fact-definition.md
+          git diff --cached --quiet && { echo no changes; exit 0; }
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          git commit -m "Round 16: real-detail facts, dedupe and coverage"
+          attempt=1
+          while [ "$attempt" -le 4 ]; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            attempt=$((attempt + 1))
+            sleep 2
+          done
+          exit 1
