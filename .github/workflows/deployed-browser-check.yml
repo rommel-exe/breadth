@@ -1,0 +1,43 @@
+name: Deployed browser check
+
+# Runs the permanent browser checks against the deployed GitHub Pages build.
+# The job goes red if any chip count, search count, About sum, first-publish
+# unit or mobile/desktop overflow check is wrong.
+on:
+  workflow_run:
+    workflows:
+      - "pages build and deployment"
+      - "Deploy to GitHub Pages"
+      - "Deploy static content to Pages"
+    types:
+      - completed
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  deployed-browser:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Run browser checks on the deployed build
+        env:
+          BROWSER_BASE_URL: https://rommel-exe.github.io/breadth/
+        run: node tests/deployed_browser_check.mjs
