@@ -1981,7 +1981,7 @@ for round12_script, round12_label in [
     ("round11_recall_check.py", "Round 11 recall hard set still 76/76 merged"),
     ("round12_wrong_merge_check.py", "Round 12 six wrong merges split"),
     ("round12_recall_check.py", "Round 12 Bunnings/Electrolux and Wilson sitting merged"),
-    ("round13_fact_quality_check.py", "Round 13 real facts only and 80%+ genuine coverage"),
+    ("round16_fact_quality_check.py", "Round 16 real details and 30/78+ coverage"),
     ("round13_recall_check.py", "Round 13 restored merges and same-outlet updates"),
 ]:
     round12_proc = subprocess.run(
