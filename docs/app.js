@@ -1,5 +1,10 @@
 const state = {
   articles: [],
+  stories: [],
+  storyMode: false,
+  articleTotal: null,
+  outletStoryCounts: null,
+  labelStoryCounts: null,
   totalStories: null,
   outletCounts: null,
   updated: null,
@@ -50,7 +55,30 @@ const RELATIVE_HOURS_LIMIT = 6;
 // The site shows every saved story. The fair 480 selector is an emergency
 // guard only; the 1 MB data guard keeps normal feeds well below this limit.
 const WORST_CASE_STORY_LIMIT = 5000;
+const SHARD_BYTE_LIMIT = 500000;
 const SHARD_PATH_RE = /^stories\/[0-9]{4}-[0-9]{2}(?:-[0-9]+)?\.json$/;
+
+function isStory(item) {
+  return Boolean(item && typeof item === "object" && Array.isArray(item.outlets));
+}
+
+function itemTitle(item) {
+  return isStory(item) ? String(item.headline || "") : String(item.title || "");
+}
+
+function itemOutletIds(item) {
+  if (isStory(item)) return item.outlets.map((entry) => entry.outlet).filter(Boolean);
+  return item && item.outlet ? [item.outlet] : [];
+}
+
+function itemLabel(item, outletId) {
+  const info = outletInfo(outletId || (item && item.outlet) || "");
+  if (isStory(item)) {
+    const entry = item.outlets.find((part) => part && part.outlet === outletId);
+    if (entry && entry.label) return entry.label;
+  }
+  return info.label || "Unrated";
+}
 
 function melbourneZoneLabel(date) {
   let offset = "";
@@ -151,7 +179,9 @@ function healthSummary(health) {
 function renderStats(data) {
   const loadedOutletCount = new Set(state.articles.map((a) => a.outlet)).size;
   const outletCount = state.outletCounts ? Object.keys(state.outletCounts).length : loadedOutletCount;
-  const articleTotal = state.totalStories == null ? state.articles.length : state.totalStories;
+  const articleTotal = state.articleTotal != null
+    ? state.articleTotal
+    : (state.totalStories == null ? state.articles.length : state.totalStories);
   const summary = healthSummary(state.health);
   const healthyValue = summary ? `${summary.returnedStories}/${summary.total}` : "–";
   $("stats").innerHTML = `
@@ -228,13 +258,17 @@ function totalSavedStories() {
 
 function renderChips() {
   const loadedOutletCounts = new Map();
-  for (const article of state.articles) {
-    loadedOutletCounts.set(article.outlet, (loadedOutletCounts.get(article.outlet) || 0) + 1);
+  for (const item of state.articles) {
+    for (const outletId of new Set(itemOutletIds(item))) {
+      loadedOutletCounts.set(outletId, (loadedOutletCounts.get(outletId) || 0) + 1);
+    }
   }
-  const hasIndexCounts = state.outletCounts && typeof state.outletCounts === "object";
+  const useStoryOutletCounts = state.storyMode && state.outletStoryCounts && typeof state.outletStoryCounts === "object";
+  const outletSource = useStoryOutletCounts ? state.outletStoryCounts : state.outletCounts;
+  const hasIndexCounts = outletSource && typeof outletSource === "object";
   const outletCountFor = (id) => {
     if (hasIndexCounts) {
-      const value = Number(state.outletCounts[id]);
+      const value = Number(outletSource[id]);
       return Number.isFinite(value) && value > 0 ? value : 0;
     }
     return loadedOutletCounts.get(id) || 0;
@@ -243,7 +277,9 @@ function renderChips() {
   // counts, so they stay honest while older shards are still on disk only.
   const allOutletTotal = totalSavedStories();
   const outletActive = state.outlet === "all";
-  const articleCount = (count) => `${count} article${count === 1 ? "" : "s"}`;
+  const articleCount = (count) => state.storyMode
+    ? `${count} ${count === 1 ? "story" : "stories"}`
+    : `${count} ${count === 1 ? "article" : "articles"}`;
   const outletButtons = [`<button type="button" class="chip ${outletActive ? "active" : ""}" data-outlet="all" aria-pressed="${outletActive}" aria-label="All outlets, ${articleCount(allOutletTotal)}">All outlets <span class="count" aria-hidden="true">${allOutletTotal}</span></button>`];
   const outletOrder = [...state.outlets.keys()];
   for (const id of outletOrder) {
@@ -255,7 +291,14 @@ function renderChips() {
   $("outletChips").innerHTML = outletButtons.join("");
 
   const labelCounts = new Map();
-  if (hasIndexCounts) {
+  const hasStoryLabelCounts = state.storyMode && state.labelStoryCounts && typeof state.labelStoryCounts === "object";
+  if (hasStoryLabelCounts && state.outlet === "all") {
+    for (const [label, rawCount] of Object.entries(state.labelStoryCounts)) {
+      const count = Number(rawCount);
+      if (!Number.isFinite(count) || count <= 0) continue;
+      labelCounts.set(label, count);
+    }
+  } else if (!state.storyMode && hasIndexCounts) {
     for (const [id, rawCount] of Object.entries(state.outletCounts)) {
       if (state.outlet !== "all" && id !== state.outlet) continue;
       const count = Number(rawCount);
@@ -264,10 +307,18 @@ function renderChips() {
       labelCounts.set(label, (labelCounts.get(label) || 0) + count);
     }
   } else {
-    for (const article of state.articles) {
-      if (state.outlet !== "all" && article.outlet !== state.outlet) continue;
-      const label = outletInfo(article.outlet).label || "Unrated";
-      labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+    for (const item of state.articles) {
+      const outlets = itemOutletIds(item);
+      if (state.outlet !== "all" && !outlets.includes(state.outlet)) continue;
+      let labels;
+      if (isStory(item)) {
+        labels = new Set(item.outlets.map((entry) => (entry && entry.label) || outletInfo(entry && entry.outlet).label || "Unrated"));
+      } else {
+        labels = new Set([outletInfo(item.outlet).label || "Unrated"]);
+      }
+      for (const label of labels) {
+        labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+      }
     }
   }
   if (state.label !== "all" && !labelCounts.has(state.label)) {
@@ -333,13 +384,25 @@ function ensureAllShardsForActiveView() {
 
 function filteredArticles() {
   const query = state.query.trim().toLowerCase();
-  return state.articles.filter((article) => {
-    if (state.outlet !== "all" && article.outlet !== state.outlet) return false;
-    const info = outletInfo(article.outlet);
+  return state.articles.filter((item) => {
+    if (isStory(item)) {
+      const outlets = item.outlets || [];
+      if (state.outlet !== "all" && !outlets.some((entry) => entry && entry.outlet === state.outlet)) return false;
+      if (state.label !== "all" && !outlets.some((entry) => ((entry && entry.label) || outletInfo(entry && entry.outlet).label || "Unrated") === state.label)) return false;
+      if (!query) return true;
+      const parts = [item.headline || "", ...(Array.isArray(item.sharedFacts) ? item.sharedFacts : [])];
+      for (const entry of outlets) {
+        if (!entry) continue;
+        parts.push(entry.headline || "", entry.outletName || entry.name || outletInfo(entry.outlet).name || "", entry.snippet || "");
+      }
+      return parts.join(" ").toLowerCase().includes(query);
+    }
+    if (state.outlet !== "all" && item.outlet !== state.outlet) return false;
+    const info = outletInfo(item.outlet);
     const label = info.label || "Unrated";
     if (state.label !== "all" && label !== state.label) return false;
     if (!query) return true;
-    return `${article.title} ${article.summary || ""} ${info.name}`.toLowerCase().includes(query);
+    return `${item.title} ${item.summary || ""} ${info.name}`.toLowerCase().includes(query);
   });
 }
 
@@ -351,7 +414,7 @@ function cappedStories(list) {
   const keep = new Set();
   const perOutlet = new Map();
   for (let index = 0; index < ordered.length; index += 1) {
-    const outlet = ordered[index].outlet;
+    const outlet = ordered[index].outlet || (ordered[index].outlets && ordered[index].outlets[0] && ordered[index].outlets[0].outlet) || "";
     const count = perOutlet.get(outlet) || 0;
     if (count < MIN_PER_OUTLET) {
       keep.add(index);
@@ -381,6 +444,154 @@ function bindLoadAllRetry() {
   }
 }
 
+function externalLink(href, innerHtml) {
+  const attrs = 'target="' + '_blank" rel="' + 'noopener noreferrer"';
+  return `<a href="${escapeHtml(href)}" ${attrs}>${innerHtml}</a>`;
+}
+
+function renderSingleArticleCard(article, noteId) {
+  const info = outletInfo(article.outlet);
+  const label = (article.label || info.label || "Unrated");
+  const rawSummary = article.summary || "";
+  const summary = (rawSummary || article.snippet || "").trim();
+  const cardClass = summary ? "article" : "article title-only";
+  const section = (article.section || "").trim() || "Section not stated";
+  const href = safeHttpsUrl(article.link);
+  const titleHtml = escapeHtml(article.title || article.headline || "");
+  const absoluteTime = formatTime(article.published);
+  const relativeTime = formatRelativeLabel(article.published);
+  const titleMarkup = href
+    ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${titleHtml}</a>`
+    : `<span class="plain-title">${titleHtml}</span>`;
+  const cardLabel = `${info.name}, ${label} label, ${section}: ${article.title}`;
+  return `
+      <article class="${cardClass}" aria-label="${escapeHtml(cardLabel)}">
+        <div class="article-top">
+          <span class="outlet">${escapeHtml(info.name)}</span>
+          <span class="badge ${labelClass(label)}"><span class="sr-only">Outlet label: </span>${escapeHtml(label)}</span>
+          <span class="section">${escapeHtml(section)}</span>
+          <span class="time"><time datetime="${escapeHtml(article.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
+          <button type="button" class="why-link" data-why="${escapeHtml(article.outlet)}" aria-expanded="false" aria-controls="${noteId}" aria-label="Why ${escapeHtml(info.name)} has the label ${escapeHtml(label)}">Why this label</button>
+        </div>
+        <p class="why-note" id="${noteId}" hidden></p>
+        <h2 dir="auto">${titleMarkup}</h2>
+        ${summary ? `<p dir="auto">${escapeHtml(summary)}</p>` : ""}
+      </article>
+    `;
+}
+
+function storyOutletArticle(story, entry) {
+  const info = outletInfo(entry.outlet);
+  return {
+    outlet: entry.outlet,
+    outletName: entry.outletName || info.name,
+    label: entry.label || info.label || "Unrated",
+    title: entry.headline || story.headline || "",
+    link: entry.link || (Array.isArray(story.articleLinks) ? story.articleLinks[0] : "") || "",
+    summary: entry.snippet || "",
+    snippet: entry.snippet || "",
+    published: entry.published || story.published || "",
+    section: entry.section || story.section || "",
+  };
+}
+
+function renderMultiStoryCard(story) {
+  const outlets = story.outlets.filter((entry) => entry && typeof entry === "object");
+  const outletCount = Number(story.outletCount) || outlets.length;
+  const groups = new Set();
+  for (const entry of outlets) {
+    const info = outletInfo(entry.outlet);
+    const group = entry.group || info.group || entry.outletName || entry.outlet;
+    if (group) groups.add(group);
+  }
+  const ownerGroupCount = Number(story.ownerGroupCount) || groups.size || 1;
+  const allGroups = new Set();
+  for (const [id, info] of state.outlets) {
+    const group = info.group || info.name || id;
+    if (group) allGroups.add(group);
+  }
+  const ownerGroupTotal = Number(story.ownerGroupTotal) || allGroups.size || ownerGroupCount;
+  const countLine = `${outletCount} outlets, ${ownerGroupCount} of ${ownerGroupTotal} owner groups`;
+  const section = (story.section || (outlets[0] && outlets[0].section) || "").trim() || "Section not stated";
+  const absoluteTime = formatTime(story.published);
+  const relativeTime = formatRelativeLabel(story.published);
+  const primaryOutlet = outlets.find((entry) => entry.headline === story.headline) || outlets[0] || {};
+  const primaryHref = safeHttpsUrl(primaryOutlet.link);
+  const headlineHtml = escapeHtml(story.headline || "");
+  const headlineMarkup = primaryHref
+    ? externalLink(primaryHref, headlineHtml)
+    : `<span class="plain-title">${headlineHtml}</span>`;
+  const first = story.first && typeof story.first === "object" ? story.first : {};
+  const firstInfo = outletInfo(first.outlet || (outlets[0] && outlets[0].outlet) || "");
+  const firstName = first.outletName || firstInfo.name || "First outlet";
+  const minutesAhead = Number(first.minutesAhead != null ? first.minutesAhead : (story.minutesAhead || 0)) || 0;
+  const firstLine = minutesAhead > 0
+    ? `First to publish: ${firstName}, ${minutesAhead} min ahead of second outlet`
+    : `First to publish: ${firstName}, level with the second outlet`;
+  const split = story.split && typeof story.split === "object" ? story.split : {};
+  const splitParts = [["left", Number(split.left) || 0], ["split", Number(split.split) || 0], ["right", Number(split.right) || 0], ["centre", Number(split.centre) || 0], ["unrated", Number(split.unrated) || 0]];
+  const splitTotal = splitParts.reduce((sum, part) => sum + part[1], 0) || outletCount;
+  const segmentHtml = splitParts.filter((part) => part[1] > 0).map((part) => `<span class="split-seg split-${part[0]}" style="width:${(part[1] / splitTotal * 100).toFixed(2)}%"></span>`).join("");
+  const splitLegend = splitParts.filter((part) => part[1] > 0 || ["left", "split", "right"].includes(part[0])).map((part) => `${part[1]} ${part[0]}`).join(", ");
+  const splitMarkup = `<div class="split-bar" role="img" aria-label="Split by label: ${escapeHtml(splitLegend)}">${segmentHtml}</div><p class="split-legend">Split: ${escapeHtml(splitLegend)}</p>`;
+  const facts = Array.isArray(story.sharedFacts) ? story.sharedFacts.filter((fact) => String(fact || "").trim()) : [];
+  const factsMarkup = story.sharedFactsFew || facts.length === 0
+    ? `<p class="shared-facts few">Outlets share few details on this story.</p>`
+    : `<p class="shared-facts"><strong>Shared facts:</strong> ${facts.map((fact) => escapeHtml(fact)).join(", ")}</p>`;
+  const outletItems = outlets.map((entry) => {
+    const info = outletInfo(entry.outlet);
+    const name = entry.outletName || info.name || entry.outlet || "Outlet";
+    const label = entry.label || info.label || "Unrated";
+    const group = entry.group || info.group || "";
+    const ownHeadline = String(entry.headline || story.headline || "");
+    const href = safeHttpsUrl(entry.link);
+    const ownMarkup = href
+      ? externalLink(href, escapeHtml(ownHeadline))
+      : `<span class="plain-title">${escapeHtml(ownHeadline)}</span>`;
+    const ownTime = entry.published
+      ? `<span class="time"><time datetime="${escapeHtml(entry.published)}" title="${escapeHtml(formatTime(entry.published))}">${escapeHtml(formatRelativeLabel(entry.published))}</time></span>`
+      : "";
+    const snippet = String(entry.snippet || "").trim();
+    return `
+        <li class="story-outlet">
+          <div class="story-outlet-top">
+            <span class="outlet">${escapeHtml(name)}</span>
+            <span class="badge ${labelClass(label)}"><span class="sr-only">Outlet label: </span>${escapeHtml(label)}</span>
+            ${group ? `<span class="outlet-group">${escapeHtml(group)}</span>` : ""}
+            ${ownTime}
+          </div>
+          <h3 class="story-outlet-headline">${ownMarkup}</h3>
+          ${snippet ? `<p class="snippet" dir="auto">${escapeHtml(snippet)}</p>` : ""}
+        </li>
+    `;
+  }).join("");
+  return `
+      <article class="article story-card" aria-label="${escapeHtml(`${countLine}: ${story.headline || ""}`)}">
+        <div class="article-top story-top">
+          <span class="story-count">${escapeHtml(countLine)}</span>
+          <span class="section">${escapeHtml(section)}</span>
+          <span class="time"><time datetime="${escapeHtml(story.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
+        </div>
+        <p class="story-first">${escapeHtml(firstLine)}</p>
+        <h2 dir="auto">${headlineMarkup}</h2>
+        ${splitMarkup}
+        ${factsMarkup}
+        <ul class="story-outlets">
+          ${outletItems}
+        </ul>
+      </article>
+    `;
+}
+
+function renderStoryCard(story, index) {
+  const outlets = Array.isArray(story.outlets) ? story.outlets.filter((entry) => entry && typeof entry === "object") : [];
+  if (outlets.length <= 1) {
+    const article = storyOutletArticle(story, outlets[0] || {});
+    return renderSingleArticleCard(article, `why-note-${index}`);
+  }
+  return renderMultiStoryCard(story);
+}
+
 function renderFeed() {
   const matches = filteredArticles();
   const trimmed = matches.length > WORST_CASE_STORY_LIMIT;
@@ -402,35 +613,10 @@ function renderFeed() {
     bindLoadAllRetry();
     return;
   }
-  let html = loadingNote + shown.map((article, index) => {
-    const info = outletInfo(article.outlet);
-    const label = info.label || "Unrated";
-    const summary = (article.summary || "").trim();
+  let html = loadingNote + shown.map((item, index) => {
     const noteId = `why-note-${index}`;
-    const cardClass = summary ? "article" : "article title-only";
-    const section = (article.section || "").trim() || "Section not stated";
-    const href = safeHttpsUrl(article.link);
-    const titleHtml = escapeHtml(article.title);
-    const absoluteTime = formatTime(article.published);
-    const relativeTime = formatRelativeLabel(article.published);
-    const titleMarkup = href
-      ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${titleHtml}</a>`
-      : `<span class="plain-title">${titleHtml}</span>`;
-    const cardLabel = `${info.name}, ${label} label, ${section}: ${article.title}`;
-    return `
-      <article class="${cardClass}" aria-label="${escapeHtml(cardLabel)}">
-        <div class="article-top">
-          <span class="outlet">${escapeHtml(info.name)}</span>
-          <span class="badge ${labelClass(label)}"><span class="sr-only">Outlet label: </span>${escapeHtml(label)}</span>
-          <span class="section">${escapeHtml(section)}</span>
-          <span class="time"><time datetime="${escapeHtml(article.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
-          <button type="button" class="why-link" data-why="${escapeHtml(article.outlet)}" aria-expanded="false" aria-controls="${noteId}" aria-label="Why ${escapeHtml(info.name)} has the label ${escapeHtml(label)}">Why this label</button>
-        </div>
-        <p class="why-note" id="${noteId}" hidden></p>
-        <h2 dir="auto">${titleMarkup}</h2>
-        ${summary ? `<p dir="auto">${escapeHtml(summary)}</p>` : ""}
-      </article>
-    `;
+    if (isStory(item)) return renderStoryCard(item, index);
+    return renderSingleArticleCard(item, noteId);
   }).join("");
   if (list.length > state.visible) {
     html += `<button class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button>`;
@@ -532,7 +718,11 @@ function parseShardEntry(shard) {
   const part = Number(shard.part || 1);
   if (!SHARD_PATH_RE.test(file) || !/^[0-9]{4}-[0-9]{2}$/.test(month)) return null;
   if (!Number.isInteger(part) || part < 1) return null;
-  return { month, part, file, count: Number(shard.count) || 0 };
+  const bytes = Number(shard.bytes);
+  if (Number.isFinite(bytes) && bytes > SHARD_BYTE_LIMIT) {
+    throw new Error(`shard ${file} is over the 500 KB limit`);
+  }
+  return { month, part, file, count: Number(shard.count) || 0, bytes: Number.isFinite(bytes) ? bytes : 0 };
 }
 
 function normalizeShards(shards) {
@@ -549,6 +739,28 @@ function normalizeShardArticles(articles) {
       || String(b.title || "").localeCompare(String(a.title || "")));
 }
 
+function normalizeShardStories(stories) {
+  return (Array.isArray(stories) ? stories : [])
+    .filter((story) => story && typeof story === "object")
+    .slice()
+    .sort((a, b) => String(b.published || "").localeCompare(String(a.published || ""))
+      || String(b.headline || "").localeCompare(String(a.headline || "")));
+}
+
+function addOutletsFromStories(stories) {
+  for (const story of stories) {
+    for (const entry of story.outlets || []) {
+      if (!entry || !entry.outlet || state.outlets.has(entry.outlet)) continue;
+      state.outlets.set(entry.outlet, {
+        name: entry.outletName || entry.name || entry.outlet,
+        label: entry.label || "Unrated",
+        group: entry.group || "",
+        whyLabel: "",
+      });
+    }
+  }
+}
+
 function addOutletsFromArticles(articles) {
   for (const article of articles) {
     if (!article || !article.outlet) continue;
@@ -563,6 +775,22 @@ function addOutletsFromArticles(articles) {
 }
 
 function mergeShardArticles(data) {
+  if (Array.isArray(data.stories)) {
+    addOutletsFromStories(data.stories);
+    const known = new Set((state.stories || []).map((story) => story.id || `${story.headline || ""}\u0000${story.published || ""}`));
+    const fresh = [];
+    for (const story of data.stories) {
+      if (!story || typeof story !== "object") continue;
+      const key = story.id || `${story.headline || ""}\u0000${story.published || ""}`;
+      if (known.has(key)) continue;
+      known.add(key);
+      fresh.push(story);
+    }
+    state.storyMode = true;
+    state.stories = normalizeShardStories((state.stories || []).concat(fresh));
+    state.articles = state.stories;
+    return;
+  }
   addOutletsFromArticles(data.articles);
   const known = new Set(state.articles.map((article) => `${article.outlet}\u0000${article.link || ""}\u0000${article.title || ""}`));
   const fresh = [];
@@ -586,7 +814,7 @@ async function loadNextShard() {
     const response = await fetch(dataUrl(shard.file), { cache: "no-store" });
     if (!response.ok) throw new Error(`older shard HTTP ${response.status}`);
     const data = await response.json();
-    if (!data || !Array.isArray(data.articles)) throw new Error("older shard has an unexpected shape");
+    if (!data || (!Array.isArray(data.articles) && !Array.isArray(data.stories))) throw new Error("older shard has an unexpected shape");
     mergeShardArticles(data);
     state.loadedShards += 1;
     state.visible = Math.max(state.visible, filteredArticles().length);
@@ -621,7 +849,7 @@ async function loadAllRemainingShards() {
       const response = await fetch(dataUrl(shard.file), { cache: "no-store" });
       if (!response.ok) throw new Error(`older shard HTTP ${response.status}`);
       const data = await response.json();
-      if (!data || !Array.isArray(data.articles)) throw new Error("older shard has an unexpected shape");
+      if (!data || (!Array.isArray(data.articles) && !Array.isArray(data.stories))) throw new Error("older shard has an unexpected shape");
       return data;
     }));
     for (const data of docs) mergeShardArticles(data);
@@ -645,6 +873,11 @@ async function loadAllRemainingShards() {
 async function init() {
   // Reset the page state so repeated loads and failure drills start clean.
   state.articles = [];
+  state.stories = [];
+  state.storyMode = false;
+  state.articleTotal = null;
+  state.outletStoryCounts = null;
+  state.labelStoryCounts = null;
   state.totalStories = 0;
   state.outletCounts = null;
   state.updated = null;
@@ -678,7 +911,7 @@ async function init() {
       ? fetch(dataUrl(shards[0].file), fetchOptions).then(async (response) => {
           if (!response.ok) throw new Error(`newest shard HTTP ${response.status}`);
           const doc = await response.json();
-          if (!doc || !Array.isArray(doc.articles)) throw new Error("newest shard has an unexpected shape");
+          if (!doc || (!Array.isArray(doc.articles) && !Array.isArray(doc.stories))) throw new Error("newest shard has an unexpected shape");
           return doc;
         })
       : Promise.resolve({ articles: [] });
@@ -706,15 +939,36 @@ async function init() {
         confidence: outlet.confidence || "",
       });
     }
-    addOutletsFromArticles(newest.articles || []);
+    const hasStories = Array.isArray(newest.stories);
+    if (hasStories) {
+      state.storyMode = true;
+      addOutletsFromStories(newest.stories || []);
+      state.stories = normalizeShardStories(newest.stories || []);
+      state.articles = state.stories;
+      state.totalStories = Number.isFinite(Number(indexData.storyCount))
+        ? Number(indexData.storyCount)
+        : state.stories.length;
+      state.articleTotal = Number.isFinite(Number(indexData.total))
+        ? Number(indexData.total)
+        : null;
+    } else {
+      state.storyMode = false;
+      addOutletsFromArticles(newest.articles || []);
+      state.stories = [];
+      state.articles = normalizeShardArticles(newest.articles || []);
+      state.totalStories = Number.isFinite(Number(indexData.total))
+        ? Number(indexData.total)
+        : state.articles.length;
+      state.articleTotal = null;
+    }
     state.shards = shards;
     state.loadedShards = shards.length ? 1 : 0;
-    state.articles = normalizeShardArticles(newest.articles || []);
-    state.totalStories = Number.isFinite(Number(indexData.total))
-      ? Number(indexData.total)
-      : state.articles.length;
     state.outletCounts = indexData.outletCounts && typeof indexData.outletCounts === "object"
       ? indexData.outletCounts : null;
+    state.outletStoryCounts = indexData.outletStoryCounts && typeof indexData.outletStoryCounts === "object"
+      ? indexData.outletStoryCounts : null;
+    state.labelStoryCounts = indexData.labelStoryCounts && typeof indexData.labelStoryCounts === "object"
+      ? indexData.labelStoryCounts : null;
     state.updated = indexData.updated || null;
     renderStats({ updated: state.updated });
     renderChips();
@@ -725,6 +979,7 @@ async function init() {
     });
   } catch (error) {
     state.articles = [];
+    state.stories = [];
     state.shards = [];
     state.loadedShards = 0;
     state.totalStories = 0;

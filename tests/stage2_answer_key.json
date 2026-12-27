@@ -1,0 +1,582 @@
+{
+  "handMarked": "2026-12-25 after reading outlets and headlines for each group; strict split rule applied",
+  "fixedNow": "2026-12-25T12:00:00Z",
+  "note": "Each link appears in exactly one key. Multi-outlet keys were checked as the same story; single keys must stay single outlet.",
+  "groups": [
+    {
+      "key": "group-01",
+      "outlets": 3,
+      "headline": "Accused Christmas Eve intruder rescued in Diggers Rest",
+      "links": [
+        "https://thewest.com.au/news/accused-christmas-eve-intruder-rescued-in-diggers-rest-c-23340171",
+        "https://www.heraldsun.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+        "https://www.theaustralian.com.au/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-02",
+      "outlets": 4,
+      "headline": "Alleged Xmas intruder rescued after chase",
+      "links": [
+        "https://www.adelaidenow.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+        "https://www.couriermail.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+        "https://www.dailytelegraph.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+        "https://www.themercury.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-03",
+      "outlets": 4,
+      "headline": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
+      "links": [
+        "https://www.adelaidenow.com.au/news/breaking-news/another-30-qantaslink-flights-canned-on-wednesday-amid-pilot-strike/news-story/a06499e2d22d83d9ddeb042e4919178d",
+        "https://www.dailytelegraph.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf",
+        "https://www.heraldsun.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf",
+        "https://www.themercury.com.au/news/nsw/aussie-travellers-face-christmas-day-chaos-at-airports-as-qantas-strikes-cancel-dozens-of-flights/news-story/11a87bf5e04c5dbdbda83ef0795d07bf"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-04",
+      "outlets": 2,
+      "headline": "Bankrupt hospitality tycoon Jon Adgemis spotted shopping at Bondi Dior amid $1.8bn collapse",
+      "links": [
+        "https://www.couriermail.com.au/news/bankrupt-hospitality-tycoon-jon-adgemis-spotted-shopping-at-bondi-dior-amid-18bn-collapse/news-story/70f5decf83db7b1cc0dd2466d054909c",
+        "https://www.themercury.com.au/news/bankrupt-hospitality-tycoon-jon-adgemis-spotted-shopping-at-bondi-dior-amid-18bn-collapse/news-story/70f5decf83db7b1cc0dd2466d054909c"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-05",
+      "outlets": 4,
+      "headline": "Ben Roberts-Smith issues Christmas message to deployed troops amid war crimes legal battle",
+      "links": [
+        "https://www.couriermail.com.au/news/national/ben-robertssmith-issues-christmas-message-to-deployed-troops-amid-war-crimes-legal-battle/news-story/52a80a0af876fe3d3208ea8db9a2eb68",
+        "https://www.dailytelegraph.com.au/news/national/ben-robertssmith-issues-christmas-message-to-deployed-troops-amid-war-crimes-legal-battle/news-story/52a80a0af876fe3d3208ea8db9a2eb68",
+        "https://www.heraldsun.com.au/news/national/ben-robertssmith-issues-christmas-message-to-deployed-troops-amid-war-crimes-legal-battle/news-story/52a80a0af876fe3d3208ea8db9a2eb68",
+        "https://www.themercury.com.au/news/national/ben-robertssmith-issues-christmas-message-to-deployed-troops-amid-war-crimes-legal-battle/news-story/52a80a0af876fe3d3208ea8db9a2eb68"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-06",
+      "outlets": 5,
+      "headline": "Bodies of three children found as search continues for missing brothers off Bicheno",
+      "links": [
+        "https://www.adelaidenow.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "https://www.couriermail.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "https://www.dailytelegraph.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "https://www.heraldsun.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595",
+        "https://www.themercury.com.au/news/tasmania/air-and-sea-search-launched-for-five-people-including-three-children-missing-off-bicheno/news-story/0e5663bdb431502fb6b4049aa51d7595"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-07",
+      "outlets": 4,
+      "headline": "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026",
+      "links": [
+        "https://www.adelaidenow.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde",
+        "https://www.couriermail.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde",
+        "https://www.heraldsun.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde",
+        "https://www.themercury.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-08",
+      "outlets": 2,
+      "headline": "Christmas Day king tide inundates Brisbane bayside and coastal streets",
+      "links": [
+        "https://www.smh.com.au/national/queensland/christmas-day-king-tide-inundates-brisbane-bayside-and-coastal-streets-20261225-p61os5.html",
+        "https://www.theage.com.au/national/queensland/christmas-day-king-tide-inundates-brisbane-bayside-and-coastal-streets-20261225-p61os5.html"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-09",
+      "outlets": 3,
+      "headline": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+      "links": [
+        "https://www.adelaidenow.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "https://www.heraldsun.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-10",
+      "outlets": 3,
+      "headline": "Damaging winds and flood alerts hit NSW coast during wild Christmas storm",
+      "links": [
+        "https://www.adelaidenow.com.au/news/national/damaging-winds-and-flood-alerts-hit-nsw-coast-during-wild-christmas-storm/news-story/66310f1de43acafe2c0b0b46fa87683a",
+        "https://www.heraldsun.com.au/news/national/damaging-winds-and-flood-alerts-hit-nsw-coast-during-wild-christmas-storm/news-story/66310f1de43acafe2c0b0b46fa87683a",
+        "https://www.theaustralian.com.au/breaking-news/damaging-winds-and-flood-alerts-hit-nsw-coast-during-wild-christmas-storm/news-story/66310f1de43acafe2c0b0b46fa87683a"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-11",
+      "outlets": 5,
+      "headline": "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+      "links": [
+        "https://www.adelaidenow.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+        "https://www.couriermail.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+        "https://www.dailytelegraph.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+        "https://www.heraldsun.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+        "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-12",
+      "outlets": 3,
+      "headline": "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal",
+      "links": [
+        "https://thewest.com.au/news/erin-patterson-convicted-mushroom-poisoner-awaits-decision-on-first-step-of-high-court-appeal-c-23340238",
+        "https://www.heraldsun.com.au/news/breaking-news/erin-patterson-convicted-mushroom-poisoner-awaits-decision-on-first-step-of-high-court-appeal/news-story/9a243ffd5beb720a76321f964ff4a534",
+        "https://www.theaustralian.com.au/news/latest-news/erin-patterson-convicted-mushroom-poisoner-awaits-decision-on-first-step-of-high-court-appeal/news-story/9a243ffd5beb720a76321f964ff4a534"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-13",
+      "outlets": 2,
+      "headline": "Families warned against wearing Crocs to MCG following SCG lockout drama",
+      "links": [
+        "https://www.adelaidenow.com.au/news/victoria/families-warned-against-wearing-crocs-to-mcg-following-scg-lockout-drama/news-story/570de3777e7931ee54ec5c8e597cbebd",
+        "https://www.heraldsun.com.au/news/victoria/families-warned-against-wearing-crocs-to-mcg-following-scg-lockout-drama/news-story/570de3777e7931ee54ec5c8e597cbebd"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-14",
+      "outlets": 2,
+      "headline": "Flash flooding in Sydney as wild Christmas winds, waves lash coastline",
+      "links": [
+        "https://www.smh.com.au/national/nsw/one-shower-after-another-sydney-braces-for-sodden-christmas-as-winds-lash-coastline-20261225-p61or0.html",
+        "https://www.theage.com.au/national/nsw/one-shower-after-another-sydney-braces-for-sodden-christmas-as-winds-lash-coastline-20261225-p61or0.html"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-15",
+      "outlets": 5,
+      "headline": "Fraser-McGurk unleashes another six-hitting blitz in Renegades win",
+      "links": [
+        "https://www.adelaidenow.com.au/sport/cricket/bbl16-live-melbourne-renegades-host-hobart-hurricanes-on-christmas-eve/news-story/b982094fc7bea00a504a789166f4a48e",
+        "https://www.couriermail.com.au/sport/cricket/bbl16-live-melbourne-renegades-host-hobart-hurricanes-on-christmas-eve/news-story/b982094fc7bea00a504a789166f4a48e",
+        "https://www.dailytelegraph.com.au/sport/cricket/bbl16-live-melbourne-renegades-host-hobart-hurricanes-on-christmas-eve/news-story/b982094fc7bea00a504a789166f4a48e",
+        "https://www.heraldsun.com.au/sport/cricket/bbl16-live-melbourne-renegades-host-hobart-hurricanes-on-christmas-eve/news-story/b982094fc7bea00a504a789166f4a48e",
+        "https://www.themercury.com.au/sport/cricket/bbl16-live-melbourne-renegades-host-hobart-hurricanes-on-christmas-eve/news-story/b982094fc7bea00a504a789166f4a48e"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-16",
+      "outlets": 3,
+      "headline": "Generations gather at Geelong’s Eastern Beach as crowds celebrate Christmas by the water",
+      "links": [
+        "https://www.couriermail.com.au/news/generations-gather-at-geelongs-eastern-beach-as-crowds-celebrate-christmas-by-the-water/news-story/765626ff620d3b25f86dc06410e5ab05",
+        "https://www.heraldsun.com.au/news/generations-gather-at-geelongs-eastern-beach-as-crowds-celebrate-christmas-by-the-water/news-story/765626ff620d3b25f86dc06410e5ab05",
+        "https://www.themercury.com.au/news/generations-gather-at-geelongs-eastern-beach-as-crowds-celebrate-christmas-by-the-water/news-story/765626ff620d3b25f86dc06410e5ab05"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-17",
+      "outlets": 2,
+      "headline": "I’m seeing a mood that goes deeper than politics. It’s on our roads, in our shops and at our schools",
+      "links": [
+        "https://www.smh.com.au/politics/federal/i-m-seeing-a-mood-that-goes-deeper-than-politics-it-s-on-our-roads-in-our-shops-and-at-our-schools-20261225-p61olu.html",
+        "https://www.theage.com.au/politics/federal/i-m-seeing-a-mood-that-goes-deeper-than-politics-it-s-on-our-roads-in-our-shops-and-at-our-schools-20261225-p61olu.html"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-18",
+      "outlets": 4,
+      "headline": "Jake Paul horror show as he is KO’ed by own fighter after ringwalk mockery",
+      "links": [
+        "https://www.adelaidenow.com.au/sport/boxing-mma/jake-paul-horror-show-as-he-is-koed-by-own-fighter-after-ringwalk-mockery/news-story/9c7c41f4f4030fa20df3ed2c69e8a4ea",
+        "https://www.dailytelegraph.com.au/sport/boxing-mma/jake-paul-horror-show-as-he-is-koed-by-own-fighter-after-ringwalk-mockery/news-story/9c7c41f4f4030fa20df3ed2c69e8a4ea",
+        "https://www.heraldsun.com.au/sport/boxing-mma/jake-paul-horror-show-as-he-is-koed-by-own-fighter-after-ringwalk-mockery/news-story/9c7c41f4f4030fa20df3ed2c69e8a4ea",
+        "https://www.themercury.com.au/sport/boxing-mma/jake-paul-horror-show-as-he-is-koed-by-own-fighter-after-ringwalk-mockery/news-story/9c7c41f4f4030fa20df3ed2c69e8a4ea"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-19",
+      "outlets": 5,
+      "headline": "Jason Gillespie exclusive: Rest Alex Carey in Melbourne, bring back the Australian Cricket Academy",
+      "links": [
+        "https://www.adelaidenow.com.au/sport/cricket/jason-gillespie-exclusive-rest-alex-carey-in-melbourne-bring-back-the-australian-cricket-academy/news-story/f0faf2989f3bbc35c013948510ad92a3",
+        "https://www.couriermail.com.au/sport/cricket/jason-gillespie-exclusive-rest-alex-carey-in-melbourne-bring-back-the-australian-cricket-academy/news-story/f0faf2989f3bbc35c013948510ad92a3",
+        "https://www.dailytelegraph.com.au/sport/cricket/jason-gillespie-exclusive-rest-alex-carey-in-melbourne-bring-back-the-australian-cricket-academy/news-story/f0faf2989f3bbc35c013948510ad92a3",
+        "https://www.heraldsun.com.au/sport/cricket/jason-gillespie-exclusive-rest-alex-carey-in-melbourne-bring-back-the-australian-cricket-academy/news-story/f0faf2989f3bbc35c013948510ad92a3",
+        "https://www.theaustralian.com.au/sport/cricket/jason-gillespie-exclusive-rest-alex-carey-in-melbourne-bring-back-the-australian-cricket-academy/news-story/f0faf2989f3bbc35c013948510ad92a3"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-20",
+      "outlets": 3,
+      "headline": "Magnetic Island pair revive historic Santa tradition after record festive cruiser run",
+      "links": [
+        "https://www.couriermail.com.au/news/townsville/magnetic-island-pair-revive-historic-santa-tradition-after-record-festive-cruiser-run/news-story/19ec5f6c5ad03d3b091a17dc152c6a6d",
+        "https://www.heraldsun.com.au/news/townsville/magnetic-island-pair-revive-historic-santa-tradition-after-record-festive-cruiser-run/news-story/19ec5f6c5ad03d3b091a17dc152c6a6d",
+        "https://www.themercury.com.au/news/townsville/magnetic-island-pair-revive-historic-santa-tradition-after-record-festive-cruiser-run/news-story/19ec5f6c5ad03d3b091a17dc152c6a6d"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-21",
+      "outlets": 3,
+      "headline": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
+      "links": [
+        "https://thewest.com.au/news/crime/man-37-charged-over-christmas-eve-house-fire-which-left-property-with-500000-damage-bill-c-23340393",
+        "https://www.smh.com.au/national/western-australia/man-charged-over-500-000-christmas-eve-house-fire-in-perth-s-south-20261225-p61os9.html",
+        "https://www.theage.com.au/national/western-australia/man-charged-over-500-000-christmas-eve-house-fire-in-perth-s-south-20261225-p61os9.html"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-22",
+      "outlets": 4,
+      "headline": "Organised retail gangs shift tactics to target toys and meat in Christmas surge",
+      "links": [
+        "https://www.adelaidenow.com.au/business/organised-retail-gangs-shift-tactics-to-target-toys-and-meat-in-christmas-surge/news-story/463b794f7808c4d7c834fb8f70926e55",
+        "https://www.couriermail.com.au/business/organised-retail-gangs-shift-tactics-to-target-toys-and-meat-in-christmas-surge/news-story/463b794f7808c4d7c834fb8f70926e55",
+        "https://www.heraldsun.com.au/business/organised-retail-gangs-shift-tactics-to-target-toys-and-meat-in-christmas-surge/news-story/463b794f7808c4d7c834fb8f70926e55",
+        "https://www.theaustralian.com.au/business/retail/organised-retail-gangs-shift-tactics-to-target-toys-and-meat-in-christmas-surge/news-story/463b794f7808c4d7c834fb8f70926e55"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-23",
+      "outlets": 3,
+      "headline": "Police seize cocaine, cannabis and cash in major Townsville drug syndicate bust",
+      "links": [
+        "https://www.couriermail.com.au/news/townsville/police-seize-cocaine-cannabis-and-cash-in-major-townsville-drug-syndicate-bust/news-story/3c0c7e95beeb1be5fed44cc2a047832f",
+        "https://www.heraldsun.com.au/news/townsville/police-seize-cocaine-cannabis-and-cash-in-major-townsville-drug-syndicate-bust/news-story/3c0c7e95beeb1be5fed44cc2a047832f",
+        "https://www.themercury.com.au/news/townsville/police-seize-cocaine-cannabis-and-cash-in-major-townsville-drug-syndicate-bust/news-story/3c0c7e95beeb1be5fed44cc2a047832f"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-24",
+      "outlets": 4,
+      "headline": "Queen Camilla misses royal family Christmas church service after falling ill with flu",
+      "links": [
+        "https://www.adelaidenow.com.au/entertainment/celebrity-life/royals/queen-camilla-misses-royal-family-christmas-church-service-after-falling-ill-with-flu/news-story/6b9b629b0005fce271f2e0d654fdc78c",
+        "https://www.dailytelegraph.com.au/entertainment/celebrity-life/royals/queen-camilla-misses-royal-family-christmas-church-service-after-falling-ill-with-flu/news-story/6b9b629b0005fce271f2e0d654fdc78c",
+        "https://www.heraldsun.com.au/entertainment/celebrity-life/royals/queen-camilla-misses-royal-family-christmas-church-service-after-falling-ill-with-flu/news-story/6b9b629b0005fce271f2e0d654fdc78c",
+        "https://www.themercury.com.au/entertainment/celebrity-life/royals/queen-camilla-misses-royal-family-christmas-church-service-after-falling-ill-with-flu/news-story/6b9b629b0005fce271f2e0d654fdc78c"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-25",
+      "outlets": 5,
+      "headline": "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues",
+      "links": [
+        "https://www.adelaidenow.com.au/sport/nrl/sydney-roosters-sign-herbie-farnworth-on-major-deal-from-2028-as-dolphins-exodus-continues/news-story/a82494adc429f1d6fadaf6b0949e2719",
+        "https://www.couriermail.com.au/sport/nrl/sydney-roosters-sign-herbie-farnworth-on-major-deal-from-2028-as-dolphins-exodus-continues/news-story/a82494adc429f1d6fadaf6b0949e2719",
+        "https://www.dailytelegraph.com.au/sport/nrl/sydney-roosters-sign-herbie-farnworth-on-major-deal-from-2028-as-dolphins-exodus-continues/news-story/a82494adc429f1d6fadaf6b0949e2719",
+        "https://www.heraldsun.com.au/sport/nrl/sydney-roosters-sign-herbie-farnworth-on-major-deal-from-2028-as-dolphins-exodus-continues/news-story/a82494adc429f1d6fadaf6b0949e2719",
+        "https://www.theaustralian.com.au/sport/nrl/sydney-roosters-sign-herbie-farnworth-on-major-deal-from-2028-as-dolphins-exodus-continues/news-story/a82494adc429f1d6fadaf6b0949e2719"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-26",
+      "outlets": 4,
+      "headline": "Sydney shivers through coldest Christmas in 14 years as storms spark flash floods",
+      "links": [
+        "https://www.dailytelegraph.com.au/news/nsw/sydney-shivers-through-coldest-christmas-in-14-years-as-storms-spark-flash-floods/news-story/94958339c4e9caca9dc1af9b544149a5",
+        "https://www.heraldsun.com.au/news/nsw/sydney-shivers-through-coldest-christmas-in-14-years-as-storms-spark-flash-floods/news-story/94958339c4e9caca9dc1af9b544149a5",
+        "https://www.smh.com.au/national/wild-weather-floods-roads-across-sydney-on-christmas-day-20261225-p61oru.html",
+        "https://www.theage.com.au/national/wild-weather-floods-roads-across-sydney-on-christmas-day-20261225-p61oru.html"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-27",
+      "outlets": 2,
+      "headline": "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
+      "links": [
+        "https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
+        "https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-28",
+      "outlets": 2,
+      "headline": "Two men found dead after Tasmanian boating tragedy that also claimed lives of three children",
+      "links": [
+        "https://www.smh.com.au/national/three-children-drown-off-tasmanian-coast-search-for-two-men-continues-20261224-p61opp.html",
+        "https://www.theage.com.au/national/three-children-drown-off-tasmanian-coast-search-for-two-men-continues-20261224-p61opp.html"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-29",
+      "outlets": 3,
+      "headline": "Two teenagers charged over violent attack on Westfield Coomera security guard",
+      "links": [
+        "https://www.couriermail.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233",
+        "https://www.heraldsun.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233",
+        "https://www.themercury.com.au/news/gold-coast/two-teenagers-charged-over-violent-attack-on-westfield-coomera-security-guard/news-story/77e009ed70569132491e5d4c9ec08233"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-30",
+      "outlets": 2,
+      "headline": "VietJet Australia’s first plane arrives to take on Qantas and Virgin",
+      "links": [
+        "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
+        "https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-31",
+      "outlets": 4,
+      "headline": "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach",
+      "links": [
+        "https://thewest.com.au/news/damaging-winds-and-flood-alerts-hit-nsw-coast-during-wild-christmas-storm-c-23340356",
+        "https://www.smh.com.au/national/sydney-hit-by-wild-christmas-day-weather-20261225-p61osi.html",
+        "https://www.theage.com.au/national/sydney-hit-by-wild-christmas-day-weather-20261225-p61osi.html",
+        "https://www.theaustralian.com.au/nation/wild-scenes-as-beachgoers-lashed-by-massive-wave-at-popular-sydney-beach/news-story/2a66c9ef59c2a08ece94e3e92d6a1ac9"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-32",
+      "outlets": 2,
+      "headline": "You can shove your batteries and toilet paper. There is only one thing I’m stockpiling",
+      "links": [
+        "https://www.smh.com.au/lifestyle/life-and-relationships/you-can-shove-your-batteries-and-toilet-paper-there-is-only-one-thing-i-m-stockpiling-20261225-p61op7.html",
+        "https://www.theage.com.au/lifestyle/life-and-relationships/you-can-shove-your-batteries-and-toilet-paper-there-is-only-one-thing-i-m-stockpiling-20261225-p61op7.html"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-33",
+      "outlets": 2,
+      "headline": "‘An absolute no-go’: Construction halts on $250m north shore apartment complex",
+      "links": [
+        "https://www.smh.com.au/national/nsw/an-absolute-no-go-construction-halts-on-250m-north-shore-apartment-complex-20261225-p61opo.html",
+        "https://www.theage.com.au/national/nsw/an-absolute-no-go-construction-halts-on-250m-north-shore-apartment-complex-20261225-p61opo.html"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-34",
+      "outlets": 4,
+      "headline": "‘In time for Santa’: Geelong mum gives birth six minutes into Christmas Day",
+      "links": [
+        "https://www.adelaidenow.com.au/news/in-time-for-santa-geelong-mum-gives-birth-six-minutes-into-christmas-day/news-story/eda92afd07a987f8684278c79eaac233",
+        "https://www.couriermail.com.au/news/in-time-for-santa-geelong-mum-gives-birth-six-minutes-into-christmas-day/news-story/eda92afd07a987f8684278c79eaac233",
+        "https://www.heraldsun.com.au/news/in-time-for-santa-geelong-mum-gives-birth-six-minutes-into-christmas-day/news-story/eda92afd07a987f8684278c79eaac233",
+        "https://www.themercury.com.au/news/in-time-for-santa-geelong-mum-gives-birth-six-minutes-into-christmas-day/news-story/eda92afd07a987f8684278c79eaac233"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-35",
+      "outlets": 3,
+      "headline": "‘Stop being bystanders’: Prominent Australians urge unified fight against anti-Semitism after Bondi",
+      "links": [
+        "https://www.couriermail.com.au/news/nsw/stop-being-bystanders-prominent-australians-urge-unified-fight-against-antisemitism-after-bondi/news-story/b0303acb8597a0f254edd6955f49bf2a",
+        "https://www.dailytelegraph.com.au/news/nsw/stop-being-bystanders-prominent-australians-urge-unified-fight-against-antisemitism-after-bondi/news-story/b0303acb8597a0f254edd6955f49bf2a",
+        "https://www.themercury.com.au/news/nsw/stop-being-bystanders-prominent-australians-urge-unified-fight-against-antisemitism-after-bondi/news-story/b0303acb8597a0f254edd6955f49bf2a"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "single-36",
+      "outlets": 1,
+      "headline": "Anthony Albanese yet to confirm Christmas radio return after tense Susie Elelman exchange",
+      "links": [
+        "https://www.dailytelegraph.com.au/news/nsw/anthony-albanese-yet-to-confirm-christmas-radio-return-after-tense-susie-elelman-exchange/news-story/0a9a439a95c6f2e5539b53b4dcbb04b5"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-37",
+      "outlets": 1,
+      "headline": "Car bursts into flames in Christmas Day crash",
+      "links": [
+        "https://www.couriermail.com.au/news/queensland/drivers-escape-injury-after-car-bursts-into-flames-in-christmas-day-inala-crash/news-story/86a972f0f479592da97c89ca142f5f04"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-38",
+      "outlets": 1,
+      "headline": "Dad tries to sneak out for Christmas golf – then this happened",
+      "links": [
+        "https://www.adelaidenow.com.au/education/support/parenting/pga-pro-neil-sykes-reveals-hourbyhour-diary-of-surviving-christmas-day-with-family/news-story/69f21dc018c97a10ed58f5b613291ee6"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-39",
+      "outlets": 1,
+      "headline": "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+      "links": [
+        "https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-40",
+      "outlets": 1,
+      "headline": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+      "links": [
+        "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-41",
+      "outlets": 1,
+      "headline": "How a small charity airline aims to fix regional healthcare",
+      "links": [
+        "https://www.dailytelegraph.com.au/health/health-issues/cancer/outback-fouryearold-declared-cancerfree-as-little-wings-flies-sick-regional-children-home/news-story/661f734a1a196353120df4673e94e955"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-42",
+      "outlets": 1,
+      "headline": "Is Trump’s cut-price deal to snaffle a Washington landmark a grift too far?",
+      "links": [
+        "https://www.theguardian.com/us-news/2026/dec/24/donald-trump-american-red-cross-building"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-43",
+      "outlets": 1,
+      "headline": "Jess Wilson’s Christmas Eve bail laws defeat a wake-up call",
+      "links": [
+        "https://www.theaustralian.com.au/nation/christmas-eve-setback-a-lesson-in-humility-for-the-wilson-government/news-story/5f77dfe465581747b075efa93e4fd1ec"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-44",
+      "outlets": 1,
+      "headline": "Kate Middleton’s Christmas outfits through the years",
+      "links": [
+        "https://www.adelaidenow.com.au/entertainment/celebrity-life/kate-middletons-christmas-outfits-through-the-years/video/e5c40a01a67423fe7c1d96ca8dab7562"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-45",
+      "outlets": 1,
+      "headline": "Man fighting for life following suspected stolen vehicle crash in Perth’s eastern suburbs",
+      "links": [
+        "https://thewest.com.au/news/crime/man-fighting-for-life-following-suspected-stolen-vehicle-crash-in-perths-eastern-suburbs-c-23340678"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-46",
+      "outlets": 1,
+      "headline": "Police release CCTV of e-bike riders riding near Canley Hotel at the time Jason Buhach was shot dead",
+      "links": [
+        "https://www.dailytelegraph.com.au/news/nsw/police-release-cctv-of-ebike-riders-after-alleged-murder-of-jason-buhach-at-canley-hotel/news-story/e78c85744916361069f0f526e3489800"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-47",
+      "outlets": 1,
+      "headline": "Rare all-white panda in China makes ‘amazing’ survival into adulthood",
+      "links": [
+        "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-48",
+      "outlets": 1,
+      "headline": "Romantic partners offer only modest boost to life satisfaction, study finds",
+      "links": [
+        "https://www.theguardian.com/lifeandstyle/2026/dec/20/romantic-partners-life-satisfaction-study"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-49",
+      "outlets": 1,
+      "headline": "The brutal check that reveals if your pay rise made you poorer",
+      "links": [
+        "https://www.couriermail.com.au/business/opinion-analysis/ben-nash/the-brutal-check-that-reveals-if-your-pay-rise-made-you-poorer/news-story/b2c616720a62cc3b454ca4ba786d63f5"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-50",
+      "outlets": 1,
+      "headline": "These Australians face Christmas locked up in some of the world’s toughest prisons",
+      "links": [
+        "https://www.heraldsun.com.au/truecrimeaustralia/these-australians-face-christmas-locked-up-in-some-of-the-worlds-toughest-prisons/news-story/66d0256d467ac9191364e0ff5849765f"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-51",
+      "outlets": 1,
+      "headline": "Weather report for Mt Barker",
+      "links": [
+        "https://www.adelaidenow.com.au/messenger/adelaide-hills-murraylands/hyperlocal/heres-what-you-can-expect-with-tomorrows-mt-barker-weather/news-story/e5ce3220631dc132652a6fee6a4f3828"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-52",
+      "outlets": 1,
+      "headline": "Where to see the best sunsets near Canberra this summer",
+      "links": [
+        "https://www.canberratimes.com.au/story/9413001/where-to-watch-the-sunset-in-and-around-canberra-this-summer?src=rss"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-53",
+      "outlets": 1,
+      "headline": "Wild ride: how your super fund investments performed this year",
+      "links": [
+        "https://www.theaustralian.com.au/wealth/superannuation/super-funds-face-lowest-returns-in-four-years-despite-late-market-rally/news-story/55207e9f7a0d866996f83a28c6411d58"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-54",
+      "outlets": 1,
+      "headline": "‘Enough to make him intrigued’: Human remains found by fisherman at Bundaberg river mouth",
+      "links": [
+        "https://www.couriermail.com.au/news/queensland/bundaberg/suspected-human-remains-found-near-bundaberg-boat-ramp-days-before-christmas/news-story/d1cc4f88b506d3db39cfa16520c693d1"
+      ],
+      "handVerdict": "single"
+    },
+    {
+      "key": "single-55",
+      "outlets": 1,
+      "headline": "‘He just thinks he’s a monster’: Josh Finan on playing a tormented prison teacher, an addict and Gerry Adams",
+      "links": [
+        "https://www.theguardian.com/tv-and-radio/2026/dec/24/josh-finan-waiting-for-the-out-interview"
+      ],
+      "handVerdict": "single"
+    }
+  ]
+}

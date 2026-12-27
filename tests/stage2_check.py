@@ -1,0 +1,884 @@
+#!/usr/bin/env python3
+"""Offline Stage 2 checks: grouping, real fixture answer key, layout and site.
+
+Run with: python3 tests/stage2_check.py
+Every merge found in a check prints its outlets, shared words, anchor and time.
+"""
+
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+import random
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+COLLECTOR = ROOT / "collector" / "collect.py"
+FIXTURE = ROOT / "tests" / "stage2_fixture.json"
+ANSWER_KEY = ROOT / "tests" / "stage2_answer_key.json"
+APP_JS = ROOT / "docs" / "app.js"
+RUNS_JS = ROOT / "docs" / "runs.js"
+
+spec = importlib.util.spec_from_file_location("breadth_collect", COLLECTOR)
+c = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(c)
+
+PASS = 0
+FAIL = 0
+MERGE_LINES: list[str] = []
+
+
+def check(name: str, condition: bool, detail: str = "") -> bool:
+    global PASS, FAIL
+    if condition:
+        PASS += 1
+        print(f"PASS: {name}")
+    else:
+        FAIL += 1
+        print(f"FAIL: {name} {detail}")
+    return bool(condition)
+
+
+OUTLETS = [
+    {"id": "a", "name": "Outlet A", "label": "Leans left", "group": "Group One"},
+    {"id": "b", "name": "Outlet B", "label": "Leans right", "group": "Group One"},
+    {"id": "c", "name": "Outlet C", "label": "Centre", "group": "Group Two"},
+    {"id": "d", "name": "Outlet D", "label": "Split", "group": "Group Three"},
+]
+OUTLETS_MAP = c._load_outlets_from_list(OUTLETS)
+OWNER_TOTAL = c._owner_group_total(OUTLETS_MAP)
+
+
+def article(outlet: str, title: str, summary: str, published: str, suffix: str, section: str = "News") -> dict:
+    return {
+        "outlet": outlet,
+        "outletName": next((item["name"] for item in OUTLETS if item["id"] == outlet), outlet),
+        "title": title,
+        "link": f"https://example.com/{outlet}/{suffix}",
+        "published": published,
+        "section": section,
+        "summary": summary,
+    }
+
+
+def run_group(articles: list[dict], now: str, outlets=None) -> tuple[list[dict], list[dict]]:
+    trace: list[dict] = []
+    stories = c.group_articles(
+        articles,
+        outlets=OUTLETS if outlets is None else outlets,
+        now=now,
+        log_fn=None,
+        trace=trace,
+    )
+    for record in trace:
+        line = c._format_merge_line(record)
+        MERGE_LINES.append(line)
+    return stories, trace
+
+
+def partition(stories: list[dict]) -> set[frozenset[str]]:
+    return {frozenset(story.get("articleLinks") or []) for story in stories}
+
+
+def link_to_story(stories: list[dict]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for story in stories:
+        for link in story.get("articleLinks") or []:
+            result[link] = story["id"]
+    return result
+
+
+# ---------------------------------------------------------------------------
+# 1. Saved real articles against the hand-marked answer key
+# ---------------------------------------------------------------------------
+fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+answer_key = json.loads(ANSWER_KEY.read_text(encoding="utf-8"))
+fixture_articles = fixture["articles"]
+fixed_now = fixture["fixedNow"]
+key_groups = answer_key["groups"]
+key_link_to_key: dict[str, str] = {}
+for group in key_groups:
+    for link in group["links"]:
+        key_link_to_key[link] = group["key"]
+key_partition = {frozenset(group["links"]) for group in key_groups}
+
+real_stories, real_trace = run_group(fixture_articles, fixed_now)
+real_partition = partition(real_stories)
+real_links = {article["link"] for article in fixture_articles}
+
+check(
+    "saved real fixture and answer key cover every article exactly once",
+    len(fixture_articles) == fixture["articleCount"]
+    and len(fixture_articles) >= 100
+    and len(real_links) == len(fixture_articles)
+    and set(key_link_to_key) == real_links
+    and sum(len(group["links"]) for group in key_groups) == len(fixture_articles),
+    f"articles={len(fixture_articles)} key_links={len(key_link_to_key)}",
+)
+check(
+    "real fixture grouping matches the hand-marked answer key (zero wrong merges)",
+    real_partition == key_partition,
+    f"only_computed={len(real_partition - key_partition)} only_key={len(key_partition - real_partition)}",
+)
+multi_keys = [group for group in key_groups if group["outlets"] >= 2]
+check(
+    "real fixture has grouped stories with 3+ outlets and single-outlet stories",
+    len(multi_keys) >= 25
+    and any(group["outlets"] >= 3 for group in multi_keys)
+    and any(group["outlets"] == 1 for group in key_groups)
+    and all(
+        int(story["outletCount"]) == len(story["outlets"])
+        for story in real_stories
+    ),
+    f"multi={len(multi_keys)}",
+)
+check(
+    "every real fixture story has one outlet per article and every merge printed its words, anchor and time",
+    all(
+        len({entry["outlet"] for entry in story["outlets"]}) == int(story["outletCount"])
+        and len(story["outlets"]) == len(story["articleLinks"])
+        for story in real_stories
+    )
+    and all(
+        all(part in line for part in ("words=", "anchor=", "time="))
+        for line in [c._format_merge_line(record) for record in real_trace]
+    ),
+    f"merges={len(real_trace)}",
+)
+
+
+# ---------------------------------------------------------------------------
+# 2. 48 hour edge and 48 hour growth limit
+# ---------------------------------------------------------------------------
+t0 = "2026-12-20T00:00:00Z"
+edge_a = article("a", "Perth warehouse fire destroys homes", "Fire crews battle a warehouse blaze in Perth.", t0, "edge-a")
+edge_b = article("b", "Perth warehouse fire destroys homes", "Fire crews battle a warehouse blaze in Perth.", "2026-12-22T00:00:00Z", "edge-b")
+edge_c = article("c", "Perth warehouse fire destroys homes", "Fire crews battle a warehouse blaze in Perth.", "2026-12-22T00:01:00Z", "edge-c")
+edge_stories, _ = run_group([edge_a, edge_b], "2026-12-24T00:00:00Z")
+edge_late_stories, _ = run_group([edge_a, edge_c], "2026-12-24T00:00:00Z")
+check(
+    "articles exactly 48 hours apart join, and one minute later stays single outlet",
+    len(edge_stories) == 1
+    and edge_stories[0]["outletCount"] == 2
+    and len(edge_late_stories) == 2
+    and all(story["outletCount"] == 1 for story in edge_late_stories),
+    str({"edge": [(s["outletCount"], s["articleLinks"]) for s in edge_stories], "late": [(s["outletCount"], s["articleLinks"]) for s in edge_late_stories]}),
+)
+
+grow_a = article("a", "Harbour tunnel closure causes traffic chaos", "Traffic chaos as the harbour tunnel closes for repairs.", "2026-12-20T00:00:00Z", "grow-a")
+grow_b = article("b", "Harbour tunnel closure causes traffic chaos", "Traffic chaos as the harbour tunnel closes for repairs.", "2026-12-21T00:00:00Z", "grow-b")
+grow_c = article("c", "Harbour tunnel closure causes traffic chaos", "Traffic chaos as the harbour tunnel closes for repairs.", "2026-12-22T00:00:00Z", "grow-c")
+grow_stories, _ = run_group([grow_a, grow_b, grow_c], "2026-12-24T00:00:00Z")
+grow_d = article("d", "Harbour tunnel closure causes traffic chaos", "Traffic chaos as the harbour tunnel closes for repairs.", "2026-12-22T01:00:00Z", "grow-d")
+grow_late_stories, _ = run_group([grow_a, grow_d], "2026-12-24T00:00:00Z")
+check(
+    "a story grows up to 48 hours after its first article but not past 48 hours",
+    len(grow_stories) == 1
+    and grow_stories[0]["outletCount"] == 3
+    and set(grow_stories[0]["articleLinks"]) == {grow_a["link"], grow_b["link"], grow_c["link"]}
+    and len(grow_late_stories) == 2
+    and all(story["outletCount"] == 1 for story in grow_late_stories),
+    str({"grown": [(s["outletCount"], s["articleLinks"]) for s in grow_stories], "late": [(s["outletCount"], s["articleLinks"]) for s in grow_late_stories]}),
+)
+
+
+# ---------------------------------------------------------------------------
+# 3. Split signals: different people, places and numbers
+# ---------------------------------------------------------------------------
+people = [
+    article("a", "Premier Chris Minns opens new Sydney hospital", "The new Sydney hospital opens with more beds.", "2026-12-20T01:00:00Z", "people-a"),
+    article("b", "Premier Dominic Perrottet opens new Sydney hospital", "The new Sydney hospital opens with more beds.", "2026-12-20T02:00:00Z", "people-b"),
+]
+people_stories, _ = run_group(people, "2026-12-21T00:00:00Z")
+numbers = [
+    article("a", "Fire destroys 12 homes in Perth suburb", "Fire destroyed 12 homes in the Perth suburb overnight.", "2026-12-20T01:00:00Z", "num-a"),
+    article("b", "Fire destroys 20 homes in Perth suburb", "Fire destroyed 20 homes in the Perth suburb overnight.", "2026-12-20T02:00:00Z", "num-b"),
+]
+number_stories, _ = run_group(numbers, "2026-12-21T00:00:00Z")
+places = [
+    article("a", "Flood closes highway in Toowoomba", "A flood has closed the highway in Toowoomba.", "2026-12-20T01:00:00Z", "place-a"),
+    article("b", "Flood closes highway in Townsville", "A flood has closed the highway in Townsville.", "2026-12-20T02:00:00Z", "place-b"),
+]
+place_stories, _ = run_group(places, "2026-12-21T00:00:00Z")
+check(
+    "titles naming different people force a split",
+    len(people_stories) == 2 and all(s["outletCount"] == 1 for s in people_stories),
+    str([(s["outletCount"], s["headline"]) for s in people_stories]),
+)
+check(
+    "titles naming different numbers force a split",
+    len(number_stories) == 2 and all(s["outletCount"] == 1 for s in number_stories),
+    str([(s["outletCount"], s["headline"]) for s in number_stories]),
+)
+check(
+    "titles naming different places force a split",
+    len(place_stories) == 2 and all(s["outletCount"] == 1 for s in place_stories),
+    str([(s["outletCount"], s["headline"]) for s in place_stories]),
+)
+
+
+# ---------------------------------------------------------------------------
+# 4. Sports scores
+# ---------------------------------------------------------------------------
+sport_a = article(
+    "a", "Lions beat Magpies 96-68 in grand final",
+    "The Lions beat the Magpies 96 to 68 at the MCG.", "2026-12-20T05:00:00Z", "sport-a", section="Sport",
+)
+sport_b = article(
+    "b", "Lions down Magpies 96-68 in grand final",
+    "The Lions beat the Magpies 96 to 68 at the MCG.", "2026-12-20T06:00:00Z", "sport-b", section="Sport",
+)
+sport_same, _ = run_group([sport_a, sport_b], "2026-12-21T00:00:00Z")
+sport_c = article(
+    "c", "Lions beat Magpies 96-70 in grand final",
+    "The Lions beat the Magpies 96 to 70 at the MCG.", "2026-12-20T06:00:00Z", "sport-c", section="Sport",
+)
+sport_diff, _ = run_group([sport_a, sport_c], "2026-12-21T00:00:00Z")
+sport_facts = sport_same[0]["sharedFacts"] if sport_same else []
+check(
+    "sports reports with the same teams and score merge using the team name anchors",
+    len(sport_same) == 1
+    and sport_same[0]["outletCount"] == 2
+    and any(fact in ("96", "68") for fact in sport_facts)
+    and len(sport_same[0]["outlets"]) == 2,
+    str([(s["outletCount"], s["sharedFacts"]) for s in sport_same]),
+)
+check(
+    "sports reports with different scores split",
+    len(sport_diff) == 2 and all(s["outletCount"] == 1 for s in sport_diff),
+    str([(s["outletCount"], s["headline"]) for s in sport_diff]),
+)
+
+
+# ---------------------------------------------------------------------------
+# 5. Two stories that share only common or generic words
+# ---------------------------------------------------------------------------
+common_a = article(
+    "a", "Police update: new court live blog says highway crash",
+    "Police update: live court blog says new details after highway crash.", "2026-12-20T01:00:00Z", "common-a",
+)
+common_b = article(
+    "b", "Police update: new court live blog says river rescue",
+    "Police update: live court blog says new details after river rescue.", "2026-12-20T02:00:00Z", "common-b",
+)
+common_c = article(
+    "c", "Perth police update: man charged after court hearing",
+    "Perth police update: man charged after court hearing.", "2026-12-20T03:00:00Z", "common-c",
+)
+common_stories, _ = run_group([common_a, common_b, common_c], "2026-12-21T00:00:00Z")
+check(
+    "two stories sharing only generic words (live, update, police, court, new, says) do not merge",
+    len(common_stories) == 3 and all(s["outletCount"] == 1 for s in common_stories),
+    str([(s["outletCount"], s["headline"]) for s in common_stories]),
+)
+check(
+    "common generic words are dropped from meaningful tokens",
+    {"live", "update", "police", "court", "new", "says"}.isdisjoint(c._meaningful_tokens("live update police court new says")),
+    str(c._meaningful_tokens("live update police court new says")),
+)
+
+
+# ---------------------------------------------------------------------------
+# 6. Story growth across a Melbourne month change and no story spanning files
+# ---------------------------------------------------------------------------
+month_a = article(
+    "a", "New Year fireworks draw huge crowds to Sydney harbour",
+    "Huge crowds filled the Sydney harbour for New Year fireworks.", "2026-12-31T12:30:00Z", "month-a",
+)
+month_b = article(
+    "b", "New Year fireworks draw huge crowds to Sydney harbour",
+    "Huge crowds filled the Sydney harbour for New Year fireworks.", "2026-12-31T13:30:00Z", "month-b",
+)
+month_c = article(
+    "c", "December market closes with steady sales",
+    "The December market closed with steady sales.", "2026-12-30T01:00:00Z", "month-c",
+)
+month_stories, _ = run_group([month_a, month_b, month_c], "2027-01-02T00:00:00Z")
+month_entries, month_files = c.build_shard_files([month_a, month_b, month_c], stories=month_stories)
+month_shards = {name: json.loads(raw.decode("utf-8")) for name, raw in month_files.items()}
+new_year_story = next((story for story in month_stories if len(story["articleLinks"]) == 2), None)
+new_year_file = None
+for name, shard_doc in month_shards.items():
+    ids = {story["id"] for story in shard_doc.get("stories", [])}
+    if new_year_story and new_year_story["id"] in ids:
+        new_year_file = name
+new_year_doc = month_shards.get(new_year_file or "", {})
+check(
+    "a story that grows across New Year stays whole in the newest article's Melbourne month shard",
+    new_year_story is not None
+    and new_year_file == "stories/2027-01.json"
+    and set(new_year_story["articleLinks"]) == {month_a["link"], month_b["link"]}
+    and set(new_year_story["articleLinks"]) <= {a["link"] for a in new_year_doc.get("articles", [])}
+    and "stories/2027-01-2.json" not in month_shards,
+    str({name: [s["id"] for s in doc.get("stories", [])] for name, doc in month_shards.items()}),
+)
+# Validate the actual files through the collector layout check in a temp folder.
+with tempfile.TemporaryDirectory() as tmp:
+    tmp_path = Path(tmp)
+    (tmp_path / "stories").mkdir(parents=True)
+    for name, raw in month_files.items():
+        (tmp_path / name).write_bytes(raw)
+    outlet_counts: dict[str, int] = {}
+    for item in (month_a, month_b, month_c):
+        outlet_counts[item["outlet"]] = outlet_counts.get(item["outlet"], 0) + 1
+    temp_index = {
+        "version": c.SHARD_VERSION,
+        "updated": "2027-01-02T00:00:00Z",
+        "total": 3,
+        "articles": [month_a, month_b, month_c],
+        "storyCount": len(month_stories),
+        "storyIds": [sid for entry in month_entries for sid in entry.get("storyIds", [])],
+        "outletCounts": outlet_counts,
+        "shards": month_entries,
+    }
+    (tmp_path / "index.json").write_text(json.dumps(temp_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    layout_errors = c.validate_shard_layout(temp_index, index_path=tmp_path / "index.json")
+check(
+    "collector layout validation accepts the cross-month story and reports no story spanning files",
+    layout_errors == [] and all(len(raw) <= c.SHARD_MAX_BYTES for raw in month_files.values()),
+    str(layout_errors),
+)
+all_links_by_file: dict[str, set[str]] = {}
+for name, shard_doc in month_shards.items():
+    for article_item in shard_doc.get("articles", []):
+        all_links_by_file.setdefault(article_item["link"], set()).add(name)
+check(
+    "no article or story appears in two shard files",
+    all(len(files) == 1 for files in all_links_by_file.values())
+    and all(
+        len({
+            name for name, shard_doc in month_shards.items()
+            if any(item["id"] == story_item["id"] for item in shard_doc.get("stories", []))
+        }) == 1
+        for story_item in month_stories
+    ),
+    str(all_links_by_file),
+)
+
+
+# ---------------------------------------------------------------------------
+# 7. Failed grouping keeps every article and logs the failure
+# ---------------------------------------------------------------------------
+failure_logs: list[str] = []
+original_group = c.group_articles
+
+
+def broken_group(*args, **kwargs):
+    raise RuntimeError("simulated grouping failure")
+
+
+failure_articles = [
+    article("a", "Harbour bridge repairs finish early", "Repairs on the harbour bridge finished early.", "2026-12-20T01:00:00Z", "fail-a"),
+    article("b", "Harbour bridge repairs finish early", "Repairs on the harbour bridge finished early.", "2026-12-20T02:00:00Z", "fail-b"),
+    article("c", "Harbour bridge repairs finish early", "Repairs on the harbour bridge finished early.", "2026-12-20T03:00:00Z", "fail-c"),
+]
+try:
+    c.group_articles = broken_group
+    fallback_stories = c._safe_group_articles(
+        failure_articles,
+        OUTLETS_MAP,
+        OWNER_TOTAL,
+        datetime(2026, 12, 21, tzinfo=timezone.utc),
+        failure_logs.append,
+    )
+finally:
+    c.group_articles = original_group
+fallback_links = [link for story in fallback_stories for link in story.get("articleLinks") or []]
+check(
+    "failed grouping logs the error and keeps every article as a single-outlet story",
+    len(fallback_stories) == len(failure_articles)
+    and all(story["outletCount"] == 1 for story in fallback_stories)
+    and sorted(fallback_links) == sorted(item["link"] for item in failure_articles)
+    and any("Grouping failed" in line and "keeping 3 article" in line for line in failure_logs),
+    str(failure_logs),
+)
+
+
+# ---------------------------------------------------------------------------
+# 8. Order independence, late updates, 14 day cutoff, over 20 outlets
+# ---------------------------------------------------------------------------
+order_now = "2026-12-21T00:00:00Z"
+order_base = [
+    article("a", "Harbour bridge repairs finish early", "Repairs on the harbour bridge finished early.", "2026-12-20T01:00:00Z", "ord-a"),
+    article("b", "Harbour bridge repairs finish early", "Repairs on the harbour bridge finished early.", "2026-12-20T01:10:00Z", "ord-b"),
+    article("c", "Ferry timetable changes for summer", "The ferry timetable changes for summer services.", "2026-12-20T02:00:00Z", "ord-c"),
+    article("a", "Ferry timetable changes for summer", "The ferry timetable changes for summer services.", "2026-12-20T02:20:00Z", "ord-d"),
+    article("d", "Library roof leaks after heavy rain", "The library roof leaked after heavy rain overnight.", "2026-12-20T03:00:00Z", "ord-e"),
+]
+order_forward, _ = run_group(order_base, order_now)
+order_reverse, _ = run_group(list(reversed(order_base)), order_now)
+shuffled = list(order_base)
+random.Random(7).shuffle(shuffled)
+order_shuffled, _ = run_group(shuffled, order_now)
+order_signature = lambda stories: sorted(
+    (story["id"], story["headline"], story["outletCount"], story["sharedFacts"], story["first"], sorted(story["articleLinks"]))
+    for story in stories
+)
+check(
+    "grouping result does not depend on article order",
+    order_signature(order_forward) == order_signature(order_reverse) == order_signature(order_shuffled),
+    f"forward={len(order_forward)} reverse={len(order_reverse)} shuffled={len(order_shuffled)}",
+)
+
+late_a1 = article("a", "Mayor announces new park for families in Parramatta", "The mayor announced a new park for families in Parramatta.", "2026-12-20T01:00:00Z", "late-a1")
+late_a2 = article("a", "Mayor announces new park for families in Parramatta", "UPDATE: The mayor announced a new park for families in Parramatta.", "2026-12-20T03:00:00Z", "late-a2")
+late_b = article("b", "Mayor announces new park for families in Parramatta", "The mayor announced a new park for families in Parramatta.", "2026-12-20T04:00:00Z", "late-b")
+late_stories, _ = run_group([late_a1, late_a2, late_b], "2026-12-21T00:00:00Z")
+late_map = link_to_story(late_stories)
+check(
+    "late update keeps the first version eligible, is not double counted, and stays single outlet",
+    late_map[late_a1["link"]] == late_map[late_b["link"]]
+    and late_map[late_a2["link"]] not in (late_map[late_a1["link"]], late_map[late_b["link"]])
+    and len(late_stories) == 2
+    and sum(len(story["articleLinks"]) for story in late_stories) == 3,
+    str([(s["outletCount"], s["articleLinks"]) for s in late_stories]),
+)
+
+old_a = article("a", "Old mine report released to public", "The old mine report was released to the public.", "2026-12-10T11:00:00Z", "old-a")
+old_b = article("b", "Old mine report released to public", "The old mine report was released to the public.", "2026-12-10T12:00:00Z", "old-b")
+recent_a = article("a", "Recent mine report released to public", "The recent mine report was released to the public.", "2026-12-12T11:00:00Z", "recent-a")
+recent_b = article("b", "Recent mine report released to public", "The recent mine report was released to the public.", "2026-12-12T12:00:00Z", "recent-b")
+old_stories, _ = run_group([old_a, old_b, recent_a, recent_b], "2026-12-25T12:00:00Z")
+old_map = link_to_story(old_stories)
+check(
+    "articles older than 14 days stay single outlet while recent articles still group",
+    old_map[old_a["link"]] != old_map[old_b["link"]]
+    and old_map[recent_a["link"]] == old_map[recent_b["link"]]
+    and len(old_stories) == 3,
+    str([(s["outletCount"], s["articleLinks"]) for s in old_stories]),
+)
+
+big_articles = [
+    article(f"o{i:02d}", "Regional rail line reopens after major upgrade", f"Regional rail line reopens after major upgrade, operator {i} reports.", "2026-12-20T01:00:00Z", f"big-{i}")
+    for i in range(25)
+]
+big_outlets = [{"id": f"o{i:02d}", "name": f"Outlet {i}", "label": "Centre", "group": f"Group {i}"} for i in range(25)]
+big_logs: list[str] = []
+big_stories = c.group_articles(big_articles, outlets=big_outlets, now="2026-12-21T00:00:00Z", log_fn=big_logs.append, trace=[])
+check(
+    "more than 20 outlets never share one story and the oversized split is reported",
+    len(big_stories) >= 2
+    and all(story["outletCount"] <= c.MAX_STORY_OUTLETS for story in big_stories)
+    and sum(len(story["articleLinks"]) for story in big_stories) == 25
+    and any("grouping-report:" in line and "more than 20" in line for line in big_logs),
+    f"sizes={[s['outletCount'] for s in big_stories]} logs={big_logs[:2]}",
+)
+
+
+# ---------------------------------------------------------------------------
+# 9. Rule details, story fields, folding, snippets, owner groups
+# ---------------------------------------------------------------------------
+check(
+    "word folding matches tested and testing, lower case and punctuation are ignored",
+    c._fold_word("testing") == c._fold_word("tested")
+    and c._fold_word("Policies") == c._fold_word("policy")
+    and "council" in c._meaningful_tokens("Council, COUNCIL! council")
+    and "Tested" not in c._meaningful_tokens("Tested TESTING."),
+    f"{c._fold_word('testing')} {c._fold_word('tested')}",
+)
+
+fold_a = article("a", "Perth council testing new bus routes", "Perth council is testing new bus routes across the city.", "2026-12-20T01:00:00Z", "fold-a")
+fold_b = article("b", "Perth council tested new bus routes", "Perth council tested new bus routes across the city.", "2026-12-20T02:00:00Z", "fold-b")
+fold_c = article("c", "Perth council tested new bus routes", "Perth council tested new bus routes across the city.", "2026-12-20T03:00:00Z", "fold-c")
+fold_d = article("d", "Perth council tested new bus routes", "Perth council tested new bus routes across the city.", "2026-12-20T04:00:00Z", "fold-d")
+fold_stories, _ = run_group([fold_a, fold_b, fold_c, fold_d], "2026-12-21T00:00:00Z")
+fold_story = fold_stories[0] if len(fold_stories) == 1 else {}
+check(
+    "headline picks the words most outlets used, first outlet and minutes ahead are right",
+    fold_story.get("outletCount") == 4
+    and fold_story.get("headline") == "Perth council tested new bus routes"
+    and fold_story.get("first", {}).get("outlet") == "a"
+    and fold_story.get("minutesAhead") == 60
+    and fold_story.get("ownerGroupCount") == 3
+    and fold_story.get("ownerGroupTotal") == 3
+    and fold_story.get("split") == {"left": 1, "split": 1, "right": 1, "centre": 1, "unrated": 0},
+    str({k: fold_story.get(k) for k in ("outletCount", "headline", "first", "split", "ownerGroupCount")}),
+)
+check(
+    "every story outlet has a label, its own headline and a clean snippet of at most 200 characters",
+    all(
+        entry.get("label") and entry.get("headline") and len(entry.get("snippet") or "") <= 200
+        for story in fold_stories + real_stories
+        for entry in story["outlets"]
+    )
+    and "summary" not in fold_story,
+    str([len(entry.get("snippet") or "") for entry in fold_story.get("outlets", [])]),
+)
+long_summary = ("Words about the harbour fire and rescue operation " * 12).rstrip()
+long_a = article("a", "Harbour fire rescue operation continues", long_summary, "2026-12-20T01:00:00Z", "long-a")
+long_b = article("b", "Harbour fire rescue operation continues", long_summary, "2026-12-20T02:00:00Z", "long-b")
+long_stories, _ = run_group([long_a, long_b], "2026-12-21T00:00:00Z")
+long_snippet = long_stories[0]["outlets"][0]["snippet"] if long_stories else ""
+check(
+    "long snippets are cut clean at 200 characters without a broken word or bad punctuation",
+    len(long_snippet) <= 200
+    and long_snippet
+    and not long_snippet.endswith(("…,", "… ", "…-", "…;", "…:"))
+    and not (len(long_snippet) == 200 and long_snippet[-1].isalnum() and len(long_summary) > 200 and long_summary[200].isalnum()),
+    f"len={len(long_snippet)} end={long_snippet[-12:]!r}",
+)
+
+few_a = article("a", "Rescue teams search harbour for missing boat", "Rescue teams searched the harbour for a missing boat.", "2026-12-20T01:00:00Z", "few-a")
+few_b = article("b", "Rescue teams search harbour for missing boat", "Distinct detail one about weather and a separate detail.", "2026-12-20T02:00:00Z", "few-b")
+few_stories, _ = run_group([few_a, few_b], "2026-12-21T00:00:00Z")
+check(
+    "shared facts appear only in most snippets and few facts uses the few-details flag",
+    len(few_stories) == 1
+    and few_stories[0]["sharedFacts"] == []
+    and few_stories[0]["sharedFactsFew"] is True,
+    str(few_stories[0]["sharedFacts"] if few_stories else None),
+)
+
+ungrouped_outlets = [
+    {"id": "a", "name": "Outlet A", "label": "Leans left", "group": "Group One"},
+    {"id": "b", "name": "Outlet B", "label": "Leans right"},
+]
+ungrouped_stories, _ = run_group(
+    [
+        article("a", "Library roof leaks after heavy rain", "The library roof leaked after heavy rain overnight.", "2026-12-20T01:00:00Z", "ungroup-a"),
+        article("b", "Library roof leaks after heavy rain", "The library roof leaked after heavy rain overnight.", "2026-12-20T02:00:00Z", "ungroup-b"),
+    ],
+    "2026-12-21T00:00:00Z",
+    outlets=ungrouped_outlets,
+)
+ungrouped_story = ungrouped_stories[0] if ungrouped_stories else {}
+check(
+    "an outlet without an owner group counts as its own group in totals and story counts",
+    ungrouped_story.get("ownerGroupTotal") == 2
+    and ungrouped_story.get("ownerGroupCount") == 2
+    and sorted(ungrouped_story.get("ownerGroups") or []) == ["Group One", "Outlet B"],
+    str({k: ungrouped_story.get(k) for k in ("ownerGroupCount", "ownerGroupTotal", "ownerGroups")}),
+)
+
+
+# ---------------------------------------------------------------------------
+# 10. Shard size limit and the site byte-limit check
+# ---------------------------------------------------------------------------
+fixture_entries, fixture_files = c.build_shard_files(fixture_articles, stories=real_stories)
+check(
+    "real fixture shards stay at or under the 500,000 byte limit and keep every article and story",
+    fixture_entries
+    and all(len(raw) <= c.SHARD_MAX_BYTES for raw in fixture_files.values())
+    and all(entry["bytes"] == len(fixture_files[entry["file"]]) for entry in fixture_entries)
+    and sum(entry["count"] for entry in fixture_entries) == len(fixture_articles)
+    and sum(entry["storyCount"] for entry in fixture_entries) == len(real_stories),
+    str([(entry["file"], entry["count"], entry["storyCount"], entry["bytes"]) for entry in fixture_entries]),
+)
+
+app_source = APP_JS.read_text(encoding="utf-8")
+check(
+    "the site has a 500 KB shard byte limit check",
+    "SHARD_BYTE_LIMIT = 500000" in app_source
+    and "over the 500 KB limit" in app_source
+    and "bytes > SHARD_BYTE_LIMIT" in app_source,
+    "missing site limit check",
+)
+
+
+# ---------------------------------------------------------------------------
+# 11. Site story cards, search, filters, Load older and count line (Node)
+# ---------------------------------------------------------------------------
+def site_probe() -> dict:
+    outlets_doc = {
+        "outlets": [
+            {"id": "outlet-a", "name": "Outlet A", "label": "Leans left", "group": "Group One"},
+            {"id": "outlet-b", "name": "Outlet B", "label": "Leans right", "group": "Group One"},
+            {"id": "outlet-c", "name": "Outlet C", "label": "Centre", "group": "Group Two"},
+        ]
+    }
+    multi_story = {
+        "id": "s_multi",
+        "headline": "Harbour warehouse fire destroys 12 homes",
+        "published": "2026-12-20T02:00:00Z",
+        "section": "News",
+        "outlets": [
+            {"outlet": "outlet-a", "outletName": "Outlet A", "label": "Leans left", "group": "Group One",
+             "headline": "Harbour warehouse fire destroys 12 homes", "snippet": "Fire crews fought the harbour warehouse blaze.",
+             "link": "https://example.com/a/multi", "published": "2026-12-20T01:00:00Z", "section": "News"},
+            {"outlet": "outlet-b", "outletName": "Outlet B", "label": "Leans right", "group": "Group One",
+             "headline": "Harbour warehouse fire destroys 12 homes", "snippet": "Fire crews fought the harbour warehouse blaze.",
+             "link": "https://example.com/b/multi", "published": "2026-12-20T02:00:00Z", "section": "News"},
+        ],
+        "outletCount": 2,
+        "ownerGroupCount": 1,
+        "ownerGroupTotal": 2,
+        "ownerGroups": ["Group One"],
+        "first": {"outlet": "outlet-a", "outletName": "Outlet A", "published": "2026-12-20T01:00:00Z", "minutesAhead": 60},
+        "minutesAhead": 60,
+        "split": {"left": 1, "split": 0, "right": 1, "centre": 0, "unrated": 0},
+        "sharedFacts": ["harbour", "12"],
+        "sharedFactsFew": False,
+        "articleLinks": ["https://example.com/a/multi", "https://example.com/b/multi"],
+    }
+    newest_single = {
+        "id": "s_new_single",
+        "headline": "Newest single headline",
+        "published": "2026-12-19T02:00:00Z",
+        "section": "News",
+        "outlets": [{"outlet": "outlet-c", "outletName": "Outlet C", "label": "Centre", "group": "Group Two",
+                     "headline": "Newest single headline", "snippet": "Newest single snippet.",
+                     "link": "https://example.com/c/new", "published": "2026-12-19T02:00:00Z", "section": "News"}],
+        "outletCount": 1,
+        "ownerGroupCount": 1,
+        "ownerGroupTotal": 2,
+        "ownerGroups": ["Group Two"],
+        "first": {"outlet": "outlet-c", "outletName": "Outlet C", "published": "2026-12-19T02:00:00Z", "minutesAhead": 0},
+        "minutesAhead": 0,
+        "split": {"left": 0, "split": 0, "right": 0, "centre": 1, "unrated": 0},
+        "sharedFacts": [],
+        "sharedFactsFew": True,
+        "articleLinks": ["https://example.com/c/new"],
+    }
+    older_a = {
+        "id": "s_old_a", "headline": "Oldest single headline", "published": "2026-12-18T02:00:00Z", "section": "News",
+        "outlets": [{"outlet": "outlet-a", "outletName": "Outlet A", "label": "Leans left", "group": "Group One",
+                     "headline": "Oldest single headline", "snippet": "Oldest snippet.",
+                     "link": "https://example.com/a/old", "published": "2026-12-18T02:00:00Z", "section": "News"}],
+        "outletCount": 1, "ownerGroupCount": 1, "ownerGroupTotal": 2, "ownerGroups": ["Group One"],
+        "first": {"outlet": "outlet-a", "outletName": "Outlet A", "published": "2026-12-18T02:00:00Z", "minutesAhead": 0},
+        "minutesAhead": 0, "split": {"left": 1, "split": 0, "right": 0, "centre": 0, "unrated": 0},
+        "sharedFacts": [], "sharedFactsFew": True, "articleLinks": ["https://example.com/a/old"],
+    }
+    older_b = {
+        "id": "s_old_b", "headline": "Older second headline", "published": "2026-12-17T02:00:00Z", "section": "News",
+        "outlets": [{"outlet": "outlet-b", "outletName": "Outlet B", "label": "Leans right", "group": "Group One",
+                     "headline": "Older second headline", "snippet": "Older snippet.",
+                     "link": "https://example.com/b/old", "published": "2026-12-17T02:00:00Z", "section": "News"}],
+        "outletCount": 1, "ownerGroupCount": 1, "ownerGroupTotal": 2, "ownerGroups": ["Group One"],
+        "first": {"outlet": "outlet-b", "outletName": "Outlet B", "published": "2026-12-17T02:00:00Z", "minutesAhead": 0},
+        "minutesAhead": 0, "split": {"left": 0, "split": 0, "right": 1, "centre": 0, "unrated": 0},
+        "sharedFacts": [], "sharedFactsFew": True, "articleLinks": ["https://example.com/b/old"],
+    }
+    data = {
+        "index.json": {
+            "version": 2, "updated": "2026-12-20T03:00:00Z", "total": 5, "storyCount": 4,
+            "storyIds": ["s_multi", "s_new_single", "s_old_a", "s_old_b"],
+            "outletCounts": {"outlet-a": 2, "outlet-b": 2, "outlet-c": 1},
+            "outletStoryCounts": {"outlet-a": 2, "outlet-b": 2, "outlet-c": 1},
+            "labelStoryCounts": {"Leans left": 2, "Leans right": 2, "Centre": 1},
+            "ownerGroupTotal": 2,
+            "shards": [
+                {"month": "2026-12", "part": 1, "file": "stories/2026-12.json", "count": 2, "storyCount": 2, "bytes": 1000, "storyIds": ["s_old_a", "s_old_b"]},
+                {"month": "2027-01", "part": 1, "file": "stories/2027-01.json", "count": 3, "storyCount": 2, "bytes": 1000, "storyIds": ["s_multi", "s_new_single"]},
+            ],
+            "quality": {"groupedStories": 1, "singleOutletStories": 3},
+        },
+        "outlets.json": outlets_doc,
+        "health.json": {"outlets": []},
+        "stories/2027-01.json": {
+            "month": "2027-01", "part": 1, "count": 3, "storyCount": 2,
+            "stories": [multi_story, newest_single],
+            "articles": [
+                {"outlet": "outlet-a", "title": "Harbour warehouse fire destroys 12 homes", "summary": "Fire crews fought the harbour warehouse blaze.", "link": "https://example.com/a/multi", "published": "2026-12-20T01:00:00Z", "section": "News"},
+                {"outlet": "outlet-b", "title": "Harbour warehouse fire destroys 12 homes", "summary": "Fire crews fought the harbour warehouse blaze.", "link": "https://example.com/b/multi", "published": "2026-12-20T02:00:00Z", "section": "News"},
+                {"outlet": "outlet-c", "title": "Newest single headline", "summary": "Newest single snippet.", "link": "https://example.com/c/new", "published": "2026-12-19T02:00:00Z", "section": "News"},
+            ],
+        },
+        "stories/2026-12.json": {
+            "month": "2026-12", "part": 1, "count": 2, "storyCount": 2,
+            "stories": [older_a, older_b],
+            "articles": [
+                {"outlet": "outlet-a", "title": "Oldest single headline", "summary": "Oldest snippet.", "link": "https://example.com/a/old", "published": "2026-12-18T02:00:00Z", "section": "News"},
+                {"outlet": "outlet-b", "title": "Older second headline", "summary": "Older snippet.", "link": "https://example.com/b/old", "published": "2026-12-17T02:00:00Z", "section": "News"},
+            ],
+        },
+    }
+    script = r'''
+const fs = require('fs');
+const vm = require('vm');
+let src = fs.readFileSync('docs/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '\n');
+const DATA = __DATA__;
+const elements = {};
+function el(id) {
+  if (!elements[id]) elements[id] = { id, innerHTML: '', textContent: '', value: '', listeners: {}, addEventListener(type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); } };
+  return elements[id];
+}
+const document = {
+  getElementById(id) { return ['headerMeta', 'stats', 'feed', 'resultCount', 'outletChips', 'labelChips', 'search', 'outletGuide', 'loadMore', 'loadOlder', 'loadAllRetry'].includes(id) ? el(id) : null; },
+  querySelectorAll() { return []; }
+};
+const fetched = [];
+function fetchMock(url) {
+  fetched.push(String(url));
+  const name = String(url).split('?')[0].replace(/^data\//, '');
+  if (!Object.prototype.hasOwnProperty.call(DATA, name)) return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+  return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(DATA[name])) });
+}
+const ctx = { console, document, fetch: fetchMock, Date, Intl, URL, setTimeout, clearTimeout, JSON, Math, Number, String, Array, Object, Set, Map, Promise };
+ctx.globalThis = ctx;
+ctx.window = ctx;
+vm.createContext(ctx);
+vm.runInContext(src + '\n;globalThis.__app={init,state,renderFeed,renderChips,renderStats,setOutletFilter,setLabelFilter,setSearchQuery,filteredArticles,loadNextShard,loadAllRemainingShards,normalizeShards,SHARD_BYTE_LIMIT};', ctx);
+(async () => {
+  const A = ctx.__app;
+  const feed = () => document.getElementById('feed').innerHTML;
+  const out = {};
+  let over = false, boundary = false;
+  try { A.normalizeShards([{ file: 'stories/2026-12.json', month: '2026-12', part: 1, count: 1, bytes: 500001 }]); } catch (e) { over = /500 KB limit/.test(String(e)); }
+  try { A.normalizeShards([{ file: 'stories/2026-12.json', month: '2026-12', part: 1, count: 1, bytes: 500000 }]); boundary = true; } catch (e) {}
+  out.limit = { over, boundary, constant: A.SHARD_BYTE_LIMIT };
+  await A.init();
+  out.initial = {
+    result: document.getElementById('resultCount').textContent,
+    stats: document.getElementById('stats').innerHTML,
+    outletChips: document.getElementById('outletChips').innerHTML,
+    labelChips: document.getElementById('labelChips').innerHTML,
+    feed: feed(),
+    state: { loaded: A.state.loadedShards, total: A.state.totalStories, articles: A.state.articleTotal, storyMode: A.state.storyMode },
+    fetched: fetched.slice()
+  };
+  A.setSearchQuery('harbour');
+  out.search = { result: document.getElementById('resultCount').textContent, cards: (feed().match(/<article /g) || []).length, hasHarbour: feed().includes('Harbour warehouse'), hasSingle: feed().includes('Newest single headline') };
+  A.setSearchQuery('');
+  A.setOutletFilter('outlet-b');
+  await new Promise((resolve) => setTimeout(resolve, 25));
+  out.filter = { result: document.getElementById('resultCount').textContent, cards: (feed().match(/<article /g) || []).length, hasMulti: feed().includes('Harbour warehouse'), hasOlderB: feed().includes('Older second headline'), hasNewestC: feed().includes('Newest single headline'), loaded: A.state.loadedShards };
+  await A.init();
+  A.state.visible = 60;
+  A.renderFeed();
+  out.beforeOlder = { hasLoadOlder: feed().includes('id="loadOlder"'), result: document.getElementById('resultCount').textContent, cards: (feed().match(/<article /g) || []).length };
+  const loaded = await A.loadNextShard();
+  out.afterOlder = { loaded, result: document.getElementById('resultCount').textContent, cards: (feed().match(/<article /g) || []).length, hasOldest: feed().includes('Oldest single headline'), hasStoryCount: feed().includes('2 outlets, 1 of 2 owner groups') };
+  console.log(JSON.stringify(out));
+})().catch((error) => { console.error(error && error.stack || error); process.exit(1); });
+'''.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    completed = subprocess.run(["node", "-"], input=script, text=True, capture_output=True, cwd=str(ROOT), timeout=30)
+    if completed.returncode != 0:
+        raise RuntimeError(f"site probe failed: {completed.stderr or completed.stdout}")
+    return json.loads(completed.stdout.strip().splitlines()[-1])
+
+
+probe = site_probe()
+initial = probe["initial"]
+feed_html = initial["feed"]
+check(
+    "site checks the 500 KB shard limit and rejects 500,001 bytes while accepting 500,000",
+    probe["limit"] == {"over": True, "boundary": True, "constant": 500000},
+    str(probe["limit"]),
+)
+check(
+    "site renders a multi-outlet story card with outlet labels, split bar, first to publish, facts and count line",
+    "story-card" in feed_html
+    and "2 outlets, 1 of 2 owner groups" in feed_html
+    and "First to publish: Outlet A, 60 min ahead of second outlet" in feed_html
+    and "split-bar" in feed_html
+    and "Shared facts:" in feed_html
+    and "Leans left" in feed_html
+    and "Leans right" in feed_html
+    and "Harbour warehouse fire destroys 12 homes" in feed_html
+    and "story-count" in feed_html,
+    feed_html[:500],
+)
+check(
+    "single-outlet stories keep the existing single article card",
+    "Newest single headline" in feed_html
+    and feed_html.count('<article ') == 2
+    and feed_html.count('story-card') == 1
+    and feed_html.count('why-link') == 1,
+    f"cards={feed_html.count('<article ')} story={feed_html.count('story-card')}",
+)
+check(
+    "story mode counts stories in the result line and articles in the stats, with honest story chips",
+    initial["result"] == "2 shown in loaded stories of 4 total"
+    and "<strong>5</strong><span>Articles</span>" in initial["stats"]
+    and "All outlets, 4 stories" in initial["outletChips"]
+    and "Outlet A outlet, 2 stories" in initial["outletChips"]
+    and "All labels, 5 stories" in initial["labelChips"]
+    and initial["state"] == {"loaded": 1, "total": 4, "articles": 5, "storyMode": True},
+    str({"result": initial["result"], "stats": initial["stats"], "state": initial["state"]}),
+)
+check(
+    "search filters story cards by story and outlet headlines",
+    probe["search"] == {"result": "1 shown in loaded stories of 4 total", "cards": 1, "hasHarbour": True, "hasSingle": False},
+    str(probe["search"]),
+)
+check(
+    "outlet filter works on stories and loads older shards for the active view",
+    probe["filter"]["hasMulti"] is True
+    and probe["filter"]["hasOlderB"] is True
+    and probe["filter"]["hasNewestC"] is False
+    and probe["filter"]["cards"] == 2
+    and probe["filter"]["result"] == "2 shown of 4 total",
+    str(probe["filter"]),
+)
+check(
+    "Load older adds older story cards and the count line matches the cards on screen",
+    probe["beforeOlder"]["hasLoadOlder"] is True
+    and probe["beforeOlder"]["result"] == "2 shown in loaded stories of 4 total"
+    and probe["afterOlder"]["loaded"] is True
+    and probe["afterOlder"]["cards"] == 4
+    and probe["afterOlder"]["result"] == "4 shown of 4 total"
+    and probe["afterOlder"]["hasOldest"] is True
+    and probe["afterOlder"]["hasStoryCount"] is True,
+    str({"before": probe["beforeOlder"], "after": probe["afterOlder"]}),
+)
+
+
+# ---------------------------------------------------------------------------
+# 12. About quality line and ungrouped outlet note (Node)
+# ---------------------------------------------------------------------------
+def about_probe() -> dict:
+    script = r'''
+const fs = require('fs');
+const vm = require('vm');
+let src = fs.readFileSync('docs/runs.js', 'utf8').replace(/\ninitRecentRuns\(\);\s*\ninitDataQuality\(\);\s*$/, '\n');
+const elements = { dataQuality: { innerHTML: '' }, recentRuns: { innerHTML: '' } };
+const document = { getElementById(id) { return elements[id] || null; } };
+const ctx = { console, document, fetch: () => Promise.reject(new Error('offline')), Date, Intl, JSON, Number, String, Array, Object, Set, Map, Promise };
+ctx.globalThis = ctx;
+vm.createContext(ctx);
+vm.runInContext(src + '\n;globalThis.__about={renderDataQuality};', ctx);
+ctx.__about.renderDataQuality(
+  { updated: '2026-12-20T03:00:00Z', total: 5, outletCounts: { 'outlet-a': 3, 'outlet-b': 2 }, quality: { groupedStories: 2, singleOutletStories: 1, defaultSectionCount: 0, duplicateLinks: 0, titleFollowUpGroups: 0, titleFollowUpStories: 0, titleDuplicateGroups: 0, oldestPublished: '2026-12-17T02:00:00Z' } },
+  { outlets: [{ id: 'outlet-a', name: 'Outlet A', group: 'Group One' }, { id: 'outlet-b', name: 'Outlet B' }] },
+  null
+);
+console.log(JSON.stringify({ html: elements.dataQuality.innerHTML }));
+'''
+    completed = subprocess.run(["node", "-"], input=script, text=True, capture_output=True, cwd=str(ROOT), timeout=30)
+    if completed.returncode != 0:
+        raise RuntimeError(f"about probe failed: {completed.stderr or completed.stdout}")
+    return json.loads(completed.stdout.strip().splitlines()[-1])
+
+
+about_html = about_probe()["html"]
+check(
+    "About shows grouped stories, single-outlet stories and names outlets without an owner group",
+    "Grouped stories" in about_html
+    and "2 stories" in about_html
+    and "Single-outlet stories" in about_html
+    and "1 story" in about_html
+    and "Outlet B (counted as its own group)" in about_html,
+    about_html[:500],
+)
+
+hand_check_path = ROOT / "docs" / "stage2-hand-check.md"
+hand_check_text = hand_check_path.read_text(encoding="utf-8") if hand_check_path.is_file() else ""
+hand_check_sections = hand_check_text.split("\n## Story ")[1:]
+hand_check_rows = [line for line in hand_check_text.splitlines() if line.startswith("| ") and "right / [ ] wrong" in line]
+check(
+    "Stage 2 hand check list has 50 grouped stories with outlets, headlines, merge reasons, shared facts and verdict boxes",
+    hand_check_path.is_file()
+    and len(hand_check_sections) == 50
+    and len(hand_check_rows) == 50
+    and hand_check_text.count("- Merge reason(s):") == 50
+    and hand_check_text.count("- Outlets and their own headlines:") == 50
+    and hand_check_text.count("- Shared facts:") == 50
+    and hand_check_text.count("- Verdict: [ ] right / [ ] wrong") == 50
+    and "merge: outlets=" in hand_check_text
+    and "anchor=" in hand_check_text
+    and "words=" in hand_check_text
+    and "time=" in hand_check_text,
+    f"sections={len(hand_check_sections)} rows={len(hand_check_rows)}",
+)
+
+print("\nMERGES (words, anchor and time for every merge found in these checks):")
+for line in MERGE_LINES:
+    print(line)
+print(f"\nSTAGE 2 CHECK: {'PASS' if FAIL == 0 else 'FAIL'} - {PASS} passed, {FAIL} failed, {len(MERGE_LINES)} merges printed")
+sys.exit(0 if FAIL == 0 else 1)
