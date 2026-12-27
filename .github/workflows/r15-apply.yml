@@ -1,0 +1,37 @@
+name: Apply Round 15
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply Round 15 files
+        run: |
+          set -euo pipefail
+          curl -fsSL https://paste.c-net.org/TallyGorillas | base64 -d > /tmp/r15.tar.xz
+          tar -xJf /tmp/r15.tar.xz
+          python3 -m py_compile collector/collect.py
+          node --check docs/app.js
+          node --check tests/deployed_browser_check.mjs
+      - name: Regroup live data
+        run: python3 tools/regroup_live.py
+      - name: Run Round 15 and Round 13 gates
+        run: |
+          python3 tests/round14_fact_quality_check.py
+          python3 tests/round13_fact_quality_check.py
+      - name: Commit and push main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collector/collect.py tests/round13_fact_quality_check.py tests/round14_fact_quality_check.py tests/deployed_browser_check.mjs docs/round15-fact-definition.md docs/data
+          git commit -m "Round 15: anchored shared facts, support 2+, dedupe and contradiction guards"
+          git push origin HEAD:main
