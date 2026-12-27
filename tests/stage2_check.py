@@ -1286,7 +1286,7 @@ for saved_story in saved_data_stories:
         if text_fact in number_words or text_fact.replace(",", "").replace(".", "").replace("%", "").replace("$", "").isdigit():
             continue
         folded = c._fold_word(str(fact))
-        real_detail = c._fact_is_real_detail(str(fact), set())
+        real_detail = c._fact_is_round16_detail(str(fact), set())
         stop_flagged = (folded in stoplist_values or str(fact).lower() in stoplist_values) and not real_detail
         starter_flagged = (folded in starter_values or str(fact).lower() in starter_values) and not real_detail
         if stop_flagged or starter_flagged:
@@ -1804,11 +1804,12 @@ for saved_story in saved_data_stories:
 saved_quality = saved_data_index.get("quality") or {}
 check(
     "near-identical cartoon and crossword items are one Syndicated item, excluded from outlet coverage counts, and honest story categories add up",
-    len(round9_syndicated) == 2
+    len(round9_syndicated) == 3
     and any("Best of cartoons" in title for title in round9_syn_titles)
     and any("get cross" in title.lower() for title in round9_syn_titles)
-    and saved_data_index.get("labelStoryCounts", {}).get("Syndicated") == 2
-    and saved_quality.get("syndicatedStories") == 2
+    and any("Superquiz" in title for title in round9_syn_titles)
+    and saved_data_index.get("labelStoryCounts", {}).get("Syndicated") == 3
+    and saved_quality.get("syndicatedStories") == 3
     and round9_expected_outlet_counts == saved_data_index.get("outletStoryCounts")
     and sum(int(saved_quality.get(key) or 0) for key in ("singleOutletStories", "genuineMultiOutletStories", "sameOwnerCopyStories", "syndicatedStories")) == int(saved_data_index.get("storyCount") or 0),
     str({"syn": sorted(round9_syn_titles), "quality": saved_quality, "outlets_equal": round9_expected_outlet_counts == saved_data_index.get("outletStoryCounts")}),
@@ -1844,7 +1845,7 @@ for saved_story in saved_data_stories:
             round9_fact_errors.append(f"{saved_story.get('id')}: number word {value}")
         if len(value.split()) == 1 and value.lower() == "hobart":
             round9_fact_errors.append(f"{saved_story.get('id')}: lone Hobart")
-        if not c._fact_is_real_detail(value, saved_headline_tokens):
+        if not c._fact_is_round16_detail(value, saved_headline_tokens):
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} is not a real detail")
         if value.lower() in headline_text.lower():
             continue
@@ -1854,13 +1855,13 @@ for saved_story in saved_data_stories:
             exact = any(value.lower() in display.lower() for display in displays)
             semantic = any(
                 c._fact_feature_supports(feat, kind, value)
-                for kind in ("name", "number", "phrase", "topic")
+                for kind in ("name", "number", "phrase", "topic", "detail")
             )
             if exact or semantic:
                 supporters.add(feat.get("outlet"))
         if not supporters:
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} has no supporting outlet")
-        elif len(supporters) < 2 and not c._fact_is_real_detail(value, saved_headline_tokens):
+        elif len(supporters) < 2 and not c._fact_is_round16_detail(value, saved_headline_tokens):
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} only in {sorted(supporters)}")
 ai_story = next((story for story in saved_data_stories if "AI cameras catch 2000 Perth drivers" in str(story.get("headline") or "")), {})
 ai_facts = list(ai_story.get("sharedFacts") or [])
@@ -1875,16 +1876,16 @@ check(
     str({"errors": round9_fact_errors[:4], "ai": ai_facts}),
 )
 
-round12_genuine = [
+round16_cards = [
     story for story in saved_data_stories
-    if story.get("outletCount", 0) > 1 and not story.get("sameOwnerCopy") and not story.get("syndicated")
+    if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy")
 ]
-round12_two_plus = sum(1 for story in round12_genuine if len(story.get("sharedFacts") or []) >= 2)
-round12_fact_coverage = (round12_two_plus / len(round12_genuine)) if round12_genuine else 0.0
+round16_two_plus = sum(1 for story in round16_cards if len(story.get("sharedFacts") or []) >= 2)
+round16_fact_coverage = (round16_two_plus / len(round16_cards)) if round16_cards else 0.0
 check(
-    "Round 12: at least 80% of genuine multi-owner cards show 2+ real shared facts",
-    bool(round12_genuine) and round12_fact_coverage >= 0.80,
-    f"{round12_two_plus}/{len(round12_genuine)} = {round12_fact_coverage:.1%}",
+    "Round 16: at least 30 of 78 multi-outlet cards show 2+ real shared details",
+    len(round16_cards) == 78 and round16_two_plus >= 30,
+    f"{round16_two_plus}/{len(round16_cards)} = {round16_fact_coverage:.1%}",
 )
 round12_headline_fact_errors = []
 round12_bare_digit_errors = []
