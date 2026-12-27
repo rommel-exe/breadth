@@ -740,8 +740,13 @@ function renderStoryCard(story, index) {
   if (story && story.syndicated) return renderSyndicatedStoryCard(story);
   if (story && story.sameOwnerCopy) return renderSameOwnerCopyCard(story);
   const outlets = Array.isArray(story.outlets) ? story.outlets.filter((entry) => entry && typeof entry === "object") : [];
-  if (outlets.length <= 1) {
-    const article = storyOutletArticle(story, outlets[0] || {});
+  const primary = outlets[0] || {};
+  const hasUpdates = outlets.length === 1 && (
+    (Array.isArray(primary.articles) && primary.articles.length > 1)
+    || Number(primary.articleCount) > 1
+  );
+  if (outlets.length <= 1 && !hasUpdates) {
+    const article = storyOutletArticle(story, primary);
     return renderSingleArticleCard(article, `why-note-${index}`);
   }
   return renderMultiStoryCard(story);
