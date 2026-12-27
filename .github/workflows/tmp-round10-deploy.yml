@@ -17,15 +17,30 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Apply Round 10 patch and push
+      - name: Download patch
         run: |
-          set -e
-          curl -fsSL https://envs.sh/ZiaJ9b8P.patch -o /tmp/round10.patch
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 https://envs.sh/v7MDbrAv.gz -o /tmp/round10.patch.gz
+          ls -l /tmp/round10.patch.gz
+          gzip -dc /tmp/round10.patch.gz > /tmp/round10.patch
+          ls -l /tmp/round10.patch
+          git apply --check /tmp/round10.patch
+      - name: Apply patch
+        run: |
+          set -euo pipefail
           git apply --whitespace=nowarn /tmp/round10.patch
+          git status --short | head -20
+      - name: Commit patch
+        run: |
+          set -euo pipefail
           git config user.name "breadth-deploy"
           git config user.email "breadth-deploy@users.noreply.github.com"
           git rm -f .github/workflows/tmp-round10-deploy.yml
           git add -A
           git commit -m "Round 10: same-owner copy split, honest counts, facts, zero-minute fix and permanent browser check"
+          git show --stat --oneline HEAD | head -20
+      - name: Push main
+        run: |
+          set -euo pipefail
           git pull --rebase origin main
           git push origin HEAD:main
