@@ -4582,6 +4582,37 @@ raise SystemExit(rc)
         str(r8_title_dup),
     )
 
+    # Round 12: index quality and duplicate audit must use one shared rule.
+    def r12_quality_counts(quality: dict) -> dict:
+        return {
+            "duplicateLinkGroups": quality.get("duplicateLinkGroups"),
+            "duplicateLinks": quality.get("duplicateLinks"),
+            "titleFollowUpGroups": quality.get("titleFollowUpGroups"),
+            "titleFollowUpStories": quality.get("titleFollowUpStories"),
+            "titleDuplicateGroups": quality.get("titleDuplicateGroups"),
+            "titleDuplicateStories": quality.get("titleDuplicateStories"),
+        }
+
+    r12_audit_counts = {
+        "duplicateLinkGroups": r7_dup_report["withinOutletUrlDuplicateGroups"],
+        "duplicateLinks": r7_dup_report["withinOutletUrlDuplicateArticles"] - r7_dup_report["withinOutletUrlDuplicateGroups"],
+        "titleFollowUpGroups": r7_dup_report["withinOutletTitleFollowUpGroups"],
+        "titleFollowUpStories": r7_dup_report["withinOutletTitleFollowUpArticles"],
+        "titleDuplicateGroups": r7_dup_report["withinOutletTitleDuplicateGroups"],
+        "titleDuplicateStories": r7_dup_report["withinOutletTitleDuplicateArticles"],
+    }
+    r12_saved_quality = r12_quality_counts(data.get("quality") or {})
+    r12_fresh_quality = r12_quality_counts(c.data_quality_summary(articles))
+    check(
+        "collector quality and duplicate audit agree on saved data (About panel counts match the audit)",
+        r12_saved_quality == r12_audit_counts
+        and r12_fresh_quality == r12_audit_counts
+        and hasattr(c, "evaluate_same_title_group")
+        and duplicate_module.evaluate_title_group is duplicate_module._collector.evaluate_same_title_group
+        and Path(duplicate_module._collector.__file__).resolve() == Path(c.__file__).resolve(),
+        f"audit={r12_audit_counts} index={r12_saved_quality} fresh={r12_fresh_quality}",
+    )
+
     # ------------------------------------------------------------------
     # Round 8: sharded story data, run history, cold-start order and retry
     # ------------------------------------------------------------------

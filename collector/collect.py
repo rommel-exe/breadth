@@ -3768,6 +3768,150 @@ def record_run(record: dict, path: Path | None = None) -> bool:
     return True
 
 
+# Shared same-title duplicate rule used by index quality and tests/duplicate_audit.py.
+DUPLICATE_SUMMARY_SHORT_LIMIT = 40
+DUPLICATE_PAIR_GAP_HOURS = 24
+_DUPLICATE_TRACKING_PARAMS = {
+    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+    "utm_id", "oc", "cmp", "smid", "ref", "source", "fbclid", "gclid",
+    "mc_cid", "mc_eid", "mkt_tok", "output", "outputtype", "amp", "ito",
+    "siteid", "sr_share", "s_cid", "spm", "from", "share", "us",
+}
+_DUPLICATE_AMP_PARAMS = {"amp", "output", "outputtype", "output_type"}
+_DUPLICATE_HOST_PREFIXES = ("www.", "m.", "amp.", "mobile.")
+_DUPLICATE_STORY_SEGMENTS = {"story", "news-story", "article", "articles"}
+
+
+def duplicate_normalize_url(link: str | None) -> str:
+    """Normalise AMP, tracking, mobile host and /story/ URL variants."""
+    if not link:
+        return ""
+    try:
+        parts = urllib.parse.urlsplit(link.strip())
+    except ValueError:
+        return str(link).strip().lower()
+    host = (parts.hostname or "").lower()
+    changed = True
+    while changed:
+        changed = False
+        for prefix in _DUPLICATE_HOST_PREFIXES:
+            if host.startswith(prefix):
+                host = host[len(prefix):]
+                changed = True
+                break
+    segments = [segment for segment in re.sub(r"/+", "/", parts.path or "/").split("/") if segment]
+    while segments and segments[-1].lower() in {"amp", "amp.html"}:
+        segments.pop()
+    segments = ["story" if segment.lower() in _DUPLICATE_STORY_SEGMENTS else segment for segment in segments]
+    path = "/" + "/".join(segments)
+    query = sorted(
+        (key, value)
+        for key, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=False)
+        if key.lower() not in _DUPLICATE_TRACKING_PARAMS and key.lower() not in _DUPLICATE_AMP_PARAMS
+    )
+    return f"{host}{path}" + (f"?{urllib.parse.urlencode(query)}" if query else "")
+
+
+def duplicate_normalize_title(title: str | None) -> str:
+    text = re.sub(r"[^a-z0-9 ]+", " ", (title or "").lower())
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def duplicate_normalize_summary(summary: str | None) -> str:
+    return re.sub(r"\s+", " ", str(summary or "").strip())
+
+
+def evaluate_same_title_pair(first: dict, second: dict) -> dict:
+    """Allow a cross-day same-title pair only when it cannot show a duplicate."""
+    link_a = duplicate_normalize_url(first.get("link"))
+    link_b = duplicate_normalize_url(second.get("link"))
+    summary_a = duplicate_normalize_summary(first.get("summary"))
+    summary_b = duplicate_normalize_summary(second.get("summary"))
+    day_a = str(first.get("published") or "")[:10]
+    day_b = str(second.get("published") or "")[:10]
+    time_a = parse_iso(str(first.get("published") or "").strip() or None)
+    time_b = parse_iso(str(second.get("published") or "").strip() or None)
+    reasons: list[str] = []
+    if not link_a or not link_b:
+        reasons.append("missing link")
+    elif link_a == link_b:
+        reasons.append("same link")
+    if not day_a or not day_b or time_a is None or time_b is None:
+        reasons.append("missing or invalid published time")
+        same_day = day_a == day_b if day_a and day_b else False
+        gap_hours = None
+    else:
+        same_day = day_a == day_b
+        gap_hours = abs((time_b - time_a).total_seconds()) / 3600
+        if same_day:
+            reasons.append("same day")
+        elif gap_hours <= DUPLICATE_PAIR_GAP_HOURS:
+            reasons.append(f"gap 24 hours or less ({gap_hours:.1f} hours)")
+    summaries_empty = not summary_a and not summary_b
+    both_short = (
+        len(summary_a) < DUPLICATE_SUMMARY_SHORT_LIMIT
+        and len(summary_b) < DUPLICATE_SUMMARY_SHORT_LIMIT
+    )
+    summaries_differ = summary_a != summary_b
+    if not summaries_differ:
+        if summary_a:
+            reasons.append("matching summary with real text")
+        else:
+            summary_note = "both summaries empty"
+    if summaries_differ:
+        summary_note = (
+            f"both summaries under 40 characters ({len(summary_a)} and {len(summary_b)})"
+            if both_short else "summaries differ"
+        )
+    allowed = not reasons
+    if allowed:
+        if not summaries_differ and summaries_empty:
+            summary_note = "both summaries empty"
+        reason = f"different links; {summary_note}; gap {gap_hours:.1f} hours over 24"
+    else:
+        reason = "; ".join(reasons)
+    return {
+        "allowed": allowed,
+        "reason": reason,
+        "linksDiffer": bool(link_a and link_b and link_a != link_b),
+        "summariesEmpty": summaries_empty,
+        "summaryLengths": [len(summary_a), len(summary_b)],
+        "summariesEqual": summary_a == summary_b,
+        "sameDay": same_day,
+        "gapHours": round(gap_hours, 2) if gap_hours is not None else None,
+    }
+
+
+def evaluate_same_title_group(items: list[dict]) -> dict:
+    """Apply evaluate_same_title_pair to every pair in one title group."""
+    ordered = sorted(items, key=lambda item: str(item.get("published") or ""))
+    pair_checks = [
+        evaluate_same_title_pair(ordered[index], ordered[index + 1])
+        for index in range(len(ordered) - 1)
+    ]
+    if len(ordered) > 2:
+        pair_checks.extend(
+            evaluate_same_title_pair(ordered[first], ordered[second])
+            for first in range(len(ordered))
+            for second in range(first + 2, len(ordered))
+        )
+    allowed = bool(pair_checks) and all(pair["allowed"] for pair in pair_checks)
+    if allowed:
+        reason = pair_checks[0]["reason"]
+    else:
+        seen_reasons: list[str] = []
+        for pair in pair_checks:
+            if not pair["allowed"] and pair["reason"] not in seen_reasons:
+                seen_reasons.append(pair["reason"])
+        reason = "; ".join(seen_reasons)
+    return {
+        "allowed": allowed,
+        "reason": reason,
+        "pairs": pair_checks,
+        "firstPair": pair_checks[0] if pair_checks else None,
+    }
+
+
 def _quality_title_key(title: object) -> str:
     text = re.sub(r"[^a-z0-9 ]+", " ", str(title or "").lower())
     return re.sub(r"\s+", " ", text).strip()
@@ -3865,7 +4009,7 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
     oldest_published = None
     oldest_dt = None
     default_count = 0
-    link_groups: dict[str, int] = {}
+    link_groups: dict[tuple[str, str], int] = {}
     title_groups: dict[tuple[str, str], list[dict]] = {}
     for article in items:
         published = article.get("published")
@@ -3875,12 +4019,12 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
             oldest_published = published
         if article.get("sectionSource") == "default":
             default_count += 1
-        link_key = dedupe_key(article.get("link"))
+        outlet = str(article.get("outlet") or "")
+        link_key = duplicate_normalize_url(article.get("link"))
         if link_key:
-            link_groups[link_key] = link_groups.get(link_key, 0) + 1
-        title_key = _quality_title_key(article.get("title"))
+            link_groups[(outlet, link_key)] = link_groups.get((outlet, link_key), 0) + 1
+        title_key = duplicate_normalize_title(article.get("title"))
         if title_key:
-            outlet = str(article.get("outlet") or "")
             title_groups.setdefault((outlet, title_key), []).append(article)
     duplicate_link_groups = sum(1 for count in link_groups.values() if count > 1)
     duplicate_links = sum(count - 1 for count in link_groups.values() if count > 1)
@@ -3889,9 +4033,7 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
     for group in title_groups.values():
         if len(group) < 2:
             continue
-        dates = sorted({str(article.get("published") or "")[:10] for article in group})
-        summaries = {_quality_summary_key(article.get("summary")) for article in group}
-        if len(dates) >= 2 and _quality_date_span(dates) > 1 and len(summaries) > 1:
+        if evaluate_same_title_group(group)["allowed"]:
             follow_groups += 1
             follow_stories += len(group)
         else:
