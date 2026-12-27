@@ -146,6 +146,7 @@ function renderDataQuality(index, outletsData, healthData) {
     ["Stories", String(totalStories)],
     ["Single-outlet stories", countText(quality.singleOutletStories, "stories")],
     ["Genuine multi-outlet stories (2+ different owners)", countText(quality.genuineMultiOutletStories ?? quality.groupedStories, "stories")],
+    ["Stories with 2 or more shared details", `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.multiOutletCards ?? 0)}`],
     ["Same-owner copy cards", countText(quality.sameOwnerCopyStories ?? 0, "cards")],
     ["Syndicated non-news cards", countText(quality.syndicatedStories ?? 0, "cards")],
     ["Ungrouped outlets", ungroupedText],

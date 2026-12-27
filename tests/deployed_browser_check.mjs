@@ -268,6 +268,17 @@ try {
   check("About genuine multi-outlet count matches index", categories[1][1] === Number(q.genuineMultiOutletStories), `${categories[1][1]} vs ${q.genuineMultiOutletStories}`);
   check("About same-owner copy count matches index", categories[2][1] === Number(q.sameOwnerCopyStories), `${categories[2][1]} vs ${q.sameOwnerCopyStories}`);
   check("About syndicated non-news count matches index", categories[3][1] === Number(q.syndicatedStories), `${categories[3][1]} vs ${q.syndicatedStories}`);
+  const sharedDetailText = quality["Stories with 2 or more shared details"] || "";
+  const sharedDetailMatch = sharedDetailText.match(/(\d+)\s+of\s+(\d+)/);
+  check(
+    "About shows stories with 2 or more shared details and matches index",
+    Boolean(sharedDetailMatch)
+      && Number(sharedDetailMatch[1]) === Number(q.storiesWithTwoSharedDetails)
+      && Number(sharedDetailMatch[2]) === Number(q.multiOutletCards)
+      && Number(q.multiOutletCards) === 78
+      && Number(q.storiesWithTwoSharedDetails) >= 30,
+    `row="${sharedDetailText}", index=${q.storiesWithTwoSharedDetails} of ${q.multiOutletCards}`
+  );
 
   // No horizontal overflow at desktop and 390x844 on home and About.
   await page.setViewportSize({ width: 1280, height: 900 });

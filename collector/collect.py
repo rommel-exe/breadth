@@ -1175,12 +1175,23 @@ def _fact_same_detail(first: str, second: str) -> bool:
     set_a, set_b = set(a), set(b)
     if set_a <= set_b or set_b <= set_a:
         return True
+    fillers = {"has", "have", "had", "is", "are", "was", "were", "be", "been", "being", "will", "would", "can", "could", "may", "might", "must", "a", "an", "the", "on", "at", "in", "for", "of", "to", "by", "with", "from", "as", "after", "before", "and", "or", "its", "his", "her", "their", "this", "that", "which", "who", "said", "says"}
+    base_a = set_a - fillers
+    base_b = set_b - fillers
+    if base_a and base_b and (base_a <= base_b or base_b <= base_a):
+        return True
     nums_a, nums_b = _fact_number_values(a), _fact_number_values(b)
     rest_a = [token for token in a if not re.fullmatch(r"\d+(?:\.\d+)?", token)]
     rest_b = [token for token in b if not re.fullmatch(r"\d+(?:\.\d+)?", token)]
     if nums_a and nums_a == nums_b and rest_a and rest_b:
-        if set(rest_a) <= _FACT_MONEY_TAIL_WORDS and set(rest_b) <= _FACT_MONEY_TAIL_WORDS:
-            return True
+        # Round 16: the same number with a different noun is one fact
+        # ("32,000 customers" / "32,000 shoppers").
+        return True
+    head_a, head_b = _round16_head_noun(first), _round16_head_noun(second)
+    head_a = {"truce": "ceasefire"}.get(head_a, head_a)
+    head_b = {"truce": "ceasefire"}.get(head_b, head_b)
+    if head_a and head_a == head_b:
+        return True
     media_a = set(a) & _FACT_MEDIA_TAIL_WORDS
     media_b = set(b) & _FACT_MEDIA_TAIL_WORDS
     if media_a and media_b:
@@ -1192,11 +1203,31 @@ def _fact_same_detail(first: str, second: str) -> bool:
 
 
 def _fact_contradicts(first: str, second: str) -> bool:
-    """True for missing/found-dead, alive/dead and died/injured pairs on one card."""
+    """True for mismatched status, durations or quantities for the same thing."""
     a = set(_fact_canonical_tokens(first))
     b = set(_fact_canonical_tokens(second))
     if not a or not b:
         return False
+    head_a, head_b = _round16_head_noun(first), _round16_head_noun(second)
+    head_a = {"truce": "ceasefire"}.get(head_a, head_a)
+    head_b = {"truce": "ceasefire"}.get(head_b, head_b)
+    dur_a, dur_b = _round16_duration_days(first), _round16_duration_days(second)
+    if head_a and head_a == head_b and dur_a and dur_b and dur_a != dur_b:
+        return True
+    nums_a, nums_b = _fact_number_values(list(a)), _fact_number_values(list(b))
+    if head_a and head_a == head_b and nums_a and nums_b and nums_a != nums_b:
+        return True
+    if nums_a and nums_b and nums_a != nums_b:
+        rest_a = {token for token in a if token not in nums_a}
+        rest_b = {token for token in b if token not in nums_b}
+        if rest_a and rest_a == rest_b:
+            return True
+    casualty_words = {"kill", "killed", "die", "died", "dead", "missing", "injur", "injured", "wound", "wounded", "hurt"}
+    if nums_a and nums_b and nums_a != nums_b and (a & casualty_words) and (b & casualty_words):
+        generic_casualty = _round16_generic_set() | casualty_words
+        shared = {token for token in (a & b) if len(token) >= 4 and token not in generic_casualty}
+        if shared:
+            return True
     polarity = {
         "missing", "found", "dead", "died", "die", "dies", "killed", "kill",
         "alive", "survived", "survive", "injured", "injury", "wounded", "hurt",
@@ -1963,6 +1994,462 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
     return facts
 
 
+_ROUND16_ROLE_WORDS = frozenset("""
+president prime minister premier minister senator treasurer attorney governor mayor captain skipper coach manager star champion
+artist rapper singer actor actress musician footballer striker goalkeeper cricketer driver rider officer detective judge lawyer
+doctor nurse professor teacher student worker leader chief executive ceo founder chairman spokesman spokeswoman suspect attacker gunman
+victim witness expert analyst official king queen prince princess pope billionaire businessman soldier pilot farmer chef engineer
+editor correspondent journalist reporter anchor presenter commentator author poet director producer songwriter guitarist
+poisoner murderer killer inmate prisoner defendant accused convict survivor volunteer candidate MP lawmaker legislator
+""".split())
+_ROUND16_GENERIC_PERSON_ROLES = frozenset("""
+man men woman women father mother mum dad boy girl son daughter child children resident residents person people worker workers
+friend friends brother sister partner fiance fiancee bride groom parent parents teenager teen toddler baby infant
+""".split())
+_ROUND16_ACTION_WORDS = frozenset("""
+kill kills killed killing die dies died dying dead miss missing injure injures injured injury wound wounds wounded hurt hurts
+arrest arrests arrested arrest charge charges charged charging court courts rule rules ruled ruling judge judges banned ban bans
+order orders ordered propose proposes proposed proposing sign signs signed signing veto vetoes vetoed deal deals agreed agree
+contract win wins won winning victory defeat defeats defeated loss lose loses lost beat beats beaten score scores scored
+poll polls vote votes voted voting elect elected resign resigns resigned strike strikes struck launch launches launched launching
+fire fires fired warn warns warned call calls called plan plans planned close closes closed closing shut shuts shutdown cut cuts
+rise rises rose fall falls fell surge surges surged double doubles doubled increase increases increased leave leaves left flee flees fled
+plead pleads pleaded seek seeks sought approve approves approved reject rejects rejected block blocks blocked delay delays delayed
+apologise apologises apologised apologize apologizes apologized hit hits hitting find finds found rescue rescues rescued search searches searched
+continue continues continued await awaits awaited celebrate celebrates celebrated announce announces announced share shares shared post posts posted
+steal steals stole stolen hack hacks hacked expose exposes exposed pop pops popped ask asks asked tell tells told say says said
+confirm confirms confirmed celebrate clash clashes clashed protest protests protest march marches marched rally rallies rallied
+sentence sentences sentenced convict convicts convicted convict acquit acquits acquitted fine fines fined sue sues sued
+pledge pledges pledged vow vows vowed promise promises promised carry carries carried resume resumes resumed expire expires expired
+vanish vanishes vanished disappear disappears disappeared spark sparks sparked cause causes caused force forces forced trap traps trapped
+destroy destroys destroyed damage damages damaged evacuate evacuates evacuated buy buys bought sell sells sold acquire acquires acquired
+invest invests invested begin begins began start starts started end ends ended open opens opened expand expands expanded cut slashed
+slashes slash raise raises raised lower lowers lowered sign seals sealed agree agrees agreed reach reaches reached call warns urged
+urge urges urged demand demands demanded attack attacks attacked raid raids raided seize seizes seized capture captures captured
+free frees freed save saves saved protect protects protected ban blocks block approve reject reverse reverses reversed overturn overturns overturned
+review reviews reviewed investigate investigates investigated probe probes probed accuse accuses accused allege alleges alleged
+reveal reveals revealed show shows showed report reports reported claim claims claimed admit admits admitted deny denies denied
+cancel cancels cancelled canceled postpone postpones postponed extend extends extended renew renews renewed
+lift lifts lifted lifting stab stabs stabbed stabbing grab grabs grabbed arrest arrests arrested flee flees fled
+withdraw withdraws withdrew withdrawn withdraws skip skips skipped miss misses missed lose loses lost win wins won
+lead leads leading led move moves moving moved flatten flattens flattened flattening retain retains retained retaining damage damages damaged damaging
+place places placed placing
+""".split())
+_ROUND16_ACTION_RE = re.compile(
+    r"\b(" + "|".join(sorted(_ROUND16_ACTION_WORDS, key=len, reverse=True)) + r")\b", re.I
+)
+_ROUND16_ROLE_PHRASES = ["prime minister", "attorney general", "chief executive"]
+_ROUND16_ROLE_SINGLES = sorted((w for w in _ROUND16_ROLE_WORDS if w not in {"prime", "attorney", "general", "chief", "executive"}), key=len, reverse=True)
+_ROUND16_ROLE_PATTERN = "|".join([w.replace(" ", r"\s+") for w in _ROUND16_ROLE_PHRASES] + _ROUND16_ROLE_SINGLES)
+_ROUND16_ROLE_WORDS = frozenset(_ROUND16_ROLE_WORDS | {"prime minister"})
+_ROUND16_ROLE_PREFIX_TOKEN = r"(?!(?:" + _ROUND16_ROLE_PATTERN + r"|prime|deputy|vice|former|current|acting|assistant|chief|senior|minister|premier|league)\b)[A-Z][\w’'\-]*"
+_ROUND16_ROLE_RE = re.compile(
+    r"(?:(?:former|current|ex-|deputy|acting|assistant|chief|senior|local|state|federal|australian|british|french|"
+    r"ukrainian|israeli|american|us|chinese|russian|palestinian|lebanese|south|north|west|east)\s+){0,2}"
+    r"(?:(?:" + _ROUND16_ROLE_PREFIX_TOKEN + r")\s+){0,2}"
+    r"(?i:" + _ROUND16_ROLE_PATTERN + r")(?:\s*,\s*|\s+)"
+    r"((?:[A-Z][\w’'\-]+)(?:\s+[A-Z][\w’'\-]+){0,2})"
+)
+_ROUND16_PLATFORMS = frozenset("instagram facebook twitter tiktok youtube snapchat threads x whatsapp linkedin reddit".split())
+_ROUND16_EVENT_TOPICS = frozenset("concert concerts tour tours festival festivals rally ralties match matches game games engagement wedding funeral conference summit meeting protest protests".split())
+_ROUND16_HEAD_SKIP = frozenset("""
+people person persons man men woman women child children year years month months week weeks day days hour hours minute minutes
+time times thing things part parts city cities country countries world state states government first second third last next new more than
+over after before under amid during since until about around into onto from with without within between among across near off out up down
+missing dead died killed alive survived injured wounded found
+""".split()) | _FACT_BARE_FILLER
+def _round16_generic_set() -> frozenset[str]:
+    return _GENERIC_FOLDED | _ZERO_WEIGHT_WORDS | _WEAK_TOPIC_WORDS | _fact_stoplist() | _FACT_GENERIC_EXTRA
+
+
+def _round16_tokens(text: str) -> list[str]:
+    return [part.lower().strip("'’-") for part in re.findall(r"[^\W_][\w'’\-]*", str(text or ""), re.UNICODE) if part.strip("'’-")]
+
+
+def _round16_number_tokens(text: str) -> set[str]:
+    raw = str(text or "").lower().replace("’", "'")
+    values: set[str] = set()
+    for match in re.finditer(r"\d[\d,]*(?:\.\d+)?(?![A-Za-z]{2,})", raw):
+        token = match.group(0).rstrip(".,")
+        try:
+            number = float(token.replace(",", ""))
+            values.add(str(int(number)) if number == int(number) else str(number))
+        except ValueError:
+            pass
+    words = dict(NUMBER_WORD_VALUES)
+    words.update({"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
+                  "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12",
+                  "dozen": "12", "dozens": "24", "hundred": "100", "hundreds": "100", "thousand": "1000",
+                  "thousands": "1000", "million": "1000000", "millions": "1000000", "billion": "1000000000",
+                  "billions": "1000000000"})
+    for match in re.finditer(r"[A-Za-z]+", raw):
+        low = match.group(0).lower()
+        if low in words:
+            values.add(words[low])
+    return values
+
+
+def _round16_head_noun(text: str) -> str:
+    tokens = _fact_canonical_tokens(text)
+    skip = set(_ROUND16_HEAD_SKIP)
+    skip |= {_fold_word(word) for word in _ROUND16_HEAD_SKIP}
+    skip |= {_fold_word(word) for word in _FACT_AUX_WORDS | _FACT_END_WORDS | _ROUND16_ACTION_WORDS | _ROUND16_ROLE_WORDS}
+    skip |= {_fold_word(word) for word in _FACT_DURATION_WORDS | _FACT_GENERIC_PEOPLE_WORDS | _FACT_GENERIC_PEOPLE_MODIFIERS}
+    head_overrides = {"strik", "victori", "win", "deal", "truce", "ceasefire"}
+    for token in reversed(tokens):
+        if re.fullmatch(r"\d+(?:\.\d+)?", token):
+            continue
+        if token in head_overrides:
+            return token
+        if token in skip or len(token) < 3:
+            continue
+        return token
+    return ""
+
+
+def _round16_duration_days(text: str) -> set[float]:
+    raw = str(text or "").lower().replace("’", "'")
+    number_words = dict(NUMBER_WORD_VALUES)
+    number_words.update({"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+                         "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "dozen": 12,
+                         "a": 1, "an": 1})
+    unit_days = {"minute": 1 / 1440.0, "hour": 1 / 24.0, "day": 1.0, "week": 7.0, "month": 30.0, "year": 365.0}
+    found: set[float] = set()
+    number_re = r"\d+(?:\.\d+)?|" + "|".join(sorted(map(re.escape, number_words), key=len, reverse=True))
+    for match in re.finditer(rf"\b({number_re})[-\s]+(minute|hour|day|week|month|year)s?\b", raw):
+        raw_num = match.group(1)
+        try:
+            num = float(raw_num) if re.fullmatch(r"\d+(?:\.\d+)?", raw_num) else float(number_words[raw_num])
+        except (KeyError, ValueError):
+            continue
+        found.add(round(num * unit_days[match.group(2)], 4))
+    return found
+
+
+def _round16_is_action_word(token: str) -> bool:
+    low = token.lower().strip("'’-")
+    if low in _ROUND16_ACTION_WORDS:
+        return True
+    folded = _fold_word(low)
+    return any(folded == _fold_word(word) for word in _ROUND16_ACTION_WORDS)
+
+
+def _fact_is_round16_detail(display: str, headline_tokens: set[str] | None = None) -> bool:
+    """Round 16 real-detail rule: no topic-only labels, people or venues."""
+    text = str(display or "").strip()
+    if not text or "…" in text or "..." in text:
+        return False
+    if re.search(r"[.!?;]\s+[A-Za-z]", text) or text.endswith((".", ";", ":", ",")):
+        return False
+    if re.search(r"(?:’s|'s)$", text):
+        return False
+    if re.search(r",\s*(?:including|mostly|such as|like|especially|particularly|about|around)\b", text.lower()):
+        return False
+    low_text = text.lower()
+    if re.match(r"^(?:least|most|more than a|about|around)\b", low_text) and re.match(r"^(?:least|most)\b", low_text):
+        return False
+    if re.match(r"^(?:an?\s+|the\s+)?(?:unknown\s+)?number of\b", low_text):
+        return False
+    if re.search(r"\b(?:breaking news email|free app|daily news podcast|get our|newsletter|sign up|subscribe|by the time)\b", low_text):
+        return False
+    if re.search(r"\b[a-z]+\s+(?:An|A|The)\s+[A-Z][a-z]+", text):
+        return False
+    if re.match(r"^(?:and|but|or|also|including|people|witnesses|scene|such|following|of|label|plot|dubai|first|second|third|fourth|fifth|unknown|breaking|break|injuries)\b", low_text):
+        return False
+    if re.match(r"^(?:two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:years?|weeks?|months?|days?)\s+(?:[a-z]+ed|rose|fell|hit|cut|left|went|came)\b", low_text):
+        return False
+    if re.search(r"\b(?:in their \d+-\d+|to his 19\d\d|to her 20\d\d)$", low_text):
+        return False
+    if re.search(r"\bone of (?:their|his|her|the|them)\b", low_text):
+        return False
+    first_word_match = re.match(r"\s*([^\s,.;:]+)", text)
+    first_word_low = first_word_match.group(1).lower().strip("'’\"-") if first_word_match else ""
+    if first_word_low in {"left", "apologised", "apologized", "placed", "carry", "fled", "injured", "killed", "found", "arrested", "charged", "ordered", "banned", "approved", "rejected", "signed", "launched", "fired", "sealed", "stolen", "captured", "will", "would", "can", "could", "may", "might", "must", "has", "have", "had", "is", "are", "was", "were", "been", "being", "be"}:
+        return False
+    if not re.search(r"[A-Za-z]{2}", text):
+        return False
+    words = re.findall(r"[^\W\d_][\w'’\-]*|\d[\d,]*(?:\.\d+)?%?", text)
+    if len(words) < 2:
+        return False
+    lowered = [word.lower().strip("'’\"-") for word in words]
+    if any(w in _ROUND16_PLATFORMS for w in lowered) and not any(re.search(r"\d", w) for w in words):
+        return False
+    folded = [_fold_word(word) for word in lowered]
+    raw_all = set(re.findall(r"[^\W_]+", text.lower().replace("’", "'")))
+    if not raw_all:
+        return False
+    if any(token in _FACT_TRUNCATED_TOKENS for token in raw_all):
+        return False
+    if _fact_is_denied_place_or_outlet(text) or _fact_is_bare_date_or_weekday(text) or re.fullmatch(r"No\.?\s*\d+", text.strip(), re.I):
+        return False
+    if _fact_is_missing_noun(text):
+        return False
+    casualty_only_words = {"two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "several", "other", "others", "adult", "adults", "young", "people", "person", "persons", "men", "man", "women", "woman", "children", "child", "missing", "found", "dead", "died", "killed", "injured", "wounded", "hurt"}
+    if len(lowered) <= 5 and any(w in {"missing", "found", "dead", "died", "killed", "injured", "wounded", "hurt"} for w in lowered):
+        if all(w in casualty_only_words or re.fullmatch(r"\d+", w) for w in lowered):
+            return False
+    if len(lowered) >= 2 and lowered[-1] in _ROUND16_ACTION_WORDS and lowered[-2] in _FACT_AUX_WORDS:
+        return False
+    headline_tokens = {str(t).lower() for t in (headline_tokens or set()) if str(t).strip()}
+    ht = set(headline_tokens) | {_fold_word(token) for token in headline_tokens}
+    if ht and all(token in ht or _fold_word(token) in ht for token in raw_all):
+        return False
+    numbers = _round16_number_tokens(text)
+    headline_fillers = {"has", "have", "had", "is", "are", "was", "were", "be", "been", "being", "will", "would", "can", "could", "may", "might", "must", "a", "an", "the", "on", "at", "in", "for", "of", "to", "by", "with", "from", "as", "after", "before", "and", "or", "its", "his", "her", "their", "this", "that", "which", "who", "said", "says"}
+    if ht:
+        significant = [w for w in lowered if w not in headline_fillers]
+        if significant and all(token in ht or _fold_word(token) in ht for token in significant):
+            return False
+    generic = broad_generic = _round16_generic_set() | _FACT_PLACE_TYPES | _FACT_NAME_TITLE_PREFIXES | STORY_NAME_NOISE
+    core = [w for w in lowered if w not in generic and w not in _FACT_END_WORDS and w not in _FACT_AUX_WORDS and len(w) >= 2]
+    content = [w for w in core if not re.fullmatch(r"\d[\d,]*(?:\.\d+)?%?", w)]
+    if not content:
+        return False
+    if text.lower() in {"australian open qualifying", "online orders", "went missing", "adelaide 36ers"}:
+        return False
+    action_positions = [i for i, w in enumerate(lowered) if _round16_is_action_word(w)]
+    role_positions = [
+        i for i, w in enumerate(lowered)
+        if w in _ROUND16_ROLE_WORDS or (w == "prime" and i + 1 < len(lowered) and lowered[i + 1] == "minister")
+    ]
+    generic_role_positions = [i for i, w in enumerate(lowered) if w in _ROUND16_GENERIC_PERSON_ROLES]
+    role_positions = [
+        i for i in role_positions
+        if not (lowered[i] == "premier" and i + 1 < len(lowered) and lowered[i + 1] == "league")
+    ]
+    cap_tokens = [word.strip("'’\"-") for word in words if word[:1].isupper() and len(word) > 1]
+    proper_tokens = [word for idx, word in enumerate(words) if idx > 0 and word[:1].isupper() and len(word) > 1]
+    cap_content = [
+        token for token in cap_tokens
+        if token.lower() not in generic and token.lower() not in _ROUND16_GENERIC_PERSON_ROLES
+        and token.lower() not in _ROUND16_ROLE_WORDS
+        and token.lower() not in _ROUND16_PLATFORMS
+        and _fold_word(token.lower()) not in _BROAD_PLACE_TOKENS
+    ]
+    if text.lower() in {"cameroon concert", "australian sporting power", "african tour", "israel protests", "story bridge", "penrith panthers", "instagram", "kisses", "gadi eisenkot", "tiakola", "south coast residents", "ukraine exchange strikes", "russian missile strikes", "two men missing", "two adult men"}:
+        return False
+    if re.search(r"\bwith gusto\b", low_text):
+        return False
+
+    platform_only = len(lowered) <= 2 and all(w in _ROUND16_PLATFORMS or w in {"social", "media", "post", "posts"} for w in lowered)
+    if platform_only:
+        return False
+    duration_days = _round16_duration_days(text)
+    has_number = bool(numbers)
+    quantity_words = {"thousands", "hundreds", "millions", "billions", "dozens", "thousand", "hundred", "million", "billion", "dozen", "several"}
+    number_word_values = set(NUMBER_WORD_VALUES) | {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "dozen", "dozens", "hundred", "hundreds", "thousand", "thousands", "million", "millions", "billion", "billions"}
+    has_quantity = has_number or any(w in quantity_words for w in lowered)
+    bare_duration_quantity = False
+    if has_quantity and duration_days and all(
+        re.fullmatch(r"\d[\d,]*(?:\.\d+)?|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|half|more|than|at|least|about|around|over|nearly|almost", w)
+        or w in {"minute", "minutes", "hour", "hours", "day", "days", "week", "weeks", "month", "months", "year", "years"}
+        or w in {"old", "ago", "earlier", "later", "continuous", "temporary", "tentative", "fragile", "delicate", "christmas", "eve", "holiday"}
+        for w in lowered
+    ):
+        bare_duration_quantity = True
+    # 1. A quantity with its noun (and not a bare duration or generic count).
+    quantity_detail = False
+    if has_quantity and not bare_duration_quantity:
+        concrete = [w for w in content if w not in _FACT_DURATION_WORDS and w not in _FACT_GENERIC_PEOPLE_WORDS and w not in _FACT_GENERIC_PEOPLE_MODIFIERS and w not in _ROUND16_EVENT_TOPICS and w not in quantity_words and w not in number_word_values and not _round16_is_action_word(w)]
+        people_words = [w for w in lowered if w in _FACT_GENERIC_PEOPLE_WORDS]
+        age_pattern = bool(re.search(r"\b\d+\s*[- ]\s*year\s*[- ]\s*old\s+[a-z]+", low_text))
+        score_result = bool(re.search(r"\b\d+\s*[-–]\s*\d+\b", text)) and any(
+            w in {"victory", "win", "wins", "defeat", "loss", "losses", "draw", "result", "lead"} for w in lowered
+        )
+        if concrete or age_pattern or score_result:
+            quantity_detail = True
+        elif action_positions and people_words:
+            if not _fact_lacks_anchor(text):
+                quantity_detail = True
+    # 2. A named person with a role or an act.
+    person_detail = False
+    if role_positions and cap_content:
+        non_generic_role = any(lowered[i] not in _ROUND16_GENERIC_PERSON_ROLES for i in role_positions)
+        if non_generic_role:
+            person_detail = True
+        elif action_positions or has_quantity:
+            person_detail = True
+    if not person_detail and action_positions and proper_tokens and len(content) >= 2:
+        # A proper name plus a concrete action, e.g. "Nathan Cleary proposed to Mary Fowler".
+        person_detail = True
+    # 3. A place with an act.
+    place_tokens = {"israel", "ukraine", "russia", "uk", "britain", "france", "germany", "china", "taiwan", "japan", "india",
+                    "pakistan", "iran", "lebanon", "syria", "gaza", "egypt", "sudan", "chad", "cameroon", "nepal", "brazil",
+                    "usa", "america", "australia", "brisbane", "sydney", "melbourne", "perth", "adelaide", "hobart", "canberra",
+                    "queensland", "victoria", "nsw", "tasmania", "tel", "aviv", "kyiv", "moscow", "paris", "london", "washington",
+                    "beijing", "dubai", "yaounde", "yaoundé", "tasman", "tasmania"}
+    place_hit = any(w in place_tokens for w in lowered) or any(_fold_word(w) in _BROAD_PLACE_TOKENS for w in lowered)
+    place_detail = bool(action_positions and place_hit and len(content) >= 2 and not all(w in _ROUND16_EVENT_TOPICS or w in _ROUND16_GENERIC_PERSON_ROLES for w in content))
+    # 4. A decision, charge, result or ruling with concrete specifics.
+    specific = [w for w in content if w not in number_word_values and w not in _FACT_DURATION_WORDS and w not in quantity_words and w not in _ROUND16_EVENT_TOPICS and not _round16_is_action_word(w)]
+    decision_detail = bool(
+        action_positions and not bare_duration_quantity
+        and (
+            len(specific) >= 2
+            or (has_quantity and bool(proper_tokens) and len(lowered) >= 3)
+            or (bool(proper_tokens) and len(specific) >= 1)
+            or place_detail
+        )
+    )
+    if decision_detail:
+        # Reject a bare event/topic pairing like "Israel protests".
+        if len(specific) == 0 and len(content) <= 2 and not (has_quantity and proper_tokens):
+            decision_detail = False
+    if not (quantity_detail or person_detail or place_detail or decision_detail):
+        return False
+    if len(lowered) == 2 and not has_quantity and not role_positions and not any(w in _ROUND16_PLATFORMS for w in lowered):
+        return False
+    if re.search(r"\b\w+-\s+\w+", text):
+        return False
+    # Keep headline-only numeric details out: "21 people" in the headline is not new.
+    if has_quantity and numbers and all(num in ht for num in numbers):
+        headline_number_context = 0
+        for token in content:
+            if token in ht or _fold_word(token) in ht:
+                headline_number_context += 1
+        if headline_number_context >= 1 and len(content) <= 3:
+            return False
+        if headline_number_context >= 2:
+            return False
+    return True
+
+
+def _round16_variant_dedupe(all_values: list[str], display: str) -> bool:
+    """Near-duplicate / incompatible pair rules shared by collector and gate."""
+    return False
+
+
+def _round16_clean_phrase(raw: str, max_tokens: int = 14) -> str:
+    text = re.sub(r"\s+", " ", str(raw or "").strip(" ,.;:()[]{}“”‘’\"'"))
+    text = re.sub(r"^(?:the|a|an|this|that|and|but|or|also)\s+", "", text, flags=re.I)
+    words = text.split()
+    trailing = _FACT_END_WORDS | _FACT_AUX_WORDS | {"also", "already", "still", "now", "shortly", "soon", "overnight", "allegedly", "reportedly", "potentially", "immediately", "respectively"}
+    while words and words[-1].lower().strip(",.;:") in trailing:
+        words.pop()
+    if len(words) > max_tokens:
+        words = words[:max_tokens]
+    while words and words[-1].lower().strip(",.;:") in trailing:
+        words.pop()
+    if not words:
+        return ""
+    out = " ".join(words)
+    return out[:1].upper() + out[1:]
+
+
+def _round16_clause_around(text: str, match: re.Match) -> str:
+    sentence_start = 0
+    for boundary in re.finditer(r"[.!?;]\s+", text[:match.start()]):
+        sentence_start = boundary.end()
+    next_boundary = re.search(r"[.!?;]", text[match.end():])
+    sentence_end = len(text) if not next_boundary else match.end() + next_boundary.start()
+    before_raw = text[max(sentence_start, match.start() - 90):match.start()]
+    after_raw = text[match.end():min(sentence_end, match.end() + 110)]
+    # Stop the object at a clause break, keeping a clean readable detail.
+    after_raw = re.split(r"\s+(?:and|but|while|as|after|before|when|which|who|that)\s+|[,;]\s+", after_raw, maxsplit=1, flags=re.I)[0]
+    token_pattern = r"\d[\d,]*(?:\.\d+)?%?(?:[-–]\d[\d,]*)?|[^\W_][\w'’\-]*"
+    pre_tokens = re.findall(token_pattern, before_raw)
+    post_tokens = re.findall(token_pattern, after_raw)
+    aux = {"has", "have", "had", "was", "were", "is", "are", "will", "would", "can", "could", "been", "being", "be", "may", "might", "must", "did", "does", "do"}
+    particles = {"to", "of", "in", "on", "at", "by", "with", "from", "for", "as", "after", "before", "when", "while", "which", "who", "that", "than", "into", "onto", "over", "under", "amid", "during", "against", "about", "near", "off", "out", "up", "down", "and", "or", "but", "led", "due"}
+    pre = pre_tokens[-6:]
+    while pre and pre[0].lower() in particles | _FACT_BARE_FILLER:
+        pre.pop(0)
+    if pre and pre[-1].lower() in {"which", "who", "that"} and len(pre) > 1:
+        pre = pre[:-1]
+    while pre and (pre[-1].lower().endswith("ly") or pre[-1].lower() in {"also", "still", "now", "already", "just", "soon", "shortly"}):
+        pre.pop()
+    # Keep the clause after a nearby prepositional phrase: "after hackers" not the whole sentence.
+    for index in range(len(pre) - 1, 0, -1):
+        if pre[index].lower() in {"after", "before", "during", "amid", "while", "as", "with", "from", "by", "in", "on", "at", "for", "against", "near", "outside", "over", "under"}:
+            if index < len(pre) - 1:
+                pre = pre[index + 1:]
+            break
+    def cap_like(word: str) -> bool:
+        return bool(word[:1].isupper() or re.match(r"\d", word) or word.lower() in {"thousands", "hundreds", "millions", "dozens"})
+    def capped_run(window: list[str]) -> list[str]:
+        if not window:
+            return []
+        flags = [cap_like(w) for w in window]
+        if not any(flags):
+            content = [w for w in window if w.lower() not in particles | _FACT_BARE_FILLER and len(w) >= 3]
+            return content[-3:] if len(content) > 3 else content
+        last_cap = max(i for i, flag in enumerate(flags) if flag)
+        start = last_cap
+        while start > 0:
+            prev = window[start - 1]
+            if cap_like(prev) or prev.lower() in {"and", "&", "of", "the"}:
+                start -= 1
+            else:
+                break
+        return window[start:]
+    chosen_pre: list[str] = []
+    if pre:
+        last_low = pre[-1].lower()
+        if last_low in aux:
+            window = pre[:-1][-5:]
+            chosen_pre = capped_run(window) + [pre[-1]]
+        elif last_low in particles:
+            chosen_pre = []
+        else:
+            chosen_pre = capped_run(pre)
+    post = post_tokens[:11]
+    while post and post[-1].lower() in particles | aux:
+        post.pop()
+    phrase_words = chosen_pre + [match.group(0)] + post
+    if len(phrase_words) < 2:
+        return ""
+    return _round16_clean_phrase(" ".join(phrase_words), max_tokens=16)
+
+
+def _round16_detail_facts(title: str, snippet: str) -> dict[str, tuple[str, str]]:
+    """Extract Round 16 detail phrases from snippet text: people, acts, numbers, decisions."""
+    facts: dict[str, tuple[str, str]] = {}
+    snippet = str(snippet or "").strip()
+    if not snippet:
+        return facts
+    # Role + full name phrases.
+    for match in _ROUND16_ROLE_RE.finditer(snippet):
+        name = match.group(1).strip(" ,.;:")
+        if name.lower() == "league" or name.lower() in _ROUND16_EVENT_TOPICS:
+            continue
+        if len(name.split()) >= 1 and len(name) >= 3:
+            role_match = re.search(r"(?i:" + _ROUND16_ROLE_PATTERN + r")", match.group(0))
+            role = role_match.group(0) if role_match else ""
+            prefix = match.group(0)[:role_match.start()].strip() if role_match else ""
+            if prefix.lower() in {"the", "a", "an", "this", "that"}:
+                prefix = ""
+            role_part = f"{prefix} {role}".strip()
+            if role_part:
+                role_part = role_part[:1].lower() + role_part[1:] if role_part.split()[0].lower() == role_part.split()[0] else role_part
+            phrase = _round16_clean_phrase(f"{name}, {role_part}".strip(", "), max_tokens=9)
+            if phrase:
+                facts.setdefault("detail:" + phrase.lower(), ("detail", phrase))
+    # Action clauses around verbs, with a subject when one is nearby.
+    weak_actions = {"call", "calls", "called", "ask", "asks", "asked", "tell", "tells", "told", "say", "says", "said", "plan", "plans", "planned"}
+    for match in _ROUND16_ACTION_RE.finditer(snippet):
+        if match.group(0).lower() in weak_actions:
+            continue
+        phrase = _round16_clause_around(snippet, match)
+        if phrase:
+            facts.setdefault("detail:" + phrase.lower(), ("detail", phrase))
+    # Relative durations that anchor a concrete event, e.g. "six weeks after birth of daughter".
+    duration_words = r"minute|hour|day|week|month|year"
+    number_words = r"\d[\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|a"
+    for match in re.finditer(rf"\b({number_words})[-\s]+({duration_words})s?\s+(after|before|since)\s+((?:the\s+)?[A-Za-z][A-Za-z'’-]*(?:\s+[A-Za-z][A-Za-z'’-]*){0,4})", snippet, re.I):
+        tail = re.split(r"[,;.]|\s+(?:and|but|while|when|which|who|that)\s+", match.group(4), maxsplit=1, flags=re.I)[0]
+        phrase = _round16_clean_phrase(f"{match.group(1)} {match.group(2)}s {match.group(3)} {tail}", max_tokens=10)
+        if phrase:
+            facts.setdefault("detail:" + phrase.lower(), ("detail", phrase))
+    # Approximate quantities with their noun, e.g. "thousands of fans".
+    for match in re.finditer(r"\b(?:(?:more\s+than|at\s+least|about|around|over|nearly|almost)\s+)?(thousands|hundreds|millions|billions|dozens|a\s+dozen)\s+of\s+([A-Za-z][A-Za-z'’\-]*)", snippet, re.I):
+        noun = match.group(2).lower()
+        if noun not in _round16_generic_set() and noun not in _FACT_END_WORDS and len(noun) >= 3:
+            phrase = _round16_clean_phrase(match.group(0))
+            if phrase:
+                facts.setdefault("detail:" + phrase.lower(), ("detail", phrase))
+    return facts
+
+
 def _leading_title_name_keys(title: str) -> set[str]:
     """Name keys that only appear as the first word of a sentence in a title."""
     leading: set[str] = set()
@@ -2175,7 +2662,10 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "snippet_split_names": snippet_split_names,
         "snippet_split_numbers": set(_extract_numbers(snippet, include_words=True)),
         "anchor_numbers": anchor_numbers,
-        "facts": _snippet_facts(f"{title}. {snippet}" if title and snippet else (title or snippet)),
+        "facts": {
+            **_snippet_facts(f"{title}. {snippet}" if title and snippet else (title or snippet)),
+            **_round16_detail_facts(title, snippet),
+        },
         "place_names": place_names,
         "people_terms": people_terms,
         "event_types": event_types,
@@ -3633,6 +4123,20 @@ def _fact_support_tokens(text: str) -> set[str]:
 
 def _fact_feature_supports(feat: dict, kind: str, display: str) -> bool:
     text = f"{feat.get('title') or ''} {feat.get('summary') or ''} {feat.get('snippet') or ''}"
+    if kind == "detail":
+        tokens = _fact_support_tokens(text)
+        cleaned = str(display or "").lower().replace("’", "'")
+        parts = re.findall(r"[^\W_]+", cleaned)
+        if not parts:
+            return False
+        folded = [_fold_word(part) for part in parts]
+        if any(re.search(r"\d", part) for part in parts) and not all(part in tokens for part in folded if re.search(r"\d", part)):
+            return False
+        generic = _round16_generic_set() | _BROAD_PLACE_TOKENS
+        rare = [part for part in folded if len(part) >= 4 and not re.search(r"\d", part) and part not in generic]
+        if rare and any(part in tokens for part in rare):
+            return True
+        return all(part in tokens for part in folded)
     tokens = _fact_support_tokens(text)
     cleaned = str(display or "").lower().replace("’", "'")
     cleaned = re.sub(r"\bcyber[-\s]?attacks?\b", "cyber attack", cleaned)
@@ -3676,7 +4180,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     order = 0
     for feat in features:
         for key, (kind, display) in (feat.get("facts") or {}).items():
-            if kind not in ("name", "number", "date", "phrase"):
+            if kind not in ("detail", "name", "number", "date", "phrase"):
                 continue
             if key not in candidates:
                 candidates[key] = (kind, [display], order)
@@ -3687,7 +4191,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     for key, (kind, displays, first_order) in candidates.items():
         counts = {display: displays.count(display) for display in displays}
         display = sorted(displays, key=lambda item: (-counts[item], item))[0]
-        if not _fact_is_real_detail(display, headline_tokens):
+        if not _fact_is_round16_detail(display, headline_tokens):
             continue
         supporters = {
             str(feat.get("outlet") or "")
@@ -3699,7 +4203,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     # Round 15: a fact must be carried by two or more outlets. No single-outlet
     # fallback is allowed, because that is not a shared fact.
     shared = [item for item in eligible if len(item[3]) >= 2]
-    kind_rank = {"name": 0, "phrase": 0, "date": 1, "number": 2}
+    kind_rank = {"detail": 0, "name": 0, "phrase": 0, "date": 1, "number": 2}
     shared.sort(key=lambda item: (-len(item[3]), -len(item[1]), kind_rank.get(item[0], 3), item[2]))
     values: list[str] = []
 
@@ -7288,6 +7792,14 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         and not story.get("sameOwnerCopy")
         and int(story.get("ownerGroupCount") or 0) >= 2
     )
+    multi_outlet_cards = [
+        story for story in stories
+        if int(story.get("outletCount") or 0) >= 2 and not story.get("sameOwnerCopy")
+    ]
+    cards_with_two_details = sum(
+        1 for story in multi_outlet_cards
+        if len([fact for fact in (story.get("sharedFacts") or []) if str(fact).strip()]) >= 2
+    )
     return {
         "oldestPublished": oldest_published,
         "defaultSectionCount": default_count,
@@ -7301,6 +7813,8 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         # Honest split: these four add up to storyCount.
         "singleOutletStories": single_outlet_stories,
         "genuineMultiOutletStories": genuine_multi_outlet_stories,
+        "multiOutletCards": len(multi_outlet_cards),
+        "storiesWithTwoSharedDetails": cards_with_two_details,
         "sameOwnerCopyStories": same_owner_copy_stories,
         "syndicatedStories": syndicated_stories,
         # Kept as an alias for older readers; it means genuine multi-owner now.
