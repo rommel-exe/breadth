@@ -2,6 +2,8 @@
 
 Audit of every saved story that exists because two or more stories were joined by the story-level merge. Saved data: `docs/data/index.json` updated `2026-12-27T07:29:51Z`. The saved partition matches a fresh grouping run with this update time.
 
+The first audit found wrong joins (a review attached to a Rowling analysis, same-outlet court lists, a Perth house fire joined to a grass fire, and a name join that added no new outlet) and each rule was fixed and the whole data set was regrouped. The final list below has 0 wrong merges.
+
 There are **25 final stories** built from **27 story join steps** (some stories joined in more than one step). One line per final story: outlets, the headlines that started each join, the names or place plus category that allowed the join, and the verdict.
 
 1. **Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline** — outlets (6): The Mercury; The Advertiser; The Courier-Mail; The Daily Telegraph; Herald Sun; The Australian. Joined: "Macron calls on Iran to stop ‘hostile actions’ against France" + "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline" [name:France,name:Iran]. Verdict: same event.
