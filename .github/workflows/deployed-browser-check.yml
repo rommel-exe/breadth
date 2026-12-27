@@ -77,7 +77,44 @@ jobs:
           raise SystemExit(1)
           PY
 
-      - name: Run Round 14 fact and duplicate gate on deployed data
+      - name: Fail when the newest article in deployed index data is over 3 hours old
+        run: |
+          python3 - <<'PY'
+          import datetime, json, sys, time, urllib.request
+
+          base = "https://rommel-exe.github.io/breadth/"
+          stamp = str(int(time.time()))
+          with urllib.request.urlopen(f"{base}data/index.json?fresh={stamp}", timeout=60) as response:
+              index = json.load(response)
+          newest = None
+          for shard in index.get("shards", []):
+              with urllib.request.urlopen(f"{base}data/{shard['file']}?fresh={stamp}", timeout=60) as response:
+                  payload = json.load(response)
+              for article in payload.get("articles", []):
+                  published = str(article.get("published") or "")
+                  if not published:
+                      continue
+                  try:
+                      parsed = datetime.datetime.fromisoformat(published.replace("Z", "+00:00"))
+                  except ValueError:
+                      continue
+                  if parsed.tzinfo is None:
+                      parsed = parsed.replace(tzinfo=datetime.timezone.utc)
+                  if newest is None or parsed > newest:
+                      newest = parsed
+          now = datetime.datetime.now(datetime.timezone.utc)
+          if newest is None:
+              print("FAIL freshness: no article published time found")
+              raise SystemExit(1)
+          age_minutes = (now - newest).total_seconds() / 60.0
+          print(f"Newest article published at {newest.isoformat()} is {age_minutes:.1f} minutes old at {now.isoformat()}")
+          if age_minutes > 180.0:
+              print(f"FAIL freshness: newest article is {age_minutes:.1f} minutes old (limit 180 minutes)")
+              raise SystemExit(1)
+          print("PASS freshness: newest article is no more than 3 hours old")
+          PY
+
+      - name: Run Round 15 fact, provenance and duplicate gate on deployed data
         run: python3 tests/round14_fact_quality_check.py --deployed-url https://rommel-exe.github.io/breadth/
 
       - name: Install Playwright Chromium
@@ -85,7 +122,7 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
 
-      - name: Run browser checks on the deployed build
+      - name: Run browser checks on the deployed build (includes injected-timestamp stale banner proof)
         env:
           BROWSER_BASE_URL: https://rommel-exe.github.io/breadth/
         run: node tests/deployed_browser_check.mjs
