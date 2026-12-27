@@ -1,0 +1,40 @@
+name: TEMP browser debug
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Run browser checks and save log
+        run: |
+          set +e
+          node tests/deployed_browser_check.mjs > /tmp/browser.log 2>&1
+          code=$?
+          cat /tmp/browser.log
+          echo "exit_code=$code" >> /tmp/browser.log
+          cp /tmp/browser.log browser-debug.log
+          echo $code > /tmp/code
+      - name: Push debug log to branch
+        if: always()
+        run: |
+          set -e
+          git config user.name "breadth-debug"
+          git config user.email "breadth-debug@users.noreply.github.com"
+          git checkout -B browser-debug
+          git add -f browser-debug.log
+          git commit -m "Browser debug log"
+          git push -f origin browser-debug
