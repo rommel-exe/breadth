@@ -1,0 +1,49 @@
+name: Round 16 stage2 fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update stage2 checks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('tests/stage2_check.py')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace('c._fact_is_real_detail(', 'c._fact_is_round16_detail(')
+          s = s.replace('len(round9_syndicated) == 2', 'len(round9_syndicated) == 3')
+          s = s.replace('.get("Syndicated") == 2', '.get("Syndicated") == 3')
+          s = s.replace('saved_quality.get("syndicatedStories") == 2', 'saved_quality.get("syndicatedStories") == 3')
+          s = s.replace('and any("get cross" in title.lower() for title in round9_syn_titles)', 'and any("get cross" in title.lower() for title in round9_syn_titles)\n    and any("Superquiz" in title for title in round9_syn_titles)')
+          s = s.replace('for kind in ("name", "number", "phrase", "topic")', 'for kind in ("name", "number", "phrase", "topic", "detail")')
+          start = s.index('round12_genuine = [')
+          end = s.index('round12_headline_fact_errors = []')
+          new = '''round16_cards = [
+    story for story in saved_data_stories
+    if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy")
+]
+round16_two_plus = sum(1 for story in round16_cards if len(story.get("sharedFacts") or []) >= 2)
+round16_fact_coverage = (round16_two_plus / len(round16_cards)) if round16_cards else 0.0
+check(
+    "Round 16: at least 30 of 78 multi-outlet cards show 2+ real shared details",
+    len(round16_cards) == 78 and round16_two_plus >= 30,
+    f"{round16_two_plus}/{len(round16_cards)} = {round16_fact_coverage:.1%}",
+)
+'''
+          s = s[:start] + new + s[end:]
+          p.write_text(s, encoding='utf-8')
+          PY
+          python3 -m py_compile tests/stage2_check.py
+          git diff --stat
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          git add tests/stage2_check.py
+          git commit -m "Round 16: point stage2 checks at real-detail gate [skip ci]"
+          git push origin HEAD:main
