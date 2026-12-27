@@ -187,6 +187,24 @@ check(
 )
 
 
+clock_a = article("a", "Harbour ferry terminal reopens after repairs", "The harbour ferry terminal reopened after repairs.", "2026-12-20T00:00:00Z", "clock-a")
+clock_b = article("b", "Harbour ferry terminal reopens after repairs", "The harbour ferry terminal reopened after repairs.", "2026-12-21T01:00:00Z", "clock-b")
+clock_c = article("c", "Harbour ferry terminal reopens after repairs", "The harbour ferry terminal reopened after repairs.", "2026-12-22T02:00:00Z", "clock-c")
+clock_stories, _ = run_group([clock_a, clock_b, clock_c], "2026-12-24T00:00:00Z")
+clock_ab = next((story for story in clock_stories if clock_a["link"] in story["articleLinks"]), {})
+clock_c_story = next((story for story in clock_stories if clock_c["link"] in story["articleLinks"]), {})
+check(
+    "the 48 hour window is measured from the first article and a new article does not restart the clock",
+    len(clock_stories) == 2
+    and clock_ab.get("outletCount") == 2
+    and set(clock_ab.get("articleLinks") or []) == {clock_a["link"], clock_b["link"]}
+    and clock_c_story.get("outletCount") == 1
+    and clock_c_story.get("articleLinks") == [clock_c["link"]],
+    str({"stories": [(s["outletCount"], s["articleLinks"]) for s in clock_stories],
+         "note": "a-b is 25h and b-c is 25h, but a-c is 50h from the first article"}),
+)
+
+
 # ---------------------------------------------------------------------------
 # 3. Split signals: different people, places and numbers
 # ---------------------------------------------------------------------------
@@ -252,6 +270,154 @@ check(
     "sports reports with different scores split",
     len(sport_diff) == 2 and all(s["outletCount"] == 1 for s in sport_diff),
     str([(s["outletCount"], s["headline"]) for s in sport_diff]),
+)
+
+
+# ---------------------------------------------------------------------------
+# 4b. Adversarial shapes from review round 2 (all must stay split)
+# ---------------------------------------------------------------------------
+def split_check(name: str, items: list[dict], clue: str) -> None:
+    stories, _ = run_group(items, "2026-12-22T00:00:00Z")
+    check(
+        name,
+        len(stories) == 2 and all(story["outletCount"] == 1 for story in stories),
+        str({"clue": clue, "stories": [(story["outletCount"], story["headline"]) for story in stories]}),
+    )
+
+
+split_check(
+    "same place with different events (warehouse fire vs Penrith court case) stays split",
+    [
+        article("a", "Fire crews battle warehouse blaze in Penrith", "Fire crews battle a warehouse blaze in Penrith overnight.", "2026-12-20T01:00:00Z", "adv-fire-a"),
+        article("b", "Court hears warehouse assault case in Penrith", "A man faced court in Penrith over a warehouse assault.", "2026-12-20T02:00:00Z", "adv-fire-b"),
+    ],
+    "fire vs court at the same place with shared words penrith/warehouse",
+)
+split_check(
+    "same weather event in different cities (heatwave Sydney vs Melbourne) stays split",
+    [
+        article("a", "Heatwave grips Sydney as temperatures soar", "Sydney is sweltering in a heatwave as temperatures soar.", "2026-12-20T01:00:00Z", "adv-heat-a"),
+        article("b", "Heatwave grips Melbourne as temperatures soar", "Melbourne is sweltering in a heatwave as temperatures soar.", "2026-12-20T02:00:00Z", "adv-heat-b"),
+    ],
+    "same day, same words and temperatures, different city",
+)
+split_check(
+    "Test cricket and Big Bash at the same ground stay split",
+    [
+        article("a", "Australia v New Zealand third Test day two at the MCG", "Cricket fans pack the MCG for day two of the Test between Australia and New Zealand.", "2026-12-20T01:00:00Z", "adv-ground-a", section="Sport"),
+        article("b", "Melbourne Stars beat Sydney Sixers in Big Bash at the MCG", "Big Bash cricket returns to the MCG as the Stars beat the Sixers.", "2026-12-20T02:00:00Z", "adv-ground-b", section="Sport"),
+    ],
+    "both cricket at the MCG on the same day",
+)
+split_check(
+    "same team on consecutive days: match report vs trade story stays split",
+    [
+        article("a", "Bulldogs star shines in 24-12 win", "The Bulldogs star shone in a 24-12 win over the Dragons.", "2026-12-20T01:00:00Z", "adv-trade-a", section="Sport"),
+        article("b", "Bulldogs star signs new deal with club", "The Bulldogs star has signed a new deal with the club.", "2026-12-21T02:00:00Z", "adv-trade-b", section="Sport"),
+    ],
+    "same team and star words, one is a match report and one is a signing",
+)
+split_check(
+    "same team on consecutive days: match report vs injury story stays split",
+    [
+        article("a", "Bulldogs star shines in 24-12 win over Dragons", "The Bulldogs star shone in a 24-12 win over the Dragons.", "2026-12-20T01:00:00Z", "adv-injury-a", section="Sport"),
+        article("b", "Bulldogs star injured at training before Dragons clash", "The Bulldogs star suffered an injury at training before the Dragons clash.", "2026-12-21T02:00:00Z", "adv-injury-b", section="Sport"),
+    ],
+    "same team and opponent, match report vs training injury",
+)
+split_check(
+    "court case moving on: charged vs sentenced two days later stays split",
+    [
+        article("a", "Man charged over Sydney stabbing", "A man has been charged over a stabbing in Sydney.", "2026-12-20T01:00:00Z", "adv-stage-a"),
+        article("b", "Man sentenced over Sydney stabbing", "A man has been sentenced over a stabbing in Sydney.", "2026-12-21T02:00:00Z", "adv-stage-b"),
+    ],
+    "same man, place and offence, later court stage",
+)
+split_check(
+    "court case moving on: charged vs pleads guilty two days later stays split",
+    [
+        article("a", "Man charged over Sydney stabbing", "A man has been charged over a stabbing in Sydney.", "2026-12-20T01:00:00Z", "adv-plea-a"),
+        article("b", "Man pleads guilty over Sydney stabbing", "A man has pleaded guilty over a stabbing in Sydney.", "2026-12-21T02:00:00Z", "adv-plea-b"),
+    ],
+    "same man, place and offence, charge vs guilty plea",
+)
+split_check(
+    "coincidence number: two dead in crashes in different states stays split",
+    [
+        article("a", "Two dead in highway crash", "Two people are dead after a highway crash in NSW.", "2026-12-20T01:00:00Z", "adv-dead-a"),
+        article("b", "Two dead in highway crash", "Two people are dead after a highway crash in Victoria.", "2026-12-20T02:00:00Z", "adv-dead-b"),
+    ],
+    "states appear only in summaries; 'two dead' must not anchor",
+)
+split_check(
+    "coincidence number: three injured in crashes in different states stays split",
+    [
+        article("a", "Three injured in highway crash", "Three people are injured after a highway crash in Queensland.", "2026-12-20T01:00:00Z", "adv-hurt-a"),
+        article("b", "Three injured in highway crash", "Three people are injured after a highway crash in Tasmania.", "2026-12-20T02:00:00Z", "adv-hurt-b"),
+    ],
+    "states appear only in summaries; 'three injured' must not anchor",
+)
+split_check(
+    "federal politics: two different Labor bills passing the Senate stay split",
+    [
+        article("a", "Labor's housing bill passes Senate after late deal", "Labor's housing bill passed the Senate after a late deal with crossbenchers.", "2026-12-20T01:00:00Z", "adv-bill-a", section="Politics"),
+        article("b", "Labor's tax bill passes Senate after late deal", "Labor's tax bill passed the Senate after a late deal with crossbenchers.", "2026-12-20T02:00:00Z", "adv-bill-b", section="Politics"),
+    ],
+    "shared words Labor, Senate, bill, passes and deal; different bills",
+)
+split_check(
+    "federal politics: two ministers defending different budgets stay split",
+    [
+        article("a", "Minister defends hospital budget in Senate funding row", "The minister defended the hospital budget in the Senate funding row.", "2026-12-20T01:00:00Z", "adv-min-a", section="Politics"),
+        article("b", "Minister defends school budget in Senate funding row", "The minister defended the school budget in the Senate funding row.", "2026-12-20T02:00:00Z", "adv-min-b", section="Politics"),
+    ],
+    "shared Senate/minister/budget words; different portfolios and ministers",
+)
+split_check(
+    "same-sector company results: two named banks stay split",
+    [
+        article("a", "CBA posts record profit as net interest margin rises", "Commonwealth Bank posted a record profit as its net interest margin rose.", "2026-12-20T01:00:00Z", "adv-bank-a", section="Business"),
+        article("b", "Westpac posts record profit as net interest margin rises", "Westpac posted a record profit as its net interest margin rose.", "2026-12-20T02:00:00Z", "adv-bank-b", section="Business"),
+    ],
+    "two banks, same result words",
+)
+split_check(
+    "same-sector company results: two named miners stay split",
+    [
+        article("a", "BHP posts record profit on iron ore boom", "BHP has posted a record profit on an iron ore boom.", "2026-12-20T01:00:00Z", "adv-miner-a", section="Business"),
+        article("b", "Rio Tinto posts record profit on iron ore boom", "Rio Tinto has posted a record profit on an iron ore boom.", "2026-12-20T02:00:00Z", "adv-miner-b", section="Business"),
+    ],
+    "two miners, same result words",
+)
+split_check(
+    "date or year matching as an anchor: 2026 wine vintage stories stay split",
+    [
+        article("a", "2026 wine vintage declared best in region", "The 2026 wine vintage has been declared the best in the region.", "2026-12-20T01:00:00Z", "adv-year-a"),
+        article("b", "2026 wine vintage named best in region", "The 2026 wine vintage has been named the best in the region.", "2026-12-20T02:00:00Z", "adv-year-b"),
+    ],
+    "2026 is a year, not an anchor",
+)
+split_check(
+    "date matching as an anchor: December 25 markets vs ferries stay split",
+    [
+        article("a", "The markets open on December 25 for huge crowds", "The markets open on December 25 for huge crowds.", "2026-12-20T01:00:00Z", "adv-date-a"),
+        article("b", "The ferries run on December 25 for huge crowds", "The ferries run on December 25 for huge crowds.", "2026-12-20T02:00:00Z", "adv-date-b"),
+    ],
+    "25 is a calendar date, not an anchor",
+)
+split_check(
+    "generic $1 matching as an anchor: bakery bread stories stay split",
+    [
+        article("a", "The bakery offers $1 bread for families", "The bakery offers $1 bread for families.", "2026-12-20T01:00:00Z", "adv-dollar-a"),
+        article("b", "The bakery raises bread by $1 for families", "The bakery raises bread by $1 for families.", "2026-12-20T02:00:00Z", "adv-dollar-b"),
+    ],
+    "$1 is a generic amount, not an anchor",
+)
+excluded_anchor_numbers = c._anchor_numbers_from_text("2026 December 25 $1 two dead three injured")
+check(
+    "years, calendar dates, $1 and casualty counts never count as anchor numbers",
+    excluded_anchor_numbers == set() and c._anchor_numbers_from_text("96-68") == {"96", "68"},
+    f"excluded={sorted(excluded_anchor_numbers)} kept={sorted(c._anchor_numbers_from_text('96-68'))}",
 )
 
 
@@ -534,6 +700,37 @@ check(
     str(few_stories[0]["sharedFacts"] if few_stories else None),
 )
 
+
+empty2_a = article("a", "Charity lunch draws crowds in Geelong", "Hundreds gather in Geelong for the annual Christmas lunch.", "2026-12-20T01:00:00Z", "empty2-a")
+empty2_b = article("b", "Charity lunch draws crowds in Geelong", "", "2026-12-20T02:00:00Z", "empty2-b")
+empty2_stories, _ = run_group([empty2_a, empty2_b], "2026-12-21T00:00:00Z")
+empty2_story = empty2_stories[0] if len(empty2_stories) == 1 else {}
+empty2_b_snippet = next((entry.get("snippet") for entry in empty2_story.get("outlets", []) if entry.get("outlet") == "b"), None)
+check(
+    "one outlet with an empty snippet adds no facts and invents nothing",
+    len(empty2_stories) == 1
+    and empty2_b_snippet == ""
+    and empty2_story.get("sharedFacts") == []
+    and empty2_story.get("sharedFactsFew") is True,
+    str({"facts": empty2_story.get("sharedFacts"), "b_snippet": empty2_b_snippet}),
+)
+
+empty3_a = article("a", "Six people taken to hospital after Carrara crash", "", "2026-12-20T01:00:00Z", "empty3-a")
+empty3_b = article("b", "Six people taken to hospital after Carrara crash", "Carrara crash.", "2026-12-20T02:00:00Z", "empty3-b")
+empty3_c = article("c", "Six people taken to hospital after Carrara crash", "Six taken to hospital after Carrara crash.", "2026-12-20T03:00:00Z", "empty3-c")
+empty3_stories, _ = run_group([empty3_a, empty3_b, empty3_c], "2026-12-21T00:00:00Z")
+empty3_story = empty3_stories[0] if len(empty3_stories) == 1 else {}
+empty3_snippets = {entry.get("outlet"): entry.get("snippet") for entry in empty3_story.get("outlets", [])}
+check(
+    "with an empty snippet and a very short snippet, shared facts come only from present facts in most snippets",
+    len(empty3_stories) == 1
+    and empty3_snippets == {"a": "", "b": "Carrara crash.", "c": "Six taken to hospital after Carrara crash."}
+    and empty3_story.get("sharedFacts") == ["Carrara"]
+    and empty3_story.get("sharedFactsFew") is True
+    and "six" not in (empty3_story.get("sharedFacts") or []),
+    str({"snippets": empty3_snippets, "facts": empty3_story.get("sharedFacts"), "few": empty3_story.get("sharedFactsFew")}),
+)
+
 ungrouped_outlets = [
     {"id": "a", "name": "Outlet A", "label": "Leans left", "group": "Group One"},
     {"id": "b", "name": "Outlet B", "label": "Leans right"},
@@ -553,6 +750,41 @@ check(
     and ungrouped_story.get("ownerGroupCount") == 2
     and sorted(ungrouped_story.get("ownerGroups") or []) == ["Group One", "Outlet B"],
     str({k: ungrouped_story.get(k) for k in ("ownerGroupCount", "ownerGroupTotal", "ownerGroups")}),
+)
+
+
+# ---------------------------------------------------------------------------
+# 9b. Saved data has no split-signal violations under the tightened rule
+# ---------------------------------------------------------------------------
+saved_data_index = json.loads((ROOT / "docs" / "data" / "index.json").read_text(encoding="utf-8"))
+saved_data_articles: list[dict] = []
+saved_data_stories: list[dict] = []
+for saved_shard in saved_data_index.get("shards", []):
+    saved_doc = json.loads((ROOT / "docs" / "data" / saved_shard["file"]).read_text(encoding="utf-8"))
+    saved_data_articles.extend(saved_doc.get("articles", []))
+    saved_data_stories.extend(saved_doc.get("stories", []))
+saved_now = saved_data_index.get("updated") or fixed_now
+saved_regrouped = c.group_articles(saved_data_articles, now=saved_now, log_fn=None)
+saved_real_outlets_map = c._load_outlets()
+saved_feature_by_link = {
+    item["link"]: c._article_feature(item, saved_real_outlets_map) for item in saved_data_articles
+}
+saved_split_violations: list[dict] = []
+for saved_story in saved_data_stories:
+    if int(saved_story.get("outletCount") or 0) < 2:
+        continue
+    member_features = [saved_feature_by_link[link] for link in saved_story.get("articleLinks", []) if link in saved_feature_by_link]
+    for first_index in range(len(member_features)):
+        for second_index in range(first_index + 1, len(member_features)):
+            fa, fb = member_features[first_index], member_features[second_index]
+            reason = c._split_reason(fa, fb)
+            if reason:
+                saved_split_violations.append({"story": saved_story.get("id"), "reason": reason, "a": fa["title"], "b": fb["title"]})
+check(
+    "saved data matches fresh grouping and no saved grouped story breaks the tightened adversarial split signals",
+    partition(saved_data_stories) == partition(saved_regrouped)
+    and not saved_split_violations,
+    f"saved={len(saved_data_stories)} regrouped={len(saved_regrouped)} violations={saved_split_violations[:3]}",
 )
 
 

@@ -374,6 +374,57 @@ NUMBER_WORD_VALUES = {
     "billion": "1000000000",
 }
 
+POLITICAL_GENERIC_WORDS = frozenset("""
+labor labour liberal liberals coalition greens party parties senate parliament politician politicians
+minister ministers budget budgets bill bills legislation law laws election elections referendum
+government governments federal alp lnp
+""".split())
+GENERIC_NEWS_WORDS = frozenset(GENERIC_NEWS_WORDS | POLITICAL_GENERIC_WORDS)
+
+MONTH_WORDS = frozenset("""
+january february march april may june july august september october november december
+jan feb mar apr jun jul aug sep sept oct nov dec
+""".split())
+
+CASUALTY_WORDS = frozenset("""
+dead deadly death deaths die died dying killed kill kills injured injure injuries injury hurt
+hospital hospitals fatal fatality fatalities missing wounded wound
+""".split())
+
+EVENT_CATEGORY_WORDS = {
+    "fire": frozenset("fire fires blaze blazes bushfire bushfires flame flames burning burnt smoke".split()),
+    "court": frozenset("""court courts charged charge charges arrested arrest jailed jail sentenced sentence
+        guilty pleads pleaded plea convicted conviction trial hearing remanded bail assault stabbing stabbed
+        murder robbery theft fraud shooting shot""".split()),
+    "weather": frozenset("""weather storm storms flood floods flooding rain rains wind winds heatwave cyclone
+        temperature temperatures forecast cold coldest heat""".split()),
+    "accident": frozenset("crash crashes collision collisions rollover".split()),
+}
+
+COURT_STAGE_WORDS = {
+    "charge": frozenset("charged charge charges arrested arrest accused bail remanded".split()),
+    "plea": frozenset("pleads pleaded plea guilty trial hearing court courts faced faces judge jury".split()),
+    "sentence": frozenset("sentenced sentence jailed jail imprisoned convicted conviction".split()),
+}
+
+SPORT_MATCH_WORDS = frozenset("""
+beat beats defeated defeat win wins won winning draw drew drawn lost lose loss scored score scores
+thrash thrashed crush crushed upset victory triumph
+""".split())
+SPORT_STATUS_WORDS = frozenset("""
+sign signs signed signing resign resigns resigned deal contract trade traded injured injury injuries
+surgery ruled training recruit recruits recruited loan sacked axed debut
+""".split())
+
+_EVENT_CATEGORY_FOLDED = {
+    name: frozenset(_fold_word(word) for word in words) for name, words in EVENT_CATEGORY_WORDS.items()
+}
+_COURT_STAGE_FOLDED = {
+    name: frozenset(_fold_word(word) for word in words) for name, words in COURT_STAGE_WORDS.items()
+}
+_SPORT_MATCH_FOLDED = frozenset(_fold_word(word) for word in SPORT_MATCH_WORDS)
+_SPORT_STATUS_FOLDED = frozenset(_fold_word(word) for word in SPORT_STATUS_WORDS)
+
 _GENERIC_FOLDED = frozenset(_fold_word(word) for word in GENERIC_NEWS_WORDS)
 
 COMMON_TITLE_STARTERS = frozenset("""
@@ -506,6 +557,75 @@ def _is_year_number(value: str) -> bool:
         return False
 
 
+def _folded_words(text: str) -> set[str]:
+    return {_fold_word(token) for token in re.findall(r"[a-z0-9]+", str(text or "").lower())}
+
+
+def _number_is_date(text: str, start: int, end: int) -> bool:
+    """True when a number looks like a calendar date, not an event fact."""
+    before = text[max(0, start - 24):start]
+    after = text[end:end + 32]
+    prev_words = re.findall(r"[A-Za-z]+\.?", before)
+    next_words = re.findall(r"[A-Za-z]+\.?", after)
+    if prev_words and prev_words[-1].strip(".").lower() in MONTH_WORDS:
+        return True
+    low_next = [word.strip(".").lower() for word in next_words[:3]]
+    if low_next and low_next[0] in MONTH_WORDS:
+        return True
+    if low_next and low_next[0] in {"st", "nd", "rd", "th", "of"} and any(
+        word in MONTH_WORDS for word in low_next
+    ):
+        return True
+    near = text[max(0, start - 8):min(len(text), end + 8)]
+    if re.search(r"\d{1,4}[/\-]\d{1,2}[/\-]\d{1,4}", near):
+        return True
+    if re.search(r"\d{1,2}/\d{1,2}", near):
+        return True
+    return False
+
+
+def _number_is_casualty_count(text: str, start: int, end: int) -> bool:
+    """True for counts like 'two dead', 'three injured' or '24 injured'."""
+    after = text[end:end + 64]
+    if re.match(r"\s*(?:yo|year|years|month|months|week|weeks|day|days|kg|km|cm|%|per\s+cent|per\s+cent)", after, re.I):
+        return False
+    after_words = re.findall(r"[A-Za-z]+", after.lower())[:3]
+    if any(word in CASUALTY_WORDS for word in after_words):
+        return True
+    before_words = re.findall(r"[A-Za-z]+", text[max(0, start - 30):start].lower())[-2:]
+    if any(word in CASUALTY_WORDS for word in before_words):
+        return True
+    return False
+
+
+def _anchor_numbers_from_text(text: str) -> set[str]:
+    """Numbers allowed to anchor a match: no years, dates, $1 or casualty counts."""
+    text = str(text or "")
+    numbers: set[str] = set()
+    for match in _NUM_DIGITS_RE.finditer(text):
+        value = _normal_number(match.group(0))
+        if _is_year_number(value) or value in {"0", "1"}:
+            continue
+        if _number_is_date(text, match.start(), match.end()):
+            continue
+        if _number_is_casualty_count(text, match.start(), match.end()):
+            continue
+        numbers.add(value)
+    for match in _NUM_WORD_RE.finditer(text):
+        word = match.group(1).lower()
+        if word == "one":
+            continue
+        value = NUMBER_WORD_VALUES.get(word, word)
+        if _is_year_number(value) or value in {"0", "1"}:
+            continue
+        if _number_is_date(text, match.start(), match.end()):
+            continue
+        if _number_is_casualty_count(text, match.start(), match.end()):
+            continue
+        numbers.add(value)
+    return numbers
+
+
 def _names_from_text(text: str, include_broad: bool = False) -> dict[str, str]:
     """Return lower name key -> original surface for proper-name-like words."""
     text = str(text or "")
@@ -586,10 +706,8 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
     word_surfaces.update(title_tokens)
     title_numbers = _extract_numbers(title, include_words=True)
     summary_numbers = _extract_numbers(summary, include_words=True)
-    anchor_numbers = {value for value in title_numbers if not _is_year_number(value)}
-    for value in summary_numbers:
-        if _is_year_number(value):
-            continue
+    anchor_numbers = _anchor_numbers_from_text(title)
+    for value in _anchor_numbers_from_text(summary):
         try:
             if "." in value or abs(float(value)) >= 10:
                 anchor_numbers.add(value)
@@ -612,6 +730,7 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "words": set(all_tokens),
         "word_surfaces": word_surfaces,
         "title_words": set(title_tokens),
+        "title_folds": _folded_words(title),
         "anchor_names": set(_names_from_text(title, include_broad=False)),
         "name_surfaces": _names_from_text(title, include_broad=False),
         "split_names": set(_names_from_text(title, include_broad=True)),
@@ -647,6 +766,23 @@ def _split_reason(fa: dict, fb: dict) -> str:
         only_a, only_b = nums_a - nums_b, nums_b - nums_a
         if only_a and only_b:
             return f"numbers differ ({sorted(only_a)} vs {sorted(only_b)})"
+    folds_a = fa.get("title_folds") or set()
+    folds_b = fb.get("title_folds") or set()
+    cats_a = {name for name, words in _EVENT_CATEGORY_FOLDED.items() if folds_a & words}
+    cats_b = {name for name, words in _EVENT_CATEGORY_FOLDED.items() if folds_b & words}
+    if cats_a and cats_b and cats_a.isdisjoint(cats_b):
+        return f"event types differ ({sorted(cats_a)} vs {sorted(cats_b)})"
+    stages_a = {name for name, words in _COURT_STAGE_FOLDED.items() if folds_a & words}
+    stages_b = {name for name, words in _COURT_STAGE_FOLDED.items() if folds_b & words}
+    if stages_a and stages_b and stages_a.isdisjoint(stages_b):
+        return f"court stages differ ({sorted(stages_a)} vs {sorted(stages_b)})"
+    if str(fa.get("section") or "").lower() == "sport" and str(fb.get("section") or "").lower() == "sport":
+        match_a = bool(folds_a & _SPORT_MATCH_FOLDED)
+        match_b = bool(folds_b & _SPORT_MATCH_FOLDED)
+        status_a = bool(folds_a & _SPORT_STATUS_FOLDED)
+        status_b = bool(folds_b & _SPORT_STATUS_FOLDED)
+        if (match_a and status_b and not match_b) or (match_b and status_a and not match_a):
+            return "sport match vs transfer or injury"
     names_a, names_b = fa["split_names"], fb["split_names"]
     if names_a and names_b:
         only_a, only_b = names_a - names_b, names_b - names_a
@@ -846,7 +982,7 @@ def _group_articles_impl(
                 "snippet": "", "section": str(article.get("section") or ""),
                 "published": str(article.get("published") or ""), "dt": parse_iso(str(article.get("published") or "")),
                 "link": _article_story_link(article), "link_key": _article_story_link(article),
-                "words": set(), "word_surfaces": {}, "title_words": set(),
+                "words": set(), "word_surfaces": {}, "title_words": set(), "title_folds": set(),
                 "anchor_names": set(), "name_surfaces": {}, "split_names": set(),
                 "split_numbers": set(), "anchor_numbers": set(), "facts": {},
                 "grouping_ok": False,
