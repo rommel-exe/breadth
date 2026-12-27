@@ -49,6 +49,7 @@ const MELBOURNE_DAY_FORMAT = new Intl.DateTimeFormat("en-AU", {
 });
 
 const STATUS_RANK = { down: 3, degraded: 2, stale: 1, ok: 0 };
+const STALE_AFTER_MINUTES = 90;
 const FEED_CAP = 480;
 const MIN_PER_OUTLET = 15;
 const RELATIVE_HOURS_LIMIT = 6;
@@ -201,6 +202,41 @@ function healthSummary(health) {
   };
 }
 
+function dataAge(updated) {
+  const stamp = Date.parse(String(updated || ""));
+  if (!Number.isFinite(stamp)) return { ms: null, text: "age unknown", stale: false };
+  const ms = Math.max(0, Date.now() - stamp);
+  const minutes = Math.floor(ms / 60000);
+  let text = "less than 1 minute old";
+  if (minutes >= 1440) {
+    const days = Math.floor(minutes / 1440);
+    const hours = Math.floor((minutes % 1440) / 60);
+    text = `${days} day${days === 1 ? "" : "s"} ${hours} hour${hours === 1 ? "" : "s"} old`;
+  } else if (minutes >= 60) {
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+    text = `${hours} hour${hours === 1 ? "" : "s"} ${mins} minute${mins === 1 ? "" : "s"} old`;
+  } else if (minutes >= 1) {
+    text = `${minutes} minute${minutes === 1 ? "" : "s"} old`;
+  }
+  return { ms, text, stale: minutes >= STALE_AFTER_MINUTES };
+}
+
+function renderFreshness(updated) {
+  const age = dataAge(updated);
+  const banner = $("staleBanner");
+  if (banner) {
+    if (age.stale) {
+      banner.hidden = false;
+      banner.textContent = `This page may be out of date. The newest data is ${age.text} (collected ${formatTime(updated)}).`;
+    } else {
+      banner.hidden = true;
+      banner.textContent = "";
+    }
+  }
+  return age;
+}
+
 function renderStats(data) {
   const loadedOutletCount = new Set(state.articles.map((a) => a.outlet)).size;
   const outletCount = state.outletCounts ? Object.keys(state.outletCounts).length : loadedOutletCount;
@@ -215,7 +251,10 @@ function renderStats(data) {
     <div class="stat"><strong>${healthyValue}</strong><span>Outlets returned stories</span></div>
   `;
   const updated = data.updated ? formatTime(data.updated) : "not yet";
-  $("headerMeta").textContent = `Last updated ${updated}`;
+  const age = renderFreshness(data.updated);
+  $("headerMeta").textContent = data.updated
+    ? `Last updated ${updated} · data is ${age.text}`
+    : `Last updated ${updated}`;
   const snapshot = $("snapshotTime");
   if (snapshot) snapshot.textContent = updated;
   renderHealth(data);
@@ -236,10 +275,12 @@ function renderHealth(data) {
   const note = $("feedStatus");
   if (!note) return;
   const updated = data.updated ? formatTime(data.updated) : "not yet";
+  const age = dataAge(data.updated);
+  const ageText = data.updated ? ` · data is ${age.text}` : "";
   const summary = healthSummary(state.health);
   if (!summary) {
     note.className = "status-note warn";
-    note.textContent = `Last updated ${updated} · Feed status: unavailable · health data could not be loaded`;
+    note.textContent = `Last updated ${updated}${ageText} · Feed status: unavailable · health data could not be loaded`;
     return;
   }
   const { outlets, flagged, noted, returnedStories, total, noNewCount, rejected } = summary;
@@ -256,7 +297,7 @@ function renderHealth(data) {
   const rejectedText = rejected
     ? ` · ${rejected} article${rejected === 1 ? "" : "s"} rejected by data checks`
     : "";
-  let text = `Last updated ${updated} · Feed status: ${overallWord} · ${returnedStories} of ${total} outlets returned stories · ${noNewText}${rejectedText}`;
+  let text = `Last updated ${updated}${ageText} · Feed status: ${overallWord} · ${returnedStories} of ${total} outlets returned stories · ${noNewText}${rejectedText}`;
   if (flagged.length) {
     const sorted = [...flagged].sort((a, b) => statusRank(b.status) - statusRank(a.status));
     const details = sorted
@@ -1105,6 +1146,12 @@ async function init() {
       note.textContent = "Feed status unavailable: the article data could not load.";
     }
   }
+}
+
+if (typeof setInterval === "function") {
+  setInterval(() => {
+    if (state.updated) renderStats({ updated: state.updated });
+  }, 60000);
 }
 
 init();

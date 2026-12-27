@@ -1790,7 +1790,7 @@ def main() -> int:
         check(
             "site status note shows FAIL for a down outlet",
             mixed_text.startswith(
-                "Last updated 25 Dec, 1:50 pm AEDT · Feed status: FAIL · 9 of 12 outlets returned stories · 1 outlet with no new stories in 24h"
+                "Last updated 25 Dec, 1:50 pm AEDT · data is 2 days 13 hours old · Feed status: FAIL · 9 of 12 outlets returned stories · 1 outlet with no new stories in 24h"
             ),
             mixed_text[:160],
         )
@@ -1806,7 +1806,7 @@ def main() -> int:
         )
         check(
             "site status note shows OK in winter with AEST and two numbers",
-            probe.get("ok", {}).get("text") == "Last updated 25 June, 12:50 pm AEST · Feed status: OK · 12 of 12 outlets returned stories · 0 outlets with no new stories in 24h"
+            probe.get("ok", {}).get("text") == "Last updated 25 June, 12:50 pm AEST · data is 185 days 13 hours old · Feed status: OK · 12 of 12 outlets returned stories · 0 outlets with no new stories in 24h"
             and probe.get("ok", {}).get("cls") == "status-note ok",
             str(probe.get("ok")),
         )
@@ -1820,7 +1820,7 @@ def main() -> int:
         check(
             "site shows WARN, two numbers and names outlets with no new stories in 24h",
             probe.get("staleOnly", {}).get("text", "").startswith(
-                "Last updated 25 Dec, 1:50 pm AEDT · Feed status: WARN · 11 of 12 outlets returned stories · 1 outlet with no new stories in 24h · Flagged: Alpha (stale): No new articles for 25 hours"
+                "Last updated 25 Dec, 1:50 pm AEDT · data is 2 days 13 hours old · Feed status: WARN · 11 of 12 outlets returned stories · 1 outlet with no new stories in 24h · Flagged: Alpha (stale): No new articles for 25 hours"
             )
             and probe.get("staleOnly", {}).get("cls") == "status-note warn",
             str(probe.get("staleOnly")),
@@ -4500,6 +4500,21 @@ raise SystemExit(rc)
     r11_same_day_report = duplicate_module.audit_articles(r11_same_day)
     r11_matching_summary_report = duplicate_module.audit_articles(r11_matching_summary)
     r11_gap_24_report = duplicate_module.audit_articles(r11_gap_24)
+    r11_weather_gap = r11_pair(
+        "Weather report for Port Lincoln",
+        "https://www.adelaidenow.com.au/news/south-australia/weather-a/news-story/a",
+        "https://www.adelaidenow.com.au/news/south-australia/weather-b/news-story/b",
+        "2026-12-26T14:00:00Z", "2026-12-27T06:00:00Z",
+    )
+    r11_weather_gap_report = duplicate_module.audit_articles(r11_weather_gap)
+    check(
+        "round 11: cross-day daily weather report pair under 24 hours is an allowed follow-up",
+        r11_weather_gap_report["withinOutletTitleDuplicateGroups"] == 0
+        and r11_weather_gap_report["withinOutletTitleFollowUpGroups"] == 1
+        and r11_weather_gap_report["samples"]["titleFollowUps"][0]["allowed"]
+        and "on different days" in r11_weather_gap_report["samples"]["titleFollowUps"][0]["reason"],
+        str(r11_weather_gap_report),
+    )
     check(
         "round 11: same-link copy still fails even across two days with empty summaries",
         r11_same_link_report["withinOutletUrlDuplicateGroups"] == 1
@@ -4572,7 +4587,8 @@ raise SystemExit(rc)
         r7_dup_report["withinOutletUrlDuplicateGroups"] == 0
         and r7_dup_report["withinOutletNearTitlePairs"] == 0
         and all(
-            group["allowed"] and group["gapHours"] > 24 and group["linksDiffer"]
+            group["allowed"] and group["linksDiffer"]
+            and (group["gapHours"] > 24 or "on different days" in group["reason"])
             and (group["summariesEmpty"] or group["summariesDiffer"]) and group["reason"]
             for group in r7_dup_report["samples"]["titleFollowUps"]
         )

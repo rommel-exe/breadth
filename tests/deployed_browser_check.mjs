@@ -128,6 +128,47 @@ try {
   const searchCards = await cardCount(page);
   check('search "Sydney to Hobart" returns the expected count', searchCards === expectedSearch, `expected ${expectedSearch}, cards ${searchCards}`);
 
+  // Round 11: recall searches and a merged card's shared-facts line.
+  for (const query of ["Boxing Day Test", "Meta smart glasses"]) {
+    const expectedForQuery = stories.filter((story) => storyMatchesSearch(story, query)).length;
+    await page.fill("#search", query);
+    await page.waitForFunction(
+      ({ expected, total }) => {
+        const cards = document.querySelectorAll("#feed > article.article").length;
+        const result = document.getElementById("resultCount")?.textContent || "";
+        return cards === expected && result.includes(`of ${total} total`);
+      },
+      { expected: expectedForQuery, total: index.storyCount },
+      { timeout: 90000 }
+    );
+    const countForQuery = await cardCount(page);
+    check(`search "${query}" returns the expected count`, countForQuery === expectedForQuery && expectedForQuery > 0, `expected ${expectedForQuery}, cards ${countForQuery}`);
+  }
+  await page.fill("#search", "Boxing Day Test");
+  await page.waitForFunction(
+    ({ expected, total }) => {
+      const cards = document.querySelectorAll("#feed > article.article").length;
+      const result = document.getElementById("resultCount")?.textContent || "";
+      return cards === expected && result.includes(`of ${total} total`);
+    },
+    { expected: stories.filter((story) => storyMatchesSearch(story, "Boxing Day Test")).length, total: index.storyCount },
+    { timeout: 90000 }
+  );
+  const boxingFacts = await page.locator("#feed > article.article .shared-facts").allTextContents();
+  check("merged Boxing Day Test card shows shared facts with real details", boxingFacts.some((text) => /Matt Renshaw|four changes/.test(text)), boxingFacts.join(" | ").slice(0, 240));
+
+  // Round 11: stale banner follows the 90-minute rule.
+  const banner = await page.evaluate(() => {
+    const node = document.getElementById("staleBanner");
+    return { exists: !!node, hidden: node ? node.hidden : true, text: node ? node.textContent || "" : "" };
+  });
+  const ageMinutes = Math.max(0, (Date.now() - Date.parse(index.updated || "")) / 60000);
+  check(
+    "stale banner shows when data is 90 minutes old or older and stays hidden when fresh",
+    banner.exists && banner.hidden === !(ageMinutes >= 90) && (ageMinutes < 90 || /out of date/i.test(banner.text)),
+    `age ${ageMinutes.toFixed(1)}m, hidden ${banner.hidden}, text ${banner.text.slice(0, 120)}`
+  );
+
   // About numbers add up.
   await page.goto(new URL("about.html", BASE_URL).toString(), { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 });

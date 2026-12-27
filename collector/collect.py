@@ -502,7 +502,114 @@ PLACE_ALIASES = {
     "canberran": "canberra", "canberrans": "canberra",
     "victorian": "victoria", "victorians": "victoria",
     "queenslander": "queensland", "queenslanders": "queensland",
+    "israeli": "israel", "israelis": "israel",
+    "chadian": "chad", "chadians": "chad",
 }
+
+# Round 11: cross-section strong anchors. Section labels are a soft signal only.
+_CONTENT_STOP = frozenset("""
+a about above across after against all also amid among an and another any are around as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here him his how i if in into is it its just like me more most my near no nor not now of off on once one only or other our out over own per same she should so some such than that their them then there these they this those through to too under until up upon us very via was we were what when where which while who whom why will with within without would yes yet you your
+says said say tells told reports report reported according sources source new latest live update updates updated breaking exclusive opinion analysis explainer video photo watch listen inside
+""".split())
+_COMMON_TWO_WORD_TERMS = frozenset("""
+trade plan plans call calls back time year people government minister police court fire crash death dead win wins game match team party election budget health school council market money bank company business news report probe review check warning urgent major record first last state states national federal world sport sports weather cyclone storm flood bushfire road roads traffic train plane boat ship missing search rescue hospital doctor doctors woman women man men child children girl boy family dies died kill killed shooting stabbing attack war israel gaza ukraine russia china trump india japan australia australian""".split())
+_COMMON_TWO_FOLDED = frozenset(_fold_word(word) for word in _COMMON_TWO_WORD_TERMS)
+_WEAK_CONTENT = frozenset(_fold_word(word) for word in """
+tributes flow killed kill killed died dies dead death crash crash guard security protection upper hand away winds wind strong wet cold hot heat cool warm weather scam scams warned warns warning criminal criminals target targets targeting shoppers council councils councillor councillor people person family families woman women man men police court fire flood floods storm storm missing search rescue hospital health school market money bank company business government minister election budget party plan plans call calls urges urge says said told report reports new latest live update opinion analysis explainer video photo watch listen inside poor top best worst major minor record first last second third one two three four five six seven eight nine ten huge big small young elderly former senate passes pass late deal record profit profits posts post rises rise margin interest iron ore boom wine vintage region declared named heatwave temperatures temperature soar grips defends housing tax labor liberal coalition federal opposition crossbench crossbenchers school hospital funding row opens opening new court list everybody charged sentenced guilty plea threaten threatens threatened trade truce vow vows controversial
+tributes flow killed died dead death crash guard police court fire flood storm missing search rescue hospital school market money business government minister election budget party plan says said reports update opinion analysis video photo top best worst major record first last second third one two three four five six seven eight nine ten huge big small young elderly former base near next open local state national
+""".split())
+_ENTITY_NOISE = frozenset("""
+staff nightly perthnow continue test get world read watch listen video photo photos picture pictures source sources breaking live update president prime premier mayor senator governor king queen prince princess pope coach captain guardian herald mercury courier advertiser telegraph canberra times financial review morning daily australian australia category far expert alarming urgent don't stadium stadiums park parks beach beaches oval ground grounds bank company companies group groups ltd limited corp corporation holdings resources mining energy airlines retail council commission authority authorities department association former highway road street freeway motorway avenue lane crescent parade drive terrace boulevard tollway bbl scg nrl afl nbl wnbl rba asx abc sbs ceo hsc british briton britons english american americans french german indian chinese kiwi kiwis aussie aussies xmas christmas eve santa new large top first last second third one two three four five six seven eight nine ten
+water police tributes stumps wet injury cloud clues clue dropped firm looms looming ahead back home heat hot cold strong severe violent violence erupts turn turns turns warns warning warning urges urge calls call makes make made says said says plans plan going read sign vows vow controversial fear fears amid probing probe review check record major minor best worst huge big small young elderly dead death dies died killed kill killed crash crashes missing search rescue found found body bodies man men woman women child children boy girl family families people person persons state states national federal world sport sports weather storm storm cyclone flood floods fire fires court courts watchdog captain bowlers bowler star stars top star coach captain skipper keeper opener all-rounder all-rounder
+monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december magistrates magistrate everybody appearing list lists public servants servant
+""".split())
+
+
+def _title_entities(text: str) -> list[dict]:
+    """Return rare named entities in a headline as whole names or places."""
+    raw_text = str(text or "").replace("’", "'").replace("-", " ")
+    matches = list(re.finditer(r"[A-Za-z][A-Za-z']*", raw_text))
+    entities: list[dict] = []
+    run: list[tuple[str, int, int]] = []
+    previous_end = 0
+
+    def flush() -> None:
+        nonlocal run
+        tokens: list[str] = []
+        surfaces: list[str] = []
+        for word, _start, _end in run:
+            low = word.lower().strip("'")
+            if low.endswith("'s"):
+                low = low[:-2]
+            if not low:
+                continue
+            folded_low = _fold_word(low)
+            if folded_low in _GENERIC_FOLDED or low in _GENERIC_FOLDED or low in _ENTITY_NOISE or folded_low in _ENTITY_NOISE or folded_low in COMMON_TITLE_STARTERS_FOLDED or low in COMMON_TITLE_STARTERS:
+                continue
+            if low in {"i", "m", "s", "t", "don"}:
+                continue
+            canonical = PLACE_ALIASES.get(low, low)
+            tokens.append(canonical)
+            surfaces.append(word.strip("'"))
+        if tokens and any(len(token) >= 3 for token in tokens):
+            key = " ".join(tokens)
+            if not any(item["key"] == key for item in entities):
+                entities.append({"key": key, "display": " ".join(surfaces), "tokens": set(tokens)})
+        run = []
+
+    for match in matches:
+        word = match.group(0)
+        gap = raw_text[previous_end:match.start()]
+        previous_end = match.end()
+        is_cap = word[:1].isupper()
+        if is_cap:
+            if run and gap.strip() == "":
+                run.append((word, match.start(), match.end()))
+            else:
+                flush()
+                run = [(word, match.start(), match.end())]
+        else:
+            flush()
+    flush()
+    return entities
+
+
+def _title_content_tokens(text: str) -> set[str]:
+    tokens: set[str] = set()
+    low_text = str(text or "").lower().replace("’", "'")
+    for raw in re.findall(r"[a-z][a-z']*", low_text):
+        word = raw.strip("'")
+        if len(word) < 2 or word in _CONTENT_STOP:
+            continue
+        tokens.add(_fold_word(word))
+    return tokens
+
+
+def _shared_title_entities(fa: dict, fb: dict) -> list[dict]:
+    left = list(fa.get("title_entities") or [])
+    right = list(fb.get("title_entities") or [])
+    matched: list[dict] = []
+    used: set[int] = set()
+    for entity_a in left:
+        tokens_a = str(entity_a.get("key") or "").split() or sorted(entity_a["tokens"])
+        for index, entity_b in enumerate(right):
+            if index in used:
+                continue
+            tokens_b = str(entity_b.get("key") or "").split() or sorted(entity_b["tokens"])
+            same_key = entity_a["key"] == entity_b["key"]
+            # A single surname can match a full name (Cummins vs Pat Cummins),
+            # but two different multiword names never match on one shared word.
+            surname_match = (
+                (len(tokens_a) == 1 and len(tokens_b) > 1 and tokens_a[0] == tokens_b[-1] and len(tokens_a[0]) >= 3)
+                or (len(tokens_b) == 1 and len(tokens_a) > 1 and tokens_b[0] == tokens_a[-1] and len(tokens_b[0]) >= 3)
+            )
+            if not (same_key or surname_match):
+                continue
+            used.add(index)
+            display = entity_a["display"] if len(entity_a["display"]) >= len(entity_b["display"]) else entity_b["display"]
+            matched.append({"display": display, "tokens": set(tokens_a) | set(tokens_b)})
+            break
+    return matched
 
 BROAD_ANCHOR_NAMES = frozenset({
     "australia", "australian", "australians", "nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt",
@@ -537,7 +644,7 @@ STORY_NAME_NOISE = frozenset({
 SHARED_FACTS_MIN = 2
 GROUP_WINDOW_HOURS = 48.0
 MAX_STORY_OUTLETS = 20
-MAX_OUTLET_ARTICLES = 3
+MAX_OUTLET_ARTICLES = 4
 CASUALTY_MIN_GAP_HOURS = 6.0
 OUTLETS_PATH = ROOT / "docs" / "data" / "outlets.json"
 FACT_STOPLIST_PATH = ROOT / "docs" / "data" / "fact_stoplist.json"
@@ -998,8 +1105,6 @@ def _snippet_facts(text: str) -> dict[str, tuple[str, str]]:
             facts.setdefault("word:" + phrase.lower(), ("number", phrase))
     for _low_key, surface in _fact_name_phrases(text).items():
         facts.setdefault("name:" + surface, ("name", surface))
-    for key, value in _fact_key_phrases(text).items():
-        facts.setdefault(key, value)
     return facts
 
 
@@ -1205,6 +1310,8 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "title_word_count": len(title_norm_tokens),
         "anchor_names": set(_names_from_text(title, include_broad=False)),
         "name_surfaces": _names_from_text(title, include_broad=False),
+        "title_entities": _title_entities(title),
+        "title_content": _title_content_tokens(title),
         "story_names": story_names,
         "split_names": split_names,
         "split_numbers": {value for value in title_numbers if not _is_year_number(value)},
@@ -1284,8 +1391,13 @@ def _split_reason(fa: dict, fb: dict) -> str:
         only_a, only_b = nums_a - nums_b, nums_b - nums_a
         if only_a and only_b and not _casualty_article_exception(fa, fb):
             return f"numbers differ ({sorted(only_a)} vs {sorted(only_b)})"
-    folds_a = fa.get("title_folds") or set()
-    folds_b = fb.get("title_folds") or set()
+    folds_a = set(fa.get("title_folds") or set())
+    folds_b = set(fb.get("title_folds") or set())
+    # "trade war" is an economic policy story, not an armed conflict event.
+    if re.search(r"\btrade\s+war\b", str(fa.get("title") or ""), re.I):
+        folds_a.discard("war")
+    if re.search(r"\btrade\s+war\b", str(fb.get("title") or ""), re.I):
+        folds_b.discard("war")
     subtype_a = {name for name, words in _EVENT_SUBTYPE_FOLDED.items() if folds_a & words}
     subtype_b = {name for name, words in _EVENT_SUBTYPE_FOLDED.items() if folds_b & words}
     cats_a = {name for name, words in _EVENT_CATEGORY_FOLDED.items() if folds_a & words} | subtype_a
@@ -1305,7 +1417,8 @@ def _split_reason(fa: dict, fb: dict) -> str:
         status_b = bool(folds_b & _SPORT_STATUS_FOLDED)
         if (match_a and status_b and not match_b) or (match_b and status_a and not match_a):
             return "sport match vs transfer or injury"
-    names_a, names_b = fa["split_names"], fb["split_names"]
+    names_a = {PLACE_ALIASES.get(name, name) for name in fa["split_names"]}
+    names_b = {PLACE_ALIASES.get(name, name) for name in fb["split_names"]}
     if names_a and names_b:
         only_a, only_b = names_a - names_b, names_b - names_a
         # When both titles name a different person, team or place, the two
@@ -1397,7 +1510,9 @@ def _full_text_lower(feat: dict) -> str:
 
 
 def _cross_section_allowed(fa: dict, fb: dict) -> bool:
-    return {str(fa.get("section") or ""), str(fb.get("section") or "")} == {"News", "Sport"}
+    # Round 11: section labels are a soft signal. Strong cross-section anchors
+    # decide every cross-section join, not a fixed section pair.
+    return True
 
 
 def _common_title_phrase(fa: dict, fb: dict) -> list[str]:
@@ -1416,60 +1531,246 @@ def _common_title_phrase(fa: dict, fb: dict) -> list[str]:
     return best
 
 
-def _cross_section_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
-    """Only News+Sport may cross sections, and only on strong event anchors."""
-    if not _cross_section_allowed(fa, fb):
+_TOO_COMMON_CLUSTER_NAMES = frozenset({"australia", "australian", "international", "world", "news", "sport", "business", "politics", "china", "america", "united", "states", "us"})
+_COMMON_FULL_NAME_PLACES = frozenset({
+    "australia", "australian", "sydney", "melbourne", "brisbane", "perth", "adelaide", "hobart", "darwin", "canberra",
+    "newcastle", "wollongong", "geelong", "gold", "coast", "queensland", "nsw", "victoria", "tasmania", "western",
+    "northern", "southern", "eastern", "south", "north", "east", "west", "western australia", "new south wales",
+    "united states", "america", "britain", "england", "china", "india", "japan", "europe", "asia", "pacific", "africa", "south africa", "zealand", "new zealand",
+})
+
+
+def _strong_anchor_evidence_uncached(fa: dict, fb: dict, hours: float) -> dict | None:
+    """Round 11 soft-section rule: strong headline anchors unlock a join.
+
+    Strong anchors: the same 6+ word headline; 2+ shared rare named entities
+    or numbers in the headline; one shared rare name plus a shared number or
+    two shared headline content words; three shared headline content words;
+    or two rare shared content words (for example "lamb" and "tariff").
+    Split guards stay in force except the names-differ guard, which is a
+    one-sided extra detail when a strong anchor is already present.
+    """
+    if fa.get("dt") is None or fb.get("dt") is None:
+        return None
+    if hours > GROUP_WINDOW_HOURS:
         return None
     if fa.get("outlet") == fb.get("outlet"):
-        return None
-    shared_names = sorted(set(fa.get("anchor_names") or set()) & set(fb.get("anchor_names") or set()))
-    shared_numbers = sorted(set(fa.get("anchor_numbers") or set()) & set(fb.get("anchor_numbers") or set()))
-    shared_title = set(fa.get("title_words") or set()) & set(fb.get("title_words") or set())
-    exact = bool(fa.get("title_norm")) and fa.get("title_norm") == fb.get("title_norm") and int(fa.get("title_word_count") or 0) >= 6
-    phrase = _common_title_phrase(fa, fb)
-    if exact and (shared_names or shared_numbers):
-        strong = True
-        phrase_used = list(str(fa.get("title_norm") or "").split())
-    else:
-        phrase_names = {token for token in phrase if token in shared_names}
-        outside_names = set(shared_names) - phrase_names
-        outside_words = shared_title - set(phrase)
-        strong = bool(
-            phrase
-            and len(phrase) >= 2
-            and (
-                (len(phrase) >= 3 and len(phrase_names) >= 2 and (bool(outside_names) or bool(shared_numbers)))
-                or (len(phrase_names) >= 2 and bool(outside_words) and bool(outside_names))
-                or (bool(phrase_names) and bool(shared_numbers) and len(outside_words) >= 2)
-                or (len(phrase_names) >= 2 and len([w for w in phrase if w in shared_names]) >= 2 and len(outside_words) >= 2)
-            )
-        )
-        phrase_used = phrase
-    if not strong:
-        return None
-    # Cross-section joins must not carry a split signal unless the whole headline matches.
-    if not exact:
-        if _split_reason(fa, fb) or _snippet_split_reason(fa, fb):
+        if fa.get("link_key") == fb.get("link_key"):
             return None
-    shared_words = sorted(shared_title | (set(fa.get("words") or set()) & set(fb.get("words") or set())))
+        if _daily_weather_title(fa.get("title") or "") and str(fa.get("published") or "")[:10] != str(fb.get("published") or "")[:10]:
+            return None
+    exact = _exact_headline_anchor(fa, fb)
+    shared_entities = _shared_title_entities(fa, fb)
+    shared_numbers = sorted(
+        (set(fa.get("anchor_numbers") or set()) & _anchor_numbers_from_text(fa.get("title") or ""))
+        & (set(fb.get("anchor_numbers") or set()) & _anchor_numbers_from_text(fb.get("title") or ""))
+    )
+    entity_tokens: set[str] = set()
+    for entity in shared_entities:
+        for token in entity.get("tokens") or set():
+            entity_tokens.add(_fold_word(token))
+            entity_tokens.add(token)
+
+    def is_entity_word(token: str) -> bool:
+        canonical = PLACE_ALIASES.get(token, token)
+        return (
+            token in entity_tokens
+            or _fold_word(token) in entity_tokens
+            or canonical in entity_tokens
+            or _fold_word(canonical) in entity_tokens
+        )
+
+    shared_title_words = set(fa.get("title_words") or set()) & set(fb.get("title_words") or set())
+    content_terms = sorted(
+        token for token in shared_title_words
+        if not is_entity_word(token) and token not in _WEAK_CONTENT and _fold_word(token) not in _WEAK_CONTENT
+        and token not in _COMMON_TWO_WORD_TERMS and token not in _COMMON_TWO_FOLDED
+    )
+    raw_content = set(fa.get("title_content") or set()) & set(fb.get("title_content") or set())
+    raw_content = {token for token in raw_content if token not in entity_tokens}
+    phrase = _common_title_phrase(fa, fb)
+    phrase_content = [
+        token for token in phrase
+        if token not in _CONTENT_STOP and token not in _WEAK_CONTENT and len(token) >= 3
+        and not is_entity_word(token)
+        and token not in _COMMON_TWO_WORD_TERMS and token not in _COMMON_TWO_FOLDED
+    ]
+    # A named event phrase, for example "Boxing Day Test" split across a title.
+    def title_tokens(feat: dict) -> set[str]:
+        cached = feat.get("_title_tokens")
+        if cached is None:
+            cached = set(re.findall(r"[a-z0-9]+", str(feat.get("title") or "").lower()))
+            feat["_title_tokens"] = cached
+        return cached
+
+    tokens_a = title_tokens(fa)
+    tokens_b = title_tokens(fb)
+    selection_signals = {
+        "injury", "injuries", "injured", "clue", "clues", "dropped", "drop", "change", "changes", "changed",
+        "captain", "captains", "return", "returns", "returning", "ruled", "rule", "recall", "recalled",
+        "squad", "side", "firm", "firms", "fitness", "fit", "replace", "replacement", "replaces", "miss",
+        "missing", "missed", "xi", "debut", "axed", "bolter", "locked",
+    }
+    full_a = _full_text_lower(fa)
+    full_b = _full_text_lower(fb)
+    boxing_test = (
+        {"boxing", "day", "test"} <= tokens_a
+        and {"boxing", "day", "test"} <= tokens_b
+        and len(tokens_a & selection_signals) >= 2
+        and len(tokens_b & selection_signals) >= 2
+    )
+    def full_names(feat: dict) -> set[str]:
+        cached = feat.get("_full_names")
+        if cached is not None:
+            return cached
+        names = {
+            PLACE_ALIASES.get(str(name), str(name))
+            for name in (set(feat.get("anchor_names") or set()) | set(feat.get("story_names") or set()) | set(feat.get("place_names") or set()))
+            if str(name) not in STORY_NAME_NOISE and str(name) not in _ENTITY_NOISE and len(str(name)) >= 3
+        }
+        text = f"{feat.get('title') or ''} {feat.get('snippet') or ''}"
+        names = {
+            name for name in names
+            if name not in _TOO_COMMON_CLUSTER_NAMES
+            and name not in _COMMON_FULL_NAME_PLACES
+            and name not in _WEAK_CONTENT
+            and _fold_word(name) not in _WEAK_CONTENT
+        }
+        for acronym in re.findall(r"\b[A-Z]{2,5}\b", text):
+            low = acronym.lower()
+            if low not in {"ai", "au", "uk", "un", "tv", "pm", "ceo", "hsc", "nsw", "qld", "vic", "wa", "sa", "tas", "act", "nt", "afl", "nrl", "abc", "sbs", "asx", "rba", "bbl", "mcg", "scg", "nbl", "wnbl", "as", "am", "pm", "or", "if", "in", "is", "it", "to", "of", "on", "at", "by", "my", "we", "he", "no", "so", "up", "do", "go"}:
+                names.add(low)
+        feat["_full_names"] = names
+        return names
+
+    def name_in_title(name: str, tokens: set[str]) -> bool:
+        parts = [part for part in re.findall(r"[a-z0-9]+", name.lower()) if len(part) >= 2]
+        return bool(parts) and all(part in tokens for part in parts)
+
+    shared_full_names = [
+        name for name in sorted(full_names(fa) & full_names(fb))
+        if name_in_title(name, tokens_a) or name_in_title(name, tokens_b)
+    ]
+    rare_numbers: list[str] = []
+    for number in shared_numbers:
+        try:
+            if abs(float(str(number).replace(",", ""))) > 10:
+                rare_numbers.append(number)
+        except (TypeError, ValueError):
+            pass
+    anchor_count = len(shared_entities) + len(rare_numbers)
+    snippet_shared = set(_meaningful_tokens(fa.get("snippet") or "")) & set(_meaningful_tokens(fb.get("snippet") or ""))
+    style = ""
+    if exact:
+        style = "exact-headline"
+    elif anchor_count >= 2:
+        style = "two-names"
+    elif boxing_test:
+        style = "boxing-day-test"
+    elif len(shared_entities) >= 1 and (
+        len(content_terms) >= 2
+        or (len(content_terms) >= 1 and len(phrase_content) >= 1)
+    ):
+        style = "name-plus-detail"
+    elif not shared_entities and len(shared_full_names) >= 1 and (len(content_terms) >= 2 or len(phrase_content) >= 2):
+        style = "full-name-detail"
+    elif len(content_terms) >= 3:
+        style = "three-words"
+    if not style:
+        return None
+    if style not in ("exact-headline", "boxing-day-test"):
+        status_words = {
+            "surgery", "surgeries", "injured", "injury", "injuries", "ruled", "rules", "axed", "dropped",
+            "sacked", "suspended", "omitted", "omits", "withdrawn", "withdraw", "withdraws",
+        }
+        if bool(tokens_a & status_words) != bool(tokens_b & status_words):
+            return None
+    if style == "two-names":
+        broad_anchor_tokens = {
+            "ukraine", "russia", "russian", "putin", "vladimir", "israel", "israeli", "gaza",
+            "trump", "donald", "china", "chinese", "united", "states", "america",
+            "harry", "potter", "hbo",
+        }
+        all_broad = all(
+            (entity.get("tokens") or set())
+            and all(PLACE_ALIASES.get(token, token) in broad_anchor_tokens for token in (entity.get("tokens") or set()))
+            for entity in shared_entities
+        )
+        if shared_entities and all_broad and not content_terms and not rare_numbers:
+            return None
+        place_words = _COMMON_FULL_NAME_PLACES | {"africa", "south africa", "zealand", "new zealand", "usa", "united kingdom", "great britain", "ireland", "scotland", "wales"}
+        def entity_is_place(entity: dict) -> bool:
+            return any(PLACE_ALIASES.get(token, token) in place_words for token in (entity.get("tokens") or set()))
+        if not content_terms and shared_entities and all(entity_is_place(entity) for entity in shared_entities):
+            report_cues = {
+                "test", "match", "final", "grand", "cup", "bowlers", "bowler", "batting", "innings",
+                "wicket", "wickets", "score", "scores", "victory", "win", "wins", "beat", "defeat",
+                "draw", "goal", "goals", "try", "tries", "top",
+            }
+            if not (tokens_a & report_cues and tokens_b & report_cues):
+                return None
+    if style != "exact-headline":
+        split = _split_reason(fa, fb)
+        if split:
+            if style in ("two-names", "boxing-day-test"):
+                if not split.startswith("names differ"):
+                    return None
+            else:
+                return None
+    elif _snippet_split_reason(fa, fb):
+        return None
+    shared_words = sorted(set(fa.get("title_words") or set()) & set(fb.get("title_words") or set()))
     display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
-    anchors = ["headline", "cross-section:News+Sport"] if exact else ["event-phrase:" + " ".join(phrase_used), "cross-section:News+Sport"]
-    for name in shared_names:
-        anchors.append("name:" + (fa.get("name_surfaces", {}).get(name) or fb.get("name_surfaces", {}).get(name) or name.title()))
+    anchors = [style]
+    for entity in shared_entities:
+        anchors.append("name:" + entity["display"])
     for number in shared_numbers:
         anchors.append("number:" + number)
+    for token in content_terms:
+        anchors.append("word:" + (fa.get("word_surfaces", {}).get(token) or fb.get("word_surfaces", {}).get(token) or token))
+    for name in shared_full_names[:4]:
+        anchors.append("full-name:" + name)
+    if phrase:
+        anchors.append("phrase:" + " ".join(phrase))
+    if str(fa.get("section") or "") != str(fb.get("section") or ""):
+        anchors.append("cross-section")
+    names = [entity["display"] for entity in shared_entities]
     return {
         "words": shared_words,
         "words_display": display_words,
-        "names": shared_names,
+        "names": names,
         "numbers": shared_numbers,
         "anchors": anchors,
         "anchor": ",".join(anchors),
         "headline": exact,
-        "cross_section": True,
+        "cross_section": str(fa.get("section") or "") != str(fb.get("section") or ""),
+        "strong_anchor": style,
         "hours": round(hours, 2),
-        "score": (len(shared_words) + 4 + (2 if shared_names else 0) + (2 if shared_numbers else 0), len(shared_title), 4, -round(hours, 4)),
+        "score": (
+            len(shared_words) + 4 + 2 * len(names) + 2 * len(shared_numbers) + 4 * len(content_terms),
+            len(shared_title_words),
+            5 if style != "exact-headline" else 4,
+            -round(hours, 4),
+        ),
     }
+
+
+def _strong_anchor_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
+    cache = fa.get("_strong_cache")
+    if cache is None:
+        cache = {}
+        fa["_strong_cache"] = cache
+    key = (fb.get("link_key") or fb.get("link"), round(hours, 6))
+    if key in cache:
+        return cache[key]
+    result = _strong_anchor_evidence_uncached(fa, fb, hours)
+    cache[key] = result
+    return result
+
+
+def _cross_section_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
+    """Any sections may join on a Round 11 strong cross-section anchor."""
+    return _strong_anchor_evidence(fa, fb, hours)
 
 
 def _named_near_miss_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
@@ -1625,13 +1926,16 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
     syndicated = _syndicated_evidence(fa, fb, hours)
     if syndicated:
         return syndicated
+    # Round 11: a strong headline anchor is a soft-section join for any two
+    # sections, and also helps same-section cards missed by the old gates.
+    strong = _strong_anchor_evidence(fa, fb, hours)
     if fa["section"] != fb["section"]:
-        if not _cross_section_allowed(fa, fb):
-            return None
-        return _cross_section_evidence(fa, fb, hours)
+        return strong
     named = _named_near_miss_evidence(fa, fb, hours)
     if named:
         return named
+    if strong:
+        return strong
     if _split_reason(fa, fb):
         return None
     headline_anchor = _exact_headline_anchor(fa, fb)
@@ -1774,14 +2078,20 @@ def _story_headline(features: list[dict]) -> str:
 
 
 def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], bool]:
-    """Facts written the same way in text from at least two outlets.
+    """Facts written the same way in snippet text from at least two outlets.
 
-    The story headline is on the card for every outlet, so its full names and
-    contextual number phrases count as shared by all outlets.
+    Headline fragments are never facts: the card already shows the headline.
+    Any fact whose words all appear in that headline is excluded.
     """
     if not features:
         return [], True
     stoplist = _fact_stoplist()
+    headline_words: set[str] = set()
+    for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-]*", str(headline or "").lower().replace("’", "'")):
+        cleaned = token.strip("'-")
+        if cleaned:
+            headline_words.add(cleaned)
+            headline_words.add(_fold_word(cleaned))
     starter_keys: set[str] = set()
     for feat in features:
         for starter in feat.get("sentence_starters") or set():
@@ -1822,16 +2132,37 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
             return True
         return False
 
+    def in_headline(display: str) -> bool:
+        tokens = [
+            token.strip("'-")
+            for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-]*", display.lower().replace("’", "'"))
+            if token.strip("'-")
+        ]
+        if not tokens:
+            return True
+        return all(token in headline_words or _fold_word(token) in headline_words for token in tokens)
+
     def add_fact(key: str, kind: str, display: str, outlet_id: str) -> None:
         nonlocal order
         if kind == "name" and blocked_name(display):
             return
         if kind == "phrase" and blocked_phrase(display):
             return
+        if in_headline(display):
+            return
         if not re.search(r"[A-Za-z%]", display):
             return
         if display.strip().isdigit():
             return
+        if kind == "number":
+            words = [w.lower().strip(".,") for w in display.split()]
+            if words and words[0] in {"million", "billion", "thousand", "hundred"}:
+                return
+            if len(words) >= 2 and words[-1] in {
+                "vanishes", "vanish", "lost", "lose", "failed", "fail", "including", "died", "die",
+                "killed", "injured", "missing", "found", "located", "adult", "elderly", "including",
+            }:
+                return
         if key not in first_order:
             first_order[key] = order
             order += 1
@@ -1844,11 +2175,6 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
         outlet_id = str(feat.get("outlet") or "")
         for key, (kind, display) in (feat.get("facts") or {}).items():
             add_fact(key, kind, display, outlet_id)
-    if headline:
-        headline_facts = _snippet_facts(headline)
-        for key, (kind, display) in headline_facts.items():
-            for feat in features:
-                add_fact(key, kind, display, str(feat.get("outlet") or ""))
     chosen = [key for key, outlets in fact_outlets.items() if len(outlets) >= 2]
     primary = [key for key in chosen if fact_kind[key] in ("name", "number")]
     phrases = [key for key in chosen if fact_kind[key] == "phrase"]
@@ -2116,10 +2442,6 @@ def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | Non
                     "score": (3, 4, len(ev["words"]), -round(gap, 4)),
                 }
     if ca["section"] != cb["section"]:
-        if not _cross_section_allowed({"section": ca["section"]}, {"section": cb["section"]}):
-            return None
-        if ca.get("outlets", set()) & cb.get("outlets", set()):
-            return None
         best_cross = None
         for ma in ca["members"]:
             for mb in cb["members"]:
@@ -2127,7 +2449,7 @@ def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | Non
                 if fa.get("dt") is None or fb.get("dt") is None:
                     continue
                 gap = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
-                ev = _cross_section_evidence(fa, fb, gap)
+                ev = _strong_anchor_evidence(fa, fb, gap)
                 if ev and (best_cross is None or ev["score"] > best_cross["score"]):
                     best_cross = ev
         if not best_cross:
@@ -2140,6 +2462,7 @@ def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | Non
             "anchors": best_cross["anchors"],
             "anchor": best_cross["anchor"],
             "cross_section": True,
+            "strong_anchor": best_cross.get("strong_anchor"),
             "headline": best_cross.get("headline", False),
             "span": round(span, 2),
             "hours": best_cross["hours"],
@@ -2175,7 +2498,11 @@ def _story_pair_evidence(ca: dict, cb: dict, features: list[dict]) -> dict | Non
         return None
     def normalized_names(cluster: dict) -> set[str]:
         raw = set(cluster.get("story_names", set())) | set(cluster.get("place_names", set()))
-        return {PLACE_ALIASES.get(name, name) for name in raw if not name.endswith("-like")}
+        return {
+            PLACE_ALIASES.get(name, name)
+            for name in raw
+            if not name.endswith("-like") and PLACE_ALIASES.get(name, name) not in _TOO_COMMON_CLUSTER_NAMES
+        }
 
     shared_names = sorted(normalized_names(ca) & normalized_names(cb))
     shared_title_early = sorted((ca.get("title_words", set()) & cb.get("title_words", set())) - {
@@ -2401,6 +2728,8 @@ def _story_merge_pass(
         for root in roots:
             names = set(clusters[root].get("story_names", set())) | set(clusters[root].get("place_names", set()))
             for name in names:
+                if len(name) < 3 or name in _TOO_COMMON_CLUSTER_NAMES:
+                    continue
                 name_index.setdefault(name, []).append(root)
         pairs: set[tuple[int, int]] = set()
         for ids in name_index.values():
@@ -2538,6 +2867,14 @@ def _group_articles_impl(
                 "anchor_numbers": set(), "facts": {},
                 "utility_kind": "", "grouping_ok": False,
             })
+    # Canonical feature order makes grouping independent of input order and
+    # stable across shuffled article lists and hash seeds.
+    features.sort(key=lambda f: (
+        str(f.get("published") or ""),
+        str(f.get("link") or ""),
+        str(f.get("outlet") or ""),
+        str(f.get("title") or ""),
+    ))
     for index, feat in enumerate(features):
         feat["index"] = index
     if not features:
@@ -2556,25 +2893,35 @@ def _group_articles_impl(
     # deterministic order. This is the "closest pair first, then next best"
     # greedy merge; tie breaks use article links, never input order.
     edges: list[tuple] = []
-    by_section: dict[str, list[dict]] = {}
-    for feat in eligible:
-        by_section.setdefault(feat["section"], []).append(feat)
-    for section, items in by_section.items():
-        ordered = sorted(items, key=lambda f: (f["dt"], f["link"], f["outlet"]))
-        for i in range(len(ordered)):
-            for j in range(i + 1, len(ordered)):
-                fa, fb = ordered[i], ordered[j]
-                if abs((fb["dt"] - fa["dt"]).total_seconds()) / 3600.0 > GROUP_WINDOW_HOURS:
-                    break
-                evidence = _full_match(fa, fb)
-                if evidence is None:
-                    continue
-                score = evidence["score"]
-                first_link, second_link = sorted((fa["link"], fb["link"]))
-                edges.append((
-                    -score[0], -score[1], -score[2], -score[3],
-                    first_link, second_link, fa["index"], fb["index"], evidence,
-                ))
+    # Build candidate edges across every section, not only inside one section.
+    # Section is a soft signal; _full_match decides whether an anchor is strong.
+    ordered = sorted(eligible, key=lambda f: (f["dt"], f["link"], f["outlet"]))
+    for i in range(len(ordered)):
+        for j in range(i + 1, len(ordered)):
+            fa, fb = ordered[i], ordered[j]
+            if abs((fb["dt"] - fa["dt"]).total_seconds()) / 3600.0 > GROUP_WINDOW_HOURS:
+                break
+            # Cheap candidate gate: every merge path needs at least one shared
+            # headline token, name, number or exact headline. This keeps the
+            # cross-section scan linear-ish on busy news days.
+            if not (
+                fa["title_norm"] == fb["title_norm"]
+                or (fa["title_words"] & fb["title_words"])
+                or (fa["anchor_names"] & fb["anchor_names"])
+                or (fa["anchor_numbers"] & fb["anchor_numbers"])
+                or (fa["story_names"] & fb["story_names"])
+                or (fa["place_names"] & fb["place_names"])
+            ):
+                continue
+            evidence = _full_match(fa, fb)
+            if evidence is None:
+                continue
+            score = evidence["score"]
+            first_link, second_link = sorted((fa["link"], fb["link"]))
+            edges.append((
+                -score[0], -score[1], -score[2], -score[3],
+                first_link, second_link, fa["index"], fb["index"], evidence,
+            ))
     utility_items = sorted([feat for feat in eligible if feat.get("utility_kind")], key=lambda f: (f["dt"], f["link"], f["outlet"]))
     for i in range(len(utility_items)):
         for j in range(i + 1, len(utility_items)):
@@ -2620,9 +2967,9 @@ def _group_articles_impl(
         if ri == rj:
             continue
         ca, cb = clusters[ri], clusters[rj]
-        if ca["section"] != cb["section"] and not evidence.get("syndicated"):
+        if ca["section"] != cb["section"] and not evidence.get("syndicated") and not evidence.get("strong_anchor"):
             continue
-        if ca["section"] != cb["section"] and not evidence.get("syndicated") and (ca.get("outlets", set()) & cb.get("outlets", set())):
+        if ca["section"] != cb["section"] and not evidence.get("syndicated") and not evidence.get("strong_anchor") and (ca.get("outlets", set()) & cb.get("outlets", set())):
             continue
         if not _can_merge_clusters(ca, cb):
             continue
@@ -2644,7 +2991,7 @@ def _group_articles_impl(
         # No cross pair may carry a split signal; named exceptions and
         # News+Sport strong-anchor pairs are the only documented exceptions.
         split_hit = ""
-        if not evidence.get("syndicated") and not evidence.get("named_exception"):
+        if not evidence.get("syndicated") and not evidence.get("named_exception") and not evidence.get("strong_anchor"):
             for member_a in ca["members"]:
                 for member_b in cb["members"]:
                     ma_feat, mb_feat = features[member_a], features[member_b]
@@ -5073,9 +5420,11 @@ def evaluate_same_title_pair(first: dict, second: dict) -> dict:
     else:
         same_day = day_a == day_b
         gap_hours = abs((time_b - time_a).total_seconds()) / 3600
+        title_a = duplicate_normalize_title(first.get("title"))
+        daily_weather = bool(re.match(r"^weather report for ", title_a)) and title_a == duplicate_normalize_title(second.get("title"))
         if same_day:
             reasons.append("same day")
-        elif gap_hours <= DUPLICATE_PAIR_GAP_HOURS:
+        elif gap_hours <= DUPLICATE_PAIR_GAP_HOURS and not (daily_weather and day_a != day_b):
             reasons.append(f"gap 24 hours or less ({gap_hours:.1f} hours)")
     summaries_empty = not summary_a and not summary_b
     both_short = (
@@ -5097,7 +5446,12 @@ def evaluate_same_title_pair(first: dict, second: dict) -> dict:
     if allowed:
         if not summaries_differ and summaries_empty:
             summary_note = "both summaries empty"
-        reason = f"different links; {summary_note}; gap {gap_hours:.1f} hours over 24"
+        gap_note = (
+            f"gap {gap_hours:.1f} hours over 24"
+            if gap_hours > DUPLICATE_PAIR_GAP_HOURS
+            else f"gap {gap_hours:.1f} hours on different days"
+        )
+        reason = f"different links; {summary_note}; {gap_note}"
     else:
         reason = "; ".join(reasons)
     return {

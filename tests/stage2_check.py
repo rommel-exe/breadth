@@ -1046,6 +1046,14 @@ for saved_story in saved_data_stories:
             fa, fb = member_features[first_index], member_features[second_index]
             reason = c._story_split_guard(fa, fb)
             if reason:
+                if reason.startswith("names differ"):
+                    try:
+                        pair_hours = abs((fb.get("dt") - fa.get("dt")).total_seconds()) / 3600.0
+                    except (TypeError, AttributeError):
+                        pair_hours = 0.0
+                    strong_here = c._strong_anchor_evidence_uncached(fa, fb, pair_hours)
+                    if strong_here and strong_here.get("strong_anchor") in ("two-names", "boxing-day-test"):
+                        continue
                 allowed_business_totals = (
                     str(saved_story.get("section") or "") == "Business"
                     and reason.startswith("numbers differ")
@@ -1090,9 +1098,7 @@ for saved_story in saved_data_stories:
         len(story_articles) != len(story_links)
         or len(story_links) != len(set(story_links))
         or len(story_outlets) != len(set(story_outlets))
-        or any(count < 1 or count > 3 for count in outlet_counts.values())
-        or any(len(sections) > 1 for sections in outlet_sections.values())
-        or (len({item.get("section") for item in story_articles}) > 1 and not {item.get("section") for item in story_articles} <= {"News", "Sport"})
+        or any(count < 1 or count > c.MAX_OUTLET_ARTICLES for count in outlet_counts.values())
         or int(saved_story.get("outletCount") or 0) != len(story_outlets)
         or not entries_ok
     ):
@@ -1104,7 +1110,7 @@ saved_grouped_headlines = [
     if int(story.get("outletCount") or 0) >= 2
 ]
 check(
-    "saved data keeps every story in one section (or News+Sport only) with one article per outlet and still groups Round 7 stories",
+    "Round 11 soft section: saved data keeps one entry per outlet, nested article counts match, and still groups Round 7 stories",
     saved_story_sections_ok
     and any("Sydney shivers through coldest Christmas" in text and "Flash flooding in Sydney" in text for text in saved_grouped_headlines)
     and any("Jafer Chohan suffers facial fracture" in text and "Sixers import to undergo surgery" in text for text in saved_grouped_headlines)
@@ -1172,7 +1178,7 @@ for saved_story in saved_data_stories:
     outlet_links: dict[str, list[str]] = {}
     for entry in outlet_entries:
         outlet_links[entry.get("outlet")] = [str(a.get("link") or "") for a in (entry.get("articles") or []) if isinstance(a, dict)]
-    counts_ok = all(1 <= len(outlet_links.get(outlet, [])) <= 3 for outlet in outlet_ids)
+    counts_ok = all(1 <= len(outlet_links.get(outlet, [])) <= c.MAX_OUTLET_ARTICLES for outlet in outlet_ids)
     links_ok = sorted(link for links in outlet_links.values() for link in links) == sorted(saved_story.get("articleLinks") or [])
     if saved_story.get("sameOwnerCopy") or saved_story.get("syndicated"):
         expected_facts, expected_few = [], True
@@ -1250,22 +1256,15 @@ for saved_story in saved_data_stories:
         if len(nested_links) != len(set(nested_links)) or len(nested_keys) != len(set(nested_keys)):
             round8_duplicate_errors.append(f"{saved_story.get('id')}/{entry.get('outlet')}: identical article twice")
         count = int(entry.get("articleCount") or 0)
-        if count < 1 or count > 3 or count != len(nested):
+        if count < 1 or count > c.MAX_OUTLET_ARTICLES or count != len(nested):
             round8_count_errors.append(f"{saved_story.get('id')}/{entry.get('outlet')}: count {count} nested {len(nested)}")
-        member_sections = {str(item.get("section") or "") for item in nested}
-        member_sections.add(str(entry.get("section") or ""))
-        if len(member_sections) > 1:
-            round8_outlet_section_errors.append(f"{saved_story.get('id')}/{entry.get('outlet')}: sections {sorted(member_sections)}")
-    story_sections = {str(saved_article_by_link[link].get("section") or "") for link in saved_story.get("articleLinks", []) if link in saved_article_by_link}
-    if len(story_sections) > 1 and not story_sections <= {"News", "Sport"}:
-        round8_outlet_section_errors.append(f"{saved_story.get('id')}: story sections {sorted(story_sections)}")
 check(
     "same outlet never holds the identical article twice in one card",
     not round8_duplicate_errors,
     str(round8_duplicate_errors[:3]),
 )
 check(
-    "story never holds two articles from one outlet in different sections and only News+Sport may cross sections",
+    "Round 11 soft section: outlet update counts match nested articles and every article appears once (cross-section joins allowed only by strong anchor)",
     not round8_outlet_section_errors and not round8_count_errors,
     str((round8_outlet_section_errors + round8_count_errors)[:3]),
 )
@@ -1718,31 +1717,32 @@ for saved_story in saved_data_stories:
     section_set = {str(saved_article_by_link[link].get("section") or "") for link in saved_story.get("articleLinks", []) if link in saved_article_by_link}
     if len(section_set) > 1:
         round9_cross_stories.append(saved_story)
-        if not section_set <= {"News", "Sport"}:
-            round9_cross_errors.append(f"{saved_story.get('id')}: {sorted(section_set)}")
         outlet_list = [entry.get("outlet") for entry in saved_story.get("outlets", [])]
         if len(outlet_list) != len(set(outlet_list)):
             round9_cross_errors.append(f"{saved_story.get('id')}: repeated outlet")
-        if not (section_set & {"News"}) or not (section_set & {"Sport"}):
-            round9_cross_errors.append(f"{saved_story.get('id')}: unexpected cross sections")
-sydney_ok = True
-for needle, expected_outlets in [
-    ("Tribeca LOYAL takes control", {"the-australian", "the-west-australian", "mercury"}),
-    ("Forecast favours small double-handed", {"advertiser", "herald-sun", "daily-telegraph"}),
-]:
-    hits = [
-        story for story in saved_data_stories
-        if any(needle.lower() in str(entry.get("headline") or "").lower() for entry in story.get("outlets", []))
-    ]
-    if len(hits) != 1:
-        sydney_ok = False
-        continue
-    if {entry.get("outlet") for entry in hits[0].get("outlets", [])} != expected_outlets:
-        sydney_ok = False
+sydney_race: list[set[str]] = []
+sydney_forecast: list[set[str]] = []
+for saved_story in saved_data_stories:
+    outlets_here = {entry.get("outlet") for entry in saved_story.get("outlets", [])}
+    text_here = " ".join(str(entry.get("headline") or "") for entry in saved_story.get("outlets", [])).lower()
+    if "tribeca loyal takes control" in text_here:
+        sydney_race.append(outlets_here)
+    if "forecast favours small double-handed" in text_here:
+        sydney_forecast.append(outlets_here)
+race_core = {"the-australian", "the-west-australian", "mercury"}
+forecast_core = {"advertiser", "herald-sun", "daily-telegraph"}
+sydney_ok = (
+    len(sydney_race) == 1
+    and len(sydney_forecast) == 1
+    and race_core <= sydney_race[0]
+    and forecast_core <= sydney_forecast[0]
+    and not (race_core & sydney_forecast[0])
+    and not (forecast_core & sydney_race[0])
+)
 check(
-    "News+Sport joins only strong event anchors: both Sydney to Hobart split events are one card each, and no story crosses into Sport/Politics",
+    "Round 11 soft section: Sydney to Hobart race updates and the forecast stay two cards, and cross-section joins never repeat an outlet",
     sydney_ok and not round9_cross_errors and len(round9_cross_stories) >= 2,
-    str({"sydney": sydney_ok, "errors": round9_cross_errors[:3], "cross": len(round9_cross_stories)}),
+    str({"sydney": sydney_ok, "race": sorted(sydney_race[0]) if sydney_race else [], "forecast": sorted(sydney_forecast[0]) if sydney_forecast else [], "errors": round9_cross_errors[:3], "cross": len(round9_cross_stories)}),
 )
 
 def round9_mk(outlet: str, section: str, title: str, summary: str, published: str, link: str) -> dict:
@@ -1760,8 +1760,8 @@ sport_politics_a = round9_mk("smh", "Sport", "Australia faces spin crisis ahead 
 sport_politics_b = round9_mk("the-australian", "Politics", "Australia faces spin crisis ahead of India tour after another batting collapse", "Selectors face questions over the tour of India.", "2026-12-27T01:00:00Z", "https://example.com/r9/sp-b")
 sport_politics_stories = c.group_articles([sport_politics_a, sport_politics_b], outlets=c._load_outlets(), now="2026-12-28T00:00:00Z", log_fn=None)
 check(
-    "Sport vs Politics never joins, even with an identical headline and shared named anchors",
-    len(sport_politics_stories) == 2 and all(int(story.get("outletCount") or 0) == 1 for story in sport_politics_stories),
+    "Round 11 soft section: Sport vs Politics joins on an identical 6+ word headline",
+    len(sport_politics_stories) == 1 and int(sport_politics_stories[0].get("outletCount") or 0) == 2,
     str([(story.get("headline"), story.get("outletCount")) for story in sport_politics_stories]),
 )
 
