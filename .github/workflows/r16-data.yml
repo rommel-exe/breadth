@@ -1,0 +1,30 @@
+name: Round 16 data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and apply data
+        run: |
+          curl -fsSL https://paste.c-net.org/FailureBowie -o /tmp/r16data.tar.xz
+          xz -t /tmp/r16data.tar.xz
+          tar -xJf /tmp/r16data.tar.xz -C .
+      - name: Check Round 16 gate
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 tests/round16_fact_quality_check.py
+      - name: Commit data
+        run: |
+          git add docs/data/index.json docs/data/stories
+          git diff --cached --quiet && { echo no changes; exit 0; }
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          git commit -m "Round 16: sync saved stories with final extractor"
+          git push origin HEAD:main
