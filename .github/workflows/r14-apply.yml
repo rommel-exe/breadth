@@ -33,5 +33,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add collector/collect.py tools/regroup_live.py docs/app.js docs/data .github/workflows/deployed-browser-check.yml tests/round13_fact_quality_check.py tests/round14_fact_quality_check.py tests/deployed_browser_check.mjs
           git commit -m "Round 14: strict fact gate, provenance, honest coverage and duplicate collapse"
-          git pull --rebase origin main
           git push origin HEAD:main
