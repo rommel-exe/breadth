@@ -85,7 +85,7 @@ def main() -> int:
 
     index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
     quality = index.get("quality") or {}
-    check("About counts headline-only cards", int(quality.get("headlineOnlyCards") or -1) == len(empty_ids), f"{quality.get('headlineOnlyCards')} vs {len(empty_ids)}")
+    check("About counts headline-only cards", int(quality.get("headlineOnlyCards") if quality.get("headlineOnlyCards") is not None else -1) == len(empty_ids), f"{quality.get('headlineOnlyCards')} vs {len(empty_ids)}")
     check("About counts headline-only outlet rows", int(quality.get("headlineOnlyOutletRows") or 0) > 0, str(quality.get("headlineOnlyOutletRows")))
     for sid in sorted(allowed):
         story = next((s for s in clean if str(s.get("id")) == sid), None)

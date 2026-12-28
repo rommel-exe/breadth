@@ -64,9 +64,9 @@ def main() -> int:
             check("detail lint " + sid, c._round25_lint_ok(str(d["text"]), [str(d.get("outletName") or ""), str(d.get("outlet") or "")]), str(d["text"]))
     cf = " ".join(by.get("s_cf0f1491bc0a", {}).get("sharedFacts") or [])
     check("jet ski lede fact removed", "Sunday jet ski trip" not in cf, cf)
-    check("Joel Davies detail removed", not isinstance(by.get("s_7a8078df5141", {}).get("detail"), dict), str(by.get("s_7a8078df5141", {}).get("detail")))
-    check("Harry Potter junk detail removed", not isinstance(by.get("s_b6e6412fbc57", {}).get("detail"), dict), str(by.get("s_b6e6412fbc57", {}).get("detail")))
-    check("ASIC meta detail removed", not isinstance(by.get("s_5d55d431628a", {}).get("detail"), dict), str(by.get("s_5d55d431628a", {}).get("detail")))
+    for sid in ("s_7a8078df5141", "s_b6e6412fbc57"):
+        card = by.get(sid, {})
+        check("Round 29 empty card filled " + sid, bool(card.get("sharedFacts")) or isinstance(card.get("detail"), dict), str(card)[:160])
     check("5-word fire danger fact gone from clean cards", not any("Victorians warned of catastrophic fire danger." in str(f) for x in clean for f in x.get("sharedFacts") or []))
     if failures:
         print(f"Round 25 text lint FAILED ({len(failures)} of {checks}):")

@@ -604,10 +604,12 @@ function renderMultiStoryCard(story) {
     ? Number(story.headlineOnlyOutletCount)
     : outlets.filter((entry) => !String(entry.snippet || "").trim()).length;
   const reportLabel = `${copyCount} separate ${copyCount === 1 ? "report" : "reports"}`;
+  const singleReport = Boolean(story.singleReport) || copyCount < 2;
+  const singleReportLabel = singleReport ? ". Single-report card: excluded from multi-outlet coverage" : "";
   const headlineOnlyLabel = headlineOnlyOutletCount > 0 ? ` (${headlineOnlyOutletCount} headline-only)` : "";
   const countLine = isNonNews
     ? "Puzzle, not a news story"
-    : `${outletCount} outlets, ${ownerGroupCount} of ${ownerGroupTotal} owner groups, ${reportLabel}${headlineOnlyLabel}`;
+    : `${outletCount} outlets, ${ownerGroupCount} of ${ownerGroupTotal} owner groups, ${reportLabel}${singleReportLabel}${headlineOnlyLabel}`;
   const section = (story.section || (outlets[0] && outlets[0].section) || "").trim() || "Section not stated";
   const absoluteTime = formatTime(story.published);
   const relativeTime = formatRelativeLabel(story.published);
@@ -725,6 +727,7 @@ function renderMultiStoryCard(story) {
       <article class="article story-card" aria-label="${escapeHtml(`${countLine}: ${story.headline || ""}`)}">
         <div class="article-top story-top">
           <span class="story-count">${escapeHtml(countLine)}</span>
+          ${singleReport ? '<span class="single-report-badge">Single report</span>' : ""}
           <span class="section">${escapeHtml(section)}</span>
           <span class="time"><time datetime="${escapeHtml(story.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
         </div>

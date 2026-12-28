@@ -941,3 +941,5 @@ h1 {
 .headline-only-row {
   margin-top: 0.25rem;
 }
+
+.single-report-badge { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; background: #fde7c7; color: #7a3e00; border: 1px solid #e0a45a; font-size: 0.78rem; font-weight: 600; }

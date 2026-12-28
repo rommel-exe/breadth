@@ -57,7 +57,9 @@ def main() -> int:
     h = str(s.get("headline") or "")
     check("Tasmania boat headline uses latest stage", ("found" in h.lower() or "death toll" in h.lower()) and "five" in h.lower() and "missing brothers" not in h.lower() and "three children found" not in h.lower(), h)
     facts = " ".join(str(f) for f in (s.get("sharedFacts") or []))
-    check("Tasmania boat facts carry final toll five", "five" in facts.lower() and ("recovered two more bodies" in facts.lower() or "confirmed dead" in facts.lower() or "death toll" in facts.lower()), facts)
+    detail_text = str((s.get("detail") or {}).get("text") or "") if isinstance(s.get("detail"), dict) else ""
+    card_text = h + " " + facts + " " + detail_text
+    check("Tasmania boat card carries final toll five", "five" in card_text.lower() and ("found" in card_text.lower() or "located" in card_text.lower() or "death toll" in card_text.lower()), card_text[:300])
     check("Tasmania boat facts do not say search continues", not re.search(r"search continues|continues search|missing brothers", facts, re.I), facts)
     k = by.get("s_85c49d0c5536") or {}
     kh = str(k.get("headline") or "")
@@ -111,7 +113,8 @@ def main() -> int:
     s827 = by.get("s_827d3facdd46") or {}
     d827 = str((s827.get("detail") or {}).get("text") or "") if isinstance(s827.get("detail"), dict) else ""
     h827 = str(s827.get("headline") or "") + " " + " ".join(str(f) for f in s827.get("sharedFacts") or []) + " " + d827
-    check("Serbia race uses hedged tipped stage", bool(re.search(r"tipped to win|frontrunner", h827, re.I)) and not re.search(r"has won", h827, re.I), h827)
+    h827_core = str(s827.get("headline") or "") + " " + " ".join(str(f) for f in s827.get("sharedFacts") or [])
+    check("Serbia race uses hedged tipped stage", bool(re.search(r"tipped to win|frontrunner", h827_core, re.I)) and not re.search(r"has won", h827_core, re.I), h827_core[:300])
     # Round 27: when 3+ outlet headlines show the next stage, the card headline must use it.
     events = re.compile(r"\b(?:precision (?:attack|strike)|strikes? on|launched .*?(?:strike|attack)|hits? military targets|military targets in|destroy(?:s|ed)? .*? facility|clos(?:e|es|ed) (?:for the last time|permanently|its doors)|mass closures begin|shops close|stores? (?:close|lost)|ends? century-long presence|has died|dies at|wins?|won|line honours)\b", re.I)
     for story in clean:

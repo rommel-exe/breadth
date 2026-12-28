@@ -36,16 +36,17 @@ def main() -> int:
     for s in clean:
         check("headlineOnly flag matches facts " + s["id"], bool(s.get("headlineOnly")) == (not bool(s.get("sharedFacts"))), str(s.get("headlineOnly")))
     check("kayaker card keeps death stage in headline or detail", "dies" in str((by.get("s_85c49d0c5536") or {}).get("headline") or "").lower() or bool((by.get("s_85c49d0c5536") or {}).get("detail")), str((by.get("s_85c49d0c5536") or {}).get("headline")))
-    check("elderly woman card is honest headline-only after fact shape rule", "s_765100dc1ab3" in approved and not (by.get("s_765100dc1ab3") or {}).get("sharedFacts"), str((by.get("s_765100dc1ab3") or {}).get("sharedFacts")))
+    elderly = by.get("s_765100dc1ab3") or {}
+    check("elderly woman card is filled in Round 29", bool(elderly.get("sharedFacts")) or isinstance(elderly.get("detail"), dict), str(elderly)[:160])
     check("KPMG card keeps its shared fact", bool((by.get("s_6df7ce934969") or {}).get("sharedFacts")), str((by.get("s_6df7ce934969") or {}).get("sharedFacts")))
     harry = by.get("s_b6e6412fbc57") or {}
-    check("Harry Potter card is honest headline-only state", harry.get("headlineOnly") is True and not harry.get("sharedFacts") and not harry.get("detail"), str(harry)[:200])
+    check("Harry Potter card is filled in Round 29", bool(harry.get("sharedFacts")) or isinstance(harry.get("detail"), dict), str(harry)[:200])
     app = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
     runs = (ROOT / "docs" / "runs.js").read_text(encoding="utf-8")
     check("UI shows headline-only state sentence", "Headline agreement only: outlets share this headline, but no shared fact is supported yet." in app)
     check("UI shows visible Headline only badge", "headline-only-badge" in app and "Headline only" in app)
     quality = idx.get("quality") or {}
-    check("About counts the empty cards as headline-only", int(quality.get("headlineOnlyCards") or -1) == len(empty_both) == len(approved), f"{quality.get('headlineOnlyCards')} vs {len(empty_both)}")
+    check("About counts the empty cards as headline-only", int(quality.get("headlineOnlyCards") if quality.get("headlineOnlyCards") is not None else -1) == len(empty_both) == len(approved), f"{quality.get('headlineOnlyCards')} vs {len(empty_both)}")
     check("About renders headline-only cards row", "Headline-only cards" in runs and "headlineOnlyCards" in runs)
     check("About counts headline-only outlet rows", int(quality.get("headlineOnlyOutletRows") or 0) > 0, str(quality.get("headlineOnlyOutletRows")))
     doc = (ROOT / "docs" / "round17-fact-definition.md").read_text(encoding="utf-8")

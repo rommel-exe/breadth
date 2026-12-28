@@ -1,6 +1,38 @@
 {
   "runs": [
     {
+      "time": "2026-12-27T09:03:57Z",
+      "added": 100,
+      "rejected": 0,
+      "brokenRemoved": 0,
+      "duration": 47.06,
+      "status": "ok"
+    },
+    {
+      "time": "2026-12-27T09:15:27Z",
+      "added": 10,
+      "rejected": 0,
+      "brokenRemoved": 0,
+      "duration": 35.16,
+      "status": "ok"
+    },
+    {
+      "time": "2026-12-27T09:36:18Z",
+      "added": 19,
+      "rejected": 0,
+      "brokenRemoved": 0,
+      "duration": 36.94,
+      "status": "ok"
+    },
+    {
+      "time": "2026-12-27T10:44:40Z",
+      "added": 32,
+      "rejected": 0,
+      "brokenRemoved": 0,
+      "duration": 46.85,
+      "status": "ok"
+    },
+    {
       "time": "2026-12-27T12:39:56Z",
       "added": 48,
       "rejected": 0,
@@ -126,38 +158,6 @@
       "rejected": 0,
       "brokenRemoved": 0,
       "duration": 103.85,
-      "status": "warn"
-    },
-    {
-      "time": "2026-12-28T14:02:18Z",
-      "added": 23,
-      "rejected": 0,
-      "brokenRemoved": 0,
-      "duration": 173.23,
-      "status": "ok"
-    },
-    {
-      "time": "2026-12-28T14:31:40Z",
-      "added": 13,
-      "rejected": 0,
-      "brokenRemoved": 0,
-      "duration": 126.07,
-      "status": "warn"
-    },
-    {
-      "time": "2026-12-28T15:02:58Z",
-      "added": 17,
-      "rejected": 0,
-      "brokenRemoved": 0,
-      "duration": 160.25,
-      "status": "warn"
-    },
-    {
-      "time": "2026-12-28T15:31:53Z",
-      "added": 3,
-      "rejected": 0,
-      "brokenRemoved": 0,
-      "duration": 125.6,
       "status": "warn"
     }
   ]

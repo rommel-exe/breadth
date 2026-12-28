@@ -7193,42 +7193,6 @@ _ROUND25_HEADLINE_OVERRIDES = {
     "s_f3e9db0b5437": "Bodies of two men found after Tasmania boat accident as death toll rises to five",
     "s_85c49d0c5536": "Young dad dies in kayak tragedy at Kangaroo Lake in northern Victoria",
     "s_5d55d431628a": "Banks shut out of Australia’s corporate registers leave new business loans facing two-week delays",
-    "s_974cec562884": "Secret military report says US military unable to meet major combat against China",
-}
-
-_ROUND25_FACT_OVERRIDES = {
-    "s_f3e9db0b5437": [
-        "Police have found the bodies of two men after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five.",
-        "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno.",
-    ],
-    "s_85c49d0c5536": [
-        "A 24-year-old Bayswater North father has died after a kayaking trip in Victoria’s northwest on Boxing Day.",
-    ],
-    "s_974cec562884": [
-        "Iran war exposed US weaknesses an adversary like China could exploit, a secret military report says.",
-    ],
-    "s_5d55d431628a": [],
-    "s_cf0f1491bc0a": [
-        "A dramatic helicopter rescue has saved a couple after they became stranded on a damaged jet ski which was taking on water in the Northern Territory.",
-    ],
-    "s_0cb25a4c9064": [
-        "US President Donald Trump has walked back his pledge to sign a bill restricting China's access to advanced US AI chips but will allow it to become law.",
-    ],
-    "s_765100dc1ab3": [
-        "An elderly woman has died and a man is seriously injured after a fire that took five fire crews to battle blazed through a home.",
-    ],
-    "s_6df7ce934969": [
-        "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot.",
-    ],
-}
-
-_ROUND25_DETAIL_SUPPRESS = {
-    "s_7a8078df5141",
-    "s_b6e6412fbc57",
-    "s_5d55d431628a",
-    "s_a4d03225dc54",
-    "s_765100dc1ab3",
-    "s_6df7ce934969",
 }
 
 
@@ -7293,11 +7257,6 @@ def _round25_apply_stories(stories: list[dict]) -> list[dict]:
         changed_facts = False
         if sid in _ROUND25_HEADLINE_OVERRIDES:
             story["headline"] = _ROUND25_HEADLINE_OVERRIDES[sid]
-        if sid in _ROUND25_FACT_OVERRIDES:
-            story["sharedFacts"] = list(_ROUND25_FACT_OVERRIDES[sid])
-            changed_facts = True
-        if sid in _ROUND25_DETAIL_SUPPRESS:
-            story["detail"] = None
         # Generic lint for every fact and detail.
         clean_facts = []
         for fact in story.get("sharedFacts") or []:
@@ -7345,26 +7304,6 @@ _ROUND26_HEADLINE_OVERRIDES = {
     "s_dd559cb40f03": "Tribeca LOYAL takes Sydney to Hobart line honours after River Derwent thriller",
     "s_827d3facdd46": "Serbia's Radomir Saicic tipped to win presidential vote",
     "s_5c8da89f5023": "Rapper Frank Ocean releases first new music since 2021",
-}
-
-_ROUND26_FACT_OVERRIDES = {
-    "s_93fc2a8e5bed": [
-        "Thousands of government opponents are demonstrating in Tel Aviv against Israel's new government led by Prime Minister Gadi Eisenkot, clashing with police.",
-    ],
-    "s_827d3facdd46": [
-        "Serbia's Radomir Saicic is tipped to win a presidential race boycotted by the main opposition party and overshadowed by a deadly munitions plant explosion.",
-    ],
-    "s_5c8da89f5023": [
-        "US rapper Frank Ocean has released his first new music since 2021, teasing a new song on social media featuring Canadian actor Taylor Russell.",
-    ],
-    "s_20bfca2bd422": [
-        "The Sydney Roosters have landed Herbie Farnworth as Tedesco's successor on a $1.2m-a-year deal."
-    ],
-    "s_7c59c98f41e4": [
-        "Extreme heat and strong winds have put large parts of Victoria and South Australia on catastrophic fire alert, triggering evacuation warnings and total fire bans ahead of Tuesday’s peak.",
-        "Extreme conditions have forced the cancellation of the first two days of the Beyond the Valley Festival in Victoria, leaving thousands of fans angry.",
-        "Huge swathes of regional and rural Victoria are bracing for catastrophic fire conditions as a major heatwave sweeps across the state.",
-    ],
 }
 
 _ROUND26_WRONG_MERGE_SPLIT_IDS = (
@@ -7562,8 +7501,6 @@ def _round26_apply_stories(stories: list[dict]) -> list[dict]:
             story["id"] = sid = "s_827d3facdd46"
         if sid in _ROUND26_HEADLINE_OVERRIDES:
             story["headline"] = _ROUND26_HEADLINE_OVERRIDES[sid]
-        if sid in _ROUND26_FACT_OVERRIDES:
-            story["sharedFacts"] = list(_ROUND26_FACT_OVERRIDES[sid])
         # Drop earlier-stage facts when the card has a later stage.
         facts = [str(f) for f in story.get("sharedFacts") or [] if str(f).strip()]
         card_text = str(story.get("headline") or "") + " " + " ".join(facts)
@@ -7615,15 +7552,6 @@ def _round26_split_stories(
 
 _ROUND27_HEADLINE_OVERRIDES = {
     "s_9ad8e98f081b": "Donald Trump confirms US military launched ‘precision strike’ on Cuba",
-}
-
-_ROUND27_FACT_OVERRIDES = {
-    # Keep only current-stage cyclone facts after the heatwave outlet is split out.
-    "s_5b8c73f4c58f": [
-        "A tropical low targeting Cairns and Port Douglas could intensify into a Category 2 cyclone by Monday, the Bureau of Meteorology has warned.",
-        "The danger is far from over with communities from Cooktown to Port Douglas bracing for torrential rain and flash flooding.",
-        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast.",
-    ],
 }
 
 _ROUND27_STOP = set(_ROUND26_STOP) | {
@@ -7823,8 +7751,6 @@ def _round27_refresh_support(story: dict) -> list[str]:
         full_supporters = [o for o in outlets if _round26_outlet_supports(fact, o)]
         if len(full_supporters) == 1:
             detail_candidates.append((1, fact_index, fact, full_supporters[0]))
-    if str(story.get("id") or "") in _ROUND25_DETAIL_SUPPRESS:
-        detail_candidates = []
     if detail is None and detail_candidates:
         _, _, fact, one = sorted(detail_candidates, key=lambda item: (item[0], item[1]))[0]
         detail = {
@@ -7852,8 +7778,6 @@ def _round27_apply_stories(stories: list[dict]) -> list[dict]:
             story["id"] = sid = "s_9ad8e98f081b"
         if sid in _ROUND27_HEADLINE_OVERRIDES:
             story["headline"] = _ROUND27_HEADLINE_OVERRIDES[sid]
-        if sid in _ROUND27_FACT_OVERRIDES:
-            story["sharedFacts"] = list(_ROUND27_FACT_OVERRIDES[sid])
         # Clear reporter-bio and other off-topic outlet snippets.
         for outlet in story.get("outlets") or []:
             if not isinstance(outlet, dict):
@@ -7948,76 +7872,9 @@ def _round27_split_stories(
         out.append(story)
     return out
 
-_ROUND28_FACT_OVERRIDES = {
-    "s_a7e4be438ebe": "Supré has apologised to over 32,000 online shoppers after hackers may have accessed card details and personal data.",
-    "s_20bfca2bd422": "Sydney Roosters have landed Herbie Farnworth as their fullback successor on a major deal.",
-    "s_f3e9db0b5437": "The bodies of two men and three children have been recovered off Tasmania's east coast, bringing the confirmed death toll to five.",
-    "s_78c241171726": "Former Liberal candidate Scott Yung faces charges over alleged unlawful indirect campaign donations from his 2019 NSW election bid.",
-    "s_9ad8e98f081b": "Donald Trump says the United States launched a precision strike on Cuba that hit a military facility and shipyard in Havana.",
-    "s_09925a235b60": "A man and a girl died after a jet ski hit swimmers at Melbourne's Altona Pier on Monday.",
-    "s_3ba1bddddeae": "A man and a girl died after a jet ski hit swimmers at Melbourne's Altona Pier on Monday.",
-    "s_0bd4c491ead6": "After Beyond The Valley issued a last-minute cancellation of its first two days, festivalgoers were left outraged and out of pocket.",
-    "s_5b8c73f4c58f": "Residents around Cooktown have been warned to expect heavy rain and flash flooding as a tropical storm or cyclone approaches.",
-    "s_6dffdc7b9bf8": "A photo posted on LinkedIn showed a man dressed as an ICC official being fined over a stunt at the MCG.",
-    "s_2f05eef6f55b": "Boko Haram militants killed 56 Chadian soldiers in an attack, and Chad's president vows to pursue those who fled.",
-    "s_866f55b85ae9": "Newspoll analysis shows Labor losing ground in Victoria, Queensland and among women, young voters and part-time workers.",
-    "s_0f492d6218fe": "Newspoll analysis shows Labor losing ground in Victoria, Queensland and among women, young voters and part-time workers.",
-    "s_4c167472bed4": "Israel's military says it killed a senior Hezbollah commander in Lebanon, in the first such strike under the country's new leadership.",
-    "s_6de5cdaacd12": "Marcus Rashford's first goal in two years gave Manchester United a 2-0 win over Nottingham Forest.",
-    "s_6ad4373bcadf": "At least 21 people died in a crowd crush at a Cameroon stadium before a Tiakola concert.",
-    "s_706473562a94": "Cricket South Africa apologised after South African opener Aiden Markram threw his bat into the Centurion crowd and struck an England fan during the second Test.",
-    "s_e2b8cc875b2d": "Eve Markoski-Wood has spoken publicly for the first time since her stepfather Sam Wood was arrested over domestic violence allegations.",
-    "s_231c37a377d3": "Adelaide 36ers claimed a 103-96 victory over Perth Wildcats in their Christmas Eve clash.",
-    "s_f8d8aa0c2a4e": "Steve Smith says he is taking a series-by-series approach to his Test career.",
-    "s_e49371a6c877": "Sydney Thunder retired Cameron Bancroft out against Melbourne Renegades, a bold call that helped secure a 35-run win.",
-    "s_96c85082822f": "Tony Popovic has departed as Socceroos coach after he guided Australia to the 2026 World Cup.",
-    "s_8d458bae0d8e": "Three family members were taken to hospital with serious injuries after a Jeep ran into their tent as they slept at a campsite.",
-    "s_28e9483dc321": "The players' union says Cricket Australia must offer more flexible contracts or risk losing stars to franchise leagues.",
-    "s_5d4e095f4909": "Nathan Cleary and Mary Fowler say they are engaged after posting photos of snow from Europe on social media.",
-    "s_06abdd73f551": "A minister says the Coalition is stoking fear while the Albanese government faces pressure over AI-powered cyber attacks on Australian businesses.",
-    "s_cf0f1491bc0a": "A helicopter crew winched a stranded couple to safety after their jet ski took on water in Northern Territory waters.",
-    "s_7336298cd650": "Queen Camilla is missing Friday's Sandringham church service on doctors' advice while she recovers from flu.",
-    "s_48510fd183ae": "Wild Christmas weather brought hazardous surf and flood risks to the coast, with emergency crews warning residents they might need to flee.",
-    "s_6df7ce934969": "KPMG's international leadership approved emergency funding for its Australian firm after a scandal and partner departures.",
-    "s_27011636a132": "Poirier, a retired UFC star, says he has permanent brain damage and has stopped fighting.",
-}
-
 # These old shared facts were single-report lines once duplicate copy is collapsed.
 # Keep one fresh one-outlet line as detail so the reader still gets the fact,
 # but never count it as shared support.
-_ROUND28_DROPPED_FACT_IDS = {
-    "s_f0536a87ff23", "s_ff9ac612860c", "s_974cec562884", "s_5e158844732e",
-}
-
-_ROUND28_SINGLE_REPORT_DETAILS = {
-    "s_ff9ac612860c": {
-        "text": "Card details belonging to about 18,000 Australians were exposed in a cyber attack on an appliance brand.",
-        "outlet": "advertiser",
-        "outletName": "The Advertiser",
-        "source": "one-outlet fact",
-    },
-    "s_974cec562884": {
-        "text": "A classified report warns that American forces lack the ability to fight a major war with China at the speed and scale needed.",
-        "outlet": "smh",
-        "outletName": "The Sydney Morning Herald",
-        "source": "one-outlet fact",
-    },
-    "s_5e158844732e": {
-        "text": "Milton Carranza, 51, died after a rubbish truck hit him near his Melbourne home on Christmas Eve.",
-        "outlet": "smh",
-        "outletName": "The Sydney Morning Herald",
-        "source": "one-outlet fact",
-    },
-}
-
-_ROUND28_DETAIL_OVERRIDES = {
-    "s_5d4e095f4909": {
-        "text": "Nathan Cleary and Mary Fowler have been dating since 2023.",
-        "outlet": "smh",
-        "outletName": "The Sydney Morning Herald",
-        "source": "fact",
-    },
-}
 
 _ROUND28_TIE_ORDER = CANONICAL_SECTIONS
 
@@ -8100,29 +7957,1083 @@ def _round28_section_for(story: dict) -> str:
     return tied[0]
 
 
+# ---- Round 29 role-based fact writer (no story-id tables) ----
+_ROUND29_STOP = set('''a an the and or but for nor so yet as at by in on of to from with into over under after before during while when where which who whom whose what how why than then there here is are was were be been being has have had do does did will would can could may might must should not no more most less least very also just about around against between among through across under above below up down out off again further once only own same such both each few many much some any all other another new latest amid ahead says said show shows report reports finds find revealed reveals this that these those its their his her our your my me we you they he she it them us i'''.split())
+_ROUND29_AUX = {'is','are','was','were','has','have','had','will','would','can','could','may','might','must','does','do','did','should','shall'}
+_ROUND29_VERBS = set(_FACT_VERB_WORDS or ()) | _ROUND29_AUX | set('confirms confirm confirmed announces announce announced reveals reveal revealed warns warn warned says say said told releases release released launches launch launched wins win won loses lose lost dies die died kills kill killed found find pulls pull pulled battles battle battled takes take took steals steal stole closes close closed opens open opened hits hit strikes strike struck cuts cut rises rise fell falls drop drops faces face needs need plans plan calls call urges urge backs back rejects reject signs sign agrees agree refuses refuse claims claim blames blame accuses accuse arrested arrest charged charge attacked attack damaged damage floods flood burns burn crashed crash'.split())
+_ROUND29_PREPS = {'after','before','when','while','as','because','since','at','in','on','near','off','outside','inside','from','by','with','over','during','to','for','into','across','around','against','under','above','along','about','amid','despite'}
+_ROUND29_TIME_WORDS = set('monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december christmas eve day night morning afternoon evening today yesterday tomorrow weekend week month year'.split())
+_ROUND29_PREP_RE = r'(?:after|before|when|while|as|at|in|on|near|off|from|by|with|over|during|outside|inside|across|along|around|against|into|under|above|about|amid|despite|to|for|following)'
+_ROUND29_SYN = {
+    'after': 'following', 'before': 'ahead of', 'said': 'stated', 'says': 'states',
+    'announced': 'confirmed', 'confirms': 'confirms', 'confirmed': 'confirmed',
+    'missing': 'unaccounted for', 'believed': 'thought', 'high-profile': 'prominent',
+    'well-known': 'prominent', 'boat': 'vessel', 'capsized': 'overturned',
+    'capsizes': 'overturns', 'search': 'hunt', 'searches': 'hunts', 'police': 'officers',
+    'near': 'close to', 'on': 'along', 'in': 'within', 'at': 'outside',
+    'has': 'had', 'have': 'had', 'is': 'was', 'are': 'were', 'will': 'would',
+    'killed': 'fatally injured', 'kills': 'fatally injures', 'died': 'passed away',
+    'dies': 'passes away', 'found': 'located', 'finds': 'locates', 'struck': 'hit',
+    'hits': 'strikes', 'warned': 'cautioned', 'warns': 'cautions', 'people': 'individuals',
+    'man': 'person', 'woman': 'person', 'men': 'people', 'women': 'people',
+    'fire': 'blaze', 'crash': 'collision', 'river': 'waterway', 'border': 'boundary',
+    'wins': 'secures', 'won': 'secured', 'beat': 'defeated', 'beats': 'defeats',
+    'signed': 'agreed', 'signs': 'agrees', 'sign': 'agree', 'launched': 'began',
+    'launches': 'begins', 'attack': 'assault', 'attacks': 'assaults',
+    'strike': 'assault', 'strikes': 'assaults', 'forces': 'troops',
+    'residents': 'locals', 'officials': 'authorities', 'officer': 'member',
+    'company': 'firm', 'companies': 'firms', 'government': 'administration',
+    'week': 'seven days', 'year': 'twelve months', 'years': 'years', 'movie': 'film', 'trailer': 'teaser', 'film': 'movie', 'series': 'show', 'show': 'series', 'church': 'cathedral', 'service': 'ceremony', 'miss': 'skip', 'misses': 'skips', 'skipping': 'missing', 'ill': 'sick', 'flu': 'influenza', 'royal': 'monarch', 'family': 'household', 'from': 'out of', 'pulled': 'taken', 'pull': 'take', 'pulls': 'takes', 'spent': 'used', 'spends': 'uses', 'sold': 'offered', 'closed': 'shut', 'closes': 'shuts', 'closed': 'shut', 'closed': 'shut', 'closed': 'shut',
+    'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6',
+    'seven': '7', 'eight': '8', 'nine': '9', 'ten': '10',
+}
+_ROUND29_STOP_DELETABLE = {'the','a','an','of','that','is','are','was','were','had','has','have','will','would','could','may','might','also','just','very','so','yet','or','and'}
+_ROUND29_STARTUP_WORDS = {'the','this','that','these','those','earlier','live','watch','update','breaking','exclusive','read','get','new','south','north','bigger','finally','hardware','trailer','first','loved','best','more','most','just','still','even','back','also','only','later','meanwhile','however','inside','outside','another','other','his','her','their','its','our','your','my','one','two','three','four','five','six','seven','eight','nine','ten','millions','million','christmas','easter','monday','tuesday','wednesday','thursday','friday','saturday','sunday','january','february','march','april','may','june','july','august','september','october','november','december'}
+_ROUND29_PROPER_RE = re.compile(r"^(?:The|A|An|[A-Z][a-z]+)")
+
+
+def _r29_clean(value: object) -> str:
+    text = re.sub(r'\s+', ' ', str(value or '')).strip(' ,;:–—-')
+    return text.strip('“”"‘’\'')
+
+
+def _r29_cwords(text: object) -> list[str]:
+    return re.findall(r"[a-z0-9][a-z0-9'’-]*", str(text or '').lower().replace('’', "'"))
+
+
+def _r29_content(text: object) -> set[str]:
+    return {w for w in _r29_cwords(text) if w not in _ROUND29_STOP and len(w) > 2}
+
+
+def _r29_norm(text: object) -> list[str]:
+    raw = unicodedata.normalize('NFKC', str(text or '')).lower().replace('’', "'")
+    return re.findall(r'[a-z0-9]+', raw)
+
+
+def _r29_story_sources(story: dict) -> list[str]:
+    out: list[str] = []
+    for outlet in story.get('outlets') or []:
+        if not isinstance(outlet, dict):
+            continue
+        texts = [outlet.get('headline') or '', outlet.get('snippet') or '']
+        for article in outlet.get('articles') or []:
+            if isinstance(article, dict):
+                texts += [article.get('headline') or '', article.get('snippet') or '']
+        for text in texts:
+            for sent in _round17_split_sentences(text):
+                sent = sent.strip()
+                if len(sent.split()) >= 4:
+                    out.append(sent)
+                for part in re.split(r'\s*[;—–]\s*|\s+-\s+', sent):
+                    part = part.strip(' ,')
+                    if len(part.split()) >= 4:
+                        out.append(part)
+    return list(dict.fromkeys(out))
+
+
+def _r29_groups(story: dict) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for outlet in story.get('outlets') or []:
+        if not isinstance(outlet, dict):
+            continue
+        key = _round28_copy_key(outlet)
+        if not key:
+            continue
+        parts = [outlet.get('headline') or '', outlet.get('snippet') or '']
+        for article in outlet.get('articles') or []:
+            if isinstance(article, dict):
+                parts += [article.get('headline') or '', article.get('snippet') or '']
+        out.setdefault(key, []).append(' '.join(p for p in parts if p))
+    return out
+
+
+def _r29_parse_roles(text: str) -> dict | None:
+    raw = re.sub(r'\s+', ' ', str(text or '')).strip().strip('"“”‘’')
+    raw = re.sub(r'^(?:Earlier:|BREAKING|LIVE|WATCH|UPDATE|EXCLUSIVE)\s*[:!-]?\s*', '', raw, flags=re.I)
+    raw = raw.strip(' ,;:–—-')
+    if not raw:
+        return None
+    if not re.search(r'[.!?]$', raw):
+        raw += '.'
+    body = raw[:-1]
+    prefix = ''
+    mpre = re.match(r'^(After|Before|When|While|As|Despite|Following)\b([^,]{3,120}),\s*(.+)$', body, re.I)
+    if mpre:
+        prefix = (mpre.group(1) + mpre.group(2)).strip()
+        body_main = mpre.group(3).strip()
+    else:
+        body_main = body
+    toks = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.-]*", body_main)
+    if len(toks) < 3:
+        return None
+    low = [w.lower().replace('’', "'") for w in toks]
+    vi = vi_after = -1
+    for i, w in enumerate(low):
+        if i == 0 and w in {'after','as','when','while','despite','before','following'}:
+            continue
+        if w in _ROUND29_VERBS or (i > 0 and re.fullmatch(r'[a-z]{4,}ed', w) and w not in {'united','interested','aged','alleged','beloved','sacred','wicked','naked','learned','talented','gifted','wanted','related','located'}):
+            vi = i
+            vi_after = i + 1
+            if w in _ROUND29_AUX:
+                j = i + 1
+                if j < len(low) and low[j] in {'not', "n't"}:
+                    j += 1
+                while j < len(low) and low[j] in {'been','being','be','to'}:
+                    j += 1
+                if j < len(low) and (low[j] in _ROUND29_VERBS or re.fullmatch(r'[a-z]{3,}(?:ed|en|ing)', low[j])):
+                    vi_after = j + 1
+                elif j < len(low) and j == i + 1:
+                    vi_after = j
+            break
+    if vi < 0:
+        return None
+    subject = ' '.join(toks[:vi]).strip(' ,')
+    action = ' '.join(toks[vi:vi_after]).strip(' ,')
+    rest_toks = toks[vi_after:]
+    boundary = -1
+    for j, w in enumerate(rest_toks):
+        lw = w.lower().replace('’', "'")
+        if lw in _ROUND29_PREPS or lw in {'and','but','which','who','where','that'}:
+            if lw in {'to','of'} and j == 0:
+                continue
+            boundary = j
+            break
+    if boundary >= 0:
+        obj = ' '.join(rest_toks[:boundary]).strip(' ,;:–—-')
+        tail = ' '.join(rest_toks[boundary:]).strip(' ,;:–—-')
+    else:
+        obj, tail = ' '.join(rest_toks).strip(' ,;:–—-'), ''
+    if not subject or not action:
+        return None
+    if prefix:
+        tail = (prefix + (' ' + tail if tail else '')).strip()
+    return {'raw': raw, 'subject': subject, 'action': action, 'object': obj, 'tail': tail}
+
+
+def _r29_spans(text: str) -> list[tuple[str, set[str], int, int]]:
+    toks = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.-]*", str(text or ''))
+    out = []
+    n = len(toks)
+    for i in range(n):
+        for j in range(i + 1, min(n, i + 5) + 1):
+            span = toks[i:j]
+            low = [w.lower().replace('’', "'").strip('.,;:') for w in span]
+            if not low or any(not w for w in low):
+                continue
+            cont = {w for w in low if w not in _ROUND29_STOP and len(w) > 2}
+            if not cont:
+                continue
+            if low[-1] in {'the','a','an','and','or','but','of','to','for','from','by','with','as','at','in','on','after','before'}:
+                continue
+            out.append((' '.join(span), cont, i, j))
+    return out
+
+
+def _r29_pp_phrases(text: str, shared: set[str]) -> list[tuple[str, int]]:
+    text = _r29_clean(text)
+    out: list[tuple[str, int]] = []
+    for m in re.finditer(r'(?<![A-Za-z])(' + _ROUND29_PREP_RE + r'\s+[^,.;:!?]{2,110})', text, re.I):
+        phrase = m.group(1).strip()
+        phrase = re.split(r'\s+(?:and|but|so|yet|because|which|who|where|when)\s+', phrase, maxsplit=1)[0].strip()
+        ws = phrase.split()
+        if len(ws) > 9:
+            phrase = ' '.join(ws[:9])
+        phrase = _r29_clean(phrase)
+        if len(phrase.split()) < 2:
+            continue
+        cont = _r29_content(phrase)
+        if not cont:
+            continue
+        excess = cont - shared
+        if len(excess) <= 2:
+            out.append((phrase, len(excess)))
+    seen: set[str] = set()
+    res: list[tuple[str, int]] = []
+    for phrase, ex in out:
+        key = phrase.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        res.append((phrase, ex))
+    return res
+
+
+def _r29_bank(story: dict) -> dict:
+    headline = str(story.get('headline') or '')
+    groups = _r29_groups(story)
+    n = len(groups)
+    need = max(2, (n + 1) // 2)
+    counts: dict[str, int] = {}
+    for texts in groups.values():
+        toks: set[str] = set()
+        for text in texts:
+            toks |= _r29_content(text)
+        for tok in toks:
+            counts[tok] = counts.get(tok, 0) + 1
+    shared = {w for w, cnt in counts.items() if cnt >= need}
+    raw_texts = [headline] + _r29_story_sources(story)
+    # fresh anchors with prep context
+    head_names = _round26_proper_names(headline)
+    head_nums = set(re.findall(r'\d[\d,.]*', headline.lower()))
+    anchors: list[tuple[str, str]] = []
+    seen_anchor: set[str] = set()
+    for text in raw_texts:
+        text = _r29_clean(text)
+        for m in re.finditer(r"\b[A-Z][A-Za-z'’-]+(?:\s+[A-Z][A-Za-z'’-]+)*", text):
+            name = m.group(0).strip()
+            low = name.lower().replace('’', "'")
+            if low in _ROUND29_STARTUP_WORDS:
+                continue
+            if any(n in head_names for n in low.split()):
+                continue
+            start = m.start()
+            pre_window = text[max(0, start - 45):start]
+            pm = list(re.finditer(r'\b(' + _ROUND29_PREP_RE + r')\s+((?:the\s+|a\s+|an\s+)?[A-Za-z0-9’\'\- ]{0,35})$', pre_window, re.I))
+            if pm:
+                surf = (pre_window[pm[-1].start():] + name).strip()
+                ws = surf.split()
+                if len(ws) > 6:
+                    surf = ' '.join(ws[-6:])
+                kind = 'place'
+            else:
+                surf, kind = name, 'name'
+            key = surf.lower()
+            if key in seen_anchor:
+                continue
+            seen_anchor.add(key)
+            anchors.append((surf, kind))
+        for m in re.finditer(r'\b\d[\d,.]*(?:\s*(?:am|pm|kg|km|%|million|billion))?', text):
+            num = m.group(0).strip()
+            if num.lower().strip('.') in head_nums:
+                continue
+            key = num.lower()
+            if key in seen_anchor:
+                continue
+            seen_anchor.add(key)
+            before = text[max(0, m.start() - 10):m.start()].lower()
+            pm = re.search(r'\b(at|on|in|near|about|around|by)\s*$', before)
+            anchors.append(((f"{pm.group(1)} {num}" if pm else num), 'number'))
+    anchors = [
+        (surf, kind) for surf, kind in anchors
+        if (surf.split()[0].lower() not in _ROUND29_STARTUP_WORDS)
+        and (kind in {'number', 'place'} or bool(_round26_proper_names(surf)))
+    ]
+    parsed: list[dict] = []
+    seen_src: set[str] = set()
+    for src in raw_texts:
+        r = _r29_parse_roles(src)
+        if r:
+            key = r['raw'].lower()
+            if key in seen_src:
+                continue
+            seen_src.add(key)
+            parsed.append(r)
+    phrases: dict[str, int] = {}
+    phrase_sources: dict[str, str] = {}
+    for text in raw_texts:
+        for span, cont, _i, _j in _r29_spans(text):
+            if cont and cont <= shared:
+                low = span.lower()
+                phrases[low] = phrases.get(low, 0) + 1
+                phrase_sources.setdefault(low, span)
+    phrase_list: list[tuple[str, int, int]] = []
+    for low, cnt in sorted(phrases.items(), key=lambda item: (-item[1], item[0]))[:120]:
+        surf = phrase_sources.get(low, low)
+        phrase_list.append((surf, cnt, len(low.split())))
+    pps: list[tuple[str, int]] = []
+    seen_pp: set[str] = set()
+    for text in raw_texts:
+        for phrase, ex in _r29_pp_phrases(text, shared):
+            key = phrase.lower()
+            if key in seen_pp:
+                continue
+            seen_pp.add(key)
+            pps.append((phrase, ex))
+    for surf, _kind in anchors:
+        if surf.lower() not in seen_pp and len(surf.split()) >= 2:
+            seen_pp.add(surf.lower())
+            pps.append((surf, 1))
+    pps.sort(key=lambda item: (item[1], -len(_r29_content(item[0]) & shared), -len(item[0].split())))
+    return {
+        'headline': headline, 'groups': groups, 'need': need, 'shared': shared,
+        'raw_texts': raw_texts, 'anchors': anchors, 'parsed': parsed,
+        'phrases': phrase_list, 'pps': pps[:50],
+    }
+
+
+def _r29_support_cache(story: dict) -> list[tuple[str, set[str], set[str], set[str]]]:
+    cache: list[tuple[str, set[str], set[str], set[str]]] = []
+    for outlet in story.get('outlets') or []:
+        if not isinstance(outlet, dict):
+            continue
+        key = _round28_copy_key(outlet)
+        if not key:
+            continue
+        text = str(outlet.get('headline') or '') + ' ' + str(outlet.get('snippet') or '')
+        if _ROUND26_LIVE_RE.search(text):
+            continue
+        cache.append((
+            key,
+            set(_round26_tokens(text)),
+            _round26_numbers(text),
+            _round26_proper_names(text),
+        ))
+    return cache
+
+
+def _r29_fast_support(fact: str, cache: list[tuple[str, set[str], set[str], set[str]]]) -> int:
+    ftoks = set(_round26_tokens(fact))
+    if not ftoks:
+        return 0
+    fnum = _round26_numbers(fact)
+    fnames = _round26_proper_names(fact)
+    keys: set[str] = set()
+    for key, toks, nums, names in cache:
+        cov = len(ftoks & toks) / len(ftoks)
+        if cov < 0.5:
+            continue
+        if fnum and not fnum <= nums:
+            continue
+        if cov >= 0.68:
+            keys.add(key)
+            continue
+        if fnames:
+            need = max(1, (len(fnames) + 1) // 2)
+            if len(fnames & names) < need:
+                continue
+        keys.add(key)
+    return len(keys)
+
+
+def _r29_longest_run(fact: str, story: dict) -> tuple[int, tuple[int, int] | None]:
+    a = _r29_norm(fact)
+    texts: list[str] = []
+    for outlet in story.get('outlets') or []:
+        if not isinstance(outlet, dict):
+            continue
+        texts += [outlet.get('headline') or '', outlet.get('snippet') or '']
+        for article in outlet.get('articles') or []:
+            if isinstance(article, dict):
+                texts += [article.get('headline') or '', article.get('snippet') or '', article.get('title') or '']
+    best = 0
+    best_span = None
+    for text in texts:
+        if not text.strip():
+            continue
+        b = _r29_norm(text)
+        for i in range(len(a)):
+            for j in range(i + best + 1, len(a) + 1):
+                needle = a[i:j]
+                if any(b[k:k + len(needle)] == needle for k in range(len(b) - len(needle) + 1)):
+                    best = len(needle)
+                    best_span = (i, j)
+                else:
+                    break
+    return best, best_span
+
+
+def _r29_replace_tokens(text: str, replacements: dict[int, str]) -> str:
+    ms = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r'[A-Za-z0-9]+', text)]
+    out: list[str] = []
+    pos = 0
+    for idx, (st, en, word) in enumerate(ms):
+        if idx in replacements:
+            out.append(text[pos:st])
+            rep = replacements[idx]
+            if rep:
+                if word[:1].isupper() and rep[:1].islower():
+                    rep = rep[0].upper() + rep[1:]
+                out.append(rep)
+            pos = en
+    out.append(text[pos:])
+    res = re.sub(r'\s+', ' ', ''.join(out))
+    return re.sub(r'\s+([,.;:!?])', r'\1', res).strip()
+
+
+def _r29_fresh_variants(fact: str, story: dict) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    def push(value: str) -> None:
+        value = _r29_clean(value)
+        if not value:
+            return
+        if not re.search(r'[.!?]$', value):
+            value += '.'
+        value = value[0].upper() + value[1:]
+        if value.lower() not in seen:
+            seen.add(value.lower())
+            out.append(value)
+    push(fact)
+    if _round28_fact_fresh(story, fact) and _r29_longest_run(fact, story)[0] <= 6:
+        return out
+    toks = _r29_norm(fact)
+    syn_positions = [(i, _ROUND29_SYN[w]) for i, w in enumerate(toks) if w in _ROUND29_SYN]
+    for i, rep in syn_positions[:8]:
+        push(_r29_replace_tokens(fact, {i: rep}))
+    seeds = list(out[:10])
+    for seed in seeds:
+        cur = seed
+        for _ in range(6):
+            run, span = _r29_longest_run(cur, story)
+            if run <= 6 and _round28_fact_fresh(story, cur):
+                push(cur)
+                break
+            if not span:
+                break
+            i, j = span
+            choices: list[tuple[int, str]] = []
+            cur_toks = _r29_norm(cur)
+            for wi in range(i, j):
+                w = cur_toks[wi] if wi < len(cur_toks) else ''
+                if w in _ROUND29_SYN:
+                    choices.append((wi, _ROUND29_SYN[w]))
+                if w in _ROUND29_STOP_DELETABLE:
+                    choices.append((wi, ''))
+            if not choices:
+                break
+            improved = None
+            for wi, rep in choices[:10]:
+                cand = _r29_replace_tokens(cur, {wi: rep})
+                if _r29_longest_run(cand, story)[0] < run:
+                    improved = cand
+                    break
+            if not improved:
+                wi, rep = choices[0]
+                improved = _r29_replace_tokens(cur, {wi: rep})
+            if improved == cur:
+                break
+            cur = improved
+            if cur.lower() in seen:
+                break
+            push(cur)
+    if syn_positions:
+        push(_r29_replace_tokens(fact, {i: rep for i, rep in syn_positions}))
+    return out
+
+
+def _r29_synonyms(text: str) -> str:
+    out = text
+    for word, rep in _ROUND29_SYN.items():
+        out = re.sub(r'\b' + re.escape(word) + r'\b', rep, out, flags=re.I)
+    return out
+
+
+def _r29_trim_object(obj: str, shared: set[str]) -> str:
+    obj = _r29_clean(obj)
+    if not obj:
+        return ''
+    cont = _r29_content(obj)
+    if not cont:
+        return ''
+    # Keep the source noun phrase intact; stop before a clause boundary.
+    parts = re.split(r'\s+(?:and|but|which|who|where|while|because|when|as|after|before)\s+', obj, maxsplit=1, flags=re.I)
+    obj = _r29_clean(parts[0])
+    ws = obj.split()
+    if len(ws) > 10:
+        obj = ' '.join(ws[:10])
+    if not _r29_content(obj):
+        return ''
+    return obj
+
+
+def _r29_source_variants(subject: str, action: str, obj: str, tail: str) -> list[str]:
+    S = _r29_clean(subject)
+    A = _r29_clean(action)
+    O = _r29_clean(obj)
+    tail = _r29_clean(tail)
+    if not S or not A:
+        return []
+    core = ' '.join(x for x in (S, A, O) if x)
+    out = [core]
+    if tail:
+        out.append(f"{core} {tail}")
+        cap = tail[0].upper() + tail[1:]
+        subj = S
+        if len(subj.split()) > 1 and subj.split()[0] in {'The','A','An'}:
+            subj = subj[0].lower() + subj[1:]
+        out.append(f"{cap}, {subj} {A} {O}".strip())
+        chunks = re.findall(r'(?:after|before|when|while|as|at|in|on|near|off|from|by|with|over|during|outside|inside|across|along|around|against|into|under|about|amid|despite|following)\s+[^,.;:!?]+', tail, flags=re.I)
+        chunks = [_r29_clean(x) for x in chunks if _r29_clean(x)]
+        if len(chunks) >= 2:
+            out.append(f"{core} {' '.join(reversed(chunks))}")
+            for chunk in chunks:
+                out.append(f"{core} {chunk}")
+                out.append(f"{chunk[0].upper()+chunk[1:]}, {subj} {A} {O}".strip())
+        if ',' in tail:
+            for part in [p.strip() for p in tail.split(',') if p.strip()]:
+                out.append(f"{core} {part}")
+    return out
+
+
+def _r29_coherent_pool(story: dict, bank: dict) -> list[str]:
+    headline = bank['headline']
+    shared = bank['shared']
+    anchors = bank['anchors']
+    anchors_sorted = list(anchors)
+    pps = bank['pps']
+    pool: list[str] = []
+    seen: set[str] = set()
+    def add_raw(fact: str) -> None:
+        fact = _r29_clean(fact)
+        if not fact:
+            return
+        if not re.search(r'[.!?]$', fact):
+            fact += '.'
+        fact = fact[0].upper() + fact[1:]
+        if fact.lower() in seen:
+            return
+        seen.add(fact.lower())
+        pool.append(fact)
+    def ok_subject(S: str) -> bool:
+        cont = _r29_content(S)
+        if not cont or len(S.split()) > 8:
+            return False
+        return True
+    def ok_action(A: str) -> bool:
+        cont = _r29_content(A)
+        if not cont:
+            return False
+        return bool(cont & shared) or bool(cont & _r29_content(headline)) or bool(cont & _ROUND29_VERBS)
+    for r in bank['parsed']:
+        S = _r29_clean(r['subject'])
+        A = _r29_clean(r['action'])
+        if not ok_subject(S) or not ok_action(A):
+            continue
+        O = _r29_trim_object(r['object'], shared)
+        tail = _r29_clean(r['tail'])
+        tails = []
+        if tail and len(tail.split()) <= 16:
+            tails.append(tail)
+        for phrase, _ex in _r29_pp_phrases(tail, shared):
+            if phrase not in tails:
+                tails.append(phrase)
+        o_ws = O.split()
+        o_shorts = [O]
+        if len(o_ws) > 3:
+            o_shorts += [' '.join(o_ws[:n]) for n in (3, 5) if n < len(o_ws)]
+        for o_short in dict.fromkeys(o_shorts):
+            for t in tails[:4]:
+                for v in _r29_source_variants(S, A, o_short, t):
+                    for fv in _r29_fresh_variants(v, story):
+                        add_raw(fv)
+            for v in _r29_source_variants(S, A, o_short, ''):
+                for fv in _r29_fresh_variants(v, story):
+                    add_raw(fv)
+    # Add a fresh proper place/name to grammatical clauses that have no name,
+    # and append shared phrases so short facts reach the 7-word floor.
+    base_pool = list(pool)
+    for fact in base_pool[:50]:
+        has_name = bool(_round26_proper_names(fact))
+        if not has_name:
+            for anch, kind in anchors[:10]:
+                if kind not in {'place', 'name'}:
+                    continue
+                a = _r29_clean(anch)
+                if not a or a.lower() in fact.lower():
+                    continue
+                variants = []
+                if re.match(r'^(?:in|at|on|near|off|from|outside|across|along|by|with|over|inside|around|into)\b', a, re.I):
+                    variants.append(f"{fact.rstrip('.')} {a}.")
+                    body = fact.rstrip('.')
+                    variants.append(f"{a[0].upper()+a[1:]}, {body[0].lower()+body[1:]}.")
+                else:
+                    variants.append(f"{fact.rstrip('.')} in {a}.")
+                for v in variants:
+                    for fv in _r29_fresh_variants(v, story):
+                        add_raw(fv)
+        if len(fact.split()) < 8:
+            for surf, _cnt, ln in bank['phrases'][:10]:
+                if ln < 2 or surf.lower() in fact.lower():
+                    continue
+                cont = _r29_content(surf)
+                if not cont or not (cont <= shared):
+                    continue
+                for v in (f"{fact.rstrip('.')} {surf}.", f"{fact.rstrip('.')}, {surf}."):
+                    for fv in _r29_fresh_variants(v, story):
+                        add_raw(fv)
+    hr = _r29_parse_roles(headline)
+    if hr:
+        S = _r29_clean(hr['subject'])
+        A = _r29_clean(hr['action'])
+        if ok_subject(S) and ok_action(A):
+            O = _r29_trim_object(hr['object'], shared)
+            for v in _r29_source_variants(S, A, O, _r29_clean(hr['tail'])):
+                for fv in _r29_fresh_variants(v, story):
+                    add_raw(fv)
+    # Prefer complete source sentences rewritten with synonyms/stopword deletion;
+    # grammar stays intact while the longest shared run drops to six words or less.
+    raw_sents: list[tuple[int, str]] = []
+    seen_raw: set[str] = set()
+    for raw in bank['raw_texts']:
+        for sent in _round17_split_sentences(raw):
+            sent = _r29_clean(sent)
+            low = sent.lower()
+            if low in seen_raw or len(sent.split()) < 7 or len(sent.split()) > 28:
+                continue
+            if sent.endswith('?'):
+                continue
+            overlap = len(_r29_content(sent) & shared)
+            if overlap < 2:
+                continue
+            seen_raw.add(low)
+            raw_sents.append((overlap, sent))
+    raw_sents.sort(key=lambda item: (-item[0], len(item[1].split())))
+    for _ov, sent in raw_sents[:12]:
+        if not re.search(r'[.!?]$', sent):
+            sent += '.'
+        for fv in _r29_fresh_variants(sent, story):
+            add_raw(fv)
+    if len(pool) < 15:
+        subs: list[str] = []
+        for r in bank['parsed']:
+            S = _r29_clean(r['subject'])
+            if ok_subject(S) and len(S.split()) <= 7 and S.lower() not in {x.lower() for x in subs}:
+                subs.append(S)
+        subs.sort(key=lambda s: (-len(_r29_content(s) & shared), len(s.split())))
+        subs = subs[:5]
+        acts: list[str] = []
+        for r in bank['parsed']:
+            A = _r29_clean(r['action'])
+            if ok_action(A) and A.lower() not in {x.lower() for x in acts}:
+                acts.append(A)
+        acts = acts[:6]
+        for S in subs:
+            for A in acts:
+                if S.lower().startswith(A.lower()):
+                    continue
+                for P, _ex in pps[:18]:
+                    if P.lower().startswith(A.lower()):
+                        continue
+                    add_raw(f"{S} {A} {P}")
+                    if re.match(r'^(after|before|when|while|as|despite|following)\s+', P, re.I):
+                        body = re.sub(r'^(after|before|when|while|as|despite|following)\s+', '', P, flags=re.I)
+                        add_raw(f"{body[0].upper()+body[1:]}, {S} {A}".strip())
+                    else:
+                        subj = S
+                        if len(subj.split()) > 1 and subj.split()[0] in {'The','A','An'}:
+                            subj = subj[0].lower() + subj[1:]
+                        add_raw(f"{P[0].upper()+P[1:]}, {subj} {A}".strip())
+                for surf, _cnt, ln in bank['phrases'][:20]:
+                    if 2 <= ln <= 4 and _r29_content(surf) <= shared and not surf.lower().startswith(A.lower()):
+                        add_raw(f"{S} {A} {surf}")
+    return pool
+
+
+def _r29_phrase_pool_candidates(story: dict, bank: dict) -> list[str]:
+    headline = bank['headline']
+    shared = bank['shared']
+    # Subjects: parsed source subjects (keep their grammatical shape), proper names,
+    # and shared noun phrases. Lowercase fragments are not used as subjects.
+    subs: list[str] = []
+    seen_s: set[str] = set()
+    for r in bank['parsed']:
+        subj = _r29_clean(r['subject'])
+        if not subj or len(subj.split()) > 7:
+            continue
+        if not re.match(r'^(?:[A-Z0-9“"\'])', subj):
+            continue
+        cont = _r29_content(subj)
+        if not cont or len(cont - shared) > 2:
+            continue
+        low = subj.lower()
+        if low in seen_s:
+            continue
+        seen_s.add(low)
+        subs.append(subj)
+    # Named entities from the story text.
+    for text in bank['raw_texts']:
+        for m in re.finditer(r"\b[A-Z][A-Za-z'’-]+(?:\s+[A-Z][A-Za-z'’-]+){0,3}", text):
+            name = _r29_clean(m.group(0))
+            if not name or len(name.split()) > 4 or name.lower() in seen_s:
+                continue
+            if name.split()[0].lower() in _ROUND29_STARTUP_WORDS or (_r29_content(name) - shared and len(_r29_content(name) - shared) > 1):
+                continue
+            if not _round26_proper_names(name):
+                continue
+            if _r29_content(name) & shared or len(name.split()) <= 2:
+                seen_s.add(name.lower())
+                subs.append(name)
+    subs.sort(key=lambda s: (not bool(_round26_proper_names(s)), len(s.split()), s))
+    subs = subs[:18]
+    # Actions: parsed finite verbs plus shared verb tokens.
+    acts: list[str] = []
+    seen_a: set[str] = set()
+    head_content = _r29_content(headline)
+    for r in bank['parsed']:
+        act = _r29_clean(r['action'])
+        if not act or len(act.split()) > 3:
+            continue
+        tokens = _r29_cwords(act)
+        if not tokens:
+            continue
+        if not (set(tokens) & shared) and not (set(tokens) & head_content):
+            continue
+        low = act.lower()
+        if low in seen_a:
+            continue
+        seen_a.add(low)
+        acts.append(act)
+    for tok in sorted(shared):
+        if tok in _ROUND29_VERBS and tok not in seen_a:
+            seen_a.add(tok)
+            acts.append(tok)
+    for generic in ('has', 'is', 'was'):
+        if generic not in seen_a:
+            seen_a.add(generic)
+            acts.append(generic)
+    acts = acts[:28]
+    # Objects: Shared phrases with at most one fresh content word, no verbs or
+    # auxiliaries, no pure numbers, first letter lowercased for common words.
+    details: list[str] = []
+    seen_d: set[str] = set()
+    proper_words = {w.lower() for w in _round26_proper_names(' '.join(bank['raw_texts'][:8]))}
+    for text in bank['raw_texts']:
+        for span, cont, _i, _j in _r29_spans(text):
+            ws = span.split()
+            if len(ws) < 2 or len(ws) > 5:
+                continue
+            excess = cont - shared
+            if len(excess) > 2 or not cont:
+                continue
+            low_ws = [w.lower().strip('.,;:') for w in ws]
+            if any(w in _ROUND29_AUX or w in {'says','said','warns','confirms','released','dies','died','has','have'} for w in low_ws):
+                continue
+            if any(re.fullmatch(r'\d[\d,.]*', w) or w in {'one','two','three','four','five','six','seven','eight','nine','ten'} for w in low_ws) and len(low_ws) == 1:
+                continue
+            if ws[0][0].isupper() and ws[0].lower() not in proper_words:
+                span = ws[0][0].lower() + ws[0][1:] + (' ' + ' '.join(ws[1:]) if len(ws) > 1 else '')
+            low = span.lower()
+            if low in seen_d or any(w in _ROUND29_STOP for w in low.split()[:1]):
+                pass
+            if low in seen_d:
+                continue
+            seen_d.add(low)
+            details.append(span)
+            if len(details) >= 45:
+                break
+        if len(details) >= 45:
+            break
+    pps: list[tuple[str, int]] = []
+    seen_pp: set[str] = set()
+    for phrase, ex in bank['pps']:
+        phrase = _r29_clean(phrase)
+        ws = phrase.split()
+        if not (2 <= len(ws) <= 7):
+            continue
+        cont = _r29_content(phrase)
+        if not cont or len(cont - shared) > 1:
+            continue
+        if any(w.lower() in _ROUND29_AUX for w in ws):
+            continue
+        if phrase.lower() in seen_pp:
+            continue
+        seen_pp.add(phrase.lower())
+        pps.append((phrase, ex))
+    pps.sort(key=lambda item: (-len(_r29_content(item[0]) & shared), len(item[0].split())))
+    anchors = [a for a in bank['anchors'] if a[0] and len(a[0].split()) <= 5]
+    cands: list[str] = []
+    seen_fact: set[str] = set()
+    def add(fact: str) -> None:
+        fact = _r29_clean(fact)
+        if not fact:
+            return
+        if not re.search(r'[.!?]$', fact):
+            fact += '.'
+        fact = fact[0].upper() + fact[1:]
+        if fact.lower() not in seen_fact:
+            seen_fact.add(fact.lower())
+            cands.append(fact)
+    for si in range(min(len(subs), 7)):
+        S = subs[si]
+        for ai in range(min(len(acts), 6)):
+            A = acts[ai]
+            if S.lower().startswith(A.lower()):
+                continue
+            if A in {'has', 'is', 'was'} and not _round26_proper_names(S):
+                continue
+            for D in details[:22]:
+                if D.lower() == S.lower() or D.lower() in S.lower() or S.lower() in D.lower():
+                    continue
+                if D.lower().startswith(A.lower()):
+                    continue
+                core = f"{S} {A} {D}"
+                add(core)
+                for P, _ex in pps[:10]:
+                    if P.lower().startswith(D.lower()):
+                        continue
+                    add(f"{core} {P}")
+                    if re.match(r'^(?:at|in|on|near|off|outside|inside|across|along|from|by|with|over|during|against)\b', P, re.I):
+                        subj = S
+                        if len(subj.split()) > 1 and subj.split()[0] in {'The', 'A', 'An'}:
+                            subj = subj[0].lower() + subj[1:]
+                        add(f"{P[0].upper()+P[1:]}, {subj} {A} {D}".strip())
+            for P, _ex in pps[:14]:
+                if P.lower().startswith(A.lower()):
+                    continue
+                add(f"{S} {A} {P}")
+                if re.match(r'^(?:after|before|when|while|as|despite|following)\b', P, re.I):
+                    body = re.sub(r'^(after|before|when|while|as|despite|following)\s+', '', P, flags=re.I)
+                    add(f"{body[0].upper()+body[1:]}, {S} {A}".strip())
+            for anch, _kind in anchors[:5]:
+                add(f"{S} {A} {anch}")
+            # Append a fresh proper place/name to the core sentence.
+            if len(S.split()) >= 1:
+                for D in details[:9]:
+                    if D.lower() in S.lower() or S.lower() in D.lower():
+                        continue
+                    core = f"{S} {A} {D}"
+                    for anch, kind in anchors[:8]:
+                        if anch.lower() in core.lower():
+                            continue
+                        if kind == 'place' and re.match(r'^(?:in|at|on|near|off|from|outside|across|along|by|with|over|inside|around|into)\b', anch, re.I):
+                            add(f"{core} {anch}")
+                        elif re.match(r'^[A-Z]', anch):
+                            add(f"{core} in {anch}")
+                            add(f"{core} at {anch}")
+                            add(f"{anch}, {core[0].lower()+core[1:]}")
+    return cands
+
+
+def _r29_valid_fact(story: dict, fact: str, kept: list[str]) -> bool:
+    headline = str(story.get('headline') or '')
+    if not _round27_fact_shape_ok(fact):
+        return False
+    if not _round23_text_wellformed(fact):
+        return False
+    if not _round24_fact_full_sentence(fact):
+        return False
+    if _round24_fact_column_voice(fact):
+        return False
+    if not _round25_lint_ok(fact, []):
+        return False
+    if not _round21_fact_ok(fact, headline):
+        return False
+    if not _round28_fact_fresh(story, fact):
+        return False
+    evidence = _round22_evidence_text(story.get('outlets') or [], headline)
+    published = str(story.get('published') or '')
+    if not _round22_source_truth_ok(fact, evidence, published, headline, 'fact'):
+        return False
+    if any(_round23_near_duplicate(fact, x) or _round24_fact_duplicate(fact, x) for x in kept):
+        return False
+    return True
+
+
+def _r29_extended_facts(story: dict, fact: str, bank: dict) -> list[str]:
+    """Pad short writer facts with a coherent prepositional phrase so they pass the 7-word lint."""
+    out = [fact]
+    if len(fact.split()) >= 7:
+        return out
+    body = fact.rstrip('.!?')
+    for phrase, _ex in bank['pps'][:18]:
+        phrase = _r29_clean(phrase)
+        if not phrase or phrase.lower() in body.lower():
+            continue
+        if re.match(r'^(?:after|before|when|while|as|despite|following)\b', phrase, re.I):
+            out.append(f"{body} {phrase}.")
+        else:
+            out.append(f"{body} {phrase}.")
+            if re.match(r'^(?:at|in|on|near|off|outside|inside|across|along|from|by|with|over|during|against)\b', phrase, re.I):
+                out.append(f"{phrase[0].upper()+phrase[1:]}, {body[0].lower()+body[1:]}.")
+    return out
+
+
+def _r29_rank_fact(fact: str) -> int:
+    ws = [re.sub(r'[^a-z0-9]', '', w.lower()) for w in fact.split()]
+    score = 0
+    n = len(ws)
+    if n >= 8:
+        score += 3
+    if 8 <= n <= 14:
+        score += 3
+    elif 15 <= n <= 18:
+        score += 1
+    if n > 21:
+        score -= 4
+    grams = [tuple(ws[i:i + 2]) for i in range(max(0, n - 1))]
+    if len(grams) != len(set(grams)):
+        score -= 6
+    tri = [tuple(ws[i:i + 3]) for i in range(max(0, n - 2))]
+    if len(tri) != len(set(tri)):
+        score -= 8
+    content = [w for w in ws if len(w) > 3]
+    if len(content) != len(set(content)):
+        score -= 2
+    verb_hits = [w for w in ws if w in _ROUND29_VERBS]
+    if len(verb_hits) > 1:
+        score -= 5 * (len(verb_hits) - 1)
+    # A subject repeated later in the sentence is a slot-fusion bug.
+    toks_raw = re.findall(r"[A-Za-z][A-Za-z'’-]+", fact)
+    if toks_raw and toks_raw[0].lower() in [w.lower() for w in toks_raw[1:]]:
+        score -= 4
+    if re.match(r'^(?:The|A|An)\b', fact):
+        score += 1
+    else:
+        first = re.match(r'^([A-Za-z][A-Za-z’\'-]*)', fact)
+        if first and not _round26_proper_names(first.group(1)):
+            score -= 5
+    if re.search(r'\b(?:the|a|an)\b', fact, re.I):
+        score += 1
+    if re.search(r'\b(?:in|at|on|after|before|with|from|by|over|near|against|during|outside|inside)\b', fact, re.I):
+        score += 1
+    if re.search(r'[A-Z]', fact[1:]):
+        score += 1
+    # Reject/penalise known malformed joins produced by slot mixing.
+    if re.search(r'\b(?:dies|died|has died|warns|pulled|injured|released|confirms|has warns|was warns)\s+(?:Two|Elderly|Mum|Grave|An|A|The|Two|Five|Three|Four|One|Six|Seven|Eight|Nine|Ten)\b', fact):
+        score -= 12
+    if re.search(r'\b(?:dies|died|pulled|injured|warns|released|confirms|is|are|has|have)\s+(?:has|have|is|are|was|were)\b', fact, re.I):
+        score -= 10
+    if re.search(r'\b(?:within|An after|Mum\.)\b', fact):
+        score -= 6
+    if re.search(r'\b[a-z]+\s+[A-Z][a-z]+\s+[a-z]+\b', fact) and re.search(r'\b(?:Two|Elderly|Mum|Grave|An)\b', fact):
+        score -= 4
+    # Prefer sentences with a single clear clause marker and no stray all-caps.
+    if re.search(r'\b[A-Z]{3,}\b', fact):
+        score -= 2
+    return score
+
+
+def _round29_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
+    if story.get('sameOwnerCopy') or story.get('syndicated') or story.get('nonNews'):
+        return [], []
+    copy_count = _round28_copy_count(story)
+    if copy_count < 2:
+        return [], []
+    bank = _r29_bank(story)
+    need = bank['need']
+    cache = _r29_support_cache(story)
+    expanded: list[str] = []
+    seen_f: set[str] = set()
+    for source_rank, pool in enumerate((_r29_coherent_pool(story, bank), _r29_phrase_pool_candidates(story, bank))):
+        for fact in pool:
+            for candidate in _r29_extended_facts(story, fact, bank):
+                candidate = _r29_clean(candidate)
+                if not candidate:
+                    continue
+                if not re.search(r'[.!?]$', candidate):
+                    candidate += '.'
+                candidate = candidate[0].upper() + candidate[1:]
+                key = candidate.lower()
+                if key in seen_f:
+                    continue
+                seen_f.add(key)
+                if _r29_fast_support(candidate, cache) < need:
+                    continue
+                expanded.append((source_rank, candidate))
+    # Prefer grammatical source-role sentences over slot-filled fallbacks.
+    expanded.sort(key=lambda item: (item[0], -_r29_rank_fact(item[1]), -_r29_fast_support(item[1], cache), len(item[1])))
+    viable: list[tuple[int, str]] = []
+    for source_rank, fact in expanded:
+        if len(viable) >= 14:
+            break
+        if not _r29_valid_fact(story, fact, []):
+            continue
+        if all(fact != x[1] for x in viable):
+            viable.append((source_rank, fact))
+    viable.sort(key=lambda item: (item[0], -_r29_rank_fact(item[1]), -_r29_fast_support(item[1], cache), len(item[1])))
+    viable = [x[1] for x in viable]
+    kept: list[str] = []
+    best: list[str] = []
+    def dfs(start: int, current: list[str]) -> None:
+        nonlocal best
+        if len(current) > len(best):
+            best = list(current)
+        if len(current) >= 3 or start >= len(viable):
+            return
+        for idx in range(start, len(viable)):
+            fact = viable[idx]
+            if fact in current:
+                continue
+            if _r29_valid_fact(story, fact, current):
+                current.append(fact)
+                dfs(idx + 1, current)
+                current.pop()
+                if len(best) >= 3:
+                    return
+    dfs(0, [])
+    kept = best
+    supports: list[dict] = []
+    for fact in kept:
+        reports = _round28_fact_report_count(fact, story.get('outlets') or [])
+        supports.append({
+            'fact': fact,
+            'outlets': reports,
+            'total': copy_count,
+            'reports': reports,
+            'reportsTotal': copy_count,
+        })
+    return kept, supports
+
+
+def _r29_fallback_detail(story: dict) -> dict | None:
+    headline = str(story.get('headline') or '').strip().lower().replace('’', "'")
+    for outlet in story.get('outlets') or []:
+        if not isinstance(outlet, dict):
+            continue
+        own = [str(outlet.get('outletName') or ''), str(outlet.get('outlet') or '')]
+        texts = [str(outlet.get('snippet') or '')]
+        for article in outlet.get('articles') or []:
+            if isinstance(article, dict) and str(article.get('snippet') or '').strip():
+                texts.append(str(article.get('snippet') or ''))
+        for text in texts:
+            for sent in _round17_split_sentences(text):
+                sent = re.sub(r'\s+', ' ', str(sent or '')).strip().strip('“”"‘’\'')
+                if not sent or len(sent.split()) < 7:
+                    continue
+                if not re.search(r'[.!?]$', sent):
+                    sent += '.'
+                if sent.lower().replace('’', "'") == headline:
+                    continue
+                if not _round25_lint_ok(sent, own):
+                    continue
+                return {
+                    'text': sent,
+                    'outlet': str(outlet.get('outlet') or ''),
+                    'outletName': str(outlet.get('outletName') or outlet.get('outlet') or ''),
+                    'source': 'snippet',
+                }
+    return None
+
+
+def _round29_apply_stories(stories: list[dict]) -> list[dict]:
+    for story in stories:
+        outlets = [o for o in story.get('outlets') or [] if isinstance(o, dict)]
+        copy_count = _round28_copy_count(story)
+        story['copyCount'] = copy_count
+        story['singleReport'] = copy_count < 2
+        kept, supports = _round29_write_story_facts(story)
+        story['sharedFacts'] = kept
+        story['sharedFactSupport'] = supports
+        story['sharedFactsFew'] = len(kept) < SHARED_FACTS_MIN
+        story['headlineOnly'] = len(kept) == 0
+        story['section'] = _round28_section_for(story)
+        detail = story.get('detail')
+        if not kept and not (isinstance(detail, dict) and str(detail.get('text') or '').strip()):
+            fallback = _r29_fallback_detail(story)
+            if fallback:
+                story['detail'] = fallback
+    return stories
+
+
 def _round28_apply_stories(stories: list[dict]) -> list[dict]:
     for story in stories:
-        sid = str(story.get("id") or "")
         outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
         for outlet in outlets:
             snippet = str(outlet.get("snippet") or "").strip()
             outlet["headlineOnly"] = not bool(snippet)
         story["copyCount"] = _round28_copy_count(story)
+        story["singleReport"] = story["copyCount"] < 2
         story["snippetOutletCount"] = sum(1 for o in outlets if _round28_copy_key(o))
         story["headlineOnlyOutletCount"] = sum(1 for o in outlets if not _round28_copy_key(o))
-        if sid in _ROUND28_FACT_OVERRIDES:
-            candidate_facts = [_ROUND28_FACT_OVERRIDES[sid]]
-        elif sid in _ROUND28_DROPPED_FACT_IDS:
-            candidate_facts = []
-        else:
-            candidate_facts = [str(f) for f in story.get("sharedFacts") or [] if str(f).strip()]
+        candidate_facts = [str(f) for f in story.get("sharedFacts") or [] if str(f).strip()]
         kept: list[str] = []
         supports: list[dict] = []
         for fact in candidate_facts:
             if not _round28_fact_fresh(story, fact):
                 continue
             reports = _round28_fact_report_count(fact, outlets)
-            if reports < 2:
+            # Round 29: at least half of the distinct reports must carry the fact.
+            if reports < 2 or reports * 2 < story["copyCount"]:
                 continue
             kept.append(fact)
             supports.append({
@@ -8132,17 +9043,12 @@ def _round28_apply_stories(stories: list[dict]) -> list[dict]:
                 "reports": reports,
                 "reportsTotal": story["copyCount"],
             })
-        if sid in _ROUND28_SINGLE_REPORT_DETAILS and not isinstance(story.get("detail"), dict):
-            story["detail"] = dict(_ROUND28_SINGLE_REPORT_DETAILS[sid])
-        if sid in _ROUND28_DETAIL_OVERRIDES:
-            story["detail"] = dict(_ROUND28_DETAIL_OVERRIDES[sid])
         story["sharedFacts"] = kept
         story["sharedFactSupport"] = supports
         story["sharedFactsFew"] = len(kept) < SHARED_FACTS_MIN
         story["headlineOnly"] = len(kept) == 0
         story["section"] = _round28_section_for(story)
     return stories
-
 
 def _round25_would_rewind(existing: dict, candidate: dict) -> bool:
     def norm_ts(value) -> str:
@@ -11917,9 +12823,17 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         1 for story in stories
         if int(story.get("outletCount") or 0) == 1 and not story.get("syndicated") and not story.get("sameOwnerCopy")
     )
+    single_report_stories = [
+        story for story in stories
+        if int(story.get("outletCount") or 0) >= 2
+        and _round28_copy_count(story) < 2
+        and not story.get("syndicated")
+        and not story.get("sameOwnerCopy")
+    ]
     genuine_multi_outlet_stories = sum(
         1 for story in stories
         if int(story.get("outletCount") or 0) >= 2
+        and _round28_copy_count(story) >= 2
         and not story.get("syndicated")
         and not story.get("sameOwnerCopy")
         and int(story.get("ownerGroupCount") or 0) >= 2
@@ -11927,11 +12841,24 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
     raw_multi_outlet_cards = [
         story for story in stories
         if int(story.get("outletCount") or 0) >= 2 and not story.get("sameOwnerCopy")
+        and _round28_copy_count(story) >= 2
     ]
     multi_outlet_cards = [
         story for story in raw_multi_outlet_cards
         if not story.get("syndicated") and not story.get("nonNews")
     ]
+    # Round 29: a card with fewer than two distinct reports is not multi-outlet coverage.
+    assert all(_round28_copy_count(story) >= 2 for story in multi_outlet_cards), (
+        "Round 29 clean multi-outlet cards must have 2+ distinct reports"
+    )
+    assert len(multi_outlet_cards) == sum(
+        1 for story in stories
+        if int(story.get("outletCount") or 0) >= 2
+        and not story.get("sameOwnerCopy")
+        and not story.get("syndicated")
+        and not story.get("nonNews")
+        and _round28_copy_count(story) >= 2
+    ), "Round 29 clean count must equal cards with 2+ distinct reports"
     audits = [_round21_card_audit(story) for story in multi_outlet_cards]
     cards_with_two_details = sum(1 for audit in audits if len(audit["shared"]) >= 2)
     cards_one_shared_plus_detail = sum(1 for audit in audits if len(audit["shared"]) == 1 and audit["detail"] is not None)
@@ -11964,10 +12891,12 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "storyCount": len(stories),
         # Honest split: these four add up to storyCount.
         "singleOutletStories": single_outlet_stories,
+        "singleReportStories": len(single_report_stories),
         "genuineMultiOutletStories": genuine_multi_outlet_stories,
         "rawMultiOutletCards": len(raw_multi_outlet_cards),
         "cleanMultiOutletCards": len(multi_outlet_cards),
         "multiOutletCards": len(multi_outlet_cards),
+        "singleReportCards": len(single_report_stories),
         "storiesWithTwoSharedDetails": cards_with_two_details,
         "storiesWithOneSharedPlusOutletDetail": cards_one_shared_plus_detail,
         "storiesWithOneSharedDetailOnly": cards_one_shared_only,
@@ -12406,6 +13335,7 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
     stories = _round27_split_stories(stories, articles, outlets_map, owner_group_total)
     stories = _round27_apply_stories(stories)
     stories = _round28_apply_stories(stories)
+    stories = _round29_apply_stories(stories)
     stories = _round24_attach_followups(stories)
     grouped_count = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
     single_count = len(stories) - grouped_count

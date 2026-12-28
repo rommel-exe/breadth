@@ -98,3 +98,15 @@ jobs:
 
       - name: Round 28 section majority and written tie order
         run: python tests/round28_section_majority.py
+
+      - name: Round 29 no story-id fact tables
+        run: python tests/round29_no_id_tables.py
+
+      - name: Round 29 hold-out fact writer
+        run: python tests/round29_holdout_facts.py
+
+      - name: Round 29 report coverage and half support
+        run: python tests/round29_report_coverage.py
+
+      - name: Round 29 empty cards filled
+        run: python tests/round29_empty_cards.py
