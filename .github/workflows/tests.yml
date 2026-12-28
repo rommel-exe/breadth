@@ -1,6 +1,6 @@
 name: Tests
 
-# Offline checks only: no feeds, no Google or Bing, no network.
+# Checks run against committed data; the Round 39 gate reads the deployed site.
 on:
   push:
     paths:
@@ -91,5 +91,5 @@ jobs:
         run: python tests/round36_verbatim_lines.py
       - name: Round 37 shared lines verbatim in two owner groups
         run: python tests/round37_shared_lines.py
-      - name: Round 38 agreement elements and two-outlet lines
-        run: python tests/round38_agreement_elements.py
+      - name: Round 39 agreement elements and two-outlet lines deployed check
+        run: python tests/round39_agreement_elements.py --deployed-url https://rommel-exe.github.io/breadth/
