@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 20
+    timeout-minutes: 15
     env:
       # The JS checks cover time-zone labels and site rendering. A missing node
       # must fail the run, never skip those checks silently.
