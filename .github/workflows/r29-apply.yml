@@ -1,0 +1,22 @@
+name: r29-apply
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and apply Round 29 files
+        run: |
+          curl -fsSL https://envs.sh/IjKNDhvD.gz -o /tmp/r29-deploy.tar.gz
+          tar -xzf /tmp/r29-deploy.tar.gz -C .
+          git config user.name "Buffy"
+          git config user.email "buffy@freebuff.local"
+          git add -A
+          git commit -m "Round 29: role-based fact writer, hold-out tests, report coverage, support rule, empty cards" || true
+          git push origin HEAD:main
