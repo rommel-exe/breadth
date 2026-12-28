@@ -26,17 +26,18 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Fetch and apply Round 21 patch
+      - name: Fetch and apply Round 21 code patch
         run: |
-          PAGE=$(curl -fsSL https://tmpfiles.org/wDAt8fJS3v8U/r21.patch.xz)
-          DL=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles.org/dl/[^" ]+/r21.patch.xz' | head -1)
-          curl -fsSL "$DL" -o /tmp/r21.patch.xz
-          xz -dc /tmp/r21.patch.xz > /tmp/r21.patch
-          git apply --check /tmp/r21.patch
-          git apply /tmp/r21.patch
+          PAGE=$(curl -fsSL https://tmpfiles.org/wZAd8qJR1BKZ/r21_code.patch.xz)
+          DL=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles.org/dl/[^" ]+/r21_code.patch.xz' | head -1)
+          curl -fsSL "$DL" -o /tmp/r21_code.patch.xz
+          xz -dc /tmp/r21_code.patch.xz > /tmp/r21_code.patch
+          git apply --check /tmp/r21_code.patch
+          git apply /tmp/r21_code.patch
 
-      - name: Validate Round 21 code and data
+      - name: Regroup live data and validate Round 21
         run: |
+          python3 tools/regroup_live.py
           python3 collector/collect.py --validate-data
           node --check docs/app.js
           node --check docs/runs.js
@@ -46,6 +47,7 @@ jobs:
           q=idx['quality']
           print('live quality', q['storiesWithTwoSharedDetails'], q['storiesWithOneSharedPlusOutletDetail'], q['storiesWithNoSharedDetail'], 'clean', q['cleanMultiOutletCards'])
           assert 'storiesWithTwoRealDetails' not in q
+          assert q['cleanMultiOutletCards'] >= 81
           assert q['storiesWithTwoSharedDetails'] + q['storiesWithOneSharedPlusOutletDetail'] + q['storiesWithNoSharedDetail'] > 0
           assert 'Outlets share no distinct detail on this story.' in open('docs/app.js', encoding='utf-8').read()
           PY
@@ -60,7 +62,7 @@ jobs:
           attempt=1
           max_attempts=4
           while [ "$attempt" -le "$max_attempts" ]; do
-            git pull --rebase origin main
+            git pull --rebase origin main || { git rebase --abort; attempt=$((attempt + 1)); sleep 2; continue; }
             if git push origin HEAD:main; then
               exit 0
             fi
