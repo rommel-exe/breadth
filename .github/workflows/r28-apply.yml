@@ -1,0 +1,26 @@
+name: r28-apply
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download Round 28 bundle
+        run: curl -fsSL --retry 3 -o /tmp/r28.tar.gz "https://tmpfiles.org/dl/1798463969.be598109b6f35929/wTAI8ZORkWgd/r28.tar.gz"
+      - name: Apply and push
+        run: |
+          git config user.name "Freebuff"
+          git config user.email "freebuff@users.noreply.github.com"
+          tar -xzf /tmp/r28.tar.gz -C .
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Round 28: fresh shared facts, separate-report support, majority sections, headline-only badges"
+          git push origin HEAD:main
