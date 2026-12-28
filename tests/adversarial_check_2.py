@@ -3579,9 +3579,9 @@ def main() -> int:
     ]
     check(
         "every workflow action is pinned to a major version",
-        len(r6_uses) == 6
+        len(r6_uses) == 7
         and all(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@v\d+", uses) for uses in r6_uses)
-        and set(r6_uses) == {"actions/checkout@v4", "actions/setup-python@v5"},
+        and set(r6_uses) == {"actions/checkout@v4", "actions/setup-python@v5", "actions/setup-node@v4"},
         str(r6_uses),
     )
     r6_run_blocks: list[tuple] = []
