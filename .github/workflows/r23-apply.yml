@@ -51,19 +51,12 @@ jobs:
           python3 tests/round22_source_truth_check.py
       - name: Commit Round 23 and remove temp workflow
         run: |
-          git add -A docs collector/collect.py tests
           git rm .github/workflows/r23-apply.yml
+          git add -A
+          git status --short | head -30
           git config user.name "breadth-bot"
           git config user.email "breadth-bot@users.noreply.github.com"
           git commit -m "Round 23: split wrong merges, fix headline/text/support gates and fill cards"
-          attempt=1
-          max_attempts=4
-          while [ "$attempt" -le "$max_attempts" ]; do
-            git pull --rebase origin main || { git rebase --abort || true; sleep 2; attempt=$((attempt + 1)); continue; }
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            attempt=$((attempt + 1))
-            sleep 2
-          done
-          exit 1
+          git fetch origin main
+          git rebase --autostash FETCH_HEAD || { git rebase --abort || true; exit 1; }
+          git push origin HEAD:main
