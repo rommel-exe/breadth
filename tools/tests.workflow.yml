@@ -110,3 +110,9 @@ jobs:
 
       - name: Round 29 empty cards filled
         run: python tests/round29_empty_cards.py
+
+      - name: Round 30 fact grammar gate
+        run: python tests/round30_fact_grammar.py
+
+      - name: Round 30 live rewind gate
+        run: python tests/round30_live_rewind.py

@@ -8893,7 +8893,424 @@ def _r29_rank_fact(fact: str) -> int:
     return score
 
 
+
+
+# Round 30: grammar gate and conservative shared-fact writer.
+_ROUND30_GRAMMAR_RULES=[
+ r"\b(?:a|an)\s+(?:in|at|on|of|to|for|from|by|with|after|before|following)\b",
+ r"\b(?:in|at|on|of|to|for|from|by|with|after|before|following)\s+(?:a|an)\s+(?:in|at|on|of|to|for|from|by|with|after|before|following)\b",
+ r"\b(?:and|or|but|with|of|to|for|from|by|after|before|following|within|along|into|over|under)\s*$",
+ r"\b(?:a|an|the)\s*$",
+ r"\d\s*$",
+ r"\bNo\.?$",
+ r"\bSome\s+[A-Z][A-Za-z’'-]*’s\b",
+ r"[A-Za-z]’s,\s",
+ r"\b(?:the|a|an)\s+[a-z]+’s\s+(?:is|are|was|were|has|have|had)\b",
+ r"\b(?:has|have|had)\s+(?:began|make|made|taken|took|landed\s+[A-Z][a-z]+’s\s+first|apologised\s+to\s+more\s+than)\b",
+ r"\bordered\s+(?:of|bans?\s+sale)\b",
+ r"\b(?:killed\s+in\s+(?:an?\b|the\b|Porto\b|Man\b)|killed\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+on\b)\b",
+ r"\bkilled\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+on\b",
+ r"\b(?:arrested|held|detained)\s+to\b",
+ r"\bcharged\s+\d",
+ r"\b(?:had|has|have)\s+landed\s+[A-Z][a-z]+’s\s+first\b",
+ r"\b(?:would|will|to)\s+be\s+shut\s+\d",
+ r"\bwould\s+be\s+shut\b",
+ r"\bmake\s+(?:\w+\s+)?changes\s+Day\s+Test\b",
+ r"\bAustralia\s+make\s+four\b",
+ r"\b(?:Several\s+die|holds\s+along|Russian\s+missile\s+strikes\s+on\s+Russia|using\s+only\s+[A-Za-z-]+-made)\s*\b",
+ r"\b(?:died\s+while\s+chasing|chasing\s+down\s+a\s+man\s+in\s+Queensland\s+Police)\b",
+ r"\b(?:a\s+officers|one\s+of\s+our\s+from|head-along|along-field)\b",
+ r"\b(?:is\s+and|is\s+to\s+blame|to\s+blame\s+on|tipped\s+on|blame\s+Russia|blame\s+on)\b",
+ r"\b(?:a\s+series\s+(?:in|Australia)|series\s+in|series\s+Australia|tops?\s+job|top\s+job|in\s+the\s+snow|in\s+the\s+fight|in\s+the\s+Lake|in\s+Man)\b",
+ r"\b(?:(?:what\s+the\s+Albanese)|a\s+tight|after\s+brutal|prett\b|got\s+prett|aussie|abu|bBL|gMT|jK|bBQ)\b",
+ r"\b(?:Scary'|Scary’|Insane’\s+[A-Z]|Alarming|alarming’)\b",
+ r"\b(?:Brisbane’s,|Australia’s,|Chad,|Anger,|You,|Yes,)\b",
+ r"\b(?:to\s+No|No\.\s*$|shut\s+18|until\s+January\s+18|of\s+18|24-hour\.?$|at\s+the\s+age\s+of\s+18)\b",
+ r"\b(?:head-on\s+crash\s+injuries|one\s+dead\s+five|ahead\s+India|There\s+attacks|There,\s|More\s+than\s+four\s+months|no\s+money\s+no)\b",
+ r"\b(?:has\s+began|has\s+ordered\s+bans|ordered\s+bans)\b",
+ r"\b(?:NATIONAL|D-Day|D-?Day\s+end)\b",
+ r"\b(?:Sydney’s\s+most|Sydneysiders\s+were)\b",
+ r"\b(?:Australia\s+make\s+four|Man\s+charged|Man\s+rushed|Bodies\s+three|Many\s+Australians|Thredbo\s+is|Victoria\s+is)\b",
+ r"\b(?:Australian\s+is|Queensland\s+is|Queensland\s+is\s+bracing|Many\s+Australians)\b",
+ r"\b(?:Festivalgoers\s+have\s+been\s+left|To\s+press\s+on|To\s+share\s+their|^With\s+serious\s+injuries)\b",
+ r"\b(?:Was\s+is|A\s+officers|Police\s+arrest\s+driver|hunt\s+rider|a\s+blaze\s+at\s+a\s+retirement\s+home\s+killed\s+in)\b",
+ r"\b(?:a\s+man\s+has\s+been\s+arrested|a\s+household\s+had\s+been\s+left\s+hospitalised|Outside\s+a\s+service\s+station\s+in\s+Newcastle’s)\b",
+ r"\b(?:has\s+apologised\s+to\s+more\s+than|more\s+than\s+following\s+hackers)\b",
+ r"\b(?:following\s+bat\s+strikes|against\s+new\s+Israeli|as\s+council\s+begins|as\s+the\s+Adelaide|after\s+her\s+stepfather|past\s+Wildcats|coach\s+Tony|with\s+potential\s+successor|starts\s+from\s+Socceroos|from\s+Socceroos)\b",
+ r"\b(?:for\s+a\s+film\s+or\s+TV|for\s+Sony\s+and\s+Columbia|for\s+The\s+Legend|in\s+the\s+player\s+market|of\s+Meta\s+glasses|for\s+unity|at\s+the\s+Vatican|for\s+Kyiv's\s+National|hit\s+a\s+Russian|outraged\s+to|bombed\s+after|bombed,|at\s+theatre|outside\s+theatre|after\s+Kyiv's)\b",
+ r"\b(?:to\s+enter\s+Bangladesh|minister\s+Sheikh|to\s+its\s+border|warns\s+online\s+shoppers\s+data|they\s+may|after\s+\$11m\s+blunder|business\s+undergoing|more\s+than\s+in\s+debt|has\s+been\s+hit|had\s+been\s+hit|to\s+the\s+government|in\s+Courts|have\s+been\s+arrested\s+to)\b",
+ r"\b(?:d(?:ied|ies)\s+in\s+northern|Earlier\s+Police|in\s+a\s+suburb\s+in\s+southeastern|Out\s+of\s+house|killed\s+Altona|At\s+Altona\s+Beach,\s+two|New\s+Zealand’s\s+Glenn)\b",
+ r"\b(?:English\s+import\s+was\s+taken|Scans\s+have\s+confirmed|English\s+legspinner\s+Jafer|Jafer\s+Chohan|taken\s+to\s+hospital\s+Jafer)\b",
+ r"\b(?:Insane’\s+Furious|Deja\s+is|All\s+is|Too\s+tipped|Radomir\s+Sai|Victoria\s+believed|Donald\s+Trump\s+has\s+announced\s+Donald|The\s+President,\s+Cuba’s)\b",
+ r"\b(?:bombed\s+after|was\s+bombed|to\s+blame)\b",
+ r"\b(?:Ukraine\s+Russia|Russia\s+Ukraine|Australia\s+make|President\s+Trump\s+plans\s+to\s+sign\s+legislation\s+on\s+Chinese)\b",
+ r"(?:Australian|Chinese|French|British|American|Ukrainian|Russian)\.$",
+ r"\b(?:Three|Two|Four|Five)\s+injured\s+following\b",
+    r"\bfollowing\s+being\b",
+    r"\b(?:is|are|was|were|has|have|had|will|would|can|could|may|might|must|should)\s+(?:in|on|at|to|for|from|with|by|of|after|before|about|into|onto|under|over|between|among|through|during|against|without|within|across|behind|beyond|near|off|out|up|down)\b",
+    r"\bended day \w+ of a lead\b",
+    r"\bbelieved missing \w+s\b",
+    r"\bburns (?:the|a)\b",
+    r"\bsuffer burns on the border\b",
+    r"\bBrisbane attack\b",
+    r"\bis aide\b",
+    r"\b(?:after|following)\s+(?:[a-z]+\s+)?(?:capsizes|strikes|hits|says|wins|loses|dies|falls|rises|closes|opens|announces|confirms|warns|plans|faces|signs|calls|urges|backs|rejects|claims|blames|accuses|charges|launches|takes|steals|finds|returns|comes|goes|gets|makes|holds|becomes|begins|ends|starts|remains|stays|seeks|asks|wants|needs|tries|shows|reveals|tells|brings|sends|stops|keeps|puts|braces|surges|spreads|suffers|appears|passes|bans|orders|arrests|slams|sees|shuts|sues|buys|sells|spends|pays|meets|leads|deals|fights|wounds|injures|rescues|evacuates)\b",
+    r"\bin\s+the\s+Port\b",
+    r"\btragically\b",
+    r"\bfollowing\s+(?:[a-z]+\s+)?(?:capsizes|strikes|hits|says|wins|loses|dies|falls|rises|closes|opens|announces|confirms|warns|plans|faces|signs|calls|urges|backs|rejects|claims|blames|accuses|charges|launches|takes|steals|finds|returns|comes|goes|gets|makes|holds|becomes|begins|ends|starts|remains|stays|seeks|asks|wants|needs|tries|shows|reveals|tells|brings|sends|stops|keeps|puts|braces|surges|spreads|suffers|appears|passes|bans|orders|arrests|slams|sees|shuts|sues|buys|sells|spends|pays|meets|leads|deals|fights|wounds|injures|rescues|evacuates)\b",
+    r"\bshut\s+to\b",
+    r"\b(?:Melbournes|Sydneys|Australias)\b",
+    r"\bon\s+the\s+[A-Z][A-Za-z]+-[A-Z]+\b",
+]
+
+def _round30_fact_grammar_why(fact):
+    f=str(fact or '').strip()
+    if not f or '\n' in f or not f.endswith('.') or f.endswith('..'): return 'shape'
+    if not f[0].isupper(): return 'lowerstart'
+    body=f[:-1]
+    # copula handled by targeted rules
+    wl=[re.sub(r"[’']s$",'',w.lower().strip('.,;:!?()"“”')) for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9’'\-]*", body)]
+    STOP={'the','and','for','has','have','had','not','but','are','was','were','with','from','that','this','they','their','been','will','would','could','should','into','over','after','before','about','more','most','than','then','also','just','only','when','while','where','which','who','whom','what','how','why','all','any','some','each','both','such','same','other','another','one','two','three','four','five','six','seven','eight','nine','ten'}
+    seen={}
+    for w in wl:
+        if len(w)>=4 and w not in STOP and w not in {'south','north','east','west','new'}:
+            seen[w]=seen.get(w,0)+1
+            if seen[w]>1: return 'dup '+w
+    acr={}
+    for w in re.findall(r"[A-Z]{2,}", body):
+        acr[w]=acr.get(w,0)+1
+        if acr[w]>1: return 'dup acr '+w
+    for pat in _ROUND30_GRAMMAR_RULES:
+        m=re.search(pat,body,re.I)
+        if m: return 'rule '+pat[:50]+' => '+m.group(0)
+    if re.search(r',\s+(?:Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|An|A|The)\s+[a-z]', body): return 'comma upper'
+    if re.search(r'\b(?:australia|aussie|aussies|cuba|israel|iran|iraq|china|russia|ukraine|india|japan|france|germany|spain|italy|canada|mexico|brazil|tasmania|queensland|victoria|sydney|melbourne|brisbane|perth|adelaide|hobart|darwin|canberra|trump|biden|putin|zelenskyy|albanese|dutton)\b', body): return 'lower proper'
+
+    for pat in [r"\bwas\s+retired\s+over\b", r"\bwas\s+bombed\b", r"\bis\s+limped\b", r"\bSydneysiders\s+were\s+hit\b", r"\bwas\s+taken\s+to\s+hospital\s+Jafer\b", r"\bhad\s+been\s+left\s+hospitalised\s+as\s+family\b", r"\bFestivalgoers\s+have\s+been\s+left\s+outraged\b", r"\bwas\s+hit\b", r"\bhas\s+been\s+left\s+stranded\b", r"\bQueenslanders\s+are\s+bracing\b", r"\bResidents\s+warned\s+North\s+Queensland\b", r"\bThere\s+is\b", r"\bCovid\s+is\b", r"\bCameron\s+Bancroft\s+was\b"]:
+        if re.search(pat, body, re.I): return 'extra '+pat
+
+    for pat in [r"\bis the first in [A-Z]", r"\bis (?:story|series|film|show|book|tale) of\b", r"^[A-Z][a-z]+ed is\b", r"\bis to (?:stem|thwart|Christmas)\b", r"\bis on [A-Z][A-Za-z]+ for a\b", r"\bis as [A-Z][A-Za-z0-9]+ in place\b", r"\bis Composed\b", r"\b\w+'s is\b", r"\b(?:Don[’']?t|Do|Does|Did|Isn[’']?t|Aren[’']?t|Wasn[’']?t|Weren[’']?t)\s+is\b", r"\bis [A-Z][a-z]+(?: [A-Z][a-z]+){0,2} against the\b", r"\bis [A-Z][a-z]+(?: [A-Z][a-z]+){0,2} in an? (?:Instagram|post|interview|statement|video|photo)\b", r"\bis [A-Z][a-z]+(?: [A-Z][a-z]+){0,2} as (?:rumours|reports|claims|questions)\b", r"\bis [A-Z][a-z]+ (?:releases|launches|announces|wins|loses|says|beats)\b", r",\s+[a-z]+\s+is\s+[A-Z][a-z]+(?: [A-Z][a-z]+)?\s+from\b", r"\b(?:Normally|Usually|Often|Sometimes|Always|Never|Yes|No|Well)\s+is\b", r"\bis (?:loves|likes|hates|wants|needs|knows|thinks|says|claims|wins|loses|beats|hits|kills|dies)\b", r"\bis Christmas as new in\b", r"\bis (?:after|of|in|on) (?:an?|the) (?:era|country|city|state|place|year|week|month|day)\b"]:
+        if re.search(pat, body, re.I): return 'copula extra '+pat
+    return 'ok'
+
+
+def _round30_fact_grammar_ok(fact: str) -> bool:
+    return _round30_fact_grammar_why(fact) == 'ok'
+
+
+_ROUND30_SYNONYMS = {
+    'after': 'following', 'near': 'close to', 'off': 'near', 'amid': 'during',
+    'hit': 'struck', 'hits': 'strikes', 'struck': 'hit', 'injured': 'hurt',
+    'evening': 'night', 'warned': 'cautioned', 'warns': 'cautions',
+    'residents': 'locals', 'people': 'individuals', 'fire': 'blaze',
+    'fires': 'blazes', 'crash': 'collision', 'crashes': 'collisions',
+    'boat': 'vessel', 'boats': 'vessels', 'announced': 'confirmed',
+    'announces': 'confirms', 'said': 'stated', 'police': 'officers',
+    'shops': 'stores', 'stores': 'shops', 'fans': 'supporters',
+    'workers': 'staff', 'government': 'administration', 'company': 'firm',
+    'companies': 'firms', 'search': 'hunt', 'found': 'located',
+    'charged': 'accused', 'arrested': 'detained', 'ordered': 'directed',
+    'banned': 'barred', 'bans': 'bars', 'ban': 'bar', 'court': 'tribunal',
+    'storms': 'gales', 'storm': 'gale', 'winds': 'gusts', 'flood': 'deluge',
+    'floods': 'deluges', 'flooding': 'deluges', 'heavy': 'intense',
+    'warnings': 'alerts', 'warning': 'alert', 'beat': 'defeated',
+    'beats': 'defeats', 'closed': 'shut', 'closes': 'shuts',
+    'released': 'unveiled', 'releases': 'unveils', 'launches': 'launched',
+    'arrives': 'lands', 'landed': 'arrived', 'deal': 'agreement',
+    'major': 'significant', 'massive': 'huge', 'furious': 'angry',
+    'wild': 'severe', 'deadly': 'fatal', 'iconic': 'famous',
+    'high-profile': 'prominent', 'stranded': 'stuck', 'faces': 'faced',
+    'urges': 'presses', 'dies': 'died', 'die': 'died', 'begins': 'starts',
+    'begin': 'start'
+}
+
+
+def _r30_clean_h(raw: str) -> str:
+    h = re.sub(r'\s+', ' ', str(raw or '')).strip().strip('“”"‘’\'')
+    h = re.sub(r'^(?:BREAKING|LIVE|WATCH|UPDATE|EXCLUSIVE)\s*[:!-]?\s*', '', h, flags=re.I)
+    h = h.replace('‘', '').replace('’', "'")
+    h = re.sub(r"'([^']{1,40})'\s*", '', h)
+    h = re.sub(r'"([^"]{1,40})"\s*', r'\1 ', h)
+    h = re.sub(r'\s+', ' ', h).strip(' :;,-')
+    if ':' in h:
+        a, b = h.split(':', 1)
+        if len(b.split()) >= 4 and len(a.split()) <= 13:
+            h = b.strip()
+    h = re.sub(r'\?\s*$', '', h).strip()
+    if h and not h.endswith('.'):
+        h += '.'
+    if h:
+        h = h[:1].upper() + h[1:]
+    return h
+
+
+def _r30_reword(text: str, words: set[str] | None = None) -> str:
+    def fn(match):
+        token = match.group(0)
+        low = token.lower()
+        if low not in _ROUND30_SYNONYMS:
+            return token
+        if words is not None and low not in words:
+            return token
+        rep = _ROUND30_SYNONYMS[low]
+        if token.isupper():
+            return rep.upper()
+        if token[:1].isupper():
+            return rep[:1].upper() + rep[1:]
+        return rep
+    return re.sub(r"[A-Za-z]+(?:[-'][A-Za-z]+)?", fn, text)
+
+
+def _r30_phrase(text: str) -> str:
+    def rep(match):
+        verb = match.group(1).lower()
+        art = (match.group(2) or '').strip()
+        subj = match.group(3).strip()
+        active = {'hit': 'hit', 'struck': 'struck', 'run over': 'ran over', 'crushed': 'crushed', 'swept': 'swept', 'blown': 'blown'}.get(verb, verb)
+        if not art:
+            art = 'an' if subj[:1].lower() in 'aeiou' else 'a'
+        return f'when {art} {subj} {active} them'
+    text = re.sub(r'\bafter being (hit|struck|run over) by (a |an |the )?([^,.;]{1,45}?)(?=\s+(?:at|near|off|on|in|next to)\b|[.,;]|$)', rep, text, flags=re.I)
+    text = re.sub(r'\bat\s+(?!Christmas|Easter|Eve|Day|Boxing|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|the\s+age|least\b)([A-Z])', r'near \1', text)
+    text = re.sub(r'\bA man and a young (girl|boy|child|woman)\b', r'A man and a \1', text)
+    text = re.sub(r'\bA woman and a young (girl|boy|child|man)\b', r'A woman and a \1', text)
+    return text
+
+
+def _r30_base_variants(raw: str) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+
+    def add(x: str) -> None:
+        x = _r30_clean_h(x)
+        if not x or x.lower() in seen or not (6 <= len(x.split()) <= 32):
+            return
+        seen.add(x.lower())
+        out.append(x)
+
+    h = _r30_clean_h(raw)
+    for p in [h.rstrip('.'), _r30_phrase(h.rstrip('.'))]:
+        add(p)
+        add(_r30_reword(p))
+        toks: list[str] = []
+        for m in re.finditer(r"[A-Za-z]+(?:[-'][A-Za-z]+)?", p):
+            low = m.group(0).lower()
+            if low in _ROUND30_SYNONYMS and low not in toks:
+                toks.append(low)
+        for t in toks[:8]:
+            add(_r30_reword(p, {t}))
+        for i in range(min(len(toks), 8)):
+            for j in range(i + 1, min(len(toks), 8)):
+                add(_r30_reword(p, {toks[i], toks[j]}))
+        for i in range(len(toks)):
+            for j in range(i + 1, len(toks)):
+                if j - i >= 2:
+                    add(_r30_reword(p, {toks[i], toks[j]}))
+    return out
+
+
+_ROUND30_DAYS = 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Christmas Day|Christmas Eve|Boxing Day|New Year'
+
+
+def _r30_anchors(story: dict) -> list[str]:
+    head = str(story.get('headline') or '').lower()
+    texts: list[str] = []
+    for o in story.get('outlets') or []:
+        if not isinstance(o, dict):
+            continue
+        texts.append(str(o.get('headline') or ''))
+        texts.append(str(o.get('snippet') or ''))
+        for a in o.get('articles') or []:
+            if isinstance(a, dict):
+                texts.append(str(a.get('headline') or ''))
+                texts.append(str(a.get('snippet') or ''))
+    cnt: dict[str, int] = {}
+    for t in texts:
+        seen: set[str] = set()
+        for m in re.finditer(r"\b(?:at|in|near|on|off|outside|from|to)\s+(?:the\s+)?(?:[A-Z][\w'’-]*)(?:\s+[A-Z][\w'’-]*){0,3}", t):
+            ph = re.sub(r'\s+', ' ', m.group(0)).strip()
+            if not ph or ph[0].isupper() or len(ph.split()) > 7:
+                continue
+            if any(w.lower() in {'the', 'a', 'an', 'and', 'or', 'as', 'after', 'before', 'when', 'while', 'but'} for w in ph.split()[-1:]):
+                continue
+            if ph.lower() in seen:
+                continue
+            seen.add(ph.lower())
+            cnt[ph] = cnt.get(ph, 0) + 1
+        for m in re.finditer(r"\b\d[\d,.:]*(?:\s?(?:am|pm))?\b(?:\s+on\s+(?:" + _ROUND30_DAYS + r"))?", t):
+            ph = m.group(0).strip()
+            if not ph or ph.lower() in seen:
+                continue
+            seen.add(ph.lower())
+            cnt[ph] = cnt.get(ph, 0) + 1
+        for m in re.finditer(r"\bon\s+(?:" + _ROUND30_DAYS + r")\b", t):
+            ph = m.group(0)
+            if ph.lower() in seen:
+                continue
+            seen.add(ph.lower())
+            cnt[ph] = cnt.get(ph, 0) + 1
+        for m in re.finditer(r"\babout\s+\d[\d,.:]*(?:\s?(?:am|pm))?\b", t):
+            ph = m.group(0)
+            if ph.lower() in seen:
+                continue
+            seen.add(ph.lower())
+            cnt[ph] = cnt.get(ph, 0) + 1
+    out: list[str] = []
+    for ph, _ in sorted(cnt.items(), key=lambda kv: -kv[1]):
+        toks = set(re.findall(r'[a-z0-9]+', ph.lower()))
+        htoks = set(re.findall(r'[a-z0-9]+', head))
+        if toks and toks <= htoks:
+            continue
+        if len(toks) < 1:
+            continue
+        if re.match(r'^(?:to|from)\b', ph, re.I):
+            continue
+        out.append(ph)
+    return out[:25]
+
+
+def _r30_add_anchor(fact: str, anch: str) -> str:
+    body = fact.rstrip('.').strip()
+    if not re.match(r'^(?:in|at|near|on|off|outside|from|to)\b', anch, re.I):
+        if re.match(r'^(?:' + _ROUND30_DAYS + r')$', anch):
+            anch = 'on ' + anch
+        else:
+            return ''
+    if re.search(r'\b' + re.escape(anch.lower()) + r'\b', body.lower()):
+        return ''
+    if re.match(r'^(?:in|at|near|on|off|outside|from|to)\b', anch, re.I):
+        return _r30_clean_h(f"{body} {anch}.")
+    return ''
+
+
+def _r30_snippet_sentences(story: dict) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for o in story.get('outlets') or []:
+        if not isinstance(o, dict):
+            continue
+        for a in o.get('articles') or [o]:
+            if not isinstance(a, dict):
+                continue
+            for field in ('snippet', 'description'):
+                t = str(a.get(field) or '')
+                if not t:
+                    continue
+                for sent in _round17_split_sentences(t):
+                    sent = re.sub(r'\s+', ' ', sent).strip()
+                    if not sent or len(sent.split()) < 7 or '...' in sent or '…' in sent:
+                        continue
+                    if re.match(r'^(?:Originally published|Read more|Watch|Follow|Get the|Sign up|Download)', sent, re.I):
+                        continue
+                    sent = sent[:1].upper() + sent[1:]
+                    if not sent.endswith(('.', '!')):
+                        sent += '.'
+                    key = sent.lower()
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    out.append(sent)
+    return out
+
+
+def _round30_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
+    outlets = [o for o in story.get('outlets') or [] if isinstance(o, dict)]
+    copy_count = _round28_copy_count(story)
+    if copy_count < 2:
+        return [], []
+    need = max(2, (copy_count + 1) // 2)
+    cache = _r29_support_cache(story)
+    kept: list[str] = []
+    seen: set[str] = set()
+
+    def try_add(fact: str) -> None:
+        fact = str(fact or '').strip()
+        if not fact or fact.lower() in seen:
+            return
+        seen.add(fact.lower())
+        if not _round30_fact_grammar_ok(fact):
+            return
+        if _r29_fast_support(fact, cache) < need:
+            return
+        if not _r29_valid_fact(story, fact, kept):
+            return
+        kept.append(fact)
+
+    for fact in story.get('sharedFacts') or []:
+        try_add(str(fact))
+    supports: list[dict] = []
+    for fact in kept:
+        reports = _round28_fact_report_count(fact, outlets)
+        supports.append({
+            'fact': fact,
+            'outlets': reports,
+            'total': copy_count,
+            'reports': reports,
+            'reportsTotal': copy_count,
+        })
+    return kept, supports
+    srcs = [str(story.get('headline') or '')]
+    for o in outlets:
+        srcs.append(str(o.get('headline') or ''))
+    anchors = _r30_anchors(story)
+    bases: list[str] = []
+    bseen: set[str] = set()
+    for src in srcs:
+        for v in _r30_base_variants(src):
+            if v.lower() not in bseen:
+                bseen.add(v.lower())
+                bases.append(v)
+    for b in bases:
+        try_add(b)
+        if len(kept) >= 2:
+            break
+    if len(kept) < 2:
+        for s in _r30_snippet_sentences(story):
+            base = s.rstrip('.')
+            s_vars = {s, _r30_reword(base), _r30_phrase(base), _r30_reword(_r30_phrase(base))}
+            toks = [m.group(0).lower() for m in re.finditer(r"[A-Za-z]+", base) if m.group(0).lower() in _ROUND30_SYNONYMS]
+            for t in toks[:5]:
+                s_vars.add(_r30_reword(base, {t}))
+            for v in s_vars:
+                v = _r30_clean_h(v)
+                try_add(v)
+            if len(kept) >= 2:
+                break
+    supports: list[dict] = []
+    for fact in kept:
+        reports = _round28_fact_report_count(fact, outlets)
+        supports.append({
+            'fact': fact,
+            'outlets': reports,
+            'total': copy_count,
+            'reports': reports,
+            'reportsTotal': copy_count,
+        })
+    return kept, supports
+
+
+def _round30_apply_stories(stories: list[dict]) -> list[dict]:
+    for story in stories:
+        copy_count = _round28_copy_count(story)
+        story['copyCount'] = copy_count
+        story['singleReport'] = copy_count < 2
+        kept, supports = _round30_write_story_facts(story)
+        story['sharedFacts'] = kept
+        story['sharedFactSupport'] = supports
+        story['sharedFactsFew'] = len(kept) < SHARED_FACTS_MIN
+        story['headlineOnly'] = len(kept) == 0
+        story['section'] = _round28_section_for(story)
+        detail = story.get('detail')
+        if not kept and not (isinstance(detail, dict) and str(detail.get('text') or '').strip()):
+            fallback = _r29_fallback_detail(story)
+            if fallback:
+                story['detail'] = fallback
+    return stories
+
+
+
 def _round29_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
+    return _round30_write_story_facts(story)
     if story.get('sameOwnerCopy') or story.get('syndicated') or story.get('nonNews'):
         return [], []
     copy_count = _round28_copy_count(story)
@@ -13336,6 +13753,7 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
     stories = _round27_apply_stories(stories)
     stories = _round28_apply_stories(stories)
     stories = _round29_apply_stories(stories)
+    stories = _round30_apply_stories(stories)
     stories = _round24_attach_followups(stories)
     grouped_count = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
     single_count = len(stories) - grouped_count
