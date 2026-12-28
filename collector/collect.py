@@ -9501,7 +9501,7 @@ def _round37_line_ok(line: str, outlets: list[dict]) -> bool:
     words = line.split()
     if not (3 <= len(words) <= 14):
         return False
-    if _ROUND37_DANGLE.search(line) or _ROUND37_BAD_START.search(line):
+    if _round39_dangle(line) or _ROUND37_BAD_START.search(line):
         return False
     low = line.lower()
     if any(re.search(pat, low, re.I) for pat in _ROUND37_BOILERPLATE):
@@ -9510,7 +9510,7 @@ def _round37_line_ok(line: str, outlets: list[dict]) -> bool:
         return False
     if not _round34_detail_ok(line):
         return False
-    if not _round36_has_finite_verb(line):
+    if not (_round36_has_finite_verb(line) or _ROUND39_EXTRA_VERB.search(line)):
         return False
     hits = _round37_hits(line, outlets)
     groups = {_round37_outlet_group(o) for o in hits if _round37_outlet_group(o)}
@@ -9860,6 +9860,523 @@ def _round38_build_agreements(story: dict, state: dict) -> list[dict]:
     return agreements
 
 
+# ---- Round 39 agreement elements: joined outlet text, 5% of stories, canonical keys ----
+_ROUND39_RARE_LIMIT = 0.05
+_ROUND39_MONTHS = {
+    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
+    "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+}
+_ROUND39_MONTH_PAT = "|".join(_ROUND39_MONTHS)
+_ROUND39_DAY_RE = re.compile(
+    r"\b(?:" + _ROUND39_MONTH_PAT + r")\s+\d{1,2}(?:st|nd|rd|th)?\b"
+    r"|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:" + _ROUND39_MONTH_PAT + r")\b",
+    re.I,
+)
+_ROUND39_SCORE_RE = re.compile(r"\b\d{1,3}\s*[-\u2013]\s*\d{1,3}\b")
+_ROUND39_AGE_RE = re.compile(
+    r"\b\d{1,3}\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old\b|\b\d{1,3}\s*-\s*yo\b|\b\d{1,3}\s*yo\b|\bage\s+(?:of\s+)?\d{1,3}\b",
+    re.I,
+)
+_ROUND39_UNITS = (
+    "people|police|children|men|women|staff|aircraft|km|kg|degrees?|years?|months?|weeks?|days?|hours?|minutes?|seconds?"
+    "|points?|runs?|wickets?|goals?|seats?|votes?|houses?|homes?|planes?|ships?|trucks?|cars?|boats?"
+    "|soldiers?|troops?|officers?|customers?|clients?|residents?|workers?|employees?|passengers?|victims?|patients?"
+    "|records?|accounts?|businesses?|companies?|jobs?|farms?|hectares?|tonnes?|missiles?|drones?|tanks?|weapons?"
+    "|schools?|hospitals?|beds?|clinics?|doses?|vaccines?|tests?|cases?|deaths?|injuries?|charges?|alerts?|warnings?"
+    "|firefighters?|vehicles?|flights?|trips?|dollars?|cents?|kilometres?|kilometers?|metres?|meters?|litres?|liters?"
+    "|stores?|shops?|outlets?|sites?|projects?|homes?|units?|flats?|apartments?|rooms?|beds?"
+)
+_ROUND39_NUM_RE = re.compile(
+    r"(?:(?:\$|A\$|US\$)\s?\d[\d,]*(?:\.\d+)?(?:\s*(?:million|billion|thousand|trillion|m|bn))?"
+    r"|\b\d[\d,]*(?:\.\d+)?\s*(?:million|billion|thousand|trillion|m|bn)\b"
+    r"|\b\d[\d,]*(?:\.\d+)?\s*(?:%|per\s?cent|percent)\b"
+    r"|\b\d[\d,]*(?:\.\d+)?[\s-]+(?:\w+[\s-]+)?(?:" + _ROUND39_UNITS + r")\b)",
+    re.I,
+)
+_ROUND39_WORDNUM_RE = re.compile(
+    r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)"
+    r"\s+(?:\w+\s+)?(?:" + _ROUND39_UNITS + r")\b",
+    re.I,
+)
+_ROUND39_NAME_TOKEN_RE = re.compile(r"[A-Z][A-Za-z\u2019'\-]+")
+_ROUND39_NAME_SKIP_FIRST = {
+    "The", "A", "An", "US", "Former", "Mr", "Mrs", "Ms", "Dr",
+    "Prime", "President", "Minister", "Deputy", "Premier", "Senator", "Judge",
+}
+_ROUND39_COUNTRIES = {
+    "australia", "new zealand", "united states", "united states of america", "america", "usa", "us",
+    "china", "russia", "ukraine", "israel", "cuba", "iran", "iraq", "syria", "lebanon", "india",
+    "brazil", "france", "germany", "united kingdom", "uk", "england", "scotland", "wales", "ireland",
+    "japan", "south korea", "north korea", "south africa", "canada", "mexico", "indonesia",
+    "philippines", "vietnam", "thailand", "malaysia", "singapore", "papua new guinea", "fiji",
+    "spain", "italy", "greece", "turkey", "egypt", "kenya", "nigeria", "sudan", "chad", "cameroon",
+    "argentina", "chile", "peru", "colombia", "venezuela", "pakistan", "bangladesh", "sri lanka",
+    "nepal", "myanmar", "cambodia", "laos", "mongolia", "taiwan", "hong kong", "saudi arabia",
+    "united arab emirates", "qatar", "kuwait", "jordan", "yemen", "oman", "bahrain", "poland",
+    "netherlands", "belgium", "switzerland", "austria", "sweden", "norway", "denmark", "finland",
+    "portugal", "croatia", "serbia", "romania", "hungary", "czech republic", "slovakia", "slovenia",
+    "bosnia", "albania", "bulgaria", "lithuania", "latvia", "estonia", "iceland", "morocco",
+    "algeria", "tunisia", "libya", "ethiopia", "somalia", "ghana", "tanzania", "uganda", "zimbabwe",
+    "zambia", "mozambique", "angola", "namibia", "botswana", "madagascar", "rwanda", "senegal",
+}
+_ROUND39_STATES = {
+    "new south wales", "nsw", "victoria", "queensland", "western australia", "south australia",
+    "tasmania", "northern territory", "australian capital territory", "act",
+    "california", "new york", "texas", "florida", "washington", "oregon", "illinois", "ohio",
+    "pennsylvania", "michigan", "georgia", "virginia", "arizona", "colorado", "massachusetts",
+    "ontario", "quebec", "british columbia", "alberta",
+}
+_ROUND39_CAPITALS = {
+    "sydney", "melbourne", "brisbane", "perth", "adelaide", "hobart", "darwin", "canberra",
+    "washington", "london", "paris", "berlin", "tokyo", "beijing", "moscow", "kyiv", "kiev",
+    "ottawa", "rome", "madrid", "lisbon", "athens", "cairo", "new delhi", "seoul", "jakarta",
+    "wellington", "suva", "port moresby", "dublin", "edinburgh", "cardiff", "brussels", "vienna",
+    "stockholm", "oslo", "copenhagen", "helsinki", "warsaw", "prague", "budapest", "bucharest",
+    "ankara", "tehran", "baghdad", "beirut", "damascus", "amman", "riyadh", "abu dhabi", "doha",
+    "kuwait city", "manama", "muscat", "sanaa", "tripoli", "tunis", "algiers", "rabat", "khartoum",
+    "addis ababa", "nairobi", "kampala", "kigali", "dodoma", "lusaka", "harare", "maputo", "luanda",
+    "windhoek", "gaborone", "antananarivo", "dakar", "accra", "abuja", "yaounde", "ndjamena",
+    "buenos aires", "santiago", "lima", "bogota", "caracas", "brasilia", "mexico city",
+    "havana", "kingston", "port au prince", "santo domingo", "san jose", "panama city", "manila",
+    "hanoi", "vientiane", "phnom penh", "bangkok", "kuala lumpur", "dhaka", "islamabad",
+    "kabul", "colombo", "kathmandu", "thimphu", "male", "naypyidaw", "dili",
+}
+_ROUND39_WEEKDAYS = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+_ROUND39_HOLIDAYS = {
+    "christmas", "christmas eve", "christmas day", "boxing day", "new year", "new year's eve",
+    "new year's day", "new years eve", "new years day", "easter", "good friday", "easter monday",
+    "easter sunday", "anzac day", "australia day", "mother's day", "mothers day", "father's day",
+    "fathers day", "valentine's day", "valentines day", "halloween", "thanksgiving", "melbourne cup",
+    "canberra day", "labour day", "labor day", "queens birthday", "king's birthday", "kings birthday",
+}
+_ROUND39_JOB_TITLES = {
+    "prime minister", "minister", "premier", "president", "senator", "mayor", "councillor",
+    "commissioner", "chief executive", "ceo", "managing director", "director", "chair", "chairman",
+    "chairwoman", "professor", "doctor", "judge", "justice", "magistrate", "officer", "detective",
+    "inspector", "constable", "member", "mp", "mhr", "mla", "mlc", "leader", "opposition leader",
+    "deputy", "governor", "governor-general", "treasurer", "attorney-general", "secretary",
+    "spokesperson", "spokesman", "spokeswoman", "mr", "mrs", "ms", "miss", "dr",
+}
+_ROUND39_GENERIC_WORDS = {"police", "government", "australia", "australian", "country", "state", "city", "minister", "prime", "president"}
+_ROUND39_EXTRA_VERB = re.compile(
+    r"\b(?:lands?|landed|fines?|fined|evicts?|evicted|hails?|hailed|celebrates?|celebrated|secures?|secured"
+    r"|extends?|extended|retires?|retired|resigns?|resigned|quits?|departs?|departed|arrives?|arrived|misses?|missed"
+    r"|tests?|tested|trials?|pleads?|pleaded|appears?|appeared|fails?|failed|passes?|passed|blocks?|blocked"
+    r"|keeps?|kept|faces?|faced|registers?|registered|denies?|denied|lifts?|lifted|releases?|released"
+    r"|expands?|expanded|closes?|closed|asks?|asked|tells?|told|fights?|fought|seeks?|sought|hunts?|hunted"
+    r"|guards?|guarded|praises?|praised|calls?|called|slams?|slammed|blasts?|blasted|backs?|backed|urges?|urged"
+    r"|sets?|set|holds?|held|takes?|took|makes?|made|gives?|gave|gets?|got|comes?|came|goes?|went)"
+)
+
+
+
+_ROUND39_COMMON_SINGLE = {
+    "the", "a", "an", "it", "he", "she", "they", "we", "you", "i", "but", "and", "or", "if",
+    "in", "on", "at", "for", "with", "after", "before", "as", "by", "from", "of", "to", "this",
+    "that", "these", "those", "there", "here", "when", "while", "what", "who", "why", "how",
+    "new", "old", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "first", "last", "today", "yesterday", "tomorrow", "now", "then", "also", "however", "meanwhile",
+    "earlier", "later", "still", "just", "more", "most", "some", "many", "few", "all", "any", "each",
+    "every", "both", "other", "another", "such", "no", "not", "only", "own", "same", "so", "than",
+    "too", "very", "can", "will", "would", "could", "should", "may", "might", "must", "do", "does",
+    "did", "is", "are", "was", "were", "has", "have", "had", "be", "been", "being", "into", "over",
+    "under", "about", "against", "between", "through", "during", "without", "within", "along", "across",
+    "behind", "beyond", "above", "below", "around", "near", "off", "out", "up", "down", "back", "away",
+    "home", "house", "man", "woman", "boy", "girl", "men", "women", "children", "child", "fire", "crews",
+    "workers", "residents", "farmers", "drivers", "court", "council", "labor", "liberal", "coalition",
+    "greens", "nationals", "party", "opposition", "government", "police", "australia", "australian",
+    "new", "south", "north", "west", "east", "victoria", "queensland", "tasmania", "sydney", "melbourne",
+    "brisbane", "perth", "adelaide", "hobart", "darwin", "canberra", "christmas", "easter", "boxing",
+    "day", "eve", "friday", "monday", "tuesday", "wednesday", "thursday", "saturday", "sunday",
+    "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+    "november", "december", "mr", "mrs", "ms", "dr", "prime", "minister", "premier", "president",
+    "senator", "police", "officer", "officers", "judge", "justice", "court", "test", "series", "cup",
+    "open", "award", "awards", "council", "commission", "inquiry", "report", "review", "plan", "bill",
+    "act", "budget", "election", "vote", "votes", "season", "round", "final", "finals", "grand",
+}
+_ROUND39_ACRONYMS_BLOCK = {"ai", "us", "usa", "uk", "nz", "eu", "un", "tv", "am", "pm", "nsw", "act", "qld", "wa", "sa", "nt", "tas", "vic", "ceo", "cfo", "mp", "mps", "icc"}
+
+def _round39_canon(text: str) -> str:
+    t = re.sub(r"\s+", " ", str(text or "")).strip().lower().replace("\u2019", "'")
+    if not t:
+        return ""
+    def age_repl(m: re.Match) -> str:
+        return f"age:{m.group(1) or m.group(2) or m.group(3)}"
+    t = re.sub(r"\b(\d{1,3})\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old\b", age_repl, t, flags=re.I)
+    t = re.sub(r"\b(\d{1,3})\s*-?\s*yo\b", lambda m: f"age:{m.group(1)}", t, flags=re.I)
+    t = re.sub(r"\bage\s+(?:of\s+)?(\d{1,3})\b", lambda m: f"age:{m.group(1)}", t, flags=re.I)
+    def month_day(m: re.Match) -> str:
+        month = _ROUND39_MONTHS[m.group(1).lower()]
+        return f"date:{month:02d}-{int(m.group(2)):02d}"
+    def day_month(m: re.Match) -> str:
+        month = _ROUND39_MONTHS[m.group(2).lower()]
+        return f"date:{month:02d}-{int(m.group(1)):02d}"
+    t = re.sub(r"\b(" + _ROUND39_MONTH_PAT + r")\s+(\d{1,2})(?:st|nd|rd|th)?\b", month_day, t, flags=re.I)
+    t = re.sub(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(" + _ROUND39_MONTH_PAT + r")\b", day_month, t, flags=re.I)
+    def curr(m: re.Match) -> str:
+        scale = "million" if m.group(3).lower() == "m" else "billion"
+        return f"{m.group(1)}{m.group(2).replace(',', '')} {scale}"
+    t = re.sub(r"(\$|A\$|US\$)\s?(\d[\d,]*(?:\.\d+)?)\s*(m|bn)\b", curr, t, flags=re.I)
+    t = re.sub(r"(?<=\d),(?=\d)", "", t)
+    t = t.replace("per cent", "percent")
+    return t
+
+
+def _round39_key(element: str) -> str:
+    return _round39_canon(element)
+
+
+def _round39_contains_key(key: str, text: str) -> bool:
+    if not key:
+        return False
+    t = _round39_canon(text)
+    return bool(re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", t))
+
+
+def _round39_outlet_components(outlet: dict) -> list[str]:
+    out: list[str] = []
+    for key in ("headline", "snippet", "description"):
+        value = str(outlet.get(key) or "").strip()
+        if value:
+            out.append(value)
+    for article in outlet.get("articles") or []:
+        if not isinstance(article, dict):
+            continue
+        for key in ("headline", "title", "snippet", "description"):
+            value = str(article.get(key) or "").strip()
+            if value:
+                out.append(value)
+    return out
+
+
+def _round39_outlet_text(outlet: dict) -> str:
+    return " ".join(_round39_outlet_components(outlet))
+
+
+def _round39_outlet_texts(outlet: dict) -> list[str]:
+    return _round39_outlet_components(outlet)
+
+
+def _round39_generic_tokens() -> set[str]:
+    phrases = set()
+    phrases.update(_ROUND39_COUNTRIES)
+    phrases.update(_ROUND39_STATES)
+    phrases.update(_ROUND39_CAPITALS)
+    phrases.update(_ROUND39_HOLIDAYS)
+    phrases.update(_ROUND39_JOB_TITLES)
+    phrases.update(_ROUND39_WEEKDAYS)
+    phrases.update(_ROUND39_MONTHS.keys())
+    phrases.update(_ROUND39_GENERIC_WORDS)
+    tokens: set[str] = set()
+    for phrase in phrases:
+        tokens.update(re.findall(r"[a-z0-9]+", phrase))
+    return tokens
+
+
+_ROUND39_GENERIC_TOKENS = _round39_generic_tokens()
+
+
+def _round39_corpus_state(stories: list[dict]) -> dict:
+    texts: list[str] = []
+    names: set[str] = set()
+    for story in stories or []:
+        if not isinstance(story, dict):
+            continue
+        parts: list[str] = []
+        for outlet in story.get("outlets") or []:
+            if not isinstance(outlet, dict):
+                continue
+            parts.append(_round39_outlet_text(outlet))
+            for key in ("outletName", "outlet", "label", "group"):
+                value = _round39_canon(str(outlet.get(key) or ""))
+                if value:
+                    names.add(value)
+                    names.add(re.sub(r"^the ", "", value))
+        text = _round39_canon(" ".join(parts))
+        if text:
+            texts.append(text)
+    return {"texts": texts, "total": len(stories or []), "df": {}, "outlet_names": names}
+
+
+def _round39_document_frequency(state: dict, element: str) -> int:
+    key = _round39_key(element)
+    if not key:
+        return 0
+    cache = state.setdefault("df", {})
+    if key not in cache:
+        rx = re.compile(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])")
+        cache[key] = sum(1 for text in state.get("texts") or [] if rx.search(text))
+    return cache[key]
+
+
+def _round39_blocked(element: str, state: dict) -> bool:
+    key = _round39_key(element)
+    if not key:
+        return True
+    names = state.get("outlet_names") or set()
+    if key in names or re.sub(r"^the ", "", key) in names:
+        return True
+    if re.fullmatch(r"date:\d{2}-\d{2}", key):
+        return False
+    toks = re.findall(r"[a-z0-9]+", key)
+    if not toks:
+        return True
+    if all(tok in _ROUND39_GENERIC_TOKENS for tok in toks):
+        return True
+    if key in _ROUND39_HOLIDAYS or key in _ROUND39_JOB_TITLES or key in _ROUND39_WEEKDAYS or key in _ROUND39_MONTHS:
+        return True
+    return False
+
+
+def _round39_element_rare(state: dict, element: str) -> bool:
+    total = int(state.get("total") or 0)
+    if total <= 0:
+        return False
+    if _round39_blocked(element, state):
+        return False
+    return (_round39_document_frequency(state, element) / total) < _ROUND39_RARE_LIMIT
+
+
+def _round39_extract_elements(text: str) -> list[tuple[str, str]]:
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not text:
+        return []
+    found: list[tuple[int, int, str, str]] = []
+    occupied: list[tuple[int, int]] = []
+
+    def overlap(a: int, b: int) -> bool:
+        return any(not (b <= x or a >= y) for x, y in occupied)
+
+    for pat, kind in ((_ROUND39_SCORE_RE, "score"), (_ROUND39_DAY_RE, "date"), (_ROUND39_AGE_RE, "number"), (_ROUND39_NUM_RE, "number"), (_ROUND39_WORDNUM_RE, "number")):
+        for m in pat.finditer(text):
+            val = m.group(0).strip().strip(".,;:!?")
+            if not val or overlap(m.start(), m.end()):
+                continue
+            occupied.append((m.start(), m.end()))
+            found.append((m.start(), m.end(), val, kind))
+
+    matches = list(_ROUND39_NAME_TOKEN_RE.finditer(text))
+    runs: list[list[re.Match]] = []
+    cur: list[re.Match] = []
+    for m in matches:
+        if cur and text[cur[-1].end():m.start()].strip() == "":
+            cur.append(m)
+        else:
+            if cur:
+                runs.append(cur)
+            cur = [m]
+    if cur:
+        runs.append(cur)
+    for run in runs:
+        trimmed = []
+        for m in run:
+            tok = m.group(0)
+            if not trimmed and (tok in _ROUND39_NAME_SKIP_FIRST or tok.endswith("'s") or tok.endswith("\u2019s")):
+                continue
+            trimmed.append(m)
+        for size in (2, 3):
+            for index in range(0, len(trimmed) - size + 1):
+                part = trimmed[index:index + size]
+                val = text[part[0].start():part[-1].end()].strip().strip(".,;:!?")
+                if not val or overlap(part[0].start(), part[-1].end()):
+                    continue
+                val = re.sub(r"[\u2019']s$", "", val)
+                if len(val.split()) < 2:
+                    continue
+                found.append((part[0].start(), part[-1].end(), val, "name"))
+        # Single-word proper names: isolated capitalised words and acronyms.
+        for idx, m in enumerate(matches):
+            tok = m.group(0)
+            pos0, pos1 = m.start(), m.end()
+            prev_adj = idx > 0 and matches[idx - 1].end() <= pos0 and text[matches[idx - 1].end():pos0].strip() == ""
+            next_adj = idx + 1 < len(matches) and matches[idx + 1].start() >= pos1 and text[pos1:matches[idx + 1].start()].strip() == ""
+            low = tok.lower().replace("\u2019", "'")
+            if low.endswith("'s"):
+                low = low[:-2]
+            if not low or low in _ROUND39_NAME_SKIP_FIRST or low in _ROUND39_COMMON_SINGLE or low in _ROUND39_ACRONYMS_BLOCK:
+                continue
+            if low in _ROUND39_GENERIC_WORDS:
+                continue
+            if low in _ROUND39_HOLIDAYS or low in _ROUND39_WEEKDAYS or low in _ROUND39_MONTHS:
+                continue
+            is_acronym = tok.isupper() and len(tok) >= 3
+            if not is_acronym and (prev_adj or next_adj):
+                continue
+            val = re.sub(r"[\u2019']s$", "", tok)
+            if len(val) < 2 or overlap(pos0, pos1):
+                continue
+            found.append((pos0, pos1, val, "name"))
+    found.sort(key=lambda row: (row[0], -(row[1] - row[0])))
+    out: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for _start, _end, val, kind in found:
+        key = _round39_key(val)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append((val, kind))
+    return out
+
+
+def _round39_outlet_clauses(outlet: dict) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for text in _round39_outlet_components(outlet):
+        text = re.sub(r"\s+", " ", text).strip()
+        for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
+            sent = sent.strip()
+            if not sent:
+                continue
+            starts = [0] + [m.end() for m in re.finditer(r"[,;:\u2014\u2013]\s*", sent)]
+            ends = [m.start() for m in re.finditer(r"[,;:\u2014\u2013]", sent)] + [len(sent)]
+            for st in starts:
+                for en in ends:
+                    if en <= st:
+                        continue
+                    part = sent[st:en].strip().strip('"“”')
+                    part = part.rstrip(".,;:!?").strip()
+                    if not part:
+                        continue
+                    if part[:1].islower():
+                        part = part[:1].upper() + part[1:]
+                    key = _round38_norm(part)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    out.append(part)
+    return out
+
+
+def _round39_dangle(line: str) -> bool:
+    if not _ROUND37_DANGLE.search(line):
+        return False
+    if re.search(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s*$", line):
+        return False
+    return True
+
+
+def _round39_line_ok(line: str, key: str, outlet: dict) -> bool:
+    count = len(line.split())
+    if not (3 <= count <= 40):
+        return False
+    if not _round39_contains_key(key, line):
+        return False
+    if not _round36_has_finite_verb(line):
+        return False
+    if _ROUND37_DANGLE.search(line) or _ROUND37_BAD_START.search(line):
+        return False
+    if not (line[:1].isupper() or line[:1].isdigit() or line[:1] == "$"):
+        return False
+    if re.search(r"\s[a-z]$", line):
+        return False
+    needle = re.sub(r"\s+", " ", line).strip()
+    return any(needle in re.sub(r"\s+", " ", t).strip() for t in _round39_outlet_components(outlet))
+
+
+def _round39_line_score(line: str) -> tuple:
+    words = len(line.split())
+    anchors = len(re.findall(r"\d", line)) + len(re.findall(r"\b[A-Z][a-z]{2,}\b", line))
+    return (-min(words, 30), -anchors, line)
+
+
+def _round39_build_agreements(story: dict, state: dict) -> list[dict]:
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+    if int(story.get("outletCount") or 0) < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews") or story.get("followUpGroup"):
+        return []
+    if _round28_copy_count(story) < 2:
+        return []
+    eligible = [o for o in outlets if not str(o.get("headline") or "").strip().lower().startswith("earlier:")]
+    occurrences: dict[str, dict] = {}
+    for outlet in eligible:
+        oid = _round37_outlet_id(outlet)
+        group = _round37_outlet_group(outlet)
+        if not oid or not group:
+            continue
+        components = _round39_outlet_components(outlet)
+        clauses = _round39_outlet_clauses(outlet)
+        seen_in_outlet: set[str] = set()
+        for text in components:
+            for display, kind in _round39_extract_elements(text):
+                key = _round39_key(display)
+                if not key or key in seen_in_outlet:
+                    continue
+                if _round39_blocked(display, state):
+                    continue
+                seen_in_outlet.add(key)
+                rec = occurrences.setdefault(key, {"key": key, "kind": kind, "display": display, "outlet_rows": {}, "carry_groups": {}})
+                if len(display) > len(rec["display"]):
+                    rec["display"] = display
+                rec["carry_groups"].setdefault(group, set()).add(oid)
+                good = [ln for ln in clauses if _round39_line_ok(ln, key, outlet)]
+                if good:
+                    best = sorted(good, key=_round39_line_score)[0]
+                    existing = rec["outlet_rows"].get(oid)
+                    if existing is None or _round39_line_score(best) < _round39_line_score(existing[1]):
+                        rec["outlet_rows"][oid] = (outlet, best)
+    candidates: list[tuple[str, str, int, dict]] = []
+    for key, rec in occurrences.items():
+        rows_by_group: dict[str, list[tuple[dict, str]]] = {}
+        for oid, (outlet, line) in rec["outlet_rows"].items():
+            group = _round37_outlet_group(outlet)
+            rows_by_group.setdefault(group, []).append((outlet, line))
+        if len(rows_by_group) < 2:
+            continue
+        display = rec["display"]
+        if not _round39_element_rare(state, display):
+            continue
+        df = _round39_document_frequency(state, display)
+        candidates.append((display, rec["kind"], df, rec))
+    kind_order = {"score": 0, "number": 1, "date": 2, "name": 3}
+    candidates.sort(key=lambda row: (kind_order.get(row[1], 9), -len(row[0].split()), row[2], row[0]))
+    agreements: list[dict] = []
+    used: list[str] = []
+    for display, kind, df, rec in candidates:
+        if len(agreements) >= 2:
+            break
+        key = rec["key"]
+        if any(key == u or re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", u) or re.search(r"(?<![a-z0-9])" + re.escape(u) + r"(?![a-z0-9])", key) for u in used):
+            continue
+        rows_by_group: dict[str, list[tuple[dict, str]]] = {}
+        for oid, (outlet, line) in rec["outlet_rows"].items():
+            group = _round37_outlet_group(outlet)
+            rows_by_group.setdefault(group, []).append((outlet, line))
+        group_best: list[tuple[tuple, str, dict, str]] = []
+        for group, items in rows_by_group.items():
+            outlet, line = sorted(items, key=lambda it: (_round39_line_score(it[1]), _round37_outlet_id(it[0])))[0]
+            group_best.append((_round39_line_score(line), group, outlet, line))
+        group_best.sort(key=lambda row: (row[0], row[1], _round37_outlet_id(row[2])))
+        chosen = group_best[:2]
+        if len(chosen) < 2:
+            continue
+        outlet_rows = []
+        for _score, group, outlet, line in chosen:
+            name = str(outlet.get("outletName") or outlet.get("outlet") or "").strip()
+            oid = str(outlet.get("outlet") or "").strip()
+            if not name or not oid:
+                continue
+            outlet_rows.append({"outlet": oid, "outletName": name, "line": line, "group": group, "source": "snippet"})
+        if len(outlet_rows) != 2 or len({row["group"] for row in outlet_rows}) < 2:
+            continue
+        carry_groups = sorted(rec["carry_groups"].keys())
+        verified_groups = []
+        for group in carry_groups:
+            group_outlets = [o for o in eligible if _round37_outlet_group(o) == group]
+            if any(_round39_contains_key(key, _round39_outlet_text(o)) for o in group_outlets):
+                verified_groups.append(group)
+        agreements.append({
+            "element": display,
+            "key": key,
+            "kind": kind,
+            "documentFrequency": df,
+            "totalStories": int(state.get("total") or 0),
+            "groupCount": len(verified_groups),
+            "groups": verified_groups,
+            "outlets": outlet_rows,
+        })
+        used.append(key)
+    return agreements
+
+
 def _round34_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
     # Round 38: shared agreement is now an element in two owners, not a shared sentence.
     return [], []
@@ -9948,7 +10465,12 @@ def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:
 
 def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None = None, corpus_state: dict | None = None) -> list[dict]:
     stories = _round36_merge_event_dupes(stories)
-    state = corpus_state if corpus_state is not None else _round38_corpus_state(corpus_texts, stories)
+    if corpus_state is not None:
+        state = corpus_state
+    elif corpus_texts is not None:
+        state = _round38_corpus_state(corpus_texts, stories)
+    else:
+        state = _round39_corpus_state(stories)
     for story in stories:
         outlets_now = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
         if outlets_now:
@@ -9970,7 +10492,7 @@ def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None =
         details = _round36_build_details(story, kept)
         story["details"] = details
         story["detail"] = details[0] if details else None
-        story["agreements"] = _round38_build_agreements(story, state)
+        story["agreements"] = _round39_build_agreements(story, state)
         story["headlineOnly"] = len(kept) == 0 and not details and not story["agreements"]
     return stories
 

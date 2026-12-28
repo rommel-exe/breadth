@@ -659,7 +659,9 @@ function renderMultiStoryCard(story) {
     .join("");
   const agreementMarkup = agreementList
     .map((agreement) => {
-      const chip = `<span class="element-chip">${escapeHtml(String(agreement.element || "").trim())}</span>`;
+      const groupCount = Number(agreement.groupCount || 0);
+      const groupLabel = groupCount >= 3 ? ` <span class="element-group-count">${groupCount} owner groups</span>` : "";
+      const chip = `<span class="element-chip">${escapeHtml(String(agreement.element || "").trim())}${groupLabel}</span>`;
       const lines = agreement.outlets
         .map((row) => `<p class="shared-facts detail-fact agreement-line"><strong>${escapeHtml(String(row.outletName || outletInfo(row.outlet).name || "one outlet"))}:</strong> ${escapeHtml(String(row.line || "").trim())}</p>`)
         .join("");
