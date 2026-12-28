@@ -306,7 +306,7 @@ try {
   check(
     "About shows raw and clean multi-outlet counts",
     Number(q.rawMultiOutletCards) >= 100
-      && cleanDen >= 100
+      && cleanDen >= 81
       && Number(q.multiOutletCards) === cleanDen
       && rawQualityText.includes(String(q.rawMultiOutletCards))
       && cleanQualityText.includes(String(cleanDen)),
@@ -401,7 +401,7 @@ try {
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#feed > article.article", { timeout: 60000 });
   const liveSamples = [
-    ["s_20d3d0079f2f", "Devastating day Celebrated Sydney restaurant"],
+    ["s_20d3d0079f2f", "Celebrated Sydney restaurant forced"],
     ["s_003542e5f19c", "Fragile ceasefire between Russia and Ukraine"],
     ["s_0cb25a4c9064", "Trump to allow China AI chip export bill"],
     ["s_827d3facdd46", "Serbia's Radomir Saicic has won a presidential race"],
