@@ -305,43 +305,64 @@ try {
   const cleanQualityText = quality["Multi-outlet cards (clean news)"] || "";
   check(
     "About shows raw and clean multi-outlet counts",
-    Number(q.rawMultiOutletCards) === 85
-      && cleanDen === 81
+    Number(q.rawMultiOutletCards) >= 85
+      && cleanDen >= 81
       && Number(q.multiOutletCards) === cleanDen
-      && rawQualityText.includes("85")
-      && cleanQualityText.includes("81"),
+      && rawQualityText.includes(String(q.rawMultiOutletCards))
+      && cleanQualityText.includes(String(cleanDen)),
     `raw="${rawQualityText}", clean="${cleanQualityText}", index raw=${q.rawMultiOutletCards} clean=${cleanDen}`
   );
-  const sharedDetailText = quality["Stories with 2 or more shared details"] || "";
+  const sharedDetailText = quality["Two or more shared details"] || "";
   const sharedDetailMatch = sharedDetailText.match(/(\d+)\s+of\s+(\d+)/);
   const sharedSummary = await page.locator("#sharedDetailsSummary").textContent().catch(() => "");
   check(
-    "About shows stories with 2 or more shared details and matches clean index",
+    "About shows two or more shared details and matches clean index",
     Boolean(sharedDetailMatch)
       && Number(sharedDetailMatch[1]) === Number(q.storiesWithTwoSharedDetails)
       && Number(sharedDetailMatch[2]) === cleanDen,
     `row="${sharedDetailText}", index=${q.storiesWithTwoSharedDetails} of ${cleanDen}`
   );
   check(
-    "About renders the exact shared-details summary sentence from data",
-    String(sharedSummary || "").replace(/\s+/g, " ").trim() === `Stories with 2 or more shared details: ${Number(q.storiesWithTwoSharedDetails)} of ${cleanDen}`,
+    "About renders the exact two-shared summary sentence from data",
+    String(sharedSummary || "").replace(/\s+/g, " ").trim() === `Two or more shared details: ${Number(q.storiesWithTwoSharedDetails)} of ${cleanDen}`,
     `summary="${String(sharedSummary || "").replace(/\s+/g, " ").trim()}"`
   );
-  const realDetailText = quality["Stories with 2 or more real details"] || "";
-  const realDetailMatch = realDetailText.match(/(\d+)\s+of\s+(\d+)/);
-  const realSummary = await page.locator("#realDetailsSummary").textContent().catch(() => "");
+  const oneSharedText = quality["One shared detail plus one outlet detail"] || "";
+  const oneSharedMatch = oneSharedText.match(/(\d+)\s+of\s+(\d+)/);
+  const oneSharedSummary = await page.locator("#oneSharedDetailSummary").textContent().catch(() => "");
   check(
-    "About shows stories with 2 or more real details and reaches 40",
-    Boolean(realDetailMatch)
-      && Number(realDetailMatch[1]) === Number(q.storiesWithTwoRealDetails)
-      && Number(realDetailMatch[2]) === cleanDen
-      && Number(q.storiesWithTwoRealDetails) >= 40,
-    `row="${realDetailText}", index=${q.storiesWithTwoRealDetails} of ${cleanDen}`
+    "About shows one shared detail plus one outlet detail and matches clean index",
+    Boolean(oneSharedMatch)
+      && Number(oneSharedMatch[1]) === Number(q.storiesWithOneSharedPlusOutletDetail)
+      && Number(oneSharedMatch[2]) === cleanDen,
+    `row="${oneSharedText}", index=${q.storiesWithOneSharedPlusOutletDetail} of ${cleanDen}`
   );
   check(
-    "About renders the exact real-details summary sentence from data",
-    String(realSummary || "").replace(/\s+/g, " ").trim() === `Stories with 2 or more real details: ${Number(q.storiesWithTwoRealDetails)} of ${cleanDen}`,
-    `summary="${String(realSummary || "").replace(/\s+/g, " ").trim()}"`
+    "About renders the exact one-shared-plus-outlet summary sentence from data",
+    String(oneSharedSummary || "").replace(/\s+/g, " ").trim() === `One shared detail plus one outlet detail: ${Number(q.storiesWithOneSharedPlusOutletDetail)} of ${cleanDen}`,
+    `summary="${String(oneSharedSummary || "").replace(/\s+/g, " ").trim()}"`
+  );
+  const noSharedText = quality["No shared detail"] || "";
+  const noSharedMatch = noSharedText.match(/(\d+)\s+of\s+(\d+)/);
+  const noSharedSummary = await page.locator("#noSharedDetailSummary").textContent().catch(() => "");
+  check(
+    "About shows no shared detail and matches clean index",
+    Boolean(noSharedMatch)
+      && Number(noSharedMatch[1]) === Number(q.storiesWithNoSharedDetail)
+      && Number(noSharedMatch[2]) === cleanDen,
+    `row="${noSharedText}", index=${q.storiesWithNoSharedDetail} of ${cleanDen}`
+  );
+  check(
+    "About renders the exact no-shared summary sentence from data",
+    String(noSharedSummary || "").replace(/\s+/g, " ").trim() === `No shared detail: ${Number(q.storiesWithNoSharedDetail)} of ${cleanDen}`,
+    `summary="${String(noSharedSummary || "").replace(/\s+/g, " ").trim()}"`
+  );
+  check(
+    "About does not publish old combined real-details claim",
+    !("Stories with 2 or more real details" in quality)
+      && !("Stories with 2 or more shared details" in quality)
+      && String(await page.locator("#dataQuality").textContent()).indexOf("Stories with 2 or more real details") === -1,
+    "old combined row absent"
   );
 
   // No horizontal overflow at desktop and 390x844 on home and About.

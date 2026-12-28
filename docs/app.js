@@ -642,7 +642,7 @@ function renderMultiStoryCard(story) {
     ? `<p class="shared-facts detail-fact"><strong>Detail from ${escapeHtml(detail.outletName || outletInfo(detail.outlet).name || "one outlet")}:</strong> ${escapeHtml(String(detail.text || "").trim())}</p>`
     : "";
   const factsMarkup = facts.length === 0
-    ? (detail ? detailMarkup : `<p class="shared-facts few">Outlets share few details on this story.</p>`)
+    ? (detail ? detailMarkup : `<p class="shared-facts few">Outlets share no distinct detail on this story.</p>`)
     : facts.length === 1
       ? `<p class="shared-facts"><strong>One detail in common:</strong> ${factItems[0]}</p>${detailMarkup}`
       : `<p class="shared-facts"><strong>Shared facts:</strong> ${factItems.join(", ")}</p>${detailMarkup}`;

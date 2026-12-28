@@ -88,7 +88,7 @@ def main() -> int:
     check("raw multi-outlet count is 85", int(quality.get("rawMultiOutletCards") or 0) == 85, str(quality.get("rawMultiOutletCards")))
     check("clean multi-outlet count is 81", int(quality.get("cleanMultiOutletCards") or 0) == 81, str(quality.get("cleanMultiOutletCards")))
     check("multiOutletCards uses clean count 81", int(quality.get("multiOutletCards") or 0) == 81, str(quality.get("multiOutletCards")))
-    check("stories with 2+ clean real details reaches 40", int(quality.get("storiesWithTwoRealDetails") or 0) >= 40, str(quality.get("storiesWithTwoRealDetails")))
+    check("Round 21 exposes three separate shared-detail counts", int(quality.get("storiesWithTwoSharedDetails") or 0) == 16 and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 16 and int(quality.get("storiesWithNoSharedDetail") or 0) == 24 and "storiesWithTwoRealDetails" not in quality, f"{quality.get('storiesWithTwoSharedDetails')}/{quality.get('storiesWithOneSharedPlusOutletDetail')}/{quality.get('storiesWithNoSharedDetail')}")
     check("shared-details count is honest after Round 20 strict shared facts", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for story in story_list if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("syndicated") and not story.get("nonNews") and len(story.get("sharedFacts") or []) >= 2), str(quality.get("storiesWithTwoSharedDetails")))
     clean = [
         story for story in story_list
@@ -132,7 +132,7 @@ def main() -> int:
     # 9. About UI shows raw and clean counts and uses clean for the shared-details line.
     about_text = (ROOT / "docs" / "about.html").read_text(encoding="utf-8")
     runs_text = (ROOT / "docs" / "runs.js").read_text(encoding="utf-8")
-    check("About uses round 20 runs.js cache bust", "runs.js?v=round20" in about_text)
+    check("About uses round 21 runs.js cache bust", "runs.js?v=round21" in about_text)
     check("About renders raw multi-outlet count", "Multi-outlet cards (raw)" in runs_text and "rawMultiOutletCards" in runs_text)
     check("About renders clean multi-outlet count", "Multi-outlet cards (clean news)" in runs_text and "cleanMultiOutletCards" in runs_text)
     check("shared details row uses clean denominator", "storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}" in runs_text)

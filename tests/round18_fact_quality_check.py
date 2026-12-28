@@ -127,7 +127,7 @@ def main() -> int:
     check("index rawMultiOutletCards is 85", int(quality.get("rawMultiOutletCards") or 0) == 85, str(quality.get("rawMultiOutletCards")))
     check("index multiOutletCards is clean count 81", int(quality.get("cleanMultiOutletCards") or 0) == 81 and int(quality.get("multiOutletCards") or 0) == 81, f"{quality.get('cleanMultiOutletCards')}/{quality.get('multiOutletCards')}")
     check("index storiesWithTwoSharedDetails matches live hand-check for Round 20 strict facts", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for story in stories.values() if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("nonNews") and len(story.get("sharedFacts") or []) >= 2), str(quality.get("storiesWithTwoSharedDetails")))
-    check("index storiesWithTwoRealDetails reaches 40", int(quality.get("storiesWithTwoRealDetails") or 0) >= 40, str(quality.get("storiesWithTwoRealDetails")))
+    check("index keeps three separate Round 21 shared-detail numbers", int(quality.get("storiesWithTwoSharedDetails") or 0) == 16 and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 16 and int(quality.get("storiesWithNoSharedDetail") or 0) == 24 and "storiesWithTwoRealDetails" not in quality, f"{quality.get('storiesWithTwoSharedDetails')}/{quality.get('storiesWithOneSharedPlusOutletDetail')}/{quality.get('storiesWithNoSharedDetail')}")
     check("About row count matches round20 shared-detail hand-check", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for card in hand.get("cards") or [] if len(card.get("expected_facts") or []) >= 2))
     check("titleDuplicateGroups is 0", int(quality.get("titleDuplicateGroups") or 0) == 0)
     check("duplicateLinks is 0", int(quality.get("duplicateLinks") or 0) == 0)
@@ -219,7 +219,7 @@ def main() -> int:
     app_text = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
     about_text = (ROOT / "docs" / "about.html").read_text(encoding="utf-8")
     check("single-fact UI says One detail in common and renders the fact", "One detail in common" in app_text and "facts.length === 1" in app_text and "facts.map" in app_text)
-    check("About loads cache-busted runs.js round 20", "runs.js?v=round20" in about_text)
+    check("About loads cache-busted runs.js round 21", "runs.js?v=round21" in about_text)
 
     if failures:
         print(f"Round 18 fact quality gate FAILED ({len(failures)} of {checks} checks):")

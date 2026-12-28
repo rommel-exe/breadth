@@ -59,15 +59,26 @@ def main() -> int:
 
     # Distinct real detail count from the live data.
     current: dict[str, list[str]] = {}
+    x_count = 0
+    y_count = 0
+    z_count = 0
     for story in clean:
         sid = str(story.get("id"))
-        details = c._round20_card_real_details(story)
+        audit = c._round21_card_audit(story)
+        details = [item["text"] for item in audit["items"]]
         check("real details are distinct " + sid, len(details) == len({d.lower() for d in details}), str(details))
         current[sid] = details
-    x_count = sum(1 for details in current.values() if len(details) >= 2)
-    check("real-detail count X reaches 40", x_count >= 40, str(x_count))
-    check("index storiesWithTwoRealDetails equals counted X", int(quality.get("storiesWithTwoRealDetails") or 0) == x_count, f"index={quality.get('storiesWithTwoRealDetails')} counted={x_count}")
-    check("About line uses real-detail count on clean denominator", int(quality.get("storiesWithTwoRealDetails") or 0) == x_count and int(quality.get("cleanMultiOutletCards") or 0) == 81)
+        if len(audit["shared"]) >= 2:
+            x_count += 1
+        elif len(audit["shared"]) == 1 and audit["detail"]:
+            y_count += 1
+        elif not audit["shared"]:
+            z_count += 1
+    check("shared-two count X stays honest at 16", x_count == 16, str(x_count))
+    check("index storiesWithTwoSharedDetails equals counted X", int(quality.get("storiesWithTwoSharedDetails") or 0) == x_count, f"index={quality.get('storiesWithTwoSharedDetails')} counted={x_count}")
+    check("index storiesWithOneSharedPlusOutletDetail equals counted Y", int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == y_count, f"index={quality.get('storiesWithOneSharedPlusOutletDetail')} counted={y_count}")
+    check("index storiesWithNoSharedDetail equals counted Z", int(quality.get("storiesWithNoSharedDetail") or 0) == z_count, f"index={quality.get('storiesWithNoSharedDetail')} counted={z_count}")
+    check("About uses three separate numbers on clean denominator", int(quality.get("cleanMultiOutletCards") or 0) == 81 and "storiesWithTwoRealDetails" not in quality)
 
     # Verdict file covers all 81 clean cards with matching counts.
     check("verdict file covers all 81 clean cards", len(verdicts.get("cards") or []) == 81 and {str(card.get("id")) for card in verdicts.get("cards") or []} == clean_ids, f"{len(verdicts.get('cards') or [])}")
@@ -140,9 +151,11 @@ def main() -> int:
     check("front page has News as of element", 'id="newsAsOf"' in index_html)
     check("front page renders News as of time", "News as of ${updated}" in app_text)
     check("front page shows stale line over 3 hours", "minutes >= 180" in app_text and "over 3 hours old" in app_text)
-    check("About uses Round 20 cache bust", "runs.js?v=round20" in about_text)
-    check("About renders real-details row", "Stories with 2 or more real details" in runs_text and "storiesWithTwoRealDetails" in runs_text)
-    check("About renders real-details summary", 'id="realDetailsSummary"' in runs_text)
+    check("About uses Round 21 cache bust", "runs.js?v=round21" in about_text)
+    check("About renders two shared details row", "Two or more shared details" in runs_text and "storiesWithTwoSharedDetails" in runs_text)
+    check("About renders one shared plus one outlet detail row", "One shared detail plus one outlet detail" in runs_text and "storiesWithOneSharedPlusOutletDetail" in runs_text)
+    check("About renders no shared detail row", "No shared detail" in runs_text and "storiesWithNoSharedDetail" in runs_text)
+    check("About drops old combined real-details rows", "Stories with 2 or more real details" not in runs_text and "realDetailsSummary" not in runs_text and "storiesWithTwoRealDetails" not in runs_text)
 
     # Prior gates preserved: 7 split cases and recall fixture files exist.
     wrong_merges = json.loads((ROOT / "tests" / "round12_wrong_merges.json").read_text(encoding="utf-8"))

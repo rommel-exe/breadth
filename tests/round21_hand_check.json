@@ -1,0 +1,1020 @@
+{
+  "round": 21,
+  "method": "current live snapshot; each counted detail is a strict shared fact or one attributed outlet detail that is a complete sentence with a new number/name/date/place, not a restatement, opinion, contradiction or duplicate; detail_count counts shared details plus the outlet detail line",
+  "total_cards": 81,
+  "counts": {
+    "two_or_more_real_details": 32,
+    "one_real_detail": 47,
+    "zero_real_details": 2
+  },
+  "shared_two_or_more": 16,
+  "one_shared_plus_outlet": 16,
+  "no_shared_detail": 24,
+  "benchmark_accepted_cards": 25,
+  "cards": [
+    {
+      "id": "s_003542e5f19c",
+      "headline": "Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 4,
+      "shared_detail_count": 4,
+      "outlet_detail_count": 0,
+      "details": [
+        "A 48-hour Christmas truce between Ukraine and Russia was largely holding ahead of its expiry on Friday night, though Moscow had not yet responded to calls for an extension.",
+        "Russia launched 52 attack drones just before the first of three US-brokered holiday truces took effect in Ukraine.",
+        "A two-day Christmas ceasefire appears to be holding.",
+        "Soldiers in Zaporizhzhia region welcome the temporary truce but have doubts it will produce long term benefits."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_0c9bf0523cde",
+      "headline": "British ace to skip Australian Open to protect comeback",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Former British No.1 Jack Draper, who shot to No.4 in the world before being bedevilled by injuries, has withdrawn from Australian Open qualifying.",
+        "Briton has not played since August due to bone bruising."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_101228c0e481",
+      "headline": "‘Lost one of our own’: Police officer dies chasing man from station",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Queensland Police have lost one of their own after a chain of events ended in a devastating outcome no one expected."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_147cf39941c7",
+      "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_1aae61323d75",
+      "headline": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "A Dutch court has ordered an immediate ban on the sale of Meta glasses in the Netherlands, citing privacy concerns."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_1b436cd0771b",
+      "headline": "Victorian Coalition fury as One Nation joins with Greens and Labor to thwart bid to rush new bail laws",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "One Nation sinks Jess Wilson’s bail bill on Christmas Eve."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_20bfca2bd422",
+      "headline": "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_20cf914f0254",
+      "headline": "Middle East energy giant returns with $615 million deal for piece of Browse gas project",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "The purchase of the 10.67 per cent stake comes just six weeks after the Abu Dhabi investor agreed a $2 billion entry into the North West Shelf."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_231c37a377d3",
+      "headline": "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_2357975317a9",
+      "headline": "Wet and chilly Christmas but spirit of giving strong",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "A wet and windy Christmas Day in Australia's most populous city has kept residents away from beaches with a warning to stay safe on the roads."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_23da33110f41",
+      "headline": "Jelena Dokic announces engagement to partner Yane Veselinov",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Australian tennis star Jelena Dokic has ended the year with the happiest news of all, announcing her engagement to Melbourne hospitality manager Yane Veselinov."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_27011636a132",
+      "headline": "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "A retired UFC star and former interim lightweight champion says he has permanent brain damage.",
+        "Legendary UFC star Dustin Poirier has revealed he is suffering from “irreversible” brain damage."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_286b549b59f3",
+      "headline": "The theatre was bombed, but Ukraine’s Christmas show will go on",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "A ballet based on the life of the composer of Ukraine’s most famous song will premiere weeks after a Russian attack damaged Kyiv’s Opera House and killed a member of the orchestra."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_2f05eef6f55b",
+      "headline": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Chad's president insists his forces will track down Boko Haram militants who have fled the African nation after an attack that killed 56 soldiers."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_330bcdb419a2",
+      "headline": "Pope Leo prays for ‘peace of Christmas’ as Ukraine-Russia truce mostly holds",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Thousands of Catholic faithful gathered at the Vatican on Thursday (December 24) as Pope Leo lamented the \"tangled threads\" of world affairs during a Christmas Eve Mass in St. Peter's Basilica.",
+        "Pope Leo has spoken about the risks posed by AI in his Christmas Day sermon in St Peter's Basilica."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_34ed595d863a",
+      "headline": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "The US International Trade Commission has recommended a four-year regime of tariff and quota restrictions on lamb imports to protect America’s domestic industry."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_3699eba6bffd",
+      "headline": "Australia faces spin crisis ahead of India tour after another batting collapse",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Australia was ripped apart by a part-time spinner at the MCG, exposing a frightening weakness that threatens to detonate the upcoming India tour."
+      ],
+      "benchmark": "zero_shared"
+    },
+    {
+      "id": "s_3872db8bec68",
+      "headline": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Jake Paul has suffered a stunning knockout loss to Cedric Doumbe in their cruiserweight contest in Dubai.",
+        "Frenchman flattens Paul with one second left in the sixth round."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_489360d878ad",
+      "headline": "A controversial decision to retire Cameron Bancroft paid off as the Thunder pick up crucial BBL win",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_4bfb2a683b4b",
+      "headline": "Head-on crash in regional NSW leaves one dead, five injured",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "A man has died and a woman is in a serious condition following a two-vehicle collision in the Bega Valley on Sunday afternoon."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_51656d7cceec",
+      "headline": "Human body parts found in strange package on riverbank",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Human body parts have been uncovered in a suspicious package at a rivermouth, prompting a homicide investigation.",
+        "Human remains found by fisherman at Bundaberg river mouth."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_5320d972f4a0",
+      "headline": "Oakleigh Chargers captain and Caulfield Grammar footballer Boyden George dies at age 18",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "The football community has led a chorus of tributes for a talented 18-year-old athlete who died in a crash in the Wheatbelt days after he signed a contract with the South Fremantle Bulldogs."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_547f1b46308c",
+      "headline": "UN confirms Catherine Pollard as interim chief",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Guyanese diplomat Catherine Pollard will become the first woman to lead United Nations when she becomes interim secretary general in January."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_5d55d431628a",
+      "headline": "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "New business loans face the prospect of two-week delays as the banks are shut out of the nation’s corporate registers.",
+        "Corporate regulator Asic apologises for disruption to business as blood donor medical records at research institute exposed."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_5e158844732e",
+      "headline": "Father dies after being hit by rubbish truck on Christmas Eve",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_5ebb805571be",
+      "headline": "Bunnings warns all online customers they may have been affected in cyber-attack",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Hardware giant’s emails come as Electrolux reveals 18,000 online customers’ credit card details could have been stolen."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_5ffa885aa9ab",
+      "headline": "Ukraine fears Russia planning large-scale attack between ceasefires",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Russian missile and drone strikes on Kyiv killed one person and injured 13 others shortly after a 48-hour Christmas ceasefire expired Friday, Ukrainian authorities said.",
+        "President calls on Ukrainians to be vigilant after strikes on Kyiv and says some of the missiles used were from North Korea."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_64e8cbf9ab1f",
+      "headline": "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Best-selling author slams social media criticism of the casting of British actor Paapa Essiedu as Professor Severus Snape in the new Harry Potter TV show."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_6ad4373bcadf",
+      "headline": "‘People clinging to the walls’: Deadly stampede ahead of French rapper’s concert",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "At least 21 people – mostly young women – were killed in a crush as thousands of fans headed to a stadium in Cameroon’s capital to see Tiakola, who has now cancelled the rest of his African tour."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_6ba08a87c029",
+      "headline": "WA iron ore: Fortescue seals deal with China’s iron ore cartel CMRG",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Andrew Forrest’s Fortescue has finalised a brutal negotiation with China’s iron ore buying cartel that has sent shares soaring more than 6 per cent."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_6d0d22a4fc96",
+      "headline": "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "Scans have confirmed English legspinner Jafer Chohan suffered a facial fracture after a sickening collision that left blood on the SCG turf on Saturday night.",
+        "An English import was taken to hospital in an ambulance after a horror on-field collision in the Sixers' BBL win over the Heat."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_6de5cdaacd12",
+      "headline": "Rashford snaps goal drought to lift Man United",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Marcus Rashford's first goal for Manchester United in two years lifted the club entirely out of the relegation zone in their 2-0 home victory to Nottingham Forest."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_6df7ce934969",
+      "headline": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_7336298cd650",
+      "headline": "Queen Camilla misses royal family Christmas church service after falling ill with flu",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Queen Camilla will not attend the royal family’s Christmas church service on Friday after falling ill with the flu."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_74a3aff7f8c7",
+      "headline": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader",
+        "Israel also carried out 21 airstrikes on the Shaara Heights near Nabi Chit, with eight fighter jets taking part in the attacks, two security officials and witnesses told Reuters."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_765100dc1ab3",
+      "headline": "Elderly woman dies after man pulled from house fire in Logan",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "An elderly woman is dead and a man is fighting for life after they were pulled from a burning home in a suburb in southeastern Queensland."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_774de33b7493",
+      "headline": "Syd-Hob turns brutal as boats retire",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "The Sydney to Hobart has turned into a fast-moving offshore battle, with the front pack breaking clear and the fleet already hit by retirements.",
+        "Tribeca LOYAL is leading the Sydney to Hobart."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_779e1e48402d",
+      "headline": "Bridge closes until January 18 as council begins 24-hour maintenance blitz",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "An iconic bridge will be closed for essential maintenance in the longest vehicle shutdown in the structure’s history, impacting 100,000 daily motorists.",
+        "Brisbane’s iconic Story Bridge will be closed for three weeks."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_784d616d4cd2",
+      "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Liverpool became the latest to depart East Yorkshire without a Premier League victory."
+      ],
+      "benchmark": "zero_shared"
+    },
+    {
+      "id": "s_7868f877844e",
+      "headline": "Perth Scorchers all-rounder Aaron Hardie says men in orange ready to unleash on Melbourne Stars",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Aaron Hardie says the Perth Scorchers are ready to unleash against Melbourne Stars on Boxing Day."
+      ],
+      "benchmark": "zero_shared"
+    },
+    {
+      "id": "s_7877df5cbf42",
+      "headline": "Boland and Carey bring the MCG to its feet",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "Hometown heroes Scott Boland and Todd Murphy breathed life into Australia’s flagging campaign with crucial late strikes, but the hosts face a brutal day in the heat to keep any hopes alive.",
+        "Australia off-spinner Todd Murphy has praised the bravery of Alex Carey after the wicketkeeper added another stunning entry to his long list of catches when positioned up to the stumps."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_78c241171726",
+      "headline": "Former NSW Liberal candidate Scott Yung charged over unlawful election donations",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Former Liberal Party candidate Scott Yung has been charged with allegedly accepting unlawful indirect campaign contributions related to his 2019 NSW state election bid."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_7b1b5c9f92cb",
+      "headline": "‘Alarming’: Urgent calls for tougher regulation on smart glasses",
+      "verdict": "zero_real_details",
+      "detail_count": 0,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 0,
+      "details": [],
+      "benchmark": "zero_shared"
+    },
+    {
+      "id": "s_801083bad381",
+      "headline": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
+      "verdict": "zero_real_details",
+      "detail_count": 0,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 0,
+      "details": [],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_827d3facdd46",
+      "headline": "Too soon to blame Russia for blast: Serbia’s presidential frontrunner",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Serbia's Radomir Saicic is tipped to win a presidential race boycotted by the main opposition party and overshadowed by a deadly munitions plant explosion."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_85c49d0c5536",
+      "headline": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "A young father is missing, feared dead after going kayaking in Victoria’s northwest on Boxing Day.",
+        "There’s been a tragic update in the search for a 24-year-old father who went missing on Boxing Day near Swan Hill in northern Victoria."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_8a5e55ced23e",
+      "headline": "Brisbane bigs star as Bullets ride out Taipans wave",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Brisbane have weathered a back-and-forth Queensland derby to secure an important 16-point victory over Cairns in the NBL."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_8f515cea3fb5",
+      "headline": "Supermaxis eye Sydney to Hobart glory as brutal history warns favourites face greatest peril",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "After two early retirements, the Johnston brothers are cutting two siblings from their Sydney to Hobart crew to chase overall glory in the 2026 race."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_8fbf86dd23da",
+      "headline": "Damaging winds and flood alerts hit NSW coast during wild Christmas storm",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "Emergency crews warned South Coast residents might have to flee their homes.",
+        "Wild footage has emerged of the moment a group of people were lashed by massive waves at a popular NSW beach as the state battles a cold, wet Christmas Day."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_93fc2a8e5bed",
+      "headline": "Protest against new Israeli government turns violent",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Water cannon is fired at pro-Netanyahu protesters amid clashes with police",
+        "Thousands of government opponents are demonstrating in Tel Aviv against Israel's new government led by Prime Minister Gadi Eisenkot, clashing with police."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_94d399b75126",
+      "headline": "Captain’s runs keep Australia alive but they can’t win without his wickets",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Pat Cummins has his second Test fifty this summer."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_972a7072576c",
+      "headline": "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Convicted mushroom killer Erin Patterson is set to see out her third Christmas in a maximum-security prison as she nervously awaits the first hurdle in her latest court bid."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_a345f8ab0a3d",
+      "headline": "Crackdown targets alleged NDIS scammers",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Nine out of 10 offenders found guilty of defrauding the National Disability Insurance Scheme faced custodial sentences this year."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_a4d03225dc54",
+      "headline": "First trailer for The Legend of Zelda movie released",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Trailer confirms Sam Neill's posthumous Zelda role",
+        "Uli Latukefu will play Ganondorf."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_a7e4be438ebe",
+      "headline": "Card details stolen in major hack on popular label",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "The investigation follows a separate breach at fashion retailer Supré, which apologised to 32,000 online shoppers after hackers stole credit card details over six weeks.",
+        "Supré has discovered an external website analytics service had allowed hackers to capture the personal information of customers who placed orders."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_aa029d74d57a",
+      "headline": "England seize upper hand against South Africa in second Test despite Bavuma defiance",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "England's sparkling bowlers restricted South Africa to 247 on day one of the second Test.",
+        "Only captain Temba Bavuma spared the Proteas from total collapse."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_aec576ae9607",
+      "headline": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "Emergency services rushed to the scene following reports of a house fire in Booragoon on Thursday evening.",
+        "Man, 37, charged over Christmas Eve house fire which left property with $500,000 damage bill."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_b3060907d8d7",
+      "headline": "Renshaw to miss Boxing Day Test, replacement locked in",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 3,
+      "shared_detail_count": 3,
+      "outlet_detail_count": 0,
+      "details": [
+        "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson.",
+        "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out.",
+        "Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_b3f0d7b7d193",
+      "headline": "Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks this summer",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Aussies have been warned to avoid wearing yellow while swimming in the ocean to reduce the likelihood they fall victim to a shark attack."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_b57a694da169",
+      "headline": "Weather cans controversial beach party",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Partygoers have abandoned controversial beach parties in Sydney."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_b6e6412fbc57",
+      "headline": "Loved the first Harry Potter film? The new show does it better",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "It’s been six years and 40,000 auditions."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_b6faba34045a",
+      "headline": "Alleged Xmas intruder rescued after chase",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Accused Christmas Eve intruder rescued in Diggers Rest."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_c16ad690b98e",
+      "headline": "A supermoon will light up the night sky on Christmas Eve – here’s the best time to view it in Australia",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "December’s Cold Moon – the third and final supermoon of 2026 – appeared as a Christmas Eve supermoon across Australian skies.",
+        "The first supermoon to fall on Christmas eve since 1787 will be an early treat for budding stargazers, but timing is key."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_c6d042620744",
+      "headline": "VietJet Australia’s first plane arrives to take on Qantas and Virgin",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "A brand-new budget domestic airline has landed in Australia, with plans to launch across the country in 2027.",
+        "Named after a native flower, the aircraft landed in Brisbane on Christmas Eve."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_c845418a238f",
+      "headline": "China threatens retaliation after Trump signs bill restricting chips",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Soon after announcing the US had agreed to extend a trade truce with China, Donald Trump moved to restrict the communist nation's access to American AI chips."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_ca1d189c23fd",
+      "headline": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Rugby league great Nathan Cleary and soccer star Mary Fowler have announced their engagement with a series of snowy photos posted to her social media.",
+        "Penrith captain Nathan Cleary has popped the question to Manchester City star Mary Fowler after more than three years of dating."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_cc57483d506e",
+      "headline": "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Prime Minister Anthony Albanese is bleeding support from almost every corner of the electorate, with Victorians, Queenslanders, women, part-time workers, mortgage-holders, young Australians."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_ccdcf9524509",
+      "headline": "Labor’s NDIS freeze puts promised disability pay rises at risk",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Mum’s fear as NDIS halves her daughter’s care hours."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_cd043eb9f5a2",
+      "headline": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "Tasmanian GPs are warning the public to protect vulnerable residents after Covid cases more than doubled in three weeks.",
+        "Rise in Covid-19 notifications in November is likely due to lower population immunity and the new PJ.2.1 variant, authorities say."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_d433ff4b035e",
+      "headline": "Christmas Day retirement home fire kills 14 in Brazil",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "A fire at a retirement home killed at least 14 people on Christmas Day (December 25) in Porto Belo, a coastal city in southern Brazil's Santa Catarina state, local authorities said."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_d9909dbdf715",
+      "headline": "Stunning catch sends Steve Smith on his way",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test.",
+        "Glenn Phillips’ stunning catch sparked another good day for New Zealand, who finished 119 behind with seven wickets remaining."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_e2b8cc875b2d",
+      "headline": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "Eve Markoski-Wood has finally broken her social media silence after her stepfather, ex-Bachelor star Sam Wood, was arrested on domestic violence charges."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_eaec47d61848",
+      "headline": "Aussies set to spend big in Boxing Day blitz",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Boxing Day sales forecast to hit $1.64 billion as retailers urge shoppers out."
+      ],
+      "benchmark": "not_listed"
+    },
+    {
+      "id": "s_ec44630ac263",
+      "headline": "Police hunt rider after tunnel escape",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 0,
+      "details": [
+        "A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane’s tunnel network during a police pursuit."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_f032449133ae",
+      "headline": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "A return to Bangladesh was being planned between December 25 and 28 under the direction of ousted Prime Minister Sheikh Hasina.",
+        "Hasina was sentenced to death in absentia for crimes against humanity over a crackdown on protesters in 2024."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_f2c98e6a4683",
+      "headline": "US military repositions 19 tanker planes to Florida amid rising Cuba invasion fears",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 3,
+      "shared_detail_count": 3,
+      "outlet_detail_count": 0,
+      "details": [
+        "The US military has repositioned almost 20 tanker planes from around the country to Florida, just a stone’s throw from Cuba, over the last 24 hours, flight data has shown.",
+        "The US military is conducting amphibious and maritime training exercises in the Caribbean Sea near Cuba as questions mount over a potential US invasion.",
+        "Trump is weighing military strikes in Cuba as top advisers urge caution."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_f3e9db0b5437",
+      "headline": "Bodies of three children found as search continues for missing brothers off Bicheno",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "Two more bodies have been located following the discovery of three children in waters off Tasmania’s east coast, in what is the worst recreational boating accident in the state since the 1990s.",
+        "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_f4138280f691",
+      "headline": "'Anyone's game' ahead of tricky Sydney to Hobart finish",
+      "verdict": "one_real_detail",
+      "detail_count": 1,
+      "shared_detail_count": 0,
+      "outlet_detail_count": 1,
+      "details": [
+        "Tribeca Loyal takes narrow lead into Bass Straight followed by InfoTrack."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_f521e437bc06",
+      "headline": "No money, no homes, no hope: Nepal flood survivors despair at slow progress",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "More than four months after floods and landslides killed 34 Australians in Nepal, the extraordinary way Aussies have responded has been revealed.",
+        "More than $20m raised by Australians to rebuild Nepal after deadly floods."
+      ],
+      "benchmark": "rejected"
+    },
+    {
+      "id": "s_facd6953ea18",
+      "headline": "Police arrest driver after man allegedly stabbed in chest with spear gun",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 1,
+      "outlet_detail_count": 1,
+      "details": [
+        "A 39-year-old man is in police custody following an alleged spear gun attack at a service station in Newcastle’s west on Sunday morning.",
+        "NSW Police arrested a man in Newcastle after he fled the scene of an alleged assault in a Jeep."
+      ],
+      "benchmark": "accepted"
+    },
+    {
+      "id": "s_fddaaa70ace0",
+      "headline": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+      "verdict": "two_or_more_real_details",
+      "detail_count": 2,
+      "shared_detail_count": 2,
+      "outlet_detail_count": 0,
+      "details": [
+        "A tropical low is expected to strengthen and become Cyclone Owen before it crosses the coast in far north Queensland.",
+        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast."
+      ],
+      "benchmark": "accepted"
+    }
+  ]
+}
