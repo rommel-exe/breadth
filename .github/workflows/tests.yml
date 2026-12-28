@@ -1,7 +1,7 @@
 name: Tests
 
-# Offline checks only: no feeds, no Google or Bing, no network.
-# Bot data commits touch only docs/data/index.json, docs/data/stories/,
+# Offline checks only: no feeds, no Google or Bing, no network. Bot data
+# commits touch only docs/data/index.json, docs/data/stories/,
 # docs/data/health.json and docs/data/runs.json, so they do not match these
 # path filters and do not start a test run.
 on:
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       # The JS checks cover time-zone labels and site rendering. A missing node
       # must fail the run, never skip those checks silently.
@@ -44,3 +44,54 @@ jobs:
 
       - name: Run offline adversarial checks
         run: python tests/adversarial_check.py
+
+      - name: Round 24 empty cards and headline-only badges
+        run: python tests/round24_empty_cards_check.py
+
+      - name: Round 24 fact distinctness, sentence shape and freshness
+        run: python tests/round24_fact_distinctness.py
+
+      - name: Round 24 headline backing
+        run: python tests/round24_headline_backing.py
+
+      - name: Round 24 section majority
+        run: python tests/round24_section_check.py
+
+      - name: Round 25 data rewind guard
+        run: python tests/round25_no_data_rewind.py
+
+      - name: Round 25 story progression
+        run: python tests/round25_progression_check.py
+
+      - name: Round 25 section majority
+        run: python tests/round25_section_check.py
+
+      - name: Round 25 text lint and fact freshness
+        run: python tests/round25_text_lint.py
+
+      - name: Round 25 zero-fact and headline-only state
+        run: python tests/round25_zero_fact_state.py
+
+      - name: Round 26 duplicate event check
+        run: python tests/round26_duplicate_event_check.py
+
+      - name: Round 26 fact support truth by distinct report
+        run: python tests/round26_fact_support_truth.py
+
+      - name: Round 27 empty-snippet support exclusion
+        run: python tests/round27_empty_snippet_support.py
+
+      - name: Round 27 fact shape and freshness
+        run: python tests/round27_fact_shape.py
+
+      - name: Round 27 snippet topic and headline-only flags
+        run: python tests/round27_snippet_topic.py
+
+      - name: Round 28 fact originality (no copied outlet sentence)
+        run: python tests/round28_fact_originality.py
+
+      - name: Round 28 copy support by distinct report
+        run: python tests/round28_copy_support.py
+
+      - name: Round 28 section majority and written tie order
+        run: python tests/round28_section_majority.py
