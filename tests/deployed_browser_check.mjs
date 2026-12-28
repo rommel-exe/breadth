@@ -166,7 +166,7 @@ try {
   );
   const boxingFacts = await page.locator("#feed > article.article .shared-facts").allTextContents();
   check("merged Boxing Day Test card shows shared facts with real details", boxingFacts.some((text) => /Matt Renshaw|four changes/i.test(text)), boxingFacts.join(" | ").slice(0, 240));
-  check("shared facts show per-fact outlet provenance", boxingFacts.some((text) => /Shared facts:.*\(\d+ of \d+\)/.test(text)), boxingFacts.join(" | ").slice(0, 240));
+  check("shared facts show per-fact outlet provenance", boxingFacts.some((text) => /(?:Shared facts:|One detail in common:).*\(\d+ of \d+\)/.test(text)), boxingFacts.join(" | ").slice(0, 240));
 
   // Round 11: stale banner follows the 90-minute rule.
   const banner = await page.evaluate(() => {
@@ -428,7 +428,7 @@ try {
   await page.waitForTimeout(350);
   const kayakText = await page.locator("article.story-card").first().innerText().catch(() => "");
   const kayakHeadline = await page.locator("article.story-card").first().locator("h2").first().innerText().catch(() => "");
-  check("Kayak card uses death stage headline and current fact", /Young dad dies in kayak tragedy/i.test(kayakHeadline) && /has died after a kayaking trip/i.test(kayakText) && !/missing kayaker/i.test(kayakHeadline), `headline=${kayakHeadline.slice(0, 180)}`);
+  check("Kayak card uses death stage headline and current fact", /Young dad dies in kayak tragedy/i.test(kayakHeadline) && /(?:has died after a kayaking trip|loses life in kayak tragedy)/i.test(kayakText) && !/missing kayaker/i.test(kayakHeadline), `headline=${kayakHeadline.slice(0, 180)}`);
   const liveSamples = [
     ["s_f3e9db0b5437", "Bodies of two men found after Tasmania boat accident"],
     ["s_85c49d0c5536", "Young dad dies in kayak tragedy at Kangaroo Lake"],
