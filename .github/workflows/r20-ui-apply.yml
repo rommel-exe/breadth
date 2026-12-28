@@ -1,0 +1,22 @@
+name: r20-ui-apply
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply UI tar
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          curl -fsSL "https://tmpfiles.org/dl/1798436493.cbf9dac779510201/wyA08DdGYm63/r20ui.tar.gz" -o /tmp/r20ui.tar.gz
+          tar -xzf /tmp/r20ui.tar.gz
+          git add -A
+          git rm -f .github/workflows/r20-ui-apply.yml || true
+          git commit -m "Round 20: non-news puzzle label with no outlet coverage line"
+          git pull --rebase origin main
+          for i in 1 2 3; do git push origin HEAD:main && break || sleep 4; done
