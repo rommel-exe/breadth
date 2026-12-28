@@ -405,10 +405,10 @@ try {
   await page.waitForTimeout(350);
   const emptyCardText = await page.locator("article.story-card").first().innerText().catch(() => "");
   check("filled s_3699 card shows West Australian detail on deployed page", /Part-time spinner exposes Australia weakness/i.test(emptyCardText) && /Detail from The West Australian/i.test(emptyCardText) && /part-time spinner tore through Australia/i.test(emptyCardText), emptyCardText.replace(/\s+/g, " ").slice(0, 240));
-  await page.locator("#search").fill("Trump to allow China AI chip export bill");
+  await page.locator("#search").fill("China threatens retaliation after Trump signs bill");
   await page.waitForTimeout(350);
   const followCardText = await page.locator("article.story-card").first().innerText().catch(() => "");
-  check("chips bill follow-up card shows earlier card in visible follow-up chain", /Follow-up chain: Trump China AI chip bill/i.test(followCardText) && /Earlier/i.test(followCardText) && /China threatens retaliation/i.test(followCardText), followCardText.replace(/\s+/g, " ").slice(0, 300));
+  check("chips bill follow-up card shows later card in visible follow-up chain", /Follow-up chain: Trump China AI chip bill/i.test(followCardText) && /Later/i.test(followCardText) && /Trump to allow China AI chip export bill/i.test(followCardText), followCardText.replace(/\s+/g, " ").slice(0, 300));
   // Round 25 live checks: headline-only state, follow-up chains, progression and section samples.
   await page.locator("#search").fill("Loved the first Harry Potter film");
   await page.waitForTimeout(350);
