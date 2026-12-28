@@ -50,19 +50,30 @@ def main() -> int:
         if missing:
             failures.append(f"{event.get('id')}: missing saved article link(s)")
             continue
-        ids = {story_by_link.get(link) for link in links}
-        if len(ids) != 1 or None in ids:
-            grouped = []
-            for link in links:
-                article = by_link.get(link) or {}
-                grouped.append(f"{article.get('outlet')}: {str(article.get('title') or '')[:55]} -> {story_by_link.get(link)}")
-            failures.append(f"{event.get('id')}: split into {len(ids)} stories | " + " || ".join(grouped))
+        groups = event.get("groups")
+        if groups:
+            group_ids = [{story_by_link.get(links[i]) for i in group if i < len(links)} for group in groups]
+            all_ids = set().union(*group_ids) if group_ids else set()
+            if None in all_ids or any(len(ids) != 1 for ids in group_ids) or len(all_ids) != len(groups):
+                grouped = []
+                for link in links:
+                    article = by_link.get(link) or {}
+                    grouped.append(f"{article.get('outlet')}: {str(article.get('title') or '')[:55]} -> {story_by_link.get(link)}")
+                failures.append(f"{event.get('id')}: expected {len(groups)} distinct cards | " + " || ".join(grouped))
+        else:
+            ids = {story_by_link.get(link) for link in links}
+            if len(ids) != 1 or None in ids:
+                grouped = []
+                for link in links:
+                    article = by_link.get(link) or {}
+                    grouped.append(f"{article.get('outlet')}: {str(article.get('title') or '')[:55]} -> {story_by_link.get(link)}")
+                failures.append(f"{event.get('id')}: split into {len(ids)} stories | " + " || ".join(grouped))
     if failures:
         print(f"FAIL Round 12 recall gate: {len(failures)} event(s) left split")
         for line in failures[:8]:
             print("  " + line)
         return 1
-    print(f"PASS Round 12 recall gate: {len(events)}/{len(events)} events merged (Bunnings/Electrolux, Wilson sitting)")
+    print(f"PASS Round 12 recall gate: {len(events)}/{len(events)} events correct (Bunnings and Electrolux split, Wilson sitting merged)")
     return 0
 
 

@@ -1879,8 +1879,8 @@ round16_cards = [
 round16_two_plus = sum(1 for story in round16_cards if len(story.get("sharedFacts") or []) >= 2)
 round16_fact_coverage = (round16_two_plus / len(round16_cards)) if round16_cards else 0.0
 check(
-    "Round 17: at least 15 of 78 multi-outlet cards show 2+ complete shared details",
-    len(round16_cards) == 78 and round16_two_plus >= 15,
+    "Round 18: at least 15 of 86 multi-outlet cards show 2+ complete shared details",
+    len(round16_cards) == 86 and round16_two_plus >= 15,
     f"{round16_two_plus}/{len(round16_cards)} = {round16_fact_coverage:.1%}",
 )
 round12_headline_fact_errors = []
@@ -1977,7 +1977,7 @@ check(
 for round12_script, round12_label in [
     ("round11_recall_check.py", "Round 11 recall hard set still 76/76 merged"),
     ("round12_wrong_merge_check.py", "Round 12 six wrong merges split"),
-    ("round12_recall_check.py", "Round 12 Bunnings/Electrolux and Wilson sitting merged"),
+    ("round12_recall_check.py", "Round 18 Bunnings/Electrolux split and Wilson sitting merged"),
     ("round16_fact_quality_check.py", "Round 16 real details and 30/78+ coverage"),
     ("round13_recall_check.py", "Round 13 restored merges and same-outlet updates"),
 ]:

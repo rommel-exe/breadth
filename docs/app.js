@@ -616,15 +616,18 @@ function renderMultiStoryCard(story) {
       .filter((item) => item && item.fact)
       .map((item) => [String(item.fact), item])
   );
-  const factsMarkup = story.sharedFactsFew || facts.length === 0
+  const factItems = facts.map((fact) => {
+    const support = supportByFact.get(String(fact));
+    const count = support && Number(support.outlets) > 0 && Number(support.total) > 0
+      ? ` (${Number(support.outlets)} of ${Number(support.total)})`
+      : "";
+    return `${escapeHtml(fact)}${count}`;
+  });
+  const factsMarkup = facts.length === 0
     ? `<p class="shared-facts few">Outlets share few details on this story.</p>`
-    : `<p class="shared-facts"><strong>Shared facts:</strong> ${facts.map((fact) => {
-        const support = supportByFact.get(String(fact));
-        const count = support && Number(support.outlets) > 0 && Number(support.total) > 0
-          ? ` (${Number(support.outlets)} of ${Number(support.total)})`
-          : "";
-        return `${escapeHtml(fact)}${count}`;
-      }).join(", ")}</p>`;
+    : facts.length === 1
+      ? `<p class="shared-facts"><strong>One detail in common:</strong> ${factItems[0]}</p>`
+      : `<p class="shared-facts"><strong>Shared facts:</strong> ${factItems.join(", ")}</p>`;
   const outletItems = outlets.map((entry) => {
     const info = outletInfo(entry.outlet);
     const name = entry.outletName || info.name || entry.outlet || "Outlet";

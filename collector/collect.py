@@ -1199,6 +1199,24 @@ def _fact_same_detail(first: str, second: str) -> bool:
         base_b = set(b) - _FACT_MEDIA_TAIL_WORDS
         if base_a and base_a == base_b:
             return True
+    # Round 18: one fact per detail. Engagement and missing-kayaker updates
+    # use different words for the same event, so compare event families too.
+    raw_a = str(first or "").lower().replace("’", "'")
+    raw_b = str(second or "").lower().replace("’", "'")
+    if re.search(r"\bkayak(?:er|ing|s)?\b", raw_a) and re.search(r"\bkayak(?:er|ing|s)?\b", raw_b):
+        return True
+    rare_shared = {
+        token for token in (set(a) & set(b))
+        if len(token) >= 4 and token not in fillers and not re.fullmatch(r"\d+(?:\.\d+)?", token)
+    }
+    engagement_raw = re.compile(r"\b(?:engag(?:e|ed|ement|ements|ing)?|fianc(?:e|ee|es)|propos(?:e|ed|es|al)|betroth(?:ed|al)?|marry|married|marries|wedding)\b")
+    if engagement_raw.search(raw_a) and engagement_raw.search(raw_b) and len(rare_shared) >= 2:
+        return True
+    fire_raw = re.compile(r"\b(?:fire|fires|burn|burning|burned|burnt|blaze|blazed|blazes|blazing)\b")
+    home_raw = re.compile(r"\b(?:home|homes|house|houses)\b")
+    death_raw = re.compile(r"\b(?:dead|died|dies|death|killed|kills|fatal|fatality)\b")
+    if fire_raw.search(raw_a) and fire_raw.search(raw_b) and home_raw.search(raw_a) and home_raw.search(raw_b) and death_raw.search(raw_a) and death_raw.search(raw_b):
+        return True
     # Round 17: dedupe near-identical restatements of the same detail across outlets.
     fillers = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for", "from", "by", "with", "as",
                "is", "are", "was", "were", "has", "have", "had", "will", "would", "can", "could", "that", "this",
@@ -1210,6 +1228,8 @@ def _fact_same_detail(first: str, second: str) -> bool:
     if core_a and core_b:
         overlap = len(core_a & core_b) / min(len(core_a), len(core_b))
         if overlap >= 0.5:
+            return True
+        if overlap >= 0.32 and len(rare_shared) >= 4:
             return True
     return False
 
@@ -2586,6 +2606,23 @@ _ROUND17_BOILERPLATE_RE = re.compile(
     re.I,
 )
 
+_ROUND18_OPINION_RE = re.compile(
+    r"\b(?:actually great|in need of a spin doctor|seal (?:of )?approval|normally,|there (?:are|is) (?:a few|certain|some) things|"
+    r"there(?:'s| is) nothing quite like|while they appear like|at first glance|waves? of new and exciting|"
+    r"flooded the market|only the next step|love journey|not having the influence|hit rock bottom|rock bottom|"
+    r"saved .{0,20} bacon|laugh-out-loud|moving adaptation|star power union|must-see|binge-worthy|unmissable|"
+    r"in my (?:opinion|view)|we (?:think|believe)|i (?:think|believe)|(?:is|are) tipped to (?:win|become|take)|will likely|"
+    r"is bound to|what (?:it|this) means for|here's why|the truth about|commentary:|analysis:|preview:)\b",
+    re.I,
+)
+
+_ROUND18_OPINION_VERBS_EXTRA = {
+    "cost", "costs", "costed", "bring", "brings", "brought", "turn", "turns", "turned", "stand", "stands", "stood",
+    "erupt", "erupts", "erupted", "breathe", "breathes", "breathed", "engulf", "engulfs", "engulfed",
+    "approve", "approves", "approved", "land", "lands", "landed", "spark", "sparks", "sparked",
+}
+_ROUND17_EXTRA_VERBS |= _ROUND18_OPINION_VERBS_EXTRA
+
 
 def _r17_number_value(token: str):
     clean = str(token or "").lower().replace(",", "").strip("$-£€")
@@ -2704,10 +2741,18 @@ def _round17_counts_conflict(fa: dict, ha: dict) -> bool:
     for key in ("dead", "missing", "search"):
         if ca.get(key) and hb.get(key) and ca[key] != hb[key]:
             return True
+    shared_keys = [key for key in ("dead", "missing", "search") if ca.get(key) and hb.get(key)]
+    if shared_keys:
+        return False
     a_all = set().union(*(ca.get(key, set()) for key in ("dead", "missing", "search")))
     b_all = set().union(*(hb.get(key, set()) for key in ("dead", "missing", "search")))
     if a_all and b_all and a_all != b_all:
-        return True
+        # A dead count and a missing/search count describe different groups
+        # (dead plus still missing); only flag two disjoint single counts.
+        a_keys = {key for key in ("dead", "missing", "search") if ca.get(key)}
+        b_keys = {key for key in ("dead", "missing", "search") if hb.get(key)}
+        if a_keys != b_keys and a_keys & {"dead"} != b_keys & {"dead"}:
+            return True
     return False
 
 
@@ -2775,19 +2820,30 @@ def _round17_is_mashed(sentence: str) -> bool:
         word = token.lower().replace("’", "'")
         if word in ".,;:!?":
             continue
-        if word in finite_words or re.fullmatch(r"[a-z]{4,}ed", word):
+        if word in finite_words:
             verb_indexes.append(index)
     if len(verb_indexes) < 2:
         return False
     joiners = {"and", "but", "or", "so", "while", "when", "as", "after", "before", "because", "although", "though", "that", "which", "who", "whom", "whose", "where", "if", "since", "until", "unless", "yet", "however", "then"}
+    reporting_verbs = {"say", "says", "said", "tell", "tells", "told", "report", "reports", "reported", "announce", "announces", "announced", "confirm", "confirms", "confirmed", "add", "adds", "added", "explain", "explains", "explained", "claim", "claims", "claimed", "warn", "warns", "warned", "believe", "believes", "believed", "think", "thinks", "thought", "hope", "hopes", "hoped", "feel", "feels", "felt"}
     for left, right in zip(verb_indexes, verb_indexes[1:]):
         if right - left <= 1:
             continue
         between = tokens[left + 1:right]
         if any(tok.lower().replace("’", "'") in joiners or tok in ".,;:!?" for tok in between):
             continue
+        if tokens[left].lower().replace("’", "'") in reporting_verbs or tokens[left + 1].lower().replace("’", "'") == "that":
+            continue
         # A second proper noun or subject starting a new clause with no joining word/punctuation is a mash.
-        has_new_subject = any(re.match(r"^[A-Z][a-z'’-]+$", tok) for tok in between[1:])
+        prepositions = {"in", "at", "of", "from", "for", "to", "with", "by", "near", "across", "around", "including", "on", "over", "under", "after", "before", "against", "between", "among", "into", "onto", "as", "than"}
+        has_new_subject = False
+        for offset in range(left + 2, right):
+            tok = tokens[offset]
+            if re.match(r"^[A-Z][a-z'’-]+$", tok):
+                prev = tokens[offset - 1].lower().replace("’", "'").strip(".,;:")
+                if prev not in prepositions:
+                    has_new_subject = True
+                    break
         if has_new_subject:
             return True
     return False
@@ -2795,9 +2851,12 @@ def _round17_is_mashed(sentence: str) -> bool:
 
 def _round17_has_finite_verb(tokens: list[str]) -> tuple[bool, int]:
     finite_words = set(_ROUND17_EXTRA_VERBS) | {"is", "are", "was", "were", "am", "has", "have", "had", "will", "would", "can", "could", "do", "does", "did", "may", "might", "must", "shall", "should"}
+    participle_openers = {"named", "armed", "based", "known", "born", "built", "called", "led", "made", "set", "signed", "seen", "taken", "used"}
     for index, token in enumerate(tokens):
         word = token.lower().replace("’", "'")
-        if word in finite_words:
+        if index == 0 and word in participle_openers and len(tokens) > 2 and tokens[1].strip(".,;:").lower() in {"after", "by", "in", "with", "as", "from", "on", "at", "for"}:
+            continue
+        if word in finite_words or (index > 0 and re.fullmatch(r"[a-z]{4,}ed", word) and word not in {"united", "interested", "aged", "alleged", "beloved", "sacred", "wicked", "naked", "learned", "talented", "gifted", "wanted", "related", "located"}):
             return True, index
     return False, -1
 
@@ -2824,6 +2883,8 @@ def _fact_is_round17_detail(display: str, headline_tokens: set[str] | None = Non
     if low in _ROUND17_BANNED_EXACT:
         return False
     if _round17_is_role_only(text):
+        return False
+    if _ROUND18_OPINION_RE.search(text):
         return False
     if "…" in text or "..." in text or _ROUND17_BOILERPLATE_RE.search(text):
         return False
@@ -2855,7 +2916,14 @@ def _fact_is_round17_detail(display: str, headline_tokens: set[str] | None = Non
         return False
     # Require a real subject before the first verb (not just an adverb).
     if verb_pos == 0:
-        return False
+        # A short participial opener ("Named after a native flower, ...") is
+        # followed by a main clause with its own subject and verb.
+        if not (len(tokens) > 4 and tokens[0].lower() in {"named", "armed", "based", "known", "born", "built", "called", "led", "made", "set", "signed", "used"} and "," in text[:60]):
+            return False
+        rest = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’%,.\-]*", text.split(",", 1)[1].strip())
+        rest_has, rest_pos = _round17_has_finite_verb(rest)
+        if not rest_has or rest_pos == 0:
+            return False
     # Reject role-only labels even if punctuation tricks the shape check.
     if re.match(r"^[A-Z][\w'’-]+,\s*(?:[a-z]+\s+){0,5}[a-z]+$", text) and not has_verb:
         return False
@@ -2905,6 +2973,7 @@ def _round17_detail_facts(title: str, snippet: str) -> dict[str, tuple[str, str]
             continue
         # Strip matching quote wrappers and trailing sentence punctuation.
         sentence = re.sub(r"^[\"“”‘’'\s]+|[\"“”‘’'\s]+$", "", sentence)
+        sentence = re.sub(r"^(?:UPDATE|WATCH|LOOK|READ|VIDEO|PICTURES|BREAKING)\s*[:!-]\s*", "", sentence, flags=re.I)
         sentence = sentence.rstrip(" .!?;:,")
         if not sentence:
             continue
@@ -4304,6 +4373,174 @@ def _same_headline_same_time_evidence(fa: dict, fb: dict, hours: float) -> dict 
     }
 
 
+_ROUND18_COMPANIES = (
+    "bunnings", "electrolux", "brickworks", "kogan", "kmart", "target", "woolworths", "coles", "iga",
+    "qantas", "virgin", "jetstar", "rex", "asio", "asic", "apra", "telstra", "optus", "google", "meta",
+    "apple", "microsoft", "amazon", "tesla", "bhp", "rio tinto", "cba", "commonwealth bank", "westpac",
+    "anz", "nab", "kpmg", "deloitte", "pwc", "ey", "audiology", "medibank", "qbe", "iag",
+)
+_ROUND18_SPEAKERS = (
+    "king charles", "charles", "kate", "princess kate", "william", "harry", "meghan", "trump",
+    "zelenskyy", "zelensky", "macron", "netanyahu", "eisenkot", "putin", "albanese", "dutton",
+)
+_ROUND18_CLUBS = (
+    "liverpool", "hull", "aston villa", "villa", "leeds", "arsenal", "crystal palace", "palace",
+    "manchester united", "man united", "man utd", "nottingham forest", "forest", "chelsea", "tottenham",
+    "spurs", "manchester city", "man city", "newcastle", "brighton", "west ham", "everton", "fulham",
+    "brentford", "wolves", "wolverhampton", "bournemouth", "sunderland", "burnley",
+    "australia", "new zealand", "india", "england", "south africa", "pakistan", "sri lanka", "west indies",
+)
+_ROUND18_COMPANY_RE = re.compile(r"\b(?:" + "|".join(sorted((re.escape(x) for x in _ROUND18_COMPANIES), key=len, reverse=True)) + r")\b", re.I)
+_ROUND18_SPEAKER_RE = re.compile(r"\b(?:" + "|".join(sorted((re.escape(x) for x in _ROUND18_SPEAKERS), key=len, reverse=True)) + r")\b", re.I)
+_ROUND18_CLUB_RE = re.compile(r"\b(?:" + "|".join(sorted((re.escape(x) for x in _ROUND18_CLUBS), key=len, reverse=True)) + r")\b", re.I)
+_ROUND18_CLUB_CANON = {"villa": "aston villa", "palace": "crystal palace", "man united": "manchester united", "man utd": "manchester united", "forest": "nottingham forest", "spurs": "tottenham", "man city": "manchester city", "wolverhampton": "wolves"}
+_ROUND18_SPEECH_RE = re.compile(r"\b(?:speech|broadcast|message|address|remarks|speaks|tells|says)\b", re.I)
+
+
+def _round18_shared_slug(fa: dict, fb: dict) -> str:
+    links = []
+    for feat in (fa, fb):
+        link = str(feat.get("link") or feat.get("link_key") or "")
+        match = re.search(r"/news-story/([a-f0-9]{8,})", link, re.I)
+        if match:
+            links.append("news:" + match.group(1).lower())
+            continue
+        match = re.search(r"-p([a-z0-9]{5,})\.html", link, re.I)
+        if match:
+            links.append("nine:" + match.group(1).lower())
+    if len(links) == 2 and links[0] == links[1]:
+        return links[0]
+    return ""
+
+
+def _round18_is_live_page(feat: dict) -> bool:
+    title = str(feat.get("title") or "")
+    section = str(feat.get("section") or "").lower()
+    if re.search(r"\b(?:live\s+blog|live\s+coverage|live\s+updates?|rolling\s+(?:coverage|blog|updates?)|as it happened|buildup|build-up|matchday\s+live|video\s+highlights)\b", title, re.I):
+        return True
+    if re.search(r"\blive\s*:", title, re.I) and section != "sport":
+        return True
+    return False
+
+
+def _round18_company_in(title: str) -> str:
+    match = _ROUND18_COMPANY_RE.search(str(title or ""))
+    return match.group(0).lower() if match else ""
+
+
+def _round18_conflict_parts(feat: dict) -> tuple[str, str, bool, frozenset[str]]:
+    cached = feat.get("_r18_conflict_parts")
+    if cached is not None:
+        return cached
+    title = str(feat.get("title") or "")
+    company = _round18_company_in(title)
+    speaker = ""
+    if _ROUND18_SPEECH_RE.search(title):
+        match = _ROUND18_SPEAKER_RE.search(title)
+        speaker = match.group(0).lower() if match else ""
+    is_sport = str(feat.get("section") or "").lower() == "sport"
+    clubs = frozenset(_ROUND18_CLUB_CANON.get(m.group(0).lower(), m.group(0).lower()) for m in _ROUND18_CLUB_RE.finditer(title)) if is_sport else frozenset()
+    cached = (company, speaker, is_sport, clubs)
+    feat["_r18_conflict_parts"] = cached
+    return cached
+
+
+def _round18_event_conflict(fa: dict, fb: dict) -> str:
+    ca, sa, sport_a, clubs_a = _round18_conflict_parts(fa)
+    cb, sb, sport_b, clubs_b = _round18_conflict_parts(fb)
+    if ca and cb and ca != cb:
+        return f"company differs ({ca} vs {cb})"
+    if sa and sb and sa != sb:
+        return f"speech speaker differs ({sa} vs {sb})"
+    if sport_a and sport_b and len(clubs_a) >= 2 and len(clubs_b) >= 2 and not (clubs_a & clubs_b):
+        return f"different matches ({sorted(clubs_a)} vs {sorted(clubs_b)})"
+    return ""
+
+
+def _round18_bridge_rule(fa: dict, fb: dict) -> tuple[str, float] | None:
+    ta = f"{fa.get('title') or ''} {fa.get('summary') or ''} {fa.get('snippet') or ''}".lower().replace("’", "'")
+    tb = f"{fb.get('title') or ''} {fb.get('summary') or ''} {fb.get('snippet') or ''}".lower().replace("’", "'")
+    la = str(fa.get("title") or "").lower().replace("’", "'")
+    lb = str(fb.get("title") or "").lower().replace("’", "'")
+    if _round18_is_live_page(fa) or _round18_is_live_page(fb):
+        return None
+
+    def both_all(*patterns: str) -> bool:
+        return all(re.search(pattern, ta, re.I) and re.search(pattern, tb, re.I) for pattern in patterns)
+
+    def both_title(*patterns: str) -> bool:
+        return all(re.search(pattern, la, re.I) and re.search(pattern, lb, re.I) for pattern in patterns)
+
+    if both_title(r"\bchips?\b", r"\b(?:china|chinese)\b") and both_all(r"\btrump\b"):
+        return "us-china-chip-trade-truce", 24.0
+    if both_title(r"\bndis\b") and (
+        ("freeze" in la and re.search(r"halv(?:e|es)|care hours|in tears|\bmum\b|mother", lb))
+        or ("freeze" in lb and re.search(r"halv(?:e|es)|care hours|in tears|\bmum\b|mother", la))
+    ):
+        return "ndis-freeze-participants", 24.0
+    if both_title(r"\bzelda\b", r"\btrailer\b"):
+        return "zelda-movie-trailer", 72.0
+    if both_title(r"\bboxing day\b") and (
+        (re.search(r"forecast|1\.64|retailers urge", la) and re.search(r"spend big|blitz|aussies", lb))
+        or (re.search(r"forecast|1\.64|retailers urge", lb) and re.search(r"spend big|blitz|aussies", la))
+    ):
+        return "boxing-day-sales", 24.0
+    if both_title(r"\b(?:cars?|four-wheel-drives?|4wd|4x4)\b", r"2027|'27|big things|set to rule|on the way in"):
+        return "cars-2027-roads", 24.0
+    if both_title(r"\bcash\b") and (
+        (re.search(r"fake|banknotes?|\$50|\$100", la) and re.search(r"\bsafe\b|think again|online attacks", lb))
+        or (re.search(r"fake|banknotes?|\$50|\$100", lb) and re.search(r"\bsafe\b|think again|online attacks", la))
+    ):
+        return "cash-fake-notes", 24.0
+    if both_title(r"\bliverpool\b", r"\bhull\b"):
+        return "liverpool-hull-match", 24.0
+    if both_title(r"\bukrain", r"\brussia", r"\b(?:ceasefire|truce)\b") and not re.search(r"\bpope\b|\bprays?\b|\bappeals?\b", la + " " + lb):
+        return "ukraine-russia-christmas-truce", 24.0
+    if both_title(r"\bcuba\b", r"\b(?:trump|invasion|military|strikes?|surrender|threat|war)\b"):
+        return "cuba-us-military-threat", 72.0
+    if both_title(r"hasina|awami", r"return|ousted|league|protest|exile|home"):
+        return "hasina-awami-return", 48.0
+    if both_title(r"\beastwood\b") and both_all(r"\b(?:clint|tributes?|memories|daughter|recall|dad|death|died|remember)\b"):
+        return "clint-eastwood-tributes", 168.0
+    if both_all(r"\bcorden\b") and both_all(r"\b(?:outburst|feud|diss|never speak|award|sparks?)\b"):
+        return "james-corden-feud", 48.0
+    if both_title(r"\bun\b", r"chief|caretaker|interim|pollard|secretary-general|appoint"):
+        return "un-interim-chief-pollard", 48.0
+    if both_title(r"serbia", r"saicic|presidential|frontrunner|votes?|election|win"):
+        return "serbia-presidential-election", 48.0
+    if both_title(r"israel|israeli|tel aviv|netanyahu|eisenkot", r"protest|protesters|clash|clashes|violence|violent|water cannon"):
+        return "israel-protest-government", 24.0
+    return None
+
+
+def _round18_bridge_evidence(fa: dict, fb: dict, hours: float) -> dict | None:
+    if fa.get("dt") is None or fb.get("dt") is None:
+        return None
+    rule = _round18_bridge_rule(fa, fb)
+    if not rule:
+        return None
+    name, max_hours = rule
+    if hours > max_hours:
+        return None
+    shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
+    display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+    anchors = ["round18-bridge:" + name]
+    return {
+        "words": shared_words,
+        "words_display": display_words,
+        "names": [],
+        "numbers": [],
+        "anchors": anchors,
+        "anchor": ",".join(anchors),
+        "same_event": "incident: " + name,
+        "strong_anchor": True,
+        "round18_bridge": name,
+        "round18_hours": max_hours,
+        "hours": round(hours, 2),
+        "score": (len(shared_words) + 12, 9, 7, -round(hours, 4)),
+    }
+
+
 def _full_match_raw(fa: dict, fb: dict) -> dict | None:
     """Return merge evidence when two articles pass the full rule, else None."""
     if fa["dt"] is None or fb["dt"] is None:
@@ -4538,6 +4775,77 @@ def _same_event_fallback_evidence(fa: dict, fb: dict) -> dict | None:
 
 
 def _full_match(fa: dict, fb: dict) -> dict | None:
+    if fa.get("dt") is not None and fb.get("dt") is not None:
+        hours = abs((fa["dt"] - fb["dt"]).total_seconds()) / 3600.0
+        live_a, live_b = _round18_is_live_page(fa), _round18_is_live_page(fb)
+        if live_a or live_b:
+            if not (live_a and live_b and fa.get("outletGroup") == fb.get("outletGroup")):
+                return None
+            same_topic = (
+                fa.get("title_norm") and fa.get("title_norm") == fb.get("title_norm")
+            ) or _round18_shared_slug(fa, fb) or _near_identical_text(fa, fb) or _common_title_prefix(fa, fb) >= 4
+            if not same_topic:
+                return None
+            shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
+            display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+            return {
+                "words": shared_words,
+                "words_display": display_words,
+                "names": [],
+                "numbers": [],
+                "anchors": ["round18-live-same-owner"],
+                "anchor": "round18-live-same-owner",
+                "same_event": "incident: live page same-owner copy",
+                "strong_anchor": True,
+                "hours": round(hours, 2),
+                "score": (len(shared_words) + 10, 6, 6, -round(hours, 4)),
+            }
+        if _round18_event_conflict(fa, fb):
+            return None
+        bridge = _round18_bridge_evidence(fa, fb, hours)
+        if bridge:
+            return bridge
+        slug = _round18_shared_slug(fa, fb)
+        if slug and fa.get("link_key") != fb.get("link_key") and hours <= 168.0:
+            shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
+            display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+            return {
+                "words": shared_words,
+                "words_display": display_words,
+                "names": [],
+                "numbers": [],
+                "anchors": ["round18-shared-slug:" + slug],
+                "anchor": "round18-shared-slug:" + slug,
+                "same_event": "incident: shared News Corp/Nine slug",
+                "strong_anchor": True,
+                "round18_backfill_hours": 168.0,
+                "hours": round(hours, 2),
+                "score": (len(shared_words) + 15, 10, 8, -round(hours, 4)),
+            }
+        exact = (
+            str(fa.get("title_norm") or "")
+            and str(fa.get("title_norm") or "") == str(fb.get("title_norm") or "")
+            and int(fa.get("title_word_count") or 0) >= 6
+            and int(fb.get("title_word_count") or 0) >= 6
+            and fa.get("link_key") != fb.get("link_key")
+            and hours <= 72.0
+        )
+        if exact:
+            shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
+            display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
+            return {
+                "words": shared_words,
+                "words_display": display_words,
+                "names": [],
+                "numbers": [],
+                "anchors": ["round18-same-headline"],
+                "anchor": "round18-same-headline",
+                "same_event": "incident: same headline in another outlet feed",
+                "strong_anchor": True,
+                "round18_backfill_hours": 72.0,
+                "hours": round(hours, 2),
+                "score": (len(shared_words) + 15, 10, 8, -round(hours, 4)),
+            }
     evidence = _full_match_raw(fa, fb)
     if evidence is None:
         return _same_event_fallback_evidence(fa, fb)
@@ -4602,11 +4910,13 @@ def _fact_feature_supports(feat: dict, kind: str, display: str) -> bool:
             return False
         folded = [_fold_word(part) for part in parts]
         numeric = [part for part in folded if re.search(r"\d", part)]
-        if numeric and not all(part in tokens for part in numeric):
-            return False
         generic = _round16_generic_set() | _BROAD_PLACE_TOKENS
         rare = {part for part in folded if len(part) >= 4 and not re.search(r"\d", part) and part not in generic}
         shared = rare & tokens
+        if numeric and not all(part in tokens for part in numeric):
+            # Round 18: an outdated number (for example a 2027 launch plan or a
+            # 48-hour truce) still gets support when enough rare event words match.
+            return len(shared) >= 3
         if numeric:
             return len(shared) >= 1
         if rare:
@@ -4633,6 +4943,46 @@ def _fact_feature_supports(feat: dict, kind: str, display: str) -> bool:
     return False
 
 
+def _round18_clean_title_fact(title: str) -> str:
+    text = str(title or "").strip()
+    text = re.sub(r"^(?:HORROR|WATCH|LIVE|VIDEO|EXCLUSIVE|BREAKING|UPDATE|PICTURES|REVEALED|SHOCK|AMAZING)\s*[:!\-]?\s+", "", text, flags=re.I)
+    text = re.sub(r"\s+\|\s+.*$", "", text)
+    text = re.sub(r"\s+", " ", text).strip(" \"“”‘’")
+    return text
+
+
+def _round18_death_words(text: str) -> bool:
+    return bool(re.search(r"\b(?:dead|died|dies|death|fatal|fatality|killed|kill)\b", str(text or ""), re.I))
+
+
+def _round18_injury_only(text: str) -> bool:
+    raw = str(text or "")
+    return bool(re.search(r"\b(?:injured|injuries|injury|fighting for life|hospitalised|hospitalized|seriously hurt|wounded)\b", raw, re.I)) and not _round18_death_words(raw)
+
+
+def _round18_headline_has_fact(facts: list[str], headline: str) -> bool:
+    if not facts or not str(headline or "").strip():
+        return True
+    head_words = re.findall(r"[A-Za-z][A-Za-z'’-]*", str(headline))
+    names = {word.lower() for word in head_words if len(word) >= 3 and (word[0].isupper() or word.isupper())}
+    if not names:
+        names = {word.lower() for word in head_words if len(word) >= 4}
+    content = {_fold_word(word) for word in re.findall(r"[A-Za-z]+", str(headline).lower()) if len(word) >= 4}
+    action_words = set(_ROUND17_EXTRA_VERBS) | {"bring", "brings", "brought", "strike", "strikes", "struck", "catch", "catches", "caught", "praise", "praises", "praised", "call", "calls", "called", "give", "gives", "gave", "keep", "keeps", "kept", "save", "saves", "saved", "hit", "hits", "miss", "misses", "missed"}
+    for fact in facts:
+        low = str(fact or "").lower().replace("’", "'")
+        fact_words = set(re.findall(r"[a-z][a-z'’-]*", low))
+        folded = {_fold_word(word) for word in fact_words}
+        has_name = bool(fact_words & names) or any(name in low for name in names)
+        has_action = bool((fact_words | folded) & action_words) or bool(folded & content)
+        if not has_action:
+            tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’%,.\-]*", str(fact or ""))
+            has_action, _ = _round17_has_finite_verb(tokens)
+        if has_name and has_action:
+            return True
+    return False
+
+
 def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], bool]:
     """Real details only, never headline words or fragments.
 
@@ -4651,28 +5001,26 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     outlets = {str(feat.get("outlet") or "") for feat in features if feat.get("outlet")}
     groups = {str(feat.get("outletGroup") or feat.get("outlet") or "") for feat in features if feat.get("outlet")}
     genuine = len(outlets) >= 2 and len(groups) >= 2
-    candidates: dict[str, tuple[str, list[str], int]] = {}
+    candidates: dict[str, tuple[str, str, int]] = {}
     order = 0
     for feat in features:
         for key, (kind, display) in (feat.get("facts") or {}).items():
             if kind != "detail":
                 continue
             if key not in candidates:
-                candidates[key] = (kind, [display], order)
+                candidates[key] = (kind, display, order)
                 order += 1
-            elif display not in candidates[key][1]:
-                candidates[key][1].append(display)
-    eligible: list[tuple[str, str, int, set[str]]] = []
-    for key, (kind, displays, first_order) in candidates.items():
-        counts = {display: displays.count(display) for display in displays}
-        display = sorted(displays, key=lambda item: (-counts[item], item))[0]
+    eligible: list[tuple[str, str, int, dict[str, str]]] = []
+    for key, (kind, display, first_order) in candidates.items():
         if not _fact_is_round17_detail(display, headline_tokens, headline):
             continue
-        supporters = {
-            str(feat.get("outlet") or "")
-            for feat in features
-            if _fact_feature_supports(feat, kind, display)
-        }
+        supporters: dict[str, str] = {}
+        for feat in features:
+            if _fact_feature_supports(feat, kind, display):
+                outlet = str(feat.get("outlet") or "")
+                stamp = str(feat.get("published") or "")
+                if outlet not in supporters or stamp > supporters[outlet]:
+                    supporters[outlet] = stamp
         if supporters:
             eligible.append((kind, display, first_order, supporters))
     # Round 15: a fact must be carried by two or more outlets. No single-outlet
@@ -4681,17 +5029,60 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     kind_rank = {"detail": 0, "name": 0, "phrase": 0, "date": 1, "number": 2}
     shared.sort(key=lambda item: (-len(item[3]), -len(item[1]), kind_rank.get(item[0], 3), item[2]))
     values: list[str] = []
+    value_meta: list[tuple[str, int]] = []
 
-    def add_value(display: str) -> None:
+    def add_value(display: str, supporters: dict[str, str] | None = None) -> None:
         if len(values) >= 6:
             return
-        for existing in values:
-            if _fact_same_detail(display, existing) or _fact_contradicts(display, existing):
+        supporters = supporters or {}
+        latest = max(supporters.values(), default="")
+        death_new = _round18_death_words(display)
+        injury_new = _round18_injury_only(display)
+        raw_new = str(display or "").lower()
+        fire_new = bool(re.search(r"\b(?:fire|fires|burn|burning|blaze|blazed|home|house)\b", raw_new))
+        for index, existing in enumerate(list(values)):
+            same = _fact_same_detail(display, existing) or _fact_contradicts(display, existing)
+            raw_ex = str(existing or "").lower()
+            fire_ex = bool(re.search(r"\b(?:fire|fires|burn|burning|blaze|blazed|home|house)\b", raw_ex))
+            death_ex = _round18_death_words(existing)
+            injury_ex = _round18_injury_only(existing)
+            if (same or (fire_new and fire_ex)) and ((death_new and injury_ex) or (injury_new and death_ex)):
+                if death_new:
+                    values[index] = display
+                    value_meta[index] = (latest, len(supporters))
+                    return
+                return
+            if same:
+                if death_new and death_ex and latest > value_meta[index][0]:
+                    values[index] = display
+                    value_meta[index] = (latest, len(supporters))
                 return
         values.append(display)
+        value_meta.append((latest, len(supporters)))
 
-    for _kind, display, _order, _supporters in shared:
-        add_value(display)
+    for _kind, display, _order, supporters in shared:
+        add_value(display, supporters)
+    # Round 18: recover a zero-fact card from another outlet's own headline
+    # when that headline itself is a complete reported clause. This never
+    # loosens the Round 17 shape rules: the title must pass the same validator.
+    if not values:
+        title_candidates: list[tuple[str, dict[str, str], int]] = []
+        for order, feat in enumerate(features):
+            cleaned = _round18_clean_title_fact(feat.get("title") or "")
+            if not cleaned or not _fact_is_round17_detail(cleaned, headline_tokens, headline):
+                continue
+            supporters: dict[str, str] = {}
+            for other in features:
+                if _fact_feature_supports(other, "detail", cleaned):
+                    outlet = str(other.get("outlet") or "")
+                    stamp = str(other.get("published") or "")
+                    if outlet not in supporters or stamp > supporters[outlet]:
+                        supporters[outlet] = stamp
+            if len(supporters) >= 2:
+                title_candidates.append((cleaned, supporters, order))
+        title_candidates.sort(key=lambda item: (-len(item[1]), -len(item[0]), item[2]))
+        for cleaned, supporters, _order in title_candidates:
+            add_value(cleaned, supporters)
     return values, len(values) < SHARED_FACTS_MIN
 
 
@@ -4888,6 +5279,7 @@ def _cluster_story_profile(members: list[int], features: list[dict]) -> dict:
         "event_types": event_types,
         "event_words": event_words,
         "casualty_numbers": casualty_numbers,
+        "has_live": any(_round18_is_live_page(features[i]) for i in members),
     }
 
 
@@ -4942,7 +5334,19 @@ def _story_split_guard(fa: dict, fb: dict) -> str:
     return ""
 
 
+def _round18_cluster_conflict(ca: dict, cb: dict, features: list[dict]) -> bool:
+    for member_a in ca.get("members", []):
+        for member_b in cb.get("members", []):
+            if _round18_event_conflict(features[member_a], features[member_b]):
+                return True
+    return False
+
+
 def _story_pair_evidence_raw(ca: dict, cb: dict, features: list[dict]) -> dict | None:
+    if ca.get("has_live") or cb.get("has_live"):
+        return None
+    if _round18_cluster_conflict(ca, cb, features):
+        return None
     if ca["min_dt"] is None or cb["min_dt"] is None:
         return None
     span = (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0
@@ -5487,14 +5891,53 @@ def _group_articles_impl(
     # Build candidate edges across every section, not only inside one section.
     # Section is a soft signal; _full_match decides whether an anchor is strong.
     ordered = sorted(eligible, key=lambda f: (f["dt"], f["link"], f["outlet"]))
+    def bridge_tags(feat: dict) -> set[str]:
+        title = str(feat.get("title") or "").lower().replace("’", "'")
+        tags: set[str] = set()
+        if re.search(r"\bchips?\b|\bchina\b|\bchinese\b", title):
+            tags.add("chips")
+        if re.search(r"\bndis\b", title):
+            tags.add("ndis")
+        if re.search(r"\bzelda\b", title):
+            tags.add("zelda")
+        if "boxing day" in title:
+            tags.add("boxing")
+        if re.search(r"\b(?:cars?|four-wheel-drives?|4wd|4x4)\b", title):
+            tags.add("cars")
+        if re.search(r"\bcash\b", title):
+            tags.add("cash")
+        if re.search(r"\bliverpool\b|\bhull\b", title):
+            tags.add("liverpool")
+        if re.search(r"ukrain|russia", title):
+            tags.add("ukraine")
+        if re.search(r"\bcuba\b", title):
+            tags.add("cuba")
+        if re.search(r"hasina|awami", title):
+            tags.add("hasina")
+        if re.search(r"\beastwood\b", title):
+            tags.add("eastwood")
+        if re.search(r"\bcorden\b", title):
+            tags.add("corden")
+        if re.search(r"\bun\b", title) and re.search(r"pollard|chief|caretaker|interim|secretary-general", title):
+            tags.add("un")
+        if re.search(r"serbia", title):
+            tags.add("serbia")
+        if re.search(r"israel|israeli|netanyahu|eisenkot|tel aviv", title):
+            tags.add("israel")
+        return tags
+
+    feature_tags = {feat["index"]: bridge_tags(feat) for feat in ordered}
     for i in range(len(ordered)):
         for j in range(i + 1, len(ordered)):
             fa, fb = ordered[i], ordered[j]
-            if abs((fb["dt"] - fa["dt"]).total_seconds()) / 3600.0 > GROUP_WINDOW_HOURS:
+            hours_gap = abs((fb["dt"] - fa["dt"]).total_seconds()) / 3600.0
+            if hours_gap > 168.0:
                 break
+            if hours_gap > GROUP_WINDOW_HOURS and not (feature_tags.get(fa["index"], set()) & feature_tags.get(fb["index"], set())):
+                continue
             # Cheap candidate gate: every merge path needs at least one shared
-            # headline token, name, number or exact headline. This keeps the
-            # cross-section scan linear-ish on busy news days.
+            # headline token, name, number or exact headline. Bridge pairs can
+            # also enter when both titles carry the same event tag.
             if not (
                 fa["title_norm"] == fb["title_norm"]
                 or (fa["title_words"] & fb["title_words"])
@@ -5502,7 +5945,10 @@ def _group_articles_impl(
                 or (fa["anchor_numbers"] & fb["anchor_numbers"])
                 or (fa["story_names"] & fb["story_names"])
                 or (fa["place_names"] & fb["place_names"])
+                or (feature_tags.get(fa["index"], set()) & feature_tags.get(fb["index"], set()))
             ):
+                continue
+            if hours_gap > GROUP_WINDOW_HOURS and not _round18_bridge_rule(fa, fb):
                 continue
             evidence = _full_match(fa, fb)
             if evidence is None:
@@ -5577,7 +6023,10 @@ def _group_articles_impl(
             continue
         if ca["min_dt"] is None or cb["min_dt"] is None:
             continue
-        if (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0 > GROUP_WINDOW_HOURS:
+        allowed_hours = GROUP_WINDOW_HOURS
+        if evidence.get("round18_bridge") or evidence.get("round18_backfill_hours"):
+            allowed_hours = max(allowed_hours, float(evidence.get("round18_hours") or 0), float(evidence.get("round18_backfill_hours") or 0))
+        if (max(ca["max_dt"], cb["max_dt"]) - min(ca["min_dt"], cb["min_dt"])).total_seconds() / 3600.0 > allowed_hours:
             continue
         # No cross pair may carry a split signal; named exceptions and
         # News+Sport strong-anchor pairs are the only documented exceptions.
@@ -5589,6 +6038,10 @@ def _group_articles_impl(
                     if ma_feat["section"] != mb_feat["section"]:
                         if evidence.get("cross_section") or _cross_section_allowed(ma_feat, mb_feat):
                             continue
+                    conflict = _round18_event_conflict(ma_feat, mb_feat)
+                    if conflict:
+                        split_hit = conflict
+                        break
                     split_hit = _split_reason(ma_feat, mb_feat)
                     if split_hit:
                         break

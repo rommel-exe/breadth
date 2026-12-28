@@ -2,7 +2,8 @@
   "events": [
     {
       "id": "bunnings-electrolux",
-      "description": "Bunnings / Electrolux card-data breach, one event.",
+      "description": "Round 18: Bunnings (Guardian/AFR) and Electrolux (SMH/Age) are two separate cards.",
+      "groups": [[0, 1], [2, 3]],
       "articles": [
         {
           "outlet": "guardian-au",
