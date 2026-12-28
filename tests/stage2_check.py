@@ -1289,7 +1289,7 @@ for saved_story in saved_data_stories:
         if text_fact in number_words or text_fact.replace(",", "").replace(".", "").replace("%", "").replace("$", "").isdigit():
             continue
         folded = c._fold_word(str(fact))
-        real_detail = c._fact_is_round16_detail(str(fact), set())
+        real_detail = c._fact_is_round17_detail(str(fact), set())
         stop_flagged = (folded in stoplist_values or str(fact).lower() in stoplist_values) and not real_detail
         starter_flagged = (folded in starter_values or str(fact).lower() in starter_values) and not real_detail
         if stop_flagged or starter_flagged:
@@ -1841,7 +1841,7 @@ for saved_story in saved_data_stories:
             round9_fact_errors.append(f"{saved_story.get('id')}: number word {value}")
         if len(value.split()) == 1 and value.lower() == "hobart":
             round9_fact_errors.append(f"{saved_story.get('id')}: lone Hobart")
-        if not c._fact_is_round16_detail(value, saved_headline_tokens):
+        if not c._fact_is_round17_detail(value, saved_headline_tokens):
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} is not a real detail")
         if value.lower() in headline_text.lower():
             continue
@@ -1857,7 +1857,7 @@ for saved_story in saved_data_stories:
                 supporters.add(feat.get("outlet"))
         if not supporters:
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} has no supporting outlet")
-        elif len(supporters) < 2 and not c._fact_is_round16_detail(value, saved_headline_tokens):
+        elif len(supporters) < 2 and not c._fact_is_round17_detail(value, saved_headline_tokens):
             round9_fact_errors.append(f"{saved_story.get('id')}: {value} only in {sorted(supporters)}")
 ai_story = next((story for story in saved_data_stories if "AI cameras catch 2000 Perth drivers" in str(story.get("headline") or "")), {})
 ai_facts = list(ai_story.get("sharedFacts") or [])

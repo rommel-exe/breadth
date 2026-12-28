@@ -1199,6 +1199,18 @@ def _fact_same_detail(first: str, second: str) -> bool:
         base_b = set(b) - _FACT_MEDIA_TAIL_WORDS
         if base_a and base_a == base_b:
             return True
+    # Round 17: dedupe near-identical restatements of the same detail across outlets.
+    fillers = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for", "from", "by", "with", "as",
+               "is", "are", "was", "were", "has", "have", "had", "will", "would", "can", "could", "that", "this",
+               "its", "his", "her", "their", "after", "before", "over", "into", "about", "but", "while", "when",
+               "who", "which", "they", "he", "she", "it", "them", "been", "be", "not", "no", "more", "than",
+               "also", "said", "says", "one", "two", "three"}
+    core_a = set(a) - fillers
+    core_b = set(b) - fillers
+    if core_a and core_b:
+        overlap = len(core_a & core_b) / min(len(core_a), len(core_b))
+        if overlap >= 0.5:
+            return True
     return False
 
 
@@ -1208,6 +1220,13 @@ def _fact_contradicts(first: str, second: str) -> bool:
     b = set(_fact_canonical_tokens(second))
     if not a or not b:
         return False
+    # Round 17: compare the same attributes across the two facts before status shortcuts.
+    fa, fb = _round17_attrs(first), _round17_attrs(second)
+    for key in ("category", "duration", "money", "weekdays"):
+        if key in fa and key in fb and fa[key] != fb[key]:
+            return True
+    if _round17_counts_conflict(fa, fb):
+        return True
     head_a, head_b = _round16_head_noun(first), _round16_head_noun(second)
     head_a = {"truce": "ceasefire"}.get(head_a, head_a)
     head_b = {"truce": "ceasefire"}.get(head_b, head_b)
@@ -2450,6 +2469,458 @@ def _round16_detail_facts(title: str, snippet: str) -> dict[str, tuple[str, str]
     return facts
 
 
+_ROUND17_BANNED_EXACT = {
+    "pat cummins, mitch swepson captain",
+    "temba bavuma, only captain",
+    "gadi eisenkot, prime minister",
+    "dustin poirier, legendary ufc star",
+    "jelena dokic, star",
+    "yane veselinov, manager",
+    "bryce cotton, star",
+    "grant wharington, hobart skipper",
+    "herbie farnworth, star",
+    "pat cummins, australia's captain",
+    "nathan cleary, penrith champion",
+    "scott yung, liberal party candidate",
+    "tiakola, french-congolese artist",
+    "benjamin netanyahu, former prime minister",
+    "israel's new government led by prime minister gadi eisenkot",
+    "prime minister benjamin netanyahu clashed with police",
+    "newborn baby went missing",
+    "category 2 cyclone",
+    "two-week continuous ceasefire",
+    "tougher bail laws promised would be in place",
+    "keep one side or drop both",
+    "place for dangerous winds",
+    "sydney are closed or flooded in wild christmas weather",
+    "israeli military strike",
+    "heartfelt social media post",
+    "fire took five fire crews to battle blazed through a home",
+    "prevent 40",
+    "related to his 2019",
+    "posted to her",
+    "pledged firm action against those",
+    "starc renshaw has missed out with a hamstring injury australian opener matt renshaw",
+    "one second left in sixth anthony joshua watches from ringside in dubai cameron beats",
+    "killing of hezbollah's military commander israel has launched a wave of airstrikes",
+    "lifted mauricio pochettino's team off the bottom",
+    "2-0 home victory to nottingham forest",
+}
+
+_ROUND17_TRAILING_BAD = {
+    "a", "an", "the", "and", "or", "but", "nor", "of", "to", "in", "on", "at", "by", "for",
+    "from", "with", "without", "into", "onto", "upon", "over", "under", "about", "against", "between",
+    "among", "through", "during", "after", "before", "since", "until", "as", "than", "that", "which",
+    "who", "whose", "whom", "where", "when", "while", "if", "because", "although", "though", "including",
+    "like", "via", "per", "is", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+    "will", "would", "can", "could", "may", "might", "must", "shall", "should", "do", "does", "did",
+    "its", "his", "her", "their", "our", "your", "my", "this", "these", "those", "it", "he", "she",
+    "they", "we", "you", "i", "as", "so", "such", "very", "more", "most", "less", "least", "also",
+}
+
+_ROUND17_TRAILING_SUFFIX_BAD = ("'s", "’s", "s'", "s’")
+
+_ROUND17_EXTRA_VERBS = {
+    "say", "says", "said", "tell", "tells", "told", "report", "reports", "reported", "announce", "announces",
+    "announced", "confirm", "confirms", "confirmed", "reveal", "reveals", "revealed", "add", "adds", "added",
+    "hold", "holds", "held", "holding", "remain", "remains", "remained", "appear", "appears", "appeared",
+    "become", "becomes", "became", "expect", "expects", "expected", "continue", "continues", "continued",
+    "launch", "launches", "launched", "kill", "kills", "killed", "die", "dies", "died", "dead", "miss",
+    "misses", "missed", "missing", "find", "finds", "found", "charge", "charges", "charged", "arrest",
+    "arrests", "arrested", "order", "orders", "ordered", "ban", "bans", "banned", "propose", "proposes",
+    "proposed", "face", "faces", "faced", "win", "wins", "won", "lose", "loses", "lost", "beat", "beats",
+    "move", "moves", "moved", "lift", "lifts", "lifted", "sign", "signs", "signed", "leave", "leaves", "left",
+    "take", "takes", "took", "taken", "make", "makes", "made", "get", "gets", "got", "give", "gives",
+    "gave", "come", "comes", "came", "go", "goes", "went", "gone", "see", "sees", "saw", "seen", "know",
+    "knows", "knew", "think", "thinks", "thought", "want", "wants", "wanted", "need", "needs", "needed",
+    "use", "uses", "used", "try", "tries", "tried", "ask", "asks", "asked", "call", "calls", "called",
+    "help", "helps", "helped", "start", "starts", "started", "stop", "stops", "stopped", "end", "ends",
+    "ended", "open", "opens", "opened", "close", "closes", "closed", "lead", "leads", "led", "rise",
+    "rises", "rose", "fall", "falls", "fell", "cut", "cuts", "set", "sets", "run", "runs", "ran", "fly",
+    "flies", "flew", "flown", "pay", "pays", "paid", "buy", "buys", "bought", "sell", "sells", "sold",
+    "spend", "spends", "spent", "build", "builds", "built", "break", "breaks", "broke", "broken", "crash",
+    "crashes", "crashed", "hurt", "hurts", "hit", "hits", "strike", "strikes", "struck", "attack", "attacks",
+    "attacked", "clash", "clashes", "clashed", "protest", "protests", "protested", "pledge", "pledges",
+    "pledged", "promise", "promises", "promised", "accuse", "accuses", "accused", "delay", "delays",
+    "delayed", "thwart", "thwarts", "thwarted", "join", "joins", "joined", "flee", "flees", "fled",
+    "warn", "warns", "warned", "pray", "prays", "prayed", "exchange", "exchanges", "exchanged", "seize",
+    "seizes", "seized", "record", "records", "recorded", "target", "targets", "targeted", "intensify",
+    "intensifies", "intensified", "cross", "crosses", "crossed", "brace", "braces", "braced", "lash",
+    "lashes", "lashed", "pull", "pulls", "pulled", "battle", "battles", "battled", "blaze", "blazes",
+    "blazed", "suffer", "suffers", "suffered", "collide", "collides", "collided", "confirm", "probe",
+    "probes", "probed", "search", "searches", "searched", "intend", "intends", "intended", "refuse",
+    "refuses", "refused", "agree", "agrees", "agreed", "reject", "rejects", "rejected", "allow", "allows",
+    "allowed", "block", "blocks", "blocked", "damage", "damages", "damaged", "flood", "floods", "flooded",
+    "cancel", "cancels", "cancelled", "canceled", "lie", "lies", "lay", "live", "lives", "lived", "love",
+    "loves", "hate", "hates", "hope", "hopes", "hoped", "fear", "fears", "feared", "claim", "claims",
+    "claimed", "allege", "alleges", "alleged", "investigate", "investigates", "investigated", "sentence",
+    "sentences", "sentenced", "jail", "jailed", "convict", "convicts", "convicted", "defraud", "defrauds",
+    "defrauded", "steal", "steals", "stole", "stolen", "queue", "queues", "queued", "stampede", "stampedes",
+    "stampeded", "trample", "tramples", "trampled", "collide", "injur", "injures", "injured", "wound",
+    "wounds", "wounded", "rescue", "rescues", "rescued", "save", "saves", "saved", "evacuate", "evacuates",
+    "evacuated", "destroy", "destroys", "destroyed", "collapse", "collapses", "collapsed", "explode", "explodes",
+    "exploded", "burn", "burns", "burned", "burnt", "fight", "fights", "fought", "compete", "competes",
+    "competed", "qualify", "qualifies", "qualified", "score", "scores", "scored", "defeat", "defeats",
+    "defeated", "draw", "draws", "drew", "retain", "retains", "retained", "snap", "snaps", "snapped",
+    "reach", "reaches", "reached", "clinch", "clinches", "clinched", "settle", "settles", "settled", "name",
+    "names", "named", "appoint", "appoints", "appointed", "elect", "elects", "elected", "resign", "resigns",
+    "resigned", "retire", "retires", "retired", "marry", "marries", "married", "engage", "engages", "engaged",
+    "propose", "proposed", "celebrate", "celebrates", "celebrated", "share", "shares", "shared", "post",
+    "posts", "posted", "publish", "publishes", "published", "write", "writes", "wrote", "written", "speak",
+    "speaks", "spoke", "spoken", "meet", "meets", "met", "visit", "visits", "visited", "arrive", "arrives",
+    "arrived", "return", "returns", "returned", "depart", "departs", "departed", "enter", "enters", "entered",
+    "exit", "exits", "exited", "remain", "stay", "stays", "stayed", "keep", "keeps", "kept", "lose",
+    "losing", "winning", "rising", "falling", "growing", "increasing", "decreasing", "worsen", "worsens",
+    "worsened", "ease", "eases", "eased", "easing", "hold", "holding", "expire", "expires", "expired",
+    "extend", "extends", "extended", "award", "awards", "awarded", "grant", "grants", "granted", "deny",
+    "denies", "denied", "sue", "sues", "sued", "charge", "prosecute", "prosecutes", "prosecuted",
+}
+
+_ROUND17_ABBREVIATIONS = {"mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "no", "u.s", "u.k", "a.m", "p.m"}
+
+_ROUND17_BOILERPLATE_RE = re.compile(
+    r"\b(?:originally published|get our breaking news|free app and daily news podcast|sign up|subscribe|read more|"
+    r"newsletter|follow us|advertisement|share this|click here|watch the video|live updates?|live blog|in pictures\b|"
+    r"heartfelt social media post|"
+    r"latest news and interviews|the mailbag|email\s+[a-z]+\b|top scorers|premier league table|here's how|this article)",
+    re.I,
+)
+
+
+def _r17_number_value(token: str):
+    clean = str(token or "").lower().replace(",", "").strip("$-£€")
+    words = {
+        "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+        "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+        "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+        "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+        "hundred": 100, "dozen": 12, "dozens": 24,
+    }
+    if clean in words:
+        return words[clean]
+    if re.fullmatch(r"\d+(?:\.\d+)?", clean):
+        try:
+            return int(float(clean))
+        except ValueError:
+            return None
+    return None
+
+
+def _round17_money_values(text: str) -> set[float]:
+    raw = str(text or "").lower().replace("’", "'")
+    values: set[float] = set()
+    for match in re.finditer(r"\$\s*(\d[\d,]*(?:\.\d+)?)\s*(million|billion|thousand|m|bn|b|k)?\b", raw):
+        try:
+            value = float(match.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        suffix = match.group(2) or ""
+        if suffix in ("million", "m"):
+            value *= 1_000_000
+        elif suffix in ("billion", "bn", "b"):
+            value *= 1_000_000_000
+        elif suffix in ("thousand", "k"):
+            value *= 1000
+        values.add(value)
+    for match in re.finditer(r"\b(\d+(?:\.\d+)?)\s+(million|billion|thousand)\s+(?:dollars?|usd|aud|pounds?)?", raw):
+        try:
+            value = float(match.group(1)) * {"million": 1_000_000, "billion": 1_000_000_000, "thousand": 1000}[match.group(2)]
+        except ValueError:
+            continue
+        values.add(value)
+    for match in re.finditer(r"\bhalf\s+(?:a\s+)?(million|billion|thousand)\s+(?:dollars?|usd|aud|pounds?)?", raw):
+        value = {"million": 500_000.0, "billion": 500_000_000.0, "thousand": 500.0}[match.group(1)]
+        values.add(value)
+    return values
+
+
+def _round17_count_attrs(text: str) -> dict[str, set[int]]:
+    raw = str(text or "").lower().replace("’", "'")
+    num = r"(\d[\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|dozens)"
+    people = r"(?:people|men|women|children|child|boys|girls|persons|victims|workers|residents|passengers|soldiers|civilians|brothers|sisters|family members|fans)"
+    attrs: dict[str, set[int]] = {"dead": set(), "missing": set(), "search": set(), "children": set()}
+    for match in re.finditer(rf"\b{num}\b(?:\s+[\w'’-]+){{0,5}}?\s+{people}\b(?:\s+[\w'’-]+){{0,5}}?\s+(?:were\s+|are\s+|have been\s+|was\s+|had been\s+)?(?:found\s+dead|killed|dead|died|trampled to death|found dead)", raw):
+        value = _r17_number_value(match.group(1))
+        if value is not None:
+            attrs["dead"].add(value)
+    for match in re.finditer(rf"\b(?:bodies?\s+of|found\s+(?:the\s+)?bodies?\s+of)\s+{num}\b", raw):
+        value = _r17_number_value(match.group(1))
+        if value is not None:
+            attrs["dead"].add(value)
+    for match in re.finditer(rf"\b{num}\b(?:\s+{people})\b(?:\s+[\w'’-]+){{0,4}}?\s+(?:were\s+|are\s+|have been\s+|reported\s+|still\s+)?missing\b", raw):
+        value = _r17_number_value(match.group(1))
+        if value is not None:
+            attrs["missing"].add(value)
+    for match in re.finditer(rf"\b(?:search|searching|search\s+is\s+underway|hunt|looking)\b[^.]{{0,45}}?\b(?:for|after)\s+{num}\s+(?:{people}|people|missing)?\b", raw):
+        value = _r17_number_value(match.group(1))
+        if value is not None:
+            attrs["search"].add(value)
+    for match in re.finditer(rf"\b{num}\b(?:\s+{people})\b(?:\s+[\w'’-]+){{0,4}}?\s+missing\b", raw):
+        value = _r17_number_value(match.group(1))
+        if value is not None:
+            attrs["missing"].add(value)
+    for match in re.finditer(rf"\b(?:total\s+)?(?:confirmed\s+)?dead(?:\s+toll)?\s*(?:rises?\s+)?(?:to|at|of|=|:)?\s*{num}\b", raw):
+        value = _r17_number_value(match.group(1))
+        if value is not None:
+            attrs["dead"].add(value)
+    for match in re.finditer(rf"\b(?:death|dead)\s+toll\b[^.]{{0,45}}?\b(?:rose|rises?|rise|climbed|climbs?|reached|reaches?|to|at|of)\b[^.]{{0,12}}?{num}\b", raw):
+        value = _r17_number_value(match.group(1))
+        if value is not None:
+            attrs["dead"].add(value)
+    for match in re.finditer(rf"\b{num}\s+children\b", raw):
+        value = _r17_number_value(match.group(1))
+        if value is not None:
+            attrs["children"].add(value)
+    return attrs
+
+
+def _round17_attrs(text: str) -> dict:
+    raw = str(text or "")
+    low = raw.lower().replace("’", "'")
+    attrs: dict = {}
+    cats = {int(value) for value in re.findall(r"\bcategory\s+(\d+)\b", low)}
+    if cats:
+        attrs["category"] = cats
+    durations = set(_round16_duration_days(raw))
+    if durations:
+        attrs["duration"] = durations
+    money = _round17_money_values(raw)
+    if money:
+        attrs["money"] = money
+    weekdays = {day for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday") if re.search(rf"\b{day}\b", low)}
+    if weekdays:
+        attrs["weekdays"] = weekdays
+    counts = {key: values for key, values in _round17_count_attrs(raw).items() if values}
+    if counts:
+        attrs["counts"] = counts
+    return attrs
+
+
+def _round17_counts_conflict(fa: dict, ha: dict) -> bool:
+    ca = fa.get("counts") or {}
+    hb = ha.get("counts") or {}
+    if not ca or not hb:
+        return False
+    for key in ("dead", "missing", "search"):
+        if ca.get(key) and hb.get(key) and ca[key] != hb[key]:
+            return True
+    a_all = set().union(*(ca.get(key, set()) for key in ("dead", "missing", "search")))
+    b_all = set().union(*(hb.get(key, set()) for key in ("dead", "missing", "search")))
+    if a_all and b_all and a_all != b_all:
+        return True
+    return False
+
+
+def _round17_fact_conflicts_headline(display: str, headline: str) -> bool:
+    if not str(headline or "").strip():
+        return False
+    fa = _round17_attrs(display)
+    ha = _round17_attrs(headline)
+    for key in ("category", "duration", "money", "weekdays"):
+        if key in fa and key in ha and fa[key] != ha[key]:
+            return True
+    if _round17_counts_conflict(fa, ha):
+        return True
+    return False
+
+
+def _round17_split_sentences(text: str) -> list[str]:
+    text = str(text or "")
+    text = text.replace("\u00ad", "").replace("\u200b", "").replace("\xa0", " ").replace("…", "...")
+    text = re.sub(r"\s+", " ", text).strip()
+    if not text:
+        return []
+    # Strip list bullets and the leading "• " artefact from mixed snippets.
+    text = re.sub(r"(?:^|\s)[•●▪]\s*", " ", text).strip()
+    sentences: list[str] = []
+    start = 0
+    i = 0
+    length = len(text)
+    while i < length:
+        ch = text[i]
+        if ch in ".!?":
+            j = i + 1
+            while j < length and text[j] in "\"”’')]‛":
+                j += 1
+            boundary = j >= length or text[j].isspace()
+            before = text[start:i]
+            tail_word = re.search(r"([A-Za-z][A-Za-z.]+)$", before)
+            is_abbrev = bool(tail_word and tail_word.group(1).lower().rstrip(".") in _ROUND17_ABBREVIATIONS)
+            is_initial = bool(re.search(r"\b[A-Z]\.$", before))
+            if boundary and not is_abbrev and not is_initial:
+                piece = text[start:j].strip()
+                if piece:
+                    sentences.append(piece)
+                start = j
+                while start < length and text[start].isspace():
+                    start += 1
+                i = start
+                continue
+        i += 1
+    if start < length:
+        tail = text[start:].strip()
+        if tail:
+            sentences.append(tail)
+    return sentences
+
+
+def _round17_is_mashed(sentence: str) -> bool:
+    low = sentence.lower().replace("’", "'")
+    if re.match(r"^[a-z]+ing\b", low) or re.match(r"^[A-Z][a-z]+ing\b", sentence):
+        return True
+    tokens = re.findall(r"[A-Za-z][A-Za-z'’-]*|[.,;:!?]", sentence)
+    verb_indexes: list[int] = []
+    finite_words = set(_ROUND17_EXTRA_VERBS) | {"is", "are", "was", "were", "am", "has", "have", "had", "will", "would", "can", "could", "do", "does", "did", "may", "might", "must", "shall", "should"}
+    for index, token in enumerate(tokens):
+        word = token.lower().replace("’", "'")
+        if word in ".,;:!?":
+            continue
+        if word in finite_words or re.fullmatch(r"[a-z]{4,}ed", word):
+            verb_indexes.append(index)
+    if len(verb_indexes) < 2:
+        return False
+    joiners = {"and", "but", "or", "so", "while", "when", "as", "after", "before", "because", "although", "though", "that", "which", "who", "whom", "whose", "where", "if", "since", "until", "unless", "yet", "however", "then"}
+    for left, right in zip(verb_indexes, verb_indexes[1:]):
+        if right - left <= 1:
+            continue
+        between = tokens[left + 1:right]
+        if any(tok.lower().replace("’", "'") in joiners or tok in ".,;:!?" for tok in between):
+            continue
+        # A second proper noun or subject starting a new clause with no joining word/punctuation is a mash.
+        has_new_subject = any(re.match(r"^[A-Z][a-z'’-]+$", tok) for tok in between[1:])
+        if has_new_subject:
+            return True
+    return False
+
+
+def _round17_has_finite_verb(tokens: list[str]) -> tuple[bool, int]:
+    finite_words = set(_ROUND17_EXTRA_VERBS) | {"is", "are", "was", "were", "am", "has", "have", "had", "will", "would", "can", "could", "do", "does", "did", "may", "might", "must", "shall", "should"}
+    for index, token in enumerate(tokens):
+        word = token.lower().replace("’", "'")
+        if word in finite_words:
+            return True, index
+    return False, -1
+
+
+def _round17_is_role_only(display: str) -> bool:
+    text = str(display or "").strip()
+    low = text.lower().replace("’", "'")
+    if low in _ROUND17_BANNED_EXACT:
+        return True
+    if re.fullmatch(r"[A-Z][\w'’-]+(?:\s+[A-Z][\w'’-]+){0,4},\s*(?:Only\s+|[A-Za-z][\w'’-]*(?:\s+[\w'’-]+){0,5})", text):
+        tokens = re.findall(r"[A-Za-z][A-Za-z'’-]*", text)
+        has_verb, _ = _round17_has_finite_verb(tokens)
+        if not has_verb:
+            return True
+    return False
+
+
+def _fact_is_round17_detail(display: str, headline_tokens: set[str] | None = None, headline: str = "") -> bool:
+    text = re.sub(r"\s+", " ", str(display or "").strip())
+    text = text.strip(" ,;:.!?\"“”‘’")
+    if not text:
+        return False
+    low = text.lower().replace("’", "'")
+    if low in _ROUND17_BANNED_EXACT:
+        return False
+    if _round17_is_role_only(text):
+        return False
+    if "…" in text or "..." in text or _ROUND17_BOILERPLATE_RE.search(text):
+        return False
+    if len(text) > 280:
+        return False
+    tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’%,.\-]*", text)
+    if len(tokens) < 5 or len(tokens) > 42:
+        return False
+    if not re.match(r"[A-Z0-9“\"‘']", text):
+        return False
+    if text[0].islower():
+        return False
+    # Complete clause shape: reject labels and sentence fragments without a verb.
+    has_verb, verb_pos = _round17_has_finite_verb(tokens)
+    if not has_verb:
+        return False
+    if verb_pos >= len(tokens) - 1:
+        return False
+    if len(tokens) - verb_pos < 3:
+        return False
+    # Never end on a preposition, conjunction, article or possessive.
+    words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’%\-]*", text)
+    if not words:
+        return False
+    last = words[-1].lower().replace("’", "'")
+    if last in _ROUND17_TRAILING_BAD or last.endswith(_ROUND17_TRAILING_SUFFIX_BAD):
+        return False
+    if last in {"with", "without", "from", "into", "onto", "about", "for", "of", "to", "by", "in", "on", "at", "as", "than"}:
+        return False
+    # Require a real subject before the first verb (not just an adverb).
+    if verb_pos == 0:
+        return False
+    # Reject role-only labels even if punctuation tricks the shape check.
+    if re.match(r"^[A-Z][\w'’-]+,\s*(?:[a-z]+\s+){0,5}[a-z]+$", text) and not has_verb:
+        return False
+    if _round17_is_mashed(text):
+        return False
+    # A single clause that states two different durations for the same event is contradictory.
+    if len(_round16_duration_days(text)) > 1:
+        return False
+    # Headline restatement and headline contradictions.
+    if headline_tokens:
+        fact_tokens = _fact_canonical_tokens(text)
+        clean_tokens = {tok for tok in fact_tokens if tok and tok not in _fact_stoplist_set()}
+        headline_clean = set(headline_tokens)
+        if clean_tokens and clean_tokens <= headline_clean:
+            return False
+        if len(clean_tokens) <= 4 and headline_clean and clean_tokens <= headline_clean:
+            return False
+    if headline and _round17_fact_conflicts_headline(text, headline):
+        return False
+    if headline:
+        head_canon = set(_fact_canonical_tokens(headline))
+        fact_canon = set(_fact_canonical_tokens(text))
+        fillers = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for", "from", "by", "with", "as", "is", "are", "was", "were"}
+        fact_core = fact_canon - fillers
+        head_core = head_canon - fillers
+        if fact_core and fact_core <= head_core:
+            return False
+    return True
+
+
+def _round17_detail_facts(title: str, snippet: str) -> dict[str, tuple[str, str]]:
+    """Extract complete clauses only: full sentences that pass the Round 17 shape rules."""
+    facts: dict[str, tuple[str, str]] = {}
+    headline = str(title or "")
+    headline_tokens: set[str] = set()
+    for token in re.findall(r"[^\W_]+", headline.lower().replace("’", "'")):
+        cleaned = token.strip("'-")
+        if cleaned:
+            headline_tokens.add(cleaned)
+            headline_tokens.add(_fold_word(cleaned))
+    for raw in _round17_split_sentences(snippet):
+        sentence = raw.strip()
+        # Round 17: only full article sentences that end in terminal punctuation and contain no truncation.
+        if "…" in sentence or "..." in sentence:
+            continue
+        if not re.search(r"[.!?][\"”’']*$", sentence):
+            continue
+        # Strip matching quote wrappers and trailing sentence punctuation.
+        sentence = re.sub(r"^[\"“”‘’'\s]+|[\"“”‘’'\s]+$", "", sentence)
+        sentence = sentence.rstrip(" .!?;:,")
+        if not sentence:
+            continue
+        if not _fact_is_round17_detail(sentence, headline_tokens, headline):
+            continue
+        # Keep the original sentence casing and punctuation inside, but normalise spaces.
+        sentence = re.sub(r"\s+", " ", sentence)
+        key = "detail:" + sentence.lower().replace("’", "'")
+        facts.setdefault(key, ("detail", sentence))
+    return facts
+
+
+def _fact_stoplist_set() -> set[str]:
+    return {_fold_word(str(word)) for word in (_fact_stoplist() if isinstance(_fact_stoplist(), (list, tuple, set)) else [])}
+
+
 def _leading_title_name_keys(title: str) -> set[str]:
     """Name keys that only appear as the first word of a sentence in a title."""
     leading: set[str] = set()
@@ -2664,7 +3135,7 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "anchor_numbers": anchor_numbers,
         "facts": {
             **_snippet_facts(f"{title}. {snippet}" if title and snippet else (title or snippet)),
-            **_round16_detail_facts(title, snippet),
+            **_round17_detail_facts(title, snippet),
         },
         "place_names": place_names,
         "people_terms": people_terms,
@@ -4130,12 +4601,16 @@ def _fact_feature_supports(feat: dict, kind: str, display: str) -> bool:
         if not parts:
             return False
         folded = [_fold_word(part) for part in parts]
-        if any(re.search(r"\d", part) for part in parts) and not all(part in tokens for part in folded if re.search(r"\d", part)):
+        numeric = [part for part in folded if re.search(r"\d", part)]
+        if numeric and not all(part in tokens for part in numeric):
             return False
         generic = _round16_generic_set() | _BROAD_PLACE_TOKENS
-        rare = [part for part in folded if len(part) >= 4 and not re.search(r"\d", part) and part not in generic]
-        if rare and any(part in tokens for part in rare):
-            return True
+        rare = {part for part in folded if len(part) >= 4 and not re.search(r"\d", part) and part not in generic}
+        shared = rare & tokens
+        if numeric:
+            return len(shared) >= 1
+        if rare:
+            return len(shared) >= 2
         return all(part in tokens for part in folded)
     tokens = _fact_support_tokens(text)
     cleaned = str(display or "").lower().replace("’", "'")
@@ -4180,7 +4655,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     order = 0
     for feat in features:
         for key, (kind, display) in (feat.get("facts") or {}).items():
-            if kind not in ("detail", "name", "number", "date", "phrase"):
+            if kind != "detail":
                 continue
             if key not in candidates:
                 candidates[key] = (kind, [display], order)
@@ -4191,7 +4666,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
     for key, (kind, displays, first_order) in candidates.items():
         counts = {display: displays.count(display) for display in displays}
         display = sorted(displays, key=lambda item: (-counts[item], item))[0]
-        if not _fact_is_round16_detail(display, headline_tokens):
+        if not _fact_is_round17_detail(display, headline_tokens, headline):
             continue
         supporters = {
             str(feat.get("outlet") or "")

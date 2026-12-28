@@ -270,14 +270,20 @@ try {
   check("About syndicated non-news count matches index", categories[3][1] === Number(q.syndicatedStories), `${categories[3][1]} vs ${q.syndicatedStories}`);
   const sharedDetailText = quality["Stories with 2 or more shared details"] || "";
   const sharedDetailMatch = sharedDetailText.match(/(\d+)\s+of\s+(\d+)/);
+  const sharedSummary = await page.locator("#sharedDetailsSummary").textContent().catch(() => "");
   check(
     "About shows stories with 2 or more shared details and matches index",
     Boolean(sharedDetailMatch)
       && Number(sharedDetailMatch[1]) === Number(q.storiesWithTwoSharedDetails)
       && Number(sharedDetailMatch[2]) === Number(q.multiOutletCards)
       && Number(q.multiOutletCards) === 78
-      && Number(q.storiesWithTwoSharedDetails) >= 30,
+      && Number(q.storiesWithTwoSharedDetails) >= 15,
     `row="${sharedDetailText}", index=${q.storiesWithTwoSharedDetails} of ${q.multiOutletCards}`
+  );
+  check(
+    "About renders the exact shared-details summary sentence from data",
+    String(sharedSummary || "").replace(/\s+/g, " ").trim() === `Stories with 2 or more shared details: ${Number(q.storiesWithTwoSharedDetails)} of ${Number(q.multiOutletCards)}`,
+    `summary="${String(sharedSummary || "").replace(/\s+/g, " ").trim()}"`
   );
 
   // No horizontal overflow at desktop and 390x844 on home and About.

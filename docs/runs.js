@@ -169,7 +169,9 @@ function renderDataQuality(index, outletsData, healthData) {
       : '<p class="quality-note-empty">No Google backup notes today.</p>';
   const footerSnapshot = document.getElementById("footerSnapshot");
   if (footerSnapshot) footerSnapshot.textContent = index.updated ? runMelbourneTime(index.updated) : "Not available";
-  wrap.innerHTML = `<dl class="quality-list">${detail}</dl>
+  const sharedDetailsCount = `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.multiOutletCards ?? 0)}`;
+  wrap.innerHTML = `<p id="sharedDetailsSummary" class="quality-shared-details">Stories with 2 or more shared details: ${escapeRunText(sharedDetailsCount)}</p>
+    <dl class="quality-list">${detail}</dl>
     <h3 class="quality-subhead">Outlet notes</h3>
     <div class="quality-notes">${notesHtml}</div>
     <h3 class="quality-subhead">Stories per outlet</h3>
