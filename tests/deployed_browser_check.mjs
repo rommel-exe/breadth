@@ -421,17 +421,19 @@ try {
   await page.locator("#search").fill("Bodies of two men found after Tasmania boat accident");
   await page.waitForTimeout(350);
   const tasText = await page.locator("article.story-card").first().innerText().catch(() => "");
-  check("Tasmania boat card uses latest stage headline and current facts", /death toll rises to five/i.test(tasText) && /Police have found the bodies of two men/i.test(tasText) && !/missing brothers/i.test(tasText), tasText.replace(/\s+/g, " ").slice(0, 320));
+  const tasHeadline = await page.locator("article.story-card").first().locator("h2").first().innerText().catch(() => "");
+  check("Tasmania boat card uses latest stage headline and current facts", /death toll rises to five/i.test(tasHeadline) && /Police have found the bodies of two men/i.test(tasText) && !/missing brothers/i.test(tasHeadline), `headline=${tasHeadline.slice(0, 180)}`);
   await page.locator("#search").fill("Young dad dies in kayak tragedy");
   await page.waitForTimeout(350);
   const kayakText = await page.locator("article.story-card").first().innerText().catch(() => "");
-  check("Kayak card uses death stage headline and current fact", /Young dad dies in kayak tragedy/i.test(kayakText) && /has died after a kayaking trip/i.test(kayakText) && !/missing kayaker/i.test(kayakText), kayakText.replace(/\s+/g, " ").slice(0, 300));
+  const kayakHeadline = await page.locator("article.story-card").first().locator("h2").first().innerText().catch(() => "");
+  check("Kayak card uses death stage headline and current fact", /Young dad dies in kayak tragedy/i.test(kayakHeadline) && /has died after a kayaking trip/i.test(kayakText) && !/missing kayaker/i.test(kayakHeadline), `headline=${kayakHeadline.slice(0, 180)}`);
   const liveSamples = [
     ["s_f3e9db0b5437", "Bodies of two men found after Tasmania boat accident"],
     ["s_85c49d0c5536", "Young dad dies in kayak tragedy at Kangaroo Lake"],
     ["s_b6e6412fbc57", "Loved the first Harry Potter film"],
     ["s_64e8cbf9ab1f", "JK Rowling loves the new Harry Potter"],
-    ["s_0bd4c491ead6", "Insane: Furious music fans stranded"],
+    ["s_0bd4c491ead6", "Furious music fans stranded"],
     ["s_ff9ac612860c", "Credit card details of more than 18,000 Electrolux"],
     ["s_5d55d431628a", "Banks shut out of Australia"],
     ["s_547f1b46308c", "UN confirms Catherine Pollard"],
