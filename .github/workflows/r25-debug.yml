@@ -1,0 +1,14 @@
+name: Round 25 debug
+on: workflow_dispatch
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: |
+          node tests/deployed_browser_check.mjs https://rommel-exe.github.io/breadth/ > /tmp/out.txt 2>&1 || true
+          grep -E "^FAIL|Deployed browser check FAILED|^- |ROUND25_LIVE_CARD" /tmp/out.txt || true
