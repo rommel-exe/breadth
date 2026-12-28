@@ -1,0 +1,16 @@
+RENDER_DATA updated=2026-12-28T22:32:14Z clean=106
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: ReferenceError: norm is not defined
+    at eval (eval at evaluate (:234:30), <anonymous>:9:86)
+    at Array.map (<anonymous>)
+    at eval (eval at evaluate (:234:30), <anonymous>:9:72)
+    at Array.map (<anonymous>)
+    at eval (eval at evaluate (:234:30), <anonymous>:6:18)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/breadth/breadth/tests/round43_deployed_render.mjs:98:31
+
+Node.js v20.20.2
