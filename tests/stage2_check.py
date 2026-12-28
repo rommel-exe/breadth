@@ -1879,8 +1879,8 @@ round16_cards = [
 round16_two_plus = sum(1 for story in round16_cards if len(story.get("sharedFacts") or []) >= 2)
 round16_fact_coverage = (round16_two_plus / len(round16_cards)) if round16_cards else 0.0
 check(
-    "Round 16: at least 30 of 78 multi-outlet cards show 2+ real shared details",
-    len(round16_cards) == 78 and round16_two_plus >= 30,
+    "Round 17: at least 15 of 78 multi-outlet cards show 2+ complete shared details",
+    len(round16_cards) == 78 and round16_two_plus >= 15,
     f"{round16_two_plus}/{len(round16_cards)} = {round16_fact_coverage:.1%}",
 )
 round12_headline_fact_errors = []

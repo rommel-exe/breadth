@@ -5089,7 +5089,7 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
 
     check(
         "About page shows recent collector runs from runs.json with a clear fallback",
-        'id="recentRuns"' in about and 'src="runs.js"' in about
+        'id="recentRuns"' in about and 'src="runs.js' in about
         and "Recent collector runs" in about and "docs/data/runs.json" in about
         and 'data/runs.json' in runs_js and "cache: \"no-store\"" in runs_js
         and "Recent run history could not load" in runs_js
@@ -5397,7 +5397,7 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
         "About page has a plain data quality panel with stories per outlet, oldest story, last update, default count and duplicates",
         'id="quality"' in about and 'id="dataQuality"' in about
         and "Data quality" in about and "stories per outlet" in about
-        and 'src="runs.js"' in about and 'data/runs.json' in about
+        and 'src="runs.js' in about and 'data/runs.json' in about
         and 'fetchAboutData("index.json")' in runs_js and 'fetchAboutData("outlets.json")' in runs_js
         and 'fetchAboutData("health.json")' in runs_js
         and "renderDataQuality" in runs_js and "oldestPublished" in runs_js
@@ -5689,7 +5689,8 @@ c.FEEDS_PATH = work / "feeds.json"
 feeds = [{"outlet": "herald-sun", "name": "Herald Sun", "type": "direct", "url": "https://example.com/feed.xml", "domain": "heraldsun.com.au"}]
 (work / "feeds.json").write_text(json.dumps({"feeds": feeds}), encoding="utf-8")
 now = datetime.now(timezone.utc)
-older = now - timedelta(hours=2); newer = now - timedelta(hours=1)
+day_anchor = (datetime.datetime.now(datetime.timezone.utc) - timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+older = day_anchor; newer = day_anchor + timedelta(hours=1)
 def rfc(dt): return email.utils.format_datetime(dt, usegmt=True)
 def fake_fetch(url):
     items = (
