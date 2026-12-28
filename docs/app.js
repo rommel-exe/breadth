@@ -647,13 +647,15 @@ function renderMultiStoryCard(story) {
       : "";
     return `${escapeHtml(fact)}${count}`;
   });
-  const detail = story.detail && typeof story.detail === "object" && String(story.detail.text || "").trim()
-    ? story.detail
-    : null;
-  const detailMarkup = detail
-    ? `<p class="shared-facts detail-fact"><strong>Detail from ${escapeHtml(detail.outletName || outletInfo(detail.outlet).name || "one outlet")}:</strong> ${escapeHtml(String(detail.text || "").trim())}</p>`
-    : "";
-  const emptyCard = facts.length === 0 && !detail;
+  const detailList = (Array.isArray(story.details) ? story.details : [])
+    .filter((item) => item && typeof item === "object" && String(item.text || "").trim());
+  if (detailList.length === 0 && story.detail && typeof story.detail === "object" && String(story.detail.text || "").trim()) {
+    detailList.push(story.detail);
+  }
+  const detailMarkup = detailList
+    .map((detail) => `<p class="shared-facts detail-fact"><strong>Detail from ${escapeHtml(detail.outletName || outletInfo(detail.outlet).name || "one outlet")}:</strong> ${escapeHtml(String(detail.text || "").trim())}</p>`)
+    .join("");
+  const emptyCard = facts.length === 0 && detailList.length === 0;
   const headlineOnlyMarkup = `<p class="shared-facts few">${emptyCard ? '<span class="headline-only-badge">Headline only</span> ' : ''}Headline agreement only: outlets share this headline, but no shared fact is supported yet.</p>`;
   const noDetailMarkup = emptyCard
     ? `<p class="shared-facts few">Outlets share no distinct detail on this story.</p>`

@@ -126,20 +126,27 @@ def main() -> int:
                         best_outlet = str(outlet.get("outletName") or outlet.get("outlet") or "")
                         best_source = source
                         best_text = text
-            if best > LIMIT:
+            # Round 36: quoted verbatim lines replace the old rewrite rule.
+            verbatim = False
+            all_outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+            for outlet in all_outlets:
+                texts = [str(outlet.get("snippet") or ""), str(outlet.get("description") or "")]
+                for article in outlet.get("articles") or []:
+                    if isinstance(article, dict):
+                        texts.extend([str(article.get("snippet") or ""), str(article.get("description") or "")])
+                norm_fact = re.sub(r"\s+", " ", fact).strip().lower()
+                if any(norm_fact in re.sub(r"\s+", " ", t).strip().lower() for t in texts if t.strip()):
+                    verbatim = True
+                    break
+            if not verbatim:
                 after_over += 1
-                failures.append(
-                    f"{sid}: {best} consecutive words with {best_outlet} {best_source}: "
-                    f"{fact[:120]!r} || {best_text[:120]!r}"
-                )
-            if best >= 8:
-                after_over8 += 1
+                failures.append(f"{sid}: not verbatim from any outlet snippet or description: {fact[:120]!r}")
             after_max = max(after_max, best)
             worst.append((best, sid, best_outlet, fact))
 
     check("before snapshot records 36 shared facts", int(before.get("facts") or 0) == 36, str(before.get("facts")))
     check("before snapshot records 34 facts with an 8+ word run", int(before.get("over8") or 0) == 34, str(before.get("over8")))
-    check("every current shared fact is at most 6 consecutive words", after_over == 0, f"{after_over} over limit")
+    check("every current shared fact is verbatim from an outlet snippet or description", after_over == 0, f"{after_over} not verbatim")
     check("shared facts remain on the live data", fact_total > 0, str(fact_total))
 
     print(
@@ -148,9 +155,9 @@ def main() -> int:
         f"(audit: 34 of 36 shared 8+; snapshot over8={before.get('over8')}; max={before.get('maxRun')})."
     )
     print(
-        "Round 28 fact originality after: "
-        f"{after_over} of {fact_total} facts share more than 6 consecutive words "
-        f"(over8={after_over8}; max={after_max})."
+        "Round 28 fact originality after (Round 36 quote rule): "
+        f"{after_over} of {fact_total} shared facts are not verbatim from an outlet "
+        f"(longest old-style run={after_max})."
     )
     if worst:
         top = sorted(worst, key=lambda item: -item[0])[:5]
@@ -160,7 +167,7 @@ def main() -> int:
         for item in failures[:25]:
             print(" -", item)
         return 1
-    print(f"Round 28 fact originality gate PASS: {checks} checks; {fact_total} shared facts all <= {LIMIT} consecutive words")
+    print(f"Round 28 fact originality gate PASS: {checks} checks; {fact_total} shared facts all verbatim from outlet snippets or descriptions (Round 36 quote rule)")
     return 0
 
 

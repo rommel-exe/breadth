@@ -47,9 +47,8 @@ def main():
         for fact in story.get("sharedFacts") or []:
             fact = str(fact)
             fact_count += 1
-            max_run = max((orig.max_shared_run(fact, text) for o in story.get("outlets") or [] if isinstance(o, dict) for _, text in orig.outlet_texts(o)), default=0)
-            if max_run > 6:
-                failures.append(f"{story.get('id')} copied run={max_run} | {fact[:160]}")
+            if not c._round36_verbatim_in_story(story, fact):
+                failures.append(f"{story.get('id')} not verbatim | {fact[:160]}")
             if not c._round27_fact_shape_ok(fact):
                 failures.append(
                     f"{story.get('id')} names={sorted(c._round26_proper_names(fact))} "

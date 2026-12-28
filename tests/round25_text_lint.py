@@ -57,8 +57,7 @@ def main() -> int:
         sid = str(story["id"])
         for fact in story.get("sharedFacts") or []:
             check("fact detail gate " + sid, c._round34_detail_ok(str(fact)), str(fact))
-            max_run = max((orig.max_shared_run(str(fact), text) for o in story.get("outlets") or [] if isinstance(o, dict) for _, text in orig.outlet_texts(o)), default=0)
-            check("fact not copied from outlet prose " + sid, max_run <= 6, f"max_run={max_run} {fact}")
+            check("fact is verbatim from outlet text " + sid, c._round36_verbatim_in_story(story, str(fact)), str(fact))
         d = story.get("detail")
         if isinstance(d, dict) and str(d.get("text") or "").strip():
             check("detail gate " + sid, c._round34_detail_ok(str(d["text"])), str(d["text"]))

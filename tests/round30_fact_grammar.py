@@ -44,8 +44,8 @@ def main() -> int:
     dbad = [line.strip() for line in (FIXTURES / "detail_bad.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
     dfalse_accepts = [line for line in dbad if c._round34_detail_ok(line)]
     dfalse_rejects = [line for line in dgood if not c._round34_detail_ok(line)]
-    if len(dgood) != 14 or len(dbad) != 14:
-        failures.append(f"detail fixtures must have 14 good and 14 bad lines, got {len(dgood)}/{len(dbad)}")
+    if len(dgood) != 25 or len(dbad) != 38:
+        failures.append(f"detail fixtures must have 25 good and 38 bad lines, got {len(dgood)}/{len(dbad)}")
     if dfalse_accepts:
         failures.append(f"detail_bad.txt: {len(dfalse_accepts)} false accepts, first: {dfalse_accepts[0]}")
     if dfalse_rejects:

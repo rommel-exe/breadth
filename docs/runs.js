@@ -149,7 +149,9 @@ function renderDataQuality(index, outletsData, healthData) {
     ["Genuine multi-outlet stories (2+ different owners and 2+ reports)", countText(quality.genuineMultiOutletStories ?? quality.groupedStories, "stories")],
     ["Multi-outlet cards (raw)", countText(quality.rawMultiOutletCards ?? quality.multiOutletCards, "cards")],
     ["Multi-outlet cards (clean news)", countText(quality.cleanMultiOutletCards ?? quality.multiOutletCards, "cards")],
-    ["Two or more shared details", `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
+    ["Two or more shared details (strict)", `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
+    ["Two or more details of any kind (shared or one-outlet)", `${runNumber(quality.storiesWithTwoDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
+    ["Cards with no detail", countText(quality.storiesWithNoDetails ?? 0, "cards")],
     ["One shared detail plus one outlet detail", `${runNumber(quality.storiesWithOneSharedPlusOutletDetail ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
     ["One shared detail only", `${runNumber(quality.storiesWithOneSharedDetailOnly ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
     ["No shared detail", `${runNumber(quality.storiesWithNoSharedDetail ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
@@ -182,7 +184,9 @@ function renderDataQuality(index, outletsData, healthData) {
   const oneSharedCount = `${runNumber(quality.storiesWithOneSharedPlusOutletDetail ?? 0)} of ${cleanDenominator}`;
   const oneSharedOnlyCount = `${runNumber(quality.storiesWithOneSharedDetailOnly ?? 0)} of ${cleanDenominator}`;
   const noSharedCount = `${runNumber(quality.storiesWithNoSharedDetail ?? 0)} of ${cleanDenominator}`;
+  const anyTwoCount = `${runNumber(quality.storiesWithTwoDetails ?? 0)} of ${cleanDenominator}`;
   wrap.innerHTML = `<p id="sharedDetailsSummary" class="quality-shared-details">Two or more shared details: ${escapeRunText(sharedDetailsCount)}</p>
+    <p id="anyTwoDetailSummary" class="quality-shared-details">Two or more details of any kind: ${escapeRunText(anyTwoCount)}</p>
     <p id="oneSharedDetailSummary" class="quality-shared-details">One shared detail plus one outlet detail: ${escapeRunText(oneSharedCount)}</p>
     <p id="oneSharedOnlySummary" class="quality-shared-details">One shared detail only: ${escapeRunText(oneSharedOnlyCount)}</p>
     <p id="noSharedDetailSummary" class="quality-shared-details">No shared detail: ${escapeRunText(noSharedCount)}</p>

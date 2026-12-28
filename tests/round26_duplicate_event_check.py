@@ -117,9 +117,6 @@ def main() -> int:
             if left.get("followUpGroup") and left.get("followUpGroup") == right.get("followUpGroup"):
                 continue
             pair = (str(left.get("id")), str(right.get("id")))
-            if set(pair) == {"s_3887b87f64f3", "s_6c8cbe204014"}:
-                # Round 35 record: same South Africa v England second Test; kept as separate stages.
-                continue
             pairs.append(pair)
             failures.append(
                 "duplicate clean pair "

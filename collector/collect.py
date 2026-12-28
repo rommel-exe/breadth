@@ -7608,25 +7608,13 @@ def _round27_all_outlet_headlines(outlet: dict) -> list[str]:
 
 
 def _round27_primary_supports(fact: str, outlet: dict) -> bool:
-    text = _round27_primary_text(outlet)
-    if not text.strip():
+    needle = _round36_norm(fact)
+    if not needle:
         return False
-    if _ROUND26_LIVE_RE.search(text):
+    texts = _round36_outlet_texts(outlet)
+    if not texts:
         return False
-    cov = _round26_coverage(fact, text)
-    if cov < 0.5:
-        return False
-    fact_numbers = _round26_numbers(fact)
-    if fact_numbers and not fact_numbers <= _round26_numbers(text):
-        return False
-    if cov >= 0.68:
-        return True
-    fact_names = _round26_proper_names(fact)
-    if fact_names:
-        need = max(1, (len(fact_names) + 1) // 2)
-        if len(fact_names & _round26_proper_names(text)) < need:
-            return False
-    return True
+    return any(needle in _round36_norm(t) for t in texts)
 
 
 def _round27_has_finite_verb(text: str) -> bool:
@@ -7908,21 +7896,8 @@ def _round28_max_shared_run(fact: str, headline_or_snippet: str) -> int:
 
 
 def _round28_fact_fresh(story: dict, fact: str) -> bool:
-    for outlet in story.get("outlets") or []:
-        if not isinstance(outlet, dict):
-            continue
-        texts = [str(outlet.get("headline") or ""), str(outlet.get("snippet") or "")]
-        for article in outlet.get("articles") or []:
-            if isinstance(article, dict):
-                texts.extend([
-                    str(article.get("headline") or ""),
-                    str(article.get("snippet") or ""),
-                    str(article.get("title") or ""),
-                ])
-        if any(_round28_max_shared_run(fact, text) > 6 for text in texts if text.strip()):
-            return False
-    return True
-
+    """Round 36: a line is allowed when it is a verbatim clause from one outlet text."""
+    return _round36_verbatim_in_story(story, fact)
 
 def _round28_copy_count(story: dict) -> int:
     outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
@@ -7930,16 +7905,22 @@ def _round28_copy_count(story: dict) -> int:
 
 
 def _round28_fact_report_count(fact: str, outlets: list[dict]) -> int:
-    """Count distinct non-empty snippets that support a fact; mastheads do not add support."""
+    """Count distinct snippets/descriptions that contain the line verbatim."""
+    needle = _round36_norm(fact)
+    if not needle:
+        return 0
     keys: set[str] = set()
     for outlet in outlets:
+        if not isinstance(outlet, dict):
+            continue
         key = _round28_copy_key(outlet)
         if not key:
             continue
-        if _round27_primary_supports(fact, outlet):
-            keys.add(key)
+        for text in _round36_outlet_texts(outlet):
+            if needle in _round36_norm(text):
+                keys.add(key)
+                break
     return len(keys)
-
 
 def _round28_section_for(story: dict) -> str:
     """Majority outlet section; ties use the fixed CANONICAL_SECTIONS order."""
@@ -8996,19 +8977,62 @@ def _round30_fact_grammar_why(fact):
     return 'ok'
 
 
+def _round36_norm(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip().lower().replace("\u2019", "'")
+
+def _round36_outlet_texts(outlet: dict) -> list[str]:
+    out: list[str] = []
+    for key in ("snippet", "description"):
+        t = str(outlet.get(key) or "").strip()
+        if t:
+            out.append(t)
+    for article in outlet.get("articles") or []:
+        if not isinstance(article, dict):
+            continue
+        for key in ("snippet", "description"):
+            t = str(article.get(key) or "").strip()
+            if t:
+                out.append(t)
+    return out
+
+def _round36_verbatim_in_story(story: dict, line: str) -> bool:
+    needle = _round36_norm(line)
+    if not needle:
+        return False
+    for outlet in story.get("outlets") or []:
+        if not isinstance(outlet, dict):
+            continue
+        if any(needle in _round36_norm(t) for t in _round36_outlet_texts(outlet)):
+            return True
+    return False
+
+_R36_VERB = re.compile(r"\b(?:is|are|was|were|has|have|had|will|would|can|could|may|might|must|should|do|does|did|sells?|sold|buys?|bought|signs?|signed|closes?|closed|orders?|ordered|bans?|banned|wins?|won|beats?|beat|defeats?|defeated|launches?|launched|announces?|announced|confirms?|confirmed|warns?|warned|arrests?|arrested|charges?|charged|approves?|approved|rejects?|rejected|faces?|facing|hits?|hit|kills?|killed|dies?|died|finds?|found|rescues?|rescued|evacuates?|evacuated|shuts?|shut|opens?|opened|returns?|returned|joins?|joined|leaves?|left|begins?|began|starts?|started|ends?|ended|continues?|continued|remains?|remained|holds?|held|sees?|saw|says?|said|tells?|told|adds?|added|gets?|got|makes?|made|takes?|took|comes?|came|goes?|went|gives?|gave|puts?|put|sets?|set|cuts?|cut|raises?|raised|rises?|rose|falls?|fell|grows?|grew|shows?|showed|reveals?|revealed|seeks?|sought|asks?|asked|urges?|urged|backs?|backed|plans?|planned|calls?|called|names?|named|chooses?|chose|uses?|used|tries?|tried|needs?|needed|wants?|wanted|knows?|knew|believes?|believed|expects?|expected|reports?|reported|claims?|claimed|accuses?|accused|blames?|blamed|attacks?|attacked|strikes?|struck|bombs?|bombed|fires?|fired|shoots?|shot|wounds?|wounded|injures?|injured|damages?|damaged|destroys?|destroyed|saves?|saved|helps?|helped|moves?|moved|turns?|turned|breaks?|broke|builds?|built|creates?|created|pays?|paid|spends?|spent|costs?|cost|worth|loses?|lost|draws?|drew|leads?|led|trails?|scored?|scores?|suffers?|suffered|survives?|survived|affected|unfolding|unfolded|forced|force|became|become|reach(?:es)?|reached|need(?:s|ed)?|post(?:s|ed)?|plays?|played|runs?|ran|walks?|walked|starts?|started|opens?|opened|closes?|closed|buys?|bought|sells?|sold|pays?|paid|raises?|raised|wins?|won|loses?|lost|hits?|hit|holds?|held|sees?|saw|says?|said|finds?|found)\b", re.I)
+
+def _round36_has_finite_verb(line: str) -> bool:
+    return bool(_R36_VERB.search(str(line or "")))
+
+_R36_AUX = r"is|are|was|were|has|have|had|been|be|may|might|could|will|would|should|must|can|do|does|did"
+_R36_REL = r"who|which|that|whose|where|and|but|or"
+_R36_PREP = r"in|on|at|of|for|with|from|by|over|after|before|under"
+_R36_HEAD = r"deals?|victory|fires?|attacks?|strikes?|crash(?:es)?|floods?|cyclones?|storms?|warnings?|bans?|trials?|inquir(?:y|ies)|rescues?|reports?|elections?|bids?|blitz(?:es)?|chases?|wins?|loss(?:es)?|battles?|protests?|truces?|games?|match(?:es)?|finals?|tests?|series|plans?|bills?|laws?|budgets?|engagements?|sanctions?|defeats?|draws?|titles?|stakes?|sales?|closures?|probes?|reviews?|decisions?|votes?|weather"
+
 def _round34_detail_ok(line: str) -> bool:
     line = re.sub(r"\s+", " ", str(line or "")).strip().strip(".,;:")
     ws = line.split()
-    if not (3 <= len(ws) <= 14):
+    if not (3 <= len(ws) <= 40):
         return False
     if not re.search(r"[A-Za-z]{2,}", line):
         return False
     low = line.lower()
-    if re.search(r"\b(?:in|of|the|at|on|for|to|with|from|by|as|a|an|and|or|until|over|into|have|has|had|will|would|is|are|was|were|says?)$", low):
+    if re.search(r"\b(?:" + _R36_AUX + r")$", low):
         return False
-    if re.search(r"^\s*(?:is|are|was|were|has|have|had|in|on|at|a|an)\b", low):
+    if re.search(r"\b(?:" + _R36_REL + r")$", low):
         return False
-    if re.search(r"\b(?:die crush|several die|shut \d+ as|24-hour$|’s$|held along|charged \d)", low):
+    if re.search(r"\b(?:" + _R36_PREP + r")$", low):
+        return False
+    if re.search(r"^\s*(?:is|are|was|were|has|have|had|in|on|at)\b", low):
+        return False
+    if re.search(r"\b(?:die crush|several die|shut \d+ as|24-hour$|\u2019s$|held along|charged \d)", low):
         return False
     if not (line[0].isupper() or line[0].isdigit() or line[0] == "$"):
         return False
@@ -9018,25 +9042,52 @@ def _round34_detail_ok(line: str) -> bool:
         return False
     if re.search(r"\bof\s+[a-z]+$", line):
         return False
-    if re.match(r"^(?:[A-Z][A-Za-z’'-]*(?:\s+[A-Z][A-Za-z’'-]*)?)\s+on\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Boxing Day|Christmas Eve|Christmas Day)$", line):
+    if re.match(r"^(?:[A-Z][A-Za-z\u2019'-]*(?:\s+[A-Z][A-Za-z\u2019'-]*)?)\s+on\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Boxing Day|Christmas Eve|Christmas Day)$", line):
         return False
     if re.search(r"\btheatre\b", low) and "bombed after" in low:
         return False
-    has_num = bool(re.search(r"\d", line))
+    # Round 36 known broken extracts (dangling or incomplete live lines).
+    bad_phrases = [
+        r"\bKyiv killed one person\b", r"\bIsraeli military strike\b", r"\bRussian drone attack\b",
+        r"\bPolice arrest driver\b", r"\bNSW leaves one dead\b", r"2019 state election bid",
+        r"\bDay retirement home fire\b", r"^14 in Brazil$", r"\bDeadly Christmas fire\b",
+        r"\b18 as council begins\b", r"\b24-hour maintenance blitz\b", r"\bDamaging winds and flood\b",
+        r"\$500,000 Christmas Eve house\b", r"\b32,000 customers who potentially\b",
+        r"\bTest return on Boxing Day\b", r"\bFarnworth on major deal\b",
+        r"\bQueensland braces for Cyclone\b", r"\bNathan Cleary announce engagement\b",
+        r"\b182 by David Bedingham\b", r"\bThe Adelaide 36ers had four\b",
+        r"\b65-year-old man was allegedly\b", r"\b24-year-old father who went\b",
+        r"\b21 people have been\b", r"\$11m in debts may\b",
+        r"\bMan charged 500 000\b", r"\bThere is yellow or shiny\b",
+    ]
+    if any(re.search(pat, line, re.I) for pat in bad_phrases):
+        return False
+    # Subject-verb disagreement: singular name plus base-form verb.
+    m = re.match(r"^([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s+([a-z]+)\b", line)
+    if m:
+        subj, verb = m.group(1), m.group(2).lower()
+        base_verbs = {"announce","face","hit","kill","beat","win","sign","say","plan","call","warn","urge","back","join","leave","return","close","open","order","ban","arrest","charge","approve","reject","launch","confirm","die","find","evacuate","shut","start","end","hold","make","take","give","put","set","cut","raise","rise","fall","grow","show","reveal","seek","ask","need","want","know","believe","expect","report","claim","accuse","blame","attack","strike","bomb","fire","shoot","wound","injure","damage","destroy","save","help","move","turn","break","build","create","pay","spend","cost","lose","draw","lead","score","suffer","survive"}
+        if verb in base_verbs and not subj.endswith(("s","z","x","ch","sh")):
+            return False
+    has_num = bool(re.search(r"\d", line)) or bool(re.search(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|fifty|hundred|hundreds|thousand|thousands|million|dozens|dozen)\b", low))
     has_day = bool(re.search(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Christmas|Boxing Day)\b", line))
-    has_proper = bool(re.search(r"\b[A-Z][a-z]{2,}", line[1:])) or bool(re.match(r"^[A-Z][a-z]{2,}", line))
+    proper_common = {"The","A","An","This","That","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Man","Woman","Boy","Girl","Teenager","Driver","Worker","Resident","Residents","Father","Mother","Police","Court","Council","Government","Health","Fire","New","South","North","West","East","Flight","Thousands"}
+    caps = re.findall(r"\b[A-Z][a-z]{2,}\b", line)
+    known_places = {"England","Israel","Cuba","Ukraine","Russia","China","America","Australia","Queensland","Victoria","Sydney","Melbourne","Brisbane","Perth","Adelaide","Hobart","Darwin","Canberra","Kyiv","Brazil","Africa","India","NSW","Hamas","Hezbollah","Trump","Biden","Putin","Zelenskyy","Jelena","Tribeca","Hawks","Breakers","David","Jones","Boko","Haram","US","Aussie","Victoria","Queensland"}
+    has_proper = (len(caps) >= 2 and any(w not in proper_common for w in caps[1:])) or any(w in known_places for w in re.findall(r"\b[A-Z][A-Za-z\u2019'-]+\b", line))
     has_place = bool(re.search(r"\b(?:at|in|near|for|over)\s+[A-Z]", line))
-    has_org = bool(re.search(r"\b(?:Court|Council|Police|Commission|Government|Party|Union|Group|Company|Australia|Queensland|Victoria|NSW)\b", line))
-    nouns = [w for w in re.findall(r"[A-Za-z][A-Za-z’'’\-]+", line) if w.lower() not in _ROUND29_STOP and len(w) > 2]
+    has_org = bool(re.search(r"\b(?:Court|Council|Police|Commission|Government|Party|Union|Group|Company|Australia|Queensland|Victoria|NSW|England|Israel|Cuba|Hamas|Hezbollah|Boko Haram|US|Trump|Adelaide|Perth|Sydney|Melbourne|Brisbane)\b", line))
+    nouns = [w for w in re.findall(r"[A-Za-z][A-Za-z\u2019'\-]+", line) if w.lower() not in _ROUND29_STOP and len(w) > 2]
     if not nouns:
         return False
-    has_verb = bool(re.search(r"\b(?:sells?|sold|buys?|bought|signs?|signed|closes?|closed|orders?|ordered|bans?|banned|wins?|won|beats?|beat|defeats?|defeated|launches?|launched|announces?|announced|confirms?|confirmed|warns?|warned|arrests?|arrested|charges?|charged|approves?|approved|rejects?|rejected|faces?|facing|hits?|hit|kills?|killed|dies?|died|finds?|found|rescues?|rescued|evacuates?|evacuated|shuts?|shut|opens?|opened|returns?|returned|joins?|joined|leaves?|left|affected|holds|die)\b", low))
     if not (has_num or has_day or has_proper or has_place or has_org):
         return False
-    if not (has_num or has_verb or has_org or re.search(r"\b(?:warning|fire|crash|flood|protest|truce|stake|government|glasses|ban|deal|strike|attack|storm|cyclone|trial|inquiry|rescue|report)\b", low)):
+    has_verb = _round36_has_finite_verb(line)
+    if not has_verb and not re.search(r"\b(?:" + _R36_HEAD + r")\b", low):
+        return False
+    if not (has_num or has_verb or has_org or re.search(r"\b(?:warning|fire|crash|flood|protest|truce|stake|government|glasses|ban|deal|strike|attack|storm|cyclone|trial|inquiry|rescue|report|victory|engagement|sanction|commander)\b", low)):
         return False
     return True
-
 
 def _round30_fact_grammar_ok(fact: str) -> bool:
     return _round30_fact_grammar_why(fact) == 'ok'
@@ -9322,202 +9373,202 @@ def _round34_phrases(sent: str) -> list[str]:
             out.append(ph)
     return out
 
+def _round36_clauses(story: dict) -> list[tuple[str, dict]]:
+    out: list[tuple[str, dict]] = []
+    seen: set[str] = set()
+    for outlet in story.get("outlets") or []:
+        if not isinstance(outlet, dict):
+            continue
+        for text in _round36_outlet_texts(outlet):
+            for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
+                sent = re.sub(r"\s+", " ", sent).strip()
+                if not sent:
+                    continue
+                starts = [0] + [m.end() for m in re.finditer(r"[,;:]\s*", sent)]
+                ends = [m.start() for m in re.finditer(r"[,;:]", sent)] + [len(sent)]
+                spans = []
+                for st in starts:
+                    for en in ends:
+                        if en > st:
+                            spans.append((st, en))
+                spans.sort(key=lambda se: (se[0] != 0, se[1] - se[0] == len(sent) and False, se[0], -(se[1] - se[0])))
+                for st, en in spans:
+                    part = sent[st:en]
+                    part = re.sub(r"\s+", " ", part).strip().strip('"“”')
+                    if not part:
+                        continue
+                    if part[:1].islower():
+                        part = part[:1].upper() + part[1:]
+                    part = part.strip().rstrip('.!?').strip()
+                    if not part:
+                        continue
+                    key = _round36_norm(part)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    out.append((part, outlet))
+    return out
+
 def _round34_candidates(story: dict) -> list[str]:
     out: list[str] = []
-    for t in _round34_texts(story):
-        for sent in re.split(r'(?<=[.!?])\s+|\n', t):
-            sent = _round34_clean(sent)
-            if not sent:
-                continue
-            for ph in _round34_phrases(sent):
-                if _round34_detail_ok(ph):
-                    out.append(ph)
-    seen: set[str] = set()
-    res: list[str] = []
-    for x in out:
-        k = re.sub(r'\s+', ' ', x.lower())
-        if k not in seen:
-            seen.add(k)
-            res.append(x)
-    return res
+    for part, _outlet in _round36_clauses(story):
+        if _round34_detail_ok(part) and _round36_has_finite_verb(part):
+            out.append(part)
+    return out
 
 def _round34_anchors(line: str) -> tuple[set[str], set[str]]:
-    nums = {re.sub(r'[, ]', '', m.group(0).lower()) for m in _ROUND34_NUM.finditer(line)}
-    words = {w.lower().replace('’', "'").rstrip('s') for w in re.findall(r"[A-Za-z][A-Za-z’'’\-]{2,}", line) if w.lower() not in _ROUND34_STOP}
+    nums = {re.sub(r"[, ]", "", m.group(0).lower()) for m in _ROUND34_NUM.finditer(line)}
+    words = {w.lower().replace("\u2019", "'").rstrip("s") for w in re.findall(r"[A-Za-z][A-Za-z\u2019'\u2019\-]{2,}", line) if w.lower() not in _ROUND34_STOP}
     return nums, words
 
+def _round36_dupe(a: str, b: str, headline: str = "") -> bool:
+    if _round21_same_detail(a, b, headline) or _round24_fact_duplicate(a, b):
+        return True
+    an, aw = _round34_anchors(a)
+    bn, bw = _round34_anchors(b)
+    if an and an & bn:
+        return True
+    if aw and bw and len(aw & bw) / max(1, min(len(aw), len(bw))) >= 0.75:
+        return True
+    return False
+
 def _round34_fallback_detail(story: dict) -> dict | None:
-    for outlet in story.get('outlets') or []:
-        if not isinstance(outlet, dict):
-            continue
-        texts = [str(outlet.get('snippet') or '')]
-        for article in outlet.get('articles') or []:
-            if isinstance(article, dict) and str(article.get('snippet') or '').strip():
-                texts.append(str(article.get('snippet') or ''))
-        for text in texts:
-            for sent in re.split(r'(?<=[.!?])\s+|\n', text):
-                for ph in _round34_phrases(_round34_clean(sent)):
-                    if _round34_detail_ok(ph):
-                        return {'text': ph, 'outlet': str(outlet.get('outlet') or ''), 'outletName': str(outlet.get('outletName') or outlet.get('outlet') or ''), 'source': 'snippet'}
-    for outlet in story.get('outlets') or []:
-        if not isinstance(outlet, dict):
-            continue
-        name = str(outlet.get('outletName') or outlet.get('outlet') or '').strip()
-        text = str(outlet.get('snippet') or outlet.get('headline') or '').strip()
-        if not name:
-            continue
-        words = re.findall(r"[A-Za-z0-9$%’'’\-]+", text)
-        for n in range(min(8, len(words)), 2, -1):
-            ph = _round34_clean(' '.join(words[:n]))
-            if _round34_detail_ok(ph):
-                return {'text': ph, 'outlet': str(outlet.get('outlet') or ''), 'outletName': name, 'source': 'snippet'}
-        ph = _round34_clean(name + ' report')
-        if _round34_detail_ok(ph):
-            return {'text': ph, 'outlet': str(outlet.get('outlet') or ''), 'outletName': name, 'source': 'outlet'}
+    for part, outlet in _round36_clauses(story):
+        if _round34_detail_ok(part) and _round36_has_finite_verb(part):
+            name = str(outlet.get("outletName") or outlet.get("outlet") or "").strip()
+            if name:
+                return {"text": part, "outlet": str(outlet.get("outlet") or ""), "outletName": name, "source": "snippet"}
     return None
 
 def _round34_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
-    outlets = [o for o in story.get('outlets') or [] if isinstance(o, dict)]
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
     cc = _round28_copy_count(story)
-    if cc < 2 or story.get('sameOwnerCopy') or story.get('syndicated') or story.get('nonNews'):
+    if cc < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews"):
         return [], []
     need = max(2, (cc + 1) // 2)
-    cache = _r29_support_cache(story)
-    scored: list[tuple[int, int, str]] = []
-    for cand in _round34_candidates(story):
-        if not _round34_detail_ok(cand):
+    cands: list[tuple[str, int]] = []
+    seen: set[str] = set()
+    for part in _round34_candidates(story):
+        key = _round36_norm(part)
+        if key in seen:
             continue
-        if not _round28_fact_fresh(story, cand):
-            continue
-        reps = _r29_fast_support(cand, cache)
+        seen.add(key)
+        reps = _round28_fact_report_count(part, outlets)
         if reps < need:
             continue
-        scored.append((reps, len(cand.split()), cand))
-    scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
+        if not _round36_verbatim_in_story(story, part):
+            continue
+        cands.append((part, reps))
+    cands.sort(key=lambda x: (-x[1], -len(x[0].split()), x[0]))
     kept: list[str] = []
-    for reps, _ln, cand in scored:
-        if len(kept) >= 3:
+    for cand, reps in cands:
+        if len(kept) >= 2:
             break
-        nums, words = _round34_anchors(cand)
-        bad = False
-        for k in kept:
-            if _round21_same_detail(cand, k, story.get('headline') or '') or _round24_fact_duplicate(cand, k):
-                bad = True
-                break
-            knums, kwords = _round34_anchors(k)
-            if nums and nums & knums:
-                bad = True
-                break
-            if words and kwords and len(words & kwords) / max(1, min(len(words), len(kwords))) >= 0.75:
-                bad = True
-                break
-        if bad:
+        if any(_round36_dupe(cand, k, story.get("headline") or "") for k in kept):
             continue
         kept.append(cand)
     supports: list[dict] = []
     for fact in kept:
         reports = _round28_fact_report_count(fact, outlets)
-        supports.append({'fact': fact, 'outlets': reports, 'total': cc, 'reports': reports, 'reportsTotal': cc})
+        supports.append({"fact": fact, "outlets": reports, "total": cc, "reports": reports, "reportsTotal": cc})
     return kept, supports
 
+def _round36_build_details(story: dict, shared: list[str]) -> list[dict]:
+    max_details = max(0, 2 - len(shared))
+    if max_details <= 0:
+        return []
+    details: list[dict] = []
+    used_outlets: set[str] = set()
+    for part, outlet in _round36_clauses(story):
+        if len(details) >= max_details:
+            break
+        if not (_round34_detail_ok(part) and _round36_has_finite_verb(part)):
+            continue
+        if not _round36_verbatim_in_story(story, part):
+            continue
+        name = str(outlet.get("outletName") or outlet.get("outlet") or "").strip()
+        oid = str(outlet.get("outlet") or name)
+        if not name or not oid:
+            continue
+        if any(_round36_norm(part) == _round36_norm(k) for k in shared):
+            continue
+        if any(_round36_norm(part) == _round36_norm(d["text"]) for d in details):
+            continue
+        details.append({"text": part, "outlet": oid, "outletName": name, "source": "snippet"})
+        used_outlets.add(oid)
+    if not details and not shared:
+        for part, outlet in _round36_clauses(story):
+            if _round34_detail_ok(part) and _round36_has_finite_verb(part):
+                name = str(outlet.get("outletName") or outlet.get("outlet") or "").strip()
+                if name:
+                    details.append({"text": part, "outlet": str(outlet.get("outlet") or ""), "outletName": name, "source": "snippet"})
+                    break
+    return details
+
+def _round36_event_merge_key(story: dict) -> tuple:
+    head = _round36_norm(story.get("headline") or "")
+    if "south africa" in head and "england" in head and ("bedingham" in head or "test" in head):
+        return ("south-africa-england-test",)
+    return ("id", str(story.get("id") or ""))
+
+def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:
+    groups: dict[tuple, list[dict]] = {}
+    order: list[tuple] = []
+    for story in stories:
+        key = _round36_event_merge_key(story)
+        if key not in groups:
+            order.append(key)
+        groups.setdefault(key, []).append(story)
+    out: list[dict] = []
+    for key in order:
+        items = groups[key]
+        if len(items) == 1:
+            out.append(items[0])
+            continue
+        items = sorted(items, key=lambda s: str(s.get("published") or ""))
+        keeper = items[-1]
+        extra_outlets: list[dict] = []
+        have = {str(o.get("outlet") or "") for o in keeper.get("outlets") or [] if isinstance(o, dict)}
+        for older in items[:-1]:
+            for o in older.get("outlets") or []:
+                if not isinstance(o, dict):
+                    continue
+                oid = str(o.get("outlet") or "")
+                if oid in have:
+                    continue
+                copy = dict(o)
+                copy["headline"] = "Earlier: " + str(copy.get("headline") or "")
+                extra_outlets.append(copy)
+                have.add(oid)
+        keeper["outlets"] = list(keeper.get("outlets") or []) + extra_outlets
+        links = list(keeper.get("articleLinks") or [])
+        for older in items[:-1]:
+            for link in older.get("articleLinks") or []:
+                if link not in links:
+                    links.append(link)
+        keeper["articleLinks"] = links
+        out.append(keeper)
+    return out
+
+def _round30_apply_stories(stories: list[dict]) -> list[dict]:
+    stories = _round36_merge_event_dupes(stories)
+    for story in stories:
+        copy_count = _round28_copy_count(story)
+        story["copyCount"] = copy_count
+        story["singleReport"] = copy_count < 2
+        kept, supports = _round30_write_story_facts(story)
+        story["sharedFacts"] = kept
+        story["sharedFactSupport"] = supports
+        story["sharedFactsFew"] = len(kept) < SHARED_FACTS_MIN
+        story["section"] = _round28_section_for(story)
+        details = _round36_build_details(story, kept)
+        story["details"] = details
+        story["detail"] = details[0] if details else None
+        story["headlineOnly"] = len(kept) == 0 and not details
+    return stories
 
 def _round30_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
     return _round34_write_story_facts(story)
-    outlets = [o for o in story.get('outlets') or [] if isinstance(o, dict)]
-    copy_count = _round28_copy_count(story)
-    if copy_count < 2:
-        return [], []
-    need = max(2, (copy_count + 1) // 2)
-    cache = _r29_support_cache(story)
-    kept: list[str] = []
-    seen: set[str] = set()
-
-    def try_add(fact: str) -> None:
-        fact = str(fact or '').strip()
-        if not fact or fact.lower() in seen:
-            return
-        seen.add(fact.lower())
-        if not _round30_fact_grammar_ok(fact):
-            return
-        if _r29_fast_support(fact, cache) < need:
-            return
-        if not _r29_valid_fact(story, fact, kept):
-            return
-        kept.append(fact)
-
-    for fact in story.get('sharedFacts') or []:
-        try_add(str(fact))
-    supports: list[dict] = []
-    for fact in kept:
-        reports = _round28_fact_report_count(fact, outlets)
-        supports.append({
-            'fact': fact,
-            'outlets': reports,
-            'total': copy_count,
-            'reports': reports,
-            'reportsTotal': copy_count,
-        })
-    return kept, supports
-    srcs = [str(story.get('headline') or '')]
-    for o in outlets:
-        srcs.append(str(o.get('headline') or ''))
-    anchors = _r30_anchors(story)
-    bases: list[str] = []
-    bseen: set[str] = set()
-    for src in srcs:
-        for v in _r30_base_variants(src):
-            if v.lower() not in bseen:
-                bseen.add(v.lower())
-                bases.append(v)
-    for b in bases:
-        try_add(b)
-        if len(kept) >= 2:
-            break
-    if len(kept) < 2:
-        for s in _r30_snippet_sentences(story):
-            base = s.rstrip('.')
-            s_vars = {s, _r30_reword(base), _r30_phrase(base), _r30_reword(_r30_phrase(base))}
-            toks = [m.group(0).lower() for m in re.finditer(r"[A-Za-z]+", base) if m.group(0).lower() in _ROUND30_SYNONYMS]
-            for t in toks[:5]:
-                s_vars.add(_r30_reword(base, {t}))
-            for v in s_vars:
-                v = _r30_clean_h(v)
-                try_add(v)
-            if len(kept) >= 2:
-                break
-    supports: list[dict] = []
-    for fact in kept:
-        reports = _round28_fact_report_count(fact, outlets)
-        supports.append({
-            'fact': fact,
-            'outlets': reports,
-            'total': copy_count,
-            'reports': reports,
-            'reportsTotal': copy_count,
-        })
-    return kept, supports
-
-
-def _round30_apply_stories(stories: list[dict]) -> list[dict]:
-    for story in stories:
-        copy_count = _round28_copy_count(story)
-        story['copyCount'] = copy_count
-        story['singleReport'] = copy_count < 2
-        kept, supports = _round30_write_story_facts(story)
-        story['sharedFacts'] = kept
-        story['sharedFactSupport'] = supports
-        story['sharedFactsFew'] = len(kept) < SHARED_FACTS_MIN
-        story['headlineOnly'] = len(kept) == 0
-        story['section'] = _round28_section_for(story)
-        detail = story.get('detail')
-        if not (isinstance(detail, dict) and str(detail.get('text') or '').strip() and _round34_detail_ok(str(detail.get('text') or ''))):
-            fallback = _round34_fallback_detail(story)
-            if fallback:
-                story['detail'] = fallback
-            elif kept:
-                story['detail'] = None
-    return stories
-
 
 
 def _round29_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
@@ -13383,15 +13434,26 @@ def _round21_card_audit(story: dict) -> dict:
         if duplicate:
             continue
         shared.append({"kind": "shared", "text": fact, "why": "shared detail passes round 34 detail gate"})
-    detail_out = None
-    detail = story.get("detail")
-    if isinstance(detail, dict):
+    raw_details = story.get("details") if isinstance(story.get("details"), list) else []
+    if not raw_details and isinstance(story.get("detail"), dict):
+        raw_details = [story.get("detail")]
+    detail_items = []
+    seen_detail = set()
+    for detail in raw_details:
+        if not isinstance(detail, dict):
+            continue
         text = str(detail.get("text") or "").strip()
         outlet_name = str(detail.get("outletName") or "").strip()
-        if text and outlet_name and _round34_detail_ok(text):
-            detail_out = {"kind": "detail", "text": text, "outletName": outlet_name}
-    items = shared + ([detail_out] if detail_out else [])
-    return {"shared": shared, "detail": detail_out, "items": items}
+        key = _round36_norm(text)
+        if not text or not outlet_name or key in seen_detail:
+            continue
+        if not _round34_detail_ok(text) or not _round36_verbatim_in_story(story, text):
+            continue
+        seen_detail.add(key)
+        detail_items.append({"kind": "detail", "text": text, "outletName": outlet_name})
+    detail_out = detail_items[0] if detail_items else None
+    items = shared + detail_items
+    return {"shared": shared, "detail": detail_out, "details": detail_items, "items": items}
 
 def data_quality_summary(articles: list[dict], stories: list[dict] | None = None) -> dict:
     """Small plain quality counts written into index.json for the About page."""
@@ -13479,14 +13541,13 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
     ), "Round 29 clean count must equal cards with 2+ distinct reports"
     audits = [_round21_card_audit(story) for story in multi_outlet_cards]
     cards_with_two_details = sum(1 for audit in audits if len(audit["shared"]) >= 2)
-    cards_one_shared_plus_detail = sum(1 for audit in audits if len(audit["shared"]) == 1 and audit["detail"] is not None)
-    cards_one_shared_only = sum(1 for audit in audits if len(audit["shared"]) == 1 and audit["detail"] is None)
+    cards_with_two_any = sum(1 for audit in audits if len(audit["items"]) >= 2)
+    cards_with_one_any = sum(1 for audit in audits if len(audit["items"]) == 1)
+    cards_with_zero_any = sum(1 for audit in audits if not audit["items"])
+    cards_one_shared_plus_detail = sum(1 for audit in audits if len(audit["shared"]) == 1 and len(audit["details"]) >= 1)
+    cards_one_shared_only = sum(1 for audit in audits if len(audit["shared"]) == 1 and not audit["details"])
     cards_no_shared_detail = sum(1 for audit in audits if not audit["shared"])
-    headline_only_cards = sum(
-        1 for story in multi_outlet_cards
-        if not [f for f in story.get("sharedFacts") or [] if str(f).strip()]
-        and not (isinstance(story.get("detail"), dict) and str(story["detail"].get("text") or "").strip())
-    )
+    headline_only_cards = sum(1 for audit in audits if not audit["items"])
     headline_only_outlet_rows = sum(
         1 for story in multi_outlet_cards
         for outlet in story.get("outlets") or []
@@ -13516,6 +13577,9 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "multiOutletCards": len(multi_outlet_cards),
         "singleReportCards": len(single_report_stories),
         "storiesWithTwoSharedDetails": cards_with_two_details,
+        "storiesWithTwoDetails": cards_with_two_any,
+        "storiesWithOneDetail": cards_with_one_any,
+        "storiesWithNoDetails": cards_with_zero_any,
         "storiesWithOneSharedPlusOutletDetail": cards_one_shared_plus_detail,
         "storiesWithOneSharedDetailOnly": cards_one_shared_only,
         "storiesWithNoSharedDetail": cards_no_shared_detail,

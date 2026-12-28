@@ -45,8 +45,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run offline adversarial checks
+      - name: Run offline adversarial checks part 1
         run: python tests/adversarial_check.py
+
+      - name: Run offline adversarial checks part 2
+        run: python tests/adversarial_check_2.py
 
       - name: Round 24 empty cards and headline-only badges
         run: python tests/round24_empty_cards_check.py
@@ -116,3 +119,9 @@ jobs:
 
       - name: Round 30 live rewind gate
         run: python tests/round30_live_rewind.py
+
+      - name: Round 35 two-run stability
+        run: python tests/round35_stability.py
+
+      - name: Round 36 verbatim quoted lines
+        run: python tests/round36_verbatim_lines.py

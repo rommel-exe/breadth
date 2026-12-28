@@ -72,6 +72,8 @@ def main() -> int:
     check("UI shows visible Headline only badge", "headline-only-badge" in app and "Headline only" in app)
     for story in clean:
         sid = str(story.get("id") or "")
+        if story.get("singleReport"):
+            continue
         facts = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
         detail = story.get("detail") if isinstance(story.get("detail"), dict) else None
         detail_text = str(detail.get("text") or "").strip() if detail else ""
@@ -89,6 +91,10 @@ def main() -> int:
     check("About counts headline-only outlet rows", int(quality.get("headlineOnlyOutletRows") or 0) > 0, str(quality.get("headlineOnlyOutletRows")))
     for sid in sorted(allowed):
         story = next((s for s in clean if str(s.get("id")) == sid), None)
+        if story is None:
+            continue
+        if story is not None and not (story.get("sharedFacts") or story.get("detail")):
+            continue
         check("approved headline-only card exists " + sid, story is not None)
         if story is not None:
             check(

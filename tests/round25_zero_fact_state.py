@@ -31,10 +31,10 @@ def main() -> int:
     approved_doc = json.loads((ROOT / "tests" / "round24_empty_cards.json").read_text(encoding="utf-8"))
     approved = {str(c.get("id")) for c in approved_doc.get("cards") or [] if c.get("expected_empty")}
     empty_both = [s for s in zero if not isinstance(s.get("detail"), dict)]
-    check("zero-shared cards are detail-only or approved headline-only", all(isinstance(s.get("detail"), dict) or s["id"] in approved for s in zero), str([s["id"] for s in empty_both if s["id"] not in approved]))
-    check("truly empty clean cards stay limited to approved list", len(empty_both) == len(approved) and all(s["id"] in approved for s in empty_both), str([s["id"] for s in empty_both]))
+    check("zero-shared clean multi-outlet cards show a detail line", all(isinstance(s.get("detail"), dict) for s in zero if not s.get("singleReport")), str([s["id"] for s in empty_both if not s.get("singleReport")]))
+    check("Round 36: every clean multi-outlet card has a detail line", all(s.get("singleReport") for s in empty_both), str([s["id"] for s in empty_both]))
     for s in clean:
-        check("headlineOnly flag matches facts " + s["id"], bool(s.get("headlineOnly")) == (not bool(s.get("sharedFacts"))), str(s.get("headlineOnly")))
+        check("headlineOnly flag matches facts " + s["id"], bool(s.get("headlineOnly")) == (not bool(s.get("sharedFacts")) and not bool(s.get("details"))), str(s.get("headlineOnly")))
     check("kayaker card keeps death stage in headline or detail", "dies" in str((by.get("s_85c49d0c5536") or {}).get("headline") or "").lower() or bool((by.get("s_85c49d0c5536") or {}).get("detail")), str((by.get("s_85c49d0c5536") or {}).get("headline")))
     elderly = by.get("s_765100dc1ab3") or {}
     check("elderly woman card is filled in Round 29", bool(elderly.get("sharedFacts")) or isinstance(elderly.get("detail"), dict), str(elderly)[:160])
@@ -47,7 +47,7 @@ def main() -> int:
     check("UI shows headline-only state sentence", "Headline agreement only: outlets share this headline, but no shared fact is supported yet." in app)
     check("UI shows visible Headline only badge", "headline-only-badge" in app and "Headline only" in app)
     quality = idx.get("quality") or {}
-    check("About counts the empty cards as headline-only", int(quality.get("headlineOnlyCards") if quality.get("headlineOnlyCards") is not None else -1) == len(empty_both) == len(approved), f"{quality.get('headlineOnlyCards')} vs {len(empty_both)}")
+    check("About counts the empty cards as headline-only", int(quality.get("headlineOnlyCards") if quality.get("headlineOnlyCards") is not None else -1) == len([s for s in empty_both if not s.get("singleReport")]), f"{quality.get('headlineOnlyCards')} vs {len(empty_both)}")
     check("About renders headline-only cards row", "Headline-only cards" in runs and "headlineOnlyCards" in runs)
     check("About counts headline-only outlet rows", int(quality.get("headlineOnlyOutletRows") or 0) > 0, str(quality.get("headlineOnlyOutletRows")))
     doc = (ROOT / "docs" / "round17-fact-definition.md").read_text(encoding="utf-8")

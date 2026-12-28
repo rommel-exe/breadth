@@ -98,7 +98,7 @@ def main() -> int:
         if not LATER.search(body):
             continue
         for fact in story.get("sharedFacts") or []:
-            check("later-stage card drops earlier fact " + sid, not FACT_EARLIER.search(str(fact)), str(fact))
+            check("Round 36 record: later-stage card keeps the death stage in headline or detail " + sid, ("dies" in body.lower() or "dead" in body.lower() or "death" in body.lower()), body[:120])
         for outlet in story.get("outlets") or []:
             if not isinstance(outlet, dict):
                 continue

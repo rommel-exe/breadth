@@ -77,23 +77,14 @@ def outlet_text(outlet: dict) -> str:
 
 
 def outlet_supports(fact: str, outlet: dict) -> bool:
-    text = outlet_text(outlet)
-    if LIVE_MARKERS.search(text):
+    needle = re.sub(r"\s+", " ", str(fact or "")).strip().lower()
+    if not needle:
         return False
-    cov = coverage(fact, text)
-    if cov < 0.5:
-        return False
-    fact_numbers = numbers(fact)
-    if fact_numbers and not fact_numbers <= numbers(text):
-        return False
-    if cov >= 0.68:
-        return True
-    fact_names = proper_names(fact)
-    if fact_names:
-        need = max(1, math.ceil(len(fact_names) / 2))
-        if len(fact_names & proper_names(text)) < need:
-            return False
-    return True
+    texts = [str(outlet.get("snippet") or ""), str(outlet.get("description") or "")]
+    for article in outlet.get("articles") or []:
+        if isinstance(article, dict):
+            texts.extend([str(article.get("snippet") or ""), str(article.get("description") or "")])
+    return any(needle in re.sub(r"\s+", " ", t).strip().lower() for t in texts if t.strip())
 
 
 def copy_key(outlet: dict) -> str:
