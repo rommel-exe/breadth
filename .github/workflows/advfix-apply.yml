@@ -12,8 +12,22 @@ jobs:
       - name: Apply adversarial fixture patch
         run: |
           set -euo pipefail
-          echo 'H4sIAAAAAAAAA+3UQWvbMBQA4JwN+w8Pn2wSK3Ecp2lGoIN19Dhob2MERXpqvNpykKUlWSnsuj+x3zrZabt163oqHYz3Xaz39KQnx3bYZWHXbjXk8rMqdmzDrVj3ntnIm04mva9+/Ep//+bD9ChPu3w7zqejXppn6STLplk67vnZST7twei5D/IY11huAHpqJacyPcJjgXmac5VmQo6y0TjHQ50yiCun1Euc6QXJQilIEv8WAB9abGzTvgpoGm4KXi7FGsUV2+xh9cRkUGiJO5iNZX6sZoxlY6EkjiDtHnuQJMmTewf9fv/p/U9OIMmns+PBEfRvrz4l2LvT07fny/dvLs5gAdvaXMEQQoUoG/apqXUYQBf4yQ/XYe1siTacQ7hGw0uZNE6HAwg1r7DNnnVZOD9k7X7TZWVhUNg240zZLbZ208yHQ9zxalMiE3U1bLuwXVW2ZbKueKF/tvFd2hrGXXjzMYDokWPGbGsKi0uLOxu1GSZdtWmi60OR36u73sQDQC1qWejLReisSmZhHICut/4GJbdoiwqZD6N28KXWyJwVcZBIvl9yLda18YXRfeWDJffBg7WQQBtLLC33JftmkcYxM7gpucBoXTuzSMcDqArtLC5GA2hQ1Fq2o6oQpr4L46D/l0P8cdznawl1KdF0v81d69egcftbDvq/NGz3bzsGIFGBUSKSNp6DQeuMBvSPtvSnLMqGqdpU3C7vbsTXDcA1eFnZxYVxeLuD4le4VOj/VCP//sTz4F9/74QQQqghhBBCCCGEEEIIIYQQQggh5P/yA3FQMksAKAAA' | base64 -d > /tmp/advfix.tar.gz
-          tar -xzf /tmp/advfix.tar.gz -C .
+          cat > .github/advfix.patch <<'PATCH'
+          diff --git a/tests/adversarial_check.py b/tests/adversarial_check.py
+          index 82d59f8..32cfde0 100644
+          --- a/tests/adversarial_check.py
+          +++ b/tests/adversarial_check.py
+          @@ -5689,7 +5689,7 @@ c.FEEDS_PATH = work / "feeds.json"
+           feeds = [{"outlet": "herald-sun", "name": "Herald Sun", "type": "direct", "url": "https://example.com/feed.xml", "domain": "heraldsun.com.au"}]
+           (work / "feeds.json").write_text(json.dumps({"feeds": feeds}), encoding="utf-8")
+           now = datetime.now(timezone.utc)
+          -day_anchor = (datetime.datetime.now(datetime.timezone.utc) - timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+          +day_anchor = (datetime.now(timezone.utc) - timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+           older = day_anchor; newer = day_anchor + timedelta(hours=1)
+           def rfc(dt): return email.utils.format_datetime(dt, usegmt=True)
+           def fake_fetch(url):
+          PATCH
+          sed -i 's/^          //' .github/advfix.patch
           git apply --whitespace=nowarn .github/advfix.patch
           rm .github/advfix.patch
       - name: Commit adversarial test fix
