@@ -152,6 +152,8 @@ function renderDataQuality(index, outletsData, healthData) {
     ["One shared detail plus one outlet detail", `${runNumber(quality.storiesWithOneSharedPlusOutletDetail ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
     ["One shared detail only", `${runNumber(quality.storiesWithOneSharedDetailOnly ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
     ["No shared detail", `${runNumber(quality.storiesWithNoSharedDetail ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
+    ["Headline-only cards (no shared fact and no detail)", countText(quality.headlineOnlyCards ?? 0, "cards")],
+    ["Headline-only outlet rows", countText(quality.headlineOnlyOutletRows ?? 0, "rows")],
     ["Same-owner copy cards", countText(quality.sameOwnerCopyStories ?? 0, "cards")],
     ["Syndicated non-news cards", countText(quality.syndicatedStories ?? 0, "cards")],
     ["Ungrouped outlets", ungroupedText],

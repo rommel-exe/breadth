@@ -52,7 +52,13 @@ def main() -> int:
         if not ok:
             failures.append(f"{label}: {detail}" if detail else label)
 
-    check("clean card count is 94", len(clean) == 94, str(len(clean)))
+    check("clean card count is 97", len(clean) == 97, str(len(clean)))
+    # Round 28 fix: a copied outlet sentence passed the old duplicate/full-sentence
+    # checks. Compare every fact with its outlets' headline and snippet prose.
+    orig_spec = importlib.util.spec_from_file_location("round28_originality_for_r24", ROOT / "tests" / "round28_fact_originality.py")
+    orig = importlib.util.module_from_spec(orig_spec)
+    assert orig_spec.loader is not None
+    orig_spec.loader.exec_module(orig)
     fact_total = 0
     for story in clean:
         sid = str(story.get("id"))
@@ -61,6 +67,13 @@ def main() -> int:
             fact_total += 1
             check("fact full sentence with subject and verb " + sid, c._round24_fact_full_sentence(fact), fact)
             check("fact has no unquoted column voice " + sid, not c._round24_fact_column_voice(fact), fact)
+            max_run = max(
+                (orig.max_shared_run(fact, text)
+                 for outlet in story.get("outlets") or [] if isinstance(outlet, dict)
+                 for _, text in orig.outlet_texts(outlet)),
+                default=0,
+            )
+            check("fact is written fresh (max 6 copied words) " + sid, max_run <= 6, f"max_run={max_run} fact={fact}")
             for prior in facts[:index]:
                 check("no duplicate fact claim " + sid, not c._round24_fact_duplicate(fact, prior), fact + " || " + prior)
 
@@ -83,7 +96,7 @@ def main() -> int:
         fs = facts_for("s_b6f4e70e61b5")
         check("s_b6f4 duplicate store closure fact dropped", len(fs) == 4 and sum("nine" in f.lower() for f in fs) == 1, str(fs))
         check("s_b6f4 fact 6 is a full sentence", all(c._round24_fact_full_sentence(f) for f in fs), str(fs))
-    for sid in ["s_8ed867c005ef", "s_20bfca2bd422", "s_0d5c39a2b30a", "s_1907421d711c", "s_974cec562884"]:
+    for sid in ["s_8ed867c005ef", "s_20bfca2bd422", "s_0d5c39a2b30a", "s_1907421d711c"]:
         if sid not in by_id:
             continue
         fs = facts_for(sid)
@@ -93,7 +106,9 @@ def main() -> int:
         else:
             check("audited bad wording absent " + sid, all("major blow" not in f.lower() and "ultimate christmas gift" not in f.lower() for f in fs), str(fs))
     fs974 = facts_for("s_974cec562884")
-    check("s_974 fact has subject and verb", len(fs974) == 1 and c._round24_fact_full_sentence(fs974[0]) and not fs974[0].startswith("US ‘unable"), str(fs974))
+    detail974 = (by_id.get("s_974cec562884") or {}).get("detail") or {}
+    check("s_974 copied fact is no longer shared", len(fs974) == 0, str(fs974))
+    check("s_974 keeps a fresh one-outlet detail", isinstance(detail974, dict) and bool(str(detail974.get("text") or "").strip()) and "classified report" in str(detail974.get("text") or "").lower(), str(detail974)[:160])
 
     if failures:
         print(f"Round 24 fact distinctness gate FAILED ({len(failures)} of {checks} checks):")

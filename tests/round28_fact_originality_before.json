@@ -1,0 +1,225 @@
+{
+  "source": "Round 27 deployed live data at 2026-12-28T11:31:51Z (origin/main before Round 28)",
+  "facts": 36,
+  "over6": 35,
+  "over8": 34,
+  "maxRun": 37,
+  "factsList": [
+    {
+      "story": "s_9ad8e98f081b",
+      "maxRun": 27,
+      "outlet": "The Courier-Mail",
+      "fact": "President Donald Trump has announced the United States has launched a “precision attack” against Cuba, targeting a military facility and naval shipyard in the Port of Havana."
+    },
+    {
+      "story": "s_09925a235b60",
+      "maxRun": 24,
+      "outlet": "The Australian",
+      "fact": "A man and a young girl have died after being struck by a jetski while swimming off Melbourne’s Altona Pier on Monday evening."
+    },
+    {
+      "story": "s_0bd4c491ead6",
+      "maxRun": 22,
+      "outlet": "The Advertiser",
+      "fact": "Festivalgoers have been left outraged and out-of-pocket after the last minute cancellation of one of Australia’s biggest music festivals."
+    },
+    {
+      "story": "s_5b8c73f4c58f",
+      "maxRun": 20,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "The danger is far from over with communities from Cooktown to Port Douglas bracing for torrential rain and flash flooding."
+    },
+    {
+      "story": "s_6dffdc7b9bf8",
+      "maxRun": 23,
+      "outlet": "The Courier-Mail",
+      "fact": "A photo posted by a LinkedIn user captured the man dressed as an International Cricket Council (ICC) official being escorted out by police."
+    },
+    {
+      "story": "s_f8d8aa0c2a4e",
+      "maxRun": 19,
+      "outlet": "The West Australian",
+      "fact": "There is mounting speculation that Australia’s Test series against New Zealand could be superstar Steve Smith’s last."
+    },
+    {
+      "story": "s_f8d8aa0c2a4e",
+      "maxRun": 17,
+      "outlet": "The Daily Telegraph",
+      "fact": "Smith has taken a series by series approach and at 37 he is not getting any younger."
+    },
+    {
+      "story": "s_e49371a6c877",
+      "maxRun": 37,
+      "outlet": "The Advertiser",
+      "fact": "Cameron Bancroft may not have loved the decision to be retired out on Sunday night, but the Thunder batter says the game is bigger than just one player as the gutsy call worked wonders for his team."
+    },
+    {
+      "story": "s_96c85082822f",
+      "maxRun": 33,
+      "outlet": "The Courier-Mail",
+      "fact": "Popovic took over the top job in September 2024 and guided the team to direct qualification to the 2026 World Cup where they were knocked out by Egypt in the Round of 32."
+    },
+    {
+      "story": "s_8d458bae0d8e",
+      "maxRun": 26,
+      "outlet": "The Mercury",
+      "fact": "A family-of-three have been left hospitalised with serious injuries after a Jeep crashed into their tent while they were sleeping on a camping trip."
+    },
+    {
+      "story": "s_28e9483dc321",
+      "maxRun": 23,
+      "outlet": "The Australian",
+      "fact": "The players’ union has warned Cricket Australia to remain flexible with its contracts or risk the stars walking away from international cricket entirely."
+    },
+    {
+      "story": "s_5d4e095f4909",
+      "maxRun": 25,
+      "outlet": "The West Australian",
+      "fact": "Rugby league great Nathan Cleary and soccer star Mary Fowler have announced their engagement with a series of snowy photos posted to her social media."
+    },
+    {
+      "story": "s_974cec562884",
+      "maxRun": 11,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "Iran war exposed US weaknesses an adversary like China could exploit, a secret military report says."
+    },
+    {
+      "story": "s_06abdd73f551",
+      "maxRun": 27,
+      "outlet": "The West Australian",
+      "fact": "A minister has lashed out at the Coalition while being pressed on what the Albanese government is doing to counter AI-powered cyber attacks hitting Australian businesses."
+    },
+    {
+      "story": "s_cf0f1491bc0a",
+      "maxRun": 26,
+      "outlet": "The Advertiser",
+      "fact": "A dramatic helicopter rescue has saved a couple after they became stranded on a damaged jet ski which was taking on water in the Northern Territory."
+    },
+    {
+      "story": "s_866f55b85ae9",
+      "maxRun": 24,
+      "outlet": "The Australian",
+      "fact": "Labor is haemorrhaging support across every demographic and state, with Victorians, Queenslanders, women, part-time workers, mortgage-holders, young Australians and Christians abandoning Anthony Albanese."
+    },
+    {
+      "story": "s_ff9ac612860c",
+      "maxRun": 23,
+      "outlet": "The Advertiser",
+      "fact": "The credit card details of about 18,000 Australians have been exposed in a major cyber attack on a prominent Australian appliance brand."
+    },
+    {
+      "story": "s_4c167472bed4",
+      "maxRun": 26,
+      "outlet": "The West Australian",
+      "fact": "The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader."
+    },
+    {
+      "story": "s_4c167472bed4",
+      "maxRun": 29,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "Israel also carried out 21 airstrikes on the Shaara Heights near Nabi Chit, with eight fighter jets taking part in the attacks, two security officials and witnesses told Reuters."
+    },
+    {
+      "story": "s_6de5cdaacd12",
+      "maxRun": 29,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "Marcus Rashford's first goal for Manchester United in two years lifted the club entirely out of the relegation zone in their 2-0 home victory to Nottingham Forest."
+    },
+    {
+      "story": "s_6ad4373bcadf",
+      "maxRun": 37,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "At least 21 people – mostly young women – were killed in a crush as thousands of fans headed to a stadium in Cameroon’s capital to see Tiakola, who has now cancelled the rest of his African tour."
+    },
+    {
+      "story": "s_706473562a94",
+      "maxRun": 24,
+      "outlet": "The Australian",
+      "fact": "South African opener Aiden Markram is likely to come under scrutiny by match officials after throwing his bat and inadvertently endangering a crowd member."
+    },
+    {
+      "story": "s_706473562a94",
+      "maxRun": 6,
+      "outlet": "The West Australian",
+      "fact": "Aiden Markram threw the bat that struck an England fan in the Centurion crowd, prompting an apology from Cricket South Africa."
+    },
+    {
+      "story": "s_78c241171726",
+      "maxRun": 24,
+      "outlet": "The Australian",
+      "fact": "Former Liberal Party candidate Scott Yung has been charged with allegedly accepting unlawful indirect campaign contributions related to his 2019 NSW state election bid."
+    },
+    {
+      "story": "s_2f05eef6f55b",
+      "maxRun": 25,
+      "outlet": "The West Australian",
+      "fact": "Chad's president insists his forces will track down Boko Haram militants who have fled the African nation after an attack that killed 56 soldiers."
+    },
+    {
+      "story": "s_7336298cd650",
+      "maxRun": 20,
+      "outlet": "The Advertiser",
+      "fact": "Queen Camilla will not attend the royal family’s Christmas church service on Friday after falling ill with the flu."
+    },
+    {
+      "story": "s_48510fd183ae",
+      "maxRun": 12,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "Emergency crews warned South Coast residents might have to flee their homes."
+    },
+    {
+      "story": "s_6df7ce934969",
+      "maxRun": 14,
+      "outlet": "The Courier-Mail",
+      "fact": "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot."
+    },
+    {
+      "story": "s_5e158844732e",
+      "maxRun": 21,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home."
+    },
+    {
+      "story": "s_a7e4be438ebe",
+      "maxRun": 9,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "Supré apologised to more than 32,000 shoppers after hackers may have stolen their card details and personal information."
+    },
+    {
+      "story": "s_f0536a87ff23",
+      "maxRun": 29,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson."
+    },
+    {
+      "story": "s_20bfca2bd422",
+      "maxRun": 7,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "The Sydney Roosters have landed Herbie Farnworth as Tedesco's successor on a $1.2m-a-year deal."
+    },
+    {
+      "story": "s_f3e9db0b5437",
+      "maxRun": 15,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "Police have found the bodies of two men after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five."
+    },
+    {
+      "story": "s_e2b8cc875b2d",
+      "maxRun": 24,
+      "outlet": "The Courier-Mail",
+      "fact": "Eve Markoski-Wood has finally broken her social media silence after her stepfather, ex-Bachelor star Sam Wood, was arrested on domestic violence charges."
+    },
+    {
+      "story": "s_231c37a377d3",
+      "maxRun": 23,
+      "outlet": "The Sydney Morning Herald",
+      "fact": "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats."
+    },
+    {
+      "story": "s_27011636a132",
+      "maxRun": 15,
+      "outlet": "The West Australian",
+      "fact": "Dustin Poirier, a retired UFC star and former interim lightweight champion, says he has permanent brain damage."
+    }
+  ]
+}

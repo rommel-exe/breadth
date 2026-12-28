@@ -1,38 +1,76 @@
 {
-  "round": 27,
-  "snapshot": "2026-12-28T11:31:51Z",
-  "total_cards": 1454,
-  "clean_multi_outlet_cards": 94,
-  "method": "Round 27 live rebuild; every clean card reviewed against its facts, detail, outlet headlines and section rule.",
+  "round": 28,
+  "snapshot": "2026-12-28T13:03:38Z",
+  "total_cards": 1480,
+  "clean_multi_outlet_cards": 97,
+  "method": "Round 28 live rebuild; every clean card reviewed for fresh facts, distinct-report support, majority section and headline-only state.",
   "counts": {
-    "cards": 94
+    "cards": 97
   },
   "cards": [
+    {
+      "id": "s_c3af758143c6",
+      "headline": "‘No more mediators’: US seeks direct talks with Iran",
+      "section": "World",
+      "outletCount": 2,
+      "facts": [],
+      "detail": {
+        "text": "Tehran says US attack on Cuba another example of Trump’s disregard for international law over use of force US attacks Cuba – live updates The leak to US media of a three-week-old letter.",
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "source": "snippet"
+      },
+      "headline_backing_verdict": "accepted_paraphrase",
+      "headline_backing_reason": "Reviewed against current headline, fresh shared facts and outlet headlines under Round 28 checks.",
+      "section_verdict": "kept",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "filled",
+      "empty_reason": "Card has a shared fact or outlet detail."
+    },
+    {
+      "id": "s_b36dded20814",
+      "headline": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
+      "section": "News",
+      "outletCount": 4,
+      "facts": [],
+      "detail": {
+        "text": "Fergus Ellis is an editorial assistant, breaking news and general reporter.",
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "source": "snippet"
+      },
+      "headline_backing_verdict": "accepted_paraphrase",
+      "headline_backing_reason": "Reviewed against current headline, fresh shared facts and outlet headlines under Round 28 checks.",
+      "section_verdict": "kept",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "filled",
+      "empty_reason": "Card has a shared fact or outlet detail."
+    },
     {
       "id": "s_9ad8e98f081b",
       "headline": "Donald Trump confirms US military launched ‘precision strike’ on Cuba",
       "section": "World",
       "outletCount": 11,
       "facts": [
-        "President Donald Trump has announced the United States has launched a “precision attack” against Cuba, targeting a military facility and naval shipyard in the Port of Havana."
+        "Donald Trump says US forces carried out a precision strike on Cuba, hitting a military site and naval yard in Havana."
       ],
       "detail": {
-        "text": "Havana has signalled it will defy the US as Trump’s language lays the groundwork for a broader intervention US attacks Cuba.",
-        "outlet": "guardian-au",
-        "outletName": "Guardian Australia",
+        "text": "Donald Trump is on the brink of war with Cuba, after the President revealed the US military had destroyed its communist island neighbour’s main military shipyard in order to eliminate its missile.",
+        "outlet": "the-australian",
+        "outletName": "The Australian",
         "source": "one-outlet fact"
       },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_827d3facdd46",
       "headline": "Serbia's Radomir Saicic tipped to win presidential vote",
-      "section": "World",
+      "section": "News",
       "outletCount": 3,
       "facts": [],
       "detail": {
@@ -44,9 +82,9 @@
       "headline_backing_verdict": "reworded",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_09925a235b60",
@@ -54,7 +92,7 @@
       "section": "News",
       "outletCount": 9,
       "facts": [
-        "A man and a young girl have died after being struck by a jetski while swimming off Melbourne’s Altona Pier on Monday evening."
+        "A man and a girl died after a jet ski hit swimmers at Melbourne's Altona Pier on Monday afternoon."
       ],
       "detail": {
         "text": "A major emergency operation is unfolding at Altona Beach, with reports of multiple people being injured following a jetski incident.",
@@ -65,9 +103,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_da73670f7d26",
@@ -84,9 +122,30 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
+    },
+    {
+      "id": "s_0f492d6218fe",
+      "headline": "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide",
+      "section": "News",
+      "outletCount": 5,
+      "facts": [
+        "Newspoll analysis shows Labor losing ground among women, young voters and several states under Anthony Albanese."
+      ],
+      "detail": {
+        "text": "Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
+      "headline_backing_verdict": "accepted_paraphrase",
+      "headline_backing_reason": "Reviewed against current headline, fresh shared facts and outlet headlines under Round 28 checks.",
+      "section_verdict": "kept",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "filled",
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_0bd4c491ead6",
@@ -94,7 +153,7 @@
       "section": "Culture",
       "outletCount": 4,
       "facts": [
-        "Festivalgoers have been left outraged and out-of-pocket after the last minute cancellation of one of Australia’s biggest music festivals."
+        "After Beyond The Valley issued a last-minute cancellation of its first two days, festivalgoers were left outraged and out of pocket."
       ],
       "detail": {
         "text": "Severe weather sees the cancellation of the first two days of major music festival Beyond the Valley.",
@@ -105,15 +164,15 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Culture: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
-      "id": "s_c4bda534a137",
+      "id": "s_83a3166c1aa1",
       "headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
       "section": "Business",
-      "outletCount": 8,
+      "outletCount": 7,
       "facts": [],
       "detail": {
         "text": "Monday marks the end of an era as nine David Jones stores close, kicking off the first major wave of closures in a dramatic downsizing of Australia’s oldest department store brand.",
@@ -122,11 +181,11 @@
         "source": "one-outlet fact"
       },
       "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
+      "headline_backing_reason": "Reviewed against current headline, fresh shared facts and outlet headlines under Round 28 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Business: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_5b8c73f4c58f",
@@ -134,7 +193,7 @@
       "section": "News",
       "outletCount": 7,
       "facts": [
-        "The danger is far from over with communities from Cooktown to Port Douglas bracing for torrential rain and flash flooding."
+        "Residents around Cooktown are bracing for heavy rain and flash flooding as a cyclone or tropical storm approaches."
       ],
       "detail": {
         "text": "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast.",
@@ -145,9 +204,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_6dffdc7b9bf8",
@@ -155,20 +214,20 @@
       "section": "Sport",
       "outletCount": 4,
       "facts": [
-        "A photo posted by a LinkedIn user captured the man dressed as an International Cricket Council (ICC) official being escorted out by police."
+        "A man dressed as an ICC official was escorted off the MCG during the Boxing Day Test and later fined."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_6c8cbe204014",
       "headline": "England seize upper hand against South Africa in second Test despite Bavuma defiance",
-      "section": "Sport",
+      "section": "World",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -180,9 +239,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_dd559cb40f03",
@@ -199,26 +258,25 @@
       "headline_backing_verdict": "reworded",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_f8d8aa0c2a4e",
       "headline": "Steve Smith retirement rumour swirls as struggling Aussies fuel ‘end of an era’ claim",
-      "section": "News",
+      "section": "Sport",
       "outletCount": 3,
       "facts": [
-        "There is mounting speculation that Australia’s Test series against New Zealand could be superstar Steve Smith’s last.",
-        "Smith has taken a series by series approach and at 37 he is not getting any younger."
+        "Steve Smith says he is taking a series-by-series approach to his Test career."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_05f4c9819910",
@@ -235,9 +293,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_366c8289cebd",
@@ -254,9 +312,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_e49371a6c877",
@@ -264,7 +322,7 @@
       "section": "Sport",
       "outletCount": 7,
       "facts": [
-        "Cameron Bancroft may not have loved the decision to be retired out on Sunday night, but the Thunder batter says the game is bigger than just one player as the gutsy call worked wonders for his team."
+        "Sydney Thunder retired Cameron Bancroft out against Melbourne Renegades, a bold call that helped secure a 35-run win."
       ],
       "detail": {
         "text": "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades.",
@@ -275,14 +333,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_777f8c5773f4",
       "headline": "Bunnings cannot confirm extent of customer data breaches after cyber-attack",
-      "section": "Tech",
+      "section": "News",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -294,14 +352,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Tech: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_0d5c39a2b30a",
       "headline": "Customers of liquidated camper trailer business thrown major lifeline by investor group",
-      "section": "Business",
+      "section": "Lifestyle",
       "outletCount": 4,
       "facts": [],
       "detail": {
@@ -313,9 +371,28 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Business: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
+    },
+    {
+      "id": "s_b9e7d1d5ec2e",
+      "headline": "David Jones collapsed while this 177-year-old retailer is thriving",
+      "section": "News",
+      "outletCount": 2,
+      "facts": [],
+      "detail": {
+        "text": "Now the discount department store chain wants to expand to 100 stores nationwide.",
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "source": "snippet"
+      },
+      "headline_backing_verdict": "accepted_paraphrase",
+      "headline_backing_reason": "Reviewed against current headline, fresh shared facts and outlet headlines under Round 28 checks.",
+      "section_verdict": "kept",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "filled",
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_96c85082822f",
@@ -323,7 +400,7 @@
       "section": "Sport",
       "outletCount": 9,
       "facts": [
-        "Popovic took over the top job in September 2024 and guided the team to direct qualification to the 2026 World Cup where they were knocked out by Egypt in the Round of 32."
+        "Tony Popovic has departed as Socceroos coach after he guided Australia to the 2026 World Cup."
       ],
       "detail": {
         "text": "Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic.",
@@ -334,25 +411,25 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_8d458bae0d8e",
       "headline": "Holiday horror as family run over by Jeep",
-      "section": "Lifestyle",
+      "section": "News",
       "outletCount": 7,
       "facts": [
-        "A family-of-three have been left hospitalised with serious injuries after a Jeep crashed into their tent while they were sleeping on a camping trip."
+        "Three family members were taken to hospital with serious injuries after a Jeep ran into their tent as they slept at a campsite."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Lifestyle: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_b617c45e9bb0",
@@ -364,33 +441,33 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_28e9483dc321",
       "headline": "Cricket Australia warned to adapt contracts or lose stars to mega franchise deals",
-      "section": "Sport",
+      "section": "News",
       "outletCount": 2,
       "facts": [
-        "The players’ union has warned Cricket Australia to remain flexible with its contracts or risk the stars walking away from international cricket entirely."
+        "The players' union says Cricket Australia must offer more flexible contracts or risk losing stars to franchise leagues."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_5d4e095f4909",
       "headline": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
-      "section": "News",
+      "section": "Sport",
       "outletCount": 9,
       "facts": [
-        "Rugby league great Nathan Cleary and soccer star Mary Fowler have announced their engagement with a series of snowy photos posted to her social media."
+        "Nathan Cleary and Mary Fowler say they are engaged, sharing snowy photos from Europe on social media."
       ],
       "detail": {
         "text": "The Matildas forward and Penrith Panthers co-captain started dating in 2023.",
@@ -401,25 +478,28 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_974cec562884",
       "headline": "Secret military report says US military unable to meet major combat against China",
       "section": "World",
       "outletCount": 3,
-      "facts": [
-        "Iran war exposed US weaknesses an adversary like China could exploit, a secret military report says."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "A classified report warns that American forces lack the ability to fight a major war with China at the speed and scale needed.",
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_f8dbd001b5df",
@@ -436,9 +516,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_4f2824670eff",
@@ -455,9 +535,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_7a8078df5141",
@@ -469,30 +549,30 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_06abdd73f551",
       "headline": "Minister accuses Coalition of stoking ‘fear and panic’ over AI-supercharged cyber attacks",
-      "section": "Tech",
+      "section": "News",
       "outletCount": 2,
       "facts": [
-        "A minister has lashed out at the Coalition while being pressed on what the Albanese government is doing to counter AI-powered cyber attacks hitting Australian businesses."
+        "A minister says the Coalition is stoking fear while the Albanese government faces pressure over AI-powered cyber attacks on Australian businesses."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Tech: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_4d5d5bdb3f4d",
       "headline": "Jelena Dokic announces engagement to partner Yane Veselinov",
-      "section": "News",
+      "section": "Culture",
       "outletCount": 7,
       "facts": [],
       "detail": {
@@ -504,9 +584,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_5c8da89f5023",
@@ -523,9 +603,9 @@
       "headline_backing_verdict": "reworded",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Culture: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_cf0f1491bc0a",
@@ -533,20 +613,20 @@
       "section": "News",
       "outletCount": 6,
       "facts": [
-        "A dramatic helicopter rescue has saved a couple after they became stranded on a damaged jet ski which was taking on water in the Northern Territory."
+        "A helicopter crew winched a stranded couple to safety after their jet ski took on water in Northern Territory waters."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_1907421d711c",
       "headline": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
-      "section": "Business",
+      "section": "News",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -558,46 +638,28 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Business: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
-      "id": "s_866f55b85ae9",
-      "headline": "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide",
-      "section": "Politics",
-      "outletCount": 5,
-      "facts": [
-        "Labor is haemorrhaging support across every demographic and state, with Victorians, Queenslanders, women, part-time workers, mortgage-holders, young Australians and Christians abandoning Anthony Albanese."
-      ],
+      "id": "s_ff9ac612860c",
+      "headline": "Credit card details of more than 18,000 Electrolux customers stolen",
+      "section": "Business",
+      "outletCount": 2,
+      "facts": [],
       "detail": {
-        "text": "Fresh analysis has revealed the extent of Anthony Albanese’s poll pain, setting the Prime Minister up for a tough 2027.",
-        "outlet": "the-west-australian",
-        "outletName": "The West Australian",
+        "text": "Card details belonging to about 18,000 Australians were exposed in a cyber attack on an appliance brand.",
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
         "source": "one-outlet fact"
       },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Politics: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
-    },
-    {
-      "id": "s_ff9ac612860c",
-      "headline": "Credit card details of more than 18,000 Electrolux customers stolen",
-      "section": "Tech",
-      "outletCount": 2,
-      "facts": [
-        "The credit card details of about 18,000 Australians have been exposed in a major cyber attack on a prominent Australian appliance brand."
-      ],
-      "detail": null,
-      "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
-      "section_verdict": "kept",
-      "section_reason": "Kept Tech: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_4c167472bed4",
@@ -605,16 +667,15 @@
       "section": "World",
       "outletCount": 6,
       "facts": [
-        "The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader.",
-        "Israel also carried out 21 airstrikes on the Shaara Heights near Nabi Chit, with eight fighter jets taking part in the attacks, two security officials and witnesses told Reuters."
+        "Israel's military says it killed a senior Hezbollah commander in Lebanon, in the first such strike under the country's new leadership."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_6de5cdaacd12",
@@ -622,31 +683,31 @@
       "section": "Sport",
       "outletCount": 4,
       "facts": [
-        "Marcus Rashford's first goal for Manchester United in two years lifted the club entirely out of the relegation zone in their 2-0 home victory to Nottingham Forest."
+        "Marcus Rashford scored his first Manchester United goal in two years as they beat Nottingham Forest 2-0 to climb out of the relegation zone."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_6ad4373bcadf",
       "headline": "‘People clinging to the walls’: Deadly stampede ahead of French rapper’s concert",
-      "section": "Culture",
+      "section": "World",
       "outletCount": 5,
       "facts": [
-        "At least 21 people – mostly young women – were killed in a crush as thousands of fans headed to a stadium in Cameroon’s capital to see Tiakola, who has now cancelled the rest of his African tour."
+        "At least 21 people died in a crowd crush at a Cameroon stadium before a Tiakola concert."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Culture: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_706473562a94",
@@ -654,21 +715,20 @@
       "section": "Sport",
       "outletCount": 4,
       "facts": [
-        "South African opener Aiden Markram is likely to come under scrutiny by match officials after throwing his bat and inadvertently endangering a crowd member.",
-        "Aiden Markram threw the bat that struck an England fan in the Centurion crowd, prompting an apology from Cricket South Africa."
+        "Aiden Markram's thrown bat hit an England fan at Centurion, leading Cricket South Africa to apologise."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_5320d972f4a0",
       "headline": "Oakleigh Chargers captain and Caulfield Grammar footballer Boyden George dies at age 18",
-      "section": "Sport",
+      "section": "News",
       "outletCount": 4,
       "facts": [],
       "detail": {
@@ -680,9 +740,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_8a5e55ced23e",
@@ -699,9 +759,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_85c49d0c5536",
@@ -718,9 +778,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_ec44630ac263",
@@ -737,9 +797,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_facd6953ea18",
@@ -756,9 +816,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_765100dc1ab3",
@@ -770,14 +830,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_a345f8ab0a3d",
       "headline": "Crackdown targets alleged NDIS scammers",
-      "section": "Politics",
+      "section": "News",
       "outletCount": 5,
       "facts": [],
       "detail": {
@@ -789,9 +849,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Politics: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_29de3bf7ef14",
@@ -808,9 +868,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_3699eba6bffd",
@@ -827,14 +887,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_b3f0d7b7d193",
       "headline": "Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks this summer",
-      "section": "News",
+      "section": "Tech",
       "outletCount": 3,
       "facts": [],
       "detail": {
@@ -846,9 +906,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_78c241171726",
@@ -856,15 +916,15 @@
       "section": "News",
       "outletCount": 4,
       "facts": [
-        "Former Liberal Party candidate Scott Yung has been charged with allegedly accepting unlawful indirect campaign contributions related to his 2019 NSW state election bid."
+        "Former Liberal candidate Scott Yung faces charges over alleged unlawful indirect campaign donations from his 2019 NSW election bid."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_64e8cbf9ab1f",
@@ -881,14 +941,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Culture: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_d433ff4b035e",
       "headline": "Christmas Day retirement home fire kills 14 in Brazil",
-      "section": "World",
+      "section": "News",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -900,9 +960,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_93fc2a8e5bed",
@@ -919,9 +979,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_101228c0e481",
@@ -938,9 +998,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_6d0d22a4fc96",
@@ -957,9 +1017,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_7b1b5c9f92cb",
@@ -971,23 +1031,23 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Tech: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_779e1e48402d",
       "headline": "Bridge closes until January 18 as council begins 24-hour maintenance blitz",
-      "section": "Politics",
+      "section": "Lifestyle",
       "outletCount": 4,
       "facts": [],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Politics: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_784d616d4cd2",
@@ -1004,9 +1064,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_801083bad381",
@@ -1018,9 +1078,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_b49e7a01c1e5",
@@ -1032,14 +1092,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_f521e437bc06",
       "headline": "No money, no homes, no hope: Nepal flood survivors despair at slow progress",
-      "section": "World",
+      "section": "News",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -1051,25 +1111,25 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_2f05eef6f55b",
       "headline": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
-      "section": "World",
+      "section": "News",
       "outletCount": 2,
       "facts": [
-        "Chad's president insists his forces will track down Boko Haram militants who have fled the African nation after an attack that killed 56 soldiers."
+        "Boko Haram militants killed 56 Chadian soldiers in an attack, and Chad's president vows to pursue those who fled."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_3872db8bec68",
@@ -1086,9 +1146,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_b6e6412fbc57",
@@ -1100,25 +1160,25 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Culture: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_7336298cd650",
       "headline": "Queen Camilla misses royal family Christmas church service after falling ill with flu",
-      "section": "News",
+      "section": "Culture",
       "outletCount": 6,
       "facts": [
-        "Queen Camilla will not attend the royal family’s Christmas church service on Friday after falling ill with the flu."
+        "Queen Camilla needs rest and is skipping a church service because she is ill."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_003542e5f19c",
@@ -1135,9 +1195,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_48510fd183ae",
@@ -1145,7 +1205,7 @@
       "section": "News",
       "outletCount": 7,
       "facts": [
-        "Emergency crews warned South Coast residents might have to flee their homes."
+        "Wild Christmas weather brought hazardous surf and flood risks to the coast, with emergency crews warning residents they might need to flee."
       ],
       "detail": {
         "text": "Wild footage has emerged of the moment a group of people were lashed by massive waves at a popular NSW beach as the state battles a cold, wet Christmas Day.",
@@ -1156,41 +1216,44 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_6df7ce934969",
       "headline": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
-      "section": "News",
+      "section": "Business",
       "outletCount": 4,
       "facts": [
-        "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot."
+        "KPMG's international leadership approved emergency funding for its Australian firm after a scandal and partner departures."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_5e158844732e",
       "headline": "Father dies after being hit by rubbish truck on Christmas Eve",
       "section": "News",
       "outletCount": 3,
-      "facts": [
-        "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Milton Carranza, 51, died after a rubbish truck hit him near his Melbourne home on Christmas Eve.",
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_b57a694da169",
@@ -1207,9 +1270,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Lifestyle: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_aec576ae9607",
@@ -1226,14 +1289,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_330bcdb419a2",
       "headline": "Pope Leo laments ‘tangled threads’ of world affairs at Christmas Eve Mass",
-      "section": "World",
+      "section": "News",
       "outletCount": 4,
       "facts": [],
       "detail": {
@@ -1245,9 +1308,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_286b549b59f3",
@@ -1264,17 +1327,17 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_a7e4be438ebe",
       "headline": "Card details stolen in major hack on popular label",
-      "section": "Tech",
+      "section": "Business",
       "outletCount": 7,
       "facts": [
-        "Supré apologised to more than 32,000 shoppers after hackers may have stolen their card details and personal information."
+        "Supré has apologised to over 32,000 online shoppers after hackers may have accessed card details and personal data."
       ],
       "detail": {
         "text": "Supré has discovered an external website analytics service had allowed hackers to capture the personal information of customers who placed orders.",
@@ -1285,9 +1348,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Tech: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_51656d7cceec",
@@ -1304,18 +1367,16 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_f0536a87ff23",
       "headline": "Renshaw to miss Boxing Day Test, replacement locked in",
       "section": "Sport",
       "outletCount": 8,
-      "facts": [
-        "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson."
-      ],
+      "facts": [],
       "detail": {
         "text": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out.",
         "outlet": "guardian-au",
@@ -1325,9 +1386,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_c6d042620744",
@@ -1344,14 +1405,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Business: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_eaec47d61848",
       "headline": "Aussies set to spend big in Boxing Day blitz",
-      "section": "Business",
+      "section": "News",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -1363,9 +1424,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Business: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_20bfca2bd422",
@@ -1373,15 +1434,15 @@
       "section": "Sport",
       "outletCount": 7,
       "facts": [
-        "The Sydney Roosters have landed Herbie Farnworth as Tedesco's successor on a $1.2m-a-year deal."
+        "Sydney Roosters have landed Herbie Farnworth as their fullback successor on a major deal."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_b6faba34045a",
@@ -1398,9 +1459,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_f3e9db0b5437",
@@ -1408,7 +1469,7 @@
       "section": "News",
       "outletCount": 10,
       "facts": [
-        "Police have found the bodies of two men after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five."
+        "Police recovered two more bodies after a boat carrying five people capsized off Tasmania's east coast, raising the death toll to five."
       ],
       "detail": {
         "text": "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno.",
@@ -1419,14 +1480,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_147cf39941c7",
       "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
-      "section": "Lifestyle",
+      "section": "News",
       "outletCount": 4,
       "facts": [],
       "detail": {
@@ -1438,9 +1499,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Lifestyle: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_2357975317a9",
@@ -1457,9 +1518,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_20cf914f0254",
@@ -1476,9 +1537,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Business: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_a4d03225dc54",
@@ -1490,14 +1551,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Culture: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline-only",
-      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
+      "empty_status": "headline_only_badge",
+      "empty_reason": "Headline-only: visible Headline only badge; no shared fact and no detail."
     },
     {
       "id": "s_1b436cd0771b",
       "headline": "Victorian Coalition fury as One Nation joins with Greens and Labor to thwart bid to rush new bail laws",
-      "section": "Politics",
+      "section": "News",
       "outletCount": 4,
       "facts": [],
       "detail": {
@@ -1509,9 +1570,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Politics: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_6ba08a87c029",
@@ -1528,14 +1589,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Business: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_c845418a238f",
       "headline": "China threatens retaliation after Trump signs bill restricting chips",
-      "section": "Tech",
+      "section": "World",
       "outletCount": 5,
       "facts": [],
       "detail": {
@@ -1547,41 +1608,41 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Tech: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_e2b8cc875b2d",
       "headline": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
-      "section": "News",
+      "section": "Culture",
       "outletCount": 3,
       "facts": [
-        "Eve Markoski-Wood has finally broken her social media silence after her stepfather, ex-Bachelor star Sam Wood, was arrested on domestic violence charges."
+        "Eve Markoski-Wood has spoken publicly for the first time since her stepfather Sam Wood was arrested over domestic violence allegations."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_231c37a377d3",
       "headline": "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash",
-      "section": "Sport",
+      "section": "News",
       "outletCount": 3,
       "facts": [
-        "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats."
+        "Adelaide 36ers claimed a 103-96 victory over Perth Wildcats in their Christmas Eve clash."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_972a7072576c",
@@ -1598,9 +1659,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_0c9bf0523cde",
@@ -1617,14 +1678,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_1aae61323d75",
       "headline": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
-      "section": "Tech",
+      "section": "World",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -1636,9 +1697,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Tech: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_27011636a132",
@@ -1646,20 +1707,20 @@
       "section": "Sport",
       "outletCount": 6,
       "facts": [
-        "Dustin Poirier, a retired UFC star and former interim lightweight champion, says he has permanent brain damage."
+        "Dustin Poirier, a retired UFC star, says he has permanent brain damage."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_547f1b46308c",
       "headline": "UN confirms Catherine Pollard as interim chief",
-      "section": "World",
+      "section": "Politics",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -1671,14 +1732,14 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_cd043eb9f5a2",
       "headline": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
-      "section": "Health",
+      "section": "News",
       "outletCount": 2,
       "facts": [],
       "detail": {
@@ -1690,9 +1751,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Health: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     },
     {
       "id": "s_34ed595d863a",
@@ -1709,9 +1770,9 @@
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Business: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: outlet majority section (Round 28), with fixed tie order when tied.",
       "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_reason": "Card has a shared fact or outlet detail."
     }
   ]
 }

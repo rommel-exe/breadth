@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round 25 section rule gate: one ordered table, every clean card matches, no topic split."""
+"""Round 28 section gate: every clean card uses its outlet section majority, ties use the written order, and headline keywords do not decide sections."""
 from __future__ import annotations
 
 import importlib.util
@@ -36,37 +36,29 @@ def main() -> int:
             failures.append(f"{label}: {detail}" if detail else label)
 
     doc = (ROOT / "docs" / "round25-section-rules.md").read_text(encoding="utf-8")
-    check("written section table exists", "Round 25 section rule table" in doc and "Precedence matters" in doc)
-    check("code table matches doc order", [name for name, _ in c._ROUND25_SECTION_RULES] == ["Sport", "Tech", "Business", "World", "Politics", "Culture", "Health", "Lifestyle"])
+    check("written majority/tie rule exists", "Round 28 supersedes" in doc and "fixed written order" in doc and "no card section may be guessed from headline words" in doc)
+    check("code fixed order matches docs", list(c._ROUND28_TIE_ORDER) == ["News", "Politics", "Business", "World", "Sport", "Culture", "Lifestyle", "Tech", "Health", "Opinion"])
     for story in clean:
         sid = str(story["id"])
-        expected = c.round25_section_for(story.get("headline") or "")
-        check("section follows table " + sid, story.get("section") == expected, f"story={story.get('section')} rule={expected}")
-    groups = {
-        "ukraine war": (["s_003542e5f19c", "s_4f2824670eff"], "World"),
-        "data breaches": (["s_ff9ac612860c", "s_a7e4be438ebe", "s_777f8c5773f4"], "Tech"),
-        "UN / Serbia / Pope": (["s_547f1b46308c", "s_827d3facdd46", "s_330bcdb419a2"], "World"),
-        "Newspoll": (["s_866f55b85ae9"], "Politics"),
+        expected = c._round28_section_for(story)
+        check("section follows outlet majority " + sid, story.get("section") == expected, f"story={story.get('section')} majority={expected}")
+    audited = {
+        "s_8d458bae0d8e": "News", "s_147cf39941c7": "News",
+        "s_6df7ce934969": "Business", "s_a345f8ab0a3d": "News",
+        "s_a7e4be438ebe": "Business", "s_5d4e095f4909": "Sport",
     }
-    for label, (ids, section) in groups.items():
-        sections = {str((by.get(i) or {}).get("section") or "MISSING") for i in ids}
-        check("same-topic group shares section: " + label, sections == {section}, f"{sections} != {{{section}}}")
-    topics = {
-        "ukraine": ("World", r"\b(?:ukrain(?:e|ian)|russia(?:n)?|kyiv|ceasefire)\b"),
-        "data breach": ("Tech", r"\b(?:cyber|data breach|hack|card details)\b"),
-        "newspoll": ("Politics", r"\bnewspoll\b"),
-        "pope": ("World", r"\bpope\b"),
-    }
-    for label, (section, pattern) in topics.items():
-        for story in clean:
-            if re.search(pattern, str(story.get("headline") or ""), re.I):
-                check(f"topic {label} uses {section} " + story["id"], story.get("section") == section, str(story.get("section")))
+    for sid, section in audited.items():
+        check("audited outlet majority section " + sid, (by.get(sid) or {}).get("section") == section, str((by.get(sid) or {}).get("section")))
+    tie = {"headline": "NRL recipe bank loan cyber hack", "outlets": [{"section": "Health"}, {"section": "Sport"}]}
+    check("tie breaks by written order not keyword or alphabet", c._round28_section_for(tie) == "Sport", c._round28_section_for(tie))
+    bait = {"headline": "NRL star's recipe for bank loan amid cyber hack", "outlets": [{"section": "Business"}, {"section": "Business"}, {"section": "Sport"}]}
+    check("headline keywords cannot decide section", c._round28_section_for(bait) == "Business", c._round28_section_for(bait))
     if failures:
         print(f"Round 25 section rule gate FAILED ({len(failures)} of {checks}):")
         for f in failures[:30]:
             print(" -", f)
         return 1
-    print(f"Round 25 section rule gate PASS: {checks} checks across {len(clean)} clean cards; ordered table applied; listed topic conflicts resolved")
+    print(f"Round 25 section rule gate PASS: {checks} checks across {len(clean)} clean cards; outlet majority and fixed tie order applied; no keyword guessing")
     return 0
 
 

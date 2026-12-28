@@ -8,6 +8,7 @@ tests/round24_hand_check.json. Also check the six audited headline fixes.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -99,6 +100,9 @@ def main() -> int:
     hand = json.loads(HAND.read_text(encoding="utf-8"))
     verdicts = {str(card.get("id")): card for card in hand.get("cards") or []}
     clean = clean_cards()
+    orig_spec = importlib.util.spec_from_file_location("round28_orig_for_r24head", ROOT / "tests" / "round28_fact_originality.py")
+    orig = importlib.util.module_from_spec(orig_spec)
+    orig_spec.loader.exec_module(orig)
     failures: list[str] = []
     checks = 0
 
@@ -128,6 +132,9 @@ def main() -> int:
     flagged: list[tuple[str, float, list[str], str]] = []
     for story in clean:
         sid = str(story.get("id"))
+        for fact in story.get("sharedFacts") or []:
+            max_run = max((orig.max_shared_run(str(fact), text) for o in story.get("outlets") or [] if isinstance(o, dict) for _, text in orig.outlet_texts(o)), default=0)
+            check("headline backing fact is fresh " + sid, max_run <= 6, f"max_run={max_run} {fact}")
         score, missing = score_headline(story)
         if score < 0.35:
             card = verdicts.get(sid) or {}

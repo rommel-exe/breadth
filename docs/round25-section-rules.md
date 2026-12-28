@@ -28,3 +28,11 @@ Round 26 adds pre-rules that run before the ordered table so the words readers s
 - Brazil fire: `Brazil` with `fire`/`fires`/`blaze` goes to World before Lifestyle.
 - Sport words added to the Sport rule: NRL/AFL/NBL/BBL, cricket, Thunder, Renegades, Scorchers, Sixers, Taipans, Bullets, Dolphins, Roosters, match reports and sport status words (sign, re-sign, injury, deal, contract).
 - TV reviews stay in Culture even when they review a football club: `TV review` / `reviews` / `television` goes to Culture before Sport.
+
+## Round 28 supersedes the keyword table for card sections
+
+Card sections are now decided by the section most of the card's outlets published the story in. The headline keyword table above is retired for card sections: no card section may be guessed from headline words. Ties use this fixed written order from `CANONICAL_SECTIONS`:
+
+`News`, `Politics`, `Business`, `World`, `Sport`, `Culture`, `Lifestyle`, `Tech`, `Health`, `Opinion`.
+
+Only an outlet section missing from that list falls back to alphabetical order after the listed sections. `tests/round28_section_majority.py` enforces the majority and tie rule on every clean card and lists any card kept against its outlet majority (currently none).

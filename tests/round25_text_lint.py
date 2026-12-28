@@ -19,6 +19,9 @@ def load_collector():
 
 def main() -> int:
     c = load_collector()
+    orig_spec = importlib.util.spec_from_file_location("round28_orig_for_r25lint", ROOT / "tests" / "round28_fact_originality.py")
+    orig = importlib.util.module_from_spec(orig_spec)
+    orig_spec.loader.exec_module(orig)
     idx = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
     stories = []
     for sh in idx["shards"]:
@@ -54,6 +57,8 @@ def main() -> int:
         sid = str(story["id"])
         for fact in story.get("sharedFacts") or []:
             check("fact lint " + sid, c._round25_lint_ok(str(fact), []), str(fact))
+            max_run = max((orig.max_shared_run(str(fact), text) for o in story.get("outlets") or [] if isinstance(o, dict) for _, text in orig.outlet_texts(o)), default=0)
+            check("fact not copied from outlet prose " + sid, max_run <= 6, f"max_run={max_run} {fact}")
         d = story.get("detail")
         if isinstance(d, dict) and str(d.get("text") or "").strip():
             check("detail lint " + sid, c._round25_lint_ok(str(d["text"]), [str(d.get("outletName") or ""), str(d.get("outlet") or "")]), str(d["text"]))

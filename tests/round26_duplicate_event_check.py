@@ -8,6 +8,7 @@ or live data with --deployed-url.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import urllib.request
@@ -82,6 +83,15 @@ def main() -> int:
     stories = load_deployed(args.deployed_url) if args.deployed_url else load_local()
     clean = clean_cards(stories)
     by_id = {str(story.get("id")): story for story in clean}
+    spec = importlib.util.spec_from_file_location("collector_r26_dup", ROOT / "collector" / "collect.py")
+    c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
+    for story in clean:
+        outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+        keys = {re.sub(r"\s+", " ", str(o.get("snippet") or "")).strip().lower() for o in outlets if str(o.get("snippet") or "").strip()}
+        if story.get("copyCount") != len(keys):
+            failures.append(f"{story.get('id')}: copyCount {story.get('copyCount')} != distinct snippets {len(keys)}")
+        if story.get("section") != c._round28_section_for(story):
+            failures.append(f"{story.get('id')}: section {story.get('section')} != outlet majority {c._round28_section_for(story)}")
     failures: list[str] = []
     findings: list[str] = []
 
@@ -149,8 +159,8 @@ def main() -> int:
         card = all_by_id.get(sid) or {}
         if any(needle.lower() in str(f).lower() for f in card.get("sharedFacts") or []):
             failures.append(f"{sid} still shows removed Round 27 fact: {needle}")
-    if not isinstance((all_by_id.get("s_866f55b85ae9") or {}).get("detail"), dict):
-        failures.append("s_866f55b85ae9 one-outlet line was not moved to detail")
+    if not isinstance((all_by_id.get("s_0f492d6218fe") or {}).get("detail"), dict):
+        failures.append("s_0f492d6218fe one-outlet line was not moved to detail")
     print(
         f"Round 26 duplicate event scan: clean={len(clean)} known_groups={len(KNOWN_EVENT_GROUPS)} "
         f"split_groups={sum(1 for label, ids in KNOWN_EVENT_GROUPS.items() if len([sid for sid in ids if sid in by_id]) > 1)} "

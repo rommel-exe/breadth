@@ -166,7 +166,7 @@ try {
   );
   const boxingFacts = await page.locator("#feed > article.article .shared-facts").allTextContents();
   check("merged Boxing Day Test card shows shared facts with real details", boxingFacts.some((text) => /Matt Renshaw|four changes/i.test(text)), boxingFacts.join(" | ").slice(0, 240));
-  check("shared facts show per-fact outlet provenance", boxingFacts.some((text) => /(?:Shared facts:|One detail in common:).*\(\d+ of \d+\)/.test(text)), boxingFacts.join(" | ").slice(0, 240));
+  check("shared facts show per-fact report provenance", boxingFacts.some((text) => /(?:Shared facts:|One detail in common:).*\(\d+ of \d+ reports?\)/.test(text)), boxingFacts.join(" | ").slice(0, 240));
 
   // Round 11: stale banner follows the 90-minute rule.
   const banner = await page.evaluate(() => {
@@ -375,6 +375,14 @@ try {
     String(noSharedSummary || "").replace(/\s+/g, " ").trim() === `No shared detail: ${Number(q.storiesWithNoSharedDetail)} of ${cleanDen}`,
     `summary="${String(noSharedSummary || "").replace(/\s+/g, " ").trim()}"`
   );
+  const headlineCardsText = quality["Headline-only cards (no shared fact and no detail)"] || "";
+  const headlineRowsText = quality["Headline-only outlet rows"] || "";
+  check(
+    "About counts headline-only cards and outlet rows from live index",
+    headlineCardsText.includes(String(Number(q.headlineOnlyCards))) && Number(q.headlineOnlyCards) === 9
+      && headlineRowsText.includes(String(Number(q.headlineOnlyOutletRows))) && Number(q.headlineOnlyOutletRows) > 0,
+    `cards="${headlineCardsText}", rows="${headlineRowsText}", index cards=${q.headlineOnlyCards} rows=${q.headlineOnlyOutletRows}`
+  );
   check(
     "About does not publish old combined real-details claim",
     !("Stories with 2 or more real details" in quality)
@@ -423,7 +431,7 @@ try {
   await page.waitForTimeout(350);
   const tasText = await page.locator("article.story-card").first().innerText().catch(() => "");
   const tasHeadline = await page.locator("article.story-card").first().locator("h2").first().innerText().catch(() => "");
-  check("Tasmania boat card uses latest stage headline and current facts", /death toll rises to five/i.test(tasHeadline) && /Police have found the bodies of two men/i.test(tasText) && !/missing brothers/i.test(tasHeadline), `headline=${tasHeadline.slice(0, 180)}`);
+  check("Tasmania boat card uses latest stage headline and current facts", /death toll rises to five/i.test(tasHeadline) && /Police recovered two more bodies/i.test(tasText) && !/missing brothers/i.test(tasHeadline), `headline=${tasHeadline.slice(0, 180)}`);
   await page.locator("#search").fill("Young dad dies in kayak tragedy");
   await page.waitForTimeout(350);
   const kayakText = await page.locator("article.story-card").first().innerText().catch(() => "");
@@ -450,6 +458,43 @@ try {
     await page.locator("#search").fill("");
     await page.waitForTimeout(80);
   }
+  // Round 28 live checks: report wording, majority sections, headline-only badges and empty row labels.
+  const round28Cards = [
+    { name: "Jeep", query: "Holiday horror as family run over by Jeep", section: "News", count: /7 outlets.*2 separate reports/i, fact: /Three family members were taken to hospital.*\(2 of 2 reports\)/i },
+    { name: "wild weather", query: "Thousands without power as wild weather smashes NSW", section: "News", count: /4 outlets.*3 separate reports/i, fact: null },
+    { name: "Roosters", query: "Sydney Roosters sign Herbie Farnworth", section: "Sport", count: /7 outlets.*2 separate reports/i, fact: /\(2 of 2 reports\)/i },
+    { name: "Poirier", query: "Dustin Poirier says he has", section: "Sport", count: /6 outlets.*2 separate reports/i, fact: /\(2 of 2 reports\)/i },
+    { name: "Cleary engagement", query: "Nathan Cleary and Mary Fowler announce engagement", section: "Sport", count: /9 outlets.*7 separate reports/i, fact: /\(3 of 7 reports\)/i },
+    { name: "KPMG", query: "KPMG International approves financial lifeline", section: "Business", count: /4 outlets.*2 separate reports/i, fact: /\(2 of 2 reports\)/i },
+    { name: "NDIS", query: "Crackdown targets alleged NDIS scammers", section: "News", count: /5 outlets.*4 separate reports/i, fact: null },
+    { name: "card-hack", query: "Card details stolen in major hack on popular label", section: "Business", count: /7 outlets.*5 separate reports/i, fact: /\(3 of 5 reports\)/i },
+  ];
+  const cardUnderTest = page.locator("#feed > article.article").first();
+  for (const item of round28Cards) {
+    await page.locator("#search").fill(item.query);
+    await page.waitForTimeout(350);
+    const card = cardUnderTest;
+    const exists = (await card.count()) > 0;
+    const text = exists ? (await card.innerText()).replace(/\s+/g, " ").trim() : "NOT FOUND IN LIVE DOM";
+    const section = exists ? (await card.locator(".story-top .section").first().innerText().catch(() => "")).trim() : "";
+    check(`Round 28 ${item.name} card section is ${item.section}`, exists && section === item.section, `section=${section} text=${text.slice(0, 220)}`);
+    check(`Round 28 ${item.name} card names separate reports`, exists && item.count.test(text), text.slice(0, 260));
+    if (item.fact) {
+      check(`Round 28 ${item.name} fact uses report count and is fresh`, exists && item.fact.test(text), text.slice(0, 320));
+    }
+    if (item.name === "Jeep") {
+      const rowLabels = await card.locator(".headline-only-row").allTextContents();
+      check("Round 28 empty-snippet rows show Headline only", rowLabels.length > 0 && rowLabels.every((value) => /Headline only/i.test(value)), JSON.stringify(rowLabels));
+    }
+    await page.locator("#search").fill("");
+    await page.waitForTimeout(80);
+  }
+  await page.locator("#search").fill("Loved the first Harry Potter film");
+  await page.waitForTimeout(350);
+  const harryBadge = await page.locator("#feed > article.article").first().locator(".headline-only-badge").allTextContents().catch(() => []);
+  check("Round 28 empty card shows a visible Headline only badge", harryBadge.some((value) => /Headline only/i.test(value)), JSON.stringify(harryBadge));
+  await page.locator("#search").fill("");
+  await page.waitForTimeout(80);
   const liveQuality = await page.goto(new URL("about.html", BASE_URL).toString(), { waitUntil: "domcontentloaded" })
     .then(() => page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 }))
     .then(() => page.locator("#dataQuality").innerText())

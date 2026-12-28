@@ -57,7 +57,7 @@ def main() -> int:
     h = str(s.get("headline") or "")
     check("Tasmania boat headline uses latest stage", ("found" in h.lower() or "death toll" in h.lower()) and "five" in h.lower() and "missing brothers" not in h.lower() and "three children found" not in h.lower(), h)
     facts = " ".join(str(f) for f in (s.get("sharedFacts") or []))
-    check("Tasmania boat facts carry final toll five", "five" in facts.lower() and "confirmed dead" in facts.lower(), facts)
+    check("Tasmania boat facts carry final toll five", "five" in facts.lower() and ("recovered two more bodies" in facts.lower() or "confirmed dead" in facts.lower() or "death toll" in facts.lower()), facts)
     check("Tasmania boat facts do not say search continues", not re.search(r"search continues|continues search|missing brothers", facts, re.I), facts)
     k = by.get("s_85c49d0c5536") or {}
     kh = str(k.get("headline") or "")

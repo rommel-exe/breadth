@@ -597,9 +597,17 @@ function renderMultiStoryCard(story) {
   }
   const ownerGroupTotal = Number(story.ownerGroupTotal) || allGroups.size || ownerGroupCount;
   const isNonNews = Boolean(story.nonNews);
+  const copyCount = Number.isFinite(Number(story.copyCount))
+    ? Number(story.copyCount)
+    : new Set(outlets.map((entry) => String(entry.snippet || "").replace(/\s+/g, " ").trim().toLowerCase()).filter(Boolean)).size;
+  const headlineOnlyOutletCount = Number.isFinite(Number(story.headlineOnlyOutletCount))
+    ? Number(story.headlineOnlyOutletCount)
+    : outlets.filter((entry) => !String(entry.snippet || "").trim()).length;
+  const reportLabel = `${copyCount} separate ${copyCount === 1 ? "report" : "reports"}`;
+  const headlineOnlyLabel = headlineOnlyOutletCount > 0 ? ` (${headlineOnlyOutletCount} headline-only)` : "";
   const countLine = isNonNews
     ? "Puzzle, not a news story"
-    : `${outletCount} outlets, ${ownerGroupCount} of ${ownerGroupTotal} owner groups`;
+    : `${outletCount} outlets, ${ownerGroupCount} of ${ownerGroupTotal} owner groups, ${reportLabel}${headlineOnlyLabel}`;
   const section = (story.section || (outlets[0] && outlets[0].section) || "").trim() || "Section not stated";
   const absoluteTime = formatTime(story.published);
   const relativeTime = formatRelativeLabel(story.published);
@@ -630,8 +638,10 @@ function renderMultiStoryCard(story) {
   );
   const factItems = facts.map((fact) => {
     const support = supportByFact.get(String(fact));
-    const count = support && Number(support.outlets) > 0 && Number(support.total) > 0
-      ? ` (${Number(support.outlets)} of ${Number(support.total)})`
+    const reportCount = Number(support && (support.reports ?? support.outlets));
+    const reportTotal = Number(support && (support.reportsTotal ?? support.total));
+    const count = reportCount > 0 && reportTotal > 0
+      ? ` (${reportCount} of ${reportTotal} reports)`
       : "";
     return `${escapeHtml(fact)}${count}`;
   });
@@ -641,8 +651,9 @@ function renderMultiStoryCard(story) {
   const detailMarkup = detail
     ? `<p class="shared-facts detail-fact"><strong>Detail from ${escapeHtml(detail.outletName || outletInfo(detail.outlet).name || "one outlet")}:</strong> ${escapeHtml(String(detail.text || "").trim())}</p>`
     : "";
-  const headlineOnlyMarkup = `<p class="shared-facts few">Headline agreement only: outlets share this headline, but no shared fact is supported yet.</p>`;
-  const noDetailMarkup = facts.length === 0 && !detail
+  const emptyCard = facts.length === 0 && !detail;
+  const headlineOnlyMarkup = `<p class="shared-facts few">${emptyCard ? '<span class="headline-only-badge">Headline only</span> ' : ''}Headline agreement only: outlets share this headline, but no shared fact is supported yet.</p>`;
+  const noDetailMarkup = emptyCard
     ? `<p class="shared-facts few">Outlets share no distinct detail on this story.</p>`
     : "";
   const factsMarkup = facts.length === 0
@@ -705,7 +716,7 @@ function renderMultiStoryCard(story) {
             ${ownTime}
           </div>
           <h3 class="story-outlet-headline">${ownMarkup}</h3>
-          ${snippet ? `<p class="snippet" dir="auto">${escapeHtml(snippet)}</p>` : ""}
+          ${snippet ? `<p class="snippet" dir="auto">${escapeHtml(snippet)}</p>` : `<p class="snippet headline-only-row"><span class="headline-only-badge">Headline only</span></p>`}
           ${updatesMarkup}
         </li>
     `;

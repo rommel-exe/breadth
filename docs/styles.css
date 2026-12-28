@@ -925,3 +925,19 @@ h1 {
   color: var(--muted);
   font-size: 12px;
 }
+
+/* Round 28: visible headline-only badge for empty outlet rows and empty cards. */
+.headline-only-badge {
+  display: inline-block;
+  border: 1px solid #8a6d1f;
+  border-radius: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #f0b429;
+  background: rgba(240, 180, 41, 0.12);
+  white-space: nowrap;
+}
+.headline-only-row {
+  margin-top: 0.25rem;
+}

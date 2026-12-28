@@ -1,6 +1,6 @@
 {
-  "round": 27,
-  "rule": "A clean card with no shared fact and no detail must show the headline-only state and outlet headlines, or be dropped. Only approved cards may remain empty.",
+  "round": 28,
+  "rule": "A clean card with no shared fact and no detail must show the visible Headline only badge and headline-only sentence, or be dropped. Only approved cards may remain empty.",
   "cards": [
     {
       "id": "s_7b1b5c9f92cb",
@@ -20,32 +20,32 @@
     {
       "id": "s_b617c45e9bb0",
       "expected_empty": true,
-      "reason": "Round 27 fragment fact removed; outlets share only the headline and no supported detail."
+      "reason": "Round 28 fragment fact removed; outlets share only the headline and no supported detail."
     },
     {
       "id": "s_765100dc1ab3",
       "expected_empty": true,
-      "reason": "Round 27 fact shape rule removed the unnamed-subject fact; headline-only state is honest."
+      "reason": "Round 28 fact shape rule removed the unnamed-subject fact; headline-only state is honest."
     },
     {
       "id": "s_779e1e48402d",
       "expected_empty": true,
-      "reason": "Round 27 fact shape rule removed the unnamed-subject fact; headline-only state is honest."
+      "reason": "Round 28 fact shape rule removed the unnamed-subject fact; headline-only state is honest."
     },
     {
       "id": "s_b49e7a01c1e5",
       "expected_empty": true,
-      "reason": "Round 27 split separated the Scorchers-Stars match from the Hardie interview; no shared fact is supported by two primary outlet texts."
+      "reason": "Round 28 split separated the Scorchers-Stars match from the Hardie interview; no shared fact is supported by two primary outlet texts."
     },
     {
       "id": "s_7a8078df5141",
       "expected_empty": true,
-      "reason": "Round 27 detail suppression keeps the Joel Davies card headline-only with no supported detail."
+      "reason": "Round 28 detail suppression keeps the Joel Davies card headline-only with no supported detail."
     },
     {
       "id": "s_a4d03225dc54",
       "expected_empty": true,
-      "reason": "Round 27 detail suppression and one-outlet rule leave this card headline-only."
+      "reason": "Round 28 detail suppression and one-outlet rule leave this card headline-only."
     }
   ]
 }

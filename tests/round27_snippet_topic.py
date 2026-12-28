@@ -46,6 +46,8 @@ def main():
                 continue
             snippet = str(outlet.get("snippet") or "").strip()
             if not snippet:
+                if not outlet.get("headlineOnly"):
+                    failures.append(f"{story.get('id')} {outlet.get('outlet')} empty snippet row lacks headlineOnly flag")
                 continue
             snippets += 1
             if not c._round27_snippet_topic_ok(story, outlet):

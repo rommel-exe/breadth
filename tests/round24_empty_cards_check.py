@@ -69,6 +69,7 @@ def main() -> int:
 
     empty_ids: list[str] = []
     check("UI shows headline-only state sentence", headline_only_sentence in app)
+    check("UI shows visible Headline only badge", "headline-only-badge" in app and "Headline only" in app)
     for story in clean:
         sid = str(story.get("id") or "")
         facts = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
@@ -80,7 +81,12 @@ def main() -> int:
         check("empty card is approved headline-only " + sid, sid in allowed, sid)
         check("empty card has headline-only state " + sid, story.get("headlineOnly") is True, str(story.get("headlineOnly")))
         check("empty card shows outlet headlines " + sid, bool([o for o in story.get("outlets") or [] if isinstance(o, dict) and str(o.get("headline") or "").strip()]))
+        check("empty card has copyCount " + sid, isinstance(story.get("copyCount"), int), str(story.get("copyCount")))
 
+    index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
+    quality = index.get("quality") or {}
+    check("About counts headline-only cards", int(quality.get("headlineOnlyCards") or -1) == len(empty_ids), f"{quality.get('headlineOnlyCards')} vs {len(empty_ids)}")
+    check("About counts headline-only outlet rows", int(quality.get("headlineOnlyOutletRows") or 0) > 0, str(quality.get("headlineOnlyOutletRows")))
     for sid in sorted(allowed):
         story = next((s for s in clean if str(s.get("id")) == sid), None)
         check("approved headline-only card exists " + sid, story is not None)
@@ -97,7 +103,8 @@ def main() -> int:
         return 1
     print(
         f"Round 24 empty-card gate PASS: {checks} checks; clean={len(clean)}; "
-        f"empty cards={len(empty_ids)} all show headline-only state and outlet headlines: {', '.join(empty_ids)}"
+        f"empty cards={len(empty_ids)} all show headline-only state, badge and outlet headlines; "
+        f"About headlineOnlyCards={quality.get('headlineOnlyCards')}; rows={quality.get('headlineOnlyOutletRows')}: {', '.join(empty_ids)}"
     )
     return 0
 

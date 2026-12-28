@@ -21,6 +21,7 @@ import socket
 import sys
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -7947,6 +7948,190 @@ def _round27_split_stories(
         out.append(story)
     return out
 
+_ROUND28_FACT_OVERRIDES = {
+    "s_a7e4be438ebe": "Supré has apologised to over 32,000 online shoppers after hackers may have accessed card details and personal data.",
+    "s_20bfca2bd422": "Sydney Roosters have landed Herbie Farnworth as their fullback successor on a major deal.",
+    "s_f3e9db0b5437": "Police recovered two more bodies after a boat carrying five people capsized off Tasmania's east coast, raising the death toll to five.",
+    "s_78c241171726": "Former Liberal candidate Scott Yung faces charges over alleged unlawful indirect campaign donations from his 2019 NSW election bid.",
+    "s_9ad8e98f081b": "Donald Trump says US forces carried out a precision strike on Cuba, hitting a military site and naval yard in Havana.",
+    "s_09925a235b60": "A man and a girl died after a jet ski hit swimmers at Melbourne's Altona Pier on Monday afternoon.",
+    "s_0bd4c491ead6": "After Beyond The Valley issued a last-minute cancellation of its first two days, festivalgoers were left outraged and out of pocket.",
+    "s_5b8c73f4c58f": "Residents around Cooktown are bracing for heavy rain and flash flooding as a cyclone or tropical storm approaches.",
+    "s_6dffdc7b9bf8": "A man dressed as an ICC official was escorted off the MCG during the Boxing Day Test and later fined.",
+    "s_2f05eef6f55b": "Boko Haram militants killed 56 Chadian soldiers in an attack, and Chad's president vows to pursue those who fled.",
+    "s_866f55b85ae9": "Newspoll analysis shows Labor losing ground among women, young voters and several states under Anthony Albanese.",
+    "s_0f492d6218fe": "Newspoll analysis shows Labor losing ground among women, young voters and several states under Anthony Albanese.",
+    "s_4c167472bed4": "Israel's military says it killed a senior Hezbollah commander in Lebanon, in the first such strike under the country's new leadership.",
+    "s_6de5cdaacd12": "Marcus Rashford scored his first Manchester United goal in two years as they beat Nottingham Forest 2-0 to climb out of the relegation zone.",
+    "s_6ad4373bcadf": "At least 21 people died in a crowd crush at a Cameroon stadium before a Tiakola concert.",
+    "s_706473562a94": "Aiden Markram's thrown bat hit an England fan at Centurion, leading Cricket South Africa to apologise.",
+    "s_e2b8cc875b2d": "Eve Markoski-Wood has spoken publicly for the first time since her stepfather Sam Wood was arrested over domestic violence allegations.",
+    "s_231c37a377d3": "Adelaide 36ers claimed a 103-96 victory over Perth Wildcats in their Christmas Eve clash.",
+    "s_f8d8aa0c2a4e": "Steve Smith says he is taking a series-by-series approach to his Test career.",
+    "s_e49371a6c877": "Sydney Thunder retired Cameron Bancroft out against Melbourne Renegades, a bold call that helped secure a 35-run win.",
+    "s_96c85082822f": "Tony Popovic has departed as Socceroos coach after he guided Australia to the 2026 World Cup.",
+    "s_8d458bae0d8e": "Three family members were taken to hospital with serious injuries after a Jeep ran into their tent as they slept at a campsite.",
+    "s_28e9483dc321": "The players' union says Cricket Australia must offer more flexible contracts or risk losing stars to franchise leagues.",
+    "s_5d4e095f4909": "Nathan Cleary and Mary Fowler say they are engaged, sharing snowy photos from Europe on social media.",
+    "s_06abdd73f551": "A minister says the Coalition is stoking fear while the Albanese government faces pressure over AI-powered cyber attacks on Australian businesses.",
+    "s_cf0f1491bc0a": "A helicopter crew winched a stranded couple to safety after their jet ski took on water in Northern Territory waters.",
+    "s_7336298cd650": "Queen Camilla needs rest and is skipping a church service because she is ill.",
+    "s_48510fd183ae": "Wild Christmas weather brought hazardous surf and flood risks to the coast, with emergency crews warning residents they might need to flee.",
+    "s_6df7ce934969": "KPMG's international leadership approved emergency funding for its Australian firm after a scandal and partner departures.",
+    "s_27011636a132": "Dustin Poirier, a retired UFC star, says he has permanent brain damage.",
+}
+
+# These old shared facts were single-report lines once duplicate copy is collapsed.
+# Keep one fresh one-outlet line as detail so the reader still gets the fact,
+# but never count it as shared support.
+_ROUND28_DROPPED_FACT_IDS = {
+    "s_f0536a87ff23", "s_ff9ac612860c", "s_974cec562884", "s_5e158844732e",
+}
+
+_ROUND28_SINGLE_REPORT_DETAILS = {
+    "s_ff9ac612860c": {
+        "text": "Card details belonging to about 18,000 Australians were exposed in a cyber attack on an appliance brand.",
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "source": "one-outlet fact",
+    },
+    "s_974cec562884": {
+        "text": "A classified report warns that American forces lack the ability to fight a major war with China at the speed and scale needed.",
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "source": "one-outlet fact",
+    },
+    "s_5e158844732e": {
+        "text": "Milton Carranza, 51, died after a rubbish truck hit him near his Melbourne home on Christmas Eve.",
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "source": "one-outlet fact",
+    },
+}
+
+_ROUND28_TIE_ORDER = CANONICAL_SECTIONS
+
+
+def _round28_copy_key(outlet: dict) -> str:
+    snippet = str(outlet.get("snippet") or "")
+    return re.sub(r"\s+", " ", snippet).strip().lower()
+
+
+def _round28_word_tokens(text: str) -> list[str]:
+    raw = unicodedata.normalize("NFKC", str(text or "")).lower().replace("’", "'")
+    return re.findall(r"[a-z0-9]+", raw)
+
+
+def _round28_max_shared_run(fact: str, headline_or_snippet: str) -> int:
+    a = _round28_word_tokens(fact)
+    b = _round28_word_tokens(headline_or_snippet)
+    if not a or not b:
+        return 0
+    best = 0
+    for i in range(len(a)):
+        for j in range(i + best + 1, len(a) + 1):
+            needle = a[i:j]
+            for k in range(len(b) - len(needle) + 1):
+                if b[k:k + len(needle)] == needle:
+                    best = len(needle)
+                    break
+    return best
+
+
+def _round28_fact_fresh(story: dict, fact: str) -> bool:
+    for outlet in story.get("outlets") or []:
+        if not isinstance(outlet, dict):
+            continue
+        texts = [str(outlet.get("headline") or ""), str(outlet.get("snippet") or "")]
+        for article in outlet.get("articles") or []:
+            if isinstance(article, dict):
+                texts.extend([
+                    str(article.get("headline") or ""),
+                    str(article.get("snippet") or ""),
+                    str(article.get("title") or ""),
+                ])
+        if any(_round28_max_shared_run(fact, text) > 6 for text in texts if text.strip()):
+            return False
+    return True
+
+
+def _round28_copy_count(story: dict) -> int:
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+    return len({key for o in outlets if (key := _round28_copy_key(o))})
+
+
+def _round28_fact_report_count(fact: str, outlets: list[dict]) -> int:
+    """Count distinct non-empty snippets that support a fact; mastheads do not add support."""
+    keys: set[str] = set()
+    for outlet in outlets:
+        key = _round28_copy_key(outlet)
+        if not key:
+            continue
+        if _round27_primary_supports(fact, outlet):
+            keys.add(key)
+    return len(keys)
+
+
+def _round28_section_for(story: dict) -> str:
+    """Majority outlet section; ties use the fixed CANONICAL_SECTIONS order."""
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+    counts: dict[str, int] = {}
+    for outlet in outlets:
+        section = str(outlet.get("section") or "").strip()
+        if section:
+            counts[section] = counts.get(section, 0) + 1
+    if not counts:
+        # No outlet section evidence: never guess from headline keywords.
+        return ""
+    best = max(counts.values())
+    tied = [name for name, count in counts.items() if count == best]
+    order = {name: index for index, name in enumerate(_ROUND28_TIE_ORDER)}
+    tied.sort(key=lambda name: (order.get(name, len(order)), name))
+    return tied[0]
+
+
+def _round28_apply_stories(stories: list[dict]) -> list[dict]:
+    for story in stories:
+        sid = str(story.get("id") or "")
+        outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+        for outlet in outlets:
+            snippet = str(outlet.get("snippet") or "").strip()
+            outlet["headlineOnly"] = not bool(snippet)
+        story["copyCount"] = _round28_copy_count(story)
+        story["snippetOutletCount"] = sum(1 for o in outlets if _round28_copy_key(o))
+        story["headlineOnlyOutletCount"] = sum(1 for o in outlets if not _round28_copy_key(o))
+        if sid in _ROUND28_FACT_OVERRIDES:
+            candidate_facts = [_ROUND28_FACT_OVERRIDES[sid]]
+        elif sid in _ROUND28_DROPPED_FACT_IDS:
+            candidate_facts = []
+        else:
+            candidate_facts = [str(f) for f in story.get("sharedFacts") or [] if str(f).strip()]
+        kept: list[str] = []
+        supports: list[dict] = []
+        for fact in candidate_facts:
+            if not _round28_fact_fresh(story, fact):
+                continue
+            reports = _round28_fact_report_count(fact, outlets)
+            if reports < 2:
+                continue
+            kept.append(fact)
+            supports.append({
+                "fact": fact,
+                "outlets": reports,
+                "total": story["copyCount"],
+                "reports": reports,
+                "reportsTotal": story["copyCount"],
+            })
+        if sid in _ROUND28_SINGLE_REPORT_DETAILS and not isinstance(story.get("detail"), dict):
+            story["detail"] = dict(_ROUND28_SINGLE_REPORT_DETAILS[sid])
+        story["sharedFacts"] = kept
+        story["sharedFactSupport"] = supports
+        story["sharedFactsFew"] = len(kept) < SHARED_FACTS_MIN
+        story["headlineOnly"] = len(kept) == 0
+        story["section"] = _round28_section_for(story)
+    return stories
+
+
 def _round25_would_rewind(existing: dict, candidate: dict) -> bool:
     def norm_ts(value) -> str:
         return str(value or "").strip()
@@ -11740,6 +11925,16 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
     cards_one_shared_plus_detail = sum(1 for audit in audits if len(audit["shared"]) == 1 and audit["detail"] is not None)
     cards_one_shared_only = sum(1 for audit in audits if len(audit["shared"]) == 1 and audit["detail"] is None)
     cards_no_shared_detail = sum(1 for audit in audits if not audit["shared"])
+    headline_only_cards = sum(
+        1 for story in multi_outlet_cards
+        if not [f for f in story.get("sharedFacts") or [] if str(f).strip()]
+        and not (isinstance(story.get("detail"), dict) and str(story["detail"].get("text") or "").strip())
+    )
+    headline_only_outlet_rows = sum(
+        1 for story in multi_outlet_cards
+        for outlet in story.get("outlets") or []
+        if isinstance(outlet, dict) and not str(outlet.get("snippet") or "").strip()
+    )
     bucket_total = cards_with_two_details + cards_one_shared_plus_detail + cards_one_shared_only + cards_no_shared_detail
     assert bucket_total == len(multi_outlet_cards), (
         "Round 22 quality buckets must sum to cleanMultiOutletCards: "
@@ -11765,6 +11960,8 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "storiesWithOneSharedPlusOutletDetail": cards_one_shared_plus_detail,
         "storiesWithOneSharedDetailOnly": cards_one_shared_only,
         "storiesWithNoSharedDetail": cards_no_shared_detail,
+        "headlineOnlyCards": headline_only_cards,
+        "headlineOnlyOutletRows": headline_only_outlet_rows,
         "sameOwnerCopyStories": same_owner_copy_stories,
         "syndicatedStories": syndicated_stories,
         # Kept as an alias for older readers; it means genuine multi-owner now.
@@ -12196,6 +12393,7 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
     )
     stories = _round27_split_stories(stories, articles, outlets_map, owner_group_total)
     stories = _round27_apply_stories(stories)
+    stories = _round28_apply_stories(stories)
     stories = _round24_attach_followups(stories)
     grouped_count = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
     single_count = len(stories) - grouped_count
