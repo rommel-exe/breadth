@@ -10993,6 +10993,8 @@ def _round36_event_merge_key(story: dict) -> tuple:
     head = _round36_norm(story.get("headline") or "")
     if "south africa" in head and "england" in head and ("bedingham" in head or "test" in head):
         return ("south-africa-england-test",)
+    if "far north queensland" in head and "cyclone" in head:
+        return ("far-north-cyclone",)
     return ("id", str(story.get("id") or ""))
 
 def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:

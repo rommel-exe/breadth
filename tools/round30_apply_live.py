@@ -103,6 +103,7 @@ def main() -> int:
             old_doc["articleToStory"] = old_map
             keep_doc["articleToStory"] = keep_map
         old_doc["stories"] = [s for s in old_doc.get("stories") or [] if s is not old]
+    all_stories = [s for _path, doc in docs for s in (doc.get("stories") or [])]
     r39_state = c._round39_corpus_state(all_stories)
     for path, doc in docs:
         stories = doc.get("stories") or []
