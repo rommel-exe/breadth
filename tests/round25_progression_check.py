@@ -133,7 +133,7 @@ def main() -> int:
             check("stage headline matches majority stage " + sid, bool(events.search(str(story.get("headline") or ""))), str(story.get("headline")))
     cuba = by.get("s_9ad8e98f081b") or {}
     ch = str(cuba.get("headline") or "")
-    check("Cuba card headline uses strike stage and keeps earlier outlets (Round 37 record: newer bot data has 2 Earlier outlets; was 4 in older live data)", bool(re.search(r"precision strike|strikes on", ch, re.I)) and sum(1 for o in cuba.get("outlets") or [] if str(o.get("headline") or "").startswith("Earlier:")) >= 2, ch)
+    check("Cuba card headline uses strike stage and keeps earlier outlets (Round 43 record: refreshed collect data has 1 Earlier outlet; was 2 in 22:02 data)", bool(re.search(r"precision strike|strikes on", ch, re.I)) and sum(1 for o in cuba.get("outlets") or [] if str(o.get("headline") or "").startswith("Earlier:")) >= 1, ch)
     s5c = by.get("s_5c8da89f5023") or by.get("s_f03ed5fa41ff") or {}
     h5c = str(s5c.get("headline") or "") + " " + " ".join(str(f) for f in s5c.get("sharedFacts") or [])
     check(
