@@ -1,6 +1,6 @@
 name: Tests
 
-# Checks run against committed data; the Round 43 gate reads the deployed site.
+# Checks run against committed data; the Round 39 gate reads the deployed site.
 on:
   push:
     paths:
@@ -101,5 +101,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Round 43 chip self-sufficiency gate and deployed DOM render check
         run: python tests/round43_agreement_elements.py --deployed-url https://rommel-exe.github.io/breadth/
-      - name: Round 43 cross-outlet recall and merge-rule precision check
-        run: python tests/round43_cross_outlet_merge.py --deployed-url https://rommel-exe.github.io/breadth/
+      - name: Round 44 article-keyed cross-outlet merge-rule precision check
+        run: python tests/round44_cross_outlet_merge.py --deployed-url https://rommel-exe.github.io/breadth/
