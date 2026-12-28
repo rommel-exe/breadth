@@ -16,6 +16,7 @@ on:
       - "tests/round16_fact_quality_check.py"
       - "tests/round17_fact_quality_check.py"
       - "tests/round17_hand_check.json"
+      - "tests/round25_*.py"
       - ".github/workflows/deployed-browser-check.yml"
   workflow_run:
     workflows:
@@ -80,7 +81,7 @@ jobs:
           raise SystemExit(1)
           PY
 
-      - name: Fail when the newest article in deployed index data is over 3 hours old
+      - name: Fail when deployed index is older than newest collector run or newest article is over 3 hours old
         run: |
           python3 - <<'PY'
           import datetime, json, sys, time, urllib.request
@@ -89,20 +90,53 @@ jobs:
           stamp = str(int(time.time()))
           with urllib.request.urlopen(f"{base}data/index.json?fresh={stamp}", timeout=60) as response:
               index = json.load(response)
+          with urllib.request.urlopen(f"{base}data/runs.json?fresh={stamp}", timeout=60) as response:
+              live_runs = json.load(response)
+          with open("docs/data/runs.json", encoding="utf-8") as handle:
+              repo_runs = json.load(handle)
+
+          def parse_ts(value):
+              text = str(value or "").strip()
+              if not text:
+                  return None
+              try:
+                  parsed = datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
+              except ValueError:
+                  return None
+              if parsed.tzinfo is None:
+                  parsed = parsed.replace(tzinfo=datetime.timezone.utc)
+              return parsed.astimezone(datetime.timezone.utc)
+
+          def newest_run_time(payload):
+              times = [parse_ts(item.get("time")) for item in (payload.get("runs") or []) if isinstance(item, dict)]
+              times = [item for item in times if item is not None]
+              return max(times) if times else None
+
+          live_newest_run = newest_run_time(live_runs)
+          repo_newest_run = newest_run_time(repo_runs)
+          candidates = [item for item in (live_newest_run, repo_newest_run) if item is not None]
+          if not candidates:
+              print("FAIL freshness: no collector run time found in deployed or repo runs.json")
+              raise SystemExit(1)
+          newest_collector_run = max(candidates)
+          index_updated = parse_ts(index.get("updated"))
+          if index_updated is None:
+              print("FAIL freshness: deployed index has no valid updated timestamp")
+              raise SystemExit(1)
+          print(f"Deployed index updated at {index_updated.isoformat()}; newest collector run is {newest_collector_run.isoformat()}")
+          if index_updated < newest_collector_run:
+              print(f"FAIL rewind: deployed index updated {index_updated.isoformat()} is older than newest collector run {newest_collector_run.isoformat()}")
+              raise SystemExit(1)
+          print("PASS data rewind gate: deployed index is at least as new as the newest collector run")
+
           newest = None
           for shard in index.get("shards", []):
               with urllib.request.urlopen(f"{base}data/{shard['file']}?fresh={stamp}", timeout=60) as response:
                   payload = json.load(response)
               for article in payload.get("articles", []):
-                  published = str(article.get("published") or "")
-                  if not published:
+                  parsed = parse_ts(article.get("published"))
+                  if parsed is None:
                       continue
-                  try:
-                      parsed = datetime.datetime.fromisoformat(published.replace("Z", "+00:00"))
-                  except ValueError:
-                      continue
-                  if parsed.tzinfo is None:
-                      parsed = parsed.replace(tzinfo=datetime.timezone.utc)
                   if newest is None or parsed > newest:
                       newest = parsed
           now = datetime.datetime.now(datetime.timezone.utc)
