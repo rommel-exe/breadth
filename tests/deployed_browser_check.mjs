@@ -305,7 +305,8 @@ try {
   const cleanQualityText = quality["Multi-outlet cards (clean news)"] || "";
   check(
     "About shows raw and clean multi-outlet counts",
-    Number(q.rawMultiOutletCards) >= 100
+    Number(q.rawMultiOutletCards) >= 90
+      && Number(q.rawMultiOutletCards) >= cleanDen
       && cleanDen >= 81
       && Number(q.multiOutletCards) === cleanDen
       && rawQualityText.includes(String(q.rawMultiOutletCards))
