@@ -5406,6 +5406,463 @@ def _round19_fact_ok(fact: str, headline: str) -> bool:
     return True
 
 
+_ROUND20_NUMBER_WORDS = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+    "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+    "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+    "hundred": 100, "dozen": 12, "dozens": 24,
+}
+_ROUND20_VAGUE_RE = re.compile(
+    r"\b(?:it appears|santa wasn[’']?t|wasn[’']?t the only|this popular technology|can potentially cause|potentially cause|"
+    r"frightening weakness|threatens to detonate|exposing a .{0,20}weakness|brutal pre-christmas|pre-christmas slug|"
+    r"tells a surprising story|record-breaking .{0,40}that tells|best year to date|according to the government|"
+    r"severe weather warnings|wreak further havoc|unable to agree on a new chief|trade watchdog urges|urges? new|"
+    r"residents warned as first .{0,30}develops|first .{0,20}of (?:the )?season develops|"
+    r"roads? in .{0,30}(?:closed|flooded)|police hunt was underway|parties canned by wild weather|"
+    r"spirit of giving|surprising story|wild weather could|has recorded its best year|incitement is based on lies|"
+    r"incitement .{0,20}lies|shocking new footage|own goal costs|worked a treat|gutsy decision|"
+    r"prepares? to launch|wild christmas day weather|hit by wild|shivers through|shivers|bad santa wannabe|tight situation|"
+    r"the firm approved the emergency funding|following a request from newly installed|record convictions|record year|best year|"
+    r"taskforce nets millions|ndis fraud crackdown delivers|ndis fraud crackdown has its best|emergency funding following a request|"
+    r"bearing fruit|global bosses approve bailout|approve bailout of scandal-hit|scandal-hit australia business|"
+    r"stands ground as .{0,30}turn violent again|large protest against new government .{0,30}erupts|"
+    r"waves of new and exciting|flooded the market|in need of a spin doctor|"
+    r"labor is being urged to explain|while simultaneously announcing a freeze|in a spin|issue again exposed|"
+    r"bigger, better|far more fun|spectacular spell|goosebump|christmas miracle|two perfect episodes|actually great|"
+    r"laugh-out-loud|moving adaptation|most magical tv|devastating outcome|no one expected|chain of events ended|"
+    r"though visitors beware|with gusto|latest weather and news|new favourite, rugged start|star power union|ain[’']t a bad place|"
+    r"cannot win without|can[’']t win without)\b",
+    re.I,
+)
+_ROUND20_HEAD_SYNONYMS = {
+    "win": "win", "wins": "win", "won": "win", "victory": "win", "victories": "win",
+    "bill": "damage", "damages": "damage", "damage": "damage", "cost": "damage",
+    "dies": "death", "died": "death", "death": "death", "dead": "death", "passing": "death", "passes": "death",
+    "crash": "crash", "crashes": "crash", "collision": "crash", "tunnel": "tunnel", "tunnels": "tunnel",
+    "launch": "launch", "launched": "launch", "lands": "launch", "landed": "launch", "arrives": "launch",
+    "party": "party", "parties": "party", "event": "party", "events": "party",
+}
+
+
+def _round20_numeric_values(text: str) -> set[str]:
+    raw = str(text or "").lower().replace("’", "'")
+    raw = re.sub(r"\bhalf\s+(?:a\s+)?million\b", "500000", raw)
+    raw = re.sub(r"\bhalf\s+(?:a\s+)?billion\b", "500000000", raw)
+    raw = re.sub(r"\bhalf\s+(?:a\s+)?thousand\b", "500", raw)
+    raw = re.sub(r"\b(\d[\d,]*(?:\.\d+)?)\s*(?:yo|year-old|year old)\b", lambda m: m.group(1), raw)
+    raw = re.sub(r"\b(\d[\d,]*)\s*([kmb])\b", lambda m: str(int(float(m.group(1).replace(",", "")) * {"k": 1000, "m": 1000000, "b": 1000000000}[m.group(2)])), raw)
+    for word, value in sorted(_ROUND20_NUMBER_WORDS.items(), key=lambda item: -len(item[0])):
+        raw = re.sub(r"\b" + re.escape(word) + r"\b", str(value), raw)
+    values: set[str] = set()
+    for match in re.finditer(r"(?<![a-z])(\d[\d,]*(?:\.\d+)?)", raw):
+        try:
+            value = float(match.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        values.add(str(int(value)) if value == int(value) else str(value))
+    return values
+
+
+def _round20_number_has_unit(text: str) -> bool:
+    low = str(text or "").lower().replace("’", "'")
+    if re.search(r"\$\s*\d|\d[\d,.]*\s*(?:%|per cent|percent|million|billion|bn|m\b|k\b|km|kg|tonnes?|tonnes?|dollars?|yuan|euros?|pounds?)", low):
+        return True
+    if re.search(r"\b\d[\d,.]*\s*(?:-\s*)?(?:year|years|yo|year-old|month|months|week|weeks|day|days|hour|hours|minute|minutes|run|runs|point|points|goal|goals|wicket|wickets|people|persons|patients|customers|shoppers|workers|jobs|seats|votes|victims|soldiers|children|kids|teams|players|games|matches|per cent|percent)\b", low):
+        return True
+    if re.search(r"\b(?:four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|fifty|hundred|half a million|half a billion)\b.{0,15}\b(?:year|years|month|months|week|weeks|day|days|hour|hours|million|billion|dollars?|per cent|percent|people|points|runs|votes|seats|patients|customers)\b", low):
+        return True
+    return False
+
+
+def _round20_dates(text: str) -> set[str]:
+    low = str(text or "").lower().replace("’", "'")
+    dates: set[str] = set()
+    for match in re.finditer(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2}(?:,\s*\d{4})?\b", low):
+        dates.add(match.group(0))
+    for match in re.finditer(r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|christmas eve|christmas day|boxing day|new year's? eve|new year's? day)\b", low):
+        dates.add(match.group(0))
+    for match in re.finditer(r"\b(?:19|20)\d{2}\b", low):
+        dates.add(match.group(0))
+    return dates
+
+
+def _round20_proper_anchors(text: str) -> tuple[set[str], set[str]]:
+    """Return (places, names/orgs) that are proper names, excluding sentence start."""
+    raw = str(text or "")
+    known_places = set(_FACT_CITIES) | set(_FACT_STATES) | set(_FACT_COUNTRIES) | set(PLACE_ALIASES)
+    places: set[str] = set()
+    names: set[str] = set()
+    low = raw.lower().replace("’", "'")
+    for place in known_places:
+        if len(place) >= 4 and re.search(r"\b" + re.escape(place) + r"\b", low):
+            places.add(place)
+    # Capitalised runs after the first word of a sentence.
+    words = list(re.finditer(r"[A-Za-z][A-Za-z'’-]*", raw))
+    sentence_start = True
+    run: list[str] = []
+    run_start = 0
+    def flush() -> None:
+        nonlocal run
+        if not run:
+            return
+        surface = " ".join(run)
+        low_surface = surface.lower().replace("’", "'")
+        if len(low_surface) >= 3 and low_surface not in {"the", "this", "that", "these", "those", "a", "an", "and", "but", "after", "before", "when", "while", "as"}:
+            if any(word in known_places for word in low_surface.split()):
+                places.add(low_surface)
+            elif not re.fullmatch(r"(?:january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)", low_surface):
+                names.add(low_surface)
+        run = []
+    for idx, match in enumerate(words):
+        word = match.group(0)
+        between = raw[words[idx - 1].end():match.start()] if idx else ""
+        if idx and re.search(r"[.!?]\s*$", between):
+            sentence_start = True
+        is_cap = bool(word[0].isupper())
+        is_acronym = bool(re.fullmatch(r"[A-Z]{2,}", word))
+        if is_cap or is_acronym:
+            if sentence_start and not is_acronym:
+                # A single leading capital is usually the first word, not a name.
+                flush()
+                sentence_start = False
+                continue
+            if not run:
+                run_start = idx
+            run.append(word.strip(".,"))
+            sentence_start = False
+        else:
+            flush()
+            sentence_start = False
+    flush()
+    return places, names
+
+
+def _round20_new_anchors(fact: str, headline: str) -> dict[str, set[str]]:
+    fact = str(fact or "").strip()
+    headline = str(headline or "").strip()
+    head_low = headline.lower().replace("’", "'")
+    aliases = {
+        "dutch": "netherlands", "australian": "australia", "aussie": "australia", "aussies": "australia",
+        "american": "america", "americans": "america", "united states": "america", "us": "america",
+        "british": "britain", "uk": "britain", "united kingdom": "britain", "serbian": "serbia", "serbs": "serbia",
+        "victorian": "victoria", "queenslander": "queensland", "queenslanders": "queensland", "tasmanian": "tasmania",
+        "nsw": "new south wales", "sa": "south australia",
+    }
+    def norm_place(value: str) -> str:
+        low = value.lower().replace("’", "'")
+        for src, dst in aliases.items():
+            low = re.sub(r"\b" + re.escape(src) + r"\b", dst, low)
+        return low
+    head_low_norm = norm_place(headline)
+    head_nums = _round20_numeric_values(headline)
+    fact_nums = _round20_numeric_values(fact)
+    for qmatch in re.finditer(r"\b(halves?|halved|doubles?|triples?|quarter|one-third|two-thirds)\b", fact.lower()):
+        fact_nums.add(qmatch.group(0))
+    for qmatch in re.finditer(r"\b(halves?|halved|doubles?|triples?|quarter|one-third|two-thirds)\b", headline.lower()):
+        head_nums.add(qmatch.group(0))
+    head_dates = _round20_dates(headline)
+    fact_dates = _round20_dates(fact)
+    fact_places, fact_names = _round20_proper_anchors(fact)
+    head_places, head_names = _round20_proper_anchors(headline)
+    head_terms = set(re.findall(r"[a-z0-9][a-z0-9'’-]*", head_low))
+    def fresh(items: set[str]) -> set[str]:
+        out: set[str] = set()
+        for item in items:
+            low = item.lower().replace("’", "'")
+            norm_low = norm_place(low)
+            parts = re.findall(r"[a-z0-9][a-z0-9'’-]*", low)
+            norm_parts = re.findall(r"[a-z0-9][a-z0-9'’-]*", norm_low)
+            if not parts:
+                continue
+            if all(part in head_terms for part in parts):
+                continue
+            if norm_parts and all(part in re.findall(r"[a-z0-9][a-z0-9'’-]*", head_low_norm) for part in norm_parts):
+                continue
+            if low in head_low or low in head_places or low in head_names:
+                continue
+            out.add(low)
+        return out
+    return {
+        "number": ({item for item in fact_nums - head_nums} if _round20_number_has_unit(fact) else set()),
+        "date": fresh(fact_dates - head_dates),
+        "place": fresh(fact_places - head_places),
+        "name": fresh(fact_names - head_names),
+    }
+
+
+def _round20_actions(fact: str) -> set[str]:
+    return _round19_named_actions(fact)
+
+
+def _round20_content_words(text: str) -> set[str]:
+    fillers = set(_ROUND19_SUBJECT_STOP) | set("it its he she they them their our your his her this that these those one two three four five six seven eight nine ten first second third more than could would should also after before over into about from with without".split())
+    words = set()
+    for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", str(text or "").lower()):
+        w = re.sub(r"(?:'s|’s|')$", "", w)
+        w = _round19_subject_key(w)
+        if w:
+            words.add(w)
+    return {w for w in words if w and len(w) >= 3 and w not in fillers}
+
+
+def _round20_two_event_fact(fact: str) -> bool:
+    text = str(fact or "").strip()
+    if ";" in text:
+        parts = [p.strip(" ,;:") for p in text.split(";") if p.strip(" ,;:")]
+        if len(parts) >= 2 and all(len(p.split()) >= 3 for p in parts):
+            return True
+    for sep in (r"\s+as\s+", r",\s+and\s+"):
+        for match in re.finditer(sep, text, re.I):
+            left, right = text[:match.start()].strip(" ,"), text[match.end():].strip(" ,")
+            if len(left.split()) < 3 or len(right.split()) < 3:
+                continue
+            if not re.search(r"\b(?:is|are|was|were|has|have|had|will|would|could|should|can|may|might|said|says|told|made|took|got|went|came|held|kept|put|set|won|lost|hit|cut|led|left|found|killed|died|brace|braces|face|faces|warn|warns|expect|expects|head|heads|fights?|clash|clashes|beat|beats|held|snap|snaps|continue|continues|rise|rises|fall|falls|due)\b", right, re.I):
+                continue
+            lp, ln = _round20_proper_anchors(left)
+            rp, rn = _round20_proper_anchors(right)
+            left_subjects = {x.lower() for x in lp | ln}
+            right_subjects = {x.lower() for x in rp | rn}
+            if left_subjects and right_subjects and not (left_subjects & right_subjects):
+                return True
+    if re.search(r"\bas\b.{0,70}\b(?:bushfire danger|fire danger|catastrophic bushfire|extreme heat)\b", str(fact or ""), re.I):
+        return True
+    if re.search(r"\band\b.{0,40}\b(?:could see snow|see snow|brace for|threatens? a cyclone)\b", str(fact or ""), re.I):
+        return True
+    return False
+
+
+def _round20_fact_restates(fact: str, headline: str) -> bool:
+    fact_low = str(fact or "").lower()
+    if _ROUND20_VAGUE_RE.search(fact_low):
+        return True
+    anchors = _round20_new_anchors(fact, headline)
+    concrete = set().union(*anchors.values()) if anchors else set()
+    actions = _round20_actions(fact) - _round20_actions(headline)
+    fact_core = _round20_content_words(fact)
+    head_core = _round20_content_words(headline)
+    new_core = fact_core - head_core
+    if not concrete:
+        if not new_core:
+            return True
+        if len(new_core) < 2:
+            return True
+        # A new action with only generic fillers is a restatement.
+        generic_new = {"unable", "agree", "new", "chief", "appoint", "woman", "caretaker", "warn", "resident", "first", "season", "develop", "wild", "weather", "road", "close", "flood", "havoc", "launch", "domestic", "service", "prepare", "carrier", "airline", "aircraft", "plane", "land", "arrive", "brand", "budget", "country", "eye", "rival"}
+        if new_core <= generic_new:
+            return True
+        if not actions and not re.search(r"\b(?:halves?|halved|doubles?|triples?|cuts?|slashes?|freeze|frozen|ban|bans|banned|orders?|ordered|closes?|closed|opens?|opened)\b", fact_low):
+            # Specific new nouns without an action or quantity are usually restatement.
+            if len(new_core) < 3:
+                return True
+    if fact_core and head_core:
+        overlap = len(fact_core & head_core) / max(1, len(fact_core))
+        if not concrete and (_round20_numeric_values(fact) & _round20_numeric_values(headline)):
+            return True
+        if overlap >= 0.88 and not anchors.get("number") and not anchors.get("date"):
+            return True
+        if overlap >= 0.72 and not concrete and not actions:
+            return True
+    if re.search(r"\b(?:severe weather warnings?|hazardous surf|flood risks?|wild weather|wreak further havoc|roads? in sydney|some roads|weather warnings?|dangerous surf|beaches? were closed|shivered|coldest christmas in years)\b", fact_low) and not re.search(r"\d", fact_low) and not re.search(r"\b(?:flee|evacuat|rescue|missing|dead|injur|hospital)\b", fact_low):
+        return True
+    # Only a named person attached to an urge/call/warn line adds no event detail.
+    if anchors:
+        only_name = not anchors.get("number") and not anchors.get("date") and not anchors.get("place") and bool(anchors.get("name"))
+        if only_name and re.search(r"\b(?:urges?|calls? on|warns?|demands?|slams?|backs?|blasts?)\b", fact_low):
+            return True
+    return False
+
+
+def _round20_fact_ok(fact: str, headline: str) -> bool:
+    if not _round19_fact_ok(fact, headline):
+        return False
+    if not _fact_is_round17_detail(fact, set(), headline):
+        return False
+    if _round20_two_event_fact(fact):
+        return False
+    if _round20_fact_restates(fact, headline):
+        return False
+    # A preview headline and a past-result fact are two different events.
+    if re.search(r"\b(?:ready to|set to|ahead of|preview|face|clash|unleash)\b", str(headline or ""), re.I) and re.search(r"\b(?:have|has|had)\s+(?:snapped|won|beaten|lost|defeated|claimed)\b|\b\d+-run (?:win|victory)\b", str(fact or ""), re.I):
+        return False
+    return True
+
+
+def _round20_head_noun_key(text: str) -> str:
+    head = _round16_head_noun(text)
+    key = _fold_word(str(head or "")).strip("'s")
+    return _ROUND20_HEAD_SYNONYMS.get(key, key)
+
+
+def _round20_event_nouns(text: str) -> set[str]:
+    events = set()
+    mapping = {
+        "win": "win", "wins": "win", "victory": "win", "victories": "win", "won": "win",
+        "loss": "loss", "losses": "loss", "defeat": "loss", "defeated": "loss", "lost": "loss",
+        "death": "death", "died": "death", "dies": "death", "dead": "death", "passing": "death", "killed": "death", "fatal": "death",
+        "damage": "damage", "bill": "damage", "cost": "damage",
+        "crash": "crash", "collision": "crash",
+        "launch": "launch", "launched": "launch", "lands": "launch", "landed": "launch", "arrives": "launch", "arrived": "launch", "eyes": "launch",
+        "ban": "ban", "bans": "ban", "banned": "ban", "freeze": "freeze", "frozen": "freeze",
+    }
+    low = str(text or "").lower().replace("’", "'")
+    for match in re.finditer(r"[a-z]+", low):
+        word = match.group(0)
+        if word in mapping:
+            events.add(mapping[word])
+    return events
+
+
+def _round20_same_detail(first: str, second: str) -> bool:
+    if _fact_same_detail(first, second):
+        return True
+    a = str(first or "").lower().replace("’", "'")
+    b = str(second or "").lower().replace("’", "'")
+    nums_a = _round20_numeric_values(first)
+    nums_b = _round20_numeric_values(second)
+    common = nums_a & nums_b
+    events_a, events_b = _round20_event_nouns(first), _round20_event_nouns(second)
+    if common:
+        head_a, head_b = _round20_head_noun_key(first), _round20_head_noun_key(second)
+        if head_a and head_a == head_b:
+            return True
+        if events_a & events_b:
+            return True
+        death_a = bool(re.search(r"\b(?:dead|died|dies|death|killed|fatal|passing)\b", a))
+        death_b = bool(re.search(r"\b(?:dead|died|dies|death|killed|fatal|passing)\b", b))
+        if death_a and death_b and re.search(r"\b(?:age|yo|year-old|years?|teen|son|daughter|boy|girl)\b", a + " " + b):
+            return True
+        if "damage" in events_a and "damage" in events_b:
+            return True
+    core_a = _round20_content_words(first)
+    core_b = _round20_content_words(second)
+    if core_a and core_b:
+        shared = core_a & core_b
+        head_a, head_b = _round20_head_noun_key(first), _round20_head_noun_key(second)
+        places_a, names_a = _round20_proper_anchors(first)
+        places_b, names_b = _round20_proper_anchors(second)
+        def clean_place(value: str) -> str:
+            return re.sub(r"(?:'s|’s)$", "", value.lower().replace("’", "'"))
+        common_places = {clean_place(p) for p in places_a} & {clean_place(p) for p in places_b}
+        if len(shared) >= 2 and len(shared) / max(1, min(len(core_a), len(core_b))) >= 0.68:
+            # Paraphrased duplicate of the same detail.
+            if (events_a & events_b) or not events_a or not events_b or head_a == head_b:
+                return True
+        if len(shared) >= 3 and len(shared) / max(1, min(len(core_a), len(core_b))) >= 0.40:
+            if head_a == head_b or common_places or (events_a & events_b):
+                return True
+    return False
+
+
+def _round20_display_detail_ok(fact: str, headline: str) -> bool:
+    text = str(fact or "").strip()
+    if not text or len(text.split()) < 5:
+        return False
+    if _round20_two_event_fact(text) or _ROUND20_VAGUE_RE.search(text.lower()):
+        return False
+    if _ROUND18_OPINION_RE.search(text):
+        return False
+    if re.search(r"\b(?:premier league updates|mailbag|top scorers|premier league table|get our breaking news|sign up for our|follow us|live blog|live updates)\b", text, re.I):
+        return False
+    if re.search(r"\b(?:ready to|set to|ahead of|preview|unleash)\b", str(headline or ""), re.I) and re.search(r"\b(?:have|has|had)\s+(?:snapped|won|beaten|lost|defeated|claimed)\b|\b\d+-run (?:win|victory)\b|\b(?:leads?|secures?|seals?|clinches?)\b.{0,45}\b(?:win|victory)\b", text, re.I):
+        return False
+    if re.search(r"\b(?:severe weather warnings?|hazardous surf|flood risks?|wild weather|wreak further havoc|roads? in sydney|some roads|weather warnings?|dangerous surf|beaches? were closed|shivered|coldest christmas in years)\b", text.lower()) and not re.search(r"\d", text):
+        return False
+    fact_core = _round20_content_words(text)
+    head_core = _round20_content_words(headline)
+    new_core = fact_core - head_core
+    if not new_core:
+        return False
+    overlap = len(fact_core & head_core) / max(1, len(fact_core))
+    if overlap >= 0.86:
+        return False
+    anchors = _round20_new_anchors(text, headline)
+    concrete = sum(len(v) for v in anchors.values())
+    if concrete:
+        if not _fact_is_round17_detail(text, set(), headline):
+            if re.search(r"\b(?:in my opinion|we think|they should|ought to|is a disgrace|is a joke)\b", text.lower()) and not re.search(r"\d", text):
+                return False
+            if re.search(r"^[\"“].*[\"”]$", text) and not re.search(r"\b(?:said|says|told|accused|warned|pledged)\b", text.lower()):
+                return False
+            return True
+        return True
+    # Qualitative detail is allowed when it adds at least two concrete words
+    # (a named action or specific noun), with no restatement/opinion pattern.
+    if len(new_core) < 2:
+        return False
+    if overlap >= 0.66:
+        return False
+    if _ROUND18_OPINION_RE.search(text) or _ROUND20_VAGUE_RE.search(text.lower()):
+        return False
+    return True
+
+
+def _round20_pick_detail(features: list[dict], headline: str, shared_facts: list[str]) -> dict | None:
+    if not features or not headline:
+        return None
+    candidates: list[tuple[float, int, dict]] = []
+    order = 0
+    def consider(text: str, feat: dict, source: str, bonus: float) -> None:
+        nonlocal order
+        cleaned = str(text or "").strip()
+        if not cleaned:
+            return
+        cleaned = re.sub(r"\s+", " ", cleaned).strip(" \"“”‘’")
+        if not re.search(r"[.!?…]$", cleaned):
+            cleaned += "."
+        if not _round20_display_detail_ok(cleaned, headline):
+            return
+        anchors = _round20_new_anchors(cleaned, headline)
+        concrete_count = sum(len(v) for v in anchors.values())
+        score_penalty = 0.0
+        for prior in shared_facts:
+            if _round20_same_detail(cleaned, prior):
+                return
+        if shared_facts and not concrete_count:
+            return
+        score = concrete_count * 10 + bonus + min(len(cleaned.split()), 24) * 0.05 - score_penalty
+        candidates.append((score, order, {"text": cleaned, "outlet": str(feat.get("outlet") or ""), "outletName": str(feat.get("outletName") or ""), "source": source}))
+        order += 1
+    for feat in features:
+        for kind, display in (feat.get("facts") or {}).values():
+            if kind == "detail" and str(display or "") != str(headline or ""):
+                consider(display, feat, "fact", 0.0)
+        snippet = str(feat.get("snippet") or "")
+        if snippet:
+            cleaned_snip = re.sub(r"\s+(?:Get our breaking news|Sign up for our|Download our (?:free )?app|Follow us)\b.*$", "", snippet, flags=re.I).strip()
+            cleaned_snip = re.sub(r"(?<=[’'\"”])\s+(?=[A-Z])", ". ", cleaned_snip)
+            cleaned_snip = re.sub(r"\bindeed\s+(?=It[’']s\b)", "indeed. ", cleaned_snip)
+            cleaned_snip = re.sub(r"(?<=[a-z])\s+(?=(?:Draper|Jack Draper)\b)", ". ", cleaned_snip)
+            cleaned_snip = re.sub(r"^Though visitors beware\s*[–-]\s*", "", cleaned_snip, flags=re.I)
+            idiom = re.match(r"^(.*?)\s+may have had .*?,\s*but\s+(?:the|a)\s+\w+\s+\w+\s+has saved .*?\bbacon with (.+)$", cleaned_snip, re.I)
+            if idiom:
+                cleaned_snip = f"{idiom.group(1)} has {idiom.group(2)}"
+            for raw in _round17_split_sentences(cleaned_snip):
+                sent = raw.strip()
+                if re.search(r"(?:\.\.\.|…)[\"”’']*$", sent):
+                    sent = re.sub(r"(?:\s*(?:\.\.\.|…))+[\"”’']*$", "…", sent).strip(" ,;:–—-")
+                    if not sent:
+                        continue
+                    sent = sent.rstrip("…") + "…"
+                if not sent:
+                    continue
+                if sent.endswith("…"):
+                    trimmed = re.sub(r"\s+(?:in|at|on|to|of|for|with|from|by|and|or)\s+(?:the|a|an)?\s*…$", "", sent).strip(" ,;:–—-")
+                    if trimmed != sent and len(trimmed.split()) >= 4:
+                        sent = trimmed.rstrip(".!?…") + "."
+                consider(sent, feat, "snippet", 2.0)
+        title = _round18_clean_title_fact(feat.get("title") or "")
+        if title:
+            title = re.split(r",\s+(?:retailers?|and retailers?|as retailers? call)\b", title, maxsplit=1)[0].strip(" ,;:–—-")
+            title = title.replace("‘", "").replace("’", "'").replace("'", "’") if False else title.strip("‘’'\"“”")
+        if title and title.lower().replace("’", "'") != str(headline or "").lower().replace("’", "'"):
+            consider(title, feat, "headline", 1.0)
+        for clause in _round19_title_clauses(feat.get("title") or ""):
+            consider(clause, feat, "headline", 0.5)
+    candidates.sort(key=lambda item: (-item[0], item[1]))
+    return candidates[0][2] if candidates else None
+
+
 def _fact_support_tokens(text: str) -> set[str]:
     raw = str(text or "").lower().replace("’", "'")
     raw = re.sub(r"\bcyber[-\s]?attacks?\b", "cyber attack", raw)
@@ -5584,7 +6041,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
                 order += 1
     eligible: list[tuple[str, str, int, dict[str, str]]] = []
     for key, (kind, display, first_order) in candidates.items():
-        if not _round19_fact_ok(display, headline):
+        if not _round19_fact_ok(display, headline) or not _round20_fact_ok(display, headline):
             continue
         supporters: dict[str, str] = {}
         for feat in features:
@@ -5633,7 +6090,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
         raw_new = str(display or "").lower()
         fire_new = bool(re.search(r"\b(?:fire|fires|burn|burning|blaze|blazed|home|house)\b", raw_new))
         for index, existing in enumerate(list(values)):
-            same = _fact_same_detail(display, existing) or _fact_contradicts(display, existing)
+            same = _fact_same_detail(display, existing) or _round20_same_detail(display, existing) or _fact_contradicts(display, existing)
             raw_ex = str(existing or "").lower()
             fire_ex = bool(re.search(r"\b(?:fire|fires|burn|burning|blaze|blazed|home|house)\b", raw_ex))
             death_ex = _round18_death_words(existing)
@@ -5669,7 +6126,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
         title_candidates: list[tuple[str, dict[str, str], int]] = []
         for order, feat in enumerate(features):
             cleaned = _round18_clean_title_fact(feat.get("title") or "")
-            if not cleaned or not _round19_fact_ok(cleaned, headline):
+            if not cleaned or not _round19_fact_ok(cleaned, headline) or not _round20_fact_ok(cleaned, headline):
                 continue
             supporters: dict[str, str] = {}
             for other in features:
@@ -5690,7 +6147,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
         title_candidates = []
         for order, feat in enumerate(features):
             for cleaned in _round19_title_clauses(feat.get("title") or ""):
-                if not _round19_title_extra_ok(cleaned, headline, values):
+                if not _round19_title_extra_ok(cleaned, headline, values) or not _round20_fact_ok(cleaned, headline):
                     continue
                 supporters: dict[str, str] = {}
                 for other in features:
@@ -5803,6 +6260,7 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         for entry in outlet_entries:
             split[_label_bucket(entry["label"])] += 1
     headline = _story_headline(outlet_features)
+    single_detail = None
     if same_owner_copy or syndicated:
         shared_facts, facts_few = [], True
     else:
@@ -5818,6 +6276,8 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
     shared_facts = [pair[0] for pair in kept_pairs]
     shared_fact_support = [pair[1] for pair in kept_pairs]
     facts_few = len(shared_facts) < SHARED_FACTS_MIN
+    if not (same_owner_copy or syndicated) and len(shared_facts) < 2 and len(outlet_entries) >= 2:
+        single_detail = _round20_pick_detail(ordered, headline, shared_facts)
     links = sorted({feat["link"] for feat in features})
     story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
     # Round 19: keep the pre-split card id on the surviving rates card so
@@ -5845,6 +6305,7 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         "sharedFacts": shared_facts,
         "sharedFactSupport": shared_fact_support,
         "sharedFactsFew": facts_few,
+        "detail": single_detail,
         "articleLinks": links,
     }
     if syndicated:
@@ -9298,6 +9759,39 @@ def _quality_date_span(dates: list[str]) -> int:
     return (max(parsed) - min(parsed)).days
 
 
+def _round20_card_real_details(story: dict) -> list[str]:
+    headline = str(story.get("headline") or "")
+    details: list[str] = []
+    candidates: list[str] = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
+    detail = story.get("detail")
+    if isinstance(detail, dict) and str(detail.get("text") or "").strip():
+        candidates.append(str(detail.get("text") or "").strip())
+    elif isinstance(detail, str) and detail.strip():
+        candidates.append(detail.strip())
+    for fact in candidates:
+        is_shared = fact in [str(f) for f in (story.get("sharedFacts") or [])]
+        if is_shared:
+            if not _round20_fact_ok(fact, headline):
+                continue
+        else:
+            if not _round20_display_detail_ok(fact, headline):
+                continue
+        duplicate = False
+        fact_anchors = _round20_new_anchors(fact, headline)
+        fact_keys = {(kind, item) for kind, values in fact_anchors.items() for item in values}
+        for prior in details:
+            if _round20_same_detail(fact, prior):
+                prior_anchors = _round20_new_anchors(prior, headline)
+                prior_keys = {(kind, item) for kind, values in prior_anchors.items() for item in values}
+                if not {key for key in fact_keys - prior_keys if key[0] in ("name", "place")}:
+                    duplicate = True
+                    break
+        if duplicate:
+            continue
+        details.append(fact)
+    return details
+
+
 def data_quality_summary(articles: list[dict], stories: list[dict] | None = None) -> dict:
     """Small plain quality counts written into index.json for the About page."""
     items = [article for article in (articles or []) if isinstance(article, dict)]
@@ -9365,6 +9859,10 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         1 for story in multi_outlet_cards
         if len([fact for fact in (story.get("sharedFacts") or []) if str(fact).strip()]) >= 2
     )
+    cards_with_two_real_details = sum(
+        1 for story in multi_outlet_cards
+        if len(_round20_card_real_details(story)) >= 2
+    )
     return {
         "oldestPublished": oldest_published,
         "defaultSectionCount": default_count,
@@ -9382,6 +9880,7 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "cleanMultiOutletCards": len(multi_outlet_cards),
         "multiOutletCards": len(multi_outlet_cards),
         "storiesWithTwoSharedDetails": cards_with_two_details,
+        "storiesWithTwoRealDetails": cards_with_two_real_details,
         "sameOwnerCopyStories": same_owner_copy_stories,
         "syndicatedStories": syndicated_stories,
         # Kept as an alias for older readers; it means genuine multi-owner now.

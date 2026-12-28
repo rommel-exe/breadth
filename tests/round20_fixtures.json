@@ -1,0 +1,98 @@
+{
+  "round": 20,
+  "duplicate_number_fixtures": [
+    {
+      "card_id": "s_489360d878ad",
+      "first": "Sydney Thunder posted a 35-run win over the Melbourne Renegades",
+      "second": "The Thunder joined six other teams following a 35-run victory over the Melbourne"
+    },
+    {
+      "card_id": "s_5320d972f4a0",
+      "first": "after his tragic passing at the age of 18",
+      "second": "18yo footy star tragically dies in car crash"
+    },
+    {
+      "card_id": "s_aec576ae9607",
+      "first": "half a million dollars of damage was caused",
+      "second": "property with $500,000 damage bill"
+    }
+  ],
+  "restatement_fixtures": [
+    {
+      "card_id": "s_547f1b46308c",
+      "headline": "UN confirms Catherine Pollard as interim chief",
+      "fact": "Unable to agree on a new chief, UN appoints woman caretaker."
+    },
+    {
+      "card_id": "s_34ed595d863a",
+      "headline": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+      "fact": "Trump trade watchdog urges new tariff hit to Australian lamb."
+    },
+    {
+      "card_id": "s_fddaaa70ace0",
+      "headline": "Far North Queensland braces for Category 1 cyclone, damaging winds and flooding rain",
+      "fact": "Residents warned as first cyclone of season develops."
+    },
+    {
+      "card_id": "s_8fbf86dd23da",
+      "headline": "Damaging winds and flood alerts hit NSW coast during wild Christmas storm",
+      "fact": "Severe weather warnings, hazardous surf and flood risks have hit NSW this Christmas."
+    },
+    {
+      "card_id": "s_a345f8ab0a3d",
+      "headline": "Crackdown targets alleged NDIS scammers",
+      "fact": "A taskforce charged with cracking down on fraudsters rorting the NDIS has recorded its best year to date, according to the government."
+    }
+  ],
+  "opinion_fixtures": [
+    {
+      "card_id": "s_7b1b5c9f92cb",
+      "headline": "‘Alarming’: Urgent calls for tougher regulation on smart glasses",
+      "fact": "This popular technology can potentially cause widespread harm to Australians."
+    },
+    {
+      "card_id": "s_3699eba6bffd",
+      "headline": "Australia faces spin crisis ahead of India tour after another batting collapse",
+      "fact": "Australia was ripped apart by a part-time spinner at the MCG, exposing a frightening weakness that threatens to detonate the upcoming India tour."
+    },
+    {
+      "card_id": "s_b6faba34045a",
+      "headline": "Alleged Xmas intruder rescued after chase",
+      "fact": "It appears Santa wasn’t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police."
+    },
+    {
+      "card_id": "s_6df7ce934969",
+      "headline": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
+      "fact": "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving."
+    },
+    {
+      "card_id": "s_93fc2a8e5bed",
+      "headline": "Protest against new Israeli government turns violent",
+      "fact": "The Israeli prime minister has called the developments a “direct and immediate threat” to the stability of society and says the incitement is based on lies."
+    }
+  ],
+  "two_event_fixtures": [
+    {
+      "card_id": "s_fddaaa70ace0",
+      "headline": "Far North Queensland braces for Category 1 cyclone, damaging winds and flooding rain",
+      "fact": "First cyclone of season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger."
+    },
+    {
+      "card_id": "s_784d616d4cd2",
+      "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
+      "fact": "Liverpool held by Hull as Villa beat Leeds"
+    },
+    {
+      "card_id": "s_7868f877844e",
+      "headline": "Perth Scorchers all-rounder Aaron Hardie says men in orange ready to unleash on Melbourne Stars",
+      "fact": "Melbourne Stars have snapped their eight-game losing streak to Perth Scorchers and delivered boom recruit Finn Allen the last laugh over his former side in a 31-run win at the MCG."
+    }
+  ],
+  "detail_required_cards": [
+    "s_20cf914f0254", "s_ccdcf9524509", "s_1b436cd0771b", "s_827d3facdd46",
+    "s_94d399b75126", "s_5ebb805571be", "s_8a5e55ced23e", "s_2357975317a9",
+    "s_147cf39941c7", "s_e2b8cc875b2d", "s_101228c0e481", "s_972a7072576c",
+    "s_1aae61323d75", "s_64e8cbf9ab1f", "s_b6e6412fbc57", "s_b57a694da169"
+  ],
+  "opinion_empty_allowed": ["s_3699eba6bffd", "s_7b1b5c9f92cb", "s_784d616d4cd2", "s_7868f877844e"]
+}

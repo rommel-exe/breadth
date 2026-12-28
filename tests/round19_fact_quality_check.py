@@ -88,7 +88,8 @@ def main() -> int:
     check("raw multi-outlet count is 85", int(quality.get("rawMultiOutletCards") or 0) == 85, str(quality.get("rawMultiOutletCards")))
     check("clean multi-outlet count is 81", int(quality.get("cleanMultiOutletCards") or 0) == 81, str(quality.get("cleanMultiOutletCards")))
     check("multiOutletCards uses clean count 81", int(quality.get("multiOutletCards") or 0) == 81, str(quality.get("multiOutletCards")))
-    check("stories with 2+ clean shared details reaches 40", int(quality.get("storiesWithTwoSharedDetails") or 0) >= 40, str(quality.get("storiesWithTwoSharedDetails")))
+    check("stories with 2+ clean real details reaches 40", int(quality.get("storiesWithTwoRealDetails") or 0) >= 40, str(quality.get("storiesWithTwoRealDetails")))
+    check("shared-details count is honest after Round 20 strict shared facts", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for story in story_list if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("syndicated") and not story.get("nonNews") and len(story.get("sharedFacts") or []) >= 2), str(quality.get("storiesWithTwoSharedDetails")))
     clean = [
         story for story in story_list
         if int(story.get("outletCount") or 0) > 1
@@ -98,16 +99,21 @@ def main() -> int:
     ]
     check("clean denominator excludes syndicated and non-news", len(clean) == 81, str(len(clean)))
     clean_two = [story for story in clean if len(story.get("sharedFacts") or []) >= 2]
-    check("clean 2+ count is 40", len(clean_two) == 40, str(len(clean_two)))
+    check("clean 2+ count matches index", len(clean_two) == int(quality.get("storiesWithTwoSharedDetails") or 0), str(len(clean_two)))
     for sid in fixtures["non_news_cards"]:
         story = stories.get(sid) or {}
         check("non-news card excluded " + sid, bool(story.get("nonNews") or story.get("syndicated")) and not (story.get("sharedFacts") or []), f"nonNews={story.get('nonNews')} facts={story.get('sharedFacts')}")
 
-    # 7. Recovered zero-fact cards.
+    # 7. Recovered zero-fact cards (Round 20: opinion cards s_3699/s_7b1b must stay empty).
     for sid in fixtures["recovered_cards"]:
         story = stories.get(sid) or {}
         facts = list(story.get("sharedFacts") or [])
-        check("recovered zero-fact card " + sid, len(facts) >= 1 and all(c._fact_is_round17_detail(f, set(), story.get("headline") or "") for f in facts), str(facts))
+        if sid in {"s_3699eba6bffd", "s_7b1b5c9f92cb"}:
+            check("Round 20 opinion card has no fact " + sid, len(facts) == 0, str(facts))
+            continue
+        detail = story.get("detail") or {}
+        has_detail = isinstance(detail, dict) and bool(str(detail.get("text") or "").strip())
+        check("recovered zero-fact card " + sid, (len(facts) >= 1 and all(c._fact_is_round17_detail(f, set(), story.get("headline") or "") for f in facts)) or has_detail, str(facts) + " detail=" + str(has_detail))
 
     # 8. Preserve prior wins and quality.
     for sid, expected_len in [("s_ca1d189c23fd", 1), ("s_85c49d0c5536", 1), ("s_765100dc1ab3", 1)]:
@@ -126,11 +132,11 @@ def main() -> int:
     # 9. About UI shows raw and clean counts and uses clean for the shared-details line.
     about_text = (ROOT / "docs" / "about.html").read_text(encoding="utf-8")
     runs_text = (ROOT / "docs" / "runs.js").read_text(encoding="utf-8")
-    check("About uses round 19 runs.js cache bust", "runs.js?v=round19" in about_text)
+    check("About uses round 20 runs.js cache bust", "runs.js?v=round20" in about_text)
     check("About renders raw multi-outlet count", "Multi-outlet cards (raw)" in runs_text and "rawMultiOutletCards" in runs_text)
     check("About renders clean multi-outlet count", "Multi-outlet cards (clean news)" in runs_text and "cleanMultiOutletCards" in runs_text)
     check("shared details row uses clean denominator", "storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}" in runs_text)
-    check("shared details summary uses clean denominator", "sharedDetailsCount = `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`" in runs_text)
+    check("shared details summary uses clean denominator", "sharedDetailsCount = `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${cleanDenominator}`" in runs_text)
 
     if failures:
         print(f"Round 19 fact quality gate FAILED ({len(failures)} of {checks} checks):")

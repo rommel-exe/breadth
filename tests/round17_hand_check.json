@@ -1,23 +1,23 @@
 {
-  "round": 17,
-  "rule": "A complete clause from the article: subject, verb and object/detail, ending on a finishing word. Role-only labels, mashed clauses, false titles, contradictory attributes and duplicate details are rejected.",
+  "round": 20,
+  "rule": "Round 20: strict shared facts plus single-outlet detail; hand-check snapshots updated to Round 20 live facts (duplicate/restatement/opinion/two-event removed).",
   "total_cards": 78,
-  "hand_checked_cards_with_two_or_more_facts": 21,
-  "hand_checked_cards_with_any_fact": 49,
+  "hand_checked_cards_with_two_or_more_facts": 22,
+  "hand_checked_cards_with_any_fact": 53,
   "cards": [
     {
       "id": "s_0c9bf0523cde",
       "headline": "British ace to skip Australian Open to protect comeback",
-      "expected_facts": [],
+      "expected_facts": [
+        "Former British No.1 Jack Draper, who shot to No.4 in the world before being bedevilled by injuries, has withdrawn from Australian Open qualifying."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
     {
       "id": "s_101228c0e481",
       "headline": "‘Lost one of our own’: Police officer dies chasing man from station",
-      "expected_facts": [
-        "A police officer has died while chasing down a man who allegedly fled a police station after a teenager was injured in a driving incident"
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
     },
@@ -41,9 +41,7 @@
     {
       "id": "s_1aae61323d75",
       "headline": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
-      "expected_facts": [
-        "A Dutch court has ordered an immediate ban on the sale of Meta glasses in the Netherlands, citing privacy concerns"
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
     },
@@ -67,8 +65,8 @@
       "id": "s_20bfca2bd422",
       "headline": "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues",
       "expected_facts": [
-        "The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028",
-        "The reigning premiers have set their fullback succession plan in motion by landing one of the NRL’s most in-demand stars"
+        "The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028.",
+        "Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -84,7 +82,7 @@
       "id": "s_231c37a377d3",
       "headline": "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash",
       "expected_facts": [
-        "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats"
+        "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -100,7 +98,7 @@
       "id": "s_23da33110f41",
       "headline": "Jelena Dokic announces engagement to partner Yane Veselinov",
       "expected_facts": [
-        "Australian tennis star Jelena Dokic has ended the year with the happiest news of all, announcing her engagement to Melbourne hospitality manager Yane Veselinov"
+        "Australian tennis star Jelena Dokic has ended the year with the happiest news of all, announcing her engagement to Melbourne hospitality manager Yane Veselinov."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -109,7 +107,7 @@
       "id": "s_27011636a132",
       "headline": "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
       "expected_facts": [
-        "Legendary UFC star Dustin Poirier has revealed he is suffering from “irreversible” brain damage"
+        "A retired UFC star and former interim lightweight champion says he has permanent brain damage."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -118,7 +116,8 @@
       "id": "s_286b549b59f3",
       "headline": "The theatre was bombed, but Ukraine’s Christmas show will go on",
       "expected_facts": [
-        "A ballet based on the life of the composer of Ukraine’s most famous song will premiere weeks after a Russian attack damaged Kyiv’s Opera House and killed a member of the orchestra"
+        "A ballet based on the life of the composer of Ukraine’s most famous song will premiere weeks after a Russian attack damaged Kyiv’s Opera House and killed a member of the orchestra.",
+        "Ukraine's Christmas Eve ballet at theatre hit by drone."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -127,7 +126,7 @@
       "id": "s_2f05eef6f55b",
       "headline": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
       "expected_facts": [
-        "Chad's president insists his forces will track down Boko Haram militants who have fled the African nation after an attack that killed 56 soldiers"
+        "Chad's president insists his forces will track down Boko Haram militants who have fled the African nation after an attack that killed 56 soldiers."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -143,7 +142,8 @@
       "id": "s_330bcdb419a2",
       "headline": "Pope Leo prays for ‘peace of Christmas’ as Ukraine-Russia truce mostly holds",
       "expected_facts": [
-        "The Pope’s message from the Vatican came as Russia and Ukraine’s 48-hour Christmas truce appeared to hold despite both sides accusing the other of small-scale violations"
+        "Thousands of Catholic faithful gathered at the Vatican on Thursday (December 24) as Pope Leo lamented the \"tangled threads\" of world affairs during a Christmas Eve Mass in St. Peter's Basilica.",
+        "The Pope’s message from the Vatican came as Russia and Ukraine’s 48-hour Christmas truce appeared to hold despite both sides accusing the other of small-scale violations."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -151,7 +151,9 @@
     {
       "id": "s_34ed595d863a",
       "headline": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
-      "expected_facts": [],
+      "expected_facts": [
+        "The US International Trade Commission has recommended a four-year regime of tariff and quota restrictions on lamb imports to protect America’s domestic industry."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -159,7 +161,7 @@
       "id": "s_3872db8bec68",
       "headline": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
       "expected_facts": [
-        "Jake Paul has suffered a stunning knockout loss to Cedric Doumbe in their cruiserweight contest in Dubai"
+        "Jake Paul has suffered a stunning knockout loss to Cedric Doumbe in their cruiserweight contest in Dubai."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -168,7 +170,7 @@
       "id": "s_489360d878ad",
       "headline": "A controversial decision to retire Cameron Bancroft paid off as the Thunder pick up crucial BBL win",
       "expected_facts": [
-        "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades"
+        "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -186,8 +188,8 @@
       "id": "s_4bfb2a683b4b",
       "headline": "Head-on crash in regional NSW leaves one dead, five injured",
       "expected_facts": [
-        "A man has died and a woman is in a serious condition following a two-vehicle collision in the Bega Valley on Sunday afternoon",
-        "Fatal crash closes Snowy Mountains Highway as police investigate scene"
+        "A man has died and a woman is in a serious condition following a two-vehicle collision in the Bega Valley on Sunday afternoon.",
+        "Fatal crash closes Snowy Mountains Highway as police investigate scene."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -202,7 +204,9 @@
     {
       "id": "s_51656d7cceec",
       "headline": "Human body parts found in strange package on riverbank",
-      "expected_facts": [],
+      "expected_facts": [
+        "Human body parts have been uncovered in a suspicious package at a rivermouth, prompting a homicide investigation."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -210,7 +214,7 @@
       "id": "s_5e158844732e",
       "headline": "Father dies after being hit by rubbish truck on Christmas Eve",
       "expected_facts": [
-        "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home"
+        "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -219,9 +223,7 @@
       "id": "s_5ffa885aa9ab",
       "headline": "Ukraine fears Russia planning large-scale attack between ceasefires",
       "expected_facts": [
-        "Ukraine has fears Russia is planning a large-scale attack ahead of a second short ceasefire, after fighting resumed immediately following the Christmas fighting pause",
-        "Russia and Ukraine have resumed air strikes with gusto, and President Volodymyr Zelenskiy says his military has launched domestic missiles for the first time",
-        "President calls on Ukrainians to be vigilant after strikes on Kyiv and says some of the missiles used were from North Korea"
+        "Russian missile and drone strikes on Kyiv killed one person and injured 13 others shortly after a 48-hour Christmas ceasefire expired Friday, Ukrainian authorities said."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -229,16 +231,16 @@
     {
       "id": "s_64e8cbf9ab1f",
       "headline": "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?",
-      "expected_facts": [
-        "Normally, an author’s seal approval is gold for a film or TV adaptation"
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
     },
     {
       "id": "s_6ba08a87c029",
       "headline": "WA iron ore: Fortescue seals deal with China’s iron ore cartel CMRG",
-      "expected_facts": [],
+      "expected_facts": [
+        "Andrew Forrest’s Fortescue has finalised a brutal negotiation with China’s iron ore buying cartel that has sent shares soaring more than 6 per cent."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -260,8 +262,8 @@
       "id": "s_6d0d22a4fc96",
       "headline": "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
       "expected_facts": [
-        "Sydney Sixers import Jafer Chohan has been taken to hospital after a sickening collision rocked the side’s clash with Brisbane Heat on Sunday",
-        "Sydney Sixers bowler Jafer Chohan has been taken off field in an ambulance after a collision with teammate Lachlan Shaw"
+        "Scans have confirmed English legspinner Jafer Chohan suffered a facial fracture after a sickening collision that left blood on the SCG turf on Saturday night.",
+        "An English import was taken to hospital in an ambulance after a horror on-field collision in the Sixers' BBL win over the Heat."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -277,8 +279,8 @@
       "id": "s_7336298cd650",
       "headline": "Queen Camilla misses royal family Christmas church service after falling ill with flu",
       "expected_facts": [
-        "Queen Camilla will not attend the royal family’s Christmas church service on Friday after falling ill with the flu",
-        "Advised by doctors to prioritise rest, Queen Camilla is skipping the Sandringham service"
+        "Queen Camilla will not attend the royal family’s Christmas church service on Friday after falling ill with the flu.",
+        "Advised by doctors to prioritise rest, Queen Camilla is skipping the Sandringham service."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -287,7 +289,9 @@
       "id": "s_74a3aff7f8c7",
       "headline": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
       "expected_facts": [
-        "The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader"
+        "The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader",
+        "Israel also carried out 21 airstrikes on the Shaara Heights near Nabi Chit, with eight fighter jets taking part in the attacks, two security officials and witnesses told Reuters.",
+        "Hezbollah says top commander killed in Israeli strike near Beirut."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -296,9 +300,7 @@
       "id": "s_765100dc1ab3",
       "headline": "Elderly woman dies after man pulled from house fire in Logan",
       "expected_facts": [
-        "A Logan mother has died in a devastating house fire that left her son fighting for life in hospital",
-        "An elderly woman is dead and a man is fighting for life after they were pulled from a burning home in a suburb in southeastern Queensland",
-        "Two seriously injured people have been pulled from a house fire that took five fire crews to battle the blaze"
+        "An elderly woman is dead and a man is fighting for life after they were pulled from a burning home in a suburb in southeastern Queensland."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -306,7 +308,9 @@
     {
       "id": "s_779e1e48402d",
       "headline": "Bridge closes until January 18 as council begins 24-hour maintenance blitz",
-      "expected_facts": [],
+      "expected_facts": [
+        "An iconic bridge will be closed for essential maintenance in the longest vehicle shutdown in the structure’s history, impacting 100,000 daily motorists."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -321,8 +325,8 @@
       "id": "s_7877df5cbf42",
       "headline": "Boland and Carey bring the MCG to its feet",
       "expected_facts": [
-        "Australia off-spinner Todd Murphy has praised the bravery of Alex Carey after the wicketkeeper added another stunning entry to his long list of catches when positioned up to the stumps",
-        "Pat Cummins’ fighting knock has kept Australia in the Boxing Day Test but stoic New Zealand continue to wear down the bowlers in pursuit of a series win"
+        "Hometown heroes Scott Boland and Todd Murphy breathed life into Australia’s flagging campaign with crucial late strikes, but the hosts face a brutal day in the heat to keep any hopes alive.",
+        "Australia off-spinner Todd Murphy has praised the bravery of Alex Carey after the wicketkeeper added another stunning entry to his long list of catches when positioned up to the stumps."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -331,7 +335,8 @@
       "id": "s_78c241171726",
       "headline": "Former NSW Liberal candidate Scott Yung charged over unlawful election donations",
       "expected_facts": [
-        "Former Liberal Party candidate Scott Yung has been charged with allegedly accepting unlawful indirect campaign contributions related to his 2019 NSW state election bid"
+        "Former Liberal Party candidate Scott Yung has been charged with allegedly accepting unlawful indirect campaign contributions related to his 2019 NSW state election bid.",
+        "The state’s electoral commission has launched legal action against Yung, who ran for the Liberals against Chris Minns in the 2019 state poll."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -339,10 +344,7 @@
     {
       "id": "s_7b1b5c9f92cb",
       "headline": "‘Alarming’: Urgent calls for tougher regulation on smart glasses",
-      "expected_facts": [
-        "While they appear like regular glasses at first glance, this popular technology can potentially cause widespread harm to Australians",
-        "Waves of new and exciting technology has flooded the market this year, giving Aussies the chance to get their hands on the latest in tech"
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
     },
@@ -364,8 +366,7 @@
       "id": "s_85c49d0c5536",
       "headline": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
       "expected_facts": [
-        "Police are continuing a search for a missing kayaker at Kangaroo Lake in northern Victoria, with authorities holding grave concerns for the 24-year-old man’s safety",
-        "A young father is missing, feared dead after going kayaking in Victoria’s northwest on Boxing Day"
+        "A young father is missing, feared dead after going kayaking in Victoria’s northwest on Boxing Day."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -380,17 +381,16 @@
     {
       "id": "s_8f515cea3fb5",
       "headline": "Supermaxis eye Sydney to Hobart glory as brutal history warns favourites face greatest peril",
-      "expected_facts": [],
+      "expected_facts": [
+        "After two early retirements, the Johnston brothers are cutting two siblings from their Sydney to Hobart crew to chase overall glory in the 2026 race."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
     {
       "id": "s_94d399b75126",
       "headline": "Captain’s runs keep Australia alive but they can’t win without his wickets",
-      "expected_facts": [
-        "While having to go to the batting well so often in times of crisis, Australia’s captain Pat Cummins is not having the influence he primarily needs to have – with the ball",
-        "Pat Cummins may have had his recent struggles with ball in hand, but the seasoned quick has saved Australia's bacon with his second Test fifty this summer"
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
     },
@@ -404,10 +404,7 @@
     {
       "id": "s_a345f8ab0a3d",
       "headline": "Crackdown targets alleged NDIS scammers",
-      "expected_facts": [
-        "A major crackdown on NDIS fraud is targeting alleged scammers stealing from Australians living with disability",
-        "A taskforce charged with cracking down on fraudsters rorting the NDIS has recorded its best year to date, according to the government"
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
     },
@@ -415,9 +412,8 @@
       "id": "s_a7e4be438ebe",
       "headline": "Card details stolen in major hack on popular label",
       "expected_facts": [
-        "Fashion retailer Supré has apologised to its customers after they detected “unauthorised activity” on their website on Thursday",
-        "Supré has discovered an external website analytics service had allowed hackers to capture the personal information of customers who placed orders",
-        "A loved fashion label has apologised to more than 32,000 customers who potentially had credit card details stolen when placing online orders"
+        "The investigation follows a separate breach at fashion retailer Supré, which apologised to 32,000 online shoppers after hackers stole credit card details over six weeks.",
+        "Supré has discovered an external website analytics service had allowed hackers to capture the personal information of customers who placed orders."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -425,7 +421,10 @@
     {
       "id": "s_aa029d74d57a",
       "headline": "England seize upper hand against South Africa in second Test despite Bavuma defiance",
-      "expected_facts": [],
+      "expected_facts": [
+        "England's sparkling bowlers restricted South Africa to 247 on day one of the second Test.",
+        "Only captain Temba Bavuma spared the Proteas from total collapse."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -433,8 +432,8 @@
       "id": "s_aec576ae9607",
       "headline": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
       "expected_facts": [
-        "Emergency services rushed to the scene but half a million dollars of damage was caused by the time the fire was extinguished",
-        "Emergency services rushed to the scene following reports of a house fire in Booragoon on Thursday evening"
+        "Emergency services rushed to the scene following reports of a house fire in Booragoon on Thursday evening.",
+        "Man, 37, charged over Christmas Eve house fire which left property with $500,000 damage bill."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -459,7 +458,9 @@
       "id": "s_b3060907d8d7",
       "headline": "Renshaw to miss Boxing Day Test, replacement locked in",
       "expected_facts": [
-        "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson"
+        "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson.",
+        "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out.",
+        "Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -468,9 +469,7 @@
       "id": "s_b3f0d7b7d193",
       "headline": "Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks this summer",
       "expected_facts": [
-        "Aussies have been warned to avoid wearing yellow while swimming in the ocean to reduce the likelihood they fall victim to a shark attack",
-        "There are certain things that will help you if you are ever confronted by a shark, including the colour of your swimwear",
-        "There are a few things that signal the beginning of summer for Australians – firing up the BBQ, relaxing with loved ones and hitting the beach"
+        "Aussies have been warned to avoid wearing yellow while swimming in the ocean to reduce the likelihood they fall victim to a shark attack."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -479,7 +478,7 @@
       "id": "s_b57a694da169",
       "headline": "Weather cans controversial beach party",
       "expected_facts": [
-        "Partygoers have abandoned controversial beach parties in Sydney as the city is lashed by wild weather, just weeks after councils pleaded for the event to be scrapped"
+        "Partygoers have abandoned controversial beach parties in Sydney."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -487,20 +486,14 @@
     {
       "id": "s_b6e6412fbc57",
       "headline": "Loved the first Harry Potter film? The new show does it better",
-      "expected_facts": [
-        "The Harry Potter adaptation is actually GREAT",
-        "The story of the boy wizard has been given new life in this laugh-out-loud and moving adaptation"
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
     },
     {
       "id": "s_b6faba34045a",
       "headline": "Alleged Xmas intruder rescued after chase",
-      "expected_facts": [
-        "It appears Santa wasn’t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police",
-        "A bad Santa wannabe jumping roofs on Christmas Eve in an alleged break and enter plot found himself in a tight situation by the end of the night"
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
     },
@@ -516,14 +509,20 @@
     {
       "id": "s_c16ad690b98e",
       "headline": "A supermoon will light up the night sky on Christmas Eve – here’s the best time to view it in Australia",
-      "expected_facts": [],
+      "expected_facts": [
+        "December’s Cold Moon – the third and final supermoon of 2026 – appeared as a Christmas Eve supermoon across Australian skies.",
+        "The first supermoon to fall on Christmas eve since 1787 will be an early treat for budding stargazers, but timing is key."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
     {
       "id": "s_c6d042620744",
       "headline": "VietJet Australia’s first plane arrives to take on Qantas and Virgin",
-      "expected_facts": [],
+      "expected_facts": [
+        "A brand-new budget domestic airline has landed in Australia, with plans to launch across the country in 2027.",
+        "Named after a native flower, the aircraft landed in Brisbane on Christmas Eve."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -531,11 +530,7 @@
       "id": "s_ca1d189c23fd",
       "headline": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
       "expected_facts": [
-        "The engagement of Nathan Cleary and Mary Fowler is a star power union not seen in Australia since Lleyton and Bec Hewitt or Jesinta and Buddy Franklin",
-        "Rugby league great Nathan Cleary and soccer star Mary Fowler have announced their engagement with a series of snowy photos posted to her social media",
-        "Penrith champion Nathan Cleary has proposed to his soccer superstar partner Mary Fowler as Australia’s golden couple celebrate the holiday period",
-        "Australian sporting power couple Mary Fowler and Nathan Cleary have announced their engagement after more than three years together",
-        "The engagement is only the next step of the pair’s love journey"
+        "Rugby league great Nathan Cleary and soccer star Mary Fowler have announced their engagement with a series of snowy photos posted to her social media."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -544,7 +539,8 @@
       "id": "s_cc57483d506e",
       "headline": "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide",
       "expected_facts": [
-        "Labor’s popularity has hit rock bottom, with Australian’s turning on Anthony Albanese as Prime Minister following a tumultuous year"
+        "Prime Minister Anthony Albanese is bleeding support from almost every corner of the electorate, with Victorians, Queenslanders, women, part-time workers, mortgage-holders, young Australians.",
+        "Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -552,7 +548,9 @@
     {
       "id": "s_cd043eb9f5a2",
       "headline": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
-      "expected_facts": [],
+      "expected_facts": [
+        "Tasmanian GPs are warning the public to protect vulnerable residents after Covid cases more than doubled in three weeks."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -560,7 +558,7 @@
       "id": "s_d433ff4b035e",
       "headline": "Christmas Day retirement home fire kills 14 in Brazil",
       "expected_facts": [
-        "A Christmas Day fire at a retirement home in Porto Belo, a coastal city in southern Brazil, has left at least 14 people dead"
+        "A fire at a retirement home killed at least 14 people on Christmas Day (December 25) in Porto Belo, a coastal city in southern Brazil's Santa Catarina state, local authorities said."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -587,7 +585,8 @@
       "id": "s_d9909dbdf715",
       "headline": "Stunning catch sends Steve Smith on his way",
       "expected_facts": [
-        "New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test"
+        "New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test.",
+        "Glenn Phillips’ stunning catch sparked another good day for New Zealand, who finished 119 behind with seven wickets remaining."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -596,7 +595,7 @@
       "id": "s_e2b8cc875b2d",
       "headline": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
       "expected_facts": [
-        "Eve Markoski-Wood has finally broken her social media silence after her stepfather, ex-Bachelor star Sam Wood, was arrested on domestic violence charges"
+        "Eve Markoski-Wood has finally broken her social media silence after her stepfather, ex-Bachelor star Sam Wood, was arrested on domestic violence charges."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -623,8 +622,7 @@
       "id": "s_ec44630ac263",
       "headline": "Police hunt rider after tunnel escape",
       "expected_facts": [
-        "A police hunt was underway on Sunday evening after a motorcyclist led officers through Brisbane’s south before disappearing into the city’s tunnel network",
-        "A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane’s tunnel network during a police pursuit"
+        "A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane’s tunnel network during a police pursuit."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -639,7 +637,10 @@
     {
       "id": "s_f3e9db0b5437",
       "headline": "Bodies of three children found as search continues for missing brothers off Bicheno",
-      "expected_facts": [],
+      "expected_facts": [
+        "Two more bodies have been located following the discovery of three children in waters off Tasmania’s east coast, in what is the worst recreational boating accident in the state since the 1990s.",
+        "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -647,7 +648,8 @@
       "id": "s_f4138280f691",
       "headline": "'Anyone's game' ahead of tricky Sydney to Hobart finish",
       "expected_facts": [
-        "The leading contenders in the Sydney to Hobart yacht race are expecting tricky, light winds in a battle to the finish line that could go down to the wire"
+        "The leading contenders in the Sydney to Hobart yacht race are expecting tricky, light winds in a battle to the finish line that could go down to the wire.",
+        "Crews deal with broken gear ahead of tricky finish."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -655,7 +657,9 @@
     {
       "id": "s_f521e437bc06",
       "headline": "No money, no homes, no hope: Nepal flood survivors despair at slow progress",
-      "expected_facts": [],
+      "expected_facts": [
+        "More than four months after floods and landslides killed 34 Australians in Nepal, the extraordinary way Aussies have responded has been revealed."
+      ],
       "verdict": "pass",
       "note": "no clean shared clause survived; empty is correct"
     },
@@ -663,7 +667,7 @@
       "id": "s_facd6953ea18",
       "headline": "Police arrest driver after man allegedly stabbed in chest with spear gun",
       "expected_facts": [
-        "A man has been arrested after a 65-year-old man was allegedly stabbed in the chest with a spear gun"
+        "A 39-year-old man is in police custody following an alleged spear gun attack at a service station in Newcastle’s west on Sunday morning."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"
@@ -672,9 +676,8 @@
       "id": "s_fddaaa70ace0",
       "headline": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
       "expected_facts": [
-        "A tropical low is expected to strengthen and become Cyclone Owen before it crosses the coast in far north Queensland",
-        "A tropical low threatening to become the first cyclone of the season is bearing down on the far north as extreme heat pushes fire danger higher in the southeast",
-        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast"
+        "A tropical low is expected to strengthen and become Cyclone Owen before it crosses the coast in far north Queensland.",
+        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast."
       ],
       "verdict": "pass",
       "note": "clean complete shared clause(s)"

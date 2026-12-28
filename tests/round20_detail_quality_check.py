@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Round 20 gate: distinct real details, verdicts, strict facts, single-outlet detail field and UI."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "docs" / "data"
+FIXTURES = ROOT / "tests" / "round20_fixtures.json"
+VERDICTS = ROOT / "tests" / "round20_card_verdicts.json"
+
+
+def load_collector():
+    spec = importlib.util.spec_from_file_location("collector_collect_r20", ROOT / "collector" / "collect.py")
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_data():
+    index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
+    stories = []
+    for shard in index.get("shards", []):
+        payload = json.loads((DATA / shard["file"]).read_text(encoding="utf-8"))
+        stories.extend(payload.get("stories") or [])
+    return index, {str(story.get("id")): story for story in stories}, stories
+
+
+def main() -> int:
+    c = load_collector()
+    fixtures = json.loads(FIXTURES.read_text(encoding="utf-8"))
+    verdicts = json.loads(VERDICTS.read_text(encoding="utf-8"))
+    index, stories, story_list = load_data()
+    quality = index.get("quality") or {}
+    failures: list[str] = []
+    checks = 0
+
+    def check(label: str, ok: bool, detail: str = "") -> None:
+        nonlocal checks
+        checks += 1
+        if not ok:
+            failures.append(f"{label}: {detail}" if detail else label)
+
+    clean = [
+        story for story in story_list
+        if int(story.get("outletCount") or 0) > 1
+        and not story.get("sameOwnerCopy")
+        and not story.get("syndicated")
+        and not story.get("nonNews")
+    ]
+    clean_ids = {str(story.get("id")) for story in clean}
+    check("clean denominator is 81", len(clean) == 81, str(len(clean)))
+    check("raw multi-outlet count is 85", int(quality.get("rawMultiOutletCards") or 0) == 85, str(quality.get("rawMultiOutletCards")))
+    check("clean multi-outlet count is 81", int(quality.get("cleanMultiOutletCards") or 0) == 81, str(quality.get("cleanMultiOutletCards")))
+
+    # Distinct real detail count from the live data.
+    current: dict[str, list[str]] = {}
+    for story in clean:
+        sid = str(story.get("id"))
+        details = c._round20_card_real_details(story)
+        check("real details are distinct " + sid, len(details) == len({d.lower() for d in details}), str(details))
+        current[sid] = details
+    x_count = sum(1 for details in current.values() if len(details) >= 2)
+    check("real-detail count X reaches 40", x_count >= 40, str(x_count))
+    check("index storiesWithTwoRealDetails equals counted X", int(quality.get("storiesWithTwoRealDetails") or 0) == x_count, f"index={quality.get('storiesWithTwoRealDetails')} counted={x_count}")
+    check("About line uses real-detail count on clean denominator", int(quality.get("storiesWithTwoRealDetails") or 0) == x_count and int(quality.get("cleanMultiOutletCards") or 0) == 81)
+
+    # Verdict file covers all 81 clean cards with matching counts.
+    check("verdict file covers all 81 clean cards", len(verdicts.get("cards") or []) == 81 and {str(card.get("id")) for card in verdicts.get("cards") or []} == clean_ids, f"{len(verdicts.get('cards') or [])}")
+    check("verdict file two-plus count equals X", int(verdicts.get("cards_with_two_or_more") or 0) == x_count, str(verdicts.get("cards_with_two_or_more")))
+    for card in verdicts.get("cards") or []:
+        sid = str(card.get("id"))
+        details = current.get(sid, [])
+        check("verdict count matches data " + sid, int(card.get("detail_count") or 0) == len(details), f"file={card.get('detail_count')} data={len(details)}")
+        expected_verdict = "two_or_more_real_details" if len(details) >= 2 else ("one_real_detail" if len(details) == 1 else "zero_real_details")
+        check("verdict label matches count " + sid, card.get("verdict") == expected_verdict, str(card.get("verdict")))
+
+    # Item 2: duplicate number + head noun pairs are one detail; fault cards have no duplicate pair.
+    for item in fixtures["duplicate_number_fixtures"]:
+        check("duplicate fixture detected " + item["card_id"], c._round20_same_detail(item["first"], item["second"]), f"{item['first']} / {item['second']}")
+    check("s_489 duplicate 35-run win/victory removed", len(current.get("s_489360d878ad", [])) <= 1 and not any("35-run victory" in f.lower() for f in (stories.get("s_489360d878ad", {}).get("sharedFacts") or [])), str(stories.get("s_489360d878ad", {}).get("sharedFacts")))
+    check("s_5320 duplicate 18yo death removed", len(current.get("s_5320d972f4a0", [])) <= 1, str(current.get("s_5320d972f4a0")))
+    check("s_aec duplicate half-million/$500k pair collapses", c._round20_same_detail("half a million dollars of damage was caused", "property with $500,000 damage bill") and len(current.get("s_aec576ae9607", [])) <= 2, str(current.get("s_aec576ae9607")))
+
+    # Item 3: restatement fixtures rejected and absent from live cards.
+    for item in fixtures["restatement_fixtures"]:
+        fact, headline = item["fact"], item["headline"]
+        check("restatement fixture rejected " + item["card_id"], not c._round20_fact_ok(fact, headline), f"{fact} / {headline}")
+        card = stories.get(item["card_id"]) or {}
+        check("restatement fixture absent live " + item["card_id"], all(fact.lower().rstrip(".") not in str(f).lower() for f in (card.get("sharedFacts") or [])), str(card.get("sharedFacts")))
+
+    # Item 4: opinion/vague fixtures rejected and the old opinion cards hold no facts.
+    for item in fixtures["opinion_fixtures"]:
+        fact, headline = item["fact"], item["headline"]
+        check("opinion fixture rejected " + item["card_id"], not c._round20_fact_ok(fact, headline), f"{fact} / {headline}")
+        card = stories.get(item["card_id"]) or {}
+        check("opinion fixture absent live " + item["card_id"], all(fact.lower().rstrip(".") not in str(f).lower() for f in (card.get("sharedFacts") or [])), str(card.get("sharedFacts")))
+
+    # Item 5: two-event-in-facts fixtures rejected and fault cards clean.
+    for item in fixtures["two_event_fixtures"]:
+        fact, headline = item["fact"], item["headline"]
+        check("two-event fixture rejected " + item["card_id"], not c._round20_fact_ok(fact, headline), f"{fact} / {headline}")
+    check("s_fddaaa keeps only cyclone facts", all("bushfire" not in f.lower() and "victoria" not in f.lower() for f in (stories.get("s_fddaaa70ace0", {}).get("sharedFacts") or [])), str(stories.get("s_fddaaa70ace0", {}).get("sharedFacts")))
+    check("s_784d keeps no two-event fact", all("villa" not in f.lower() and "leeds" not in f.lower() for f in (stories.get("s_784d616d4cd2", {}).get("sharedFacts") or [])), str(stories.get("s_784d616d4cd2", {}).get("sharedFacts")))
+    check("s_7868 keeps no Stars result fact under Hardie preview", len(stories.get("s_7868f877844e", {}).get("sharedFacts") or []) == 0, str(stories.get("s_7868f877844e", {}).get("sharedFacts")))
+
+    # Item 6: detail field exists for the listed cards and no zero-fact card is left empty except opinion/two-event cases.
+    for sid in fixtures["detail_required_cards"]:
+        card = stories.get(sid) or {}
+        detail = card.get("detail") or {}
+        detail_text = str(detail.get("text") or "").strip() if isinstance(detail, dict) else ""
+        check("required card has fact or detail " + sid, bool(card.get("sharedFacts") or []) or bool(detail_text), f"facts={card.get('sharedFacts')} detail={detail}")
+        if detail_text:
+            check("detail has outlet name " + sid, bool(detail.get("outletName")), str(detail))
+    allowed_empty = set(fixtures.get("opinion_empty_allowed") or [])
+    for story in clean:
+        sid = str(story.get("id"))
+        detail = story.get("detail")
+        detail_text = str(detail.get("text") or "").strip() if isinstance(detail, dict) else ""
+        if not (story.get("sharedFacts") or []) and not detail_text:
+            check("zero-fact card is either filled or a known opinion/two-event case " + sid, sid in allowed_empty, sid)
+    check("detail field is shown with outlet wording in app.js", "Detail from " in (ROOT / "docs" / "app.js").read_text(encoding="utf-8"))
+
+    # Item 7: nonNews cards no outlet count and no split bar; render code must branch on nonNews.
+    for sid in ["s_82ab67abd777", "s_f3ab753b51be", "s_4e89aad14a1e", "s_1dbb17058bec"]:
+        card = stories.get(sid) or {}
+        check("non-news card flagged " + sid, bool(card.get("nonNews")), str(card.get("nonNews")))
+    app_text = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+    check("nonNews card shows Puzzle, not a news story", "Puzzle, not a news story" in app_text and "isNonNews" in app_text)
+    check("nonNews card hides split bar", "isNonNews ? \"\" : splitMarkup" in app_text)
+
+    # Item 8: front page News as of + 3-hour stale line, About real-details line and cache busts.
+    index_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    about_text = (ROOT / "docs" / "about.html").read_text(encoding="utf-8")
+    runs_text = (ROOT / "docs" / "runs.js").read_text(encoding="utf-8")
+    check("front page has News as of element", 'id="newsAsOf"' in index_html)
+    check("front page renders News as of time", "News as of ${updated}" in app_text)
+    check("front page shows stale line over 3 hours", "minutes >= 180" in app_text and "over 3 hours old" in app_text)
+    check("About uses Round 20 cache bust", "runs.js?v=round20" in about_text)
+    check("About renders real-details row", "Stories with 2 or more real details" in runs_text and "storiesWithTwoRealDetails" in runs_text)
+    check("About renders real-details summary", 'id="realDetailsSummary"' in runs_text)
+
+    # Prior gates preserved: 7 split cases and recall fixture files exist.
+    wrong_merges = json.loads((ROOT / "tests" / "round12_wrong_merges.json").read_text(encoding="utf-8"))
+    check("7 wrong-merge split cases kept", len(wrong_merges.get("cases") or []) == 7, str(len(wrong_merges.get("cases") or [])))
+    recall_pairs = json.loads((ROOT / "tests" / "round12_recall_pairs.json").read_text(encoding="utf-8"))
+    check("76 recall pairs kept", len(recall_pairs.get("events") or []) >= 1 and len(json.loads((ROOT / "tests" / "round11_recall_pairs.json").read_text(encoding="utf-8"))) == 76, str(len(json.loads((ROOT / "tests" / "round11_recall_pairs.json").read_text(encoding="utf-8")))))
+
+    if failures:
+        print(f"Round 20 detail quality gate FAILED ({len(failures)} of {checks} checks):")
+        for item in failures[:50]:
+            print(" -", item)
+        return 1
+    print(f"Round 20 detail quality gate PASS: {checks} checks; 85 raw / 81 clean cards; {x_count} of 81 with 2+ distinct real details; verdicts cover 81 cards; {len(fixtures['duplicate_number_fixtures'])} duplicate, {len(fixtures['restatement_fixtures'])} restatement, {len(fixtures['opinion_fixtures'])} opinion, {len(fixtures['two_event_fixtures'])} two-event fixtures")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

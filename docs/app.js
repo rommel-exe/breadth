@@ -252,6 +252,15 @@ function renderStats(data) {
   `;
   const updated = data.updated ? formatTime(data.updated) : "not yet";
   const age = renderFreshness(data.updated);
+  const newsAsOf = $("newsAsOf");
+  if (newsAsOf) {
+    const minutes = Math.max(0, Math.floor((age.ms || 0) / 60000));
+    const over3h = minutes >= 180;
+    newsAsOf.textContent = data.updated
+      ? `News as of ${updated}${over3h ? ` · This page is stale: the news is over 3 hours old (${age.text}).` : ""}`
+      : "News as of time unknown";
+    newsAsOf.classList.toggle("stale", over3h);
+  }
   $("headerMeta").textContent = data.updated
     ? `Last updated ${updated} · data is ${age.text}`
     : `Last updated ${updated}`;
@@ -587,7 +596,10 @@ function renderMultiStoryCard(story) {
     if (group) allGroups.add(group);
   }
   const ownerGroupTotal = Number(story.ownerGroupTotal) || allGroups.size || ownerGroupCount;
-  const countLine = `${outletCount} outlets, ${ownerGroupCount} of ${ownerGroupTotal} owner groups`;
+  const isNonNews = Boolean(story.nonNews);
+  const countLine = isNonNews
+    ? "Puzzle, not a news story"
+    : `${outletCount} outlets, ${ownerGroupCount} of ${ownerGroupTotal} owner groups`;
   const section = (story.section || (outlets[0] && outlets[0].section) || "").trim() || "Section not stated";
   const absoluteTime = formatTime(story.published);
   const relativeTime = formatRelativeLabel(story.published);
@@ -623,11 +635,17 @@ function renderMultiStoryCard(story) {
       : "";
     return `${escapeHtml(fact)}${count}`;
   });
+  const detail = story.detail && typeof story.detail === "object" && String(story.detail.text || "").trim()
+    ? story.detail
+    : null;
+  const detailMarkup = detail
+    ? `<p class="shared-facts detail-fact"><strong>Detail from ${escapeHtml(detail.outletName || outletInfo(detail.outlet).name || "one outlet")}:</strong> ${escapeHtml(String(detail.text || "").trim())}</p>`
+    : "";
   const factsMarkup = facts.length === 0
-    ? `<p class="shared-facts few">Outlets share few details on this story.</p>`
+    ? (detail ? detailMarkup : `<p class="shared-facts few">Outlets share few details on this story.</p>`)
     : facts.length === 1
-      ? `<p class="shared-facts"><strong>One detail in common:</strong> ${factItems[0]}</p>`
-      : `<p class="shared-facts"><strong>Shared facts:</strong> ${factItems.join(", ")}</p>`;
+      ? `<p class="shared-facts"><strong>One detail in common:</strong> ${factItems[0]}</p>${detailMarkup}`
+      : `<p class="shared-facts"><strong>Shared facts:</strong> ${factItems.join(", ")}</p>${detailMarkup}`;
   const outletItems = outlets.map((entry) => {
     const info = outletInfo(entry.outlet);
     const name = entry.outletName || info.name || entry.outlet || "Outlet";
@@ -683,9 +701,9 @@ function renderMultiStoryCard(story) {
           <span class="section">${escapeHtml(section)}</span>
           <span class="time"><time datetime="${escapeHtml(story.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
         </div>
-        <p class="story-first">${escapeHtml(firstLine)}</p>
+        ${isNonNews ? "" : `<p class="story-first">${escapeHtml(firstLine)}</p>`}
         <h2 dir="auto">${headlineMarkup}</h2>
-        ${splitMarkup}
+        ${isNonNews ? "" : splitMarkup}
         ${factsMarkup}
         <ul class="story-outlets">
           ${outletItems}

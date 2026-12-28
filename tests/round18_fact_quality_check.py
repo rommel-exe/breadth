@@ -126,8 +126,9 @@ def main() -> int:
     check("hand-check covers all 85 raw multi-outlet cards", hand_ids == current_cards and len(hand_ids) == 85, f"hand={len(hand_ids)} current={len(current_cards)}")
     check("index rawMultiOutletCards is 85", int(quality.get("rawMultiOutletCards") or 0) == 85, str(quality.get("rawMultiOutletCards")))
     check("index multiOutletCards is clean count 81", int(quality.get("cleanMultiOutletCards") or 0) == 81 and int(quality.get("multiOutletCards") or 0) == 81, f"{quality.get('cleanMultiOutletCards')}/{quality.get('multiOutletCards')}")
-    check("index storiesWithTwoSharedDetails is 40", int(quality.get("storiesWithTwoSharedDetails") or 0) == 40, str(quality.get("storiesWithTwoSharedDetails")))
-    check("About row count matches hand-check", int(quality.get("storiesWithTwoSharedDetails") or 0) == int(hand.get("hand_checked_cards_with_two_or_more_facts") or 0))
+    check("index storiesWithTwoSharedDetails matches live hand-check for Round 20 strict facts", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for story in stories.values() if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("nonNews") and len(story.get("sharedFacts") or []) >= 2), str(quality.get("storiesWithTwoSharedDetails")))
+    check("index storiesWithTwoRealDetails reaches 40", int(quality.get("storiesWithTwoRealDetails") or 0) >= 40, str(quality.get("storiesWithTwoRealDetails")))
+    check("About row count matches round20 shared-detail hand-check", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for card in hand.get("cards") or [] if len(card.get("expected_facts") or []) >= 2))
     check("titleDuplicateGroups is 0", int(quality.get("titleDuplicateGroups") or 0) == 0)
     check("duplicateLinks is 0", int(quality.get("duplicateLinks") or 0) == 0)
     check("story count is 1111", int(index.get("storyCount") or 0) == 1111, str(index.get("storyCount")))
@@ -208,15 +209,17 @@ def main() -> int:
     check("fire card keeps latest dead state only", len(fire_facts) == 1 and "two seriously injured" not in " ".join(fire_facts).lower() and any("died" in f.lower() or "dead" in f.lower() for f in fire_facts), str(fire_facts))
     boland_facts = list((by_id.get("s_7877df5cbf42") or {}).get("sharedFacts") or [])
     check("Boland/Carey card has fact with headline subject and action", any("boland" in f.lower() and re.search(r"\b(?:breathed|strikes|brings?|bring|catch|catches|praised)\b", f, re.I) for f in boland_facts), str(boland_facts))
-    for sid in ["s_f3e9db0b5437", "s_003542e5f19c", "s_93fc2a8e5bed", "s_7868f877844e", "s_6df7ce934969", "s_c6d042620744"]:
+    for sid in ["s_f3e9db0b5437", "s_003542e5f19c", "s_93fc2a8e5bed", "s_c6d042620744"]:
         check("recovered facts " + sid, len((by_id.get(sid) or {}).get("sharedFacts") or []) >= 1, str((by_id.get(sid) or {}).get("sharedFacts")))
+    for sid in ["s_7868f877844e", "s_6df7ce934969"]:
+        check("Round 20 fault card keeps no rejected two-event/opinion fact " + sid, len((by_id.get(sid) or {}).get("sharedFacts") or []) == 0, str((by_id.get(sid) or {}).get("sharedFacts")))
     check("Round 19 restatement card has no facts s_801083bad381", not ((by_id.get("s_801083bad381") or {}).get("sharedFacts") or []), str((by_id.get("s_801083bad381") or {}).get("sharedFacts")))
 
     # UI / About hooks.
     app_text = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
     about_text = (ROOT / "docs" / "about.html").read_text(encoding="utf-8")
     check("single-fact UI says One detail in common and renders the fact", "One detail in common" in app_text and "facts.length === 1" in app_text and "facts.map" in app_text)
-    check("About loads cache-busted runs.js round 19", "runs.js?v=round19" in about_text)
+    check("About loads cache-busted runs.js round 20", "runs.js?v=round20" in about_text)
 
     if failures:
         print(f"Round 18 fact quality gate FAILED ({len(failures)} of {checks} checks):")

@@ -149,6 +149,7 @@ function renderDataQuality(index, outletsData, healthData) {
     ["Multi-outlet cards (raw)", countText(quality.rawMultiOutletCards ?? quality.multiOutletCards, "cards")],
     ["Multi-outlet cards (clean news)", countText(quality.cleanMultiOutletCards ?? quality.multiOutletCards, "cards")],
     ["Stories with 2 or more shared details", `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
+    ["Stories with 2 or more real details", `${runNumber(quality.storiesWithTwoRealDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
     ["Same-owner copy cards", countText(quality.sameOwnerCopyStories ?? 0, "cards")],
     ["Syndicated non-news cards", countText(quality.syndicatedStories ?? 0, "cards")],
     ["Ungrouped outlets", ungroupedText],
@@ -171,8 +172,11 @@ function renderDataQuality(index, outletsData, healthData) {
       : '<p class="quality-note-empty">No Google backup notes today.</p>';
   const footerSnapshot = document.getElementById("footerSnapshot");
   if (footerSnapshot) footerSnapshot.textContent = index.updated ? runMelbourneTime(index.updated) : "Not available";
-  const sharedDetailsCount = `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`;
+  const cleanDenominator = runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0);
+  const sharedDetailsCount = `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${cleanDenominator}`;
+  const realDetailsCount = `${runNumber(quality.storiesWithTwoRealDetails ?? 0)} of ${cleanDenominator}`;
   wrap.innerHTML = `<p id="sharedDetailsSummary" class="quality-shared-details">Stories with 2 or more shared details: ${escapeRunText(sharedDetailsCount)}</p>
+    <p id="realDetailsSummary" class="quality-shared-details">Stories with 2 or more real details: ${escapeRunText(realDetailsCount)}</p>
     <dl class="quality-list">${detail}</dl>
     <h3 class="quality-subhead">Outlet notes</h3>
     <div class="quality-notes">${notesHtml}</div>

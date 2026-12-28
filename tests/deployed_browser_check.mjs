@@ -173,6 +173,35 @@ try {
     const node = document.getElementById("staleBanner");
     return { exists: !!node, hidden: node ? node.hidden : true, text: node ? node.textContent || "" : "" };
   });
+  const newsAsOf = await page.evaluate(() => {
+    const node = document.getElementById("newsAsOf");
+    return { exists: !!node, text: node ? node.textContent || "" : "" };
+  });
+  check("front page shows News as of time under the title", newsAsOf.exists && /^News as of /.test(newsAsOf.text), String(newsAsOf.text || "").slice(0, 140));
+  check("front page shows 3-hour stale line only when data is over 3 hours old", newsAsOf.exists && (/over 3 hours old/i.test(newsAsOf.text) === (ageMinutes >= 180)), `age ${ageMinutes.toFixed(1)}m, text ${String(newsAsOf.text || "").slice(0, 160)}`);
+
+  // Round 20: non-news cards have no outlet count or split bar.
+  await page.fill("#search", "Superquiz");
+  await page.waitForFunction(() => {
+    const cards = [...document.querySelectorAll("#feed > article.article")];
+    return cards.length > 0 && cards.every((card) => !card.querySelector(".loading-older"));
+  }, null, { timeout: 90000 }).catch(() => {});
+  const nonNewsCard = await page.evaluate(() => {
+    const card = [...document.querySelectorAll("#feed > article.article")].find((item) => /Superquiz/i.test(item.textContent || ""));
+    if (!card) return null;
+    return {
+      text: card.textContent || "",
+      count: card.querySelector(".story-count")?.textContent?.trim() || "",
+      hasSplit: !!card.querySelector(".split-bar"),
+    };
+  });
+  check("non-news card says Puzzle, not a news story with no outlet count and no split bar", Boolean(nonNewsCard) && /Puzzle, not a news story/.test(nonNewsCard.count) && !/\d+ outlets/.test(nonNewsCard.count) && nonNewsCard.hasSplit === false, JSON.stringify(nonNewsCard || {}).slice(0, 220));
+
+  // Round 20: single-outlet detail field wording is shown.
+  await page.fill("#search", "Browse gas project");
+  await page.waitForFunction(() => document.querySelectorAll("#feed > article.article").length > 0, null, { timeout: 90000 }).catch(() => {});
+  const detailTexts = await page.locator("#feed > article.article .detail-fact").allTextContents();
+  check("single-outlet detail renders as Detail from <Outlet name>: ...", detailTexts.some((text) => /^Detail from .+?:/.test(text.trim())), detailTexts.join(" | ").slice(0, 220));
   const ageMinutes = Math.max(0, (Date.now() - Date.parse(index.updated || "")) / 60000);
   check(
     "stale banner shows when data is 90 minutes old or older and stays hidden when fresh",
@@ -229,6 +258,7 @@ try {
       border: style ? style.borderTopColor : "",
       color: style ? style.color : "",
       header: document.getElementById("headerMeta")?.textContent || "",
+      newsAsOf: document.getElementById("newsAsOf")?.textContent || "",
     };
   });
   check(
@@ -237,7 +267,9 @@ try {
       && /This page may be out of date\. The newest data is 6 hours \d+ minutes? old/.test(staleProof.text)
       && staleProof.background === "rgb(58, 47, 18)"
       && staleProof.border === "rgb(240, 180, 41)"
-      && /data is 6 hours \d+ minutes? old/.test(staleProof.header),
+      && /data is 6 hours \d+ minutes? old/.test(staleProof.header)
+      && /News as of /.test(staleProof.newsAsOf)
+      && /over 3 hours old/i.test(staleProof.newsAsOf),
     JSON.stringify(staleProof).slice(0, 320)
   );
   await staleContext.close();
@@ -287,14 +319,29 @@ try {
     "About shows stories with 2 or more shared details and matches clean index",
     Boolean(sharedDetailMatch)
       && Number(sharedDetailMatch[1]) === Number(q.storiesWithTwoSharedDetails)
-      && Number(sharedDetailMatch[2]) === cleanDen
-      && Number(q.storiesWithTwoSharedDetails) >= 40,
+      && Number(sharedDetailMatch[2]) === cleanDen,
     `row="${sharedDetailText}", index=${q.storiesWithTwoSharedDetails} of ${cleanDen}`
   );
   check(
     "About renders the exact shared-details summary sentence from data",
     String(sharedSummary || "").replace(/\s+/g, " ").trim() === `Stories with 2 or more shared details: ${Number(q.storiesWithTwoSharedDetails)} of ${cleanDen}`,
     `summary="${String(sharedSummary || "").replace(/\s+/g, " ").trim()}"`
+  );
+  const realDetailText = quality["Stories with 2 or more real details"] || "";
+  const realDetailMatch = realDetailText.match(/(\d+)\s+of\s+(\d+)/);
+  const realSummary = await page.locator("#realDetailsSummary").textContent().catch(() => "");
+  check(
+    "About shows stories with 2 or more real details and reaches 40",
+    Boolean(realDetailMatch)
+      && Number(realDetailMatch[1]) === Number(q.storiesWithTwoRealDetails)
+      && Number(realDetailMatch[2]) === cleanDen
+      && Number(q.storiesWithTwoRealDetails) >= 40,
+    `row="${realDetailText}", index=${q.storiesWithTwoRealDetails} of ${cleanDen}`
+  );
+  check(
+    "About renders the exact real-details summary sentence from data",
+    String(realSummary || "").replace(/\s+/g, " ").trim() === `Stories with 2 or more real details: ${Number(q.storiesWithTwoRealDetails)} of ${cleanDen}`,
+    `summary="${String(realSummary || "").replace(/\s+/g, " ").trim()}"`
   );
 
   // No horizontal overflow at desktop and 390x844 on home and About.

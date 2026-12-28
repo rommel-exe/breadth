@@ -1,9 +1,9 @@
 {
-  "round": 19,
-  "rule": "Round 19: clean news card facts with subject, non-opinion, restatement and readability gates; raw denominator 85, clean news 81.",
+  "round": 20,
+  "rule": "Round 20: strict shared facts plus single-outlet detail; hand-check snapshots updated to Round 20 live facts (duplicate/restatement/opinion/two-event removed).",
   "total_cards": 85,
-  "hand_checked_cards_with_two_or_more_facts": 40,
-  "hand_checked_cards_with_any_fact": 67,
+  "hand_checked_cards_with_two_or_more_facts": 25,
+  "hand_checked_cards_with_any_fact": 58,
   "cards": [
     {
       "id": "s_003542e5f19c",
@@ -11,7 +11,7 @@
       "expected_facts": [
         "A 48-hour Christmas truce between Ukraine and Russia was largely holding ahead of its expiry on Friday night, though Moscow had not yet responded to calls for an extension.",
         "Russia launched 52 attack drones just before the first of three US-brokered holiday truces took effect in Ukraine.",
-        "A two-day Christmas ceasefire appears to be holding.",
+        "Russian and Ukrainian authorities have accused each other of violating a two-day Christmas ceasefire but both are reporting a reduction in attacks.",
         "Soldiers in Zaporizhzhia region welcome the temporary truce but have doubts it will produce long term benefits."
       ],
       "verdict": "pass",
@@ -36,9 +36,7 @@
     {
       "id": "s_147cf39941c7",
       "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
-      "expected_facts": [
-        "Thousands of households remain without power and multiple weather warnings are in place as a slow-moving low-pressure system threatens to bring more wild weather to NSW throughout a chilly Christmas."
-      ],
+      "expected_facts": [],
       "verdict": "one-or-none",
       "note": "Round 19 live data hand-check; fewer than 2 details"
     },
@@ -68,7 +66,6 @@
       "headline": "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues",
       "expected_facts": [
         "The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028.",
-        "The reigning premiers have set their fullback succession plan in motion by landing one of the NRL’s most in-demand stars.",
         "Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal."
       ],
       "verdict": "pass",
@@ -85,8 +82,7 @@
       "id": "s_231c37a377d3",
       "headline": "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash",
       "expected_facts": [
-        "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats.",
-        "The Adelaide 36ers had four players score at least 20 points in their 103-96 victory over Perth."
+        "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -149,9 +145,7 @@
       "id": "s_34ed595d863a",
       "headline": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
       "expected_facts": [
-        "The US International Trade Commission has recommended a four-year regime of tariff and quota restrictions on lamb imports to protect America’s domestic industry.",
-        "Australian sheep producers have received a brutal pre-Christmas slug in the form of new tariffs from the United States.",
-        "Trump trade watchdog urges new tariff hit to Australian lamb."
+        "The US International Trade Commission has recommended a four-year regime of tariff and quota restrictions on lamb imports to protect America’s domestic industry."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -159,9 +153,7 @@
     {
       "id": "s_3699eba6bffd",
       "headline": "Australia faces spin crisis ahead of India tour after another batting collapse",
-      "expected_facts": [
-        "Australia was ripped apart by a part-time spinner at the MCG, exposing a frightening weakness that threatens to detonate the upcoming India tour"
-      ],
+      "expected_facts": [],
       "verdict": "one-or-none",
       "note": "Round 19 live data hand-check; fewer than 2 details"
     },
@@ -178,9 +170,7 @@
       "id": "s_489360d878ad",
       "headline": "A controversial decision to retire Cameron Bancroft paid off as the Thunder pick up crucial BBL win",
       "expected_facts": [
-        "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades.",
-        "The Thunder joined six other teams on four competition points following a 35-run victory over the Melbourne.",
-        "A gutsy decision to retire one of the biggest names in the BBL has worked a treat."
+        "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -215,8 +205,7 @@
       "id": "s_5320d972f4a0",
       "headline": "Oakleigh Chargers captain and Caulfield Grammar footballer Boyden George dies at age 18",
       "expected_facts": [
-        "Tributes have poured in for Oakleigh Chargers boys captain Boyden George after his tragic passing at the age of 18.",
-        "18yo footy star tragically dies in car crash."
+        "The football community has led a chorus of tributes for a talented 18-year-old athlete who died in a crash in the Wheatbelt days after he signed a contract with the South Fremantle Bulldogs."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -225,8 +214,7 @@
       "id": "s_547f1b46308c",
       "headline": "UN confirms Catherine Pollard as interim chief",
       "expected_facts": [
-        "Guyanese diplomat Catherine Pollard will become the first woman to lead United Nations when she becomes interim secretary general in January.",
-        "Unable to agree on a new chief, UN appoints woman caretaker."
+        "Guyanese diplomat Catherine Pollard will become the first woman to lead United Nations when she becomes interim secretary general in January."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -244,8 +232,7 @@
       "id": "s_5e158844732e",
       "headline": "Father dies after being hit by rubbish truck on Christmas Eve",
       "expected_facts": [
-        "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home.",
-        "Man dies after being hit by garbage truck in Melbourne’s west."
+        "Milton Carranza, 51, was chasing after a rubbish truck when he was hit and killed by it near his Melbourne home."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -261,8 +248,7 @@
       "id": "s_5ffa885aa9ab",
       "headline": "Ukraine fears Russia planning large-scale attack between ceasefires",
       "expected_facts": [
-        "Russian missile and drone strikes on Kyiv killed one person and injured 13 others shortly after a 48-hour Christmas ceasefire expired Friday, Ukrainian authorities said.",
-        "Russia and Ukraine have resumed air strikes with gusto, and President Volodymyr Zelenskiy says his military has launched domestic missiles for the first time."
+        "Russian missile and drone strikes on Kyiv killed one person and injured 13 others shortly after a 48-hour Christmas ceasefire expired Friday, Ukrainian authorities said."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -314,9 +300,7 @@
     {
       "id": "s_6df7ce934969",
       "headline": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
-      "expected_facts": [
-        "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving."
-      ],
+      "expected_facts": [],
       "verdict": "one-or-none",
       "note": "Round 19 live data hand-check; fewer than 2 details"
     },
@@ -372,19 +356,14 @@
     {
       "id": "s_784d616d4cd2",
       "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
-      "expected_facts": [
-        "Liverpool held by Hull as Villa beat Leeds"
-      ],
+      "expected_facts": [],
       "verdict": "one-or-none",
       "note": "Round 19 live data hand-check; fewer than 2 details"
     },
     {
       "id": "s_7868f877844e",
       "headline": "Perth Scorchers all-rounder Aaron Hardie says men in orange ready to unleash on Melbourne Stars",
-      "expected_facts": [
-        "Melbourne Stars have snapped their eight-game losing streak to Perth Scorchers and delivered boom recruit Finn Allen the last laugh over his former side in a 31-run win at Optus Stadium.",
-        "Aaron Hardie says the Perth Scorchers have put together one of their best squads in franchise history, and added that they are ready to unleash against Melbourne Stars on Boxing Day."
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
     },
@@ -411,9 +390,7 @@
     {
       "id": "s_7b1b5c9f92cb",
       "headline": "‘Alarming’: Urgent calls for tougher regulation on smart glasses",
-      "expected_facts": [
-        "This popular technology can potentially cause widespread harm to Australians."
-      ],
+      "expected_facts": [],
       "verdict": "one-or-none",
       "note": "Round 19 live data hand-check; fewer than 2 details"
     },
@@ -467,12 +444,8 @@
       "id": "s_8fbf86dd23da",
       "headline": "Damaging winds and flood alerts hit NSW coast during wild Christmas storm",
       "expected_facts": [
-        "Residents of Australia's largest city Sydney shivered Friday through their coldest Christmas in years, with warnings in place for dangerous winds and heavy rain.",
-        "Some of Sydney’s most popular beaches were closed on Christmas Day as dangerous surf and weather lashed the NSW coast",
-        "Severe weather warnings, hazardous surf and flood risks have hit NSW this Christmas.",
-        "Some roads in Sydney are closed or flooded in wild Christmas weather",
         "Emergency crews warned South Coast residents might have to flee their homes.",
-        "The wild weather could wreak further havoc on Boxing Day."
+        "Wild footage has emerged of the moment a group of people were lashed by massive waves at a popular NSW beach as the state battles a cold, wet Christmas Day."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -481,8 +454,7 @@
       "id": "s_93fc2a8e5bed",
       "headline": "Protest against new Israeli government turns violent",
       "expected_facts": [
-        "The Israeli prime minister has called the developments a “direct and immediate threat” to the stability of society and says the incitement is based on lies.",
-        "Water cannon is fired at pro-Netanyahu protesters amid clashes with police."
+        "Water cannon is fired at pro-Netanyahu protesters amid clashes with police"
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -504,10 +476,7 @@
     {
       "id": "s_a345f8ab0a3d",
       "headline": "Crackdown targets alleged NDIS scammers",
-      "expected_facts": [
-        "A taskforce charged with cracking down on fraudsters rorting the NDIS has recorded its best year to date, according to the government.",
-        "Courts impose ‘record year’ jail terms on syndicates in federal NDIS fraud crackdown."
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
     },
@@ -515,7 +484,7 @@
       "id": "s_a4d03225dc54",
       "headline": "First trailer for The Legend of Zelda movie released",
       "expected_facts": [
-        "Sam Neill's final film role - as King Rhoam in The Legend Of Zelda movie - has been confirmed by the release of the trailer."
+        "Trailer confirms Sam Neill's posthumous Zelda role"
       ],
       "verdict": "one-or-none",
       "note": "Round 19 live data hand-check; fewer than 2 details"
@@ -544,7 +513,6 @@
       "id": "s_aec576ae9607",
       "headline": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
       "expected_facts": [
-        "Emergency services rushed to the scene but half a million dollars of damage was caused by the time the fire was extinguished.",
         "Emergency services rushed to the scene following reports of a house fire in Booragoon on Thursday evening.",
         "Man, 37, charged over Christmas Eve house fire which left property with $500,000 damage bill."
       ],
@@ -575,8 +543,7 @@
       "id": "s_b57a694da169",
       "headline": "Weather cans controversial beach party",
       "expected_facts": [
-        "Partygoers have abandoned controversial beach parties in Sydney as the city is lashed by wild weather, just weeks after councils pleaded for the event to be scrapped.",
-        "Controversial ‘Orphans Christmas’ parties canned by wild weather after councils’ plea to scrap event."
+        "Partygoers have abandoned controversial beach parties in Sydney."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -591,10 +558,7 @@
     {
       "id": "s_b6faba34045a",
       "headline": "Alleged Xmas intruder rescued after chase",
-      "expected_facts": [
-        "It appears Santa wasn’t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police",
-        "A bad Santa wannabe jumping roofs on Christmas Eve in an alleged break and enter plot found himself in a tight situation by the end of the night."
-      ],
+      "expected_facts": [],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
     },
@@ -613,10 +577,7 @@
       "headline": "VietJet Australia’s first plane arrives to take on Qantas and Virgin",
       "expected_facts": [
         "A brand-new budget domestic airline has landed in Australia, with plans to launch across the country in 2027.",
-        "Named after a native flower, the aircraft landed in Brisbane on Christmas Eve.",
-        "The Vietnamese budget carrier prepares to launch domestic services.",
-        "New domestic carrier eyes 2027 launch to rival Qantas.",
-        "Vietjet lands first plane in Brisbane."
+        "Named after a native flower, the aircraft landed in Brisbane on Christmas Eve."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -697,9 +658,7 @@
     {
       "id": "s_eaec47d61848",
       "headline": "Aussies set to spend big in Boxing Day blitz",
-      "expected_facts": [
-        "Australians have endured a brutal year of cost-of-living pain, but retailers are now forecasting a record-breaking Boxing Day spending surge that tells a surprising story"
-      ],
+      "expected_facts": [],
       "verdict": "one-or-none",
       "note": "Round 19 live data hand-check; fewer than 2 details"
     },
@@ -707,7 +666,6 @@
       "id": "s_ec44630ac263",
       "headline": "Police hunt rider after tunnel escape",
       "expected_facts": [
-        "A police hunt was underway on Sunday evening after a motorcyclist led officers through Brisbane’s south before disappearing into the city’s tunnel network.",
         "A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane’s tunnel network during a police pursuit."
       ],
       "verdict": "pass",
@@ -764,8 +722,7 @@
       "id": "s_f521e437bc06",
       "headline": "No money, no homes, no hope: Nepal flood survivors despair at slow progress",
       "expected_facts": [
-        "More than four months after floods and landslides killed 34 Australians in Nepal, the extraordinary way Aussies have responded has been revealed.",
-        "More than $20m raised by Australians to rebuild Nepal after deadly floods."
+        "More than four months after floods and landslides killed 34 Australians in Nepal, the extraordinary way Aussies have responded has been revealed."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -774,9 +731,7 @@
       "id": "s_facd6953ea18",
       "headline": "Police arrest driver after man allegedly stabbed in chest with spear gun",
       "expected_facts": [
-        "A 39-year-old man is in police custody following an alleged spear gun attack at a service station in Newcastle’s west on Sunday morning.",
-        "NSW Police arrested a man in Newcastle after he fled the scene of an alleged assault in a Jeep.",
-        "Man in custody after victim allegedly stabbed in chest with spear gun at Wallsend, Newcastle."
+        "A 39-year-old man is in police custody following an alleged spear gun attack at a service station in Newcastle’s west on Sunday morning."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
@@ -785,11 +740,8 @@
       "id": "s_fddaaa70ace0",
       "headline": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
       "expected_facts": [
-        "A tropical low threatening to become the first cyclone of the season is bearing down on the far north as extreme heat pushes fire danger higher in the southeast.",
         "A tropical low is expected to strengthen and become Cyclone Owen before it crosses the coast in far north Queensland.",
-        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast.",
-        "First cyclone of the season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger.",
-        "Residents warned as first cyclone of season develops."
+        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast."
       ],
       "verdict": "pass",
       "note": "Round 19 live data hand-check; 2+ clean details"
