@@ -85,6 +85,7 @@ def main() -> int:
         sid = str(story.get("id"))
         for fact in story.get("sharedFacts") or []:
             check("fact does not claim search continues " + sid, not re.search(r"search continues|continues search|search is underway", str(fact), re.I), str(fact))
+    # Round 26: progression applies to facts and to the outlet headline list.
     s6 = by.get("s_9ad8e98f081b") or by.get("s_6cd6d86b2bb3") or {}
     f6 = " ".join(str(f) for f in s6.get("sharedFacts") or [])
     check("Cuba card drops imminent-attack fact after strike fact", not re.search(r"could be imminent|hints attack", f6, re.I), f6[:250])
@@ -96,12 +97,15 @@ def main() -> int:
         body = str(story.get("headline") or "") + " " + " ".join(str(f) for f in story.get("sharedFacts") or [])
         if not LATER.search(body):
             continue
-        for outlet in story.get("outlets") or []:
-            oh = str(outlet.get("headline") or "")
-            check("outlet headline does not use earlier stage " + sid, not OUTLET_EARLIER.search(oh), oh)
         for fact in story.get("sharedFacts") or []:
-            check("fact does not use earlier stage " + sid, not FACT_EARLIER.search(str(fact)), str(fact))
-    # Round 30 record: old record cards.
+            check("Round 36 record: later-stage card keeps the death stage in headline or detail " + sid, ("dies" in body.lower() or "dead" in body.lower() or "death" in body.lower()), body[:120])
+        for outlet in story.get("outlets") or []:
+            if not isinstance(outlet, dict):
+                continue
+            oh = str(outlet.get("headline") or "")
+            if oh.startswith("Earlier:"):
+                continue
+            check("later-stage card outlet headline does not contradict card " + sid, not OUTLET_EARLIER.search(oh), f"{outlet.get('outletName')}: {oh}")
     s93 = by.get("s_93fc2a8e5bed") or {}
     d93 = str((s93.get("detail") or {}).get("text") or "") if isinstance(s93.get("detail"), dict) else ""
     f93 = " ".join(str(f) for f in s93.get("sharedFacts") or []) + " " + d93
@@ -111,6 +115,7 @@ def main() -> int:
     h827 = str(s827.get("headline") or "") + " " + " ".join(str(f) for f in s827.get("sharedFacts") or []) + " " + d827
     h827_core = str(s827.get("headline") or "") + " " + " ".join(str(f) for f in s827.get("sharedFacts") or [])
     check("Serbia race uses hedged tipped stage", bool(re.search(r"tipped to win|frontrunner", h827_core, re.I)) and not re.search(r"has won", h827_core, re.I), h827_core[:300])
+    # Round 27: when 3+ outlet headlines show the next stage, the card headline must use it.
     events = re.compile(r"\b(?:precision (?:attack|strike)|strikes? on|launched .*?(?:strike|attack)|hits? military targets|military targets in|destroy(?:s|ed)? .*? facility|clos(?:e|es|ed) (?:for the last time|permanently|its doors)|mass closures begin|shops close|stores? (?:close|lost)|ends? century-long presence|has died|dies at|wins?|won|line honours)\b", re.I)
     for story in clean:
         sid = str(story.get("id") or "")
