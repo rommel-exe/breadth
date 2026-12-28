@@ -128,3 +128,6 @@ jobs:
 
       - name: Round 37 shared lines verbatim in two owner groups
         run: python tests/round37_shared_lines.py
+
+      - name: Round 38 agreement elements and two-outlet lines
+        run: python tests/round38_agreement_elements.py

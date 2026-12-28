@@ -652,15 +652,28 @@ function renderMultiStoryCard(story) {
   if (detailList.length === 0 && story.detail && typeof story.detail === "object" && String(story.detail.text || "").trim()) {
     detailList.push(story.detail);
   }
+  const agreementList = (Array.isArray(story.agreements) ? story.agreements : [])
+    .filter((item) => item && typeof item === "object" && String(item.element || "").trim() && Array.isArray(item.outlets) && item.outlets.length >= 2);
   const detailMarkup = detailList
     .map((detail) => `<p class="shared-facts detail-fact"><strong>Detail from ${escapeHtml(detail.outletName || outletInfo(detail.outlet).name || "one outlet")}:</strong> ${escapeHtml(String(detail.text || "").trim())}</p>`)
     .join("");
-  const emptyCard = facts.length === 0 && detailList.length === 0;
+  const agreementMarkup = agreementList
+    .map((agreement) => {
+      const chip = `<span class="element-chip">${escapeHtml(String(agreement.element || "").trim())}</span>`;
+      const lines = agreement.outlets
+        .map((row) => `<p class="shared-facts detail-fact agreement-line"><strong>${escapeHtml(String(row.outletName || outletInfo(row.outlet).name || "one outlet"))}:</strong> ${escapeHtml(String(row.line || "").trim())}</p>`)
+        .join("");
+      return `<div class="agreement-element">${chip}${lines}</div>`;
+    })
+    .join("");
+  const emptyCard = facts.length === 0 && detailList.length === 0 && agreementList.length === 0;
   const headlineOnlyMarkup = `<p class="shared-facts few">${emptyCard ? '<span class="headline-only-badge">Headline only</span> ' : ''}Headline agreement only: outlets share this headline, but no shared fact is supported yet.</p>`;
   const noDetailMarkup = emptyCard
     ? `<p class="shared-facts few">Outlets share no distinct detail on this story.</p>`
     : "";
-  const factsMarkup = facts.length === 0
+  const factsMarkup = agreementList.length > 0
+    ? agreementMarkup
+    : facts.length === 0
     ? `${headlineOnlyMarkup}${noDetailMarkup}${detailMarkup}`
     : facts.length === 1
       ? `<p class="shared-facts"><strong>One detail in common:</strong> ${factItems[0]}</p>${detailMarkup}`

@@ -9593,17 +9593,277 @@ def _round37_shared_candidates(story: dict) -> list[str]:
     return kept
 
 
-def _round34_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
+_ROUND38_RARE_LIMIT = 0.02
+_ROUND38_SCORE_RE = re.compile(r"\b\d{1,3}\s*[-\u2013]\s*\d{1,3}\b")
+_ROUND38_NUM_RE = re.compile(
+    r"(?:\$\s?\d[\d,]*(?:\.\d+)?(?:\s*(?:million|billion|thousand|trillion|m|bn))?"
+    r"|\b\d[\d,]*(?:\.\d+)?\s*(?:million|billion|thousand|trillion)\b"
+    r"|\b\d[\d,]*(?:\.\d+)?\s+(?:[A-Za-z][A-Za-z-]*s\b|people\b|police\b|children\b|men\b|women\b|staff\b|aircraft\b|per\s?cent\b|percent\b))",
+    re.I,
+)
+_ROUND38_DAY_RE = re.compile(
+    r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\b"
+    r"|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b"
+)
+_ROUND38_NAME_TOKEN_RE = re.compile(r"[A-Z][A-Za-z\u2019'\-]+")
+_ROUND38_NAME_SKIP_FIRST = {
+    "The", "A", "An", "US", "Former", "Mr", "Mrs", "Ms", "Dr",
+    "Prime", "President", "Minister", "Deputy", "Premier", "Senator", "Judge",
+}
+
+
+def _round38_norm(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip().lower().replace("\u2019", "'")
+
+
+def _round38_corpus_from_articles(articles: list[dict]) -> list[str]:
+    out: list[str] = []
+    for article in articles or []:
+        if isinstance(article, dict):
+            text = _round38_norm(str(article.get("title") or "") + " " + str(article.get("summary") or ""))
+            if text:
+                out.append(text)
+    return out
+
+
+def _round38_corpus_from_stories(stories: list[dict]) -> list[str]:
+    out: list[str] = []
+    for story in stories or []:
+        if not isinstance(story, dict):
+            continue
+        for outlet in story.get("outlets") or []:
+            if isinstance(outlet, dict):
+                for text in _round36_outlet_texts(outlet):
+                    n = _round38_norm(text)
+                    if n:
+                        out.append(n)
+    return out
+
+
+def _round38_corpus_state(corpus_texts: list[str] | None = None, stories: list[dict] | None = None) -> dict:
+    texts = corpus_texts if corpus_texts is not None else _round38_corpus_from_stories(stories or [])
+    names: set[str] = set()
+    for story in stories or []:
+        if not isinstance(story, dict):
+            continue
+        for outlet in story.get("outlets") or []:
+            if not isinstance(outlet, dict):
+                continue
+            for key in ("outletName", "outlet", "label"):
+                value = _round38_norm(str(outlet.get(key) or ""))
+                if value:
+                    names.add(value)
+    return {"texts": texts, "total": len(texts), "df": {}, "outlet_names": names}
+
+
+def _round38_document_frequency(state: dict, element: str) -> int:
+    key = _round38_norm(element)
+    if not key:
+        return 0
+    cache = state.setdefault("df", {})
+    if key not in cache:
+        cache[key] = sum(1 for text in state.get("texts") or [] if key in text)
+    return cache[key]
+
+
+def _round38_element_rare(state: dict, element: str) -> bool:
+    total = int(state.get("total") or 0)
+    if total <= 0:
+        return False
+    key = _round38_norm(element)
+    if not key:
+        return False
+    names = state.get("outlet_names") or set()
+    if key in names:
+        return False
+    return (_round38_document_frequency(state, element) / total) < _ROUND38_RARE_LIMIT
+
+
+def _round38_extract_elements(text: str) -> list[tuple[str, str]]:
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not text:
+        return []
+    found: list[tuple[int, int, str, str]] = []
+    occupied: list[tuple[int, int]] = []
+
+    def overlap(a: int, b: int) -> bool:
+        return any(not (b <= x or a >= y) for x, y in occupied)
+
+    for pat, kind in ((_ROUND38_SCORE_RE, "score"), (_ROUND38_DAY_RE, "date"), (_ROUND38_NUM_RE, "number")):
+        for m in pat.finditer(text):
+            val = m.group(0).strip().strip(".,;:!?")
+            if not val or overlap(m.start(), m.end()):
+                continue
+            occupied.append((m.start(), m.end()))
+            found.append((m.start(), m.end(), val, kind))
+
+    # Proper names: runs of consecutive capitalised words; emit 2-3 word spans.
+    matches = list(_ROUND38_NAME_TOKEN_RE.finditer(text))
+    runs: list[list[re.Match]] = []
+    cur: list[re.Match] = []
+    for m in matches:
+        if cur and text[cur[-1].end():m.start()].strip() == "":
+            cur.append(m)
+        else:
+            if cur:
+                runs.append(cur)
+            cur = [m]
+    if cur:
+        runs.append(cur)
+    for run in runs:
+        for size in (3, 2):
+            for index in range(0, len(run) - size + 1):
+                part = run[index:index + size]
+                val = text[part[0].start():part[-1].end()].strip().strip(".,;:!?")
+                toks = val.split()
+                while toks and toks[0] in _ROUND38_NAME_SKIP_FIRST:
+                    toks = toks[1:]
+                if len(toks) < 2:
+                    continue
+                val = " ".join(toks)
+                val = re.sub(r"[\u2019']s$", "", val)
+                if len(val.split()) < 2:
+                    continue
+                if re.search(r"[\u2019']s$", val):
+                    val = re.sub(r"[\u2019']s$", "", val)
+                if not val or overlap(part[0].start(), part[-1].end()):
+                    continue
+                occupied.append((part[0].start(), part[-1].end()))
+                found.append((part[0].start(), part[-1].end(), val, "name"))
+    found.sort(key=lambda row: (row[0], -(row[1] - row[0])))
+    out: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for _start, _end, val, kind in found:
+        key = _round38_norm(val)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append((val, kind))
+    return out
+
+
+def _round38_outlet_clauses(outlet: dict) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    boundary = set("[,;:\u2014\u2013]")
+    for text in _round36_outlet_texts(outlet):
+        text = re.sub(r"\s+", " ", text).strip()
+        for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
+            sent = sent.strip()
+            if not sent:
+                continue
+            starts = [0] + [m.end() for m in re.finditer(r"[,;:\u2014\u2013]\s*", sent)]
+            ends = [m.start() for m in re.finditer(r"[,;:\u2014\u2013]", sent)] + [len(sent)]
+            for st in starts:
+                for en in ends:
+                    if en <= st:
+                        continue
+                    part = sent[st:en].strip().strip('"“”')
+                    part = part.rstrip(".,;:!?").strip()
+                    if not part:
+                        continue
+                    if part[:1].islower():
+                        part = part[:1].upper() + part[1:]
+                    key = _round38_norm(part)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    out.append(part)
+    return out
+
+
+def _round38_line_ok(line: str, element: str, outlet: dict) -> bool:
+    word_count = len(line.split())
+    if not (3 <= word_count <= 40):
+        return False
+    if _round38_norm(element) not in _round38_norm(line):
+        return False
+    if not _round36_has_finite_verb(line):
+        return False
+    if _ROUND37_DANGLE.search(line) or _ROUND37_BAD_START.search(line):
+        return False
+    if not (line[:1].isupper() or line[:1].isdigit() or line[:1] == "$"):
+        return False
+    if re.search(r"\s[a-z]$", line):
+        return False
+    needle = _round38_norm(line)
+    return any(needle in _round38_norm(t) for t in _round36_outlet_texts(outlet))
+
+
+def _round38_build_agreements(story: dict, state: dict) -> list[dict]:
     outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
-    cc = _round28_copy_count(story)
-    if cc < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews"):
-        return [], []
-    kept = _round37_shared_candidates(story)
-    supports: list[dict] = []
-    for fact in kept:
-        reports = _round28_fact_report_count(fact, outlets)
-        supports.append({"fact": fact, "outlets": reports, "total": cc, "reports": reports, "reportsTotal": cc})
-    return kept, supports
+    if int(story.get("outletCount") or 0) < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews") or story.get("followUpGroup"):
+        return []
+    if _round28_copy_count(story) < 2:
+        return []
+    by_element: dict[str, dict] = {}
+    for outlet in outlets:
+        if str(outlet.get("headline") or "").strip().lower().startswith("earlier:"):
+            continue
+        doid = _round37_outlet_id(outlet)
+        group = _round37_outlet_group(outlet)
+        if not doid or not group:
+            continue
+        lines = _round38_outlet_clauses(outlet)
+        for text in _round36_outlet_texts(outlet):
+            for display, kind in _round38_extract_elements(text):
+                key = _round38_norm(display)
+                if not key:
+                    continue
+                rec = by_element.setdefault(key, {"element": display, "kind": kind, "groups": {}})
+                good = [ln for ln in lines if _round38_line_ok(ln, display, outlet)]
+                if not good:
+                    continue
+                good.sort(key=lambda ln: (-len(ln.split()), ln))
+                best = good[0]
+                if group not in rec["groups"]:
+                    rec["groups"][group] = (outlet, best)
+    candidates: list[tuple[str, str, dict, int]] = []
+    for key, rec in by_element.items():
+        groups = rec["groups"]
+        outlet_ids = {_round37_outlet_id(o) for o, _line in groups.values()}
+        if len(groups) < 2 or len(outlet_ids) < 2:
+            continue
+        display = rec["element"]
+        if not _round38_element_rare(state, display):
+            continue
+        df = _round38_document_frequency(state, display)
+        candidates.append((display, rec["kind"], groups, df))
+    kind_order = {"score": 0, "number": 1, "date": 2, "name": 3}
+    candidates.sort(key=lambda row: (-len(row[0].split()), kind_order.get(row[1], 9), row[3], row[0]))
+    agreements: list[dict] = []
+    used: list[str] = []
+    for display, kind, groups, df in candidates:
+        if len(agreements) >= 2:
+            break
+        key = _round38_norm(display)
+        if any(key in prior or prior in key for prior in used):
+            continue
+        pair = sorted(groups.items(), key=lambda item: (item[0], _round37_outlet_id(item[1][0])))[:2]
+        outlet_rows = []
+        for group, (outlet, line) in pair:
+            name = str(outlet.get("outletName") or outlet.get("outlet") or "").strip()
+            oid = str(outlet.get("outlet") or "").strip()
+            if not name or not oid:
+                continue
+            outlet_rows.append({"outlet": oid, "outletName": name, "line": line, "group": group, "source": "snippet"})
+        if len(outlet_rows) != 2 or len({row["group"] for row in outlet_rows}) < 2:
+            continue
+        agreements.append({
+            "element": display,
+            "kind": kind,
+            "documentFrequency": df,
+            "totalArticles": int(state.get("total") or 0),
+            "outlets": outlet_rows,
+        })
+        used.append(key)
+    return agreements
+
+
+def _round34_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
+    # Round 38: shared agreement is now an element in two owners, not a shared sentence.
+    return [], []
+
 
 def _round36_build_details(story: dict, shared: list[str]) -> list[dict]:
     max_details = max(0, 2 - len(shared))
@@ -9686,8 +9946,9 @@ def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:
         out.append(keeper)
     return out
 
-def _round30_apply_stories(stories: list[dict]) -> list[dict]:
+def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None = None, corpus_state: dict | None = None) -> list[dict]:
     stories = _round36_merge_event_dupes(stories)
+    state = corpus_state if corpus_state is not None else _round38_corpus_state(corpus_texts, stories)
     for story in stories:
         outlets_now = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
         if outlets_now:
@@ -9709,7 +9970,8 @@ def _round30_apply_stories(stories: list[dict]) -> list[dict]:
         details = _round36_build_details(story, kept)
         story["details"] = details
         story["detail"] = details[0] if details else None
-        story["headlineOnly"] = len(kept) == 0 and not details
+        story["agreements"] = _round38_build_agreements(story, state)
+        story["headlineOnly"] = len(kept) == 0 and not details and not story["agreements"]
     return stories
 
 def _round30_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
@@ -13692,6 +13954,15 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
     cards_one_shared_plus_detail = sum(1 for audit in audits if len(audit["shared"]) == 1 and len(audit["details"]) >= 1)
     cards_one_shared_only = sum(1 for audit in audits if len(audit["shared"]) == 1 and not audit["details"])
     cards_no_shared_detail = sum(1 for audit in audits if not audit["shared"])
+    cards_one_agreement = sum(1 for story in multi_outlet_cards if len(story.get("agreements") or []) >= 1)
+    cards_two_agreements = sum(1 for story in multi_outlet_cards if len(story.get("agreements") or []) >= 2)
+    agreement_kind_counts = {"name": 0, "number": 0, "score": 0, "date": 0}
+    for story in multi_outlet_cards:
+        for agreement in story.get("agreements") or []:
+            if isinstance(agreement, dict):
+                kind = str(agreement.get("kind") or "")
+                if kind in agreement_kind_counts:
+                    agreement_kind_counts[kind] += 1
     headline_only_cards = sum(1 for audit in audits if not audit["items"])
     headline_only_outlet_rows = sum(
         1 for story in multi_outlet_cards
@@ -13728,6 +13999,12 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "storiesWithOneSharedPlusOutletDetail": cards_one_shared_plus_detail,
         "storiesWithOneSharedDetailOnly": cards_one_shared_only,
         "storiesWithNoSharedDetail": cards_no_shared_detail,
+        "storiesWithAgreementElement": cards_one_agreement,
+        "storiesWithTwoAgreementElements": cards_two_agreements,
+        "agreementElementsByName": agreement_kind_counts["name"],
+        "agreementElementsByNumber": agreement_kind_counts["number"],
+        "agreementElementsByScore": agreement_kind_counts["score"],
+        "agreementElementsByDate": agreement_kind_counts["date"],
         "headlineOnlyCards": headline_only_cards,
         "headlineOnlyOutletRows": headline_only_outlet_rows,
         "sameOwnerCopyStories": same_owner_copy_stories,

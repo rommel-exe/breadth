@@ -103,9 +103,13 @@ def main() -> int:
             old_doc["articleToStory"] = old_map
             keep_doc["articleToStory"] = keep_map
         old_doc["stories"] = [s for s in old_doc.get("stories") or [] if s is not old]
+    all_articles = []
+    for _path, doc in docs:
+        all_articles.extend(doc.get("articles") or [])
+    r38_state = c._round38_corpus_state(c._round38_corpus_from_articles(all_articles), all_stories)
     for path, doc in docs:
         stories = doc.get("stories") or []
-        c._round30_apply_stories(stories)
+        c._round30_apply_stories(stories, corpus_state=r38_state)
         doc["stories"] = stories
     all_stories = [s for _path, doc in docs for s in (doc.get("stories") or [])]
     articles = []
