@@ -119,7 +119,7 @@ def main() -> int:
         check("hand-check shared count " + sid, int(card.get("shared_detail_count") or 0) == shared, f"{card.get('shared_detail_count')} vs {shared}")
         check("hand-check outlet count " + sid, int(card.get("outlet_detail_count") or 0) == outlet_detail, f"{card.get('outlet_detail_count')} vs {outlet_detail}")
         check("hand-check detail count " + sid, int(card.get("detail_count") or 0) == detail_count, f"{card.get('detail_count')} vs {detail_count}")
-    check("machine shared-two count matches hand bucket 27", x_count == 27 and x_count == int(hand.get("counts", {}).get("two real details") or 0), str(x_count))
+    check("machine shared-two count matches hand bucket 26", x_count == 26 and x_count == int(hand.get("counts", {}).get("two real details") or 0), str(x_count))
 
     # Item 2 fault cards: no longer have two shared details from a duplicate pair.
     item2 = ["s_20bfca2bd422", "s_286b549b59f3", "s_330bcdb419a2", "s_4bfb2a683b4b",
@@ -182,8 +182,8 @@ def main() -> int:
     check("About shows One shared detail only line", "One shared detail only:" in runs_text and "storiesWithOneSharedDetailOnly" in runs_text)
     check("About shows No shared detail line", "No shared detail:" in runs_text and "storiesWithNoSharedDetail" in runs_text)
     check("About removes old Stories with 2 or more real details", "Stories with 2 or more real details" not in runs_text and "realDetailsSummary" not in runs_text and "storiesWithTwoRealDetails" not in runs_text)
-    check("About uses Round 23 runs.js cache bust", "runs.js?v=round23" in about_text)
-    check("front page uses Round 23 app.js cache bust", "app.js?v=round23" in index_html)
+    check("About uses Round 23 runs.js cache bust", "runs.js?v=round24" in about_text)
+    check("front page uses Round 23 app.js cache bust", "app.js?v=round24" in index_html)
     check("About exact shared summary template", "Two or more shared details: ${escapeRunText(sharedDetailsCount)}" in runs_text)
     check("About exact one-shared summary template", "One shared detail plus one outlet detail: ${escapeRunText(oneSharedCount)}" in runs_text)
     check("About exact one-shared-only summary template", "One shared detail only: ${escapeRunText(oneSharedOnlyCount)}" in runs_text)

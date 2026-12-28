@@ -397,25 +397,33 @@ try {
   await page.waitForTimeout(200);
   check("no horizontal overflow at desktop width (About)", await scrollWidthOk(page));
 
-  // Round 23 live DOM card samples (searched on the deployed page).
+  // Round 24 live DOM card samples (searched on the deployed page).
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#feed > article.article", { timeout: 60000 });
+  await page.locator("#search").fill("Part-time spinner exposes Australia weakness");
+  await page.waitForTimeout(350);
+  const emptyCardText = await page.locator("article.story-card").first().innerText().catch(() => "");
+  check("filled s_3699 card shows West Australian detail on deployed page", /Part-time spinner exposes Australia weakness/i.test(emptyCardText) && /Detail from The West Australian/i.test(emptyCardText) && /part-time spinner tore through Australia/i.test(emptyCardText), emptyCardText.replace(/\s+/g, " ").slice(0, 240));
+  await page.locator("#search").fill("Trump to allow China AI chip export bill");
+  await page.waitForTimeout(350);
+  const followCardText = await page.locator("article.story-card").first().innerText().catch(() => "");
+  check("chips bill follow-up card shows earlier card in visible follow-up chain", /Follow-up chain: Trump China AI chip bill/i.test(followCardText) && /Earlier/i.test(followCardText) && /China threatens retaliation/i.test(followCardText), followCardText.replace(/\s+/g, " ").slice(0, 300));
   const liveSamples = [
-    ["s_20d3d0079f2f", "Celebrated Sydney restaurant forced"],
-    ["s_003542e5f19c", "Fragile ceasefire between Russia and Ukraine"],
-    ["s_0cb25a4c9064", "Trump to allow China AI chip export bill"],
-    ["s_827d3facdd46", "Serbia's Radomir Saicic has won a presidential race"],
+    ["s_3699eba6bffd", "Part-time spinner exposes Australia weakness"],
+    ["s_7868f877844e", "Perth Scorchers’ Aaron Hardie"],
+    ["s_58c7f19c6b68", "Bunnings cannot confirm extent"],
+    ["s_27011636a132", "Former UFC star Dustin Poirier"],
+    ["s_e765a9b52e55", "D-Day for David Jones"],
+    ["s_8ed867c005ef", "FA says Muscat and Aloisi"],
     ["s_554877344aea", "Sydney to Hobart Yacht Race updates"],
-    ["s_f4e5e7f9180b", "Aiden Markram faces sanction"],
-    ["s_ccdcf9524509", "NDIS freeze puts promised disability pay"],
-    ["s_784d616d4cd2", "Iraola left fuming as Egan earns Hull point"],
+    ["s_0cb25a4c9064", "Trump to allow China AI chip export bill"],
   ];
   for (const [sid, query] of liveSamples) {
     await page.locator("#search").fill(query);
     await page.waitForTimeout(350);
     const card = page.locator("article.story-card").first();
     const text = (await card.count()) ? (await card.innerText()).replace(/\s+/g, " ").trim() : "NOT FOUND IN LIVE DOM";
-    console.log(`ROUND23_LIVE_CARD ${sid} :: ${text}`);
+    console.log(`ROUND24_LIVE_CARD ${sid} :: ${text}`);
     await page.locator("#search").fill("");
     await page.waitForTimeout(80);
   }
@@ -423,10 +431,10 @@ try {
     .then(() => page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 }))
     .then(() => page.locator("#dataQuality").innerText())
     .catch(() => "");
-  console.log("ROUND23_ABOUT_SUMMARIES :: " + [await page.locator("#sharedDetailsSummary").textContent().catch(() => ""), await page.locator("#oneSharedDetailSummary").textContent().catch(() => ""), await page.locator("#oneSharedOnlySummary").textContent().catch(() => ""), await page.locator("#noSharedDetailSummary").textContent().catch(() => "")].map((line) => String(line || "").replace(/\s+/g, " ").trim()).join(" | "));
+  console.log("ROUND24_ABOUT_SUMMARIES :: " + [await page.locator("#sharedDetailsSummary").textContent().catch(() => ""), await page.locator("#oneSharedDetailSummary").textContent().catch(() => ""), await page.locator("#oneSharedOnlySummary").textContent().catch(() => ""), await page.locator("#noSharedDetailSummary").textContent().catch(() => "")].map((line) => String(line || "").replace(/\s+/g, " ").trim()).join(" | "));
   for (const sel of ["#sharedDetailsSummary", "#oneSharedDetailSummary", "#oneSharedOnlySummary", "#noSharedDetailSummary"]) {
     const line = await page.locator(sel).textContent().catch(() => "");
-    console.log(`ROUND23_ABOUT_LINE ${sel} :: ${String(line || "").replace(/\s+/g, " ").trim()}`);
+    console.log(`ROUND24_ABOUT_LINE ${sel} :: ${String(line || "").replace(/\s+/g, " ").trim()}`);
   }
 } finally {
   await browser.close();

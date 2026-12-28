@@ -892,3 +892,36 @@ h1 {
   .story-card { padding: 14px; }
   .story-outlet { padding: 9px 10px; }
 }
+
+.follow-up-chain {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+}
+
+.follow-up-chain p {
+  margin: 0 0 6px;
+}
+
+.follow-up-chain ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.follow-up-chain li {
+  margin: 4px 0;
+}
+
+.follow-up-relation {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.follow-up-chain .time {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}

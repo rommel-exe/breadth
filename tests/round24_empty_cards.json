@@ -1,0 +1,33 @@
+{
+  "round": 24,
+  "snapshot": "2026-12-28T06:31:55Z",
+  "cards": [
+    {
+      "id": "s_3699eba6bffd",
+      "status": "filled",
+      "expected_empty": false,
+      "source": "the-west-australian",
+      "evidence": "Australia was ripped apart by a part-time spinner at the MCG, exposing a frightening weakness that threatens to detonate the upcoming India tour.",
+      "detail_required": "part-time spinner",
+      "note": "Filled with a single-outlet detail from The West Australian; four outlets also share spin doctor wording, which is column voice and is not used as a fact."
+    },
+    {
+      "id": "s_7868f877844e",
+      "status": "filled",
+      "expected_empty": false,
+      "source": "the-west-australian",
+      "evidence": "Aaron Hardie says the Perth Scorchers have put together one of their best squads in franchise history, and added that they are ready to unleash against Melbourne Stars on Boxing Day.",
+      "detail_required": "Perth Scorchers",
+      "note": "Filled with a single-outlet detail from The West Australian and a backed headline."
+    },
+    {
+      "id": "s_7b1b5c9f92cb",
+      "status": "empty_allowed",
+      "expected_empty": true,
+      "source": "teaser snippets only",
+      "evidence": "Waves of new and exciting technology and regular glasses teaser snippets only.",
+      "detail_required": "",
+      "note": "May stay empty; recorded in the hand check as empty_allowed with verdict."
+    }
+  ]
+}

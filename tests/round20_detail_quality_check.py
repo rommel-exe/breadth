@@ -77,7 +77,7 @@ def main() -> int:
             one_count += 1
         elif not audit["shared"]:
             z_count += 1
-    check("shared-two count X equals new snapshot 27", x_count == 27, str(x_count))
+    check("shared-two count X equals new snapshot 26", x_count == 26, str(x_count))
     check("index storiesWithTwoSharedDetails equals counted X", int(quality.get("storiesWithTwoSharedDetails") or 0) == x_count, f"index={quality.get('storiesWithTwoSharedDetails')} counted={x_count}")
     check("index storiesWithOneSharedPlusOutletDetail equals counted Y", int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == y_count, f"index={quality.get('storiesWithOneSharedPlusOutletDetail')} counted={y_count}")
     check("index storiesWithOneSharedDetailOnly equals counted one-only", int(quality.get("storiesWithOneSharedDetailOnly") or 0) == one_count, f"index={quality.get('storiesWithOneSharedDetailOnly')} counted={one_count}")
@@ -156,7 +156,7 @@ def main() -> int:
     check("front page has News as of element", 'id="newsAsOf"' in index_html)
     check("front page renders News as of time", "News as of ${updated}" in app_text)
     check("front page shows stale line over 3 hours", "minutes >= 180" in app_text and "over 3 hours old" in app_text)
-    check("About uses Round 23 cache bust", "runs.js?v=round23" in about_text)
+    check("About uses Round 23 cache bust", "runs.js?v=round24" in about_text)
     check("About renders two shared details row", "Two or more shared details" in runs_text and "storiesWithTwoSharedDetails" in runs_text)
     check("About renders one shared plus one outlet detail row", "One shared detail plus one outlet detail" in runs_text and "storiesWithOneSharedPlusOutletDetail" in runs_text)
     check("About renders one shared detail only row", "One shared detail only" in runs_text and "storiesWithOneSharedDetailOnly" in runs_text)

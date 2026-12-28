@@ -646,6 +646,18 @@ function renderMultiStoryCard(story) {
     : facts.length === 1
       ? `<p class="shared-facts"><strong>One detail in common:</strong> ${factItems[0]}</p>${detailMarkup}`
       : `<p class="shared-facts"><strong>Shared facts:</strong> ${factItems.join(", ")}</p>${detailMarkup}`;
+  const chain = Array.isArray(story.followUpChain)
+    ? story.followUpChain.filter((item) => item && typeof item === "object" && String(item.headline || "").trim())
+    : [];
+  const chainLabel = String(story.followUpLabel || "Follow-up coverage").trim();
+  const chainMarkup = chain.length
+    ? `<div class="follow-up-chain"><p><strong>Follow-up chain: ${escapeHtml(chainLabel)}</strong></p><ul>${chain.map((item) => {
+      const when = item.published
+        ? `<span class="time"><time datetime="${escapeHtml(item.published)}" title="${escapeHtml(formatTime(item.published))}">${escapeHtml(formatRelativeLabel(item.published))}</time></span>`
+        : "";
+      return `<li><span class="follow-up-relation">${escapeHtml(item.relation || "Follow-up")}</span> <span class="follow-up-headline">${escapeHtml(item.headline || "")}</span>${when ? ` ${when}` : ""}</li>`;
+    }).join("")}</ul></div>`
+    : "";
   const outletItems = outlets.map((entry) => {
     const info = outletInfo(entry.outlet);
     const name = entry.outletName || info.name || entry.outlet || "Outlet";
@@ -705,6 +717,7 @@ function renderMultiStoryCard(story) {
         <h2 dir="auto">${headlineMarkup}</h2>
         ${isNonNews ? "" : splitMarkup}
         ${factsMarkup}
+        ${chainMarkup}
         <ul class="story-outlets">
           ${outletItems}
         </ul>

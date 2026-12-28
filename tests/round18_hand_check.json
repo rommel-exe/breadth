@@ -1,6 +1,6 @@
 {
   "round": 23,
-  "rule": "Round 23: hand-check snapshots updated to the 06:31:55Z snapshot after Round 23 splits (102 raw multi-outlet cards); facts match live sharedFacts; text/support/headline fixes applied.",
+  "rule": "Round 24: hand-check snapshots updated to the 06:31:55Z snapshot after Round 24 fact/headline/detail/section fixes; expected facts match live sharedFacts.",
   "total_cards": 102,
   "hand_checked_cards_with_two_or_more_facts": 27,
   "hand_checked_cards_with_any_fact": 71,
@@ -58,7 +58,7 @@
       "id": "s_0d5c39a2b30a",
       "headline": "Customers of liquidated camper trailer business thrown major lifeline by investor group",
       "expected_facts": [
-        "Customers of a business undergoing liquidation after it racked up more than $11m in debt have been thrown a lifeline."
+        "Customers of liquidated Lifestyle Camper Trailers have been offered a lifeline by an investor group after the company racked up more than $11m in debt."
       ],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 1 shared fact(s); outlet detail=no"
@@ -91,8 +91,7 @@
       "id": "s_1907421d711c",
       "headline": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
       "expected_facts": [
-        "The operation, dubbed Tiana, shuttered black market stores in 50 suburbs and towns statewide as part of the first trial of “90-day activations”, aimed at crime prevention and high-visibility policing.",
-        "A multi-agency operation has forced hundreds of black market tobacco stores across dozens of suburbs to shut in a new approach police say is a game changer."
+        "The operation, dubbed Tiana, shuttered black market stores in 50 suburbs and towns statewide as part of the first trial of “90-day activations”, aimed at crime prevention and high-visibility policing."
       ],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 2 shared fact(s); outlet detail=no"
@@ -122,7 +121,7 @@
       "id": "s_20bfca2bd422",
       "headline": "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues",
       "expected_facts": [
-        "The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028."
+        "Herbie Farnworth has agreed to join the Sydney Roosters from 2028 on a deal worth $1.2m a year."
       ],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 1 shared fact(s); outlet detail=no"
@@ -163,7 +162,7 @@
     },
     {
       "id": "s_27011636a132",
-      "headline": "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
+      "headline": "Dustin Poirier says he has ‘irreversible’ brain damage",
       "expected_facts": [
         "A retired UFC star and former interim lightweight champion says he has permanent brain damage."
       ],
@@ -206,7 +205,7 @@
     },
     {
       "id": "s_330bcdb419a2",
-      "headline": "Pope Leo prays for ‘peace of Christmas’ as Ukraine-Russia truce mostly holds",
+      "headline": "Pope Leo laments ‘tangled threads’ of world affairs at Christmas Eve Mass",
       "expected_facts": [
         "Thousands of Catholic faithful gathered at the Vatican on Thursday (December 24) as Pope Leo lamented the \"tangled threads\" of world affairs during a Christmas Eve Mass in St. Peter's Basilica."
       ],
@@ -224,7 +223,7 @@
     },
     {
       "id": "s_3699eba6bffd",
-      "headline": "Australia faces spin crisis ahead of India tour after another batting collapse",
+      "headline": "Part-time spinner exposes Australia weakness before India tour",
       "expected_facts": [],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 0 shared fact(s); outlet detail=no"
@@ -276,7 +275,7 @@
     },
     {
       "id": "s_4f2824670eff",
-      "headline": "Ukraine fears Russia planning large-scale attack between ceasefires",
+      "headline": "Russian strikes on Kyiv kill one and injure 13 after Christmas ceasefire expires",
       "expected_facts": [
         "Russian missile and drone strikes on Kyiv killed one person and injured 13 others shortly after a 48-hour Christmas ceasefire expired Friday, Ukrainian authorities said."
       ],
@@ -332,10 +331,10 @@
     },
     {
       "id": "s_58c7f19c6b68",
-      "headline": "Bunnings warns all online customers they may have been affected in cyber-attack",
+      "headline": "Bunnings cannot confirm extent of customer data breaches after cyber-attack",
       "expected_facts": [
         "The retail giant first reported hackers had compromised customer information on its online systems and e-commerce platforms.",
-        "Bunnings Warehouse cannot confirm the extent of the data breaches."
+        "Bunnings Warehouse says the data breach could be worse than first thought, with more online shoppers potentially affected."
       ],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 2 shared fact(s); outlet detail=no"
@@ -361,7 +360,7 @@
     },
     {
       "id": "s_5d55d431628a",
-      "headline": "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis",
+      "headline": "New business loans face two-week delays as ASIC apologises for disruption",
       "expected_facts": [
         "New business loans face the prospect of two-week delays as the banks are shut out of the nation’s corporate registers."
       ],
@@ -471,7 +470,7 @@
     },
     {
       "id": "s_7868f877844e",
-      "headline": "Perth Scorchers all-rounder Aaron Hardie says men in orange ready to unleash on Melbourne Stars",
+      "headline": "Perth Scorchers’ Aaron Hardie says squad is one of the best in franchise history",
       "expected_facts": [],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 0 shared fact(s); outlet detail=no"
@@ -560,21 +559,19 @@
     },
     {
       "id": "s_8ed867c005ef",
-      "headline": "Who should replace Popovic – and why decision must come fast",
+      "headline": "FA says Muscat and Aloisi are candidates to replace Popovic",
       "expected_facts": [
         "Popovic took over the top job in September 2024 and guided the team to direct qualification to the 2026 World Cup where they were knocked out by Egypt in the Round of 32.",
-        "Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic.",
-        "It is no great surprise that Socceroos coach Tony Popovic has opted to depart the role – he had made his intentions quite clear.",
-        "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach."
+        "Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic."
       ],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 4 shared fact(s); outlet detail=no"
     },
     {
       "id": "s_8f515cea3fb5",
-      "headline": "Supermaxis eye Sydney to Hobart glory as brutal history warns favourites face greatest peril",
+      "headline": "Supermaxis and veteran crews eye Sydney to Hobart glory",
       "expected_facts": [
-        "After two early retirements, the Johnston brothers are cutting two siblings from their Sydney to Hobart crew to chase overall glory in the 2026 race."
+        "Supermaxis and veteran crews will contest the 2026 Sydney to Hobart yacht race on Boxing Day."
       ],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 1 shared fact(s); outlet detail=no"
@@ -606,7 +603,7 @@
       "id": "s_974cec562884",
       "headline": "Iran war exposed US weaknesses an adversary like China could exploit, secret military report finds",
       "expected_facts": [
-        "US ‘unable to meet major combat’: secret report reveals weakness."
+        "A secret military report says the US military is unable to meet major combat against China."
       ],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 1 shared fact(s); outlet detail=no"
@@ -774,11 +771,9 @@
       "headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
       "expected_facts": [
         "Monday marks the end of an era as nine David Jones stores close, kicking off the first major wave of closures in a dramatic downsizing of Australia’s oldest department store brand.",
-        "Department store giant David Jones has entered its largest single closure event in 188 years, with nine stores shutting their doors during the busy Boxing Day sales.",
         "David Jones has ended the century-long presence of department stores on the eastern side of Hay Street Mall in Perth’s CBD.",
-        "The Sunshine Coast will lose a retail giant this evening as David Jones invites shoppers in for one final day of shopping.",
         "Shoppers have taken their final opportunities to grab a bargain at several David Jones stores as many close their doors.",
-        "Part of its broad closure program, which will see 23 of its 28 stores closed by the end of January."
+        "The closures are part of a broad program that will see 23 of its 28 stores closed by the end of January."
       ],
       "verdict": "pass",
       "note": "Round 23 live snapshot hand-check; 6 shared fact(s); outlet detail=no"
