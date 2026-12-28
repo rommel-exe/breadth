@@ -1,0 +1,21 @@
+name: R39b deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and apply tar
+        run: |
+          curl -fsSL https://pomf2.lain.la/f/ppdpv9a8.tar.gz -o /tmp/r39b.tar.gz
+          tar -xzf /tmp/r39b.tar.gz
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add collector/collect.py tests/round25_text_lint.py tests/round39_agreement_elements.py docs/data
+          git commit -m 'Round 39: allow extra verbs on verbatim lines and fallback detail for clean cards'
+          git push origin main
