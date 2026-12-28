@@ -55,7 +55,7 @@ def main() -> int:
         if not ok:
             failures.append(f"{label}: {detail}" if detail else label)
 
-    check("hand check covers all 106 clean cards", len(clean) == 106 and len(hand_cards) == 106, f"clean={len(clean)} hand={len(hand_cards)}")
+    check("hand check covers all clean cards", len(hand_cards) == len(clean) and all(str(s.get("id")) in hand_cards for s in clean), f"clean={len(clean)} hand={len(hand_cards)}")
     for story in clean:
         sid = str(story.get("id"))
         section = str(story.get("section") or "")
@@ -70,13 +70,21 @@ def main() -> int:
         "s_0d5c39a2b30a": "Business",
         "s_ff9ac612860c": "Tech",
         "s_a7e4be438ebe": "Tech",
-        "s_5d55d431628a": "Business",
         "s_003542e5f19c": "World",
         "s_4f2824670eff": "World",
         "s_547f1b46308c": "World",
         "s_827d3facdd46": "World",
         "s_330bcdb419a2": "World",
         "s_866f55b85ae9": "Politics",
+        "s_0c9bf0523cde": "Sport",
+        "s_e49371a6c877": "Sport",
+        "s_f8dbd001b5df": "Sport",
+        "s_231c37a377d3": "Sport",
+        "s_27011636a132": "Sport",
+        "s_3699eba6bffd": "Sport",
+        "s_eaec47d61848": "Business",
+        "s_e2b8cc875b2d": "News",
+        "s_d433ff4b035e": "World",
     }
     for sid, expected in expected_sections.items():
         story = by_id.get(sid) or {}
@@ -87,7 +95,7 @@ def main() -> int:
         for item in failures[:40]:
             print(" -", item)
         return 1
-    print(f"Round 24 section check PASS: {checks} checks; all 106 clean cards follow the ordered Round 25 section table")
+    print(f"Round 24 section check PASS: {checks} checks; all {len(clean)} clean cards follow the ordered Round 25/26 section table")
     return 0
 
 

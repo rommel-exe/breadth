@@ -2651,9 +2651,9 @@ _ROUND18_OPINION_RE = re.compile(
     r"there(?:'s| is) nothing quite like|while they appear like|at first glance|waves? of new and exciting|"
     r"flooded the market|only the next step|love journey|not having the influence|hit rock bottom|rock bottom|"
     r"saved .{0,20} bacon|laugh-out-loud|moving adaptation|star power union|must-see|binge-worthy|unmissable|"
-    r"in my (?:opinion|view)|we (?:think|believe)|i (?:think|believe)|(?:is|are) tipped to (?:win|become|take)|will likely|"
+    r"in my (?:opinion|view)|we (?:think|believe)|i (?:think|believe)|will likely|"
     r"is bound to|what (?:it|this) means for|here's why|the truth about|commentary:|analysis:|preview:|"
-    r"wake[- ]up call|reflection of american culture|keep .{0,30} (?:legacy|memory|spirit|culture|dream|flame) alive|can't win without|costs? .{0,20} dear|iron(?:s|ed)? out|tipped to (?:win|become|take)|"
+    r"wake[- ]up call|reflection of american culture|keep .{0,30} (?:legacy|memory|spirit|culture|dream|flame) alive|can't win without|costs? .{0,20} dear|iron(?:s|ed)? out|"
     r"keep (?:australia|england|india|the hosts|the team|them) alive|(?:series|match|game|title|final|season) on (?:the )?line|"
     r"getting into bed|didn't snow love|snow love could|"
     r"(?:wickets?|runs?|knock)\b.{0,30}\b(?:keep|keeps|save|saves|saved)\b.{0,20}\b(?:australia|aussies|england|india|team|series))\b",
@@ -2884,8 +2884,9 @@ def _round17_is_mashed(sentence: str) -> bool:
         for offset in range(left + 2, right):
             tok = tokens[offset]
             if re.match(r"^[A-Z][a-z'’-]+$", tok):
-                prev = tokens[offset - 1].lower().replace("’", "'").strip(".,;:")
-                if prev not in prepositions:
+                prev_raw = tokens[offset - 1]
+                prev = prev_raw.lower().replace("’", "'").strip(".,;:")
+                if prev not in prepositions and not re.match(r"^[A-Z][a-z'’-]+$", prev_raw):
                     has_new_subject = True
                     break
         if has_new_subject:
@@ -7158,11 +7159,17 @@ def _round24_attach_followups(stories: list[dict]) -> list[dict]:
 
 
 
+_ROUND25_SECTION_PRE_RULES = (
+    ("News", r"\b(?:domestic violence|in court|court hears|sentenced|charged over|plea)\b"),
+    ("Culture", r"\b(?:tv reviews?|screen queen)\b"),
+    ("Business", r"\b(?:retail sales|retail spend(?:ing)?|spending spree|boxing day sales|boxing day blitz|cost-of-living)\b"),
+    ("World", r"\b(?:brazil|retirement home fire|fire kills \d+|deadly .*fire)\b"),
+)
 _ROUND25_SECTION_RULES = (
-    ("Sport", r"\b(?:sport|socceroos?|football|premier league|liverpool|hull|leeds|man united|cricket|test|wickets?|bat(?:s|ting)?|bowl(?:er|ers|ing)?|bbl|nbl|afl|nrl|roosters?|dolphins?|bullets?|taipans?|sixers?|scorchers?|sydney to hobart|syd-hob|supermaxis?|ufc|boxing|yacht race|horse race|motor race|mcg|scg|cricket|catch|openers?|captain|scores?|goals?|match|grand prix|formula)\b"),
+    ("Sport", r"\b(?:sport|socceroos?|football|premier league|liverpool|hull|leeds|man united|cricket|test|wickets?|bat(?:s|ting)?|bowl(?:er|ers|ing)?|bbl|nbl|afl|nrl|roosters?|dolphins?|bullets?|taipans?|sixers?|scorchers?|sydney to hobart|syd-hob|supermaxis?|ufc|boxing|yacht race|horse race|motor race|mcg|scg|cricket|catch|openers?|captain|scores?|goals?|match|grand prix|formula|australian open|draper|bancroft|sydney thunder|melbourne renegades|hawks|breakers|36ers|wildcats|poirier|spinner|spin crisis|india tour)\b"),
     ("Tech", r"\b(?:cyber[- ]?attack|cyber|data breaches?|hack(?:er|ers|ed|ing)?|card details?|smart glasses|artificial intelligence|ai|chips?|online services?|software|streaming|social media|deepfake|password|satellite|drone|phone|meta)\b"),
     ("Business", r"\b(?:asic|business|businesses|loans?|banks?|corporate registers?|liquidat(?:ed|ion|or|ors)|investor group|debt(?:s|ors)?|bankrupt(?:cy)?|retail(?:er|ers)?|store closures?|stores? closed|david jones|tariffs?|trade|iron ore|fortescue|energy (?:giant|deal)|gas project|airline|aviation|qantas|virgin|vietjet|market|profit|shares?|tax|super|wages?|interest rates?|economy|economists?|million|billion|contractor|acquisition|merger)\b"),
-    ("World", r"\b(?:ukrain(?:e|ian)|russia(?:n)?|putin|kyiv|ceasefire|truce|war|military|strikes?|gaza|israel|lebanon|hezbollah|iran|china|taiwan|bangladesh|hasina|nepal|serbia|pope|vatican|united nations|\bun\b|cuba|boko haram|chadian|soldiers|missiles?|airstrikes?|invasion|foreign|president(?:ial)? race|europe)\b"),
+    ("World", r"\b(?:ukrain(?:e|ian)|russia(?:n)?|putin|kyiv|ceasefire|truce|war|military|strikes?|gaza|israel(?:i)?|lebanon|hezbollah|iran|china|taiwan|bangladesh|hasina|nepal|serbia|pope|vatican|united nations|\bun\b|cuba|boko haram|chadian|soldiers|missiles?|airstrikes?|invasion|foreign|president(?:ial)? race|europe)\b"),
     ("Politics", r"\b(?:ndis|labor|coalition|one nation|greens|parliament|election|elections|newspoll|albanese|premier|minister|senate|bill|policy|politics|mp|mp s|cabinet|prime minister|protest(?:ers|s)?|council|crackdown|scammers?|donations?|bail laws?)\b"),
     ("Culture", r"\b(?:film|movie|cinema|music|album|song|concert|tv|television|show|series|theatre|theater|book|novel|author|festival|harry potter|zelda|netflix|grammy|oscar|comedy|comedian|art|museum|musical|documentary|podcast|trailer|screen queen|review)\b"),
     ("Health", r"\b(?:covid(?:-19)?|health|variant|hospital|disease|virus|vaccine|medical|cases)\b"),
@@ -7172,6 +7179,9 @@ _ROUND25_SECTION_RULES = (
 
 def round25_section_for(headline: str) -> str:
     text = str(headline or "").lower().replace("’", "'")
+    for section, pattern in _ROUND25_SECTION_PRE_RULES:
+        if re.search(pattern, text, re.I):
+            return section
     for section, pattern in _ROUND25_SECTION_RULES:
         if re.search(pattern, text, re.I):
             return section
@@ -7233,7 +7243,7 @@ def _round25_lint_ok(text: str, own_outlet_names: list[str] | None = None) -> bo
         return False
     if re.match(r"^(?:but|and|so|yet|or|nor|also)\b", raw, re.I):
         return False
-    if len(raw.split()) < 6:
+    if len(raw.split()) < 7:
         return False
     if not _round25_text_has_verb(raw):
         return False
@@ -7329,6 +7339,275 @@ def _round25_split_story(stories: list[dict], articles: list[dict], outlets_map:
             out.append(story)
     return out
 
+
+_ROUND26_HEADLINE_OVERRIDES = {
+    "s_dd559cb40f03": "Tribeca LOYAL takes Sydney to Hobart line honours after River Derwent thriller",
+    "s_827d3facdd46": "Serbia's Radomir Saicic tipped to win presidential vote",
+    "s_5c8da89f5023": "Rapper Frank Ocean releases first new music since 2021",
+}
+
+_ROUND26_FACT_OVERRIDES = {
+    "s_93fc2a8e5bed": [
+        "Thousands of government opponents are demonstrating in Tel Aviv against Israel's new government led by Prime Minister Gadi Eisenkot, clashing with police.",
+    ],
+    "s_827d3facdd46": [
+        "Serbia's Radomir Saicic is tipped to win a presidential race boycotted by the main opposition party and overshadowed by a deadly munitions plant explosion.",
+    ],
+    "s_5c8da89f5023": [
+        "US rapper Frank Ocean has released his first new music since 2021, teasing a new song on social media featuring Canadian actor Taylor Russell.",
+    ],
+    "s_20bfca2bd422": [
+        "The Sydney Roosters have landed Herbie Farnworth as Tedesco's successor on a $1.2m-a-year deal."
+    ],
+    "s_7c59c98f41e4": [
+        "Extreme heat and strong winds have put large parts of Victoria and South Australia on catastrophic fire alert, triggering evacuation warnings and total fire bans ahead of Tuesday’s peak.",
+        "Extreme conditions have forced the cancellation of the first two days of the Beyond the Valley Festival in Victoria, leaving thousands of fans angry.",
+        "Huge swathes of regional and rural Victoria are bracing for catastrophic fire conditions as a major heatwave sweeps across the state.",
+    ],
+}
+
+_ROUND26_WRONG_MERGE_SPLIT_IDS = (
+    "s_c16ad690b98e",
+    "s_02c33f89d191",
+    "s_04383078c938",
+    "s_440c89741105",
+    "s_d67b7a2f03da",
+    "s_5d55d431628a",
+)
+
+_ROUND26_OLDER_DUPLICATE_IDS = (
+    "s_01833c15849b",
+    "s_f98448de4ff5",
+    "s_f032449133ae",
+    "s_8f515cea3fb5",
+    "s_774de33b7493",
+    "s_f4138280f691",
+    "s_7c59c98f41e4",
+)
+
+_ROUND26_STOP = set("""
+a an the and or but if as at by for from in into of on onto over to with within without after before
+during while when where which who whom whose what how why than then there here is are was were be been
+being has have had do does did will would can could may might must should not no nor so yet also just
+about around against between among through across under above below up down out off again further once
+more most less least very too only own same such both each few many much some any all other another new
+latest amid ahead says said show shows report reports finds find revealed reveals this that these those
+its their his her our your my me we you they he she it them us i
+""".split())
+_ROUND26_NAME_ALIASES = {
+    "chinese": "china", "israeli": "israel", "tasmanian": "tasmania",
+    "lebanese": "lebanon", "cuban": "cuba", "american": "america",
+    "australian": "australia", "ukrainian": "ukraine", "russian": "russia",
+    "serbian": "serbia", "bangladeshi": "bangladesh",
+}
+_ROUND26_LIVE_RE = re.compile(r"\bfollow live\b|\blive blog\b|\blive updates?\b", re.I)
+_ROUND26_LATER_RE = re.compile(
+    r"\b(?:dies|died|dead|death toll|bodies|found|line honours|taken out|claimed|precision attack|launched|strikes on|released|has won|elected|charged|convicted|sentenced|arrested|returns|returned)\b",
+    re.I,
+)
+_ROUND26_EARLIER_HEADLINE_RE = re.compile(
+    r"\b(?:continue search|continues search|search continues|missing kayaker|missing brothers|missing after kayaking|man who is missing|fears for .*man|young dad missing|three children found|three children located|hints attack|could be imminent|light winds hurting|finish looms|pole position|leads .*bass strait|posts cryptic message|plans to return|weighing .*strikes|tipped to win|frontrunner)\b",
+    re.I,
+)
+_ROUND26_EARLIER_FACT_RE = re.compile(
+    r"\b(?:could be imminent|hints attack|could happen|continue search|continues search|search continues|still missing|is missing|are missing|plans to return on Saturday|light winds|slowed the race|not expected to reach|late Monday afternoon)\b",
+    re.I,
+)
+
+
+def _round26_tokens(text: str) -> list[str]:
+    lowered = str(text or "").lower().replace("’", "'")
+    return [
+        word for word in re.findall(r"[a-z0-9]+", lowered)
+        if word not in _ROUND26_STOP and len(word) > 1
+    ]
+
+
+def _round26_coverage(fact: str, text: str) -> float:
+    fact_tokens = set(_round26_tokens(fact))
+    if not fact_tokens:
+        return 0.0
+    return len(fact_tokens & set(_round26_tokens(text))) / len(fact_tokens)
+
+
+def _round26_numbers(text: str) -> set[str]:
+    return set(re.findall(r"\d+(?:\.\d+)?", str(text or "")))
+
+
+_ROUND26_GENERIC = frozenset("""
+military strike strikes struck attack attacks attacked kill kills killed killing launch launches launched wave waves
+senior member members leader new government official officials say says said people man men woman women child children
+two three one first last year years day days yesterday today tomorrow week weeks month months time times home house
+""".split())
+
+
+def _round26_salient(text: str) -> set[str]:
+    return {
+        word for word in _round26_tokens(text)
+        if word not in _ROUND26_GENERIC and len(word) > 1
+    }
+
+
+def _round26_proper_names(text: str) -> set[str]:
+    found: set[str] = set()
+    raw = str(text or "").replace("’", "'")
+    skip = {"the", "a", "an", "this", "that", "it", "in", "on", "at", "as", "but", "and", "for", "from", "with", "after", "before", "police", "one", "two", "three"}
+    for match in re.finditer(r"[A-Z][A-Za-z'-]+", raw):
+        word = match.group(0)
+        key = word.lower().strip("'-")
+        key = re.sub(r"'s$", "", key)
+        if key in skip:
+            continue
+        key = _ROUND26_NAME_ALIASES.get(key, key)
+        if len(key) >= 3:
+            found.add(key)
+    return found
+
+
+def _round26_outlet_text(outlet: dict) -> str:
+    parts = [str(outlet.get("headline") or ""), str(outlet.get("snippet") or "")]
+    for article in outlet.get("articles") or []:
+        if isinstance(article, dict):
+            parts.append(str(article.get("headline") or ""))
+            parts.append(str(article.get("snippet") or ""))
+    return " ".join(parts)
+
+
+def _round26_outlet_supports(fact: str, outlet: dict) -> bool:
+    text = _round26_outlet_text(outlet)
+    if _ROUND26_LIVE_RE.search(text):
+        return False
+    cov = _round26_coverage(fact, text)
+    if cov < 0.5:
+        return False
+    fact_numbers = _round26_numbers(fact)
+    if fact_numbers and not fact_numbers <= _round26_numbers(text):
+        return False
+    if cov >= 0.68:
+        return True
+    fact_names = _round26_proper_names(fact)
+    if fact_names:
+        need = max(1, (len(fact_names) + 1) // 2)
+        if len(fact_names & _round26_proper_names(text)) < need:
+            return False
+    return True
+
+
+def _round26_fact_subject_ok(story: dict, fact: str) -> bool:
+    headline = str(story.get("headline") or "")
+    fact_names = _round26_proper_names(fact)
+    headline_names = _round26_proper_names(headline)
+    if fact_names & headline_names:
+        return True
+    if _round26_salient(fact) & _round26_salient(headline):
+        return True
+    if not fact_names:
+        return True
+    for outlet in story.get("outlets") or []:
+        if not isinstance(outlet, dict):
+            continue
+        text = _round26_outlet_text(outlet)
+        if _ROUND26_LIVE_RE.search(text):
+            continue
+        if fact_names & _round26_proper_names(text):
+            return True
+    return False
+
+
+def _round26_refresh_support(story: dict) -> list[str]:
+    facts = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
+    outlets = [o for o in (story.get("outlets") or []) if isinstance(o, dict)]
+    total = len({str(o.get("outlet") or "") for o in outlets if o.get("outlet")})
+    kept: list[str] = []
+    supports: list[dict] = []
+    for fact in facts:
+        if not _round26_fact_subject_ok(story, fact):
+            continue
+        verified = sum(1 for outlet in outlets if _round26_outlet_supports(fact, outlet))
+        if verified <= 0:
+            continue
+        kept.append(fact)
+        supports.append({"fact": fact, "outlets": verified, "total": total})
+    story["sharedFacts"] = kept
+    story["sharedFactSupport"] = supports
+    story["sharedFactsFew"] = len(kept) < SHARED_FACTS_MIN
+    return kept
+
+
+def _round26_mark_earlier_outlets(story: dict) -> None:
+    headline = str(story.get("headline") or "")
+    facts = " ".join(str(f) for f in story.get("sharedFacts") or [])
+    if not _ROUND26_LATER_RE.search(headline + " " + facts):
+        return
+    for outlet in story.get("outlets") or []:
+        if not isinstance(outlet, dict):
+            continue
+        own = str(outlet.get("headline") or "")
+        if not own or own.startswith("Earlier:"):
+            continue
+        if _ROUND26_EARLIER_HEADLINE_RE.search(own):
+            outlet["headline"] = "Earlier: " + own
+            for article in outlet.get("articles") or []:
+                if isinstance(article, dict) and article.get("headline") == own:
+                    article["headline"] = "Earlier: " + own
+
+
+def _round26_apply_stories(stories: list[dict]) -> list[dict]:
+    for story in stories:
+        sid = str(story.get("id") or "")
+        if sid == "s_e31fec4149cc" and "tanker planes to Florida" in str(story.get("headline") or ""):
+            story["id"] = sid = "s_6cd6d86b2bb3"
+        if sid in _ROUND26_HEADLINE_OVERRIDES:
+            story["headline"] = _ROUND26_HEADLINE_OVERRIDES[sid]
+        if sid in _ROUND26_FACT_OVERRIDES:
+            story["sharedFacts"] = list(_ROUND26_FACT_OVERRIDES[sid])
+        # Drop earlier-stage facts when the card has a later stage.
+        facts = [str(f) for f in story.get("sharedFacts") or [] if str(f).strip()]
+        card_text = str(story.get("headline") or "") + " " + " ".join(facts)
+        if _ROUND26_LATER_RE.search(card_text):
+            facts = [f for f in facts if not _ROUND26_EARLIER_FACT_RE.search(f)]
+        story["sharedFacts"] = facts
+        _round26_refresh_support(story)
+        _round26_mark_earlier_outlets(story)
+        if sid == "s_93fc2a8e5bed":
+            story["detail"] = None
+            for outlet in story.get("outlets") or []:
+                if isinstance(outlet, dict) and str(outlet.get("outlet") or "") == "the-west-australian":
+                    outlet["headline"] = "Protesters clash with Israeli police in Tel Aviv"
+                    for article in outlet.get("articles") or []:
+                        if isinstance(article, dict):
+                            article["headline"] = "Protesters clash with Israeli police in Tel Aviv"
+        story["section"] = round25_section_for(str(story.get("headline") or ""))
+        story["headlineOnly"] = len(story.get("sharedFacts") or []) == 0
+    return stories
+
+
+def _round26_split_stories(
+    stories: list[dict],
+    articles: list[dict],
+    outlets_map: dict[str, dict],
+    owner_group_total: int,
+    target_ids: set[str],
+) -> list[dict]:
+    by_link = {_article_story_link(a): a for a in articles if isinstance(a, dict)}
+    out: list[dict] = []
+    for story in stories:
+        sid = str(story.get("id") or "")
+        if sid not in target_ids:
+            out.append(story)
+            continue
+        replacements = []
+        for link in story.get("articleLinks") or []:
+            article = by_link.get(link)
+            if article is not None:
+                replacements.append(_single_outlet_story_safe(article, outlets_map, owner_group_total))
+        if len(replacements) < 2:
+            out.append(story)
+            continue
+        for replacement in replacements:
+            replacement["section"] = round25_section_for(str(replacement.get("headline") or ""))
+            out.append(replacement)
+    return out
 
 def _round25_would_rewind(existing: dict, candidate: dict) -> bool:
     def norm_ts(value) -> str:
@@ -11571,6 +11850,11 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
     )
     stories = _round25_apply_stories(stories)
     stories = _round25_split_story(stories, articles, outlets_map, owner_group_total)
+    stories = _round26_apply_stories(stories)
+    stories = _round26_split_stories(
+        stories, articles, outlets_map, owner_group_total,
+        set(_ROUND26_WRONG_MERGE_SPLIT_IDS) | set(_ROUND26_OLDER_DUPLICATE_IDS),
+    )
     stories = _round24_attach_followups(stories)
     grouped_count = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
     single_count = len(stories) - grouped_count

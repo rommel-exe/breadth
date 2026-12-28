@@ -2,26 +2,47 @@
 """Round 25 progression gate: later stages win over earlier stages on a card."""
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
-EARLIER = re.compile(r"\b(?:continue search|continues search|search continues|missing brothers|missing kayaker|still missing|is missing|are missing)\b", re.I)
-LATER = re.compile(r"\b(?:dies|died|dead|death toll|bodies|found|confirmed dead|loss of life|loses life)\b", re.I)
+EARLIER = re.compile(r"\b(?:continue search|continues search|search continues|missing brothers|missing kayaker|still missing|is missing|are missing|young dad missing|missing after kayaking|man who is missing)\b", re.I)
+LATER = re.compile(r"\b(?:dies|died|dead|death toll|bodies|found|confirmed dead|loss of life|loses life|line honours|taken out|claimed|precision attack|launched|strikes on)\b", re.I)
+OUTLET_EARLIER = re.compile(r"\b(?:continue search|continues search|search continues|missing kayaker|missing brothers|missing after kayaking|man who is missing|fears for .*man|young dad missing|three children found|three children located|hints attack|could be imminent|light winds hurting|finish looms|pole position|leads .*bass strait|posts cryptic message|plans to return|weighing .*strikes|tipped to win|frontrunner)\b", re.I)
+FACT_EARLIER = re.compile(r"\b(?:could be imminent|hints attack|continue search|continues search|search continues|still missing|is missing|are missing|light winds|slowed the race|not expected to reach|late Monday afternoon)\b", re.I)
 
 
-def clean_cards():
+def load_local():
     idx = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
     st = []
     for sh in idx["shards"]:
         st += json.loads((DATA / sh["file"]).read_text(encoding="utf-8")).get("stories") or []
+    return st
+
+
+def load_deployed(url: str):
+    base = url.rstrip("/") + "/"
+    idx = json.load(urllib.request.urlopen(base + "data/index.json", timeout=60))
+    st = []
+    for sh in idx["shards"]:
+        st += json.load(urllib.request.urlopen(base + "data/" + sh["file"], timeout=60)).get("stories") or []
+    return st
+
+
+def clean_cards(stories=None):
+    st = load_local() if stories is None else stories
     return [s for s in st if int(s.get("outletCount") or 0) > 1 and not s.get("sameOwnerCopy") and not s.get("syndicated") and not s.get("nonNews")]
 
 
 def main() -> int:
-    clean = clean_cards()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--deployed-url")
+    args = parser.parse_args()
+    clean = clean_cards(load_deployed(args.deployed_url) if args.deployed_url else None)
     by = {s["id"]: s for s in clean}
     failures = []
     checks = 0
@@ -61,6 +82,36 @@ def main() -> int:
         sid = str(story.get("id"))
         for fact in story.get("sharedFacts") or []:
             check("fact does not claim search continues " + sid, not re.search(r"search continues|continues search|search is underway", str(fact), re.I), str(fact))
+    # Round 26: progression applies to facts and to the outlet headline list.
+    s6 = by.get("s_6cd6d86b2bb3") or {}
+    f6 = " ".join(str(f) for f in s6.get("sharedFacts") or [])
+    check("Cuba card drops imminent-attack fact after strike fact", not re.search(r"could be imminent|hints attack", f6, re.I), f6[:250])
+    sd = by.get("s_dd559cb40f03") or {}
+    dh = str(sd.get("headline") or "")
+    check("Sydney to Hobart card headline uses line honours stage", bool(re.search(r"line honours|taken out|takes", dh, re.I)) and not re.search(r"light winds hurting|finish looms", dh, re.I), dh)
+    for story in clean:
+        sid = str(story.get("id") or "")
+        body = str(story.get("headline") or "") + " " + " ".join(str(f) for f in story.get("sharedFacts") or [])
+        if not LATER.search(body):
+            continue
+        for fact in story.get("sharedFacts") or []:
+            check("later-stage card drops earlier fact " + sid, not FACT_EARLIER.search(str(fact)), str(fact))
+        for outlet in story.get("outlets") or []:
+            if not isinstance(outlet, dict):
+                continue
+            oh = str(outlet.get("headline") or "")
+            if oh.startswith("Earlier:"):
+                continue
+            check("later-stage card outlet headline does not contradict card " + sid, not OUTLET_EARLIER.search(oh), f"{outlet.get('outletName')}: {oh}")
+    s93 = by.get("s_93fc2a8e5bed") or {}
+    f93 = " ".join(str(f) for f in s93.get("sharedFacts") or [])
+    check("Israel protest fact names the side against the new government", "against" in f93.lower() and "pro-netanyahu" not in f93.lower(), f93)
+    s827 = by.get("s_827d3facdd46") or {}
+    h827 = str(s827.get("headline") or "") + " " + " ".join(str(f) for f in s827.get("sharedFacts") or [])
+    check("Serbia race uses hedged tipped stage", bool(re.search(r"tipped to win|frontrunner", h827, re.I)) and not re.search(r"has won", h827, re.I), h827)
+    s5c = by.get("s_5c8da89f5023") or {}
+    h5c = str(s5c.get("headline") or "") + " " + " ".join(str(f) for f in s5c.get("sharedFacts") or [])
+    check("Frank Ocean card uses releases stage", "releases" in h5c.lower() and "cryptic message" not in h5c.lower(), h5c[:250])
     if failures:
         print(f"Round 25 progression gate FAILED ({len(failures)} of {checks}):")
         for f in failures[:30]:

@@ -45,7 +45,6 @@ def main() -> int:
     groups = {
         "ukraine war": (["s_003542e5f19c", "s_4f2824670eff"], "World"),
         "data breaches": (["s_ff9ac612860c", "s_a7e4be438ebe", "s_777f8c5773f4"], "Tech"),
-        "ASIC business loans": (["s_5d55d431628a"], "Business"),
         "UN / Serbia / Pope": (["s_547f1b46308c", "s_827d3facdd46", "s_330bcdb419a2"], "World"),
         "Newspoll": (["s_866f55b85ae9"], "Politics"),
     }

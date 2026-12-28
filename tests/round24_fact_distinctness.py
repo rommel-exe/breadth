@@ -52,7 +52,7 @@ def main() -> int:
         if not ok:
             failures.append(f"{label}: {detail}" if detail else label)
 
-    check("clean card count is 102", len(clean) == 106, str(len(clean)))
+    check("clean card count is 93", len(clean) == 93, str(len(clean)))
     fact_total = 0
     for story in clean:
         sid = str(story.get("id"))
@@ -100,7 +100,7 @@ def main() -> int:
         for item in failures[:40]:
             print(" -", item)
         return 1
-    print(f"Round 24 fact distinctness gate PASS: {checks} checks; 106 clean cards; {fact_total} shared facts; duplicate, sentence and column-voice gates active; 6 audited fact cards fixed")
+    print(f"Round 24 fact distinctness gate PASS: {checks} checks; {len(clean)} clean cards; {fact_total} shared facts; duplicate, sentence and column-voice gates active; 6 audited fact cards fixed")
     return 0
 
 

@@ -1,35 +1,63 @@
 #!/usr/bin/env python3
-"""Round 24 empty-card gate.
+"""Round 24 → 26 empty-card gate.
 
-Checks the two fillable cards are non-empty, allows s_7b1b5c9f92cb to stay
-empty, and requires the hand check to record that allowed empty card.
+Reads every clean multi-outlet card from local or deployed live data. A card
+with no shared fact and no detail must show the headline-only state and have
+outlet headlines. Only the approved headline-only cards may be empty.
 """
 from __future__ import annotations
 
+import argparse
 import json
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
 SPEC = ROOT / "tests" / "round24_empty_cards.json"
-HAND = ROOT / "tests" / "round24_hand_check.json"
 
 
-def load_stories() -> dict[str, dict]:
+def load_local() -> list[dict]:
     index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
-    stories: dict[str, dict] = {}
+    stories: list[dict] = []
     for shard in index.get("shards", []):
         payload = json.loads((DATA / shard["file"]).read_text(encoding="utf-8"))
-        for story in payload.get("stories") or []:
-            stories[str(story.get("id"))] = story
+        stories.extend(payload.get("stories") or [])
+    return stories
+
+
+def load_deployed(url: str) -> list[dict]:
+    base = url.rstrip("/") + "/"
+    with urllib.request.urlopen(base + "data/index.json", timeout=60) as response:
+        index = json.load(response)
+    stories: list[dict] = []
+    for shard in index.get("shards", []):
+        with urllib.request.urlopen(base + "data/" + shard["file"], timeout=60) as response:
+            payload = json.load(response)
+        stories.extend(payload.get("stories") or [])
     return stories
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--deployed-url")
+    args = parser.parse_args()
+    stories = load_deployed(args.deployed_url) if args.deployed_url else load_local()
+    clean = [
+        story for story in stories
+        if int(story.get("outletCount") or 0) > 1
+        and not story.get("sameOwnerCopy")
+        and not story.get("syndicated")
+        and not story.get("nonNews")
+    ]
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
-    hand = json.loads(HAND.read_text(encoding="utf-8"))
-    hand_cards = {str(card.get("id")): card for card in hand.get("cards") or []}
-    stories = load_stories()
+    allowed = {
+        str(entry.get("id"))
+        for entry in spec.get("cards") or []
+        if entry.get("expected_empty")
+    }
+    app = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+    headline_only_sentence = "Headline agreement only: outlets share this headline, but no shared fact is supported yet."
     failures: list[str] = []
     checks = 0
 
@@ -39,32 +67,38 @@ def main() -> int:
         if not ok:
             failures.append(f"{label}: {detail}" if detail else label)
 
-    entries = spec.get("cards") or []
-    check("empty-card spec lists 3 cards", len(entries) == 3, str(len(entries)))
-    for entry in entries:
-        sid = str(entry.get("id"))
-        story = stories.get(sid) or {}
+    empty_ids: list[str] = []
+    check("UI shows headline-only state sentence", headline_only_sentence in app)
+    for story in clean:
+        sid = str(story.get("id") or "")
         facts = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
         detail = story.get("detail") if isinstance(story.get("detail"), dict) else None
         detail_text = str(detail.get("text") or "").strip() if detail else ""
-        hand_card = hand_cards.get(sid) or {}
-        if entry.get("expected_empty"):
-            check("allowed empty card stays empty " + sid, not facts and not detail_text, f"facts={facts} detail={detail_text}")
-            check("allowed empty card recorded in hand check " + sid, hand_card.get("empty_status") == "empty_allowed" and bool(str(hand_card.get("empty_reason") or "").strip()), str(hand_card.get("empty_status")))
-        else:
-            check("fillable card is non-empty " + sid, bool(facts) or bool(detail_text), f"facts={facts} detail={detail_text}")
-            required = str(entry.get("detail_required") or "")
-            if required:
-                combined = " ".join(facts + [detail_text])
-                check("filled card carries source detail " + sid, required.lower() in combined.lower(), combined[:200])
-            check("filled card recorded in hand check " + sid, hand_card.get("empty_status") == "filled" and bool(str(hand_card.get("empty_reason") or "").strip()), str(hand_card.get("empty_status")))
+        if facts or detail_text:
+            continue
+        empty_ids.append(sid)
+        check("empty card is approved headline-only " + sid, sid in allowed, sid)
+        check("empty card has headline-only state " + sid, story.get("headlineOnly") is True, str(story.get("headlineOnly")))
+        check("empty card shows outlet headlines " + sid, bool([o for o in story.get("outlets") or [] if isinstance(o, dict) and str(o.get("headline") or "").strip()]))
 
+    for sid in sorted(allowed):
+        story = next((s for s in clean if str(s.get("id")) == sid), None)
+        check("approved headline-only card exists " + sid, story is not None)
+        if story is not None:
+            check(
+                "approved headline-only card has no fact and no detail " + sid,
+                not story.get("sharedFacts") and not story.get("detail"),
+                str(story.get("sharedFacts"))[:120],
+            )
     if failures:
         print(f"Round 24 empty-card gate FAILED ({len(failures)} of {checks} checks):")
         for item in failures[:30]:
             print(" -", item)
         return 1
-    print(f"Round 24 empty-card gate PASS: {checks} checks; 2 cards filled; 1 empty card allowed and recorded in hand check")
+    print(
+        f"Round 24 empty-card gate PASS: {checks} checks; clean={len(clean)}; "
+        f"empty cards={len(empty_ids)} all show headline-only state and outlet headlines: {', '.join(empty_ids)}"
+    )
     return 0
 
 

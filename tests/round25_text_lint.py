@@ -40,6 +40,7 @@ def main() -> int:
         "It is short.",
         "Six years and 40,000 auditions.",
         "A large photo of the quiet beach.",
+        "Victorians warned of catastrophic fire danger.",
     ]:
         check("synthetic lint reject " + bad[:25], not c._round25_lint_ok(bad, []), bad)
     for good in [
@@ -61,6 +62,7 @@ def main() -> int:
     check("Joel Davies detail removed", not isinstance(by.get("s_7a8078df5141", {}).get("detail"), dict), str(by.get("s_7a8078df5141", {}).get("detail")))
     check("Harry Potter junk detail removed", not isinstance(by.get("s_b6e6412fbc57", {}).get("detail"), dict), str(by.get("s_b6e6412fbc57", {}).get("detail")))
     check("ASIC meta detail removed", not isinstance(by.get("s_5d55d431628a", {}).get("detail"), dict), str(by.get("s_5d55d431628a", {}).get("detail")))
+    check("5-word fire danger fact gone from clean cards", not any("Victorians warned of catastrophic fire danger." in str(f) for x in clean for f in x.get("sharedFacts") or []))
     if failures:
         print(f"Round 25 text lint FAILED ({len(failures)} of {checks}):")
         for f in failures[:30]:

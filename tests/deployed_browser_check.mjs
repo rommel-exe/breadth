@@ -435,7 +435,9 @@ try {
     ["s_64e8cbf9ab1f", "JK Rowling loves the new Harry Potter"],
     ["s_0bd4c491ead6", "Furious music fans stranded"],
     ["s_ff9ac612860c", "Credit card details of more than 18,000 Electrolux"],
-    ["s_5d55d431628a", "Banks shut out of Australia"],
+    ["s_4c167472bed4", "Israel launches wave of strikes on eastern Lebanon"],
+    ["s_6cd6d86b2bb3", "US military repositions 19 tanker planes to Florida"],
+    ["s_dd559cb40f03", "Tribeca LOYAL takes Sydney to Hobart line honours"],
     ["s_547f1b46308c", "UN confirms Catherine Pollard"],
   ];
   for (const [sid, query] of liveSamples) {
