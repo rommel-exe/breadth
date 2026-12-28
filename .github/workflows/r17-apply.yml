@@ -8,8 +8,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Check out repository
+      - name: Check out repository with history
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore the Round 17 data snapshot (1677 articles, 1138 stories, updated 2026-12-27T20:57:44Z)
+        run: |
+          set -euo pipefail
+          SNAP=""
+          for sha in $(git rev-list --all -- docs/data/index.json); do
+            if git show "$sha:docs/data/index.json" | grep -q '"updated": "2026-12-27T20:57:44Z"'; then
+              SNAP="$sha"
+              break
+            fi
+          done
+          test -n "$SNAP"
+          echo "Restoring docs/data from $SNAP"
+          git checkout "$SNAP" -- docs/data
       - name: Download and apply Round 17 payload
         run: |
           set -euo pipefail
@@ -18,7 +33,7 @@ jobs:
           tar -xzf /tmp/r17.tar.gz -C .
           git apply --whitespace=nowarn .github/r17.patch
           rm .github/r17.patch
-      - name: Regroup saved live data with Round 17 extractor
+      - name: Regroup restored snapshot with Round 17 extractor
         run: |
           set -euo pipefail
           PYTHONDONTWRITEBYTECODE=1 python3 tools/regroup_live.py > /tmp/regroup.log 2>&1
