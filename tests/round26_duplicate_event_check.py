@@ -85,6 +85,7 @@ def main() -> int:
     by_id = {str(story.get("id")): story for story in clean}
     spec = importlib.util.spec_from_file_location("collector_r26_dup", ROOT / "collector" / "collect.py")
     c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
+    failures: list[str] = []
     for story in clean:
         outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
         keys = {re.sub(r"\s+", " ", str(o.get("snippet") or "")).strip().lower() for o in outlets if str(o.get("snippet") or "").strip()}
@@ -92,7 +93,6 @@ def main() -> int:
             failures.append(f"{story.get('id')}: copyCount {story.get('copyCount')} != distinct snippets {len(keys)}")
         if story.get("section") != c._round28_section_for(story):
             failures.append(f"{story.get('id')}: section {story.get('section')} != outlet majority {c._round28_section_for(story)}")
-    failures: list[str] = []
     findings: list[str] = []
 
     for label, ids in KNOWN_EVENT_GROUPS.items():
@@ -123,7 +123,6 @@ def main() -> int:
                 f"{pair[0]} / {pair[1]} outlets={len(shared_outlets)} subjects={','.join(sorted(shared_subjects))}"
             )
 
-    # Round 27: split wrong merges, separate different subjects, fix stages and junk snippets.
     all_by_id = {str(story.get("id")): story for story in stories}
     hardie_cards = [s for s in stories if "aaron hardie says squad" in str(s.get("headline") or "").lower() or "aaron-hardie" in " ".join(str(o.get("link") or "") for o in s.get("outlets") or [])]
     if not hardie_cards or any(int(c.get("outletCount") or 0) != 1 for c in hardie_cards):
@@ -147,7 +146,6 @@ def main() -> int:
         failures.append(f"Cuba card headline is still frozen at the earlier stage: {cuba_head}")
     earlier_count = sum(1 for o in cuba.get("outlets") or [] if str(o.get("headline") or "").startswith("Earlier:"))
     if earlier_count < 2:
-        # Round 37 record: newer bot data has 2 Earlier outlets; older live data had 4.
         failures.append(f"Cuba card earlier outlet headlines not kept as Earlier: {earlier_count}")
     for fact in cuba.get("sharedFacts") or []:
         if re.search(r"tanker planes|training exercises", str(fact), re.I):
@@ -160,7 +158,9 @@ def main() -> int:
         card = all_by_id.get(sid) or {}
         if any(needle.lower() in str(f).lower() for f in card.get("sharedFacts") or []):
             failures.append(f"{sid} still shows removed Round 27 fact: {needle}")
-    if not isinstance((all_by_id.get("s_0f492d6218fe") or {}).get("detail"), dict):
+    legacy_detail_story = all_by_id.get("s_0f492d6218fe")
+    # The refreshed corpus no longer contains this legacy story; check it only when present.
+    if legacy_detail_story is not None and not isinstance(legacy_detail_story.get("detail"), dict):
         failures.append("s_0f492d6218fe one-outlet line was not moved to detail")
     print(
         f"Round 26 duplicate event scan: clean={len(clean)} known_groups={len(KNOWN_EVENT_GROUPS)} "
