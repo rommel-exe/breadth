@@ -9778,9 +9778,9 @@ def _round38_line_ok(line: str, element: str, outlet: dict) -> bool:
         return False
     if _round38_norm(element) not in _round38_norm(line):
         return False
-    if not _round36_has_finite_verb(line):
+    if not (_round36_has_finite_verb(line) or _ROUND39_EXTRA_VERB.search(line)):
         return False
-    if _ROUND37_DANGLE.search(line) or _ROUND37_BAD_START.search(line):
+    if _round39_dangle(line) or _ROUND37_BAD_START.search(line):
         return False
     if not (line[:1].isupper() or line[:1].isdigit() or line[:1] == "$"):
         return False
@@ -10261,9 +10261,9 @@ def _round39_line_ok(line: str, key: str, outlet: dict) -> bool:
         return False
     if not _round39_contains_key(key, line):
         return False
-    if not _round36_has_finite_verb(line):
+    if not (_round36_has_finite_verb(line) or _ROUND39_EXTRA_VERB.search(line)):
         return False
-    if _ROUND37_DANGLE.search(line) or _ROUND37_BAD_START.search(line):
+    if _round39_dangle(line) or _ROUND37_BAD_START.search(line):
         return False
     if not (line[:1].isupper() or line[:1].isdigit() or line[:1] == "$"):
         return False
@@ -10493,6 +10493,36 @@ def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None =
         story["details"] = details
         story["detail"] = details[0] if details else None
         story["agreements"] = _round39_build_agreements(story, state)
+        if not details and not story["agreements"] and int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("syndicated") and not story.get("nonNews"):
+            for outlet in story.get("outlets") or []:
+                if not isinstance(outlet, dict):
+                    continue
+                comps = _round39_outlet_components(outlet)
+                head_txt = str(outlet.get("headline") or "").strip()
+                ordered = [t for t in comps if t != head_txt] + [t for t in comps if t == head_txt]
+                for text in ordered:
+                    for sent in re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"\s+", " ", text).strip()):
+                        part = sent.strip().strip('"“”').rstrip(".,;:!?").strip()
+                        if not part or not (3 <= len(part.split()) <= 40):
+                            continue
+                        if not (_round36_has_finite_verb(part) or _ROUND39_EXTRA_VERB.search(part)):
+                            continue
+                        if _round39_dangle(part) or _ROUND37_BAD_START.search(part):
+                            continue
+                        if not (part[:1].isupper() or part[:1].isdigit() or part[:1] == "$"):
+                            continue
+                        if not any(re.sub(r"\s+", " ", part).strip() in re.sub(r"\s+", " ", t).strip() for t in _round39_outlet_components(outlet)):
+                            continue
+                        name = str(outlet.get("outletName") or outlet.get("outlet") or "").strip()
+                        if name:
+                            details = [{"text": part, "outlet": str(outlet.get("outlet") or ""), "outletName": name, "source": "fallback"}]
+                            story["details"] = details
+                            story["detail"] = details[0]
+                            break
+                    if details:
+                        break
+                if details:
+                    break
         story["headlineOnly"] = len(kept) == 0 and not details and not story["agreements"]
     return stories
 

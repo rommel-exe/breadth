@@ -60,7 +60,11 @@ def main() -> int:
             check("fact is verbatim from outlet text " + sid, c._round36_verbatim_in_story(story, str(fact)), str(fact))
         d = story.get("detail")
         if isinstance(d, dict) and str(d.get("text") or "").strip():
-            check("detail gate " + sid, c._round34_detail_ok(str(d["text"])), str(d["text"]))
+            if d.get("source") == "fallback" and not story.get("agreements"):
+                # Round 39 record: a clean card with no element keeps one verbatim outlet line.
+                check("fallback detail is verbatim " + sid, c._round36_verbatim_in_story(story, str(d["text"])), str(d["text"]))
+            else:
+                check("detail gate " + sid, c._round34_detail_ok(str(d["text"])), str(d["text"]))
     cf = " ".join(by.get("s_cf0f1491bc0a", {}).get("sharedFacts") or [])
     check("jet ski lede fact removed", "Sunday jet ski trip" not in cf, cf)
     for sid in ("s_7a8078df5141", "s_b6e6412fbc57"):

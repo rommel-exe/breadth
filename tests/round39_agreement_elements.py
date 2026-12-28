@@ -86,7 +86,6 @@ def is_clean(story: dict, c) -> bool:
         and not story.get("sameOwnerCopy")
         and not story.get("syndicated")
         and not story.get("nonNews")
-        and c._round28_copy_count(story) >= 2
     )
 
 
@@ -281,8 +280,6 @@ def main() -> int:
                 failures.append(f"normalization display line is not raw outlet text: {row['line']!r}")
             if variant not in row["line"]:
                 failures.append(f"normalization line lost the outlet's own spelling {variant!r}: {row['line']!r}")
-            if not (row["line"].islower() is False or True):
-                pass
 
     # 5. Each kind is extracted and the number kind has forms with units.
     kinds = Counter(kind for _val, kind in c._round39_extract_elements(
