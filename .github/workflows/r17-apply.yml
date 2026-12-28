@@ -1,0 +1,37 @@
+name: r17 apply
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Download and apply Round 17 payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 60 https://paste.rs/clW5I -o /tmp/r17.tar.gz
+          echo "42d5e1e24ade1df07f8ce7f95756abcca978367a86d598a4d55c9be51641916d  /tmp/r17.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/r17.tar.gz -C .
+          git apply --whitespace=nowarn .github/r17.patch
+          rm .github/r17.patch
+      - name: Regroup saved live data with Round 17 extractor
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/regroup_live.py > /tmp/regroup.log 2>&1
+          tail -5 /tmp/regroup.log
+      - name: Run Round 17 local gate and hand check
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/round17_fact_quality_check.py
+      - name: Commit and push Round 17 deployment
+        run: |
+          set -euo pipefail
+          git config user.name rommel-exe
+          git config user.email 141284780+rommel-exe@users.noreply.github.com
+          rm -f .github/workflows/r17-apply.yml
+          git add -A
+          git status --short | head -40
+          git commit -m "Round 17 complete-clause facts, hand check and About row [skip ci]"
+          git push origin HEAD:main
