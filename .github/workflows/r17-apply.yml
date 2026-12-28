@@ -15,16 +15,8 @@ jobs:
       - name: Restore the Round 17 data snapshot (1677 articles, 1138 stories, updated 2026-12-27T20:57:44Z)
         run: |
           set -euo pipefail
-          SNAP=""
-          for sha in $(git rev-list --all -- docs/data/index.json); do
-            if git show "$sha:docs/data/index.json" | grep -q '"updated": "2026-12-27T20:57:44Z"'; then
-              SNAP="$sha"
-              break
-            fi
-          done
-          test -n "$SNAP"
-          echo "Restoring docs/data from $SNAP"
-          git checkout "$SNAP" -- docs/data
+          git checkout 3c425c3fd1a1cdb507f4f615ab4b36af1c48bfed -- docs/data
+          echo "Restored docs/data from 3c425c3fd1a1"
       - name: Download and apply Round 17 payload
         run: |
           set -euo pipefail
