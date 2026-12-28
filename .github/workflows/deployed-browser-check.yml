@@ -14,6 +14,8 @@ on:
       - "tests/round13_fact_quality_check.py"
       - "tests/round14_fact_quality_check.py"
       - "tests/round16_fact_quality_check.py"
+      - "tests/round17_fact_quality_check.py"
+      - "tests/round17_hand_check.json"
       - ".github/workflows/deployed-browser-check.yml"
   workflow_run:
     workflows:
@@ -115,8 +117,8 @@ jobs:
           print("PASS freshness: newest article is no more than 3 hours old")
           PY
 
-      - name: Run Round 16 real-detail, provenance and duplicate gate on deployed data
-        run: python3 tests/round16_fact_quality_check.py --deployed-url https://rommel-exe.github.io/breadth/
+      - name: Run Round 17 complete-clause, hand-check, provenance and contradiction gate on deployed data
+        run: python3 tests/round17_fact_quality_check.py --deployed-url https://rommel-exe.github.io/breadth/
 
       - name: Install Playwright Chromium
         run: |
