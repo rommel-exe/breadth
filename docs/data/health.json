@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-28T13:02:07Z",
+      "lastNewAt": "2026-12-28T16:02:00Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -80,7 +80,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-28T11:02:05Z",
+      "lastNewAt": "2026-12-28T16:02:00Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-28T13:31:46Z",
+      "lastNewAt": "2026-12-28T16:02:00Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -104,6 +104,22 @@
     {
       "outlet": "the-australian",
       "name": "The Australian",
+      "status": "ok",
+      "healthy": true,
+      "rejected": 0,
+      "issues": [],
+      "sourceNote": null,
+      "mainFeedFailed": false,
+      "primary": "bing",
+      "fallback": "google-news",
+      "lastNewAt": "2026-12-28T16:02:00Z",
+      "noNew24h": false,
+      "backup429": 2,
+      "backup429Day": "2026-12-29"
+    },
+    {
+      "outlet": "herald-sun",
+      "name": "Herald Sun",
       "status": "degraded",
       "healthy": false,
       "rejected": 0,
@@ -115,25 +131,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-28T13:31:46Z",
+      "lastNewAt": "2026-12-28T16:02:00Z",
       "noNew24h": false,
-      "backup429": 1,
-      "backup429Day": "2026-12-29"
-    },
-    {
-      "outlet": "herald-sun",
-      "name": "Herald Sun",
-      "status": "ok",
-      "healthy": true,
-      "rejected": 0,
-      "issues": [],
-      "sourceNote": null,
-      "mainFeedFailed": false,
-      "primary": "bing",
-      "fallback": "google-news",
-      "lastNewAt": "2026-12-28T13:31:46Z",
-      "noNew24h": false,
-      "backup429": 1,
+      "backup429": 2,
       "backup429Day": "2026-12-29"
     },
     {
@@ -147,9 +147,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-28T13:31:46Z",
+      "lastNewAt": "2026-12-28T16:02:00Z",
       "noNew24h": false,
-      "backup429": 1,
+      "backup429": 2,
       "backup429Day": "2026-12-29"
     },
     {
@@ -166,9 +166,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-28T13:31:46Z",
+      "lastNewAt": "2026-12-28T16:02:00Z",
       "noNew24h": false,
-      "backup429": 1,
+      "backup429": 2,
       "backup429Day": "2026-12-29"
     },
     {
@@ -185,9 +185,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-28T13:02:07Z",
+      "lastNewAt": "2026-12-28T16:02:00Z",
       "noNew24h": false,
-      "backup429": 1,
+      "backup429": 2,
       "backup429Day": "2026-12-29"
     },
     {
@@ -204,9 +204,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-28T13:02:07Z",
+      "lastNewAt": "2026-12-28T16:02:00Z",
       "noNew24h": false,
-      "backup429": 1,
+      "backup429": 2,
       "backup429Day": "2026-12-29"
     }
   ]
