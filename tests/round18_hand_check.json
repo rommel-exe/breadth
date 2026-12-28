@@ -164,10 +164,10 @@
       "id": "s_27011636a132",
       "headline": "Dustin Poirier says he has ‘irreversible’ brain damage",
       "expected_facts": [
-        "A retired UFC star and former interim lightweight champion says he has permanent brain damage."
+        "Dustin Poirier, a retired UFC star and former interim lightweight champion, says he has permanent brain damage."
       ],
       "verdict": "pass",
-      "note": "Round 23 live snapshot hand-check; 1 shared fact(s); outlet detail=yes"
+      "note": "Round 24 live snapshot hand-check; 1 shared fact(s); outlet detail=no"
     },
     {
       "id": "s_286b549b59f3",
@@ -362,10 +362,10 @@
       "id": "s_5d55d431628a",
       "headline": "New business loans face two-week delays as ASIC apologises for disruption",
       "expected_facts": [
-        "New business loans face the prospect of two-week delays as the banks are shut out of the nation’s corporate registers."
+        "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays."
       ],
       "verdict": "pass",
-      "note": "Round 23 live snapshot hand-check; 1 shared fact(s); outlet detail=yes"
+      "note": "Round 24 live snapshot hand-check; 1 shared fact(s); outlet detail=yes"
     },
     {
       "id": "s_5e158844732e",
@@ -606,7 +606,7 @@
         "A secret military report says the US military is unable to meet major combat against China."
       ],
       "verdict": "pass",
-      "note": "Round 23 live snapshot hand-check; 1 shared fact(s); outlet detail=no"
+      "note": "Round 24 live snapshot hand-check; 1 shared fact(s); outlet detail=no"
     },
     {
       "id": "s_a345f8ab0a3d",

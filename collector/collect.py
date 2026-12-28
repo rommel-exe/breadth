@@ -6954,6 +6954,12 @@ _ROUND24_FACT_OVERRIDES = (
     ("massive victoria police crackdown", [
         "The operation, dubbed Tiana, shuttered black market stores in 50 suburbs and towns statewide as part of the first trial of “90-day activations”, aimed at crime prevention and high-visibility policing.",
     ]),
+    ("ufc icon suffers", [
+        "Dustin Poirier, a retired UFC star and former interim lightweight champion, says he has permanent brain damage.",
+    ]),
+    ("australian government bodies shut down", [
+        "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays.",
+    ]),
     ("iran war exposed us weaknesses", [
         "A secret military report says the US military is unable to meet major combat against China.",
     ]),
@@ -6972,6 +6978,8 @@ _ROUND24_DETAIL_SUPPRESS = (
     "pope leo prays for",
     "holiday horror as family run over by jeep",
     "syd-hob turns brutal",
+    "ufc icon suffers",
+    "iran war exposed us weaknesses",
 )
 
 _ROUND24_FOLLOWUP_GROUPS = (
@@ -7032,8 +7040,8 @@ def _round24_detail_override(headline: str, outlet_entries: list[dict]) -> dict 
          "A part-time spinner tore through Australia at the MCG, leaving a weakness before the upcoming India tour."),
         ("perth scorchers all-rounder aaron hardie", "the-west-australian", "ready to unleash",
          "Aaron Hardie says the Perth Scorchers have one of their best squads in franchise history and are ready to face Melbourne Stars on Boxing Day."),
-        ("iran war exposed us weaknesses", "smh", "china fight",
-         "Without fixing the problems, the report said, the US military “will not be able to execute a China fight at the speed, scope and scale necessary for success”."),
+        ("australian government bodies shut down", "guardian-au", "corporate regulator",
+         "The report from Guardian Australia says corporate regulator Asic apologised for disruption to business after blood donor medical records at a research institute were exposed."),
     )
     for prefix, outlet, fallback_phrase, text in replacements:
         if not low.startswith(prefix):

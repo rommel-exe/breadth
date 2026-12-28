@@ -7,8 +7,8 @@
   "split_cards": 2,
   "counts": {
     "two real details": 26,
-    "one only": 31,
-    "one plus outlet detail": 14,
+    "one only": 33,
+    "one plus outlet detail": 12,
     "none": 27
   },
   "buckets": {
@@ -340,17 +340,17 @@
       "id": "s_27011636a132",
       "headline": "Dustin Poirier says he has ‘irreversible’ brain damage",
       "section": "Sport",
-      "verdict": "one plus outlet detail",
+      "verdict": "one only",
       "wrong_merge_verdict": "passed",
       "wrong_merge_reason": "Per-outlet subject test passed: all outlets describe the same core event.",
-      "reason": "1 shared fact plus a distinct outlet detail; no wrong merge seen.",
-      "bucket": "one_shared_plus_outlet_detail",
+      "reason": "1 shared fact; outlet detail removed because it repeated the reworded headline.",
+      "bucket": "one_shared_only",
       "shared_detail_count": 1,
-      "outlet_detail_count": 1,
+      "outlet_detail_count": 0,
       "details": [
-        "A retired UFC star and former interim lightweight champion says he has permanent brain damage."
+        "Dustin Poirier, a retired UFC star and former interim lightweight champion, says he has permanent brain damage."
       ],
-      "detail_count": 2,
+      "detail_count": 1,
       "same_owner_copy": false
     },
     {
@@ -715,7 +715,8 @@
       "shared_detail_count": 1,
       "outlet_detail_count": 1,
       "details": [
-        "Corporate regulator Asic apologises for disruption to business as blood donor medical records at research institute exposed."
+        "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays.",
+        "The report from Guardian Australia says corporate regulator Asic apologised for disruption to business after blood donor medical records at a research institute were exposed."
       ],
       "detail_count": 2,
       "same_owner_copy": false
@@ -1187,17 +1188,17 @@
       "id": "s_974cec562884",
       "headline": "Iran war exposed US weaknesses an adversary like China could exploit, secret military report finds",
       "section": "World",
-      "verdict": "one plus outlet detail",
+      "verdict": "one only",
       "wrong_merge_verdict": "passed",
       "wrong_merge_reason": "Per-outlet subject test passed: all outlets describe the same core event.",
-      "reason": "SF1 missing full stop fixed.",
+      "reason": "1 shared fact; outlet detail removed; no wrong merge seen.",
       "bucket": "one_shared_only",
       "shared_detail_count": 1,
-      "outlet_detail_count": 1,
+      "outlet_detail_count": 0,
       "details": [
         "A secret military report says the US military is unable to meet major combat against China."
       ],
-      "detail_count": 2,
+      "detail_count": 1,
       "same_owner_copy": false
     },
     {

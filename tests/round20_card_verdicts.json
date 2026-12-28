@@ -2,7 +2,7 @@
   "round": 24,
   "snapshot": "2026-12-28T06:31:55Z",
   "total_cards": 98,
-  "cards_with_two_or_more": 37,
+  "cards_with_two_or_more": 38,
   "cards_with_one": 60,
   "cards_with_zero": 1,
   "cards": [
@@ -173,7 +173,7 @@
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "A retired UFC star and former interim lightweight champion says he has permanent brain damage."
+        "Dustin Poirier, a retired UFC star and former interim lightweight champion, says he has permanent brain damage."
       ]
     },
     {
@@ -369,10 +369,11 @@
     {
       "id": "s_5d55d431628a",
       "headline": "New business loans face two-week delays as ASIC apologises for disruption",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
       "details": [
-        "Corporate regulator Asic apologises for disruption to business as blood donor medical records at research institute exposed."
+        "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays.",
+        "The report from Guardian Australia says corporate regulator Asic apologised for disruption to business after blood donor medical records at a research institute were exposed."
       ]
     },
     {

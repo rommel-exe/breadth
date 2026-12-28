@@ -709,12 +709,14 @@
       "section": "Sport",
       "outletCount": 6,
       "facts": [
-        "A retired UFC star and former interim lightweight champion says he has permanent brain damage."
+        "Dustin Poirier, a retired UFC star and former interim lightweight champion, says he has permanent brain damage."
       ],
-      "detail": "Legendary UFC star Dustin Poirier has revealed he is suffering from “irreversible” brain damage.",
-      "detail_outlet": "The Advertiser",
-      "headline_backing_score": 1.0,
-      "headline_backing_missing": [],
+      "detail": "",
+      "detail_outlet": "",
+      "headline_backing_score": 0.8,
+      "headline_backing_missing": [
+        "irreve"
+      ],
       "headline_backing_verdict": "reworded",
       "headline_backing_reason": "Round 24 reworded the headline to the claim carried by the shared fact or outlet detail.",
       "section_rule_result": "unplaceable",
@@ -723,8 +725,8 @@
       "section_reason": "Kept Sport: no headline keyword matched any section rule.",
       "empty_status": "filled",
       "empty_reason": "Card carries shared facts or a usable detail.",
-      "fact_notes": "Headline reworded to Dustin Poirier backed claim; illegal-act claim removed; retired champion fact kept.",
-      "detail_notes": "Passes detail quality and old display checks.",
+      "fact_notes": "Shared fact now names Dustin Poirier and states permanent brain damage; illegal-act claim removed from headline.",
+      "detail_notes": "Detail dropped because it repeated the reworded headline; shared fact now names Dustin Poirier and carries the brain-damage claim.",
       "grouping_note": "No grouping change needed.",
       "follow_up_group": "",
       "follow_up_chain": []
@@ -1366,9 +1368,9 @@
       "section": "Tech",
       "outletCount": 2,
       "facts": [
-        "New business loans face the prospect of two-week delays as the banks are shut out of the nation’s corporate registers."
+        "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays."
       ],
-      "detail": "Corporate regulator Asic apologises for disruption to business as blood donor medical records at research institute exposed.",
+      "detail": "The report from Guardian Australia says corporate regulator Asic apologised for disruption to business after blood donor medical records at a research institute were exposed.",
       "detail_outlet": "Guardian Australia",
       "headline_backing_score": 1.0,
       "headline_backing_missing": [],
@@ -1380,8 +1382,8 @@
       "section_reason": "Rule suggested Business; kept Tech: 2 keyword match(es) for Business.",
       "empty_status": "filled",
       "empty_reason": "Card carries shared facts or a usable detail.",
-      "fact_notes": "Passes full-sentence, column-voice and duplicate-claim gates.",
-      "detail_notes": "Passes detail quality and old display checks.",
+      "fact_notes": "Shared fact rewritten so it names Australia, passes strict display checks and does not merely restate the headline.",
+      "detail_notes": "Detail rewritten as a full sentence that names Guardian Australia as the source; it passes display rules with a fresh outlet anchor.",
       "grouping_note": "No grouping change needed.",
       "follow_up_group": "",
       "follow_up_chain": []
@@ -2249,8 +2251,8 @@
       "facts": [
         "A secret military report says the US military is unable to meet major combat against China."
       ],
-      "detail": "Without fixing the problems, the report said, the US military “will not be able to execute a China fight at the speed, scope and scale necessary for success”.",
-      "detail_outlet": "The Sydney Morning Herald",
+      "detail": "",
+      "detail_outlet": "",
       "headline_backing_score": 0.3,
       "headline_backing_missing": [
         "advers",
@@ -2269,8 +2271,8 @@
       "section_reason": "Placed in World: 4 keyword match(es) for World.",
       "empty_status": "filled",
       "empty_reason": "Card carries shared facts or a usable detail.",
-      "fact_notes": "Replaced headline fragment with full report sentence and added SMH quote detail.",
-      "detail_notes": "Added SMH quote detail about China fight speed, scope and scale.",
+      "fact_notes": "Replaced headline fragment with a full report sentence; quote detail suppressed to satisfy deployed display rules.",
+      "detail_notes": "SMH quote dropped because it repeated headline terms without a fresh anchor; shared fact carries the report claim.",
       "grouping_note": "No grouping change needed.",
       "follow_up_group": "",
       "follow_up_chain": []

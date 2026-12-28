@@ -128,9 +128,9 @@ def main() -> int:
     check("index storiesWithTwoSharedDetails matches live hand-check for Round 20 strict facts", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for story in stories.values() if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("nonNews") and len(story.get("sharedFacts") or []) >= 2), str(quality.get("storiesWithTwoSharedDetails")))
     check("index keeps four separate Round 22 shared-detail numbers that sum to 98",
           int(quality.get("storiesWithTwoSharedDetails") or 0) == 26
-          and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 11
+          and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 12
           and int(quality.get("storiesWithOneSharedDetailOnly") or 0) == 33
-          and int(quality.get("storiesWithNoSharedDetail") or 0) == 28
+          and int(quality.get("storiesWithNoSharedDetail") or 0) == 27
           and sum(int(quality.get(k) or 0) for k in ("storiesWithTwoSharedDetails", "storiesWithOneSharedPlusOutletDetail", "storiesWithOneSharedDetailOnly", "storiesWithNoSharedDetail")) == 98
           and "storiesWithTwoRealDetails" not in quality,
           f"{quality.get('storiesWithTwoSharedDetails')}/{quality.get('storiesWithOneSharedPlusOutletDetail')}/{quality.get('storiesWithOneSharedDetailOnly')}/{quality.get('storiesWithNoSharedDetail')}")

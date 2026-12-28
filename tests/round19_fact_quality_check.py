@@ -90,9 +90,9 @@ def main() -> int:
     check("multiOutletCards uses clean count 98", int(quality.get("multiOutletCards") or 0) == 98, str(quality.get("multiOutletCards")))
     check("Round 22 exposes four separate shared-detail counts that sum to clean cards",
           int(quality.get("storiesWithTwoSharedDetails") or 0) == 26
-          and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 11
+          and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 12
           and int(quality.get("storiesWithOneSharedDetailOnly") or 0) == 33
-          and int(quality.get("storiesWithNoSharedDetail") or 0) == 28
+          and int(quality.get("storiesWithNoSharedDetail") or 0) == 27
           and sum(int(quality.get(k) or 0) for k in ("storiesWithTwoSharedDetails", "storiesWithOneSharedPlusOutletDetail", "storiesWithOneSharedDetailOnly", "storiesWithNoSharedDetail")) == 98
           and "storiesWithTwoRealDetails" not in quality,
           f"{quality.get('storiesWithTwoSharedDetails')}/{quality.get('storiesWithOneSharedPlusOutletDetail')}/{quality.get('storiesWithOneSharedDetailOnly')}/{quality.get('storiesWithNoSharedDetail')}")
