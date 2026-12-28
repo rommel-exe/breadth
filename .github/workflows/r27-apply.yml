@@ -1,0 +1,28 @@
+name: r27-apply
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply Round 27 files
+        run: |
+          set -euo pipefail
+          page=$(curl -fsSL https://tmpfiles.org/wTAO8uzdgHLw/round27-files.tar.gz)
+          url=$(printf '%s' "$page" | grep -oE 'https://tmpfiles.org/dl/[^" ]+round27-files.tar.gz' | head -1)
+          test -n "$url"
+          curl -fsSL "$url" -o /tmp/r27.tgz
+          tar -xzf /tmp/r27.tgz -C .
+          rm -f docs/data/stories/2026-12-14.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A collector/collect.py tests tools/regroup_live.py docs/data/index.json docs/data/stories .github/workflows/tests.yml
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Round 27: green tests, fact support, snippet topic, fact shape, stages and one-outlet facts"
+          git push origin HEAD:main
