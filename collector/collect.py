@@ -9440,33 +9440,165 @@ def _round34_fallback_detail(story: dict) -> dict | None:
                 return {"text": part, "outlet": str(outlet.get("outlet") or ""), "outletName": name, "source": "snippet"}
     return None
 
+_ROUND37_BOUNDARY_RE = re.compile(r"[.,;:!?\u2014\u2013()\[\]]")
+_ROUND37_BOILERPLATE = [
+    r"\bread more\b", r"\bfollow us\b", r"\bget the latest\b", r"\bsign up\b",
+    r"\bsubscribe\b", r"\ball rights reserved\b", r"\bphoto\s*:", r"\bimage\s*:",
+    r"\bwatch the video\b", r"\blisten to\b", r"\u00a9", r"\bcopyright\b",
+]
+_ROUND37_DANGLE = re.compile(
+    r"\b(?:" + _R36_AUX + r"|" + _R36_REL + r"|" + _R36_PREP + r"|to|the|a|an|and|or|but|as|while|when|with|at|for|of)$",
+    re.I,
+)
+_ROUND37_BAD_START = re.compile(r"^(?:been|being|having|to|and|or|but|as|while|when)\b", re.I)
+
+
+def _round37_outlet_group(outlet: dict) -> str:
+    return str(outlet.get("group") or outlet.get("outlet") or outlet.get("outletName") or "").strip()
+
+
+def _round37_outlet_id(outlet: dict) -> str:
+    return str(outlet.get("outlet") or outlet.get("outletName") or "").strip()
+
+
+def _round37_hits(line: str, outlets: list[dict]) -> list[dict]:
+    needle = _round36_norm(line)
+    if not needle:
+        return []
+    hits: list[dict] = []
+    seen: set[str] = set()
+    for outlet in outlets:
+        if not isinstance(outlet, dict):
+            continue
+        oid = _round37_outlet_id(outlet)
+        if not oid or oid in seen:
+            continue
+        if str(outlet.get("headline") or "").strip().lower().startswith("earlier:"):
+            continue
+        if any(needle in _round36_norm(t) for t in _round36_outlet_texts(outlet)):
+            hits.append(outlet)
+            seen.add(oid)
+    return hits
+
+
+def _round37_own_name_only(line: str, outlets: list[dict]) -> bool:
+    line_tokens = set(_round28_word_tokens(line))
+    if not line_tokens:
+        return True
+    for outlet in outlets:
+        name_tokens: set[str] = set()
+        for key in ("outletName", "outlet", "label"):
+            value = str(outlet.get(key) or "").strip()
+            if value:
+                name_tokens.update(_round28_word_tokens(value))
+        if name_tokens and line_tokens <= name_tokens:
+            return True
+    return False
+
+
+def _round37_line_ok(line: str, outlets: list[dict]) -> bool:
+    line = re.sub(r"\s+", " ", str(line or "")).strip().strip('"“”')
+    words = line.split()
+    if not (3 <= len(words) <= 14):
+        return False
+    if _ROUND37_DANGLE.search(line) or _ROUND37_BAD_START.search(line):
+        return False
+    low = line.lower()
+    if any(re.search(pat, low, re.I) for pat in _ROUND37_BOILERPLATE):
+        return False
+    if _round37_own_name_only(line, outlets):
+        return False
+    if not _round34_detail_ok(line):
+        return False
+    if not _round36_has_finite_verb(line):
+        return False
+    hits = _round37_hits(line, outlets)
+    groups = {_round37_outlet_group(o) for o in hits if _round37_outlet_group(o)}
+    return len(hits) >= 2 and len(groups) >= 2
+
+
+def _round37_anchor_score(line: str) -> int:
+    if re.search(r"\d", line):
+        return 3
+    if re.search(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Christmas|Boxing Day)\b", line):
+        return 2
+    caps = re.findall(r"\b[A-Z][a-z]{2,}\b", line)
+    return 1 if len(caps) >= 2 else 0
+
+
+def _round37_clause_segments(text: str) -> list[str]:
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not text:
+        return []
+    parts = _ROUND37_BOUNDARY_RE.split(text)
+    out: list[str] = []
+    for part in parts:
+        part = part.strip().strip('"“”\'')
+        part = part.rstrip(".,;:!?").strip()
+        if not part:
+            continue
+        if part[:1].islower():
+            part = part[:1].upper() + part[1:]
+        out.append(part)
+    return out
+
+
+def _round37_shared_candidates(story: dict) -> list[str]:
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+    if int(story.get("outletCount") or 0) < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews") or story.get("followUpGroup"):
+        return []
+    if _round28_copy_count(story) < 2:
+        return []
+    grouped: dict[str, set[str]] = {}
+    for outlet in outlets:
+        group = _round37_outlet_group(outlet)
+        if not group:
+            continue
+        for text in _round36_outlet_texts(outlet):
+            for clause in _round37_clause_segments(text):
+                if not (6 <= len(clause.split()) <= 14):
+                    continue
+                if not _round37_line_ok(clause, outlets):
+                    continue
+                key = _round36_norm(clause)
+                if key not in grouped:
+                    grouped[key] = {group}
+                    # store original display text via a side map
+    # Keep original display text by recomputing first match, deterministic order.
+    cands: list[tuple[str, int, int, int]] = []
+    seen: set[str] = set()
+    for outlet in outlets:
+        for text in _round36_outlet_texts(outlet):
+            for clause in _round37_clause_segments(text):
+                key = _round36_norm(clause)
+                if key in seen or key not in grouped:
+                    continue
+                seen.add(key)
+                if not _round37_line_ok(clause, outlets):
+                    continue
+                hits = _round37_hits(clause, outlets)
+                reports = len(hits)
+                cands.append((clause, len(clause.split()), _round37_anchor_score(clause), reports))
+    cands.sort(key=lambda row: (-row[1], -row[2], -row[3], row[0]))
+    kept: list[str] = []
+    for clause, _words, _anchor, _reports in cands:
+        if len(kept) >= 2:
+            break
+        if any(_round36_dupe(clause, prior, story.get("headline") or "") for prior in kept):
+            continue
+        # The line must appear verbatim in two different owner groups and pass the shared gate.
+        if not _round37_line_ok(clause, outlets):
+            continue
+        kept.append(clause)
+    return kept
+
+
 def _round34_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
     outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
     cc = _round28_copy_count(story)
     if cc < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews"):
         return [], []
-    need = max(2, (cc + 1) // 2)
-    cands: list[tuple[str, int]] = []
-    seen: set[str] = set()
-    for part in _round34_candidates(story):
-        key = _round36_norm(part)
-        if key in seen:
-            continue
-        seen.add(key)
-        reps = _round28_fact_report_count(part, outlets)
-        if reps < need:
-            continue
-        if not _round36_verbatim_in_story(story, part):
-            continue
-        cands.append((part, reps))
-    cands.sort(key=lambda x: (-x[1], -len(x[0].split()), x[0]))
-    kept: list[str] = []
-    for cand, reps in cands:
-        if len(kept) >= 2:
-            break
-        if any(_round36_dupe(cand, k, story.get("headline") or "") for k in kept):
-            continue
-        kept.append(cand)
+    kept = _round37_shared_candidates(story)
     supports: list[dict] = []
     for fact in kept:
         reports = _round28_fact_report_count(fact, outlets)
@@ -9541,6 +9673,10 @@ def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:
                 extra_outlets.append(copy)
                 have.add(oid)
         keeper["outlets"] = list(keeper.get("outlets") or []) + extra_outlets
+        keeper["outletCount"] = len(keeper["outlets"])
+        owner_groups = sorted({str(o.get("group") or "") for o in keeper["outlets"] if isinstance(o, dict) and o.get("group")})
+        keeper["ownerGroups"] = owner_groups
+        keeper["ownerGroupCount"] = len(owner_groups)
         links = list(keeper.get("articleLinks") or [])
         for older in items[:-1]:
             for link in older.get("articleLinks") or []:
@@ -9553,6 +9689,15 @@ def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:
 def _round30_apply_stories(stories: list[dict]) -> list[dict]:
     stories = _round36_merge_event_dupes(stories)
     for story in stories:
+        outlets_now = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+        if outlets_now:
+            story["outletCount"] = len(outlets_now)
+            groups_now = sorted({str(o.get("group") or "") for o in outlets_now if o.get("group")})
+            story["ownerGroups"] = groups_now
+            story["ownerGroupCount"] = len(groups_now)
+            snip_now = sum(1 for o in outlets_now if str(o.get("snippet") or "").strip())
+            story["snippetOutletCount"] = snip_now
+            story["headlineOnlyOutletCount"] = len(outlets_now) - snip_now
         copy_count = _round28_copy_count(story)
         story["copyCount"] = copy_count
         story["singleReport"] = copy_count < 2
