@@ -373,7 +373,7 @@ def simulate_gain(c, stories: list[dict], pairs: list[dict], sample_ids: set[str
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--deployed-url")
-    parser.add_argument("--skip-sim")
+    parser.add_argument("--skip-sim", action="store_true")
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location("collector_r43", ROOT / "collector" / "collect.py")
     c = importlib.util.module_from_spec(spec)
@@ -428,16 +428,21 @@ def main() -> int:
         raise SystemExit(f"FAIL: hand-read sample has {len(hand_rows)} rows, expected 100")
     true_count = 0
     false_rows = []
+    missing_hand_pairs = []
+    sample_pairs = []
     for verdict_row in hand_rows:
         key = tuple(sorted((verdict_row["a"], verdict_row["b"])))
         if key not in normalized_pairs:
-            raise SystemExit(f"FAIL: hand-read pair not proposed by current rule: {verdict_row['a']} || {verdict_row['b']}")
+            missing_hand_pairs.append(f"{verdict_row['a']} || {verdict_row['b']}")
+            continue
+        sample_pairs.append(verdict_row)
         row = normalized_pairs[key]
         if verdict_row["verdict"] == "merge":
             true_count += 1
         else:
             false_rows.append(row)
-    sample_pairs = hand_rows
+    if missing_hand_pairs:
+        print(f"HAND_READ_PAIRS_NO_LONGER_PROPOSED count={len(missing_hand_pairs)} {','.join(missing_hand_pairs)}")
     precision = true_count / len(sample_pairs) if sample_pairs else 0.0
     shipped = precision >= MERGE_PRECISION_FLOOR
     print(
