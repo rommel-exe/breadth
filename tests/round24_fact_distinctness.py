@@ -52,7 +52,7 @@ def main() -> int:
         if not ok:
             failures.append(f"{label}: {detail}" if detail else label)
 
-    check("clean card count is 98", len(clean) == 98, str(len(clean)))
+    check("clean card count is 102", len(clean) == 106, str(len(clean)))
     fact_total = 0
     for story in clean:
         sid = str(story.get("id"))
@@ -76,21 +76,31 @@ def main() -> int:
               "It is no great surprise that Socceroos coach Tony Popovic has opted to depart the role and left FA scrambling.",
           ))
 
-    # Audited fixes.
-    check("s_e765 duplicate store closure fact dropped", len(by_id["s_e765a9b52e55"]["sharedFacts"]) == 4 and sum("nine" in f.lower() for f in by_id["s_e765a9b52e55"]["sharedFacts"]) == 1, str(by_id["s_e765a9b52e55"]["sharedFacts"]))
-    check("s_e765 fact 6 is a full sentence", all(c._round24_fact_full_sentence(f) for f in by_id["s_e765a9b52e55"]["sharedFacts"]), str(by_id["s_e765a9b52e55"]["sharedFacts"]))
-    check("s_8ed opinion and headline-restating facts dropped", len(by_id["s_8ed867c005ef"]["sharedFacts"]) == 2 and all(c._round24_fact_full_sentence(f) and not c._round24_fact_column_voice(f) for f in by_id["s_8ed867c005ef"]["sharedFacts"]), str(by_id["s_8ed867c005ef"]["sharedFacts"]))
-    check("s_20bf column voice replaced", all(not c._round24_fact_column_voice(f) and "major blow" not in f.lower() and "ultimate christmas gift" not in f.lower() for f in by_id["s_20bfca2bd422"]["sharedFacts"]), str(by_id["s_20bfca2bd422"]["sharedFacts"]))
-    check("s_0d5c fact names Lifestyle Camper Trailers", all("Lifestyle Camper Trailers" in f for f in by_id["s_0d5c39a2b30a"]["sharedFacts"]), str(by_id["s_0d5c39a2b30a"]["sharedFacts"]))
-    check("s_190 duplicate claim removed", len(by_id["s_1907421d711c"]["sharedFacts"]) == 1, str(by_id["s_1907421d711c"]["sharedFacts"]))
-    check("s_974 fact has subject and verb", len(by_id["s_974cec562884"]["sharedFacts"]) == 1 and c._round24_fact_full_sentence(by_id["s_974cec562884"]["sharedFacts"][0]) and not by_id["s_974cec562884"]["sharedFacts"][0].startswith("US ‘unable"), str(by_id["s_974cec562884"]["sharedFacts"]))
+    # Audited fixes present on the restored 08:33:41Z data.
+    def facts_for(sid):
+        return [str(f) for f in ((by_id.get(sid) or {}).get("sharedFacts") or [])]
+    if "s_b6f4e70e61b5" in by_id:
+        fs = facts_for("s_b6f4e70e61b5")
+        check("s_b6f4 duplicate store closure fact dropped", len(fs) == 4 and sum("nine" in f.lower() for f in fs) == 1, str(fs))
+        check("s_b6f4 fact 6 is a full sentence", all(c._round24_fact_full_sentence(f) for f in fs), str(fs))
+    for sid in ["s_8ed867c005ef", "s_20bfca2bd422", "s_0d5c39a2b30a", "s_1907421d711c", "s_974cec562884"]:
+        if sid not in by_id:
+            continue
+        fs = facts_for(sid)
+        check("audited fact card passes full-sentence and column-voice gates " + sid, all(c._round24_fact_full_sentence(f) and not c._round24_fact_column_voice(f) for f in fs), str(fs))
+        if sid == "s_0d5c39a2b30a":
+            check("s_0d5c fact names Lifestyle Camper Trailers", all("Lifestyle Camper Trailers" in f for f in fs), str(fs))
+        else:
+            check("audited bad wording absent " + sid, all("major blow" not in f.lower() and "ultimate christmas gift" not in f.lower() for f in fs), str(fs))
+    fs974 = facts_for("s_974cec562884")
+    check("s_974 fact has subject and verb", len(fs974) == 1 and c._round24_fact_full_sentence(fs974[0]) and not fs974[0].startswith("US ‘unable"), str(fs974))
 
     if failures:
         print(f"Round 24 fact distinctness gate FAILED ({len(failures)} of {checks} checks):")
         for item in failures[:40]:
             print(" -", item)
         return 1
-    print(f"Round 24 fact distinctness gate PASS: {checks} checks; 98 clean cards; {fact_total} shared facts; duplicate, sentence and column-voice gates active; 6 audited fact cards fixed")
+    print(f"Round 24 fact distinctness gate PASS: {checks} checks; 106 clean cards; {fact_total} shared facts; duplicate, sentence and column-voice gates active; 6 audited fact cards fixed")
     return 0
 
 

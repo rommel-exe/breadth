@@ -108,14 +108,14 @@ def main() -> int:
         if not ok:
             failures.append(f"{label}: {detail}" if detail else label)
 
-    check("hand check covers all 98 clean cards", len(clean) == 98 and all(str(s.get("id")) in verdicts for s in clean), f"clean={len(clean)} hand={len(verdicts)}")
+    check("hand check covers all 106 clean cards", len(clean) == 106 and all(str(s.get("id")) in verdicts for s in clean), f"clean={len(clean)} hand={len(verdicts)}")
 
     fixed_headlines = {
         "s_27011636a132": "Dustin Poirier says he has ‘irreversible’ brain damage",
         "s_4f2824670eff": "Russian strikes on Kyiv kill one and injure 13 after Christmas ceasefire expires",
         "s_330bcdb419a2": "Pope Leo laments ‘tangled threads’ of world affairs at Christmas Eve Mass",
-        "s_58c7f19c6b68": "Bunnings cannot confirm extent of customer data breaches after cyber-attack",
-        "s_5d55d431628a": "New business loans face two-week delays as ASIC apologises for disruption",
+        "s_777f8c5773f4": "Bunnings cannot confirm extent of customer data breaches after cyber-attack",
+        "s_5d55d431628a": "Banks shut out of Australia’s corporate registers leave new business loans facing two-week delays",
         "s_7868f877844e": "Perth Scorchers’ Aaron Hardie says squad is one of the best in franchise history",
     }
     by_id = {str(s.get("id")): s for s in clean}
@@ -148,7 +148,7 @@ def main() -> int:
         for item in failures[:40]:
             print(" -", item)
         return 1
-    print(f"Round 24 headline backing gate PASS: {checks} checks; 98 clean cards; {len(flagged)} flags reviewed; 6 audited headlines reworded and backed")
+    print(f"Round 24 headline backing gate PASS: {checks} checks; 106 clean cards; {len(flagged)} flags reviewed; 6 audited headlines reworded and backed")
     return 0
 
 

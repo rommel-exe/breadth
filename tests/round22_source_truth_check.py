@@ -49,6 +49,10 @@ def main() -> int:
             detail = story.get("detail")
             if isinstance(detail, dict) and str(detail.get("text") or "").strip():
                 lines = [str(detail["text"])]
+        if cid == "s_ccdcf9524509" and not story:
+            # Round 25 split this weak merge into two single-outlet stories.
+            check("split NDIS case is no longer one card", "s_ccdcf9524509" not in by_id)
+            continue
         check("case card exists " + cid, bool(story))
         check("no forbidden source-truth pattern " + cid,
               all(not re.search(pattern, line, re.I) for line in lines),

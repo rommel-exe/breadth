@@ -1,10 +1,10 @@
 {
-  "round": 24,
-  "snapshot": "2026-12-28T06:31:55Z",
-  "total_cards": 98,
-  "cards_with_two_or_more": 38,
-  "cards_with_one": 60,
-  "cards_with_zero": 1,
+  "round": 25,
+  "snapshot": "2026-12-28T09:33:47Z",
+  "total_cards": 106,
+  "cards_with_two_or_more": 39,
+  "cards_with_one": 62,
+  "cards_with_zero": 5,
   "cards": [
     {
       "id": "s_003542e5f19c",
@@ -18,22 +18,70 @@
       ]
     },
     {
-      "id": "s_0596c80bdd79",
-      "headline": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+      "id": "s_01833c15849b",
+      "headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "Festivalgoers have been left outraged and out-of-pocket after the last minute cancellation of one of Australia’s biggest music festivals.",
-        "Severe weather sees the cancellation of the first two days of major music festival Beyond the Valley."
+        "Department store giant David Jones has entered its largest single closure event in 188 years, with nine stores shutting their doors during the busy Boxing Day sales.",
+        "David Jones is set to close nine retail locations on Monday."
       ]
     },
     {
-      "id": "s_0b9143974974",
-      "headline": "Bangladesh’s ousted PM Sheikh Hasina faces ‘immediate’ arrest if she returns Monday, prosecutor warns",
+      "id": "s_02c33f89d191",
+      "headline": "Screen Queen TV Reviews: Mark Rober’s new show, Black Snow, Dolphins: My Close Encounters and ABC’s NYE",
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "Hasina will attempt to enter Bangladesh on Monday, her Awami League party says, after living in exile in India since fleeing a mass uprising in 2024."
+        "Mark Rober has made the successful crossover from YouTuber to Netflix star."
+      ]
+    },
+    {
+      "id": "s_04383078c938",
+      "headline": "‘Please don’t start behaving yourselves’: Scoop’s biggest stories of 2026",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "The pioneering DJ takes us back to 70s and 80s New York to witness the making of a revolutionary new genre There’s a lovely, revealing scene in Everybody’s Fly, the memoir of artist and hip-hop."
+      ]
+    },
+    {
+      "id": "s_05f4c9819910",
+      "headline": "Boland and Carey bring the MCG to its feet",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "Hometown heroes Scott Boland and Todd Murphy breathed life into Australia’s flagging campaign with crucial late strikes, but the hosts face a brutal day in the heat to keep any hopes alive.",
+        "Australia off-spinner Todd Murphy has praised the bravery of Alex Carey after the wicketkeeper added another stunning entry to his long list of catches when positioned up to the stumps."
+      ]
+    },
+    {
+      "id": "s_06abdd73f551",
+      "headline": "Minister accuses Coalition of stoking ‘fear and panic’ over AI-supercharged cyber attacks",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "A minister has lashed out at the Coalition while being pressed on what the Albanese government is doing to counter AI-powered cyber attacks hitting Australian businesses."
+      ]
+    },
+    {
+      "id": "s_06be53d7e9bb",
+      "headline": "Man fined, evicted from MCG after entering field dressed as ICC official during Boxing Day Test",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "A photo posted by a LinkedIn user captured the man dressed as an International Cricket Council (ICC) official being escorted out by police."
+      ]
+    },
+    {
+      "id": "s_0bd4c491ead6",
+      "headline": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+      "detail_count": 3,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "Festivalgoers have been left outraged and out-of-pocket after the last minute cancellation of one of Australia’s biggest music festivals.",
+        "Severe weather sees the cancellation of the first two days of major music festival Beyond the Valley.",
+        "Thousands of West Aussies have been left stranded and out of pocket in Victoria."
       ]
     },
     {
@@ -44,16 +92,6 @@
       "details": [
         "Former British No.1 Jack Draper, who shot to No.4 in the world before being bedevilled by injuries, has withdrawn from Australian Open qualifying.",
         "Briton has not played since August due to bone bruising."
-      ]
-    },
-    {
-      "id": "s_0cb25a4c9064",
-      "headline": "Trump to allow China AI chip export bill to become law",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "US President Donald Trump has walked back his pledge to sign a bill restricting China's access to advanced US AI chips but will allow it to become law.",
-        "Donald Trump perceived at odds with a US government position on Taiwan's sovereignty."
       ]
     },
     {
@@ -81,16 +119,6 @@
       "verdict": "one_real_detail",
       "details": [
         "Multiple weather warnings are in place as a slow-moving low-pressure system threatens to bring more wild weather to NSW throughout a chilly Christmas."
-      ]
-    },
-    {
-      "id": "s_18357bf5ae30",
-      "headline": "‘Not completely happy’: Cameron Bancroft reacts to Sydney Thunder retiring him out",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "Cameron Bancroft may not have loved the decision to be retired out on Sunday night, but the Thunder batter says the game is bigger than just one player as the gutsy call worked wonders for his team.",
-        "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades."
       ]
     },
     {
@@ -154,17 +182,6 @@
       "verdict": "one_real_detail",
       "details": [
         "Many Australians are experiencing their coldest Christmas on record as weather warnings cover much of the country’s south-east."
-      ]
-    },
-    {
-      "id": "s_25f820090a0a",
-      "headline": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
-      "detail_count": 3,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "A tropical low is kicking off the far north wet season, with communities braced for flooding as river levels rise in response to a soaking.",
-        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast.",
-        "Risk of flash flooding on Tuesday and Wednesday remains as 96mm falls at Cape Flattery."
       ]
     },
     {
@@ -250,6 +267,16 @@
       ]
     },
     {
+      "id": "s_440c89741105",
+      "headline": "Trump to allow China AI chip export bill to become law",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "US President Donald Trump has walked back his pledge to sign a bill restricting China's access to advanced US AI chips but will allow it to become law.",
+        "Donald Trump perceived at odds with a US government position on Taiwan's sovereignty."
+      ]
+    },
+    {
       "id": "s_48510fd183ae",
       "headline": "Damaging winds and flood alerts hit NSW coast during wild Christmas storm",
       "detail_count": 2,
@@ -262,10 +289,11 @@
     {
       "id": "s_4c167472bed4",
       "headline": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
-      "detail_count": 2,
+      "detail_count": 3,
       "verdict": "two_or_more_real_details",
       "details": [
         "The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader.",
+        "Donald Trump says a US strike has destroyed a Havana military facility and shipyard.",
         "Israel also carried out 21 airstrikes on the Shaara Heights near Nabi Chit, with eight fighter jets taking part in the attacks, two security officials and witnesses told Reuters."
       ]
     },
@@ -286,15 +314,6 @@
       "details": [
         "Russian missile and drone strikes on Kyiv killed one person and injured 13 others shortly after a 48-hour Christmas ceasefire expired Friday, Ukrainian authorities said.",
         "President calls on Ukrainians to be vigilant after strikes on Kyiv and says some of the missiles used were from North Korea."
-      ]
-    },
-    {
-      "id": "s_5139678ffd53",
-      "headline": "Holiday horror as family run over by Jeep",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "A family-of-three have been left hospitalised with serious injuries after a Jeep crashed into their tent while they were sleeping on a camping trip."
       ]
     },
     {
@@ -326,27 +345,6 @@
       ]
     },
     {
-      "id": "s_554877344aea",
-      "headline": "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms",
-      "detail_count": 3,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "Tribeca LOYAL holds first position, seven nautical miles ahead of InfoTrack on Monday.",
-        "Light winds have slowed the race to Hobart, with the line honours winner not expected to reach the finish until late Monday afternoon, as a ‘small crisis’ unfolds aboard InfoTrack.",
-        "Two supermaxis are in a battle for line honours in the 81st edition of the Sydney to Hobart yacht race, which has been labelled a tactical affair."
-      ]
-    },
-    {
-      "id": "s_58c7f19c6b68",
-      "headline": "Bunnings cannot confirm extent of customer data breaches after cyber-attack",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "The retail giant first reported hackers had compromised customer information on its online systems and e-commerce platforms.",
-        "Bunnings Warehouse says the data breach could be worse than first thought, with more online shoppers potentially affected."
-      ]
-    },
-    {
       "id": "s_5c8da89f5023",
       "headline": "Frank Ocean posts cryptic message as rumours explode",
       "detail_count": 2,
@@ -368,13 +366,10 @@
     },
     {
       "id": "s_5d55d431628a",
-      "headline": "New business loans face two-week delays as ASIC apologises for disruption",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays.",
-        "The report from Guardian Australia says corporate regulator Asic apologised for disruption to business after blood donor medical records at a research institute were exposed."
-      ]
+      "headline": "Banks shut out of Australia’s corporate registers leave new business loans facing two-week delays",
+      "detail_count": 0,
+      "verdict": "zero_real_details",
+      "details": []
     },
     {
       "id": "s_5e158844732e",
@@ -413,6 +408,16 @@
       ]
     },
     {
+      "id": "s_6c8cbe204014",
+      "headline": "England seize upper hand against South Africa in second Test despite Bavuma defiance",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "England's sparkling bowlers restricted South Africa to 247 on day one of the second Test.",
+        "Only captain Temba Bavuma spared the Proteas from total collapse."
+      ]
+    },
+    {
       "id": "s_6d0d22a4fc96",
       "headline": "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
       "detail_count": 2,
@@ -437,7 +442,27 @@
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot after a protracted crisis."
+        "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot."
+      ]
+    },
+    {
+      "id": "s_6fb81b8ad7de",
+      "headline": "Two killed when struck by jet-ski at Altona Pier",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "A major emergency operation is unfolding at Altona Beach, with reports of multiple people being injured following a jetski incident.",
+        "A man and a young girl have died after being struck by a jetski while swimming off Melbourne’s Altona Pier on Monday evening."
+      ]
+    },
+    {
+      "id": "s_706473562a94",
+      "headline": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "South African opener Aiden Markram is likely to come under scrutiny by match officials after throwing his bat and inadvertently endangering a crowd member.",
+        "Aiden Markram threw the bat that struck an England fan in the Centurion crowd, prompting an apology from Cricket South Africa."
       ]
     },
     {
@@ -455,7 +480,7 @@
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "Mum dead, son fighting for life after house fire south of Brisbane."
+        "An elderly woman has died and a man is seriously injured after a fire that took five fire crews to battle blazed through a home."
       ]
     },
     {
@@ -465,6 +490,16 @@
       "verdict": "one_real_detail",
       "details": [
         "The Sydney to Hobart has turned into a fast-moving offshore battle, with the front pack breaking clear and the fleet already hit by retirements."
+      ]
+    },
+    {
+      "id": "s_777f8c5773f4",
+      "headline": "Bunnings cannot confirm extent of customer data breaches after cyber-attack",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "The retail giant first reported hackers had compromised customer information on its online systems and e-commerce platforms.",
+        "Bunnings Warehouse says the data breach could be worse than first thought, with more online shoppers potentially affected."
       ]
     },
     {
@@ -495,16 +530,6 @@
       ]
     },
     {
-      "id": "s_7877df5cbf42",
-      "headline": "Boland and Carey bring the MCG to its feet",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "Hometown heroes Scott Boland and Todd Murphy breathed life into Australia’s flagging campaign with crucial late strikes, but the hosts face a brutal day in the heat to keep any hopes alive.",
-        "Australia off-spinner Todd Murphy has praised the bravery of Alex Carey after the wicketkeeper added another stunning entry to his long list of catches when positioned up to the stumps."
-      ]
-    },
-    {
       "id": "s_78c241171726",
       "headline": "Former NSW Liberal candidate Scott Yung charged over unlawful election donations",
       "detail_count": 1,
@@ -516,11 +541,10 @@
     {
       "id": "s_7a8078df5141",
       "headline": "Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
       "details": [
-        "The young gun removed Phil Salt with the first ball of the T20 series against England earlier this month and has done it in back-to-back games in the BBL.",
-        "But a rising star of Australian cricket is quickly closing the gap."
+        "The young gun removed Phil Salt with the first ball of the T20 series against England earlier this month and has done it in back-to-back games in the BBL."
       ]
     },
     {
@@ -531,12 +555,43 @@
       "details": []
     },
     {
+      "id": "s_7c59c98f41e4",
+      "headline": "Festival partially cancelled amid fire warning",
+      "detail_count": 4,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "Extreme heat and strong winds have put large parts of Victoria and South Australia on catastrophic fire alert, triggering evacuation warnings and total fire bans ahead of Tuesday’s peak.",
+        "Extreme conditions have forced the cancellation of the first two days of the Beyond the Valley Festival in Victoria, leaving thousands of fans angry.",
+        "Huge swathes of regional and rural Victoria are bracing for catastrophic fire conditions as a major heatwave sweeps across the state.",
+        "Victorians warned of catastrophic fire danger."
+      ]
+    },
+    {
+      "id": "s_7d8c161cf700",
+      "headline": "US military repositions 19 tanker planes to Florida amid rising Cuba invasion fears",
+      "detail_count": 3,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "The US military has repositioned almost 20 tanker planes from around the country to Florida, just a stone’s throw from Cuba, over the last 24 hours, flight data has shown.",
+        "The US military is conducting amphibious and maritime training exercises in the Caribbean Sea near Cuba as questions mount over a potential US invasion.",
+        "US hits military targets in Cuba, says Trump."
+      ]
+    },
+    {
       "id": "s_801083bad381",
       "headline": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
+      "detail_count": 0,
+      "verdict": "zero_real_details",
+      "details": []
+    },
+    {
+      "id": "s_80acea3b65cc",
+      "headline": "Stunning catch sends Steve Smith on his way",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
       "details": [
-        "Ilia Gruev’s own goal in the 28th minute came from an official distance of 30.8 metres."
+        "New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test.",
+        "Glenn Phillips’ stunning catch sparked another good day for New Zealand, who finished 119 behind with seven wickets remaining."
       ]
     },
     {
@@ -550,10 +605,11 @@
     },
     {
       "id": "s_85c49d0c5536",
-      "headline": "Police continue search for missing kayaker at Kangaroo Lake near Mystic Park in northern Victoria",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
+      "headline": "Young dad dies in kayak tragedy at Kangaroo Lake in northern Victoria",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
       "details": [
+        "A 24-year-old Bayswater North father has died after a kayaking trip in Victoria’s northwest on Boxing Day.",
         "Father loses life in kayak tragedy just six weeks after birth of daughter."
       ]
     },
@@ -577,13 +633,12 @@
       ]
     },
     {
-      "id": "s_8ed867c005ef",
-      "headline": "FA says Muscat and Aloisi are candidates to replace Popovic",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
+      "id": "s_8d458bae0d8e",
+      "headline": "Holiday horror as family run over by Jeep",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
       "details": [
-        "Popovic took over the top job in September 2024 and guided the team to direct qualification to the 2026 World Cup where they were knocked out by Egypt in the Round of 32.",
-        "Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic."
+        "A family-of-three have been left hospitalised with serious injuries after a Jeep crashed into their tent while they were sleeping on a camping trip."
       ]
     },
     {
@@ -606,12 +661,12 @@
       ]
     },
     {
-      "id": "s_94d399b75126",
-      "headline": "Captain’s runs keep Australia alive but they can’t win without his wickets",
+      "id": "s_942cf3a9ade9",
+      "headline": "Bangladesh’s ousted PM Sheikh Hasina faces ‘immediate’ arrest if she returns Monday, prosecutor warns",
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "Pat Cummins has his second Test fifty this summer."
+        "Hasina will attempt to enter Bangladesh on Monday, her Awami League party says, after living in exile in India since fleeing a mass uprising in 2024."
       ]
     },
     {
@@ -625,12 +680,10 @@
     },
     {
       "id": "s_974cec562884",
-      "headline": "Iran war exposed US weaknesses an adversary like China could exploit, secret military report finds",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "A secret military report says the US military is unable to meet major combat against China."
-      ]
+      "headline": "Secret military report says US military unable to meet major combat against China",
+      "detail_count": 0,
+      "verdict": "zero_real_details",
+      "details": []
     },
     {
       "id": "s_a345f8ab0a3d",
@@ -644,11 +697,10 @@
     {
       "id": "s_a4d03225dc54",
       "headline": "First trailer for The Legend of Zelda movie released",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
       "details": [
-        "Trailer confirms Sam Neill's posthumous Zelda role.",
-        "Uli Latukefu will play Ganondorf."
+        "Trailer confirms Sam Neill's posthumous Zelda role."
       ]
     },
     {
@@ -690,13 +742,20 @@
       ]
     },
     {
-      "id": "s_b6e6412fbc57",
-      "headline": "Loved the first Harry Potter film? The new show does it better",
+      "id": "s_b617c45e9bb0",
+      "headline": "Captain’s runs keep Australia alive but they can’t win without his wickets",
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "It’s been six years and 40,000 auditions."
+        "Hazlewood wicket to start the final session."
       ]
+    },
+    {
+      "id": "s_b6e6412fbc57",
+      "headline": "Loved the first Harry Potter film? The new show does it better",
+      "detail_count": 0,
+      "verdict": "zero_real_details",
+      "details": []
     },
     {
       "id": "s_b6faba34045a",
@@ -708,13 +767,13 @@
       ]
     },
     {
-      "id": "s_c0eaee38c9a3",
-      "headline": "Victorians warned of catastrophic fire danger as state set to sizzle in extreme heat",
+      "id": "s_ba6a21aa5638",
+      "headline": "Tony Popovic departs as Socceroos head coach role after two years in charge",
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "Huge swathes of regional and rural Victoria are bracing for catastrophic fire conditions as a major heatwave sweeps across the state.",
-        "Beyond the Valley festival cancels two days as Victoria and SA swelter while temperatures in Sydney to soar and then drop for New Year’s Eve."
+        "Popovic took over the top job in September 2024 and guided the team to direct qualification to the 2026 World Cup where they were knocked out by Egypt in the Round of 32.",
+        "Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic."
       ]
     },
     {
@@ -725,6 +784,18 @@
       "details": [
         "December’s Cold Moon – the third and final supermoon of 2026 – appeared as a Christmas Eve supermoon across Australian skies.",
         "The first supermoon to fall on Christmas eve since 1787 will be an early treat for budding stargazers, but timing is key."
+      ]
+    },
+    {
+      "id": "s_c4bda534a137",
+      "headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
+      "detail_count": 4,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "Monday marks the end of an era as nine David Jones stores close, kicking off the first major wave of closures in a dramatic downsizing of Australia’s oldest department store brand.",
+        "David Jones has ended the century-long presence of department stores on the eastern side of Hay Street Mall in Perth’s CBD.",
+        "Shoppers have taken their final opportunities to grab a bargain at several David Jones stores as many close their doors.",
+        "The closures are part of a broad program that will see 23 of its 28 stores closed by the end of January."
       ]
     },
     {
@@ -747,15 +818,6 @@
       ]
     },
     {
-      "id": "s_ccdcf9524509",
-      "headline": "Labor’s NDIS freeze puts promised disability pay rises at risk",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "Labor is facing questions over how it can support large pay rises for disability workers while announcing a freeze in NDIS budgets."
-      ]
-    },
-    {
       "id": "s_cd043eb9f5a2",
       "headline": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
       "detail_count": 1,
@@ -767,11 +829,21 @@
     {
       "id": "s_cf0f1491bc0a",
       "headline": "Chopper winches stranded couple to safety after jet ski sinks off NT island",
-      "detail_count": 2,
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "A dramatic helicopter rescue has saved a couple after they became stranded on a damaged jet ski which was taking on water in the Northern Territory."
+      ]
+    },
+    {
+      "id": "s_d242e9f0342e",
+      "headline": "Queensland dodges cyclone but rain on the way",
+      "detail_count": 3,
       "verdict": "two_or_more_real_details",
       "details": [
-        "A dramatic helicopter rescue has saved a couple after they became stranded on a damaged jet ski which was taking on water in the Northern Territory.",
-        "A Sunday jet ski trip turned into a rescue mission."
+        "The tropical north has dodged a cyclone, but the danger is far from over with communities from Cooktown to Port Douglas bracing for torrential rain and flash flooding.",
+        "A tropical low targeting Cairns and Port Douglas could intensify into a Category 2 cyclone by Monday, the Bureau of Meteorology has warned.",
+        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast."
       ]
     },
     {
@@ -784,13 +856,23 @@
       ]
     },
     {
-      "id": "s_d9909dbdf715",
-      "headline": "Stunning catch sends Steve Smith on his way",
+      "id": "s_d67b7a2f03da",
+      "headline": "Mitchell Johnson: If Travis Head can bat higher to help the team, then Steve Smith should be doing the same",
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test.",
-        "Glenn Phillips’ stunning catch sparked another good day for New Zealand, who finished 119 behind with seven wickets remaining."
+        "Australian star Travis Head was denied the chance to show off his pace credentials with New Zealand batter Daryl Mitchell winding up the MCG crowd and Australia just before lunch.",
+        "New Zealand have once again made Australia toil for another long day in the field, helped by Travis Head dropping an absolute sitter in the final hour."
+      ]
+    },
+    {
+      "id": "s_dd559cb40f03",
+      "headline": "Sydney to Hobart Yacht Race updates: Light winds hurting Tribeca LOYAL as Monday evening finish looms",
+      "detail_count": 2,
+      "verdict": "two_or_more_real_details",
+      "details": [
+        "Victorious Sydney Hobart Yacht Race line honours skipper Anthony Bell has declared this year’s race “one of the toughest” contests he and his crew had undertaken.",
+        "Tribeca LOYAL has taken out line honours in the 81st Sydney to Hobart yacht race, holding off a late challenge from fellow supermaxi InfoTrack."
       ]
     },
     {
@@ -803,15 +885,13 @@
       ]
     },
     {
-      "id": "s_e765a9b52e55",
-      "headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
-      "detail_count": 4,
+      "id": "s_e49371a6c877",
+      "headline": "‘Not completely happy’: Cameron Bancroft reacts to Sydney Thunder retiring him out",
+      "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "Monday marks the end of an era as nine David Jones stores close, kicking off the first major wave of closures in a dramatic downsizing of Australia’s oldest department store brand.",
-        "David Jones has ended the century-long presence of department stores on the eastern side of Hay Street Mall in Perth’s CBD.",
-        "Shoppers have taken their final opportunities to grab a bargain at several David Jones stores as many close their doors.",
-        "The closures are part of a broad program that will see 23 of its 28 stores closed by the end of January."
+        "Cameron Bancroft may not have loved the decision to be retired out on Sunday night, but the Thunder batter says the game is bigger than just one player as the gutsy call worked wonders for his team.",
+        "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades."
       ]
     },
     {
@@ -853,23 +933,12 @@
       ]
     },
     {
-      "id": "s_f2c98e6a4683",
-      "headline": "US military repositions 19 tanker planes to Florida amid rising Cuba invasion fears",
-      "detail_count": 3,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "The US military has repositioned almost 20 tanker planes from around the country to Florida, just a stone’s throw from Cuba, over the last 24 hours, flight data has shown.",
-        "The US military is conducting amphibious and maritime training exercises in the Caribbean Sea near Cuba as questions mount over a potential US invasion.",
-        "Trump is weighing military strikes in Cuba as top advisers urge caution."
-      ]
-    },
-    {
       "id": "s_f3e9db0b5437",
-      "headline": "Bodies of three children found as search continues for missing brothers off Bicheno",
+      "headline": "Bodies of two men found after Tasmania boat accident as death toll rises to five",
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "Two more bodies have been located following the discovery of three children in waters off Tasmania’s east coast, in what is the worst recreational boating accident in the state since the 1990s.",
+        "Police have found the bodies of two men after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five.",
         "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno."
       ]
     },
@@ -880,16 +949,6 @@
       "verdict": "one_real_detail",
       "details": [
         "Tribeca Loyal takes narrow lead into Bass Straight followed by InfoTrack."
-      ]
-    },
-    {
-      "id": "s_f4e5e7f9180b",
-      "headline": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
-      "details": [
-        "South African opener Aiden Markram is likely to come under scrutiny by match officials after throwing his bat and inadvertently endangering a crowd member.",
-        "Aiden Markram threw the bat that struck an England fan in the Centurion crowd, prompting an apology from Cricket South Africa."
       ]
     },
     {
@@ -909,6 +968,15 @@
       "details": [
         "Illawarra guard Raul Neto has limped off late in the game as the Hawks posted their fifth win on the trot with an 11-point triumph over the NZ Breakers.",
         "New Zealand Breakers coach Gordon Herbert has launched a scathing assessment of his side's performance against the Illawarra Hawks."
+      ]
+    },
+    {
+      "id": "s_f98448de4ff5",
+      "headline": "Trump is weighing military strikes in Cuba as top advisers urge caution",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "Trump says Marco Rubio has been speaking with Cuba ‘a lot."
       ]
     },
     {

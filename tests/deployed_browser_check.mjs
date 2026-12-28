@@ -408,22 +408,40 @@ try {
   await page.waitForTimeout(350);
   const followCardText = await page.locator("article.story-card").first().innerText().catch(() => "");
   check("chips bill follow-up card shows earlier card in visible follow-up chain", /Follow-up chain: Trump China AI chip bill/i.test(followCardText) && /Earlier/i.test(followCardText) && /China threatens retaliation/i.test(followCardText), followCardText.replace(/\s+/g, " ").slice(0, 300));
+  // Round 25 live checks: headline-only state, follow-up chains, progression and section samples.
+  await page.locator("#search").fill("Loved the first Harry Potter film");
+  await page.waitForTimeout(350);
+  const harryOnlyText = await page.locator("article.story-card").first().innerText().catch(() => "");
+  check("headline-only Harry Potter card shows the honest headline-only sentence", /Headline agreement only: outlets share this headline, but no shared fact is supported yet\./i.test(harryOnlyText) && /Loved the first Harry Potter film/i.test(harryOnlyText), harryOnlyText.replace(/\s+/g, " ").slice(0, 300));
+  check("Harry Potter follow-up chain links the two cards", /Follow-up chain/i.test(harryOnlyText) && /JK Rowling loves the new Harry Potter/i.test(harryOnlyText), harryOnlyText.replace(/\s+/g, " ").slice(0, 320));
+  await page.locator("#search").fill("Beyond The Valley");
+  await page.waitForTimeout(350);
+  const btvText = await page.locator("article.story-card").first().innerText().catch(() => "");
+  check("Beyond the Valley follow-up chain links the two cards", /Follow-up chain/i.test(btvText) && /Festival partially cancelled/i.test(btvText), btvText.replace(/\s+/g, " ").slice(0, 320));
+  await page.locator("#search").fill("Bodies of two men found after Tasmania boat accident");
+  await page.waitForTimeout(350);
+  const tasText = await page.locator("article.story-card").first().innerText().catch(() => "");
+  check("Tasmania boat card uses latest stage headline and current facts", /death toll rises to five/i.test(tasText) && /Police have found the bodies of two men/i.test(tasText) && !/missing brothers/i.test(tasText), tasText.replace(/\s+/g, " ").slice(0, 320));
+  await page.locator("#search").fill("Young dad dies in kayak tragedy");
+  await page.waitForTimeout(350);
+  const kayakText = await page.locator("article.story-card").first().innerText().catch(() => "");
+  check("Kayak card uses death stage headline and current fact", /Young dad dies in kayak tragedy/i.test(kayakText) && /has died after a kayaking trip/i.test(kayakText) && !/missing kayaker/i.test(kayakText), kayakText.replace(/\s+/g, " ").slice(0, 300));
   const liveSamples = [
-    ["s_3699eba6bffd", "Part-time spinner exposes Australia weakness"],
-    ["s_7868f877844e", "Perth Scorchers’ Aaron Hardie"],
-    ["s_58c7f19c6b68", "Bunnings cannot confirm extent"],
-    ["s_27011636a132", "Former UFC star Dustin Poirier"],
-    ["s_e765a9b52e55", "D-Day for David Jones"],
-    ["s_8ed867c005ef", "FA says Muscat and Aloisi"],
-    ["s_554877344aea", "Sydney to Hobart Yacht Race updates"],
-    ["s_0cb25a4c9064", "Trump to allow China AI chip export bill"],
+    ["s_f3e9db0b5437", "Bodies of two men found after Tasmania boat accident"],
+    ["s_85c49d0c5536", "Young dad dies in kayak tragedy at Kangaroo Lake"],
+    ["s_b6e6412fbc57", "Loved the first Harry Potter film"],
+    ["s_64e8cbf9ab1f", "JK Rowling loves the new Harry Potter"],
+    ["s_0bd4c491ead6", "Insane: Furious music fans stranded"],
+    ["s_ff9ac612860c", "Credit card details of more than 18,000 Electrolux"],
+    ["s_5d55d431628a", "Banks shut out of Australia"],
+    ["s_547f1b46308c", "UN confirms Catherine Pollard"],
   ];
   for (const [sid, query] of liveSamples) {
     await page.locator("#search").fill(query);
     await page.waitForTimeout(350);
     const card = page.locator("article.story-card").first();
     const text = (await card.count()) ? (await card.innerText()).replace(/\s+/g, " ").trim() : "NOT FOUND IN LIVE DOM";
-    console.log(`ROUND24_LIVE_CARD ${sid} :: ${text}`);
+    console.log(`ROUND25_LIVE_CARD ${sid} :: ${text}`);
     await page.locator("#search").fill("");
     await page.waitForTimeout(80);
   }

@@ -53,10 +53,10 @@ def main() -> int:
         and not s.get("nonNews")
     ]
     clean_ids = {str(s.get("id")) for s in clean}
-    check("clean denominator is 98", len(clean) == 98, str(len(clean)))
-    check("raw multi-outlet count is 102", int(quality.get("rawMultiOutletCards") or 0) == 102, str(quality.get("rawMultiOutletCards")))
-    check("clean multi-outlet count is 98", int(quality.get("cleanMultiOutletCards") or 0) == 98, str(quality.get("cleanMultiOutletCards")))
-    check("story count is 1304", int(index.get("storyCount") or 0) == 1304, str(index.get("storyCount")))
+    check("clean denominator is 106", len(clean) == 106, str(len(clean)))
+    check("raw multi-outlet count is 110", int(quality.get("rawMultiOutletCards") or 0) == 110, str(quality.get("rawMultiOutletCards")))
+    check("clean multi-outlet count is 106", int(quality.get("cleanMultiOutletCards") or 0) == 106, str(quality.get("cleanMultiOutletCards")))
+    check("story count is 1378", int(index.get("storyCount") or 0) == 1378, str(index.get("storyCount")))
 
     counts = {"two_shared": 0, "one_shared_plus_outlet": 0, "one_shared_only": 0, "no_shared": 0}
     audit = {}
@@ -98,7 +98,7 @@ def main() -> int:
     # and a reason for every card that match the audit.
     hand = json.loads(HAND.read_text(encoding="utf-8"))
     hand_cards = {str(card.get("id")): card for card in hand.get("cards") or []}
-    check("hand-check covers all 100 original cards and all 98 clean cards", len(hand_cards) == 100 and clean_ids <= set(hand_cards), f"{len(hand_cards)}")
+    check("hand-check covers all 102 clean cards", len(hand_cards) == 106 and clean_ids <= set(hand_cards), f"{len(hand_cards)}")
     for sid in clean_ids:
         story = by_id.get(sid) or {}
         card = hand_cards.get(sid) or {}
@@ -119,7 +119,7 @@ def main() -> int:
         check("hand-check shared count " + sid, int(card.get("shared_detail_count") or 0) == shared, f"{card.get('shared_detail_count')} vs {shared}")
         check("hand-check outlet count " + sid, int(card.get("outlet_detail_count") or 0) == outlet_detail, f"{card.get('outlet_detail_count')} vs {outlet_detail}")
         check("hand-check detail count " + sid, int(card.get("detail_count") or 0) == detail_count, f"{card.get('detail_count')} vs {detail_count}")
-    check("machine shared-two count matches hand bucket 26", x_count == 26 and x_count == int(hand.get("counts", {}).get("two real details") or 0), str(x_count))
+    check("machine shared-two count matches hand bucket 30", x_count == 30 and x_count == int(hand.get("counts", {}).get("two real details") or 0), str(x_count))
 
     # Item 2 fault cards: no longer have two shared details from a duplicate pair.
     item2 = ["s_20bfca2bd422", "s_286b549b59f3", "s_330bcdb419a2", "s_4bfb2a683b4b",
@@ -183,7 +183,7 @@ def main() -> int:
     check("About shows No shared detail line", "No shared detail:" in runs_text and "storiesWithNoSharedDetail" in runs_text)
     check("About removes old Stories with 2 or more real details", "Stories with 2 or more real details" not in runs_text and "realDetailsSummary" not in runs_text and "storiesWithTwoRealDetails" not in runs_text)
     check("About uses Round 23 runs.js cache bust", "runs.js?v=round24" in about_text)
-    check("front page uses Round 23 app.js cache bust", "app.js?v=round24" in index_html)
+    check("front page uses Round 25 app.js cache bust", "app.js?v=round25" in index_html)
     check("About exact shared summary template", "Two or more shared details: ${escapeRunText(sharedDetailsCount)}" in runs_text)
     check("About exact one-shared summary template", "One shared detail plus one outlet detail: ${escapeRunText(oneSharedCount)}" in runs_text)
     check("About exact one-shared-only summary template", "One shared detail only: ${escapeRunText(oneSharedOnlyCount)}" in runs_text)

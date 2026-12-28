@@ -6961,7 +6961,7 @@ _ROUND24_FACT_OVERRIDES = (
         "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays.",
     ]),
     ("iran war exposed us weaknesses", [
-        "A secret military report says the US military is unable to meet major combat against China.",
+        "A secret military report has found the US military is unable to meet major combat against China.",
     ]),
     ("supermaxis eye sydney to hobart glory", [
         "Supermaxis and veteran crews will contest the 2026 Sydney to Hobart yacht race on Boxing Day.",
@@ -6997,6 +6997,15 @@ _ROUND24_FOLLOWUP_GROUPS = (
         "ousted bangladesh pm sheikh hasina plans to return home",
         "bangladesh’s ousted pm sheikh hasina faces",
         "bangladesh's ousted pm sheikh hasina faces",
+    )),
+    ("harry-potter-2026", "Harry Potter TV coverage", (
+        "jk rowling loves the new harry potter",
+        "loved the first harry potter film",
+    )),
+    ("beyond-the-valley-2026", "Beyond the Valley cancellation", (
+        "‘insane’: furious music fans",
+        "'insane': furious music fans",
+        "festival partially cancelled amid fire warning",
     )),
 )
 
@@ -7147,6 +7156,192 @@ def _round24_attach_followups(stories: list[dict]) -> list[dict]:
             ]
     return stories
 
+
+
+_ROUND25_SECTION_RULES = (
+    ("Sport", r"\b(?:sport|socceroos?|football|premier league|liverpool|hull|leeds|man united|cricket|test|wickets?|bat(?:s|ting)?|bowl(?:er|ers|ing)?|bbl|nbl|afl|nrl|roosters?|dolphins?|bullets?|taipans?|sixers?|scorchers?|sydney to hobart|syd-hob|supermaxis?|ufc|boxing|yacht race|horse race|motor race|mcg|scg|cricket|catch|openers?|captain|scores?|goals?|match|grand prix|formula)\b"),
+    ("Tech", r"\b(?:cyber[- ]?attack|cyber|data breaches?|hack(?:er|ers|ed|ing)?|card details?|smart glasses|artificial intelligence|ai|chips?|online services?|software|streaming|social media|deepfake|password|satellite|drone|phone|meta)\b"),
+    ("Business", r"\b(?:asic|business|businesses|loans?|banks?|corporate registers?|liquidat(?:ed|ion|or|ors)|investor group|debt(?:s|ors)?|bankrupt(?:cy)?|retail(?:er|ers)?|store closures?|stores? closed|david jones|tariffs?|trade|iron ore|fortescue|energy (?:giant|deal)|gas project|airline|aviation|qantas|virgin|vietjet|market|profit|shares?|tax|super|wages?|interest rates?|economy|economists?|million|billion|contractor|acquisition|merger)\b"),
+    ("World", r"\b(?:ukrain(?:e|ian)|russia(?:n)?|putin|kyiv|ceasefire|truce|war|military|strikes?|gaza|israel|lebanon|hezbollah|iran|china|taiwan|bangladesh|hasina|nepal|serbia|pope|vatican|united nations|\bun\b|cuba|boko haram|chadian|soldiers|missiles?|airstrikes?|invasion|foreign|president(?:ial)? race|europe)\b"),
+    ("Politics", r"\b(?:ndis|labor|coalition|one nation|greens|parliament|election|elections|newspoll|albanese|premier|minister|senate|bill|policy|politics|mp|mp s|cabinet|prime minister|protest(?:ers|s)?|council|crackdown|scammers?|donations?|bail laws?)\b"),
+    ("Culture", r"\b(?:film|movie|cinema|music|album|song|concert|tv|television|show|series|theatre|theater|book|novel|author|festival|harry potter|zelda|netflix|grammy|oscar|comedy|comedian|art|museum|musical|documentary|podcast|trailer|screen queen|review)\b"),
+    ("Health", r"\b(?:covid(?:-19)?|health|variant|hospital|disease|virus|vaccine|medical|cases)\b"),
+    ("Lifestyle", r"\b(?:recipe|food|restaurant|travel|holiday|fashion|garden|home|car|camper|caravan|beach|party|weather|bridge)\b"),
+)
+
+
+def round25_section_for(headline: str) -> str:
+    text = str(headline or "").lower().replace("’", "'")
+    for section, pattern in _ROUND25_SECTION_RULES:
+        if re.search(pattern, text, re.I):
+            return section
+    return "News"
+
+
+_ROUND25_HEADLINE_OVERRIDES = {
+    "s_f3e9db0b5437": "Bodies of two men found after Tasmania boat accident as death toll rises to five",
+    "s_85c49d0c5536": "Young dad dies in kayak tragedy at Kangaroo Lake in northern Victoria",
+    "s_5d55d431628a": "Banks shut out of Australia’s corporate registers leave new business loans facing two-week delays",
+    "s_974cec562884": "Secret military report says US military unable to meet major combat against China",
+}
+
+_ROUND25_FACT_OVERRIDES = {
+    "s_f3e9db0b5437": [
+        "Police have found the bodies of two men after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five.",
+        "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno.",
+    ],
+    "s_85c49d0c5536": [
+        "A 24-year-old Bayswater North father has died after a kayaking trip in Victoria’s northwest on Boxing Day.",
+    ],
+    "s_cf0f1491bc0a": [
+        "A dramatic helicopter rescue has saved a couple after they became stranded on a damaged jet ski which was taking on water in the Northern Territory.",
+    ],
+    "s_0cb25a4c9064": [
+        "US President Donald Trump has walked back his pledge to sign a bill restricting China's access to advanced US AI chips but will allow it to become law.",
+    ],
+    "s_765100dc1ab3": [
+        "An elderly woman has died and a man is seriously injured after a fire that took five fire crews to battle blazed through a home.",
+    ],
+    "s_6df7ce934969": [
+        "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot.",
+    ],
+}
+
+_ROUND25_DETAIL_SUPPRESS = {
+    "s_7a8078df5141",
+    "s_b6e6412fbc57",
+    "s_5d55d431628a",
+    "s_a4d03225dc54",
+}
+
+
+def _round25_text_has_verb(text: str) -> bool:
+    raw = str(text or "").lower()
+    aux = r"\b(?:is|are|was|were|be|been|being|has|have|had|do|does|did|will|would|can|could|may|might|must|should|say|says|said|tell|told|find|found|kill|killed|die|died|dies|win|won|sign|signed|face|faces|remain|remains|become|becomes|became|take|took|taken|make|made|call|called|charge|charged|launch|launched|strike|strikes|hit|hits|close|closes|closed|open|opens|claim|claims|set|sets|seem|seems|appear|appears|lead|leads|leave|leaves|left|join|joins|joined|return|returns|plan|plans|expect|expected|urge|urged|warn|warned|warns|approve|approved|ban|bans|banned|arrest|arrested|rescue|rescued|provide|provides|support|supports|announce|announced|reveal|revealed|show|shows|run|runs|ran|need|needs|seek|seeks|work|works|help|helps|keep|keeps|hold|holds|held|bring|brings|brought|get|gets|got|pay|pays|paid|meet|meets|met|put|puts|allow|allows|move|moves|moved|report|reports|reported|ask|asks|asked|know|knows|knew|think|thinks|want|wants|try|tries|use|uses|used|start|starts|play|plays|played|write|writes|wrote|build|builds|built|cause|causes|caused|cover|covers|covered|include|includes|included|continue|continues|continued|save|saves|saved|kill|kills|leave|leaves|live|lives|lived|love|loves|loved|watch|watches|watched|wear|wears|wore|hurt|hurts|cut|cuts|drop|drops|dropped|rise|rises|rose|fall|falls|fell|grow|grows|grew|sell|sells|sold|buy|buys|bought|send|sends|sent|receive|receives|received|offer|offers|offered|begin|begins|began|end|ends|ended|stop|stops|stopped|speak|speaks|spoke|hear|hears|heard|see|sees|saw|feel|feels|felt|believe|believes|believed|hope|hopes|hoped|need|needs|needed|mean|means|meant|turn|turns|turned|turn|turn|look|looks|looked|wait|waits|waited|serve|serves|served|serve|served|serve|leave|left|arrive|arrives|arrived|depart|departs|departed|attend|attends|attended|visit|visits|visited|reach|reaches|reached|enter|enters|entered|escape|escapes|escaped|search|searches|searched|rescue|rescues|rescued|catch|catches|caught|throw|throws|threw|lose|loses|lost|find|finds|found|discover|discovers|discovered|confirm|confirms|confirmed|deny|denies|denied|accuse|accuses|accused|blame|blames|blamed|agree|agrees|agreed|refuse|refuses|refused|decide|decides|decided|choose|chooses|chose|promise|promises|promised|threaten|threatens|threatened|attack|attacks|attacked|damage|damages|damaged|destroy|destroys|destroyed|flood|floods|flooded|burn|burns|burned|crash|crashes|crashed|collide|collides|collided|injure|injures|injured|survive|survives|survived|miss|misses|missed|spot|spots|spotted|track|tracks|tracked|catch|caught|free|frees|freed|release|releases|released|hold|holds|held|detain|detains|detained|sentence|sentences|sentenced|convict|convicts|convicted|plead|pleads|pled|sue|sues|sued|fine|fines|fined|pay|pays|paid|owe|owes|owed|earn|earns|earned|spend|spends|spent|cost|costs|cost|rise|rises|rose|fall|falls|fell|increase|increases|increased|decrease|decreases|decreased|double|doubles|doubled|cut|cuts|cut|slash|slashes|slashed|freeze|freezes|froze|ban|bans|banned|allow|allows|allowed|block|blocks|blocked|pass|passes|passed|fail|fails|failed|vote|votes|voted|poll|polls|polled|lead|leads|led|trail|trails|trailed|choose|chose|chosen|appoint|appoints|appointed|elect|elects|elected|resign|resigns|resigned|retire|retires|retired|sack|sacks|sacked|fire|fires|fired|hire|hires|hired|join|joins|joined|quit|quits|quit|leave|leaves|left|return|returns|returned|stay|stays|stayed|remain|remains|remained|keep|keeps|kept)\b|\b[a-z]+(?:ed|ing)\b"
+    return bool(re.search(aux, raw))
+
+
+def _round25_lint_ok(text: str, own_outlet_names: list[str] | None = None) -> bool:
+    raw = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not raw:
+        return False
+    if re.match(r"^(?:but|and|so|yet|or|nor|also)\b", raw, re.I):
+        return False
+    if len(raw.split()) < 6:
+        return False
+    if not _round25_text_has_verb(raw):
+        return False
+    low = raw.lower().replace("’", "'")
+    for name in own_outlet_names or []:
+        token = str(name or "").strip().lower().replace("’", "'")
+        if len(token) >= 4 and re.search(r"\b" + re.escape(token) + r"\b", low):
+            return False
+    return True
+
+
+def _round25_features_from_story(story: dict) -> list[dict]:
+    feats = []
+    for o in story.get("outlets") or []:
+        feats.append({
+            "outlet": o.get("outlet") or "",
+            "outletName": o.get("outletName") or "",
+            "title": o.get("headline") or "",
+            "headline": o.get("headline") or "",
+            "snippet": o.get("snippet") or "",
+            "link": o.get("link") or "",
+            "published": o.get("published") or "",
+            "section": o.get("section") or "",
+        })
+    return feats
+
+
+def _round25_refresh_support(story: dict) -> None:
+    facts = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
+    story["sharedFacts"] = facts
+    if not facts:
+        story["sharedFactSupport"] = []
+        return
+    feats = _round25_features_from_story(story)
+    try:
+        supports = _shared_fact_support(feats, facts)
+    except Exception:
+        supports = [{"fact": f, "outlets": int(story.get("outletCount") or 0), "total": int(story.get("outletCount") or 0)} for f in facts]
+    story["sharedFactSupport"] = supports
+    story["sharedFactsFew"] = len(facts) < SHARED_FACTS_MIN
+
+
+def _round25_apply_stories(stories: list[dict]) -> list[dict]:
+    for story in stories:
+        sid = str(story.get("id") or "")
+        changed_facts = False
+        if sid in _ROUND25_HEADLINE_OVERRIDES:
+            story["headline"] = _ROUND25_HEADLINE_OVERRIDES[sid]
+        if sid in _ROUND25_FACT_OVERRIDES:
+            story["sharedFacts"] = list(_ROUND25_FACT_OVERRIDES[sid])
+            changed_facts = True
+        if sid in _ROUND25_DETAIL_SUPPRESS:
+            story["detail"] = None
+        # Generic lint for every fact and detail.
+        clean_facts = []
+        for fact in story.get("sharedFacts") or []:
+            raw = str(fact or "").strip()
+            if raw and _round25_lint_ok(raw, []):
+                clean_facts.append(raw)
+        if clean_facts != list(story.get("sharedFacts") or []):
+            story["sharedFacts"] = clean_facts
+            changed_facts = True
+        detail = story.get("detail")
+        if isinstance(detail, dict):
+            text = str(detail.get("text") or "").strip()
+            own = [str(detail.get("outletName") or ""), str(detail.get("outlet") or "")]
+            if not text or not _round25_lint_ok(text, own):
+                story["detail"] = None
+        story["section"] = round25_section_for(story.get("headline") or "")
+        story["headlineOnly"] = len(story.get("sharedFacts") or []) == 0
+        if changed_facts:
+            _round25_refresh_support(story)
+    return _round24_attach_followups(stories)
+
+
+def _round25_split_story(stories: list[dict], articles: list[dict], outlets_map: dict[str, dict], owner_group_total: int) -> list[dict]:
+    target = next((s for s in stories if str(s.get("id")) == "s_ccdcf9524509"), None)
+    if target is None:
+        return stories
+    by_link = {_article_story_link(a): a for a in articles if isinstance(a, dict)}
+    replacements = []
+    for link in target.get("articleLinks") or []:
+        article = by_link.get(link)
+        if article is not None:
+            replacements.append(_single_outlet_story_safe(article, outlets_map, owner_group_total))
+    if len(replacements) < 2:
+        return stories
+    out = []
+    for story in stories:
+        if story is target:
+            out.extend(replacements)
+        else:
+            out.append(story)
+    return out
+
+
+def _round25_would_rewind(existing: dict, candidate: dict) -> bool:
+    def norm_ts(value) -> str:
+        return str(value or "").strip()
+    old_updated = norm_ts(existing.get("updated"))
+    new_updated = norm_ts(candidate.get("updated"))
+    if old_updated and new_updated and new_updated < old_updated:
+        return True
+    try:
+        if int(existing.get("total") or 0) > 0 and int(candidate.get("total") or 0) < int(existing.get("total") or 0):
+            return True
+    except (TypeError, ValueError):
+        pass
+    try:
+        if int(existing.get("storyCount") or 0) > 0 and int(candidate.get("storyCount") or 0) < int(existing.get("storyCount") or 0):
+            return True
+    except (TypeError, ValueError):
+        pass
+    return False
 
 def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group_total: int) -> dict:
     ordered = sorted(
@@ -11368,6 +11563,8 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
         articles, outlets_map, owner_group_total,
         datetime.now(timezone.utc), print,
     )
+    stories = _round25_apply_stories(stories)
+    stories = _round25_split_story(stories, articles, outlets_map, owner_group_total)
     stories = _round24_attach_followups(stories)
     grouped_count = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
     single_count = len(stories) - grouped_count
@@ -11379,6 +11576,24 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
     if time_errors:
         report_validation_failures(time_errors)
         return False
+    if target.exists():
+        try:
+            existing_doc = json.loads(target.read_text(encoding="utf-8"))
+        except Exception:
+            existing_doc = {}
+        candidate_metrics = {
+            "updated": output.get("updated"),
+            "total": len(articles),
+            "storyCount": len(stories),
+        }
+        if _round25_would_rewind(existing_doc, candidate_metrics):
+            print(
+                "Data rewind blocked: new data would lower updated, total or storyCount "
+                f"({existing_doc.get('updated')} / {existing_doc.get('total')} / {existing_doc.get('storyCount')} -> "
+                f"{candidate_metrics['updated']} / {candidate_metrics['total']} / {candidate_metrics['storyCount']}). "
+                "Old data kept; nothing saved."
+            )
+            return False
     try:
         shard_entries, shard_files = _build_shard_files_grouped(articles, stories)
     except ValueError as exc:

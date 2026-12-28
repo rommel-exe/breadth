@@ -53,9 +53,9 @@ def main() -> int:
         and not story.get("nonNews")
     ]
     clean_ids = {str(story.get("id")) for story in clean}
-    check("clean denominator is 98", len(clean) == 98, str(len(clean)))
-    check("raw multi-outlet count is 102", int(quality.get("rawMultiOutletCards") or 0) == 102, str(quality.get("rawMultiOutletCards")))
-    check("clean multi-outlet count is 98", int(quality.get("cleanMultiOutletCards") or 0) == 98, str(quality.get("cleanMultiOutletCards")))
+    check("clean denominator is 106", len(clean) == 106, str(len(clean)))
+    check("raw multi-outlet count is 110", int(quality.get("rawMultiOutletCards") or 0) == 110, str(quality.get("rawMultiOutletCards")))
+    check("clean multi-outlet count is 106", int(quality.get("cleanMultiOutletCards") or 0) == 106, str(quality.get("cleanMultiOutletCards")))
 
     # Distinct real detail count from the live data.
     current: dict[str, list[str]] = {}
@@ -77,16 +77,16 @@ def main() -> int:
             one_count += 1
         elif not audit["shared"]:
             z_count += 1
-    check("shared-two count X equals new snapshot 26", x_count == 26, str(x_count))
+    check("shared-two count X equals new snapshot 30", x_count == 30, str(x_count))
     check("index storiesWithTwoSharedDetails equals counted X", int(quality.get("storiesWithTwoSharedDetails") or 0) == x_count, f"index={quality.get('storiesWithTwoSharedDetails')} counted={x_count}")
     check("index storiesWithOneSharedPlusOutletDetail equals counted Y", int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == y_count, f"index={quality.get('storiesWithOneSharedPlusOutletDetail')} counted={y_count}")
     check("index storiesWithOneSharedDetailOnly equals counted one-only", int(quality.get("storiesWithOneSharedDetailOnly") or 0) == one_count, f"index={quality.get('storiesWithOneSharedDetailOnly')} counted={one_count}")
     check("index storiesWithNoSharedDetail equals counted Z", int(quality.get("storiesWithNoSharedDetail") or 0) == z_count, f"index={quality.get('storiesWithNoSharedDetail')} counted={z_count}")
-    check("four About buckets sum to clean denominator", x_count + y_count + one_count + z_count == 98, f"{x_count}+{y_count}+{one_count}+{z_count}")
-    check("About uses four separate numbers on clean denominator", int(quality.get("cleanMultiOutletCards") or 0) == 98 and "storiesWithTwoRealDetails" not in quality)
+    check("four About buckets sum to clean denominator", x_count + y_count + one_count + z_count == 106, f"{x_count}+{y_count}+{one_count}+{z_count}")
+    check("About uses four separate numbers on clean denominator", int(quality.get("cleanMultiOutletCards") or 0) == 106 and "storiesWithTwoRealDetails" not in quality)
 
     # Verdict file covers all 81 clean cards with matching counts.
-    check("verdict file covers all 98 clean cards", len(verdicts.get("cards") or []) == 98 and {str(card.get("id")) for card in verdicts.get("cards") or []} == clean_ids, f"{len(verdicts.get('cards') or [])}")
+    check("verdict file covers all 106 clean cards", len(verdicts.get("cards") or []) == 106 and {str(card.get("id")) for card in verdicts.get("cards") or []} == clean_ids, f"{len(verdicts.get('cards') or [])}")
     check("verdict file two-plus count equals cards with 2+ real details", int(verdicts.get("cards_with_two_or_more") or 0) == sum(1 for details in current.values() if len(details) >= 2), str(verdicts.get("cards_with_two_or_more")))
     for card in verdicts.get("cards") or []:
         sid = str(card.get("id"))
