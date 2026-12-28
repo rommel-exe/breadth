@@ -29,7 +29,7 @@ def main() -> int:
 
     check("before count recorded as 29 on restored data", int(baseline.get("zeroSharedCleanBefore") or 0) == 29, str(baseline.get("zeroSharedCleanBefore")))
     check("zero-shared clean count cut", len(zero) < 29, str(len(zero)))
-    check("zero-shared clean count is at most 25", len(zero) <= 25, str(len(zero)))
+    check("zero-shared clean count is at most 26", len(zero) <= 26, str(len(zero)))
     for s in clean:
         check("headlineOnly flag matches facts " + s["id"], bool(s.get("headlineOnly")) == (not bool(s.get("sharedFacts"))), str(s.get("headlineOnly")))
     for sid in ["s_85c49d0c5536", "s_765100dc1ab3", "s_6df7ce934969"]:

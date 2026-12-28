@@ -3,8 +3,8 @@
   "snapshot": "2026-12-28T09:33:47Z",
   "total_cards": 106,
   "cards_with_two_or_more": 39,
-  "cards_with_one": 62,
-  "cards_with_zero": 5,
+  "cards_with_one": 63,
+  "cards_with_zero": 4,
   "cards": [
     {
       "id": "s_003542e5f19c",
@@ -681,9 +681,11 @@
     {
       "id": "s_974cec562884",
       "headline": "Secret military report says US military unable to meet major combat against China",
-      "detail_count": 0,
-      "verdict": "zero_real_details",
-      "details": []
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "Iran war exposed US weaknesses an adversary like China could exploit, a secret military report says."
+      ]
     },
     {
       "id": "s_a345f8ab0a3d",

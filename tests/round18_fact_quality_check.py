@@ -129,8 +129,8 @@ def main() -> int:
     check("index keeps four separate Round 22 shared-detail numbers that sum to 106",
           int(quality.get("storiesWithTwoSharedDetails") or 0) == 30
           and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 9
-          and int(quality.get("storiesWithOneSharedDetailOnly") or 0) == 40
-          and int(quality.get("storiesWithNoSharedDetail") or 0) == 27
+          and int(quality.get("storiesWithOneSharedDetailOnly") or 0) == 41
+          and int(quality.get("storiesWithNoSharedDetail") or 0) == 26
           and sum(int(quality.get(k) or 0) for k in ("storiesWithTwoSharedDetails", "storiesWithOneSharedPlusOutletDetail", "storiesWithOneSharedDetailOnly", "storiesWithNoSharedDetail")) == 106
           and "storiesWithTwoRealDetails" not in quality,
           f"{quality.get('storiesWithTwoSharedDetails')}/{quality.get('storiesWithOneSharedPlusOutletDetail')}/{quality.get('storiesWithOneSharedDetailOnly')}/{quality.get('storiesWithNoSharedDetail')}")
@@ -224,7 +224,7 @@ def main() -> int:
     fire = by_id.get("s_765100dc1ab3") or {}
     fire_facts = list(fire.get("sharedFacts") or [])
     fire_detail = str((fire.get("detail") or {}).get("text") or "")
-    check("fire card drops they-were-pulled fact and keeps woman-dead detail", all("they were pulled" not in f.lower() for f in fire_facts) and "dead" in fire_detail.lower(), f"facts={fire_facts} detail={fire_detail}")
+    check("fire card drops they-were-pulled fact and keeps current woman-dead fact", all("they were pulled" not in f.lower() for f in fire_facts) and any("woman has died" in f.lower() or "elderly woman has died" in f.lower() for f in fire_facts), f"facts={fire_facts} detail={fire_detail}")
     boland_facts = list((by_id.get("s_05f4c9819910") or {}).get("sharedFacts") or [])
     check("Boland/Carey card has fact with headline subject and action", any("boland" in f.lower() and re.search(r"\b(?:breathed|strikes|brings?|bring|catch|catches|praised)\b", f, re.I) for f in boland_facts), str(boland_facts))
     for sid in ["s_f3e9db0b5437", "s_003542e5f19c", "s_93fc2a8e5bed", "s_c6d042620744"]:

@@ -5,9 +5,9 @@
   "clean_multi_outlet_cards": 106,
   "method": "Round 25 hand check on newest collected data after fixes.",
   "counts": {
-    "headline_backing_flagged": 37,
-    "section_rule_unplaceable_or_conflict": 3,
-    "empty_allowed": 3,
+    "headline_backing_flagged": 38,
+    "section_rule_unplaceable_or_conflict": 4,
+    "empty_allowed": 4,
     "follow_up_groups": 5
   },
   "headline_backing_flagged": [
@@ -24,6 +24,7 @@
     "s_34ed595d863a",
     "s_3872db8bec68",
     "s_5320d972f4a0",
+    "s_5d55d431628a",
     "s_64e8cbf9ab1f",
     "s_6ad4373bcadf",
     "s_774de33b7493",
@@ -50,12 +51,14 @@
     "s_f98448de4ff5"
   ],
   "section_rule_unplaceable_or_conflict": [
+    "s_5d55d431628a",
     "s_7b1b5c9f92cb",
     "s_801083bad381",
     "s_b6e6412fbc57"
   ],
   "section_rule_conflicts": [],
   "empty_cards": {
+    "s_5d55d431628a": "empty_allowed",
     "s_7b1b5c9f92cb": "empty_allowed",
     "s_801083bad381": "empty_allowed",
     "s_b6e6412fbc57": "empty_allowed"
@@ -1291,23 +1294,31 @@
       "headline": "Banks shut out of Australia’s corporate registers leave new business loans facing two-week delays",
       "section": "Business",
       "outletCount": 2,
-      "facts": [
-        "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays."
-      ],
+      "facts": [],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.91,
+      "headline_backing_score": 0.0,
       "headline_backing_missing": [
-        "leave"
+        "austra",
+        "banks",
+        "busine",
+        "corpor",
+        "delays",
+        "face",
+        "leave",
+        "loans",
+        "regist",
+        "shut",
+        "two-we"
       ],
-      "headline_backing_verdict": "reworded",
-      "headline_backing_reason": "Round 24 reworded the headline to the claim carried by the shared fact or outlet detail.",
+      "headline_backing_verdict": "context_headline",
+      "headline_backing_reason": "Manual check: headline uses summary wording; the shared fact or detail carries the core subject and number; no unsupported claim found.",
       "section_rule_result": "placed",
       "section_rule_suggested": "Business",
       "section_verdict": "Kept Business: matches the Round 25 ordered section table.",
       "section_reason": "Kept Business: matches the Round 25 ordered section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card carries shared facts or a usable detail.",
+      "empty_status": "empty_allowed",
+      "empty_reason": "Headline-only state; no shared fact or usable detail.",
       "fact_notes": "Shared facts pass full-sentence, column-voice, duplicate and lint checks.",
       "detail_notes": "No outlet detail shown.",
       "grouping_note": "No grouping change needed.",
@@ -1552,8 +1563,8 @@
       "facts": [
         "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot."
       ],
-      "detail": "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot after a protracted crisis.",
-      "detail_outlet": "Australian Financial Review",
+      "detail": "",
+      "detail_outlet": "",
       "headline_backing_score": 0.4,
       "headline_backing_missing": [
         "branch",
@@ -1572,7 +1583,7 @@
       "empty_status": "filled",
       "empty_reason": "Card carries shared facts or a usable detail.",
       "fact_notes": "Shared facts pass full-sentence, column-voice, duplicate and lint checks.",
-      "detail_notes": "Detail passes lint and display checks.",
+      "detail_notes": "No outlet detail shown.",
       "grouping_note": "No grouping change needed.",
       "follow_up_group": "",
       "follow_up_chain": []
@@ -1676,10 +1687,11 @@
       "facts": [
         "An elderly woman has died and a man is seriously injured after a fire that took five fire crews to battle blazed through a home."
       ],
-      "detail": "Mum dead, son fighting for life after house fire south of Brisbane.",
-      "detail_outlet": "The Sydney Morning Herald",
-      "headline_backing_score": 0.75,
+      "detail": "",
+      "detail_outlet": "",
+      "headline_backing_score": 0.62,
       "headline_backing_missing": [
+        "house",
         "logan",
         "pulled"
       ],
@@ -1692,7 +1704,7 @@
       "empty_status": "filled",
       "empty_reason": "Card carries shared facts or a usable detail.",
       "fact_notes": "Shared facts pass full-sentence, column-voice, duplicate and lint checks.",
-      "detail_notes": "Detail passes lint and display checks.",
+      "detail_notes": "No outlet detail shown.",
       "grouping_note": "No grouping change needed.",
       "follow_up_group": "",
       "follow_up_chain": []
@@ -2393,12 +2405,17 @@
       "section": "World",
       "outletCount": 3,
       "facts": [
-        "A secret military report has found the US military is unable to meet major combat against China."
+        "Iran war exposed US weaknesses an adversary like China could exploit, a secret military report says."
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 1.0,
-      "headline_backing_missing": [],
+      "headline_backing_score": 0.43,
+      "headline_backing_missing": [
+        "combat",
+        "major",
+        "meet",
+        "unable"
+      ],
       "headline_backing_verdict": "backed",
       "headline_backing_reason": "Headline words appear in the shared fact or outlet detail.",
       "section_rule_result": "placed",

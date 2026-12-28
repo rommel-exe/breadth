@@ -3,7 +3,7 @@
   "rule": "Round 25 hand-check on newest collected data; expected facts match live sharedFacts.",
   "total_cards": 110,
   "hand_checked_cards_with_two_or_more_facts": 30,
-  "hand_checked_cards_with_any_fact": 81,
+  "hand_checked_cards_with_any_fact": 80,
   "cards": [
     {
       "id": "s_003542e5f19c",
@@ -355,11 +355,9 @@
     {
       "id": "s_5d55d431628a",
       "headline": "Banks shut out of Australia’s corporate registers leave new business loans facing two-week delays",
-      "expected_facts": [
-        "Banks have been shut out of Australia’s corporate registers, leaving new business loans facing two-week delays."
-      ],
+      "expected_facts": [],
       "verdict": "pass",
-      "note": "Round 25 live hand-check; 1 shared fact(s); outlet detail=no"
+      "note": "Round 25 live hand-check; 0 shared fact(s); outlet detail=no"
     },
     {
       "id": "s_5e158844732e",
@@ -431,7 +429,7 @@
         "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot."
       ],
       "verdict": "pass",
-      "note": "Round 25 live hand-check; 1 shared fact(s); outlet detail=yes"
+      "note": "Round 25 live hand-check; 1 shared fact(s); outlet detail=no"
     },
     {
       "id": "s_6fb81b8ad7de",
@@ -469,7 +467,7 @@
         "An elderly woman has died and a man is seriously injured after a fire that took five fire crews to battle blazed through a home."
       ],
       "verdict": "pass",
-      "note": "Round 25 live hand-check; 1 shared fact(s); outlet detail=yes"
+      "note": "Round 25 live hand-check; 1 shared fact(s); outlet detail=no"
     },
     {
       "id": "s_774de33b7493",
@@ -667,7 +665,7 @@
       "id": "s_974cec562884",
       "headline": "Secret military report says US military unable to meet major combat against China",
       "expected_facts": [
-        "A secret military report has found the US military is unable to meet major combat against China."
+        "Iran war exposed US weaknesses an adversary like China could exploit, a secret military report says."
       ],
       "verdict": "pass",
       "note": "Round 25 live hand-check; 1 shared fact(s); outlet detail=no"

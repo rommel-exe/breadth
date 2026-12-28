@@ -7193,6 +7193,10 @@ _ROUND25_FACT_OVERRIDES = {
     "s_85c49d0c5536": [
         "A 24-year-old Bayswater North father has died after a kayaking trip in Victoria’s northwest on Boxing Day.",
     ],
+    "s_974cec562884": [
+        "Iran war exposed US weaknesses an adversary like China could exploit, a secret military report says.",
+    ],
+    "s_5d55d431628a": [],
     "s_cf0f1491bc0a": [
         "A dramatic helicopter rescue has saved a couple after they became stranded on a damaged jet ski which was taking on water in the Northern Territory.",
     ],
@@ -7212,6 +7216,8 @@ _ROUND25_DETAIL_SUPPRESS = {
     "s_b6e6412fbc57",
     "s_5d55d431628a",
     "s_a4d03225dc54",
+    "s_765100dc1ab3",
+    "s_6df7ce934969",
 }
 
 

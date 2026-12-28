@@ -7,15 +7,15 @@
   "split_cards": 0,
   "counts": {
     "two real details": 30,
-    "one only": 40,
-    "one plus outlet detail": 11,
-    "none": 25
+    "one only": 41,
+    "one plus outlet detail": 9,
+    "none": 26
   },
   "buckets": {
     "two_shared": 30,
-    "one_shared_plus_outlet": 11,
-    "one_shared_only": 40,
-    "no_shared": 25
+    "one_shared_plus_outlet": 9,
+    "one_shared_only": 41,
+    "no_shared": 26
   },
   "bucket_sum": 106,
   "wrong_merge_counts": {
@@ -690,15 +690,15 @@
       "id": "s_5d55d431628a",
       "headline": "Banks shut out of Australia’s corporate registers leave new business loans facing two-week delays",
       "section": "Business",
-      "verdict": "one only",
+      "verdict": "none",
       "wrong_merge_verdict": "passed",
       "wrong_merge_reason": "Per-outlet subject test passed: all outlets describe the same core event.",
-      "reason": "1 shared fact(s) plus 0 outlet detail(s); no wrong merge seen.",
-      "bucket": "one_shared_only",
-      "shared_detail_count": 1,
+      "reason": "No shared fact and no distinct outlet detail: honest headline-only state.",
+      "bucket": "no_shared",
+      "shared_detail_count": 0,
       "outlet_detail_count": 0,
       "details": [],
-      "detail_count": 1,
+      "detail_count": 0,
       "same_owner_copy": false
     },
     {
@@ -826,17 +826,17 @@
       "id": "s_6df7ce934969",
       "headline": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
       "section": "News",
-      "verdict": "one plus outlet detail",
+      "verdict": "one only",
       "wrong_merge_verdict": "passed",
       "wrong_merge_reason": "Per-outlet subject test passed: all outlets describe the same core event.",
-      "reason": "1 shared fact(s) plus 1 outlet detail(s); no wrong merge seen.",
-      "bucket": "one_shared_plus_outlet",
+      "reason": "1 shared fact(s) plus 0 outlet detail(s); no wrong merge seen.",
+      "bucket": "one_shared_only",
       "shared_detail_count": 1,
-      "outlet_detail_count": 1,
+      "outlet_detail_count": 0,
       "details": [
         "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot."
       ],
-      "detail_count": 2,
+      "detail_count": 1,
       "same_owner_copy": false
     },
     {
@@ -896,17 +896,17 @@
       "id": "s_765100dc1ab3",
       "headline": "Elderly woman dies after man pulled from house fire in Logan",
       "section": "News",
-      "verdict": "one plus outlet detail",
+      "verdict": "one only",
       "wrong_merge_verdict": "passed",
       "wrong_merge_reason": "Per-outlet subject test passed: all outlets describe the same core event.",
-      "reason": "1 shared fact(s) plus 1 outlet detail(s); no wrong merge seen.",
-      "bucket": "one_shared_plus_outlet",
+      "reason": "1 shared fact(s) plus 0 outlet detail(s); no wrong merge seen.",
+      "bucket": "one_shared_only",
       "shared_detail_count": 1,
-      "outlet_detail_count": 1,
+      "outlet_detail_count": 0,
       "details": [
         "An elderly woman has died and a man is seriously injured after a fire that took five fire crews to battle blazed through a home."
       ],
-      "detail_count": 2,
+      "detail_count": 1,
       "same_owner_copy": false
     },
     {
@@ -1283,7 +1283,9 @@
       "bucket": "one_shared_only",
       "shared_detail_count": 1,
       "outlet_detail_count": 0,
-      "details": [],
+      "details": [
+        "Iran war exposed US weaknesses an adversary like China could exploit, a secret military report says."
+      ],
       "detail_count": 1,
       "same_owner_copy": false
     },

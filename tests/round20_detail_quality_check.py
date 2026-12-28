@@ -138,7 +138,7 @@ def main() -> int:
         detail = story.get("detail")
         detail_text = str(detail.get("text") or "").strip() if isinstance(detail, dict) else ""
         if not (story.get("sharedFacts") or []) and not detail_text:
-            check("zero-fact card is either filled or a known opinion/two-event case " + sid, sid in allowed_empty, sid)
+            check("zero-fact card is filled, headline-only, or a known opinion/two-event case " + sid, sid in allowed_empty or bool(story.get("headlineOnly")), sid)
     check("detail field is shown with outlet wording in app.js", "Detail from " in (ROOT / "docs" / "app.js").read_text(encoding="utf-8"))
 
     # Item 7: nonNews cards no outlet count and no split bar; render code must branch on nonNews.

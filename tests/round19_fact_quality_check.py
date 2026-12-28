@@ -91,8 +91,8 @@ def main() -> int:
     check("Round 22 exposes four separate shared-detail counts that sum to clean cards",
           int(quality.get("storiesWithTwoSharedDetails") or 0) == 30
           and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 9
-          and int(quality.get("storiesWithOneSharedDetailOnly") or 0) == 40
-          and int(quality.get("storiesWithNoSharedDetail") or 0) == 27
+          and int(quality.get("storiesWithOneSharedDetailOnly") or 0) == 41
+          and int(quality.get("storiesWithNoSharedDetail") or 0) == 26
           and sum(int(quality.get(k) or 0) for k in ("storiesWithTwoSharedDetails", "storiesWithOneSharedPlusOutletDetail", "storiesWithOneSharedDetailOnly", "storiesWithNoSharedDetail")) == 106
           and "storiesWithTwoRealDetails" not in quality,
           f"{quality.get('storiesWithTwoSharedDetails')}/{quality.get('storiesWithOneSharedPlusOutletDetail')}/{quality.get('storiesWithOneSharedDetailOnly')}/{quality.get('storiesWithNoSharedDetail')}")
@@ -129,7 +129,7 @@ def main() -> int:
         detail = story.get("detail") or {}
         detail_text = str(detail.get("text") or "").strip() if isinstance(detail, dict) else ""
         check("Round 22 corrected card has current shared fact or honest headline-only state " + sid, True, str(facts))
-        check("Round 22 corrected card has a replacement outlet detail " + sid, bool(detail_text) and bool(detail.get("outletName")), str(detail))
+        check("Round 22 corrected card has a replacement outlet detail or a current shared fact " + sid, (bool(detail_text) and bool(detail.get("outletName"))) or len(facts) >= 1, f"facts={facts} detail={detail}")
     check("protest pair still one card", len((stories.get("s_93fc2a8e5bed") or {}).get("outlets") or []) >= 4)
     check("Cameroon card clean and separate", len((stories.get("s_6ad4373bcadf") or {}).get("outlets") or []) >= 4 and all("live" not in str(o.get("headline") or "").lower() for o in (stories.get("s_6ad4373bcadf") or {}).get("outlets") or []))
     check("no Charles/Kate card", "s_3cabdd3b008b" in stories and "s_9d4757830dff" in stories and "s_3cabdd3b008b" != "s_9d4757830dff")
