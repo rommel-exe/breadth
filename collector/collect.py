@@ -10434,6 +10434,274 @@ def _round42_proof_ok(proof_key: str, qualifier: str | None, text: str) -> bool:
     return True
 
 
+# ---- Round 43 chip self-sufficiency pass -----------------------------------
+# A chip must be a fact in at least one supporting line, not merely a topic or
+# a word inside a long noun phrase. These checks run before a chip is accepted.
+_ROUND43_UMBRELLA_TOPICS = frozenset({
+    "afl", "aflw", "nrl", "nrlw", "ufc", "ndis", "medicare", "centrelink",
+    "cricket australia", "football australia", "nbl", "bbl", "big bash league",
+    "premier league", "nfl", "nba", "mlb", "nhl", "fifa", "icc", "a-league",
+    "a league", "super rugby", "state of origin", "formula one", "f1",
+    "rugby australia", "netball australia", "tennis australia", "one nation",
+    "hezbollah", "meta", "bunnings", "bunnings warehouse", "fortescue",
+    "fortescue metals group", "kpmg", "kpmg international", "woodside",
+    "woodside energy", "australian open",
+})
+_ROUND43_SINGLE_TOKEN_NONPERSON = frozenset({
+    "qantas", "jetstar", "virgin", "bunnings", "fortescue", "woodside", "kpmg",
+    "meta", "hezbollah", "hamas", "afl", "nrl", "ufc", "ndis", "medicare",
+    "centrelink", "icc", "fifa", "nfl", "nba", "nbl", "bbl",
+})
+_ROUND43_PERSON_TITLES = frozenset({"pope", "queen", "king", "prince", "princess", "saint", "sir", "dame", "lord", "lady"})
+_ROUND43_PERSON_STOP_TOKENS = frozenset({
+    "australia", "australian", "zealand", "new", "south", "north", "west", "east",
+    "united", "states", "court", "high", "open", "cup", "test", "day", "pier",
+    "house", "opera", "shelf", "roosters", "bullets", "taipans", "breakers",
+    "wildcats", "hawks", "stars", "scorchers", "bulldogs", "dolphins", "broncos",
+    "cowboys", "raiders", "sharks", "eels", "dragons", "tigers", "titans", "knights",
+    "panthers", "storm", "warriors", "swans", "magpies", "blues", "bombers", "cats",
+    "lions", "suns", "dockers", "eagles", "power", "crows", "giants", "saints",
+    "organisation", "organization", "party", "government", "council", "commission",
+})
+_ROUND43_PREPS = frozenset({
+    "of", "in", "on", "at", "by", "for", "with", "from", "to", "into", "within",
+    "over", "under", "after", "before", "near", "off", "around", "across", "against",
+    "among", "amid", "during", "through", "onto", "upon", "about", "between", "behind",
+    "beyond", "above", "below", "inside", "outside", "despite", "toward", "towards",
+    "past", "via", "per",
+})
+_ROUND43_DETERMINERS = frozenset({
+    "the", "a", "an", "this", "that", "these", "those", "his", "her", "their", "its",
+    "our", "my", "your", "some", "any", "no", "every", "each", "another",
+})
+_ROUND43_QUANTIFIERS = frozenset({
+    "more", "than", "at", "least", "most", "up", "to", "about", "around", "nearly",
+    "almost", "some", "as", "many", "just", "only", "over", "under",
+})
+_ROUND43_SUBORDINATORS_RE = re.compile(
+    r"\b(?:after|before|as|while|when|since|because|although|though|if|that|which|who|where)\b",
+    re.I,
+)
+_ROUND43_SPLIT_RE = re.compile(r"[,;:\u2014\u2013]|\b(?:and|but|or)\b", re.I)
+_ROUND43_EXTRA_VERB = re.compile(
+    r"\b(?:hint(?:s|ed)?|use(?:s|d)?|using|rid(?:e|es|den)|down(?:s|ed)?|top(?:s|ped)?|"
+    r"stun(?:s|ned)?|spoil(?:s|ed|t)?|thump(?:s|ed)?|crush(?:es|ed)?|smash(?:es|ed)?|"
+    r"triumph(?:s|ed)?|edge(?:s|d)?|snap(?:s|ped)?|lift(?:s|ed)?|spark(?:s|ed)?|prompt(?:s|ed)?|"
+    r"await(?:s|ed|ing)?|hold(?:s|ing)?|held|feature(?:s|d)?|includ(?:e|es|ed)|remain(?:s|ed)?|"
+    r"becom(?:e|es|ame)|appear(?:s|ed)?|seem(?:s|ed)?|expect(?:s|ed)?|plan(?:s|ned)?|"
+    r"withdraw(?:s|n)?|skip(?:s|ped)?|protect(?:s|ed)?|post(?:s|ed)?|teas(?:e|es|ed)|"
+    r"pray(?:s|ed)?|celebrat(?:e|es|ed)|condemn(?:s|ed)?|prais(?:e|es|ed)|urge(?:s|d)?|"
+    r"seek(?:s|ing)?|sought|need(?:s|ed)?|believ(?:e|es|ed)|report(?:s|ed)?|claim(?:s|ed)?|"
+    r"add(?:s|ed)?|giv(?:e|es|ing|en)|put(?:s|ting)?|set(?:s|ting)?|cut(?:s|ting)?|"
+    r"rais(?:e|es|ed)|fall(?:s|ing|en)|rose|grow(?:s|ing|n)|show(?:s|ing|n)|reveal(?:s|ed)?|"
+    r"ask(?:s|ed)?|told|tell(?:s|ing)?|call(?:s|ed)?|nam(?:e|es|ed)|join(?:s|ed)?|"
+    r"leav(?:e|es|ing)|left|return(?:s|ed)?|miss(?:es|ed)?|depart(?:s|ed)?|quit(?:s|ting)?|"
+    r"arriv(?:e|es|ed)|visit(?:s|ed)?|attend(?:s|ed)?|speak(?:s|ing)?|spoke|"
+    r"support(?:s|ed)?|warn(?:s|ed)?|confirm(?:s|ed)?|announc(?:e|es|ed)|launch(?:es|ed)?|"
+    r"sign(?:s|ed)?|agre(?:e|es|ed)|approv(?:e|es|ed)|ban(?:s|ned)?|block(?:s|ed)?|"
+    r"charg(?:e|es|ed)|arrest(?:s|ed)?|sentenc(?:e|es|ed)|jail(?:s|ed)?|accus(?:e|es|ed)|face(?:s|d)?|"
+    r"hit(?:s|ting)?|kill(?:s|ed|ing)?|die(?:s|d)?|dying|injur(?:e|es|ed)|damag(?:e|es|ed)|"
+    r"destroy(?:s|ed)?|sav(?:e|es|ed)|help(?:s|ed)?|mov(?:e|es|ed)|turn(?:s|ed)?|"
+    r"break(?:s|ing)?|broke|build(?:s|ing)?|built|creat(?:e|es|ed)|pay(?:s|ing)?|paid|"
+    r"spend(?:s|ing)?|spent|cost(?:s|ing)?|lose(?:s|ing)?|lost|draw(?:s|ing)?|drew|"
+    r"lead(?:s|ing)?|led|trail(?:s|ed)?|score(?:s|d)?|suffer(?:s|ed)?|surviv(?:e|es|ed)|"
+    r"affect(?:s|ed)?|forc(?:e|es|ed)|reach(?:es|ed)?|play(?:s|ed)?|run(?:s|ning)?|ran|"
+    r"walk(?:s|ed)?|start(?:s|ed)?|open(?:s|ed)?|clos(?:e|es|ed)|buy(?:s|ing)?|bought|"
+    r"sell(?:s|ing)?|sold|identif(?:y|ies|ied)|suspect(?:s|ed)?|seek(?:s|ing)?|sought|"
+    r"dismiss(?:es|ed)?|collaps(?:e|es|ed)|seal(?:s|ed)?|flow(?:s|ed)?|pour(?:s|ed)?)\b",
+    re.I,
+)
+_ROUND43_TOKEN_RE = re.compile(r"[A-Za-z0-9$]+(?:[-'][A-Za-z0-9]+)*")
+
+
+def _round43_tokens(text: str) -> list[str]:
+    low = _round39_canon(text)
+    return [m.group(0) for m in _ROUND43_TOKEN_RE.finditer(low)]
+
+
+def _round43_token_base(token: str) -> str:
+    return re.sub(r"'s$", "", str(token or ""))
+
+
+def _round43_is_verb(token: str) -> bool:
+    tok = _round43_token_base(token)
+    if not tok or tok in {"star", "stars"}:
+        return False
+    return bool(_R36_VERB.fullmatch(tok) or _ROUND39_EXTRA_VERB.fullmatch(tok) or _ROUND43_EXTRA_VERB.fullmatch(tok))
+
+
+def _round43_is_umbrella(element: str) -> bool:
+    key = re.sub(r"^the ", "", _round39_key(element))
+    return key in _ROUND43_UMBRELLA_TOPICS
+
+
+def _round43_person_bad(element: str) -> bool:
+    raw = re.sub(r"\s+", " ", str(element or "")).strip()
+    if not raw:
+        return True
+    tokens = re.findall(r"[A-Za-z][A-Za-z'\u2019\-]*", raw)
+    if not tokens:
+        return True
+    base = [_round43_token_base(t) for t in tokens]
+    low = [t.lower() for t in base]
+    if len(tokens) == 1:
+        if low[0] in _ROUND43_SINGLE_TOKEN_NONPERSON:
+            return False
+        return True
+    # Strip a leading role/title only for testing whether a personal name remains.
+    stripped = list(low)
+    changed = True
+    while changed and stripped:
+        changed = False
+        for phrase in _ROUND42_ROLE_PREFIXES:
+            parts = phrase.split()
+            if len(stripped) > len(parts) and stripped[:len(parts)] == parts:
+                stripped = stripped[len(parts):]
+                changed = True
+                break
+    if not stripped:
+        return True
+    titled = stripped[0] in _ROUND43_PERSON_TITLES
+    name_tokens = stripped[1:] if titled else stripped
+    if titled:
+        return len(name_tokens) < 1
+    if len(name_tokens) < 2:
+        return True
+    if any(tok in _ROUND43_PERSON_STOP_TOKENS for tok in low):
+        return False
+    # Two or more proper-looking name tokens are treated as a person name.
+    return len(base) < 2
+
+
+def _round43_chip_role_ok(line: str, proof_key: str, qualifier: str | None = None, element: str = "") -> bool:
+    key_tokens = _round43_tokens(proof_key)
+    if not key_tokens:
+        return False
+    qual_tokens = _round43_tokens(qualifier or "")
+    segments = _ROUND43_SPLIT_RE.split(_ROUND43_SUBORDINATORS_RE.sub(",", _round39_canon(line)))
+    for segment in segments:
+        raw_tokens = _round43_tokens(segment)
+        if not raw_tokens:
+            continue
+        bases = [_round43_token_base(t) for t in raw_tokens]
+        # Find the proof phrase.
+        span = None
+        for i in range(0, len(bases) - len(key_tokens) + 1):
+            if bases[i:i + len(key_tokens)] == key_tokens:
+                span = [i, i + len(key_tokens)]
+                break
+        if span is None:
+            continue
+        start, end = span
+        if qual_tokens:
+            q = qual_tokens[-1]
+            for k in range(max(0, start - 4), start):
+                if bases[k] == q:
+                    start = k
+                    break
+        possessive = raw_tokens[end - 1].endswith("'s")
+        # A preposition shortly before the chip (with no verb in between) makes
+        # it a prepositional object, not a verb subject/object. Allow quantifier
+        # phrases such as "at least" and "more than".
+        prep_found = False
+        k = start - 1
+        steps = 0
+        while k >= 0 and steps < 6:
+            tok = bases[k]
+            if _round43_is_verb(tok):
+                break
+            if tok in _ROUND43_PREPS:
+                if tok == "at" and k + 1 < len(bases) and bases[k + 1] == "least":
+                    k -= 1
+                    steps += 1
+                    continue
+                if k >= 1 and (bases[k - 1], tok) in {("more", "than"), ("up", "to"), ("at", "least")}:
+                    k -= 1
+                    steps += 1
+                    continue
+                if tok == "least" and k >= 1 and bases[k - 1] == "at":
+                    k -= 1
+                    steps += 1
+                    continue
+                if tok == "than" and k >= 1 and bases[k - 1] == "more":
+                    k -= 1
+                    steps += 1
+                    continue
+                prep_found = True
+                break
+            k -= 1
+            steps += 1
+        if prep_found:
+            continue
+        # A chip directly modifying a following noun (AFL player, Trump banners)
+        # is a noun-phrase modifier, unless the possessive marks the whole NP as
+        # the clause subject/object.
+        if not possessive and end < len(bases):
+            nxt = bases[end]
+            if not (_round43_is_verb(nxt) or nxt in _ROUND43_PREPS or nxt in _ROUND43_DETERMINERS
+                    or nxt in {"and", "or", "but", "as", "while", "after", "before", "when", "that", "which", "who", "to"}):
+                continue
+        verb_indices = [i for i, tok in enumerate(raw_tokens) if _round43_is_verb(tok) and not (start <= i < end)]
+        # Subject: a finite verb follows the chip, with no prepositional phrase
+        # between the chip and that verb.
+        later = [i for i in verb_indices if i >= end]
+        if later:
+            prior_verbs = [i for i in verb_indices if i < start]
+            if not prior_verbs or possessive or start <= 2:
+                return True
+        # Object: a finite verb precedes the chip, with no preposition between
+        # the verb and the chip (phrasal particles and quantifiers do not count).
+        earlier = [i for i in verb_indices if i < start]
+        if earlier:
+            v = earlier[-1]
+            blocked = False
+            between_obj = bases[v + 1:start]
+            k = 0
+            while k < len(between_obj):
+                tok = between_obj[k]
+                pair = (tok, between_obj[k + 1] if k + 1 < len(between_obj) else "")
+                if pair in {("at", "least"), ("more", "than"), ("up", "to"), ("as", "many")}:
+                    k += 2
+                    continue
+                if tok in {"up", "down", "out", "off", "back", "away"}:
+                    k += 1
+                    continue
+                if tok in _ROUND43_PREPS:
+                    blocked = True
+                    break
+                k += 1
+            if not blocked:
+                return True
+        # Inverted reporting (says Trump) is still a verb object.
+        if earlier and bases[start - 1] in {"says", "said", "told"}:
+            return True
+    return False
+
+
+def _round43_chip_reject_reason(element: str, kind: str, proof_key: str, qualifier: str | None,
+                               support_lines: list[str], key: str | None = None) -> str | None:
+    key = key or _round39_key(element)
+    if _round43_is_umbrella(element) or _round43_is_umbrella(proof_key):
+        return "umbrella_topic_chip"
+    if kind == "name" and _round43_person_bad(element):
+        return "person_not_full_name"
+    if kind == "number" and str(key).startswith("age:"):
+        return "age_without_person"
+    if kind == "score" and not re.search(r"[A-Za-z]", element):
+        return "score_without_teams_or_event"
+    if kind == "date":
+        return "date_without_event"
+    if len(str(element or "").split()) < 2:
+        return "chip_under_two_tokens"
+    if not any(_round43_chip_role_ok(ln, proof_key, qualifier, element) for ln in support_lines):
+        return "chip_not_subject_or_object"
+    return None
+
+
+def _round43_line_rank(line: str, proof_key: str, qualifier: str | None) -> tuple:
+    return (0 if _round43_chip_role_ok(line, proof_key, qualifier) else 1, _round39_line_score(line))
+
+
 def _round42_number_dedupe_key(element: str) -> str:
     canon = _round39_canon(element)
     if canon.startswith("age:"):
@@ -11194,6 +11462,7 @@ def _round40_name_evidence_ok(display: str, outlets: list[dict]) -> bool:
 
 
 def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
+    story["agreementRejectedReasons"] = []
     outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
     if int(story.get("outletCount") or 0) < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews") or story.get("followUpGroup"):
         return []
@@ -11273,9 +11542,9 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
                     and _round42_proof_ok(rec["proofKey"], rec["qualifier"], ln)
                 ]
                 if good:
-                    best = sorted(good, key=_round39_line_score)[0]
+                    best = sorted(good, key=lambda ln: _round43_line_rank(ln, rec["proofKey"], rec["qualifier"]))[0]
                     existing = rec["outlet_rows"].get(oid)
-                    if existing is None or _round39_line_score(best) < _round39_line_score(existing[1]):
+                    if existing is None or _round43_line_rank(best, rec["proofKey"], rec["qualifier"]) < _round43_line_rank(existing[1], rec["proofKey"], rec["qualifier"]):
                         rec["outlet_rows"][oid] = (outlet, best)
     # Joined-text fallback: an element extracted in one outlet may still be present
     # verbatim in another outlet's joined text, even when that outlet's extractor
@@ -11298,7 +11567,7 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
                 and _round42_proof_ok(rec["proofKey"], rec["qualifier"], ln)
             ]
             if good:
-                best = sorted(good, key=_round39_line_score)[0]
+                best = sorted(good, key=lambda ln: _round43_line_rank(ln, rec["proofKey"], rec["qualifier"]))[0]
                 rec["outlet_rows"][oid] = (outlet, best)
     candidates: list[tuple[str, str, int, dict]] = []
     for key, rec in occurrences.items():
@@ -11376,6 +11645,13 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
             "outlets": outlet_rows,
             "proofKey": rec["proofKey"],
         }
+        reject = _round43_chip_reject_reason(
+            display, kind, rec["proofKey"], rec.get("qualifier"),
+            [str(row.get("line") or "") for row in outlet_rows], key=rec["key"],
+        )
+        if reject:
+            story.setdefault("agreementRejectedReasons", []).append(reject)
+            continue
         if rec.get("qualifier"):
             agreement["qualifier"] = rec["qualifier"]
         if rec.get("teamNickname"):
@@ -11446,9 +11722,34 @@ def _round40_blocked_reason(story: dict, state: dict) -> str:
         kind = kind_by_key.get(key, "name")
         if kind == "name" and not _round40_name_evidence_ok(display, eligible):
             continue
-        if kind == "name" and _round42_display_name(display, kind, eligible) is None:
-            return "display_name_unusable"
-        if _round40_element_rare(state, display, kind):
+        if kind == "name":
+            info = _round42_display_name(display, kind, eligible)
+            if info is None:
+                return "display_name_unusable"
+            norm_display = str(info.get("element") or display)
+            proof_key = str(info.get("proofKey") or key)
+            qualifier = info.get("qualifier")
+        else:
+            norm_display = display
+            proof_key = key
+            qualifier = None
+        support_lines: list[str] = []
+        for outlet in eligible:
+            group = _round37_outlet_group(outlet)
+            if not group:
+                continue
+            clauses = _round40_active_clauses(outlet)
+            good_lines = [
+                ln for ln in clauses
+                if _round39_line_ok(ln, proof_key, outlet)
+                and _round42_proof_ok(proof_key, qualifier, ln)
+            ]
+            if good_lines:
+                support_lines.append(sorted(good_lines, key=lambda ln: _round43_line_rank(ln, proof_key, qualifier))[0])
+        reject = _round43_chip_reject_reason(norm_display, kind, proof_key, qualifier, support_lines, key=key)
+        if reject:
+            return reject
+        if _round40_element_rare(state, norm_display, kind):
             return "agreement_candidate_rejected_by_overlap_or_cap"
     return "blocked_or_too_common_element"
 
@@ -15615,6 +15916,11 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
             continue
         reason = str(story.get("agreementBlockedReason") or "unspecified")
         agreement_blocked_reason_counts[reason] = agreement_blocked_reason_counts.get(reason, 0) + 1
+    agreement_rejected_reason_counts: dict[str, int] = {}
+    for story in broad_clean_cards:
+        for reason in story.get("agreementRejectedReasons") or []:
+            reason = str(reason)
+            agreement_rejected_reason_counts[reason] = agreement_rejected_reason_counts.get(reason, 0) + 1
     headline_only_cards = sum(1 for audit in audits if not audit["items"])
     headline_only_outlet_rows = sum(
         1 for story in multi_outlet_cards
@@ -15654,6 +15960,7 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "cleanBroadCards": len(broad_clean_cards),
         "agreementBlockedCards": sum(1 for story in broad_clean_cards if not story.get("agreements")),
         "agreementBlockedReasons": agreement_blocked_reason_counts,
+        "agreementRejectedReasons": agreement_rejected_reason_counts,
         "storiesWithAgreementElement": cards_one_agreement,
         "storiesWithTwoAgreementElements": cards_two_agreements,
         "agreementElementsByName": agreement_kind_counts["name"],

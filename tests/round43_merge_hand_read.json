@@ -1,0 +1,606 @@
+{
+ "seed": 4343,
+ "rule": "same-day + shared allowlisted named entity + event-family overlap by headline, with guards",
+ "rows": [
+  {
+   "a": "s_00dd1db4283c",
+   "b": "s_0696febe0a3c",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_00dd1db4283c",
+   "b": "s_974cec562884",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_033cb451be34",
+   "b": "s_406a2a22990d",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_033cb451be34",
+   "b": "s_b93a2328cc77",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_035c7901bd04",
+   "b": "s_1df7d8a0ebd3",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_035c7901bd04",
+   "b": "s_45ca08fbcf46",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_035c7901bd04",
+   "b": "s_ae7ce95097e6",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_05019a365568",
+   "b": "s_37dfec18c5a8",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_05019a365568",
+   "b": "s_6423b0503702",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_0696febe0a3c",
+   "b": "s_26be1ffce07f",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_0696febe0a3c",
+   "b": "s_28e9483dc321",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_0696febe0a3c",
+   "b": "s_3a9edddb22b6",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_0696febe0a3c",
+   "b": "s_4039b487e6f2",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_0696febe0a3c",
+   "b": "s_7e2bde86e3d2",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_0696febe0a3c",
+   "b": "s_864a5e3314ac",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_0936cea37f6a",
+   "b": "s_406a2a22990d",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_0a5aa0f3968b",
+   "b": "s_491247c4492b",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_0bd4571c69e9",
+   "b": "s_5e5bcc04fb40",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_0f83685877dc",
+   "b": "s_79df97ba9673",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1b436cd0771b",
+   "b": "s_491247c4492b",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1cf148d3b27e",
+   "b": "s_510bdf1c2c21",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1cf148d3b27e",
+   "b": "s_6fbdd09f40dd",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1cf148d3b27e",
+   "b": "s_7b111f6d81ba",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1dbd7061c4bc",
+   "b": "s_8a083eeee9ba",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1df7d8a0ebd3",
+   "b": "s_ae7ce95097e6",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_3699eba6bffd",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_406a2a22990d",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_6423b0503702",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_6a1c173f0f66",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_af19cd22b3b0",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_b78b166ebec1",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_eb0d7a4ea80a",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_228d1b7ea881",
+   "b": "s_8a083eeee9ba",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_2486c65f4e1b",
+   "b": "s_54e2a3d37a52",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_26be1ffce07f",
+   "b": "s_4039b487e6f2",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_26be1ffce07f",
+   "b": "s_667f5cb26014",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_26be1ffce07f",
+   "b": "s_7e2bde86e3d2",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_26be1ffce07f",
+   "b": "s_ccfbf60014eb",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_28e9483dc321",
+   "b": "s_ccfbf60014eb",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_29884cd064e2",
+   "b": "s_b72b0bd18fd7",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_34ed595d863a",
+   "b": "s_595aa7ad5919",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_34ed595d863a",
+   "b": "s_67d2009a70c2",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3699eba6bffd",
+   "b": "s_3a086ef0bb58",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_377166b030b7",
+   "b": "s_578f8a00fc9b",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_377166b030b7",
+   "b": "s_ed26d382f610",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3a086ef0bb58",
+   "b": "s_406a2a22990d",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_3a086ef0bb58",
+   "b": "s_6423b0503702",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3a086ef0bb58",
+   "b": "s_6a1c173f0f66",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3a086ef0bb58",
+   "b": "s_af19cd22b3b0",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3a086ef0bb58",
+   "b": "s_b78b166ebec1",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3a086ef0bb58",
+   "b": "s_eb0d7a4ea80a",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3a9edddb22b6",
+   "b": "s_4039b487e6f2",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3a9edddb22b6",
+   "b": "s_7e2bde86e3d2",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_3a9edddb22b6",
+   "b": "s_b617c45e9bb0",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3a9edddb22b6",
+   "b": "s_ccfbf60014eb",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_3ae0b618769d",
+   "b": "s_667f5cb26014",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_3ae0b618769d",
+   "b": "s_7e2bde86e3d2",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_3ae0b618769d",
+   "b": "s_ccfbf60014eb",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_4039b487e6f2",
+   "b": "s_864a5e3314ac",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_406a2a22990d",
+   "b": "s_6a1c173f0f66",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_406a2a22990d",
+   "b": "s_b78b166ebec1",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_406a2a22990d",
+   "b": "s_eb0d7a4ea80a",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_45bb27cfd7b4",
+   "b": "s_8a083eeee9ba",
+   "verdict": "merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_491247c4492b",
+   "b": "s_fefa8cd30ac0",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_49f78ad7d9a0",
+   "b": "s_8a083eeee9ba",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_49f78ad7d9a0",
+   "b": "s_c8dc00df7f26",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_510bdf1c2c21",
+   "b": "s_6fbdd09f40dd",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_5a91f5d529b5",
+   "b": "s_6fbdd09f40dd",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_5a91f5d529b5",
+   "b": "s_ae2afa3ceffe",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_6423b0503702",
+   "b": "s_6a1c173f0f66",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_6423b0503702",
+   "b": "s_b78b166ebec1",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_6423b0503702",
+   "b": "s_eb0d7a4ea80a",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_667f5cb26014",
+   "b": "s_ccfbf60014eb",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_6a1c173f0f66",
+   "b": "s_af19cd22b3b0",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_6c815ea419c8",
+   "b": "s_a6513361ce54",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_6c815ea419c8",
+   "b": "s_ef420c5ed77e",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_6fbdd09f40dd",
+   "b": "s_7b111f6d81ba",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_6fbdd09f40dd",
+   "b": "s_ae2afa3ceffe",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_6fbdd09f40dd",
+   "b": "s_c8e1f2180e88",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_7abd5107f788",
+   "b": "s_bd2ffe5a6aad",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_7e2bde86e3d2",
+   "b": "s_864a5e3314ac",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_7e2bde86e3d2",
+   "b": "s_ccfbf60014eb",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_7ee4dc9226d9",
+   "b": "s_f382dfac854c",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_7f28f2ed9256",
+   "b": "s_e39e194f46a6",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_820ba65ec41f",
+   "b": "s_f3e3ddf044c9",
+   "verdict": "merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_857bcc086b7a",
+   "b": "s_adfc8e7459e2",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_864a5e3314ac",
+   "b": "s_a4ac0274aecd",
+   "verdict": "merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_89827557b1e0",
+   "b": "s_8a083eeee9ba",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_8a083eeee9ba",
+   "b": "s_b14a848bd57b",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_91d3a4ddd90c",
+   "b": "s_a6513361ce54",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_9a820d70a572",
+   "b": "s_f2bf1aedff01",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  },
+  {
+   "a": "s_a01f9ec75075",
+   "b": "s_f3e3ddf044c9",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_af19cd22b3b0",
+   "b": "s_b78b166ebec1",
+   "verdict": "merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_af19cd22b3b0",
+   "b": "s_eb0d7a4ea80a",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_b617c45e9bb0",
+   "b": "s_ccfbf60014eb",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_b860e2d42f00",
+   "b": "s_ed26d382f610",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_ccb38f007e83",
+   "b": "s_f3e3ddf044c9",
+   "verdict": "merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_ed2545e5d76d",
+   "b": "s_ed26d382f610",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_ef420c5ed77e",
+   "b": "s_f7bc63101626",
+   "verdict": "false_merge",
+   "note": "Round43 hand-read"
+  },
+  {
+   "a": "s_f2bf1aedff01",
+   "b": "s_f3e3ddf044c9",
+   "verdict": "false_merge",
+   "note": "Round43 refreshed corpus; old hand-read preserved; new pair read from headlines"
+  }
+ ]
+}
