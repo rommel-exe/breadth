@@ -379,6 +379,38 @@ try {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.waitForTimeout(200);
   check("no horizontal overflow at desktop width (About)", await scrollWidthOk(page));
+
+  // Round 21 live DOM card samples (searched on the deployed page).
+  await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#feed > article.article", { timeout: 60000 });
+  const liveSamples = [
+    ["s_ec44630ac263", "tunnel escape"],
+    ["s_f521e437bc06", "Nepal flood survivors"],
+    ["s_64e8cbf9ab1f", "JK Rowling loves the new Harry Potter"],
+    ["s_f032449133ae", "Sheikh Hasina plans to return home"],
+    ["s_a4d03225dc54", "First trailer for The Legend of Zelda movie"],
+    ["s_330bcdb419a2", "Pope Leo prays for"],
+    ["s_3872db8bec68", "Jake Paul"],
+    ["s_7b1b5c9f92cb", "Urgent calls for tougher regulation on smart glasses"],
+  ];
+  for (const [sid, query] of liveSamples) {
+    await page.locator("#search").fill(query);
+    await page.waitForTimeout(350);
+    const card = page.locator("article.story-card").first();
+    const text = (await card.count()) ? (await card.innerText()).replace(/\s+/g, " ").trim() : "NOT FOUND IN LIVE DOM";
+    console.log(`ROUND21_LIVE_CARD ${sid} :: ${text}`);
+    await page.locator("#search").fill("");
+    await page.waitForTimeout(80);
+  }
+  const liveQuality = await page.goto(new URL("about.html", BASE_URL).toString(), { waitUntil: "domcontentloaded" })
+    .then(() => page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 }))
+    .then(() => page.locator("#dataQuality").innerText())
+    .catch(() => "");
+  console.log("ROUND21_ABOUT_SUMMARIES :: " + ["#sharedDetailsSummary", "#oneSharedDetailSummary", "#noSharedDetailSummary"].map(async (sel) => (await page.locator(sel).textContent().catch(() => "")) || "").join(" | "));
+  for (const sel of ["#sharedDetailsSummary", "#oneSharedDetailSummary", "#noSharedDetailSummary"]) {
+    const line = await page.locator(sel).textContent().catch(() => "");
+    console.log(`ROUND21_ABOUT_LINE ${sel} :: ${String(line || "").replace(/\s+/g, " ").trim()}`);
+  }
 } finally {
   await browser.close();
 }

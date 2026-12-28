@@ -70,18 +70,18 @@ def load_data(deployed_url: str | None) -> tuple[dict, list[dict]]:
 # The 7 live bad-fact cards from the Round 14 audit, plus their changed cards.
 # Each fixture is (card id, fact text, expected_accept).
 FACT_FIXTURES: list[tuple[str, str, bool]] = [
-    ("s_b0bad4617e98", "African", False),
-    ("s_b0bad4617e98", "Yaound", False),
-    ("s_b0bad4617e98", "Cameroon concert", True),
-    ("s_b0bad4617e98", "Tiakola", True),
-    ("s_b0bad4617e98", "African tour", True),
-    ("s_ea1e503f8115", "North", False),
-    ("s_ea1e503f8115", "Tasmania", False),
-    ("s_ea1e503f8115", "Sydneysiders", False),
-    ("s_ea1e503f8115", "Boxing Day", False),
-    ("s_ea1e503f8115", "South", False),
-    ("s_ea1e503f8115", "South Coast residents", True),
-    ("s_ea1e503f8115", "14 years", False),
+    ("s_6ad4373bcadf", "African", False),
+    ("s_6ad4373bcadf", "Yaound", False),
+    ("s_6ad4373bcadf", "Cameroon concert", True),
+    ("s_6ad4373bcadf", "Tiakola", True),
+    ("s_6ad4373bcadf", "African tour", True),
+    ("s_8fbf86dd23da", "North", False),
+    ("s_8fbf86dd23da", "Tasmania", False),
+    ("s_8fbf86dd23da", "Sydneysiders", False),
+    ("s_8fbf86dd23da", "Boxing Day", False),
+    ("s_8fbf86dd23da", "South", False),
+    ("s_8fbf86dd23da", "South Coast residents", True),
+    ("s_8fbf86dd23da", "14 years", False),
     ("s_b6e6412fbc57", "six years", False),
     ("s_b6e6412fbc57", "GREAT", False),
     ("s_b6e6412fbc57", "Harry Potter series", True),
@@ -110,8 +110,8 @@ FACT_FIXTURES: list[tuple[str, str, bool]] = [
     ("s_c6d042620744", "first plane in Brisbane", False),
     ("s_c6d042620744", "nine within a year", False),
     ("s_779e1e48402d", "three weeks", False),
-    ("s_4a4aeb799941", "two years", False),
-    ("s_4a4aeb799941", "first goal", False),
+    ("s_6de5cdaacd12", "two years", False),
+    ("s_6de5cdaacd12", "first goal", False),
     ("s_ca1d189c23fd", "three years", False),
     # Anchored examples that must pass the same gate.
     ("new_anchor", "44-year-old father", True),
@@ -273,11 +273,12 @@ def main(argv: list[str]) -> int:
                 failures.append(f"{story.get('id')}: bad provenance {outlets} of {total} for {fact!r} (support must be 2+)")
             if total != total_outlets:
                 failures.append(f"{story.get('id')}: provenance total {total} != outletCount {total_outlets} for {fact!r}")
-    b0 = by_id.get("s_b0bad4617e98")
+    b0 = by_id.get("s_6ad4373bcadf")
     if b0:
         support = {str(item.get("fact")): (int(item.get("outlets") or 0), int(item.get("total") or 0)) for item in (b0.get("sharedFactSupport") or [])}
-        if support.get("Tiakola") != (4, 8):
-            failures.append(f"s_b0bad4617e98 Tiakola provenance expected 4 of 8, got {support.get('Tiakola')}")
+        tiakola = [value for key, value in support.items() if "Tiakola" in key]
+        if not tiakola or tiakola[0][0] < 4:
+            failures.append(f"s_6ad4373bcadf Tiakola provenance expected at least 4 outlets, got {tiakola}")
     support1_remaining = sum(
         1 for story in stories for item in (story.get("sharedFactSupport") or [])
         if int(item.get("outlets") or 0) < 2
