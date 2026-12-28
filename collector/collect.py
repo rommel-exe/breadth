@@ -9885,19 +9885,23 @@ _ROUND39_UNITS = (
     "|schools?|hospitals?|beds?|clinics?|doses?|vaccines?|tests?|cases?|deaths?|injuries?|charges?|alerts?|warnings?"
     "|firefighters?|vehicles?|flights?|trips?|dollars?|cents?|kilometres?|kilometers?|metres?|meters?|litres?|liters?"
     "|stores?|shops?|outlets?|sites?|projects?|homes?|units?|flats?|apartments?|rooms?|beds?"
+    "|offenders?|changes?|shoppers?|australians?|killed|injured|dead"
 )
 _ROUND39_NUM_RE = re.compile(
     r"(?:(?:\$|A\$|US\$)\s?\d[\d,]*(?:\.\d+)?(?:\s*(?:million|billion|thousand|trillion|m|bn))?"
     r"|\b\d[\d,]*(?:\.\d+)?\s*(?:million|billion|thousand|trillion|m|bn)\b"
     r"|\b\d[\d,]*(?:\.\d+)?\s*(?:%|per\s?cent|percent)\b"
-    r"|\b\d[\d,]*(?:\.\d+)?[\s-]+(?:\w+[\s-]+)?(?:" + _ROUND39_UNITS + r")\b)",
+    r"|\b\d[\d,]*(?:\.\d+)?[\s-]+(?:" + _ROUND39_UNITS + r")\b"
+    r"|\b\d[\d,]*(?:\.\d+)?[\s-]+(?:\w+[\s-]+){0,3}(?:" + _ROUND39_UNITS + r")\b)",
     re.I,
 )
 _ROUND39_WORDNUM_RE = re.compile(
     r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)"
-    r"\s+(?:\w+\s+)?(?:" + _ROUND39_UNITS + r")\b",
+    r"(?:[\s-]+(?:" + _ROUND39_UNITS + r")\b"
+    r"|[\s-]+(?:\w+[\s-]+)?(?:" + _ROUND39_UNITS + r")\b)",
     re.I,
 )
+_ROUND40_WEEKDAY_RE = re.compile(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b")
 _ROUND39_NAME_TOKEN_RE = re.compile(r"[A-Z][A-Za-z\u2019'\-]+")
 _ROUND39_NAME_SKIP_FIRST = {
     "The", "A", "An", "US", "Former", "Mr", "Mrs", "Ms", "Dr",
@@ -9949,6 +9953,11 @@ _ROUND39_HOLIDAYS = {
     "fathers day", "valentine's day", "valentines day", "halloween", "thanksgiving", "melbourne cup",
     "canberra day", "labour day", "labor day", "queens birthday", "king's birthday", "kings birthday",
 }
+_ROUND40_HOLIDAY_NAMES = sorted(_ROUND39_HOLIDAYS, key=len, reverse=True)
+_ROUND40_HOLIDAY_RE = re.compile(
+    r"\b(?:" + "|".join(re.escape(h) for h in _ROUND40_HOLIDAY_NAMES) + r")\b",
+    re.I,
+)
 _ROUND39_JOB_TITLES = {
     "prime minister", "minister", "premier", "president", "senator", "mayor", "councillor",
     "commissioner", "chief executive", "ceo", "managing director", "director", "chair", "chairman",
@@ -9965,7 +9974,8 @@ _ROUND39_EXTRA_VERB = re.compile(
     r"|keeps?|kept|faces?|faced|registers?|registered|denies?|denied|lifts?|lifted|releases?|released"
     r"|expands?|expanded|closes?|closed|asks?|asked|tells?|told|fights?|fought|seeks?|sought|hunts?|hunted"
     r"|guards?|guarded|praises?|praised|calls?|called|slams?|slammed|blasts?|blasted|backs?|backed|urges?|urged"
-    r"|sets?|set|holds?|held|takes?|took|makes?|made|gives?|gave|gets?|got|comes?|came|goes?|went)"
+    r"|sets?|set|holds?|held|takes?|took|makes?|made|gives?|gave|gets?|got|comes?|came|goes?|went"
+    r"|tracks?|tracked|rides?|rode|stars?|starred|sours?|soured|unloads?|unloaded|hunts?|hunted|highlights?|highlighted|skips?|skipped|misses?|missed|warns?|warned|sinks?|sank)"
 )
 
 
@@ -9996,8 +10006,352 @@ _ROUND39_COMMON_SINGLE = {
 }
 _ROUND39_ACRONYMS_BLOCK = {"ai", "us", "usa", "uk", "nz", "eu", "un", "tv", "am", "pm", "nsw", "act", "qld", "wa", "sa", "nt", "tas", "vic", "ceo", "cfo", "mp", "mps", "icc"}
 
+# ---- Round 40 name validation, joined-copy guard and expanded number/date extraction ----
+_ROUND40_COMMON_WORDS_CACHE: set[str] | None = None
+_ROUND40_COMMON_CONTRACTIONS = {
+    "don't", "can't", "won't", "isn't", "aren't", "wasn't", "weren't", "hasn't", "haven't",
+    "didn't", "doesn't", "couldn't", "shouldn't", "wouldn't", "it's", "that's", "there's",
+    "what's", "let's", "he's", "she's", "we're", "they're", "you're", "i'm", "i've", "we've",
+    "they've", "you've", "i'll", "we'll", "they'll", "you'll",
+}
+_ROUND40_REJECT_WORDS = {
+    "supr", "urgent", "damaging", "wild", "emergency", "convicted", "customers", "elderly",
+    "expert", "composed", "accused", "ai-supercharged",
+}
+_ROUND40_REJECT_TOKENS = {"composed", "accused", "supr", "nine"}
+_ROUND40_BOUND = set(".,;:!?—–()[]\"'“”‘’")
+_ROUND40_IRREGULAR_DEMONYMS = {
+    "dutch": "netherlands", "french": "france", "british": "britain", "english": "england",
+    "scottish": "scotland", "welsh": "wales", "irish": "ireland", "german": "germany",
+    "spanish": "spain", "greek": "greece", "polish": "poland", "danish": "denmark",
+    "finnish": "finland", "swedish": "sweden", "turkish": "turkey", "filipino": "philippines",
+    "israeli": "israel", "thai": "thailand", "swiss": "switzerland", "iraqi": "iraq",
+    "kuwaiti": "kuwait", "bahraini": "bahrain", "qatari": "qatar", "omani": "oman",
+    "yemeni": "yemen", "somali": "somalia", "malian": "mali", "fijian": "fiji",
+}
+_ROUND40_REGION_NAMES = {
+    "russia", "cuba", "israel", "ukraine", "australia", "china", "india", "iran", "lebanon",
+    "brazil", "france", "britain", "england", "scotland", "wales", "ireland", "germany",
+    "spain", "greece", "poland", "denmark", "finland", "sweden", "turkey", "thailand",
+    "vietnam", "japan", "korea", "indonesia", "malaysia", "singapore", "philippines", "canada",
+    "mexico", "america", "italy", "portugal", "netherlands", "belgium", "switzerland",
+    "austria", "hungary", "romania", "bulgaria", "serbia", "croatia", "albania", "slovakia",
+    "slovenia", "czechia", "poland", "lithuania", "latvia", "estonia", "iceland", "norway",
+    "africa", "asia", "europe", "pacific", "egypt", "kenya", "nigeria", "sudan", "chad",
+    "cameroon", "argentina", "chile", "peru", "colombia", "venezuela", "pakistan", "bangladesh",
+    "sri lanka", "nepal", "myanmar", "cambodia", "laos", "mongolia", "taiwan", "saudi arabia",
+    "united arab emirates", "qatar", "kuwait", "jordan", "yemen", "oman", "bahrain", "iraq",
+    "syria", "morocco", "algeria", "tunisia", "libya", "ethiopia", "somalia", "ghana",
+    "tanzania", "uganda", "zimbabwe", "zambia", "mozambique", "angola", "namibia", "botswana",
+    "madagascar", "rwanda", "senegal", "mali", "fiji", "papua new guinea", "new zealand",
+}
+_ROUND40_NOT_UNIT = {
+    "news", "street", "st", "road", "rd", "avenue", "ave", "drive", "dr", "lane", "ln",
+    "court", "ct", "place", "pl", "highway", "hwy", "way", "parade", "pde", "crescent",
+    "cres", "terrace", "tce", "close", "cl", "square", "sq", "loop", "circuit", "cct",
+}
+_ROUND40_COMMON_SUFFIXES = ("ish", "ese", "ian", "an", "ic")
+
+
+def _round40_common_words() -> set[str]:
+    global _ROUND40_COMMON_WORDS_CACHE
+    if _ROUND40_COMMON_WORDS_CACHE is None:
+        words: set[str] = set(_ROUND40_COMMON_CONTRACTIONS)
+        path = Path(__file__).with_name("common_words.txt")
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                word = line.strip().lower()
+                if word and not word.startswith("#"):
+                    words.add(word)
+        _ROUND40_COMMON_WORDS_CACHE = words
+    return _ROUND40_COMMON_WORDS_CACHE
+
+
+def _round40_common_word(word: str) -> bool:
+    w = str(word or "").lower().replace("\u2019", "'").strip()
+    if not w:
+        return False
+    if w in _round40_common_words():
+        return True
+    if w.endswith("'s"):
+        w = w[:-2]
+        if w in _round40_common_words():
+            return True
+    candidates = [w]
+    if w.endswith("s") and not w.endswith("ss"):
+        candidates.append(w[:-1])
+    if w.endswith("es"):
+        candidates.append(w[:-2])
+    if w.endswith("ies"):
+        candidates.append(w[:-3] + "y")
+    if w.endswith("ed"):
+        candidates.extend([w[:-1], w[:-2]])
+    if w.endswith("ing"):
+        candidates.extend([w[:-3], w[:-3] + "e", w[:-3] + "y"])
+    return any(c in _round40_common_words() for c in candidates if c)
+
+
+def _round40_is_demonym(word: str) -> bool:
+    w = str(word or "").lower().replace("\u2019", "'").strip()
+    if not w:
+        return False
+    if w in _ROUND40_IRREGULAR_DEMONYMS:
+        return True
+    if _round40_common_word(w) and w in {"english", "spanish", "british", "irish", "scottish", "welsh", "finnish", "danish", "polish", "turkish", "swedish", "japanese", "chinese", "vietnamese"}:
+        return True
+    for suf in _ROUND40_COMMON_SUFFIXES:
+        if not w.endswith(suf):
+            continue
+        stem = w[:-len(suf)]
+        if suf == "ese":
+            bases = {stem, stem + "a", stem + "on", stem + "al", stem + "n"}
+        elif suf == "ian":
+            bases = {stem, stem + "a", stem + "ia", stem + "e", stem + "y", stem + "i"}
+        elif suf == "an":
+            bases = {stem, stem + "a", stem + "o", stem + "ia", stem + "e"}
+        elif suf == "ish":
+            bases = {stem, stem + "ain", stem + "land", stem + "ary", stem + "ce"}
+        else:
+            bases = {stem, stem + "a", stem + "e", stem + "ia", stem + "y"}
+        if bases & _ROUND40_REGION_NAMES:
+            return True
+    return False
+
+
+_ROUND40_PROPER_NAME_ALLOW = {
+    "logan", "meta", "vatican", "wilson", "bullets", "breakers", "liverpool", "hull", "frank",
+    "queen", "pope", "opera", "murray", "river", "port", "douglas", "rest", "leeds",
+}
+_ROUND40_HARD_NAME_BLOCK = {
+    "australia", "australian", "police", "government", "mr", "ms", "prime minister",
+    "new south wales", "sydney", "monday", "december", "christmas", "boxing day",
+}
+_ROUND40_HARD_PLACE_PHRASES = {"new south wales", "south australia"}
+_ROUND40_PLACE_NAMES = set(_ROUND39_COUNTRIES) | set(_ROUND39_STATES) | set(_ROUND39_CAPITALS)
+
+
+def _round40_place_phrase_blocks(element: str) -> bool:
+    low = re.sub(r"[\u2019']s\b", "", str(element or "").lower())
+    for phrase in _ROUND40_HARD_PLACE_PHRASES:
+        if re.search(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", low):
+            return True
+    return False
+
+
+def _round40_is_sentence_initial(text: str, start: int) -> bool:
+    prefix = str(text or "")[:start]
+    stripped = prefix.rstrip()
+    if not stripped:
+        return True
+    # Ignore opening quotes when deciding if the next token starts a sentence.
+    core = stripped.lstrip("\"'\u201c\u2018(")
+    if not core:
+        return True
+    if core[-1] in ".!?:;\u2014\u2013\n":
+        return True
+    return False
+
+
+def _round40_name_ok(element: str, mid_sentence_evidence: int = 0) -> bool:
+    val = re.sub(r"\s+", " ", str(element or "")).strip().strip(".,;:!?")
+    if not val:
+        return False
+    tokens = val.split()
+    required = 2 if len(tokens) == 1 else 1
+    if int(mid_sentence_evidence or 0) < required:
+        return False
+    if len(tokens) == 1 and False:
+        pass
+    tokens = val.split()
+    if not tokens or len(tokens) > 4:
+        return False
+    for tok in tokens:
+        if not re.fullmatch(r"[A-Z][A-Za-z\u2019'\-]+", tok):
+            return False
+        # Reject headline-derived compounds such as AI-supercharged and contractions
+        # such as Don't, while allowing names like O'Brien and hyphenated proper names.
+        clean = re.sub(r"[\u2019']s$", "", tok)
+        if "-" in clean:
+            parts = clean.split("-")
+            if any(not p or not (p[0].isupper() or p.isdigit()) for p in parts):
+                return False
+        if "'" in clean or "\u2019" in clean:
+            parts = re.split(r"[\u2019']", clean)
+            if len(parts) != 2 or not parts[1] or not parts[1][0].isupper():
+                return False
+    if len(tokens) == 1:
+        tok = re.sub(r"[\u2019']s$", "", tokens[0]).lower().replace("\u2019", "'")
+        if len(tok) < 2 or tok in _ROUND40_REJECT_WORDS or tok in _ROUND40_REJECT_TOKENS:
+            return False
+        if tok in _ROUND40_HARD_NAME_BLOCK:
+            return False
+        if tok in _ROUND40_PROPER_NAME_ALLOW:
+            return True
+        if tok in _ROUND40_PLACE_NAMES:
+            return True
+        if _round40_common_word(tok) or _round40_is_demonym(tok):
+            return False
+        if tok in _ROUND39_JOB_TITLES or tok in _ROUND39_MONTHS or tok in _ROUND39_WEEKDAYS or tok in _ROUND39_HOLIDAYS:
+            return False
+        if tok in _ROUND39_GENERIC_TOKENS or _round40_place_phrase_blocks(tok):
+            return False
+        if tok in _ROUND39_ACRONYMS_BLOCK:
+            return False
+        return True
+    low = val.lower().replace("\u2019", "'")
+    if low in _ROUND39_HOLIDAYS or low in _ROUND39_WEEKDAYS or low in _ROUND39_MONTHS:
+        return False
+    first = re.sub(r"[\u2019']s$", "", tokens[0]).lower().replace("\u2019", "'")
+    if first in _ROUND40_REJECT_WORDS or first in _ROUND40_REJECT_TOKENS:
+        return False
+    if first in {"with", "after", "before", "when", "while", "amid", "despite", "during", "from", "by", "in", "on", "at", "as", "and", "but", "or", "if", "for", "to", "of", "accused", "composed"}:
+        return False
+    for tok in tokens:
+        t = re.sub(r"[\u2019']s$", "", tok).lower().replace("\u2019", "'")
+        if t in _ROUND40_REJECT_TOKENS:
+            return False
+        if (tok.endswith("'s") or tok.endswith("\u2019s")) and t in _ROUND40_PLACE_NAMES:
+            return False
+        if t in _ROUND39_JOB_TITLES or t in _ROUND39_MONTHS or t in _ROUND39_WEEKDAYS:
+            return False
+        if t in _ROUND40_IRREGULAR_DEMONYMS:
+            # A demonym as a modifier of a proper event name (Australian Open) is
+            # not by itself junk; only reject when the phrase is not proved mid-sentence.
+            pass
+    if _round40_place_phrase_blocks(val):
+        return False
+    return True
+
+
+def _round40_active_components(outlet: dict) -> list[str]:
+    return [t for t in _round39_outlet_components(outlet) if not t.strip().lower().startswith("earlier:")]
+
+
+def _round40_active_text(outlet: dict) -> str:
+    return " ".join(_round40_active_components(outlet))
+
+
+def _round40_active_clauses(outlet: dict) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for text in _round40_active_components(outlet):
+        text = re.sub(r"\s+", " ", text).strip()
+        for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
+            sent = sent.strip()
+            if not sent:
+                continue
+            starts = [0] + [m.end() for m in re.finditer(r"[,;:\u2014\u2013]\s*", sent)]
+            ends = [m.start() for m in re.finditer(r"[,;:\u2014\u2013]", sent)] + [len(sent)]
+            for st in starts:
+                for en in ends:
+                    if en <= st:
+                        continue
+                    part = sent[st:en].strip().strip('"\u201c\u201d')
+                    part = part.rstrip(".,;:!?").strip()
+                    if not part:
+                        continue
+                    if part[:1].islower():
+                        part = part[:1].upper() + part[1:]
+                    key = _round38_norm(part)
+                    if key not in seen:
+                        seen.add(key)
+                        out.append(part)
+                    # Snippet truncation can leave a dangling modifier at the end.
+                    # Trim word-by-word while the result is still an exact prefix of
+                    # the outlet text and contains a real clause.
+                    words = part.split()
+                    while len(words) >= 4 and _round39_dangle(" ".join(words)):
+                        words = words[:-1]
+                    if len(words) >= 3 and words != part.split():
+                        trimmed = " ".join(words)
+                        tkey = _round38_norm(trimmed)
+                        if tkey not in seen:
+                            seen.add(tkey)
+                            out.append(trimmed)
+    return out
+
+
+def _round40_joined_copy_rows(story: dict) -> list[str]:
+    rows: set[str] = set()
+    for outlet in story.get("outlets") or []:
+        if not isinstance(outlet, dict):
+            continue
+        text = re.sub(r"\s+", " ", _round39_outlet_text(outlet)).strip().lower().replace("\u2019", "'")
+        if text:
+            rows.add(text)
+    return sorted(rows)
+
+
+def _round40_copy_ok(story: dict) -> bool:
+    return len(_round40_joined_copy_rows(story)) >= 2
+
+
+def _round40_mid_sentence_groups(element: str, outlets: list[dict]) -> int:
+    key = _round39_key(element)
+    if not key:
+        return 0
+    display = re.sub(r"\s+", " ", str(element or "")).strip()
+    outlets_seen: set[str] = set()
+    for outlet in outlets:
+        if not isinstance(outlet, dict):
+            continue
+        oid = _round37_outlet_id(outlet)
+        if not oid:
+            continue
+        for text in _round40_active_components(outlet):
+            hay = re.sub(r"\s+", " ", text).strip()
+            for m in re.finditer(re.escape(display), hay):
+                if _round40_is_sentence_initial(hay, m.start()):
+                    continue
+                outlets_seen.add(oid)
+                break
+            if oid in outlets_seen:
+                break
+    return len(outlets_seen)
+
+
+def _round40_blocked(element: str, kind: str, state: dict) -> bool:
+    key = _round39_key(element)
+    if not key:
+        return True
+    names = (state or {}).get("outlet_names") or set()
+    if key in names or re.sub(r"^the ", "", key) in names:
+        return True
+    if kind == "date":
+        if re.fullmatch(r"date:\d{2}-\d{2}", key):
+            return False
+        if key in _ROUND39_WEEKDAYS or key in _ROUND39_HOLIDAYS:
+            return False
+        return key in _ROUND39_MONTHS or _round39_blocked(element, state)
+    if kind == "name":
+        if key in _ROUND40_HARD_NAME_BLOCK:
+            return True
+        if key in _ROUND39_JOB_TITLES or key in _ROUND39_WEEKDAYS or key in _ROUND39_HOLIDAYS or key in _ROUND39_MONTHS:
+            return True
+        toks = re.findall(r"[a-z0-9]+", key)
+        if toks and all(tok in _ROUND39_GENERIC_WORDS for tok in toks):
+            return True
+        if any(tok in names for tok in toks):
+            return True
+        if _round40_place_phrase_blocks(element):
+            return True
+        return False
+    return _round39_blocked(element, state)
+
+
+def _round40_element_rare(state: dict, element: str, kind: str = "name") -> bool:
+    total = int((state or {}).get("total") or 0)
+    if total <= 0:
+        return False
+    if _round40_blocked(element, kind, state):
+        return False
+    return (_round39_document_frequency(state, element) / total) < _ROUND39_RARE_LIMIT
+
+
 def _round39_canon(text: str) -> str:
-    t = re.sub(r"\s+", " ", str(text or "")).strip().lower().replace("\u2019", "'")
+    raw = unicodedata.normalize("NFKD", str(text or ""))
+    raw = "".join(ch for ch in raw if not unicodedata.combining(ch))
+    t = re.sub(r"\s+", " ", raw).strip().lower().replace("\u2019", "'")
     if not t:
         return ""
     def age_repl(m: re.Match) -> str:
@@ -10019,6 +10373,16 @@ def _round39_canon(text: str) -> str:
     t = re.sub(r"(\$|A\$|US\$)\s?(\d[\d,]*(?:\.\d+)?)\s*(m|bn)\b", curr, t, flags=re.I)
     t = re.sub(r"(?<=\d),(?=\d)", "", t)
     t = t.replace("per cent", "percent")
+    # Normalise simple word numbers so "ten offenders" matches "10 offenders".
+    word_numbers = {
+        "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+        "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
+        "eleven": "11", "twelve": "12", "thirteen": "13", "fourteen": "14",
+        "fifteen": "15", "sixteen": "16", "seventeen": "17", "eighteen": "18",
+        "nineteen": "19", "twenty": "20", "thirty": "30", "forty": "40",
+        "fifty": "50", "sixty": "60", "seventy": "70", "eighty": "80", "ninety": "90",
+    }
+    t = re.sub(r"\b(" + "|".join(word_numbers) + r")\b", lambda m: word_numbers[m.group(1)], t)
     return t
 
 
@@ -10147,11 +10511,22 @@ def _round39_extract_elements(text: str) -> list[tuple[str, str]]:
     def overlap(a: int, b: int) -> bool:
         return any(not (b <= x or a >= y) for x, y in occupied)
 
-    for pat, kind in ((_ROUND39_SCORE_RE, "score"), (_ROUND39_DAY_RE, "date"), (_ROUND39_AGE_RE, "number"), (_ROUND39_NUM_RE, "number"), (_ROUND39_WORDNUM_RE, "number")):
+    for pat, kind in ((_ROUND39_SCORE_RE, "score"), (_ROUND39_DAY_RE, "date"), (_ROUND40_WEEKDAY_RE, "date"), (_ROUND40_HOLIDAY_RE, "date"), (_ROUND39_AGE_RE, "number"), (_ROUND39_NUM_RE, "number"), (_ROUND39_WORDNUM_RE, "number")):
         for m in pat.finditer(text):
             val = m.group(0).strip().strip(".,;:!?")
             if not val or overlap(m.start(), m.end()):
                 continue
+            if pat is _ROUND40_HOLIDAY_RE:
+                # Leave "Boxing Day Test" for the proper-name extractor.
+                after = text[m.end():].lstrip()
+                if after[:1].isupper():
+                    continue
+            if kind == "number" and pat in (_ROUND39_NUM_RE, _ROUND39_WORDNUM_RE):
+                raw_num = m.group(0)
+                if re.fullmatch(r"(?:19|20)\d\d\b.*", raw_num) and not raw_num.startswith("$"):
+                    # A bare year or a year at the start of a numeric phrase is not a count.
+                    if re.match(r"^(?:19|20)\d\d\b", raw_num) and not re.search(r"%|percent|per cent|year-old|yo\b", raw_num, re.I):
+                        continue
             occupied.append((m.start(), m.end()))
             found.append((m.start(), m.end(), val, kind))
 
@@ -10188,6 +10563,8 @@ def _round39_extract_elements(text: str) -> list[tuple[str, str]]:
         for idx, m in enumerate(matches):
             tok = m.group(0)
             pos0, pos1 = m.start(), m.end()
+            if _round40_is_sentence_initial(text, pos0):
+                continue
             prev_adj = idx > 0 and matches[idx - 1].end() <= pos0 and text[matches[idx - 1].end():pos0].strip() == ""
             next_adj = idx + 1 < len(matches) and matches[idx + 1].start() >= pos1 and text[pos1:matches[idx + 1].start()].strip() == ""
             low = tok.lower().replace("\u2019", "'")
@@ -10255,6 +10632,20 @@ def _round39_dangle(line: str) -> bool:
     return True
 
 
+def _round40_clause_boundary_ok(line: str, outlet: dict) -> bool:
+    needle = re.sub(r"\s+", " ", line).strip()
+    for t in _round39_outlet_components(outlet):
+        hay = re.sub(r"\s+", " ", t).strip()
+        pos = hay.find(needle)
+        while pos >= 0:
+            left = hay[:pos].rstrip()
+            right = hay[pos + len(needle):].lstrip()
+            if (not left or left[-1] in _ROUND40_BOUND) and (not right or right[0] in _ROUND40_BOUND):
+                return True
+            pos = hay.find(needle, pos + 1)
+    return False
+
+
 def _round39_line_ok(line: str, key: str, outlet: dict) -> bool:
     count = len(line.split())
     if not (3 <= count <= 40):
@@ -10270,7 +10661,9 @@ def _round39_line_ok(line: str, key: str, outlet: dict) -> bool:
     if re.search(r"\s[a-z]$", line):
         return False
     needle = re.sub(r"\s+", " ", line).strip()
-    return any(needle in re.sub(r"\s+", " ", t).strip() for t in _round39_outlet_components(outlet))
+    if not any(needle in re.sub(r"\s+", " ", t).strip() for t in _round39_outlet_components(outlet)):
+        return False
+    return _round40_clause_boundary_ok(line, outlet)
 
 
 def _round39_line_score(line: str) -> tuple:
@@ -10375,6 +10768,188 @@ def _round39_build_agreements(story: dict, state: dict) -> list[dict]:
         })
         used.append(key)
     return agreements
+
+
+def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+    if int(story.get("outletCount") or 0) < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews") or story.get("followUpGroup"):
+        return []
+    if not _round40_copy_ok(story):
+        return []
+    eligible = [o for o in outlets if _round40_active_components(o)]
+    if len(eligible) < 2:
+        return []
+    occurrences: dict[str, dict] = {}
+    for outlet in eligible:
+        oid = _round37_outlet_id(outlet)
+        group = _round37_outlet_group(outlet)
+        if not oid or not group:
+            continue
+        components = _round40_active_components(outlet)
+        clauses = _round40_active_clauses(outlet)
+        seen_in_outlet: set[str] = set()
+        for text in components:
+            for display, kind in _round39_extract_elements(text):
+                key = _round39_key(display)
+                if not key or key in seen_in_outlet:
+                    continue
+                if kind == "name":
+                    evidence = _round40_mid_sentence_groups(display, eligible)
+                    if not _round40_name_ok(display, evidence):
+                        continue
+                if _round40_blocked(display, kind, state):
+                    continue
+                seen_in_outlet.add(key)
+                rec = occurrences.setdefault(
+                    key,
+                    {"key": key, "kind": kind, "display": display, "outlet_rows": {}, "carry_groups": {}},
+                )
+                # Prefer a deterministic display spelling; the longest one wins.
+                if len(display) > len(rec["display"]):
+                    rec["display"] = display
+                rec["carry_groups"].setdefault(group, set()).add(oid)
+                good = [ln for ln in clauses if _round39_line_ok(ln, key, outlet)]
+                if good:
+                    best = sorted(good, key=_round39_line_score)[0]
+                    existing = rec["outlet_rows"].get(oid)
+                    if existing is None or _round39_line_score(best) < _round39_line_score(existing[1]):
+                        rec["outlet_rows"][oid] = (outlet, best)
+    # Joined-text fallback: an element extracted in one outlet may still be present
+    # verbatim in another outlet's joined text, even when that outlet's extractor
+    # chose a longer capitalised phrase. The line must exist in that outlet's text.
+    for key, rec in occurrences.items():
+        for outlet in eligible:
+            oid = _round37_outlet_id(outlet)
+            group = _round37_outlet_group(outlet)
+            if not oid or not group:
+                continue
+            components = _round40_active_components(outlet)
+            if not any(_round39_contains_key(key, t) for t in components):
+                continue
+            rec["carry_groups"].setdefault(group, set()).add(oid)
+            if oid in rec["outlet_rows"]:
+                continue
+            good = [ln for ln in _round40_active_clauses(outlet) if _round39_line_ok(ln, key, outlet)]
+            if good:
+                best = sorted(good, key=_round39_line_score)[0]
+                rec["outlet_rows"][oid] = (outlet, best)
+    candidates: list[tuple[str, str, int, dict]] = []
+    for key, rec in occurrences.items():
+        rows_by_group: dict[str, list[tuple[dict, str]]] = {}
+        for oid, (outlet, line) in rec["outlet_rows"].items():
+            group = _round37_outlet_group(outlet)
+            rows_by_group.setdefault(group, []).append((outlet, line))
+        if len(rows_by_group) < 2:
+            continue
+        display = rec["display"]
+        kind = rec["kind"]
+        if kind == "name":
+            evidence = _round40_mid_sentence_groups(display, eligible)
+            if not _round40_name_ok(display, evidence):
+                continue
+        if not _round40_element_rare(state, display, kind):
+            continue
+        df = _round39_document_frequency(state, display)
+        candidates.append((display, kind, df, rec))
+    kind_order = {"score": 0, "number": 1, "date": 2, "name": 3}
+    candidates.sort(key=lambda row: (kind_order.get(row[1], 9), -len(row[0].split()), row[2], row[0]))
+    agreements: list[dict] = []
+    used: list[str] = []
+    for display, kind, df, rec in candidates:
+        if len(agreements) >= 2:
+            break
+        key = rec["key"]
+        if any(
+            key == u
+            or re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", u)
+            or re.search(r"(?<![a-z0-9])" + re.escape(u) + r"(?![a-z0-9])", key)
+            for u in used
+        ):
+            continue
+        rows_by_group: dict[str, list[tuple[dict, str]]] = {}
+        for oid, (outlet, line) in rec["outlet_rows"].items():
+            group = _round37_outlet_group(outlet)
+            rows_by_group.setdefault(group, []).append((outlet, line))
+        group_best: list[tuple[tuple, str, dict, str]] = []
+        for group, items in rows_by_group.items():
+            outlet, line = sorted(items, key=lambda it: (_round39_line_score(it[1]), _round37_outlet_id(it[0])))[0]
+            group_best.append((_round39_line_score(line), group, outlet, line))
+        group_best.sort(key=lambda row: (row[0], row[1], _round37_outlet_id(row[2])))
+        chosen = group_best[:2]
+        if len(chosen) < 2:
+            continue
+        outlet_rows = []
+        for _score, group, outlet, line in chosen:
+            name = str(outlet.get("outletName") or outlet.get("outlet") or "").strip()
+            oid = str(outlet.get("outlet") or "").strip()
+            if not name or not oid:
+                continue
+            outlet_rows.append({"outlet": oid, "outletName": name, "line": line, "group": group, "source": "snippet"})
+        if len(outlet_rows) != 2 or len({row["group"] for row in outlet_rows}) < 2:
+            continue
+        carry_groups = sorted(rec["carry_groups"].keys())
+        verified_groups = []
+        for group in carry_groups:
+            group_outlets = [o for o in eligible if _round37_outlet_group(o) == group]
+            if any(_round39_contains_key(key, _round40_active_text(o)) for o in group_outlets):
+                verified_groups.append(group)
+        agreements.append({
+            "element": display,
+            "key": key,
+            "kind": kind,
+            "documentFrequency": df,
+            "totalStories": int(state.get("total") or 0),
+            "groupCount": len(verified_groups),
+            "groups": verified_groups,
+            "outlets": outlet_rows,
+        })
+        used.append(key)
+    return agreements
+
+
+def _round40_blocked_reason(story: dict, state: dict) -> str:
+    if story.get("followUpGroup"):
+        return "title_follow_up_never_counts"
+    if not _round40_copy_ok(story):
+        rows = _round40_joined_copy_rows(story)
+        return "copy_guard_joined_text_empty" if not rows else "copy_guard_joined_text_identical"
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+    eligible = [o for o in outlets if _round40_active_components(o)]
+    if len(eligible) < 2:
+        return "fewer_than_two_outlets_with_joined_text"
+    groups_by_key: dict[str, set[str]] = {}
+    line_groups_by_key: dict[str, set[str]] = {}
+    kind_by_key: dict[str, str] = {}
+    display_by_key: dict[str, str] = {}
+    for outlet in eligible:
+        group = _round37_outlet_group(outlet)
+        if not group:
+            continue
+        clauses = _round40_active_clauses(outlet)
+        for text in _round40_active_components(outlet):
+            for display, kind in _round39_extract_elements(text):
+                key = _round39_key(display)
+                if not key:
+                    continue
+                display_by_key.setdefault(key, display)
+                kind_by_key.setdefault(key, kind)
+                groups_by_key.setdefault(key, set()).add(group)
+                if any(_round39_line_ok(ln, key, outlet) for ln in clauses):
+                    line_groups_by_key.setdefault(key, set()).add(group)
+    shared = [k for k, gs in groups_by_key.items() if len(gs) >= 2]
+    if not shared:
+        return "no_element_in_two_owner_groups"
+    with_line = [k for k in shared if len(line_groups_by_key.get(k, set())) >= 2]
+    if not with_line:
+        return "line_gate_no_valid_clause_in_joined_text"
+    for key in with_line:
+        display = display_by_key.get(key, key)
+        kind = kind_by_key.get(key, "name")
+        if kind == "name" and not _round40_name_ok(display, _round40_mid_sentence_groups(display, eligible)):
+            continue
+        if _round40_element_rare(state, display, kind):
+            return "agreement_candidate_rejected_by_overlap_or_cap"
+    return "blocked_or_too_common_element"
 
 
 def _round34_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
@@ -10492,7 +11067,8 @@ def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None =
         details = _round36_build_details(story, kept)
         story["details"] = details
         story["detail"] = details[0] if details else None
-        story["agreements"] = _round39_build_agreements(story, state)
+        story["agreements"] = _round40_build_agreements(story, state)
+        story.pop("agreementBlockedReason", None)
         if not details and not story["agreements"] and int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("syndicated") and not story.get("nonNews"):
             for outlet in story.get("outlets") or []:
                 if not isinstance(outlet, dict):
@@ -10523,6 +11099,14 @@ def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None =
                         break
                 if details:
                     break
+        if (
+            int(story.get("outletCount") or 0) > 1
+            and not story.get("sameOwnerCopy")
+            and not story.get("syndicated")
+            and not story.get("nonNews")
+            and not story["agreements"]
+        ):
+            story["agreementBlockedReason"] = _round40_blocked_reason(story, state)
         story["headlineOnly"] = len(kept) == 0 and not details and not story["agreements"]
     return stories
 
@@ -14506,15 +15090,28 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
     cards_one_shared_plus_detail = sum(1 for audit in audits if len(audit["shared"]) == 1 and len(audit["details"]) >= 1)
     cards_one_shared_only = sum(1 for audit in audits if len(audit["shared"]) == 1 and not audit["details"])
     cards_no_shared_detail = sum(1 for audit in audits if not audit["shared"])
-    cards_one_agreement = sum(1 for story in multi_outlet_cards if len(story.get("agreements") or []) >= 1)
-    cards_two_agreements = sum(1 for story in multi_outlet_cards if len(story.get("agreements") or []) >= 2)
+    broad_clean_cards = [
+        story for story in stories
+        if int(story.get("outletCount") or 0) >= 2
+        and not story.get("sameOwnerCopy")
+        and not story.get("syndicated")
+        and not story.get("nonNews")
+    ]
+    cards_one_agreement = sum(1 for story in broad_clean_cards if len(story.get("agreements") or []) >= 1)
+    cards_two_agreements = sum(1 for story in broad_clean_cards if len(story.get("agreements") or []) >= 2)
     agreement_kind_counts = {"name": 0, "number": 0, "score": 0, "date": 0}
-    for story in multi_outlet_cards:
+    for story in broad_clean_cards:
         for agreement in story.get("agreements") or []:
             if isinstance(agreement, dict):
                 kind = str(agreement.get("kind") or "")
                 if kind in agreement_kind_counts:
                     agreement_kind_counts[kind] += 1
+    agreement_blocked_reason_counts: dict[str, int] = {}
+    for story in broad_clean_cards:
+        if story.get("agreements"):
+            continue
+        reason = str(story.get("agreementBlockedReason") or "unspecified")
+        agreement_blocked_reason_counts[reason] = agreement_blocked_reason_counts.get(reason, 0) + 1
     headline_only_cards = sum(1 for audit in audits if not audit["items"])
     headline_only_outlet_rows = sum(
         1 for story in multi_outlet_cards
@@ -14551,6 +15148,9 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "storiesWithOneSharedPlusOutletDetail": cards_one_shared_plus_detail,
         "storiesWithOneSharedDetailOnly": cards_one_shared_only,
         "storiesWithNoSharedDetail": cards_no_shared_detail,
+        "cleanBroadCards": len(broad_clean_cards),
+        "agreementBlockedCards": sum(1 for story in broad_clean_cards if not story.get("agreements")),
+        "agreementBlockedReasons": agreement_blocked_reason_counts,
         "storiesWithAgreementElement": cards_one_agreement,
         "storiesWithTwoAgreementElements": cards_two_agreements,
         "agreementElementsByName": agreement_kind_counts["name"],
