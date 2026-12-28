@@ -89,3 +89,5 @@ jobs:
         run: python tests/round35_stability.py
       - name: Round 36 verbatim quoted lines
         run: python tests/round36_verbatim_lines.py
+      - name: Round 37 shared lines verbatim in two owner groups
+        run: python tests/round37_shared_lines.py
