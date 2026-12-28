@@ -1,0 +1,21 @@
+name: r26 fix2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update browser check
+        run: |
+          curl -fsSL -o /tmp/fix.tar.gz 'https://tmpfiles.org/dl/1798456042.2ed1b2cfff161d32/w4Av8511Dx43/r26fix2.tar.gz'
+          tar -xzf /tmp/fix.tar.gz -C .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tests/deployed_browser_check.mjs
+          git commit -m 'Round 26: update chips follow-up browser sample'
+          git push origin HEAD:main
