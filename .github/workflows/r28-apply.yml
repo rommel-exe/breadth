@@ -14,9 +14,10 @@ jobs:
         with:
           ref: main
       - name: Download Round 28 bundle
-        run: curl -fsSL --retry 3 -o /tmp/r28.tar.gz "https://tmpfiles.org/dl/1798463969.be598109b6f35929/wTAI8ZORkWgd/r28.tar.gz"
+        run: curl -fsSL --retry 3 -o /tmp/r28.tar.gz "https://envs.sh/DRm39KJd.gz"
       - name: Apply and push
         run: |
+          file /tmp/r28.tar.gz
           git config user.name "Freebuff"
           git config user.email "freebuff@users.noreply.github.com"
           tar -xzf /tmp/r28.tar.gz -C .
