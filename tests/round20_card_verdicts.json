@@ -3,8 +3,8 @@
   "snapshot": "2026-12-28T06:31:55Z",
   "total_cards": 98,
   "cards_with_two_or_more": 43,
-  "cards_with_one": 47,
-  "cards_with_zero": 8,
+  "cards_with_one": 52,
+  "cards_with_zero": 3,
   "cards": [
     {
       "id": "s_003542e5f19c",
@@ -77,9 +77,11 @@
     {
       "id": "s_147cf39941c7",
       "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
-      "detail_count": 0,
-      "verdict": "zero_real_details",
-      "details": []
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "Multiple weather warnings are in place as a slow-moving low-pressure system threatens to bring more wild weather to NSW throughout a chilly Christmas."
+      ]
     },
     {
       "id": "s_18357bf5ae30",
@@ -149,9 +151,11 @@
     {
       "id": "s_2357975317a9",
       "headline": "Wet and chilly Christmas but spirit of giving strong",
-      "detail_count": 0,
-      "verdict": "zero_real_details",
-      "details": []
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "Many Australians are experiencing their coldest Christmas on record as weather warnings cover much of the country’s south-east."
+      ]
     },
     {
       "id": "s_25f820090a0a",
@@ -432,9 +436,11 @@
     {
       "id": "s_6df7ce934969",
       "headline": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
-      "detail_count": 0,
-      "verdict": "zero_real_details",
-      "details": []
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot after a protracted crisis."
+      ]
     },
     {
       "id": "s_7336298cd650",
@@ -698,9 +704,11 @@
     {
       "id": "s_b6faba34045a",
       "headline": "Alleged Xmas intruder rescued after chase",
-      "detail_count": 0,
-      "verdict": "zero_real_details",
-      "details": []
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "Police rescued an accused intruder in Diggers Rest after he became stuck while jumping roofs on Christmas Eve."
+      ]
     },
     {
       "id": "s_c0eaee38c9a3",
@@ -744,9 +752,11 @@
     {
       "id": "s_ccdcf9524509",
       "headline": "Labor’s NDIS freeze puts promised disability pay rises at risk",
-      "detail_count": 0,
-      "verdict": "zero_real_details",
-      "details": []
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "Labor is facing questions over how it can support large pay rises for disability workers while announcing a freeze in NDIS budgets."
+      ]
     },
     {
       "id": "s_cd043eb9f5a2",

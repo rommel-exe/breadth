@@ -200,8 +200,8 @@
       "details": [
         {
           "kind": "outlet",
-          "outlet": "the-west-australian",
-          "text": "From destructive winds and major bushfires to a remarkable December surprise, extreme conditions are forcing holidaymakers to rethink their Christmas Day plans."
+          "outlet": "advertiser",
+          "text": "Multiple weather warnings are in place as a slow-moving low-pressure system threatens to bring more wild weather to NSW throughout a chilly Christmas."
         }
       ],
       "detail_count": 1,
@@ -388,7 +388,7 @@
         {
           "kind": "outlet",
           "outlet": "afr",
-          "text": "Many Australians are experiencing their coldest Christmas ever, as severe weather warnings are in place for much of the country’s south-east."
+          "text": "Many Australians are experiencing their coldest Christmas on record as weather warnings cover much of the country’s south-east."
         }
       ],
       "detail_count": 1,
@@ -1062,7 +1062,7 @@
         {
           "kind": "outlet",
           "outlet": "afr",
-          "text": "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving."
+          "text": "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot after a protracted crisis."
         }
       ],
       "detail_count": 1,
@@ -1705,7 +1705,7 @@
         {
           "kind": "outlet",
           "outlet": "herald-sun",
-          "text": "It appears Santa wasn’t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police."
+          "text": "Police rescued an accused intruder in Diggers Rest after he became stuck while jumping roofs on Christmas Eve."
         }
       ],
       "detail_count": 1,
@@ -1819,7 +1819,7 @@
         {
           "kind": "outlet",
           "outlet": "afr",
-          "text": "Labor is being urged to explain how it can support large pay rises for disability workers while simultaneously announcing a freeze in NDIS budgets."
+          "text": "Labor is facing questions over how it can support large pay rises for disability workers while announcing a freeze in NDIS budgets."
         }
       ],
       "detail_count": 1,

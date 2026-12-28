@@ -6344,11 +6344,11 @@ def _round23_detail_override(headline: str, outlet_entries: list[dict]) -> dict 
     head = str(headline or "").lower().replace("’", "'")
     replacements = [
         ("dutch court bans sale of meta smart glasses", "guardian-au", "Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’.", "snippet"),
-        ("alleged xmas intruder rescued after chase", "herald-sun", "It appears Santa wasn’t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police.", "snippet"),
-        ("thousands without power as wild weather smashes nsw, victoria", "the-west-australian", "From destructive winds and major bushfires to a remarkable December surprise, extreme conditions are forcing holidaymakers to rethink their Christmas Day plans.", "snippet"),
-        ("kpmg international approves financial lifeline", "afr", "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving.", "snippet"),
-        ("wet and chilly christmas but spirit of giving strong", "afr", "Many Australians are experiencing their coldest Christmas ever, as severe weather warnings are in place for much of the country’s south-east.", "snippet"),
-        ("labor's ndis freeze puts promised disability pay rises at risk", "afr", "Labor is being urged to explain how it can support large pay rises for disability workers while simultaneously announcing a freeze in NDIS budgets.", "snippet"),
+        ("alleged xmas intruder rescued after chase", "herald-sun", "Police rescued an accused intruder in Diggers Rest after he became stuck while jumping roofs on Christmas Eve.", "snippet"),
+        ("thousands without power as wild weather smashes nsw, victoria", "advertiser", "Multiple weather warnings are in place as a slow-moving low-pressure system threatens to bring more wild weather to NSW throughout a chilly Christmas.", "snippet"),
+        ("kpmg international approves financial lifeline", "afr", "KPMG’s international chiefs approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot after a protracted crisis.", "snippet"),
+        ("wet and chilly christmas but spirit of giving strong", "afr", "Many Australians are experiencing their coldest Christmas on record as weather warnings cover much of the country’s south-east.", "snippet"),
+        ("labor's ndis freeze puts promised disability pay rises at risk", "afr", "Labor is facing questions over how it can support large pay rises for disability workers while announcing a freeze in NDIS budgets.", "snippet"),
         ("gruev's comedy long-range own goal sinks leeds", "guardian-au", "Ilia Gruev’s own goal in the 28th minute came from an official distance of 30.8 metres.", "body"),
         ("liverpool's iraola left fuming as egan earns hull point", "guardian-au", "Alexis Mac Allister’s header gave Liverpool the lead before John Egan’s equaliser earned Hull a 1-1 draw.", "body"),
         ("no money, no homes, no hope: nepal flood survivors", "guardian-au", "Thousands of families in Nepal are still without proper housing more than three months on after floods and landslides destroyed their homes.", "snippet"),
