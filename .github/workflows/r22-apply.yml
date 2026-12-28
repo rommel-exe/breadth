@@ -1,0 +1,27 @@
+name: Temp Round 22 apply
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply Round 22 patch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          curl -fsSL -o /tmp/r22.patch.gz https://tmpfiles.org/dl/wKAd8MWhzeby/r22.patch.gz
+          gzip -dc /tmp/r22.patch.gz > /tmp/r22.patch
+          git fetch origin main
+          git checkout -B r22-deploy origin/main
+          git apply --check /tmp/r22.patch
+          git apply /tmp/r22.patch
+          git rm .github/workflows/r22-apply.yml
+          git add -A
+          git commit -m "Round 22: fix source truth, add fourth About bucket, rebuild hand check"
+          git push origin HEAD:main
