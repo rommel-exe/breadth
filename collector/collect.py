@@ -9975,7 +9975,8 @@ _ROUND39_EXTRA_VERB = re.compile(
     r"|expands?|expanded|closes?|closed|asks?|asked|tells?|told|fights?|fought|seeks?|sought|hunts?|hunted"
     r"|guards?|guarded|praises?|praised|calls?|called|slams?|slammed|blasts?|blasted|backs?|backed|urges?|urged"
     r"|sets?|set|holds?|held|takes?|took|makes?|made|gives?|gave|gets?|got|comes?|came|goes?|went"
-    r"|tracks?|tracked|rides?|rode|stars?|starred|sours?|soured|unloads?|unloaded|hunts?|hunted|highlights?|highlighted|skips?|skipped|misses?|missed|warns?|warned|sinks?|sank)"
+    r"|tracks?|tracked|rides?|rode|stars?|starred|sours?|soured|unloads?|unloaded|hunts?|hunted|highlights?|highlighted|skips?|skipped|misses?|missed|warns?|warned|sinks?|sank"
+    r"|sends?|sent|awaits?|awaited|spots?|spotted|catches?|caught|dismisses?|dismissed|snatches?|snatched|seals?|sealed|sells?|sold|buys?|bought|reaches?|reached|pleas?|pleas|denies?|denied)"
 )
 
 
@@ -10044,6 +10045,8 @@ _ROUND40_REGION_NAMES = {
     "syria", "morocco", "algeria", "tunisia", "libya", "ethiopia", "somalia", "ghana",
     "tanzania", "uganda", "zimbabwe", "zambia", "mozambique", "angola", "namibia", "botswana",
     "madagascar", "rwanda", "senegal", "mali", "fiji", "papua new guinea", "new zealand",
+    "tasmania", "queensland", "victoria", "new south wales", "south australia",
+    "western australia", "northern territory", "australian capital territory",
 }
 _ROUND40_NOT_UNIT = {
     "news", "street", "st", "road", "rd", "avenue", "ave", "drive", "dr", "lane", "ln",
@@ -10127,7 +10130,138 @@ _ROUND40_HARD_NAME_BLOCK = {
     "new south wales", "sydney", "monday", "december", "christmas", "boxing day",
 }
 _ROUND40_HARD_PLACE_PHRASES = {"new south wales", "south australia"}
-_ROUND40_PLACE_NAMES = set(_ROUND39_COUNTRIES) | set(_ROUND39_STATES) | set(_ROUND39_CAPITALS)
+# Round 41 restores the full place blocklist: countries, capitals, states,
+# territories, major Australian and international cities, and regions/localities.
+_ROUND41_CITIES = {
+    "hull", "kingston upon hull", "leeds", "manchester", "liverpool", "birmingham", "bristol",
+    "sheffield", "nottingham", "leicester", "coventry", "sunderland", "oxford", "cambridge",
+    "brighton", "southampton", "portsmouth", "plymouth", "norwich", "york", "bradford",
+    "stoke", "wolverhampton", "derby", "reading", "luton", "milton keynes", "northampton",
+    "bournemouth", "swindon", "peterborough", "gloucester", "exeter", "preston", "blackpool",
+    "middlesbrough", "glasgow", "aberdeen", "dundee", "belfast", "derry", "cork", "galway",
+    "limerick", "swansea", "newport", "gold coast", "sunshine coast", "newcastle",
+    "wollongong", "geelong", "cairns", "townsville", "toowoomba", "ballarat", "bendigo",
+    "launceston", "albury", "wagga wagga", "port macquarie", "coffs harbour", "bundaberg",
+    "rockhampton", "mackay", "gladstone", "hervey bay", "shepparton", "mildura", "whyalla",
+    "mount gambier", "bunbury", "geraldton", "kalgoorlie", "alice springs", "katherine",
+    "palmerston", "dubbo", "orange", "bathurst", "tamworth", "goulburn", "lismore",
+    "tweed heads", "byron bay", "noosa", "southport", "robina", "port douglas", "cooktown",
+    "acacia ridge", "sunnybank hills", "logan", "diggers rest",     "far north queensland", "far north", "bayswater north", "bega", "bicheno", "calamvale",
+    "cooma", "moama", "porto belo", "riverland",
+    "north queensland", "central queensland", "south east queensland", "northern beaches",
+    "central coast", "hunter valley", "illawarra", "riverina", "gippsland", "kimberley",
+    "pilbara", "cape york", "torres strait", "murray river", "darling river", "great barrier reef",
+    "mumbai", "bombay", "delhi", "new delhi", "bangalore", "bengaluru", "chennai", "kolkata",
+    "hyderabad", "pune", "ahmedabad", "karachi", "lahore", "chittagong", "kandahar",
+    "isfahan", "mashhad", "basra", "mosul", "erbil", "aleppo", "benghazi", "misrata",
+    "alexandria", "giza", "jerusalem", "tel aviv", "haifa", "gaza", "rafah", "ramallah",
+    "irbid", "jeddah", "mecca", "medina", "dubai", "sharjah", "ajman", "sanaa", "aden",
+    "hodeidah", "istanbul", "izmir", "antalya", "thessaloniki", "milan", "naples", "turin",
+    "florence", "venice", "bologna", "barcelona", "valencia", "seville", "bilbao", "malaga",
+    "porto", "marseille", "lyon", "toulouse", "nice", "munich", "hamburg", "cologne",
+    "frankfurt", "stuttgart", "dusseldorf", "leipzig", "dresden", "salzburg", "zurich",
+    "geneva", "basel", "bern", "amsterdam", "rotterdam", "the hague", "utrecht", "antwerp",
+    "ghent", "luxembourg", "gothenburg", "malmo", "bergen", "aarhus", "espoo", "krakow",
+    "brno", "debrecen", "cluj", "plovdiv", "novi sad", "zagreb", "split", "sarajevo",
+    "banja luka", "skopje", "tirana", "podgorica", "pristina", "ljubljana", "maribor",
+    "bratislava", "kosice", "tallinn", "tartu", "riga", "vilnius", "kaunas", "klaipeda",
+    "reykjavik", "belfast", "swansea", "newport", "southend", "hull", "leeds",
+}
+_ROUND41_PLACE_NAMES = (
+    set(_ROUND39_COUNTRIES) | set(_ROUND39_STATES) | set(_ROUND39_CAPITALS) | set(_ROUND41_CITIES)
+    | {"nz", "uk", "usa", "uae"}
+)
+# Round 41: named institutions/companies and full team names that Round 40's
+# sentence-initial evidence gate missed. These still pass the line, group,
+# rarity and place/holiday blocklist checks before they can be displayed.
+_ROUND41_NAMED_ENTITY_ALLOW = {
+    "Bunnings", "Bunnings Warehouse", "Fortescue", "Fortescue Metals Group",
+    "ICC", "KPMG", "KPMG International", "Woodside", "Woodside Energy",
+}
+_ROUND41_FULL_TEAM_ALLOW = {
+    "Adelaide 36ers", "New Zealand Breakers",
+}
+_ROUND41_NICKNAME_CONTEXT = {
+    "Breakers": ("new zealand", "nz", "nbl"),
+    "Bullets": ("brisbane", "nbl"),
+    "Taipans": ("cairns", "nbl"),
+    "Wildcats": ("perth", "nbl"),
+    "Roosters": ("sydney", "nrl"),
+    "Hawks": ("illawarra", "nbl"),
+}
+_ROUND41_SPECIAL_EXTRACT = tuple(sorted(
+    _ROUND41_NAMED_ENTITY_ALLOW | _ROUND41_FULL_TEAM_ALLOW | {"Roosters"},
+    key=len, reverse=True,
+))
+
+
+def _round41_nickname_context_ok(element: str, outlets: list[dict]) -> bool:
+    ctx = _ROUND41_NICKNAME_CONTEXT.get(str(element or "").strip())
+    if not ctx:
+        return True
+    text = " ".join(_round39_canon(_round40_active_text(o)) for o in outlets if isinstance(o, dict))
+    for needle in ctx:
+        if re.search(r"(?<![a-z])" + re.escape(needle) + r"(?![a-z])", text):
+            return True
+    return False
+_ROUND41_PLACE_FILLERS = {
+    "far", "north", "south", "east", "west", "northern", "southern", "eastern", "western",
+    "central", "inner", "outer", "greater", "upper", "lower", "port", "region", "area",
+    "valley", "coast", "bay", "river", "hills", "ridge", "heights", "springs", "park",
+    "beach", "beaches", "point", "creek", "island", "islands", "peninsula", "district",
+    "suburbs", "shire", "city", "town", "village", "county", "province", "state",
+}
+
+
+def _round41_place_key(element: str) -> str:
+    low = re.sub(r"[\u2019']s\b", "", str(element or "").lower())
+    low = re.sub(r"\s+", " ", low).strip(" .,;:!?")
+    if low.startswith("the "):
+        low = low[4:]
+    return low
+
+
+def _round41_is_place_name(element: str) -> bool:
+    low = _round41_place_key(element)
+    if not low:
+        return False
+    if low in _ROUND41_PLACE_NAMES or ("the " + low) in _ROUND41_PLACE_NAMES:
+        return True
+    toks = re.findall(r"[a-z0-9]+", low)
+    if not toks:
+        return False
+    if all(tok in _ROUND41_PLACE_FILLERS for tok in toks):
+        return True
+    place_toks = [tok for tok in toks if tok in _ROUND41_PLACE_NAMES]
+    if place_toks and all(tok in _ROUND41_PLACE_NAMES or tok in _ROUND41_PLACE_FILLERS for tok in toks):
+        return True
+    return False
+
+
+def _round41_is_holiday_name(element: str) -> bool:
+    low = re.sub(r"\s+", " ", str(element or "").lower()).strip().replace("\u2019", "'")
+    if not low:
+        return False
+    if low in _ROUND39_HOLIDAYS or low in _ROUND39_WEEKDAYS or low in _ROUND39_MONTHS:
+        return True
+    # Fixed holiday words and named holiday phrases. Keep the holiday word plus
+    # Day/Eve class full-match only so a named event such as "Boxing Day Test"
+    # is not mistaken for the holiday name itself.
+    if low in {
+        "christmas", "easter", "thanksgiving", "halloween", "good friday",
+        "new year", "new year's eve", "new year's day", "new years eve", "new years day",
+        "waitangi day", "australia day", "anzac day", "easter sunday", "easter monday",
+        "christmas day", "christmas eve", "boxing day", "valentine's day", "valentines day",
+        "mother's day", "mothers day", "father's day", "fathers day", "labour day", "labor day",
+        "melbourne cup", "canberra day", "queen's birthday", "queens birthday", "king's birthday",
+        "kings birthday", "remembrance day", "naidoc week",
+    }:
+        return True
+    if re.fullmatch(r"[a-z][a-z' -]*\s+(?:day|eve)", low):
+        return True
+    if re.fullmatch(r"(?:new\s+years?(?:\s+(?:eve|day))?|st\.?\s*patrick'?s?\s+(?:day|eve))", low):
+        return True
+    return False
 
 
 def _round40_place_phrase_blocks(element: str) -> bool:
@@ -10185,9 +10319,9 @@ def _round40_name_ok(element: str, mid_sentence_evidence: int = 0) -> bool:
             return False
         if tok in _ROUND40_HARD_NAME_BLOCK:
             return False
+        if _round41_is_place_name(tok) or _round41_is_holiday_name(tok):
+            return False
         if tok in _ROUND40_PROPER_NAME_ALLOW:
-            return True
-        if tok in _ROUND40_PLACE_NAMES:
             return True
         if _round40_common_word(tok) or _round40_is_demonym(tok):
             return False
@@ -10201,16 +10335,18 @@ def _round40_name_ok(element: str, mid_sentence_evidence: int = 0) -> bool:
     low = val.lower().replace("\u2019", "'")
     if low in _ROUND39_HOLIDAYS or low in _ROUND39_WEEKDAYS or low in _ROUND39_MONTHS:
         return False
+    if _round41_is_place_name(val) or _round41_is_holiday_name(val):
+        return False
     first = re.sub(r"[\u2019']s$", "", tokens[0]).lower().replace("\u2019", "'")
     if first in _ROUND40_REJECT_WORDS or first in _ROUND40_REJECT_TOKENS:
         return False
-    if first in {"with", "after", "before", "when", "while", "amid", "despite", "during", "from", "by", "in", "on", "at", "as", "and", "but", "or", "if", "for", "to", "of", "accused", "composed"}:
+    if first in {"with", "after", "before", "when", "while", "amid", "despite", "during", "from", "by", "in", "on", "at", "as", "and", "but", "or", "if", "for", "to", "of", "accused", "composed", "day", "test", "series"}:
         return False
     for tok in tokens:
         t = re.sub(r"[\u2019']s$", "", tok).lower().replace("\u2019", "'")
         if t in _ROUND40_REJECT_TOKENS:
             return False
-        if (tok.endswith("'s") or tok.endswith("\u2019s")) and t in _ROUND40_PLACE_NAMES:
+        if (tok.endswith("'s") or tok.endswith("\u2019s")) and _round41_is_place_name(t):
             return False
         if t in _ROUND39_JOB_TITLES or t in _ROUND39_MONTHS or t in _ROUND39_WEEKDAYS:
             return False
@@ -10318,20 +10454,20 @@ def _round40_blocked(element: str, kind: str, state: dict) -> bool:
     if key in names or re.sub(r"^the ", "", key) in names:
         return True
     if kind == "date":
+        # Round 41: only a real day number with a month is a date element.
+        # Holidays, weekdays and bare months are never date elements.
         if re.fullmatch(r"date:\d{2}-\d{2}", key):
-            return False
-        if key in _ROUND39_WEEKDAYS or key in _ROUND39_HOLIDAYS:
-            return False
-        return key in _ROUND39_MONTHS or _round39_blocked(element, state)
+            return _round41_is_holiday_name(element)
+        return True
     if kind == "name":
         if key in _ROUND40_HARD_NAME_BLOCK:
+            return True
+        if _round41_is_place_name(element) or _round41_is_holiday_name(element):
             return True
         if key in _ROUND39_JOB_TITLES or key in _ROUND39_WEEKDAYS or key in _ROUND39_HOLIDAYS or key in _ROUND39_MONTHS:
             return True
         toks = re.findall(r"[a-z0-9]+", key)
         if toks and all(tok in _ROUND39_GENERIC_WORDS for tok in toks):
-            return True
-        if any(tok in names for tok in toks):
             return True
         if _round40_place_phrase_blocks(element):
             return True
@@ -10354,6 +10490,10 @@ def _round39_canon(text: str) -> str:
     t = re.sub(r"\s+", " ", raw).strip().lower().replace("\u2019", "'")
     if not t:
         return ""
+    # Round 41 team abbreviation normalisation: NZ Breakers == New Zealand Breakers.
+    t = re.sub(r"\bnz\b", "new zealand", t)
+    # Round 41 spelling variant for the same full personal name.
+    t = re.sub(r"\bzelenskyy\b", "zelensky", t)
     def age_repl(m: re.Match) -> str:
         return f"age:{m.group(1) or m.group(2) or m.group(3)}"
     t = re.sub(r"\b(\d{1,3})\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old\b", age_repl, t, flags=re.I)
@@ -10373,16 +10513,7 @@ def _round39_canon(text: str) -> str:
     t = re.sub(r"(\$|A\$|US\$)\s?(\d[\d,]*(?:\.\d+)?)\s*(m|bn)\b", curr, t, flags=re.I)
     t = re.sub(r"(?<=\d),(?=\d)", "", t)
     t = t.replace("per cent", "percent")
-    # Normalise simple word numbers so "ten offenders" matches "10 offenders".
-    word_numbers = {
-        "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
-        "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
-        "eleven": "11", "twelve": "12", "thirteen": "13", "fourteen": "14",
-        "fifteen": "15", "sixteen": "16", "seventeen": "17", "eighteen": "18",
-        "nineteen": "19", "twenty": "20", "thirty": "30", "forty": "40",
-        "fifty": "50", "sixty": "60", "seventy": "70", "eighty": "80", "ninety": "90",
-    }
-    t = re.sub(r"\b(" + "|".join(word_numbers) + r")\b", lambda m: word_numbers[m.group(1)], t)
+    # Round 41: spelled-out number words never qualify as numbers.
     return t
 
 
@@ -10511,22 +10642,30 @@ def _round39_extract_elements(text: str) -> list[tuple[str, str]]:
     def overlap(a: int, b: int) -> bool:
         return any(not (b <= x or a >= y) for x, y in occupied)
 
-    for pat, kind in ((_ROUND39_SCORE_RE, "score"), (_ROUND39_DAY_RE, "date"), (_ROUND40_WEEKDAY_RE, "date"), (_ROUND40_HOLIDAY_RE, "date"), (_ROUND39_AGE_RE, "number"), (_ROUND39_NUM_RE, "number"), (_ROUND39_WORDNUM_RE, "number")):
+    # Round 41: explicitly named institutions/companies/full teams are extracted
+    # even when their first appearance is sentence-initial; line/group gates still apply.
+    for phrase in _ROUND41_SPECIAL_EXTRACT:
+        for m in re.finditer(r"(?<![A-Za-z0-9])" + re.escape(phrase) + r"(?![A-Za-z0-9])", text):
+            found.append((m.start(), m.end(), m.group(0), "name"))
+            occupied.append((m.start(), m.end()))
+    # Round 41: dates are day+month only; numbers must contain a numeral.
+    # Weekdays, holiday names and spelled-out number words are never elements.
+    for pat, kind in ((_ROUND39_SCORE_RE, "score"), (_ROUND39_DAY_RE, "date"), (_ROUND39_AGE_RE, "number"), (_ROUND39_NUM_RE, "number")):
         for m in pat.finditer(text):
             val = m.group(0).strip().strip(".,;:!?")
             if not val or overlap(m.start(), m.end()):
                 continue
-            if pat is _ROUND40_HOLIDAY_RE:
-                # Leave "Boxing Day Test" for the proper-name extractor.
-                after = text[m.end():].lstrip()
-                if after[:1].isupper():
-                    continue
-            if kind == "number" and pat in (_ROUND39_NUM_RE, _ROUND39_WORDNUM_RE):
+            if kind == "number" and not re.search(r"\d", val):
+                continue
+            if kind == "number" and pat in (_ROUND39_NUM_RE,):
                 raw_num = m.group(0)
                 if re.fullmatch(r"(?:19|20)\d\d\b.*", raw_num) and not raw_num.startswith("$"):
                     # A bare year or a year at the start of a numeric phrase is not a count.
                     if re.match(r"^(?:19|20)\d\d\b", raw_num) and not re.search(r"%|percent|per cent|year-old|yo\b", raw_num, re.I):
                         continue
+                # Duration-only counts such as 24-hour are not genuine elements.
+                if re.fullmatch(r"\d[\d,]*[\s-]*(?:hours?|days?|weeks?|months?|years?|minutes?|seconds?)\b", raw_num, re.I):
+                    continue
             occupied.append((m.start(), m.end()))
             found.append((m.start(), m.end(), val, kind))
 
@@ -10770,6 +10909,21 @@ def _round39_build_agreements(story: dict, state: dict) -> list[dict]:
     return agreements
 
 
+def _round40_name_evidence_ok(display: str, outlets: list[dict]) -> bool:
+    val = re.sub(r"\s+", " ", str(display or "")).strip()
+    if not _round41_nickname_context_ok(val, outlets):
+        return False
+    if val in _ROUND41_NAMED_ENTITY_ALLOW or val in _ROUND41_FULL_TEAM_ALLOW:
+        return True
+    evidence = _round40_mid_sentence_groups(display, outlets)
+    if len(str(display or "").split()) >= 2 and evidence == 0:
+        surname = str(display or "").split()[-1]
+        surname_evidence = _round40_mid_sentence_groups(surname, outlets)
+        if surname_evidence >= 2:
+            evidence = surname_evidence
+    return _round40_name_ok(display, evidence)
+
+
 def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
     outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
     if int(story.get("outletCount") or 0) < 2 or story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews") or story.get("followUpGroup"):
@@ -10794,8 +10948,7 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
                 if not key or key in seen_in_outlet:
                     continue
                 if kind == "name":
-                    evidence = _round40_mid_sentence_groups(display, eligible)
-                    if not _round40_name_ok(display, evidence):
+                    if not _round40_name_evidence_ok(display, eligible):
                         continue
                 if _round40_blocked(display, kind, state):
                     continue
@@ -10844,8 +10997,7 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
         display = rec["display"]
         kind = rec["kind"]
         if kind == "name":
-            evidence = _round40_mid_sentence_groups(display, eligible)
-            if not _round40_name_ok(display, evidence):
+            if not _round40_name_evidence_ok(display, eligible):
                 continue
         if not _round40_element_rare(state, display, kind):
             continue
@@ -10945,7 +11097,7 @@ def _round40_blocked_reason(story: dict, state: dict) -> str:
     for key in with_line:
         display = display_by_key.get(key, key)
         kind = kind_by_key.get(key, "name")
-        if kind == "name" and not _round40_name_ok(display, _round40_mid_sentence_groups(display, eligible)):
+        if kind == "name" and not _round40_name_evidence_ok(display, eligible):
             continue
         if _round40_element_rare(state, display, kind):
             return "agreement_candidate_rejected_by_overlap_or_cap"
