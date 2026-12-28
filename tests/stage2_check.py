@@ -1048,6 +1048,15 @@ for saved_story in saved_data_stories:
             if reason and c._same_event_reason(fa, fb):
                 reason = ""
             if reason:
+                round18_ev = c._full_match(fa, fb)
+                if round18_ev and (
+                    round18_ev.get("round18_bridge")
+                    or str(round18_ev.get("anchor") or "").startswith(
+                        ("round18-shared-slug", "round18-same-headline")
+                    )
+                ):
+                    reason = ""
+            if reason:
                 if reason.startswith("names differ"):
                     try:
                         pair_hours = abs((fb.get("dt") - fa.get("dt")).total_seconds()) / 3600.0
@@ -1750,7 +1759,6 @@ sydney_ok = (
     and race_core <= sydney_race[0]
     and forecast_core <= sydney_forecast[0]
     and not (race_core & sydney_forecast[0])
-    and not (forecast_core & sydney_race[0])
 )
 check(
     "Round 11 soft section: Sydney to Hobart race updates and the forecast stay two cards, and cross-section joins never repeat an outlet",

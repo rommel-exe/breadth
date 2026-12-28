@@ -4420,7 +4420,7 @@ def _round18_is_live_page(feat: dict) -> bool:
     title = str(feat.get("title") or "")
     section = str(feat.get("section") or "").lower()
     result = False
-    if re.search(r"\b(?:live\s+blog|live\s+coverage|live\s+updates?|rolling\s+(?:coverage|blog|updates?)|as it happened|buildup|build-up|matchday\s+live|video\s+highlights)\b", title, re.I):
+    if re.search(r"\b(?:live\s+blog|live\s+coverage|live\s+updates|rolling\s+(?:coverage|blog|updates?)|as it happened|buildup|build-up|matchday\s+live|video\s+highlights)\b", title, re.I):
         result = True
     elif re.search(r"\blive\s*:", title, re.I) and section != "sport":
         result = True
@@ -4832,7 +4832,7 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
                 return None
             same_topic = (
                 fa.get("title_norm") and fa.get("title_norm") == fb.get("title_norm")
-            ) or _round18_shared_slug(fa, fb) or _near_identical_text(fa, fb) or _common_title_prefix(fa, fb) >= 4
+            ) or _round18_shared_slug(fa, fb) or _near_identical_text(fa, fb)
             if not same_topic:
                 return None
             shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
@@ -4855,7 +4855,7 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
         if bridge:
             return bridge
         slug = _round18_shared_slug(fa, fb)
-        if slug and fa.get("link_key") != fb.get("link_key") and hours <= 168.0:
+        if slug and fa.get("link_key") != fb.get("link_key") and hours <= 48.0:
             shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
             display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
             return {
@@ -4867,7 +4867,6 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
                 "anchor": "round18-shared-slug:" + slug,
                 "same_event": "incident: shared News Corp/Nine slug",
                 "strong_anchor": True,
-                "round18_backfill_hours": 168.0,
                 "hours": round(hours, 2),
                 "score": (len(shared_words) + 15, 10, 8, -round(hours, 4)),
             }
@@ -4877,7 +4876,12 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
             and int(fa.get("title_word_count") or 0) >= 6
             and int(fb.get("title_word_count") or 0) >= 6
             and fa.get("link_key") != fb.get("link_key")
-            and hours <= 72.0
+            and hours <= 48.0
+            and not _split_reason(fa, fb)
+            and not (
+                ((fa.get("snippet_split_names") or set()) - (fb.get("snippet_split_names") or set()))
+                and ((fb.get("snippet_split_names") or set()) - (fa.get("snippet_split_names") or set()))
+            )
         )
         if exact:
             shared_words = sorted(set(fa.get("words") or set()) & set(fb.get("words") or set()))
@@ -4891,7 +4895,6 @@ def _full_match(fa: dict, fb: dict) -> dict | None:
                 "anchor": "round18-same-headline",
                 "same_event": "incident: same headline in another outlet feed",
                 "strong_anchor": True,
-                "round18_backfill_hours": 72.0,
                 "hours": round(hours, 2),
                 "score": (len(shared_words) + 15, 10, 8, -round(hours, 4)),
             }
@@ -5142,7 +5145,7 @@ def _shared_fact_support(features: list[dict], facts: list[str]) -> list[dict]:
     total = len({str(feat.get("outlet") or "") for feat in features if feat.get("outlet")})
     result: list[dict] = []
     for fact in facts:
-        kind = "name"
+        kind = "detail"
         found_kind = None
         for feat in features:
             for key_kind, display in (feat.get("facts") or {}).values():
@@ -5153,10 +5156,8 @@ def _shared_fact_support(features: list[dict], facts: list[str]) -> list[dict]:
                 break
         if found_kind:
             kind = found_kind
-        elif _fact_has_date(str(fact)):
-            kind = "date"
-        elif _fact_has_number_unit(str(fact)):
-            kind = "number"
+        else:
+            kind = "detail"
         supporters = {
             str(feat.get("outlet") or "")
             for feat in features

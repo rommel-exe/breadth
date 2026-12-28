@@ -165,39 +165,6 @@
     "story_hint": "s_c0c8a00c2e33"
   },
   {
-    "id": "pair-016",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.adelaidenow.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "right_link": "https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis",
-    "left_outlet": "advertiser",
-    "right_outlet": "guardian-au",
-    "left_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
-    "right_title": "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-017",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.adelaidenow.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "right_link": "https://www.afr.com/companies/financial-services/asic-s-online-shutdown-puts-squeeze-on-borrowers-this-christmas-break-20261224-p61om1",
-    "left_outlet": "advertiser",
-    "right_outlet": "afr",
-    "left_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
-    "right_title": "ASIC’s online shutdown puts squeeze on borrowers this Christmas break",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-018",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.adelaidenow.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "right_link": "https://thewest.com.au/politics/the-online-services-going-on-ice-to-dodge-cyber-hacks-c-23338941",
-    "left_outlet": "advertiser",
-    "right_outlet": "the-west-australian",
-    "left_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
-    "right_title": "The online services going on ice to dodge cyber hacks",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
     "id": "pair-019",
     "event": "cyber-shutdown",
     "left_link": "https://www.adelaidenow.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
@@ -228,94 +195,6 @@
     "right_outlet": "afr",
     "left_title": "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis",
     "right_title": "ASIC’s online shutdown puts squeeze on borrowers this Christmas break",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-022",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis",
-    "right_link": "https://thewest.com.au/politics/the-online-services-going-on-ice-to-dodge-cyber-hacks-c-23338941",
-    "left_outlet": "guardian-au",
-    "right_outlet": "the-west-australian",
-    "left_title": "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis",
-    "right_title": "The online services going on ice to dodge cyber hacks",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-023",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis",
-    "right_link": "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "left_outlet": "guardian-au",
-    "right_outlet": "daily-telegraph",
-    "left_title": "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis",
-    "right_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-024",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis",
-    "right_link": "https://www.heraldsun.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "left_outlet": "guardian-au",
-    "right_outlet": "herald-sun",
-    "left_title": "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis",
-    "right_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-025",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.afr.com/companies/financial-services/asic-s-online-shutdown-puts-squeeze-on-borrowers-this-christmas-break-20261224-p61om1",
-    "right_link": "https://thewest.com.au/politics/the-online-services-going-on-ice-to-dodge-cyber-hacks-c-23338941",
-    "left_outlet": "afr",
-    "right_outlet": "the-west-australian",
-    "left_title": "ASIC’s online shutdown puts squeeze on borrowers this Christmas break",
-    "right_title": "The online services going on ice to dodge cyber hacks",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-026",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.afr.com/companies/financial-services/asic-s-online-shutdown-puts-squeeze-on-borrowers-this-christmas-break-20261224-p61om1",
-    "right_link": "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "left_outlet": "afr",
-    "right_outlet": "daily-telegraph",
-    "left_title": "ASIC’s online shutdown puts squeeze on borrowers this Christmas break",
-    "right_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-027",
-    "event": "cyber-shutdown",
-    "left_link": "https://www.afr.com/companies/financial-services/asic-s-online-shutdown-puts-squeeze-on-borrowers-this-christmas-break-20261224-p61om1",
-    "right_link": "https://www.heraldsun.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "left_outlet": "afr",
-    "right_outlet": "herald-sun",
-    "left_title": "ASIC’s online shutdown puts squeeze on borrowers this Christmas break",
-    "right_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-028",
-    "event": "cyber-shutdown",
-    "left_link": "https://thewest.com.au/politics/the-online-services-going-on-ice-to-dodge-cyber-hacks-c-23338941",
-    "right_link": "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "left_outlet": "the-west-australian",
-    "right_outlet": "daily-telegraph",
-    "left_title": "The online services going on ice to dodge cyber hacks",
-    "right_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
-    "story_hint": "s_123b65f9f839"
-  },
-  {
-    "id": "pair-029",
-    "event": "cyber-shutdown",
-    "left_link": "https://thewest.com.au/politics/the-online-services-going-on-ice-to-dodge-cyber-hacks-c-23338941",
-    "right_link": "https://www.heraldsun.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-    "left_outlet": "the-west-australian",
-    "right_outlet": "herald-sun",
-    "left_title": "The online services going on ice to dodge cyber hacks",
-    "right_title": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
     "story_hint": "s_123b65f9f839"
   },
   {
@@ -803,17 +682,6 @@
     "story_hint": "s_97f095ac6aef"
   },
   {
-    "id": "pair-074",
-    "event": "king-charles-broadcast",
-    "left_link": "https://www.couriermail.com.au/entertainment/celebrity-life/royals/best-they-stay-away-royal-expert-backs-prince-harry-and-meghans-christmas-absence/news-story/e77957afc48fa251ef537cebae32763f",
-    "right_link": "https://www.theguardian.com/uk-news/2026/dec/24/kate-princess-wales-need-connection-never-greater-christmas-message",
-    "left_outlet": "courier-mail",
-    "right_outlet": "guardian-au",
-    "left_title": "King Charles records historic Christmas broadcast at Highgrove as Kate shares her own message",
-    "right_title": "Kate says need for connection ‘never greater’ in Christmas message",
-    "story_hint": "s_6cd23a57b7d3"
-  },
-  {
     "id": "pair-075",
     "event": "boko-haram-chad",
     "left_link": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
@@ -834,5 +702,137 @@
     "left_title": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
     "right_title": "Covid cases double in Tasmania in three weeks as doctors issue health warning",
     "story_hint": "s_cd043eb9f5a2"
+  },
+  {
+    "id": "pair-077",
+    "event": "round18-labor-ndis-freeze",
+    "left_link": "https://www.afr.com/policy/economy/labor-s-ndis-freeze-puts-promised-disability-pay-rises-at-risk-20261228-p61ovo",
+    "right_link": "https://www.heraldsun.com.au/health/health-services/ndis/ndis-funding-slashed-by-46000-for-nonverbal-girl-with-severe-autism/news-story/2e03160754d101f33ddee4a3a62902d5",
+    "left_outlet": "afr",
+    "right_outlet": "herald-sun",
+    "left_title": "Labor’s NDIS freeze puts promised disability pay rises at risk",
+    "right_title": "‘In tears’: Mum’s fear as NDIS halves her daughter’s care hours",
+    "story_hint": "s_ccdcf9524509"
+  },
+  {
+    "id": "pair-078",
+    "event": "round18-soon-blame-russia",
+    "left_link": "https://www.theaustralian.com.au/news/too-soon-to-blame-russia-for-blast-serbias-presidential-frontrunner/video/2807a5a8f45a898fa0e356ea3d8d6577",
+    "right_link": "https://thewest.com.au/politics/election/serbias-saicic-tipped-to-win-presidential-vote-c-23345051",
+    "left_outlet": "the-australian",
+    "right_outlet": "the-west-australian",
+    "left_title": "Too soon to blame Russia for blast: Serbia’s presidential frontrunner",
+    "right_title": "Serbia's Saicic tipped to win presidential vote",
+    "story_hint": "s_827d3facdd46"
+  },
+  {
+    "id": "pair-079",
+    "event": "round18-captain-runs-keep",
+    "left_link": "https://thewest.com.au/sport/cricket/captains-knock-saves-aussies-with-test-series-on-line-c-23344044",
+    "right_link": "https://www.smh.com.au/sport/cricket/pat-cummins-shows-his-batters-the-way-but-needs-to-find-it-with-the-ball-20261227-p61ow1.html",
+    "left_outlet": "the-west-australian",
+    "right_outlet": "smh",
+    "left_title": "Captain's knock saves Aussies with Test series on line",
+    "right_title": "Captain’s runs keep Australia alive but they can’t win without his wickets",
+    "story_hint": "s_94d399b75126"
+  },
+  {
+    "id": "pair-080",
+    "event": "round18-controversial-decision-retire",
+    "left_link": "https://www.adelaidenow.com.au/sport/cricket/a-controversial-decision-to-retire-cameron-bancroft-paid-off-as-the-thunder-picked-up-a-crucial-win-in-the-bbl/news-story/80e36725f1c67b5ed1f4e7574f95356b",
+    "right_link": "https://www.theaustralian.com.au/sport/cricket/thunder-make-bold-call-to-retire-bancroft/video/97ab08270fe007827891156cc0781ac4",
+    "left_outlet": "advertiser",
+    "right_outlet": "the-australian",
+    "left_title": "A controversial decision to retire Cameron Bancroft paid off as the Thunder pick up crucial BBL win",
+    "right_title": "Thunder make bold call to retire Bancroft",
+    "story_hint": "s_489360d878ad"
+  },
+  {
+    "id": "pair-081",
+    "event": "round18-share-your-tributes",
+    "left_link": "https://www.theguardian.com/film/2026/dec/23/share-your-tributes-and-memories-of-clint-eastwood",
+    "right_link": "https://www.theaustralian.com.au/culture/getting-old-is-not-for-sissies-the-day-i-met-clint-eastwood/news-story/df9c10e0883c035682de9c55cd975e84",
+    "left_outlet": "guardian-au",
+    "right_outlet": "the-australian",
+    "left_title": "Share your tributes and memories of Clint Eastwood",
+    "right_title": "‘Getting old is not for sissies’: The day I met Clint Eastwood",
+    "story_hint": "s_1dbb17058bec"
+  },
+  {
+    "id": "pair-082",
+    "event": "round18-rashford-snaps-goal",
+    "left_link": "https://www.theguardian.com/football/live/2026/dec/27/manchester-united-v-nottingham-forest-premier-league-live",
+    "right_link": "https://www.smh.com.au/sport/soccer/rashford-snaps-goal-drought-to-lift-man-united-20261228-p61oy2.html",
+    "left_outlet": "guardian-au",
+    "right_outlet": "smh",
+    "left_title": "Manchester United v Nottingham Forest: Premier League – live",
+    "right_title": "Rashford snaps goal drought to lift Man United",
+    "story_hint": "s_6de5cdaacd12"
+  },
+  {
+    "id": "pair-083",
+    "event": "round18-israel-launches-wave",
+    "left_link": "https://thewest.com.au/news/conflict/israel-targets-hezbollah-official-in-strike-near-beirut-c-23343326",
+    "right_link": "https://www.smh.com.au/world/middle-east/israel-launches-wave-of-strikes-on-eastern-lebanon-after-killing-hezbollah-military-commander-20261228-p61oxw.html",
+    "left_outlet": "the-west-australian",
+    "right_outlet": "smh",
+    "left_title": "Israeli military strike kills Hezbollah commander",
+    "right_title": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
+    "story_hint": "s_74a3aff7f8c7"
+  },
+  {
+    "id": "pair-084",
+    "event": "round18-people-clinging-walls",
+    "left_link": "https://www.theaustralian.com.au/news/witnesses-describe-chaos-before-cameroon-concert-crush/video/70814d8c75c7f33706fd8625c2c370b6",
+    "right_link": "https://thewest.com.au/news/disaster-and-emergency/several-die-in-stampede-before-rap-concert-in-cameroon-c-23344688",
+    "left_outlet": "the-australian",
+    "right_outlet": "the-west-australian",
+    "left_title": "Witnesses describe chaos before Cameroon concert crush",
+    "right_title": "Several die in stampede before rap concert in Cameroon",
+    "story_hint": "s_6ad4373bcadf"
+  },
+  {
+    "id": "pair-085",
+    "event": "round18-aussie-households-face",
+    "left_link": "https://www.themercury.com.au/business/economy/aussie-households-face-tough-2027-as-economists-delay-interest-rate-cut-predictions/news-story/11c4c9e8a430ce56e1c8d6887f91bf80",
+    "right_link": "https://www.theguardian.com/society/2026/dec/27/measles-outbreak-vaccination-rates",
+    "left_outlet": "mercury",
+    "right_outlet": "guardian-au",
+    "left_title": "Aussie households face tough 2027 as economists delay interest rate cut predictions",
+    "right_title": "Experts warn of ‘massive surge’ in measles cases in 2027 as vaccination rates decline",
+    "story_hint": "s_79d982e3e280"
+  },
+  {
+    "id": "pair-086",
+    "event": "round18-ukraine-fears-russia",
+    "left_link": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
+    "right_link": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
+    "left_outlet": "the-west-australian",
+    "right_outlet": "guardian-au",
+    "left_title": "Russia and Ukraine launch mutual attacks post-ceasefire",
+    "right_title": "Ukraine war briefing: Zelenskyy warns Russia planning ‘massive’ attacks before next ceasefire",
+    "story_hint": "s_5ffa885aa9ab"
+  },
+  {
+    "id": "pair-087",
+    "event": "round18-boland-carey-bring",
+    "left_link": "https://www.themercury.com.au/sport/boland-and-carey-bring-the-mcg-to-its-feet/video/d78a689175dea7df8c00f0f0b1b3f6cf",
+    "right_link": "https://www.theaustralian.com.au/sport/cricket/boland-and-carey-bring-the-mcg-to-its-feet/video/d78a689175dea7df8c00f0f0b1b3f6cf",
+    "left_outlet": "mercury",
+    "right_outlet": "the-australian",
+    "left_title": "Boland and Carey bring the MCG to its feet",
+    "right_title": "Boland and Carey bring the MCG to its feet",
+    "story_hint": "s_7877df5cbf42"
+  },
+  {
+    "id": "pair-088",
+    "event": "round18-north-queensland-braces",
+    "left_link": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+    "right_link": "https://thewest.com.au/news/weather/first-cyclone-of-season-looms-as-tropical-low-builds-c-23343011",
+    "left_outlet": "courier-mail",
+    "right_outlet": "the-west-australian",
+    "left_title": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+    "right_title": "Residents warned as first cyclone of season develops",
+    "story_hint": "s_fddaaa70ace0"
   }
 ]

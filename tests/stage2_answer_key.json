@@ -106,12 +106,28 @@
       "handVerdict": "right"
     },
     {
-      "key": "group-11",
-      "outlets": 3,
+      "key": "group-11-a",
+      "outlets": 1,
       "headline": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
       "links": [
-        "https://www.adelaidenow.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
-        "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90",
+        "https://www.adelaidenow.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-11-b",
+      "outlets": 1,
+      "headline": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+      "links": [
+        "https://www.dailytelegraph.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90"
+      ],
+      "handVerdict": "right"
+    },
+    {
+      "key": "group-11-c",
+      "outlets": 1,
+      "headline": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+      "links": [
         "https://www.heraldsun.com.au/business/technology/ai/cyber-attacks-live-australians-heading-overseas-this-christmas-are-being-urged-to-carry-backup-cash-and-even-burner-phones/live-coverage/99616497664bbfba464bbfdba1a69e90"
       ],
       "handVerdict": "right"
