@@ -11,6 +11,6 @@ jobs:
       - run: npm install --no-save playwright@1.49.1 > /dev/null 2>&1 && npx playwright install --with-deps chromium > /dev/null 2>&1
       - run: |
           node tests/deployed_browser_check.mjs https://rommel-exe.github.io/breadth/ > /tmp/out.txt 2>&1 || true
-          echo SAMPLES_START
-          grep -E "^FAIL|Deployed browser check|ROUND25_LIVE_CARD" /tmp/out.txt || true
-          echo SAMPLES_END
+          echo TAIL_START
+          grep -E "ROUND25_LIVE_CARD s_(5d55d431628a|547f1b46308c)|Deployed browser check" /tmp/out.txt | cut -c1-1200 || true
+          echo TAIL_END
