@@ -38,6 +38,7 @@ jobs:
           git config user.name rommel-exe
           git config user.email 141284780+rommel-exe@users.noreply.github.com
           rm -f .github/workflows/r17-apply.yml
+          git checkout HEAD -- .github/workflows/deployed-browser-check.yml
           git add -A
           git status --short | head -40
           git commit -m "Round 17 complete-clause facts, hand check and About row [skip ci]"
