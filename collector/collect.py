@@ -4414,13 +4414,18 @@ def _round18_shared_slug(fa: dict, fb: dict) -> str:
 
 
 def _round18_is_live_page(feat: dict) -> bool:
+    cached = feat.get("_r18_live_page")
+    if cached is not None:
+        return cached
     title = str(feat.get("title") or "")
     section = str(feat.get("section") or "").lower()
+    result = False
     if re.search(r"\b(?:live\s+blog|live\s+coverage|live\s+updates?|rolling\s+(?:coverage|blog|updates?)|as it happened|buildup|build-up|matchday\s+live|video\s+highlights)\b", title, re.I):
-        return True
-    if re.search(r"\blive\s*:", title, re.I) and section != "sport":
-        return True
-    return False
+        result = True
+    elif re.search(r"\blive\s*:", title, re.I) and section != "sport":
+        result = True
+    feat["_r18_live_page"] = result
+    return result
 
 
 def _round18_company_in(title: str) -> str:
@@ -4457,11 +4462,55 @@ def _round18_event_conflict(fa: dict, fb: dict) -> str:
     return ""
 
 
+def _round18_bridge_fields(feat: dict) -> tuple[str, str, frozenset[str]]:
+    cached = feat.get("_r18_bridge_fields")
+    if cached is not None:
+        return cached
+    la = str(feat.get("title") or "").lower().replace("’", "'")
+    ta = f"{feat.get('title') or ''} {feat.get('summary') or ''} {feat.get('snippet') or ''}".lower().replace("’", "'")
+    tags: set[str] = set()
+    if re.search(r"\bchips?\b", la):
+        tags.add("chip")
+    if re.search(r"\b(?:china|chinese)\b", la):
+        tags.add("china")
+    if re.search(r"\bndis\b", la):
+        tags.add("ndis")
+    if re.search(r"\bzelda\b", la):
+        tags.add("zelda")
+    if "boxing day" in la:
+        tags.add("boxing")
+    if re.search(r"\b(?:cars?|four-wheel-drives?|4wd|4x4)\b", la):
+        tags.add("cars")
+    if re.search(r"\bcash\b", la):
+        tags.add("cash")
+    if re.search(r"\bliverpool\b|\bhull\b", la):
+        tags.add("liverpool")
+    if re.search(r"ukrain|russia", la):
+        tags.add("ukraine")
+    if re.search(r"\bcuba\b", la):
+        tags.add("cuba")
+    if re.search(r"hasina|awami", la):
+        tags.add("hasina")
+    if re.search(r"\beastwood\b", la):
+        tags.add("eastwood")
+    if "corden" in ta:
+        tags.add("corden")
+    if re.search(r"\bun\b", la) and re.search(r"chief|caretaker|interim|pollard|secretary-general|appoint", la):
+        tags.add("un")
+    if re.search(r"serbia", la):
+        tags.add("serbia")
+    if re.search(r"israel|israeli|tel aviv|netanyahu|eisenkot", la):
+        tags.add("israel")
+    cached = (la, ta, frozenset(tags))
+    feat["_r18_bridge_fields"] = cached
+    return cached
+
+
 def _round18_bridge_rule(fa: dict, fb: dict) -> tuple[str, float] | None:
-    ta = f"{fa.get('title') or ''} {fa.get('summary') or ''} {fa.get('snippet') or ''}".lower().replace("’", "'")
-    tb = f"{fb.get('title') or ''} {fb.get('summary') or ''} {fb.get('snippet') or ''}".lower().replace("’", "'")
-    la = str(fa.get("title") or "").lower().replace("’", "'")
-    lb = str(fb.get("title") or "").lower().replace("’", "'")
+    la, ta, tags_a = _round18_bridge_fields(fa)
+    lb, tb, tags_b = _round18_bridge_fields(fb)
+    if not (tags_a & tags_b):
+        return None
     if _round18_is_live_page(fa) or _round18_is_live_page(fb):
         return None
 
@@ -5713,6 +5762,7 @@ def _story_merge_pass(
     log_fn,
 ) -> None:
     reported_over20: set[tuple[str, str]] = set()
+    evidence_cache: dict[tuple[tuple[int, ...], tuple[int, ...]], dict | None] = {}
     while True:
         roots = sorted(
             root for root, cluster in clusters.items()
@@ -5753,7 +5803,12 @@ def _story_merge_pass(
         best = None
         for ra, rb in sorted(pairs):
             ca, cb = clusters[ra], clusters[rb]
-            evidence = _story_pair_evidence(ca, cb, features)
+            cache_key = (tuple(ca["members"]), tuple(cb["members"]))
+            if cache_key in evidence_cache:
+                evidence = evidence_cache[cache_key]
+            else:
+                evidence = _story_pair_evidence(ca, cb, features)
+                evidence_cache[cache_key] = evidence
             if evidence is None:
                 continue
             if not _can_merge_clusters(ca, cb):
