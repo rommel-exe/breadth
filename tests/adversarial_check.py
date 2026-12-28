@@ -5689,7 +5689,7 @@ c.FEEDS_PATH = work / "feeds.json"
 feeds = [{"outlet": "herald-sun", "name": "Herald Sun", "type": "direct", "url": "https://example.com/feed.xml", "domain": "heraldsun.com.au"}]
 (work / "feeds.json").write_text(json.dumps({"feeds": feeds}), encoding="utf-8")
 now = datetime.now(timezone.utc)
-day_anchor = (datetime.datetime.now(datetime.timezone.utc) - timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+day_anchor = (datetime.now(timezone.utc) - timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
 older = day_anchor; newer = day_anchor + timedelta(hours=1)
 def rfc(dt): return email.utils.format_datetime(dt, usegmt=True)
 def fake_fetch(url):
