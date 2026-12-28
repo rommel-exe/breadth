@@ -1,0 +1,1832 @@
+{
+ "seed": 4445,
+ "rows": [
+  {
+   "a": "s_1cf148d3b27e",
+   "b": "s_6a7310fb27ce",
+   "a_headline": "NSW Government seizes historic MV Cape Don over catastrophic Sydney Harbour sinking fears",
+   "b_headline": "Three charged after man falls from second-storey window during alleged break-in",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "sydney"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_48510fd183ae",
+   "b": "s_a589ddb2980a",
+   "a_headline": "Damaging winds and flood alerts hit NSW coast during wild Christmas storm",
+   "b_headline": "Australia’s most memorable red carpet looks of 2026 – in pictures",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "see"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_64876ed2c23a",
+   "b": "s_b80f76399bdb",
+   "a_headline": "Anzac Hill in Alice Springs named best Northern Territory viewpoint in national research",
+   "b_headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_3a9edddb22b6",
+   "b": "s_64876ed2c23a",
+   "a_headline": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
+   "b_headline": "Anzac Hill in Alice Springs named best Northern Territory viewpoint in national research",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1958b2482f8d",
+   "b": "s_ef2aebdfe5eb",
+   "a_headline": "Renegades Chooks hurt Hurricanes in BBL",
+   "b_headline": "Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "hobart"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "hobart"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_9f067a1d943e",
+   "b": "s_adfa018f92f7",
+   "a_headline": "US launches strikes on Cuba days after warship spotted off island",
+   "b_headline": "Putin admits Russian missile crossed into Finland, says it was ‘unintentional’",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "russia"
+   ],
+   "shared_verb": [
+    "was"
+   ],
+   "shared_place": [
+    "russia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6d0d22a4fc96",
+   "b": "s_6fbdd09f40dd",
+   "a_headline": "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
+   "b_headline": "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "sydney"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_454cc1db1779",
+   "b": "s_4bc99ea96687",
+   "a_headline": "Best dog-friendly camping spots and hiking trails within four hours of Sydney",
+   "b_headline": "A Tale of Two Cities review – there are no best of times in this dire Dickens adaptation",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "sydney"
+   ],
+   "shared_verb": [
+    "can"
+   ],
+   "shared_place": [
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_15d3a1fc913b",
+   "b": "s_b80f76399bdb",
+   "a_headline": "WA Mogami shipbuilding project: More uncertainty over plans to construct Japanese warships at Henderson",
+   "b_headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6472329cbc9e",
+   "b": "s_d4886355a105",
+   "a_headline": "Australian opener Travis Head drops a sitter after another long day in the field",
+   "b_headline": "‘Leave early’: Catastrophic fire alert sparks exodus",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_a34dd973d86a",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_406a2a22990d",
+   "b": "s_6a1c173f0f66",
+   "a_headline": "Boxing Day Test: Australia ready to respond to mounting pressure against New Zealand",
+   "b_headline": "Australia urged to demand shaved SCG pitch after MCG spin collapse exposes weakness",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "MCG",
+    "australia"
+   ],
+   "shared_verb": [
+    "test"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1cf148d3b27e",
+   "b": "s_d2ae2c376e09",
+   "a_headline": "NSW Government seizes historic MV Cape Don over catastrophic Sydney Harbour sinking fears",
+   "b_headline": "Economic indicators for 2027 are flashing red",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_8c50919df060",
+   "b": "s_d9b23a0da68d",
+   "a_headline": "Queensland Police slapped with two-person limit in new RAV4 fleet over weight fears",
+   "b_headline": "Full list of Queensland stores shut down in $112m illegal tobacco crackdown revealed",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "queensland"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "queensland"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_f2ec72c348b9",
+   "b": "s_fecf90cdc0ce",
+   "a_headline": "‘Fear and uncertainty’ led nursing student to put baby boy in Sydney wheelie bin",
+   "b_headline": "Supermaxis and veteran crews eye Sydney to Hobart glory",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "sydney"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6a1c173f0f66",
+   "b": "s_b93a2328cc77",
+   "a_headline": "Australia urged to demand shaved SCG pitch after MCG spin collapse exposes weakness",
+   "b_headline": "Josh Kempton: Why overlooking Nathan Lyon again for Boxing Day Test is the right call",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "test"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_b80f76399bdb",
+   "b": "s_f8d8aa0c2a4e",
+   "a_headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "b_headline": "Steve Smith retirement rumour swirls as struggling Aussies fuel ‘end of an era’ claim",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_26be1ffce07f",
+   "b": "s_64876ed2c23a",
+   "a_headline": "Bondi royal commission: WA Jewish leader Steve Lieblich warns threat of mass attack remains in Australia",
+   "b_headline": "Anzac Hill in Alice Springs named best Northern Territory viewpoint in national research",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_7b0686e4ac5c",
+   "b": "s_8a65f780e584",
+   "a_headline": "Labor warns of push by stung China after Pacific security tilt",
+   "b_headline": "Shorter PSL season, family time lured Marsh out of IPL",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_406a2a22990d",
+   "b": "s_5123ab0ddb42",
+   "a_headline": "Boxing Day Test: Australia ready to respond to mounting pressure against New Zealand",
+   "b_headline": "Virgin stuck in the middle as VietJet threatens to make flying cheap",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_b93a2328cc77",
+   "a_headline": "A vast outback oil field promises to ease Australia’s fuel crisis",
+   "b_headline": "Josh Kempton: Why overlooking Nathan Lyon again for Boxing Day Test is the right call",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_234c028e142b",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "Josh Kempton: The trait which made Pat Cummins an all-time Australia great has deserted him",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_864a5e3314ac",
+   "b": "s_d4886355a105",
+   "a_headline": "Woolworths stores across Australia gives away free fruit, vegetables, potatoes and slash meat prices",
+   "b_headline": "‘Leave early’: Catastrophic fire alert sparks exodus",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_51927e1bdec0",
+   "b": "s_a35950c3317a",
+   "a_headline": "From Hollywood actors to alpacas: South Australia’s 30 biggest Instagram stars ranked",
+   "b_headline": "The best Australian sporting moments in 2026 – in pictures",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_3a9edddb22b6",
+   "b": "s_b40d65f9f9e0",
+   "a_headline": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
+   "b_headline": "Brisbane 2032 Olympics a magnet for cyber criminals as small businesses plead for protection",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_05f4c9819910",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "Boland and Carey bring the MCG to its feet",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "MCG",
+    "australia",
+    "new zealand"
+   ],
+   "shared_verb": [
+    "has",
+    "test"
+   ],
+   "shared_place": [
+    "australia",
+    "new zealand"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_43c6ce22c131",
+   "b": "s_75eab96d49cd",
+   "a_headline": "Young gun's brace sparks City past struggling Sydney",
+   "b_headline": "John Farnham dresses as Santa for grandson Jett at Melbourne family Christmas celebration",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "melbourne"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "melbourne"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6a1c173f0f66",
+   "b": "s_d4cb5f404735",
+   "a_headline": "Australia urged to demand shaved SCG pitch after MCG spin collapse exposes weakness",
+   "b_headline": "NZ look to use soaring heat to spark Test success",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "test"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_b78b166ebec1",
+   "b": "s_d6b5fce3dafe",
+   "a_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+   "b_headline": "Up to $88 a swim: Victorian council latest to consider closing or scaling back public pools over cost",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "end"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_0a5aa0f3968b",
+   "b": "s_2357975317a9",
+   "a_headline": "From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil",
+   "b_headline": "Wet and chilly Christmas but spirit of giving strong",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "kept"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6fbdd09f40dd",
+   "b": "s_ab3ef9bcfb81",
+   "a_headline": "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish",
+   "b_headline": "Heavily redacted stadium deal fuels secrecy criticism",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "hobart"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "hobart"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_4d5d5bdb3f4d",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "Jelena Dokic announces engagement to partner Yane Veselinov",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_8fbcbebe0188",
+   "b": "s_e44fd4e4a1b7",
+   "a_headline": "Josh Kempton: The simple reasons why New Zealand’s batsman are currently better than Australia’s",
+   "b_headline": "Think you can outsmart the AFR? Here are our 18 predictions for 2027",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_15d3a1fc913b",
+   "b": "s_b40d65f9f9e0",
+   "a_headline": "WA Mogami shipbuilding project: More uncertainty over plans to construct Japanese warships at Henderson",
+   "b_headline": "Brisbane 2032 Olympics a magnet for cyber criminals as small businesses plead for protection",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_26be1ffce07f",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "Bondi royal commission: WA Jewish leader Steve Lieblich warns threat of mass attack remains in Australia",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_26be1ffce07f",
+   "b": "s_b40d65f9f9e0",
+   "a_headline": "Bondi royal commission: WA Jewish leader Steve Lieblich warns threat of mass attack remains in Australia",
+   "b_headline": "Brisbane 2032 Olympics a magnet for cyber criminals as small businesses plead for protection",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are",
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_2357975317a9",
+   "b": "s_7b0686e4ac5c",
+   "a_headline": "Wet and chilly Christmas but spirit of giving strong",
+   "b_headline": "Labor warns of push by stung China after Pacific security tilt",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1f0d25d7a006",
+   "b": "s_287203a3586c",
+   "a_headline": "Reds break drought with polished win over Mariners",
+   "b_headline": "Grote St closed in Adelaide CBD after person falls from apartment tower",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "adelaide"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "adelaide"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_64876ed2c23a",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "Anzac Hill in Alice Springs named best Northern Territory viewpoint in national research",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_3699eba6bffd",
+   "b": "s_e44fd4e4a1b7",
+   "a_headline": "Part-time spinner exposes Australia weakness before India tour",
+   "b_headline": "Think you can outsmart the AFR? Here are our 18 predictions for 2027",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6423b0503702",
+   "b": "s_6a1c173f0f66",
+   "a_headline": "Australia staring down the barrel of a disastrous summer as New Zealand hold upper hand in Melbourne",
+   "b_headline": "Australia urged to demand shaved SCG pitch after MCG spin collapse exposes weakness",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "test"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_ccb38f007e83",
+   "b": "s_f2bf1aedff01",
+   "a_headline": "Flight-Tracking Data Shows US Military Buildup Ahead of Reported Strikes on Cuba",
+   "b_headline": "Democrats to seek limits on Trump's war powers",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_generic_verb",
+   "shared_entity": [
+    "cuba"
+   ],
+   "shared_verb": [
+    "strikes"
+   ],
+   "shared_place": [
+    "cuba"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_5123ab0ddb42",
+   "b": "s_b93a2328cc77",
+   "a_headline": "Virgin stuck in the middle as VietJet threatens to make flying cheap",
+   "b_headline": "Josh Kempton: Why overlooking Nathan Lyon again for Boxing Day Test is the right call",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_cbdb47ecd637",
+   "b": "s_d9b23a0da68d",
+   "a_headline": "Queensland worker recounts deadly Pakistan mine ambush after Australian veteran killed",
+   "b_headline": "Full list of Queensland stores shut down in $112m illegal tobacco crackdown revealed",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "queensland"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "queensland"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1958b2482f8d",
+   "b": "s_fecf90cdc0ce",
+   "a_headline": "Renegades Chooks hurt Hurricanes in BBL",
+   "b_headline": "Supermaxis and veteran crews eye Sydney to Hobart glory",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "hobart"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "hobart"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1ff5a55c0c10",
+   "b": "s_3a9edddb22b6",
+   "a_headline": "ACCC clears way for Kinetic to acquire family-owned bus company Tassielink",
+   "b_headline": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6274830d357e",
+   "b": "s_6a1c173f0f66",
+   "a_headline": "NZ openers dig in after Cummins heroics with bat",
+   "b_headline": "Australia urged to demand shaved SCG pitch after MCG spin collapse exposes weakness",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "MCG",
+    "australia"
+   ],
+   "shared_verb": [
+    "test"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_af19cd22b3b0",
+   "b": "s_b78b166ebec1",
+   "a_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+   "b_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+   "verdict": "merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "David Jones",
+    "australia"
+   ],
+   "shared_verb": [
+    "closure"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_8fbcbebe0188",
+   "b": "s_d2ae2c376e09",
+   "a_headline": "Josh Kempton: The simple reasons why New Zealand’s batsman are currently better than Australia’s",
+   "b_headline": "Economic indicators for 2027 are flashing red",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_15d3a1fc913b",
+   "b": "s_64876ed2c23a",
+   "a_headline": "WA Mogami shipbuilding project: More uncertainty over plans to construct Japanese warships at Henderson",
+   "b_headline": "Anzac Hill in Alice Springs named best Northern Territory viewpoint in national research",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6fbdd09f40dd",
+   "b": "s_c8e1f2180e88",
+   "a_headline": "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish",
+   "b_headline": "Sneaky Sound System and 30 new food stalls headline Hobart’s Taste of Summer",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "hobart"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "hobart"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_b40d65f9f9e0",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "Brisbane 2032 Olympics a magnet for cyber criminals as small businesses plead for protection",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_302f9cfd600f",
+   "b": "s_6fbdd09f40dd",
+   "a_headline": "Yachts sets sail after weather prompts race re-route",
+   "b_headline": "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish",
+   "verdict": "merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "hobart"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "hobart"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_3a9edddb22b6",
+   "b": "s_b80f76399bdb",
+   "a_headline": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
+   "b_headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_6274830d357e",
+   "b": "s_e44fd4e4a1b7",
+   "a_headline": "NZ openers dig in after Cummins heroics with bat",
+   "b_headline": "Think you can outsmart the AFR? Here are our 18 predictions for 2027",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_7ee4dc9226d9",
+   "b": "s_a2648f0160b5",
+   "a_headline": "When will house prices stop falling in Australia? Your burning property questions, answered",
+   "b_headline": "Bavuma expects 'green mamba' wicket for England Test",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_667f5cb26014",
+   "b": "s_bc85cba83212",
+   "a_headline": "US missiles deficit likely to affect Australia, say experts",
+   "b_headline": "Trump between a rock and a hard place on chip export crackdown",
+   "verdict": "no_merge",
+   "class": "shared_event_verb_different_event",
+   "shared_entity": [
+    "washington"
+   ],
+   "shared_verb": [
+    "could",
+    "warn"
+   ],
+   "shared_place": [
+    "washington"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_06abdd73f551",
+   "b": "s_b80f76399bdb",
+   "a_headline": "Minister accuses Coalition of stoking ‘fear and panic’ over AI-supercharged cyber attacks",
+   "b_headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_d2ae2c376e09",
+   "b": "s_d4cb5f404735",
+   "a_headline": "Economic indicators for 2027 are flashing red",
+   "b_headline": "NZ look to use soaring heat to spark Test success",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "have"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_3d77a74a695f",
+   "b": "s_94b9f1913966",
+   "a_headline": "From sandpapergate to the Sydney Swans saga: 2026 was the year of the sporting scandal | Jonathan Horn",
+   "b_headline": "How this Sydney producer got a rare Alfred Hitchcock green light",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "sydney"
+   ],
+   "shared_verb": [
+    "had"
+   ],
+   "shared_place": [
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_cd043eb9f5a2",
+   "b": "s_d566d63ac878",
+   "a_headline": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
+   "b_headline": "Is Australia sleepwalking into the surveillance age?",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_generic_verb",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "say"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_5123ab0ddb42",
+   "b": "s_af19cd22b3b0",
+   "a_headline": "Virgin stuck in the middle as VietJet threatens to make flying cheap",
+   "b_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1df7d8a0ebd3",
+   "b": "s_1e19dc785122",
+   "a_headline": "Trump Jr says campaigning for the Republican party has become ‘harder’",
+   "b_headline": "Iran to continue nuclear program 'stronger than before'",
+   "verdict": "no_merge",
+   "class": "shared_event_verb_different_event",
+   "shared_entity": [
+    "iran"
+   ],
+   "shared_verb": [
+    "has",
+    "says"
+   ],
+   "shared_place": [
+    "iran"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_8a2522d33846",
+   "b": "s_d82aa386bf65",
+   "a_headline": "Arrest made as man",
+   "b_headline": "City star takes positives from six-week sideline stint",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_generic_verb",
+   "shared_entity": [
+    "melbourne"
+   ],
+   "shared_verb": [
+    "says"
+   ],
+   "shared_place": [
+    "melbourne"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_cbb0d0832f35",
+   "b": "s_f8dbd001b5df",
+   "a_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "b_headline": "Hawks beat 'pathetic' Breakers, sweat on star's injury",
+   "verdict": "no_merge",
+   "class": "shared_event_verb_different_event",
+   "shared_entity": [
+    "new zealand"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "new zealand"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_3699eba6bffd",
+   "a_headline": "A vast outback oil field promises to ease Australia’s fuel crisis",
+   "b_headline": "Part-time spinner exposes Australia weakness before India tour",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_667f5cb26014",
+   "b": "s_a5dabd41045b",
+   "a_headline": "US missiles deficit likely to affect Australia, say experts",
+   "b_headline": "'Bugger': Head's dropped catch looms as key Test moment",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "could"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_6274830d357e",
+   "a_headline": "A vast outback oil field promises to ease Australia’s fuel crisis",
+   "b_headline": "NZ openers dig in after Cummins heroics with bat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_5dc7c676d27b",
+   "b": "s_8e5aba2e57cc",
+   "a_headline": "Stars recruit Finn Allen gets last laugh over Scorchers",
+   "b_headline": "Tasmanian boy battling leukaemia flies home from Melbourne hospital for special Christmas",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "melbourne"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "melbourne"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_9fce2e3392d8",
+   "b": "s_cfbe322ce7ac",
+   "a_headline": "Caribbean countries offer to mediate talks between Cuba and the US",
+   "b_headline": "Democrats, Republicans warn against US attack on Cuba",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "cuba"
+   ],
+   "shared_verb": [
+    "threat"
+   ],
+   "shared_place": [
+    "cuba"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_0696febe0a3c",
+   "b": "s_26be1ffce07f",
+   "a_headline": "Australia quietly hits China with 45pc steel tariff",
+   "b_headline": "Bondi royal commission: WA Jewish leader Steve Lieblich warns threat of mass attack remains in Australia",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "threat"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_234c028e142b",
+   "b": "s_b40d65f9f9e0",
+   "a_headline": "Josh Kempton: The trait which made Pat Cummins an all-time Australia great has deserted him",
+   "b_headline": "Brisbane 2032 Olympics a magnet for cyber criminals as small businesses plead for protection",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_3d77a74a695f",
+   "b": "s_6d0d22a4fc96",
+   "a_headline": "From sandpapergate to the Sydney Swans saga: 2026 was the year of the sporting scandal | Jonathan Horn",
+   "b_headline": "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "sydney"
+   ],
+   "shared_verb": [
+    "was"
+   ],
+   "shared_place": [
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_ef2aebdfe5eb",
+   "b": "s_f6f956b9bb5d",
+   "a_headline": "Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start",
+   "b_headline": "Chaotic conditions level the field for Sydney to Hobart",
+   "verdict": "merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "hobart",
+    "sydney"
+   ],
+   "shared_verb": [
+    "weather"
+   ],
+   "shared_place": [
+    "hobart",
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_7ee4dc9226d9",
+   "b": "s_a309270ec3cc",
+   "a_headline": "When will house prices stop falling in Australia? Your burning property questions, answered",
+   "b_headline": "South Australian restaurants report booking boom and hiring blitz following Michelin Guide launch",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_28e9483dc321",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "Cricket Australia warned to adapt contracts or lose stars to mega franchise deals",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_b40d65f9f9e0",
+   "b": "s_b80f76399bdb",
+   "a_headline": "Brisbane 2032 Olympics a magnet for cyber criminals as small businesses plead for protection",
+   "b_headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_234c028e142b",
+   "b": "s_64876ed2c23a",
+   "a_headline": "Josh Kempton: The trait which made Pat Cummins an all-time Australia great has deserted him",
+   "b_headline": "Anzac Hill in Alice Springs named best Northern Territory viewpoint in national research",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_010196e364cf",
+   "b": "s_c6d042620744",
+   "a_headline": "Hildebrand: Pointless panicking only fuels our fears",
+   "b_headline": "VietJet Australia’s first plane arrives to take on Qantas and Virgin",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "budget"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_057d28da75b5",
+   "b": "s_6fbdd09f40dd",
+   "a_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+   "b_headline": "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish",
+   "verdict": "merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "LOYAL",
+    "Tribeca LOYAL",
+    "Tribeca Loyal",
+    "hobart",
+    "sydney"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "hobart",
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_8a2522d33846",
+   "b": "s_e49371a6c877",
+   "a_headline": "Arrest made as man",
+   "b_headline": "‘Not completely happy’: Cameron Bancroft reacts to Sydney Thunder retiring him out",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_generic_verb",
+   "shared_entity": [
+    "melbourne"
+   ],
+   "shared_verb": [
+    "says"
+   ],
+   "shared_place": [
+    "melbourne"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_b93a2328cc77",
+   "b": "s_e44fd4e4a1b7",
+   "a_headline": "Josh Kempton: Why overlooking Nathan Lyon again for Boxing Day Test is the right call",
+   "b_headline": "Think you can outsmart the AFR? Here are our 18 predictions for 2027",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1ff5a55c0c10",
+   "b": "s_26be1ffce07f",
+   "a_headline": "ACCC clears way for Kinetic to acquire family-owned bus company Tassielink",
+   "b_headline": "Bondi royal commission: WA Jewish leader Steve Lieblich warns threat of mass attack remains in Australia",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_97ef5685748f",
+   "b": "s_d957e738b506",
+   "a_headline": "NZ coalition talks stall over – guess who? Yes, Winston Peters",
+   "b_headline": "NZ coalition talks fail to reach deal before Christmas",
+   "verdict": "merge",
+   "class": "shared_event_verb_different_event",
+   "shared_entity": [
+    "new zealand"
+   ],
+   "shared_verb": [
+    "minister",
+    "will"
+   ],
+   "shared_place": [
+    "new zealand"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1ff5a55c0c10",
+   "b": "s_234c028e142b",
+   "a_headline": "ACCC clears way for Kinetic to acquire family-owned bus company Tassielink",
+   "b_headline": "Josh Kempton: The trait which made Pat Cummins an all-time Australia great has deserted him",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_15d3a1fc913b",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "WA Mogami shipbuilding project: More uncertainty over plans to construct Japanese warships at Henderson",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_406a2a22990d",
+   "a_headline": "A vast outback oil field promises to ease Australia’s fuel crisis",
+   "b_headline": "Boxing Day Test: Australia ready to respond to mounting pressure against New Zealand",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_26be1ffce07f",
+   "b": "s_b80f76399bdb",
+   "a_headline": "Bondi royal commission: WA Jewish leader Steve Lieblich warns threat of mass attack remains in Australia",
+   "b_headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_667f5cb26014",
+   "b": "s_9b9a18ad4655",
+   "a_headline": "US missiles deficit likely to affect Australia, say experts",
+   "b_headline": "Andrew Greene: Mogami murkiness and cuts to exercises are raising questions over Canberra’s strategy",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "could"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1327a100840d",
+   "b": "s_d7af992bca92",
+   "a_headline": "Ministerial approval has Chariot on the path to maiden lithium drilling",
+   "b_headline": "Politics, prayers and pin-ups: a celebration of Nigeria’s vibrant truck art",
+   "verdict": "no_merge",
+   "class": "shared_event_verb_different_event",
+   "shared_entity": [
+    "nigeria"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "nigeria"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_406a2a22990d",
+   "b": "s_b78b166ebec1",
+   "a_headline": "Boxing Day Test: Australia ready to respond to mounting pressure against New Zealand",
+   "b_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "will"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_4c33171dbd79",
+   "b": "s_e44fd4e4a1b7",
+   "a_headline": "CSBP scholarships help volunteer fire brigades protect local communities",
+   "b_headline": "Think you can outsmart the AFR? Here are our 18 predictions for 2027",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "will"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_302f9cfd600f",
+   "b": "s_75eab96d49cd",
+   "a_headline": "Yachts sets sail after weather prompts race re-route",
+   "b_headline": "John Farnham dresses as Santa for grandson Jett at Melbourne family Christmas celebration",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "melbourne"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "melbourne"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_3c1a689ef687",
+   "b": "s_6fbdd09f40dd",
+   "a_headline": "Karl Stefanovic battles severe seasickness aboard Sydney to Hobart yacht",
+   "b_headline": "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish",
+   "verdict": "merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "LOYAL",
+    "Tribeca LOYAL",
+    "Tribeca Loyal",
+    "hobart",
+    "sydney"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "hobart",
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_3a9edddb22b6",
+   "b": "s_cbb0d0832f35",
+   "a_headline": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
+   "b_headline": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "has"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_406a2a22990d",
+   "b": "s_e44fd4e4a1b7",
+   "a_headline": "Boxing Day Test: Australia ready to respond to mounting pressure against New Zealand",
+   "b_headline": "Think you can outsmart the AFR? Here are our 18 predictions for 2027",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are",
+    "will"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_ef2aebdfe5eb",
+   "b": "s_fb51bb7c6fdf",
+   "a_headline": "Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start",
+   "b_headline": "Garbage men brothers sailing for Sydney to Hobart glory",
+   "verdict": "merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "hobart",
+    "sydney"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "hobart",
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_b78b166ebec1",
+   "b": "s_e44fd4e4a1b7",
+   "a_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+   "b_headline": "Think you can outsmart the AFR? Here are our 18 predictions for 2027",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "will"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_43c6ce22c131",
+   "b": "s_6fbdd09f40dd",
+   "a_headline": "Young gun's brace sparks City past struggling Sydney",
+   "b_headline": "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "sydney"
+   ],
+   "shared_verb": [
+    "has",
+    "lead"
+   ],
+   "shared_place": [
+    "sydney"
+   ],
+   "shared_numeral": []
+  },
+  {
+   "a": "s_1f24878010b6",
+   "b": "s_8fbcbebe0188",
+   "a_headline": "A vast outback oil field promises to ease Australia’s fuel crisis",
+   "b_headline": "Josh Kempton: The simple reasons why New Zealand’s batsman are currently better than Australia’s",
+   "verdict": "no_merge",
+   "class": "shared_broad_entity_plus_shared_place",
+   "shared_entity": [
+    "australia"
+   ],
+   "shared_verb": [
+    "are"
+   ],
+   "shared_place": [
+    "australia"
+   ],
+   "shared_numeral": []
+  }
+ ]
+}

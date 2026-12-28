@@ -10577,6 +10577,10 @@ def _round43_chip_role_ok(line: str, proof_key: str, qualifier: str | None = Non
     key_tokens = _round43_tokens(proof_key)
     if not key_tokens:
         return False
+    if element:
+        appositive = re.sub(r",\s*" + re.escape(str(element)) + r"\s*,", " " + str(element) + " ", str(line), flags=re.I)
+        if appositive != line:
+            return _round43_chip_role_ok(appositive, proof_key, qualifier, element)
     qual_tokens = _round43_tokens(qualifier or "")
     segments = _ROUND43_SPLIT_RE.split(_ROUND43_SUBORDINATORS_RE.sub(",", _round39_canon(line)))
     for segment in segments:
@@ -10631,7 +10635,8 @@ def _round43_chip_role_ok(line: str, proof_key: str, qualifier: str | None = Non
                 break
             k -= 1
             steps += 1
-        if prep_found:
+        immediate_role_prefix = start > 0 and bases[start - 1] in _ROUND44_ROLE_PREFIX_WORDS
+        if prep_found and not immediate_role_prefix:
             continue
         # A chip directly modifying a following noun (AFL player, Trump banners)
         # is a noun-phrase modifier, unless the possessive marks the whole NP as
@@ -10647,7 +10652,13 @@ def _round43_chip_role_ok(line: str, proof_key: str, qualifier: str | None = Non
         later = [i for i in verb_indices if i >= end]
         if later:
             prior_verbs = [i for i in verb_indices if i < start]
-            if not prior_verbs or possessive or start <= 2:
+            role_prefix = start > 0 and bases[start - 1] in (
+                _ROUND43_PERSON_TITLES | {"captain", "coach", "president", "prime", "minister",
+                                           "senator", "ceo", "chief", "boss", "spokesman",
+                                           "spokeswoman", "player", "rapper", "artist", "singer",
+                                           "actor", "actress", "director", "author"}
+            )
+            if not prior_verbs or possessive or start <= 2 or role_prefix:
                 return True
         # Object: a finite verb precedes the chip, with no preposition between
         # the verb and the chip (phrasal particles and quantifiers do not count).
@@ -10678,12 +10689,189 @@ def _round43_chip_role_ok(line: str, proof_key: str, qualifier: str | None = Non
     return False
 
 
+# ---- Round 44 repairs to the Round 43 chip gate ----------------------------
+# Grammar comes before the umbrella blocklist; numerals with a unit stand
+# alone; place adjuncts and event names are facts when the line reports the
+# event; the full-name rule applies only to person chips.
+_ROUND44_BARE_SURNAMES = frozenset({
+    "trump", "hazlewood", "biden", "putin", "zelensky", "zelenskyy", "albanese",
+    "cummins", "smith", "fowler", "cleary", "popovic", "muscat", "rashford",
+    "dokic", "davies", "starc", "murphy", "bancroft", "markram", "yung",
+    "modi", "xi", "netanyahu", "khamenei", "macron", "starmer", "carney",
+    "dutton", "chalmers", "marles", "wong", "gallagher", "burke", "butler",
+    "keneally", "minns", "le", "perrottet", "baird", "berejiklian", "andrews",
+})
+_ROUND44_PLACE_SUFFIXES = frozenset({
+    "pier", "beach", "bay", "park", "street", "road", "highway", "river",
+    "lake", "island", "station", "airport", "harbour", "harbor", "port",
+    "bridge", "square", "suburb", "creek", "point", "head", "cape", "coast",
+    "valley", "hill", "hills", "mountain", "mount", "range", "peninsula",
+    "reserve", "gardens", "oval", "stadium", "racecourse", "jetty", "wharf",
+})
+_ROUND44_ROLE_PREFIX_WORDS = _ROUND43_PERSON_TITLES | frozenset({
+    "captain", "coach", "president", "prime", "minister", "senator", "ceo", "chief",
+    "boss", "spokesman", "spokeswoman", "player", "rapper", "artist", "singer",
+    "actor", "actress", "director", "author",
+})
+_ROUND44_EVENT_NOUNS = frozenset({
+    "test", "tests", "cup", "open", "final", "finals", "championship",
+    "championships", "series", "match", "derby", "games", "olympics", "prix",
+    "festival", "awards", "election", "summit", "conference", "tournament",
+    "tour", "grand", "classic", "invitational", "champions", "day",
+})
+_ROUND44_EVENT_LINE_RE = re.compile(
+    r"\b(?:return(?:s|ed)?|play(?:s|ed)?|changes?|confirm(?:s|ed)?|start(?:s|ed)?|"
+    r"begin(?:s|ning)?|began|held|host(?:s|ed)?|wins?|won|lost|defeat(?:s|ed)?|"
+    r"face(?:s|d)?|clash(?:es|ed)?|team|squad|line-?up|made|named|selected|"
+    r"withdrawn|cancel(?:s|led|led)?|postponed|doubt|fitness|set for|ahead of|"
+    r"announce(?:s|d)?|unveil(?:s|ed)?|reveal(?:s|ed)?|release(?:s|d)?|"
+    r"winning|booking|book(?:s|ed)?|qualif(?:y|ies|ied)|seed(?:s|ed)?)\b",
+    re.I,
+)
+_ROUND44_WORK_MARKER_RE = re.compile(
+    r"\b(?:movie|film|trailer|series|album|song|book|novel|show|game|sequel|"
+    r"remake|documentary|episode|season|soundtrack|musical|stage play|biopic)\b",
+    re.I,
+)
+_ROUND44_WORK_ACTION_RE = re.compile(
+    r"\b(?:release(?:d|s)?|trailer|premiere(?:s|d)?|confirm(?:s|ed)?|cast(?:s|ing)?|"
+    r"starring|first look|adaptation|debut(?:s|ed)?|box office|sequel|remake|"
+    r"album|single|tour|filming|shoot(?:s|ing)?)\b",
+    re.I,
+)
+_ROUND44_EVENT_VERB_RE = re.compile(
+    r"\b(?:kill(?:s|ed|ing)?|die[ds]?|dying|dead|struck|strike(?:s)?|hit(?:s|ting)?|"
+    r"crash(?:es|ed)?|fire|shot|shoot(?:s|ing)?|stab(?:s|bed|bing)?|"
+    r"attack(?:s|ed)?|rob(?:s|bed|bery)?|arrest(?:s|ed)?|charg(?:e|es|ed)|"
+    r"warn(?:s|ed)?|flood(?:s|ed)?|storm|cyclone|bushfire|explosion|collapse(?:s|d)?|"
+    r"injured|injury|missing|found|rescued|saved|damaged|destroyed|wrecked)\b",
+    re.I,
+)
+
+
+def _round44_number_unit_ok(element: str) -> bool:
+    text = str(element or "").strip()
+    if not re.search(r"\d", text):
+        return False
+    low = text.lower()
+    if re.search(r"[$\u20ac\u00a3\u00a5]\s*\d", text):
+        return True
+    if re.search(r"\d\s*%", text):
+        return True
+    if re.search(r"\d\s*(?:m|bn|b|k|million|billion|thousand|percent|pct|per cent|kg|km|cm|mm|tonnes?|tons?|litres?|liters?)\b", low):
+        return True
+    return False
+
+
+def _round44_place_like(element: str) -> bool:
+    if _round41_is_place_name(element):
+        return True
+    low = _round39_key(element)
+    toks = re.findall(r"[a-z0-9]+", low)
+    return any(tok in _ROUND44_PLACE_SUFFIXES for tok in toks)
+
+
+def _round44_place_adjunct_ok(element: str, proof_key: str, qualifier: str | None,
+                              support_lines: list[str]) -> bool:
+    if not _round44_place_like(element):
+        return False
+    key_tokens = _round43_tokens(proof_key)
+    if not key_tokens:
+        return False
+    for line in support_lines:
+        if not line or not _ROUND44_EVENT_VERB_RE.search(str(line)):
+            continue
+        bases = [_round43_token_base(t) for t in _round43_tokens(line)]
+        for i in range(0, len(bases) - len(key_tokens) + 1):
+            if bases[i:i + len(key_tokens)] != key_tokens:
+                continue
+            # "at/in/near/off" place adjunct with a reported event in the line.
+            for k in range(max(0, i - 5), i):
+                if bases[k] in {"at", "in", "near", "off"}:
+                    return True
+    return False
+
+
+def _round44_is_event_name(element: str) -> bool:
+    low = _round39_key(element)
+    toks = re.findall(r"[a-z0-9]+", low)
+    if not toks:
+        return False
+    if "boxing day test" in low:
+        return True
+    if any(tok in _ROUND44_EVENT_NOUNS for tok in toks):
+        return True
+    return False
+
+
+def _round44_event_ok(element: str, proof_key: str, support_lines: list[str]) -> bool:
+    if not _round44_is_event_name(element):
+        return False
+    key_tokens = _round43_tokens(proof_key)
+    if not key_tokens:
+        return False
+    for line in support_lines:
+        if not line:
+            continue
+        bases = [_round43_token_base(t) for t in _round43_tokens(line)]
+        present = any(bases[i:i + len(key_tokens)] == key_tokens
+                      for i in range(0, len(bases) - len(key_tokens) + 1))
+        if present and _ROUND44_EVENT_LINE_RE.search(str(line)):
+            return True
+    return False
+
+
+def _round44_is_work_title(element: str, proof_key: str, support_lines: list[str]) -> bool:
+    key_tokens = _round43_tokens(proof_key)
+    if not key_tokens or len(key_tokens) < 2:
+        return False
+    for line in support_lines:
+        if not line:
+            continue
+        if _round39_contains_key(proof_key, line) and _ROUND44_WORK_MARKER_RE.search(str(line)) and _ROUND44_WORK_ACTION_RE.search(str(line)):
+            return True
+    return False
+
+
+def _round44_person_chip_bad(element: str, support_lines: list[str]) -> bool:
+    raw = re.sub(r"\s+", " ", str(element or "")).strip()
+    if not raw or not re.fullmatch(r"[A-Za-z][A-Za-z'\u2019\-]*", raw):
+        return _round43_person_bad(element)
+    low = raw.lower().replace("\u2019", "'")
+    if low in _ROUND44_BARE_SURNAMES:
+        return True
+    if low in _ROUND43_SINGLE_TOKEN_NONPERSON:
+        return False
+    if _round40_common_word(low) or low in _ROUND39_GENERIC_TOKENS or _round41_is_place_name(low):
+        return True
+    # A mononym is a person chip only when no support line uses it as a name.
+    key = _round39_key(element)
+    descriptor_re = re.compile(
+        r"\b(?:artist|rapper|singer|musician|actor|actress|player|coach|captain|"
+        r"director|author|writer|comedian|presenter|dj|band|model|chef|doctor|"
+        r"professor|senator|minister|president|prime minister|ceo|founder|"
+        r"businessman|billionaire|businesswoman|footballer|cricketer|athlete)\b",
+        re.I,
+    )
+    for line in support_lines:
+        if not line or not _round39_contains_key(key, line):
+            continue
+        if descriptor_re.search(str(line)):
+            return False
+        if _round43_chip_role_ok(line, key, None, element):
+            return False
+    return True
+
+
 def _round43_chip_reject_reason(element: str, kind: str, proof_key: str, qualifier: str | None,
                                support_lines: list[str], key: str | None = None) -> str | None:
     key = key or _round39_key(element)
-    if _round43_is_umbrella(element) or _round43_is_umbrella(proof_key):
+    role_ok = any(_round43_chip_role_ok(ln, proof_key, qualifier, element) for ln in support_lines)
+    if (_round43_is_umbrella(element) or _round43_is_umbrella(proof_key)) and not role_ok:
         return "umbrella_topic_chip"
-    if kind == "name" and _round43_person_bad(element):
+    if kind == "name" and _round44_is_work_title(element, proof_key, support_lines):
+        return None
+    if kind == "name" and _round44_person_chip_bad(element, support_lines):
         return "person_not_full_name"
     if kind == "number" and str(key).startswith("age:"):
         return "age_without_person"
@@ -10691,11 +10879,23 @@ def _round43_chip_reject_reason(element: str, kind: str, proof_key: str, qualifi
         return "score_without_teams_or_event"
     if kind == "date":
         return "date_without_event"
+    if kind == "number" and _round44_number_unit_ok(element):
+        return None
+    if kind == "score" and re.search(r"[A-Za-z]", element):
+        return None
+    if role_ok:
+        return None
+    if kind == "name" and len(re.findall(r"[A-Za-z][A-Za-z'\u2019\-]*", str(element or ""))) == 1:
+        low = _round39_key(element)
+        if low not in _ROUND43_SINGLE_TOKEN_NONPERSON and low not in _ROUND44_BARE_SURNAMES and not _round44_person_chip_bad(element, support_lines):
+            return None
     if len(str(element or "").split()) < 2:
         return "chip_under_two_tokens"
-    if not any(_round43_chip_role_ok(ln, proof_key, qualifier, element) for ln in support_lines):
-        return "chip_not_subject_or_object"
-    return None
+    if _round44_place_adjunct_ok(element, proof_key, qualifier, support_lines):
+        return None
+    if _round44_event_ok(element, proof_key, support_lines):
+        return None
+    return "chip_not_subject_or_object"
 
 
 def _round43_line_rank(line: str, proof_key: str, qualifier: str | None) -> tuple:
@@ -11797,6 +11997,15 @@ def _round36_event_merge_key(story: dict) -> tuple:
         return ("south-africa-england-test",)
     if "far north queensland" in head and "cyclone" in head:
         return ("far-north-cyclone",)
+    # Round 44: the same Cuba strike story reached the wire twice. The old
+    # key defaulted to the story id, so the refresh left two cards and lost
+    # the Earlier outlet when the live grouping changed.
+    if "cuba" in head and (
+        "direct threat" in head
+        or "trump confirms us military launched" in head
+        or ("precision strike" in head and "trump" in head)
+    ):
+        return ("cuba-us-strike",)
     return ("id", str(story.get("id") or ""))
 
 def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:

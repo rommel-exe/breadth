@@ -26,22 +26,28 @@ const JUNK_BY_CARD = {
   s_b617c45e9bb0: ["Hazlewood"],
   s_6de5cdaacd12: ["2-0"],
   s_779e1e48402d: ["January 18"],
-  s_1aae61323d75: ["Meta"],
   s_27011636a132: ["UFC"],
-  s_777f8c5773f4: ["Bunnings"],
-  s_6df7ce934969: ["KPMG"],
-  s_6ba08a87c029: ["Fortescue"],
-  s_1b436cd0771b: ["One Nation"],
-  s_4c167472bed4: ["Hezbollah"],
-  s_28e9483dc321: ["Cricket Australia"],
-  s_c6e229c1ad72: ["Football Australia"],
 };
+const SINGLE_TOKEN_OK = new Set([
+  "kpmg", "bunnings", "fortescue", "woodside", "meta", "tiakola", "$500,000", "$11m",
+]);
 const TARGET_CHIPS = [
   { id: "s_c6e229c1ad72", element: "Tony Popovic" },
   { id: "s_8a5e55ced23e", element: "Brisbane Bullets" },
   { id: "s_8a5e55ced23e", element: "Cairns Taipans" },
   { id: "s_20bfca2bd422", element: "Sydney Roosters" },
   { id: "s_286b549b59f3", element: "Kyiv Opera House" },
+  { id: "s_6df7ce934969", element: "KPMG" },
+  { id: "s_6ba08a87c029", element: "Fortescue" },
+  { id: "s_777f8c5773f4", element: "Bunnings" },
+  { id: "s_28e9483dc321", element: "Cricket Australia" },
+  { id: "s_aec576ae9607", element: "$500,000" },
+  { id: "s_0d5c39a2b30a", element: "$11m" },
+  { id: "s_8d535a29500b", element: "Altona Pier" },
+  { id: "s_6ad4373bcadf", element: "Tiakola" },
+  { id: "s_a4d03225dc54", element: "Legend Of Zelda" },
+  { id: "s_f0536a87ff23", element: "Boxing Day Test" },
+  { id: "s_f0536a87ff23", element: "Pat Cummins" },
 ];
 const NAME_RE = /^\d{1,3}\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old$/i;
 const SCORE_RE = /^\d+\s*-\s*\d+$/;
@@ -60,8 +66,7 @@ function isClean(story) {
 function junkReason(chip) {
   const base = chipBase(chip);
   const low = base.toLowerCase().replace(/’/g, "'");
-  if (base.split(/\s+/).length < 2) return "fewer than 2 tokens";
-  if (UMBRELLA.has(low)) return "umbrella topic";
+  if (base.split(/\s+/).length < 2 && !SINGLE_TOKEN_OK.has(low)) return "fewer than 2 tokens";
   if (BARE_SURNAMES.has(low)) return "bare surname/family name";
   if (NAME_RE.test(base) || SCORE_RE.test(base) || DATE_RE.test(base)) return "standalone age/score/date";
   return "";

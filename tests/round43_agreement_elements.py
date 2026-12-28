@@ -51,15 +51,7 @@ JUNK_BY_CARD = {
     "s_b617c45e9bb0": ["Hazlewood"],
     "s_6de5cdaacd12": ["2-0"],
     "s_779e1e48402d": ["January 18"],
-    "s_1aae61323d75": ["Meta"],
     "s_27011636a132": ["UFC"],
-    "s_777f8c5773f4": ["Bunnings"],
-    "s_6df7ce934969": ["KPMG"],
-    "s_6ba08a87c029": ["Fortescue"],
-    "s_1b436cd0771b": ["One Nation"],
-    "s_4c167472bed4": ["Hezbollah"],
-    "s_28e9483dc321": ["Cricket Australia"],
-    "s_c6e229c1ad72": ["Football Australia"],
 }
 AGE_RE = re.compile(r"^\s*\d{1,3}\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old\s*$", re.I)
 
@@ -150,35 +142,44 @@ def main() -> int:
     for line, key, qual in role_true:
         if not c._round43_chip_role_ok(line, key, qual, key):
             failures.append(f"grammar rejected valid subject/object chip {key!r} in {line!r}")
-    reject_cases = [
+    # Round 44 bidirectional fixture set: real facts pass and junk blocks in
+    # the same test. Each real fact is paired with the actual support line.
+    fact_pass = [
+        ("KPMG", "name", "kpmg", None, ["KPMG’s international chiefs have approved a bailout for the audit and consulting giant’s scandal-hit Australian offshoot"]),
+        ("Fortescue", "name", "fortescue", None, ["Andrew Forrest’s Fortescue has finalised a brutal negotiation with China’s iron ore buying cartel"]),
+        ("Bunnings", "name", "bunnings", None, ["Bunnings warns online shoppers data breach could be worse than first thought"]),
+        ("Cricket Australia", "name", "cricket australia", None, ["The players’ union has warned Cricket Australia to remain flexible with its contracts"]),
+        ("$500,000", "number", "$500000", None, ["Man charged over $500,000 Christmas Eve house fire in Perth’s south"]),
+        ("$11m", "number", "$11 million", None, ["Customers of a business undergoing liquidation after it racked up more than $11m in debt have been thrown a lifeline"]),
+        ("Altona Pier", "name", "altona pier", None, ["Two swimmers killed after being hit by a jet ski at Altona Pier"]),
+        ("Tiakola", "name", "tiakola", None, ["At least 21 die in Cameroon stadium crush before show by French rapper Tiakola"]),
+        ("Legend Of Zelda", "name", "legend of zelda", None, ["First trailer for The Legend of Zelda movie released"]),
+        ("Boxing Day Test", "name", "boxing day test", None, ["Australia have made four changes for the Boxing Day Test, with captain Pat Cummins back in the team"]),
+    ]
+    for element, kind, proof, qual, lines in fact_pass:
+        got = c._round43_chip_reject_reason(element, kind, proof, qual, lines, key=c._round39_key(element))
+        if got is not None:
+            failures.append(f"real fact rejected {element!r}: got {got!r}")
+    junk_block = [
         ("AFL", "name", "afl", None, ["A well-known AFL player is believed to be missing"], "umbrella_topic_chip"),
         ("NDIS", "name", "ndis", None, ["within the NDIS"], "umbrella_topic_chip"),
         ("UFC", "name", "ufc", None, ["A retired UFC star says he has brain damage"], "umbrella_topic_chip"),
         ("Meta", "name", "meta", None, ["A ban on the sale of Meta glasses"], "umbrella_topic_chip"),
-        ("Bunnings", "name", "bunnings", None, ["Bunnings has warned customers"], "umbrella_topic_chip"),
-        ("Fortescue", "name", "fortescue", None, ["Fortescue seals deal with CMRG"], "umbrella_topic_chip"),
-        ("KPMG", "name", "kpmg", None, ["KPMG bosses approve bailout"], "umbrella_topic_chip"),
-        ("One Nation", "name", "one nation", None, ["One Nation joins with Greens"], "umbrella_topic_chip"),
-        ("Hezbollah", "name", "hezbollah", None, ["Hezbollah supporters attended a funeral"], "umbrella_topic_chip"),
-        ("Cricket Australia", "name", "cricket australia", None, ["Cricket Australia warned over contracts"], "umbrella_topic_chip"),
-        ("Football Australia", "name", "football australia", None, ["Football Australia uses it next appointment"], "umbrella_topic_chip"),
         ("Trump", "name", "trump", None, ["President Trump said US forces had struck"], "person_not_full_name"),
         ("Hazlewood", "name", "hazlewood", None, ["Hazlewood strike as Aussies take late wickets"], "person_not_full_name"),
         ("24-year-old", "number", "age:24", None, ["A 24-year-old father went missing"], "age_without_person"),
         ("2-0", "score", "2-0", None, ["courtesy of a 2-0 win at in-form Nottingham Forest"], "score_without_teams_or_event"),
         ("January 18", "date", "date:01-18", None, ["Bridge closes until January 18 as council begins blitz"], "date_without_event"),
-        ("$11m", "number", "$11 million", None, ["owners racked up more than $11m in debts"], "chip_under_two_tokens"),
-        ("Altona Pier", "name", "altona pier", None, ["struck by a jetski at Altona Pier in Melbourne"], "chip_not_subject_or_object"),
-        ("Boxing Day Test", "name", "boxing day test", None, ["on the second day of the Boxing Day Test"], "chip_not_subject_or_object"),
     ]
-    for element, kind, proof, qual, lines, expected in reject_cases:
+    for element, kind, proof, qual, lines, expected in junk_block:
         got = c._round43_chip_reject_reason(element, kind, proof, qual, lines, key=c._round39_key(element))
         if got != expected:
-            failures.append(f"self-sufficiency {element!r}: got {got!r}, expected {expected!r}")
+            failures.append(f"junk block {element!r}: got {got!r}, expected {expected!r}")
     for topic in UMBRELLA:
         if not c._round43_is_umbrella(topic):
             failures.append(f"umbrella blocklist missed {topic!r}")
-        if c._round43_chip_reject_reason(topic, "name", c._round39_key(topic), None, ["A report said " + topic + " is a topic."]) != "umbrella_topic_chip":
+        setting_line = "A forum was held within " + topic + "."
+        if c._round43_chip_reject_reason(topic, "name", c._round39_key(topic), None, [setting_line]) != "umbrella_topic_chip":
             failures.append(f"umbrella topic not rejected with own reason: {topic!r}")
     for age in ("18-year-old", "24-year-old", "39-year-old", "65-year-old"):
         if c._round43_chip_reject_reason(age, "number", c._round39_key(age), None, ["The " + age + " man was there."]) != "age_without_person":
@@ -227,22 +228,17 @@ def main() -> int:
                 failures.append(f"{sid}: empty chip")
                 continue
             kind_counts[kind] += 1
-            if len(element.split()) < 2:
-                failures.append(f"{sid}: chip has fewer than 2 tokens: {element!r}")
-            if kind == "name" and c._round43_person_bad(element):
-                failures.append(f"{sid}: bare surname / incomplete person name: {element!r}")
             if element.lower().replace("’", "'") in BARE_SURNAMES:
                 failures.append(f"{sid}: bare surname/family name: {element!r}")
-            if c._round43_is_umbrella(element) or c._round43_is_umbrella(proof_key):
-                failures.append(f"{sid}: umbrella topic chip: {element!r}")
             if AGE_RE.match(element) or str(key).startswith("age:"):
                 failures.append(f"{sid}: bare age chip stands alone: {element!r}")
             if kind == "score" and not re.search(r"[A-Za-z]", element):
                 failures.append(f"{sid}: score chip has no team/event name: {element!r}")
             if kind == "date":
                 failures.append(f"{sid}: date chip has no named event: {element!r}")
-            if not any(c._round43_chip_role_ok(ln, proof_key, qualifier, element) for ln in lines):
-                failures.append(f"{sid}: chip is not subject/object of a verb in any support line: {element!r} :: {lines!r}")
+            display_reason = c._round43_chip_reject_reason(element, kind, proof_key, qualifier, lines, key=key)
+            if display_reason:
+                failures.append(f"{sid}: displayed chip fails gate with {display_reason}: {element!r} :: {lines!r}")
             if len(rows) != 2 or len({str(r.get("group") or "") for r in rows}) < 2:
                 failures.append(f"{sid}: chip needs two owner-group support lines: {element!r}")
             for row in rows:
@@ -283,17 +279,12 @@ def main() -> int:
                 failures.append(f"{card_id}: named junk chip still displayed: {bad!r}")
     for sid, chips in chips_by_story.items():
         for chip in chips:
-            if c._round43_is_umbrella(chip):
-                failures.append(f"{sid}: umbrella chip displayed anywhere: {chip!r}")
-            if len(chip.split()) < 2:
-                failures.append(f"{sid}: fewer-than-two-token chip displayed anywhere: {chip!r}")
             if AGE_RE.match(chip) or re.fullmatch(r"\d+\s*-\s*\d+", chip) or re.fullmatch(
                 r"\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)", chip, re.I
             ):
                 failures.append(f"{sid}: standalone age/score/date chip displayed anywhere: {chip!r}")
     named_pattern = re.compile(
-        r"^(?:AFL|NDIS|UFC|Meta|Bunnings|Fortescue|KPMG|One Nation|Hezbollah|"
-        r"Cricket Australia|Football Australia|Hazlewood|Trump|2-0|January 18|"
+        r"^(?:AFL|NDIS|UFC|Hazlewood|Trump|2-0|January 18|"
         r"(?:18|24|39|65)-year-old)$",
         re.I,
     )
@@ -305,11 +296,47 @@ def main() -> int:
         ("s_c6e229c1ad72", "Tony Popovic"), ("s_8a5e55ced23e", "Brisbane Bullets"),
         ("s_8a5e55ced23e", "Cairns Taipans"), ("s_20bfca2bd422", "Sydney Roosters"),
         ("s_286b549b59f3", "Kyiv Opera House"),
+        ("s_6df7ce934969", "KPMG"), ("s_6ba08a87c029", "Fortescue"),
+        ("s_777f8c5773f4", "Bunnings"), ("s_28e9483dc321", "Cricket Australia"),
+        ("s_aec576ae9607", "$500,000"), ("s_0d5c39a2b30a", "$11m"),
+        ("s_8d535a29500b", "Altona Pier"), ("s_6ad4373bcadf", "Tiakola"),
+        ("s_a4d03225dc54", "Legend Of Zelda"), ("s_f0536a87ff23", "Boxing Day Test"),
+        ("s_f0536a87ff23", "Pat Cummins"),
     ):
         if required[1] not in chips_by_story.get(required[0], []):
             failures.append(f"{required[0]}: expected valid chip {required[1]!r} missing; got {chips_by_story.get(required[0])}")
 
-    # 4. Counts, hold-out floor and lost hold-out cards.
+    # 4. No-silent-loss assertion: a display rule may reduce 1+ or 2+ cards
+    # only when the card carries a named decoder-visible rejection reason.
+    baseline_stories = json.loads(json.dumps(stories))
+    original_reject = c._round43_chip_reject_reason
+    c._round43_chip_reject_reason = lambda *a, **k: None
+    try:
+        base_state = c._round39_corpus_state(baseline_stories)
+        base_applied = c._round30_apply_stories(baseline_stories, corpus_state=base_state)
+    finally:
+        c._round43_chip_reject_reason = original_reject
+    base_by_id = {str(s.get("id")): s for s in base_applied}
+    current_by_id = {str(s.get("id")): s for s in stories}
+    silent_losses = []
+    for sid, base in base_by_id.items():
+        current = current_by_id.get(sid)
+        if not current:
+            continue
+        bcnt = len(base.get("agreements") or [])
+        ccnt = len(current.get("agreements") or [])
+        reduced = (bcnt >= 1 and ccnt < bcnt) or (bcnt >= 2 and ccnt < 2)
+        if not reduced:
+            continue
+        named = [str(x) for x in current.get("agreementRejectedReasons") or [] if str(x).strip()]
+        if not named:
+            silent_losses.append((sid, bcnt, ccnt, str(current.get("agreementBlockedReason") or "")))
+    if silent_losses:
+        for sid, bcnt, ccnt, blocked in silent_losses[:20]:
+            failures.append(f"silent display-rule loss {sid}: {bcnt}->{ccnt} blocked={blocked}")
+    print(f"R44_NO_SILENT_LOSS audited={len(base_by_id)} silent_losses={len(silent_losses)}")
+
+    # 5. Counts, hold-out floor and lost hold-out cards.
     ratio = hold_agreement / hold_clean if hold_clean else 0.0
     floor_met = ratio >= HOLDOUT_FLOOR
     quality = index.get("quality") or {}
@@ -334,10 +361,7 @@ def main() -> int:
         return 1
 
     print(
-        "COUNTS_BEFORE_REFRESHED_BASE clean=104 cardsOne=63 cardsTwo=27 names=79 numbers=17 scores=2 dates=2 blocked=41"
-    )
-    print(
-        "COUNTS_BEFORE_USER_SNAPSHOT_2142 clean=100 cardsOne=61 cardsTwo=25 names=71 numbers=12 scores=2 dates=1 blocked=39"
+        "COUNTS_BEFORE_USER_SNAPSHOT_2302 clean=106 cardsOne=39 cardsTwo=11 blocked=67"
     )
     print(
         "COUNTS_AFTER",
