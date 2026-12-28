@@ -141,7 +141,7 @@ def main() -> int:
         "s_b6faba34045a": 2,
         "s_8d458bae0d8e": 2,
         "s_cf0f1491bc0a": 2,
-        "s_09925a235b60": 4,
+        "s_3ba1bddddeae": 5,
         "s_f0536a87ff23": 3,
     }
     for sid, expected in expected_copy.items():

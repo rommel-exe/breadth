@@ -431,7 +431,7 @@ try {
   await page.waitForTimeout(350);
   const tasText = await page.locator("article.story-card").first().innerText().catch(() => "");
   const tasHeadline = await page.locator("article.story-card").first().locator("h2").first().innerText().catch(() => "");
-  check("Tasmania boat card uses latest stage headline and current facts", /death toll rises to five/i.test(tasHeadline) && /Police recovered two more bodies/i.test(tasText) && !/missing brothers/i.test(tasHeadline), `headline=${tasHeadline.slice(0, 180)}`);
+  check("Tasmania boat card uses latest stage headline and current facts", /death toll rises to five/i.test(tasHeadline) && /bodies of two men and three children/i.test(tasText) && /confirmed death toll to five/i.test(tasText) && !/missing brothers/i.test(tasHeadline), `headline=${tasHeadline.slice(0, 180)}`);
   await page.locator("#search").fill("Young dad dies in kayak tragedy");
   await page.waitForTimeout(350);
   const kayakText = await page.locator("article.story-card").first().innerText().catch(() => "");

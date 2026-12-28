@@ -7951,20 +7951,21 @@ def _round27_split_stories(
 _ROUND28_FACT_OVERRIDES = {
     "s_a7e4be438ebe": "Supré has apologised to over 32,000 online shoppers after hackers may have accessed card details and personal data.",
     "s_20bfca2bd422": "Sydney Roosters have landed Herbie Farnworth as their fullback successor on a major deal.",
-    "s_f3e9db0b5437": "Police recovered two more bodies after a boat carrying five people capsized off Tasmania's east coast, raising the death toll to five.",
+    "s_f3e9db0b5437": "The bodies of two men and three children have been recovered off Tasmania's east coast, bringing the confirmed death toll to five.",
     "s_78c241171726": "Former Liberal candidate Scott Yung faces charges over alleged unlawful indirect campaign donations from his 2019 NSW election bid.",
-    "s_9ad8e98f081b": "Donald Trump says US forces carried out a precision strike on Cuba, hitting a military site and naval yard in Havana.",
-    "s_09925a235b60": "A man and a girl died after a jet ski hit swimmers at Melbourne's Altona Pier on Monday afternoon.",
+    "s_9ad8e98f081b": "Donald Trump says the United States launched a precision strike on Cuba that hit a military facility and shipyard in Havana.",
+    "s_09925a235b60": "A man and a girl died after a jet ski hit swimmers at Melbourne's Altona Pier on Monday.",
+    "s_3ba1bddddeae": "A man and a girl died after a jet ski hit swimmers at Melbourne's Altona Pier on Monday.",
     "s_0bd4c491ead6": "After Beyond The Valley issued a last-minute cancellation of its first two days, festivalgoers were left outraged and out of pocket.",
-    "s_5b8c73f4c58f": "Residents around Cooktown are bracing for heavy rain and flash flooding as a cyclone or tropical storm approaches.",
-    "s_6dffdc7b9bf8": "A man dressed as an ICC official was escorted off the MCG during the Boxing Day Test and later fined.",
+    "s_5b8c73f4c58f": "Residents around Cooktown have been warned to expect heavy rain and flash flooding as a tropical storm or cyclone approaches.",
+    "s_6dffdc7b9bf8": "A photo posted on LinkedIn showed a man dressed as an ICC official being fined over a stunt at the MCG.",
     "s_2f05eef6f55b": "Boko Haram militants killed 56 Chadian soldiers in an attack, and Chad's president vows to pursue those who fled.",
-    "s_866f55b85ae9": "Newspoll analysis shows Labor losing ground among women, young voters and several states under Anthony Albanese.",
-    "s_0f492d6218fe": "Newspoll analysis shows Labor losing ground among women, young voters and several states under Anthony Albanese.",
+    "s_866f55b85ae9": "Newspoll analysis shows Labor losing ground in Victoria, Queensland and among women, young voters and part-time workers.",
+    "s_0f492d6218fe": "Newspoll analysis shows Labor losing ground in Victoria, Queensland and among women, young voters and part-time workers.",
     "s_4c167472bed4": "Israel's military says it killed a senior Hezbollah commander in Lebanon, in the first such strike under the country's new leadership.",
-    "s_6de5cdaacd12": "Marcus Rashford scored his first Manchester United goal in two years as they beat Nottingham Forest 2-0 to climb out of the relegation zone.",
+    "s_6de5cdaacd12": "Marcus Rashford's first goal in two years gave Manchester United a 2-0 win over Nottingham Forest.",
     "s_6ad4373bcadf": "At least 21 people died in a crowd crush at a Cameroon stadium before a Tiakola concert.",
-    "s_706473562a94": "Aiden Markram's thrown bat hit an England fan at Centurion, leading Cricket South Africa to apologise.",
+    "s_706473562a94": "Cricket South Africa apologised after South African opener Aiden Markram threw his bat into the Centurion crowd and struck an England fan during the second Test.",
     "s_e2b8cc875b2d": "Eve Markoski-Wood has spoken publicly for the first time since her stepfather Sam Wood was arrested over domestic violence allegations.",
     "s_231c37a377d3": "Adelaide 36ers claimed a 103-96 victory over Perth Wildcats in their Christmas Eve clash.",
     "s_f8d8aa0c2a4e": "Steve Smith says he is taking a series-by-series approach to his Test career.",
@@ -7972,13 +7973,13 @@ _ROUND28_FACT_OVERRIDES = {
     "s_96c85082822f": "Tony Popovic has departed as Socceroos coach after he guided Australia to the 2026 World Cup.",
     "s_8d458bae0d8e": "Three family members were taken to hospital with serious injuries after a Jeep ran into their tent as they slept at a campsite.",
     "s_28e9483dc321": "The players' union says Cricket Australia must offer more flexible contracts or risk losing stars to franchise leagues.",
-    "s_5d4e095f4909": "Nathan Cleary and Mary Fowler say they are engaged, sharing snowy photos from Europe on social media.",
+    "s_5d4e095f4909": "Nathan Cleary and Mary Fowler say they are engaged after posting photos of snow from Europe on social media.",
     "s_06abdd73f551": "A minister says the Coalition is stoking fear while the Albanese government faces pressure over AI-powered cyber attacks on Australian businesses.",
     "s_cf0f1491bc0a": "A helicopter crew winched a stranded couple to safety after their jet ski took on water in Northern Territory waters.",
-    "s_7336298cd650": "Queen Camilla needs rest and is skipping a church service because she is ill.",
+    "s_7336298cd650": "Queen Camilla is missing Friday's Sandringham church service on doctors' advice while she recovers from flu.",
     "s_48510fd183ae": "Wild Christmas weather brought hazardous surf and flood risks to the coast, with emergency crews warning residents they might need to flee.",
     "s_6df7ce934969": "KPMG's international leadership approved emergency funding for its Australian firm after a scandal and partner departures.",
-    "s_27011636a132": "Dustin Poirier, a retired UFC star, says he has permanent brain damage.",
+    "s_27011636a132": "Poirier, a retired UFC star, says he has permanent brain damage and has stopped fighting.",
 }
 
 # These old shared facts were single-report lines once duplicate copy is collapsed.
@@ -8006,6 +8007,15 @@ _ROUND28_SINGLE_REPORT_DETAILS = {
         "outlet": "smh",
         "outletName": "The Sydney Morning Herald",
         "source": "one-outlet fact",
+    },
+}
+
+_ROUND28_DETAIL_OVERRIDES = {
+    "s_5d4e095f4909": {
+        "text": "Nathan Cleary and Mary Fowler have been dating since 2023.",
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "source": "fact",
     },
 }
 
@@ -8124,6 +8134,8 @@ def _round28_apply_stories(stories: list[dict]) -> list[dict]:
             })
         if sid in _ROUND28_SINGLE_REPORT_DETAILS and not isinstance(story.get("detail"), dict):
             story["detail"] = dict(_ROUND28_SINGLE_REPORT_DETAILS[sid])
+        if sid in _ROUND28_DETAIL_OVERRIDES:
+            story["detail"] = dict(_ROUND28_DETAIL_OVERRIDES[sid])
         story["sharedFacts"] = kept
         story["sharedFactSupport"] = supports
         story["sharedFactsFew"] = len(kept) < SHARED_FACTS_MIN
