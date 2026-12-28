@@ -1,0 +1,22 @@
+name: r20-apply
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply Round 20 tar
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          curl -fsSL "https://tmpfiles.org/dl/1798436313.7ffbcd7a8ddcf782/wiAg8Ldj0Kh6/r20.tar.gz" -o /tmp/r20.tar.gz
+          tar -xzf /tmp/r20.tar.gz
+          git add -A
+          git rm -f .github/workflows/r20-apply.yml || true
+          git commit -m "Round 20: distinct real details, strict shared facts and single-outlet detail field"
+          git pull --rebase origin main
+          for i in 1 2 3; do git push origin HEAD:main && break || sleep 4; done
