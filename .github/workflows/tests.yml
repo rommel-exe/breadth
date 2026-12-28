@@ -91,13 +91,13 @@ jobs:
         run: python tests/round36_verbatim_lines.py
       - name: Round 37 shared lines verbatim in two owner groups
         run: python tests/round37_shared_lines.py
-      - name: Set up Node for Round 41 deployed DOM render check
+      - name: Set up Node for Round 42 deployed DOM render check
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Install Playwright Chromium for Round 41 deployed DOM render check
+      - name: Install Playwright Chromium for Round 42 deployed DOM render check
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
-      - name: Round 41 agreement elements, restored blocklists and deployed DOM render check
-        run: python tests/round41_agreement_elements.py --deployed-url https://rommel-exe.github.io/breadth/
+      - name: Round 42 chip display pass, dedupe, ceiling table and deployed DOM render check
+        run: python tests/round42_agreement_elements.py --deployed-url https://rommel-exe.github.io/breadth/
