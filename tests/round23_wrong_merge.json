@@ -1,0 +1,45 @@
+{
+  "round": 23,
+  "snapshot": "2026-12-28T06:31:55Z",
+  "rule": "Per-outlet subject test: an outlet joins a card only if its own headline or snippet describes the card's core event.",
+  "cases": [
+    {
+      "id": "s_20d3d0079f2f",
+      "kind": "wrong_merge",
+      "verdict": "split",
+      "headline_before": "‘Devastating day’: Celebrated Sydney restaurant forced to cancel bookings",
+      "core_event": "Sydney restaurant cancels bookings after a devastating day",
+      "core_outlets": ["smh.com.au", "theage.com.au"],
+      "outlier_outlets": ["thewest.com.au"],
+      "outlier_headline": "Jetstar flight from Sydney to Seoul forced to turn back shortly after takeoff",
+      "reason": "The West Australian story is a Jetstar flight diversion, not the restaurant story. The old shared fact about the Seoul flight was dropped. SMH and The Age are same-owner copy and stay as the core card; the West Australian is now a separate single-outlet story s_27a5a9cb7571."
+    },
+    {
+      "id": "s_a4dc61fe534a",
+      "kind": "wrong_merge",
+      "verdict": "split",
+      "headline_before": "‘Rusty relic’ avoids worst-case scenario as larger ship scoops it out of harbour",
+      "core_event": "Cape Don ship towed out of harbour without a worst-case scenario",
+      "core_outlets": ["smh.com.au", "theage.com.au"],
+      "outlier_outlets": ["adelaidenow.com.au"],
+      "outlier_headline": "Worst-case scenario for AI reliance in SA schools",
+      "reason": "The Advertiser story is about AI reliance in SA schools, not the Cape Don ship. SMH and The Age are same-owner copy and stay as the core card; the Advertiser is now a separate single-outlet story s_8b2abae1242d."
+    },
+    {
+      "id": "s_974cec562884",
+      "kind": "subject_test_control",
+      "verdict": "keep",
+      "headline": "Iran war exposed US weaknesses an adversary like China could exploit, secret military report finds",
+      "outlets": ["the-australian", "daily-telegraph", "the-west-australian", "courier-mail"],
+      "reason": "All outlets describe the same secret military report on US weaknesses. The subject test keeps the card, and only the missing-full-stop text line was fixed."
+    },
+    {
+      "id": "s_7a8078df5141",
+      "kind": "subject_test_control",
+      "verdict": "keep",
+      "headline": "‘Pure desperation’: Teen cricket phenom’s stunning BBL act",
+      "outlets": ["advertiser", "daily-telegraph", "herald-sun", "the-australian"],
+      "reason": "All outlets describe the same BBL cricket feat by the same player. The subject test keeps the card."
+    }
+  ]
+}

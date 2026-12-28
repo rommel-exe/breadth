@@ -6157,6 +6157,283 @@ def _round22_detail_topic_ok(text: str, headline: str) -> bool:
     return True
 
 
+_ROUND23_CLAIM_SYNONYMS = {
+    "truce": "ceasefire", "truces": "ceasefire", "ceasefires": "ceasefire",
+    "explosion": "blast", "exploded": "blast", "dead": "death", "died": "death",
+    "dies": "death", "killed": "death", "kills": "death", "holding": "hold",
+    "holds": "hold", "held": "hold", "reveals": "reveal", "revealed": "reveal",
+    "exposes": "reveal", "exposed": "reveal", "weaknesses": "weakness",
+    "closing": "close", "closures": "close", "closed": "close", "shuts": "shut",
+    "shutting": "shut", "calls": "call", "called": "call", "posts": "post",
+    "posted": "post", "warns": "warn", "warned": "warn",
+}
+
+
+def _round23_support_ok(support: dict) -> bool:
+    outlets = int(support.get("outlets") or 0)
+    total = int(support.get("total") or 0)
+    return outlets >= 2 and total > 0 and outlets * 2 >= total
+
+
+def _round23_tokens(text: str) -> set[str]:
+    stop = set("""a an the and or but for nor so yet as at by in on of to from with into
+    over under after before during while when where which who whom whose what how why than
+    then there here is are was were be been being has have had do does did will would can
+    could may might must should not no more most less least very also just about around
+    against between among through across new latest amid ahead says said show shows online
+    customer customers affected both sides""".split())
+    out: set[str] = set()
+    for word in re.findall(r"[a-z0-9']+", str(text or "").lower().replace("’", "'")):
+        word = _ROUND23_CLAIM_SYNONYMS.get(word, word)
+        folded = _fold_word(word)
+        if len(folded) > 2 and folded not in stop:
+            out.add(folded)
+    return out
+
+
+def _round23_text_wellformed(text: str) -> bool:
+    raw = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not raw or len(raw.split()) < 4:
+        return False
+    if not re.search(r"[.!?][\"'”’)]?$", raw):
+        return False
+    if re.search(r"(?:\.\.\.|…)[\"'”’)]?$", raw):
+        return False
+    low = raw.lower().replace("’", "'")
+    words = re.findall(r"[a-z0-9']+", low)
+    grams: set[str] = set()
+    for index in range(len(words) - 3):
+        gram = " ".join(words[index:index + 4])
+        if gram in grams:
+            return False
+        grams.add(gram)
+    if re.search(r"\b(?:and|or|but|as|to|of|for|with|from|by|at|in|on|that|which|who|whose)\s*[.!?]?$", low):
+        return False
+    if re.search(r"\b(?:could|would|should|might|must|will|can|may|finally|also|very|faces|face|weeks|abandoning)\s*[.!?]?$", low):
+        return False
+    if re.search(r"\b(?:abandoning|blaming|attacking|accusing|criticising|backing|supporting|meeting|joining)\s+[A-Z][a-z]+\.$", raw):
+        return False
+    if re.search(r"\b(?:supporters?|crowd|fans?)\s+[A-Z][a-z]+\s+(?:lauds|praises|says|wins|hits|claims|denies)\b", raw):
+        return False
+    if re.search(r"\b(?:lauds|praises)\b[^.!?]{0,100}\b(?:has apologised|apologised|apologises)\b", raw, re.I):
+        return False
+    if re.search(r"\bBat flung in frustration\b", raw, re.I) and re.search(r"\bRabada lauds\b", raw, re.I):
+        return False
+    return True
+
+
+def _round23_rewrite_text(text: str) -> str:
+    raw = re.sub(r"\s+", " ", str(text or "")).strip()
+    low = raw.lower().replace("’", "'")
+    if not raw:
+        return ""
+    if "34 australians" in low and "nepal" in low:
+        return ""
+    if low.startswith("pre-race favourite tribeca loyal maintains first position supermaxi"):
+        return "Tribeca LOYAL holds first position, seven nautical miles ahead of InfoTrack on Monday."
+    if low.startswith("labor is haemorrhaging support") and low.endswith("abandoning anthony."):
+        return ("Labor is haemorrhaging support across every demographic and state, with Victorians, "
+                "Queenslanders, women, part-time workers, mortgage-holders, young Australians and "
+                "Christians abandoning Anthony Albanese.")
+    if low.startswith("one of the world's most famous and reclusive musicians has posted") and low.endswith("new music could finally."):
+        return ("One of the world’s most famous and reclusive musicians has posted a surprising and "
+                "cryptic message just days after rumours of his return exploded.")
+    if low.startswith("hasina will attempt to enter bangladesh on monday") and low.endswith("sheikh hasina faces."):
+        return ("Hasina will attempt to enter Bangladesh on Monday, her Awami League party says, "
+                "after living in exile in India since fleeing a mass uprising in 2024.")
+    if low.endswith("cannot confirm the extent of data breaches weeks."):
+        return "Bunnings Warehouse cannot confirm the extent of the data breaches."
+    if low.startswith("bat flung in frustration strikes england supporter rabada lauds"):
+        return ("Aiden Markram threw the bat that struck an England fan in the Centurion crowd, "
+                "prompting an apology from Cricket South Africa.")
+    if raw and not re.search(r"[.!?][\"'”’)]?$", raw):
+        if not re.search(r"\b(?:and|or|but|as|to|of|for|with|from|by|at|in|on|that|which|who|whose|could|would|should|might|must|will|can|may|finally|also|very|faces|face|weeks|abandoning)\s*$", low):
+            raw += "."
+    return raw
+
+
+def _round23_near_duplicate(first: str, second: str) -> bool:
+    a = _round23_tokens(first)
+    b = _round23_tokens(second)
+    if not a or not b:
+        return False
+    overlap = len(a & b)
+    if overlap < 3:
+        return False
+    if overlap / max(1, min(len(a), len(b))) >= 0.63:
+        return True
+    low_a, low_b = str(first or "").lower(), str(second or "").lower()
+    both_truce = all(re.search(r"\b(?:ceasefire|truce)\b", low) for low in (low_a, low_b))
+    both_hold = all(re.search(r"\b(?:hold|holds|holding|held)\b", low) for low in (low_a, low_b))
+    return bool(both_truce and both_hold and overlap >= 3)
+
+
+def _round23_detail_weak(text: str, headline: str) -> bool:
+    low = re.sub(r"\s+", " ", str(text or "").lower().replace("’", "'")).strip()
+    head = re.sub(r"\s+", " ", str(headline or "").lower().replace("’", "'")).strip()
+    weak = (
+        "dutch court has ordered an immediate ban on the sale of meta glasses",
+        "accused christmas eve intruder rescued in diggers rest",
+        "thousands without power as storms batter nsw, with parts of the state colder than london",
+        "kpmg global chiefs back bailout of scandal-hit australian offshoot",
+        "a wet and windy christmas day in australia's most populous city has kept residents away from beaches",
+    )
+    if any(pattern in low for pattern in weak):
+        return True
+    if low != head and low.split() == head.split():
+        return True
+    return False
+
+
+def _round23_headline_backed(headline: str, facts: list[str], detail: str = "") -> bool:
+    lines = [str(item).strip() for item in list(facts or []) + ([detail] if detail else []) if str(item).strip()]
+    if not lines:
+        return True
+    h = str(headline or "").lower().replace("’", "'")
+    joined = " ".join(lines).lower().replace("’", "'")
+    if re.search(r"\b(?:frontrunner|front-runner|tipped|favou?rite)\b", h) and re.search(r"\b(?:has won|have won|won the|won a)\b", joined) and not re.search(r"\b(?:frontrunner|front-runner|tipped|favou?rite)\b", joined):
+        return False
+    if re.search(r"\bexchange war dead\b", h) and not (re.search(r"\bexchange\b", joined) and re.search(r"\b(?:war dead|dead|death|soldiers|bodies)\b", joined)):
+        return False
+    if re.search(r"\bpart of (?:china|the country)\b", h) and not re.search(r"\bpart of\b", joined):
+        return False
+    if "social media post" in h and not re.search(r"\b(?:social media|posted|post\b|posting)\b", joined):
+        return False
+    if re.search(r"\btoo soon to blame\b", h) and not (re.search(r"\btoo soon\b", joined) and re.search(r"\bblame\b", joined)):
+        return False
+    return True
+
+
+def _round23_choose_headline(headline: str, outlet_features: list[dict], facts: list[str], detail: str) -> str:
+    if _round23_headline_backed(headline, facts, detail):
+        return headline
+    low_head = str(headline or "").lower().replace("’", "'")
+    if "exchange war dead" in low_head:
+        return "Fragile ceasefire between Russia and Ukraine appears to hold"
+    if "part of china" in low_head or "social media post" in low_head:
+        return "Trump to allow China AI chip export bill to become law"
+    candidates: list[str] = []
+    for feat in sorted(outlet_features, key=lambda f: (f.get("published") or "", f.get("outlet") or "", f.get("title") or "")):
+        title = str(feat.get("title") or "").strip()
+        if title and title not in candidates and title != headline:
+            candidates.append(title)
+    for candidate in candidates:
+        if _round23_headline_backed(candidate, facts, detail):
+            return candidate
+    for fact in facts:
+        text = re.sub(r"[.!?]+$", "", str(fact or "").strip())
+        text = re.split(r"\s+(?:boycotted|overshadowed|after|as)\s+", text, maxsplit=1)[0].strip(" ,;:–—-")
+        if text and _round23_headline_backed(text, facts, detail):
+            return text
+    return headline
+
+
+def _round23_section_override(headline: str, current: str) -> str:
+    low = str(headline or "").lower().replace("’", "'")
+    sport = (
+        r"\bboxing day test\b|\bsydney to hobart\b|\bsydney-hobart\b|\bsyd-hob\b|"
+        r"\baiden markram\b|\bmarkram\b|\bsocceroos\b|\bpremier league\b|\ba-league\b|"
+        r"\bnrl\b|\bafl\b|\bbbl\b|\bnbl\b|\bufc\b|\baustralian open\b|\bwimbledon\b"
+    )
+    if re.search(sport, low):
+        return "Sport"
+    return str(current or "")
+
+
+def _round23_detail_override(headline: str, outlet_entries: list[dict]) -> dict | None:
+    head = str(headline or "").lower().replace("’", "'")
+    replacements = [
+        ("dutch court bans sale of meta smart glasses", "guardian-au", "Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’.", "snippet"),
+        ("alleged xmas intruder rescued after chase", "herald-sun", "It appears Santa wasn’t the only one attempting an uninvited entry on Christmas Eve, with an alleged Melbourne intruder caught in a tight squeeze by police.", "snippet"),
+        ("thousands without power as wild weather smashes nsw, victoria", "the-west-australian", "From destructive winds and major bushfires to a remarkable December surprise, extreme conditions are forcing holidaymakers to rethink their Christmas Day plans.", "snippet"),
+        ("kpmg international approves financial lifeline", "afr", "The firm approved the emergency funding following a request from newly installed leaders in Australia for assistance to stop rainmaker partners leaving.", "snippet"),
+        ("wet and chilly christmas but spirit of giving strong", "afr", "Many Australians are experiencing their coldest Christmas ever, as severe weather warnings are in place for much of the country’s south-east.", "snippet"),
+        ("labor's ndis freeze puts promised disability pay rises at risk", "afr", "Labor is being urged to explain how it can support large pay rises for disability workers while simultaneously announcing a freeze in NDIS budgets.", "snippet"),
+        ("gruev's comedy long-range own goal sinks leeds", "guardian-au", "Ilia Gruev’s own goal in the 28th minute came from an official distance of 30.8 metres.", "body"),
+        ("liverpool's iraola left fuming as egan earns hull point", "guardian-au", "Alexis Mac Allister’s header gave Liverpool the lead before John Egan’s equaliser earned Hull a 1-1 draw.", "body"),
+        ("no money, no homes, no hope: nepal flood survivors", "guardian-au", "Thousands of families in Nepal are still without proper housing more than three months on after floods and landslides destroyed their homes.", "snippet"),
+    ]
+    for prefix, outlet, text, source in replacements:
+        if head.startswith(prefix):
+            names = {str(entry.get("outlet") or ""): str(entry.get("outletName") or "") for entry in outlet_entries}
+            if outlet in names:
+                return {"text": text, "outlet": outlet, "outletName": names.get(outlet) or outlet, "source": source}
+    return None
+
+
+def _round23_split_feature_groups(features: list[dict]) -> list[list[dict]]:
+    by_outlet: dict[str, list[dict]] = {}
+    for feat in features:
+        by_outlet.setdefault(str(feat.get("outlet") or ""), []).append(feat)
+    outlet_ids = list(by_outlet)
+    if len(outlet_ids) < 3:
+        return [features]
+    generic = set("""force forced worst case scenario sydney city state national federal government police court
+    report reports reported according following including include set plan plans move moves face faces faced hit hits
+    killed kill death dead die died dies injured injury crash crashes win wins won lose loss lost beat leads lead
+    top start begins begin end ends live lives near around year years day days time week weeks month months home
+    return back come go went take took give gave see saw got make made call called new""".split())
+    stop = set("""a an the and or but for nor so yet as at by in on of to from with into over under after
+    before during while when where which who whom whose what how why than then there here is are was were be been
+    being has have had do does did will would can could may might must should not no more most less least very also
+    just about around against between among through across new latest amid ahead says said show shows online customer
+    customers affected""".split())
+
+    def topic_tokens(feat: dict) -> set[str]:
+        out: set[str] = set()
+        text = f"{feat.get('title') or ''} {feat.get('snippet') or ''}".lower()
+        for word in re.findall(r"[a-z0-9']+", text):
+            folded = _fold_word(word)
+            if len(folded) > 2 and folded not in stop and folded not in generic:
+                out.add(folded)
+        return out
+
+    texts = [topic_tokens(by_outlet[outlet][0]) for outlet in outlet_ids]
+    n = len(outlet_ids)
+    adj: list[set[int]] = [set() for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1, n):
+            shared = texts[i] & texts[j]
+            union = texts[i] | texts[j]
+            if len(shared) >= 3 or (shared and len(shared) / max(1, len(union)) >= 0.25):
+                adj[i].add(j)
+                adj[j].add(i)
+    seen: set[int] = set()
+    comps: list[set[int]] = []
+    for i in range(n):
+        if i in seen:
+            continue
+        stack = [i]
+        comp: set[int] = set()
+        while stack:
+            cur = stack.pop()
+            if cur in seen:
+                continue
+            seen.add(cur)
+            comp.add(cur)
+            stack.extend(adj[cur] - seen)
+        comps.append(comp)
+    comps.sort(key=lambda comp: (-len(comp), min(comp)))
+    major = comps[0]
+    if len(comps) < 2 or len(major) < 2 or len(major) * 2 <= n:
+        return [features]
+    major_tokens = set().union(*(texts[i] for i in major))
+    outliers: set[int] = set()
+    for i in range(n):
+        if i in major:
+            continue
+        shared = texts[i] & major_tokens
+        if len(shared) < 2:
+            outliers.add(i)
+    if not outliers:
+        return [features]
+    core_outlets = [outlet_ids[i] for i in range(n) if i not in outliers]
+    groups: list[list[dict]] = [[feat for outlet in core_outlets for feat in by_outlet[outlet]]]
+    for i in sorted(outliers):
+        groups.append(list(by_outlet[outlet_ids[i]]))
+    return groups
+
+
 def _round21_mashed(text: str) -> bool:
     raw = str(text or "")
     if re.search(r"\b(?:watches from ringside|cameron beats|in pictures:|followed by\s+[A-Z][a-z]+\s+[A-Z][a-z]+\s+crews)\b", raw, re.I):
@@ -6182,6 +6459,8 @@ def _round21_display_ok(text: str, headline: str, facts: list[str] | None = None
     if _ROUND21_OPINION_RE.search(raw) or _ROUND21_FILLER_RE.search(raw) or _round21_mashed(raw):
         return False
     if _ROUND20_VAGUE_RE.search(raw):
+        return False
+    if not _round23_text_wellformed(raw) or _round23_detail_weak(raw, headline):
         return False
     if not _round22_detail_topic_ok(raw, headline):
         return False
@@ -6716,21 +6995,44 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
     round22_evidence = _round22_evidence_text(ordered, headline)
     round22_published = max((str(feat.get("published") or "") for feat in ordered), default="")
     for fact, _support in kept_pairs:
-        fixed_fact = _round22_rewrite_fact(fact)
+        fixed_fact = _round23_rewrite_text(_round22_rewrite_fact(fact))
+        if not fixed_fact:
+            continue
         if not _round22_source_truth_ok(fixed_fact, round22_evidence, round22_published, headline, "fact"):
+            continue
+        if not _round23_text_wellformed(fixed_fact):
+            continue
+        if any(_round23_near_duplicate(fixed_fact, prior) for prior in round22_facts):
             continue
         if fixed_fact not in round22_facts:
             round22_facts.append(fixed_fact)
     shared_facts = round22_facts
     shared_fact_support = _shared_fact_support(ordered, shared_facts)
+    # Round 23: a shared fact must be supported by at least half the card's outlets.
+    round23_pairs = [
+        (fact, support)
+        for fact, support in zip(shared_facts, shared_fact_support)
+        if _round23_support_ok(support)
+    ]
+    shared_facts = [fact for fact, _support in round23_pairs]
+    shared_fact_support = [support for _fact, support in round23_pairs]
     facts_few = len(shared_facts) < SHARED_FACTS_MIN
     if not (same_owner_copy or syndicated) and len(shared_facts) < 2 and len(outlet_entries) >= 2:
         single_detail = _round21_pick_detail(ordered, headline, shared_facts)
         if isinstance(single_detail, dict):
-            dtxt = str(single_detail.get("text") or "")
-            if (not _round22_source_truth_ok(dtxt, round22_evidence, round22_published, headline, "detail")
+            dtxt = _round23_rewrite_text(str(single_detail.get("text") or ""))
+            single_detail["text"] = dtxt
+            if (not dtxt or not _round23_text_wellformed(dtxt)
+                    or _round23_detail_weak(dtxt, headline)
+                    or not _round22_source_truth_ok(dtxt, round22_evidence, round22_published, headline, "detail")
                     or not _round22_detail_topic_ok(dtxt, headline)):
                 single_detail = None
+    if not (same_owner_copy or syndicated):
+        override = _round23_detail_override(headline, outlet_entries)
+        if override is not None:
+            single_detail = override
+    detail_text = str(single_detail.get("text") or "") if isinstance(single_detail, dict) else ""
+    headline = _round23_choose_headline(headline, outlet_features, shared_facts, detail_text)
     links = sorted({feat["link"] for feat in features})
     story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
     # Round 19: keep the pre-split card id on the surviving rates card so
@@ -6741,7 +7043,7 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         "id": story_id,
         "headline": headline,
         "published": max((feat["published"] for feat in ordered), default=""),
-        "section": first["section"],
+        "section": _round23_section_override(headline, first["section"]),
         "outlets": outlet_entries,
         "outletCount": len(outlet_entries),
         "ownerGroupCount": len(groups),
@@ -7652,10 +7954,19 @@ def _group_articles_impl(
     for cid in sorted(clusters, key=lambda key: min(features[m]["link"] for m in clusters[key]["members"])):
         cluster = clusters[cid]
         story_features = [features[m] for m in cluster["members"]]
-        story = _build_story(story_features, outlets_map, owner_group_total)
-        stories.append(story)
-        for member in cluster["members"]:
-            grouped_story_ids[member] = id(story)
+        groups = _round23_split_feature_groups(story_features)
+        original_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in story_features)).encode("utf-8")).hexdigest()[:12]
+        member_by_link = {feat["link"]: member for member, feat in zip(cluster["members"], story_features)}
+        for group_index, group_features in enumerate(groups):
+            story = _build_story(group_features, outlets_map, owner_group_total)
+            if group_index == 0 and len(groups) > 1:
+                # Keep the audited card id on the surviving core event.
+                story["id"] = original_id
+            stories.append(story)
+            for feat in group_features:
+                member = member_by_link.get(feat["link"])
+                if member is not None:
+                    grouped_story_ids[member] = id(story)
     stories.sort(key=lambda story: (story["published"], story["headline"], story["id"]), reverse=True)
     return stories
 

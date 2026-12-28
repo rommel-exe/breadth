@@ -397,25 +397,25 @@ try {
   await page.waitForTimeout(200);
   check("no horizontal overflow at desktop width (About)", await scrollWidthOk(page));
 
-  // Round 22 live DOM card samples (searched on the deployed page).
+  // Round 23 live DOM card samples (searched on the deployed page).
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#feed > article.article", { timeout: 60000 });
   const liveSamples = [
-    ["s_a7e4be438ebe", "Card details stolen"],
-    ["s_85c49d0c5536", "Kangaroo Lake"],
-    ["s_765100dc1ab3", "Elderly woman dies"],
-    ["s_286b549b59f3", "theatre was bombed"],
-    ["s_1b436cd0771b", "Victorian Coalition fury"],
-    ["s_ccdcf9524509", "NDIS freeze"],
-    ["s_4d5d5bdb3f4d", "Jelena Dokic announces engagement"],
-    ["s_7336298cd650", "Queen Camilla misses royal family"],
+    ["s_20d3d0079f2f", "Devastating day Celebrated Sydney restaurant"],
+    ["s_003542e5f19c", "Fragile ceasefire between Russia and Ukraine"],
+    ["s_0cb25a4c9064", "Trump to allow China AI chip export bill"],
+    ["s_827d3facdd46", "Serbia's Radomir Saicic has won a presidential race"],
+    ["s_554877344aea", "Sydney to Hobart Yacht Race updates"],
+    ["s_f4e5e7f9180b", "Aiden Markram faces sanction"],
+    ["s_ccdcf9524509", "NDIS freeze puts promised disability pay"],
+    ["s_784d616d4cd2", "Iraola left fuming as Egan earns Hull point"],
   ];
   for (const [sid, query] of liveSamples) {
     await page.locator("#search").fill(query);
     await page.waitForTimeout(350);
     const card = page.locator("article.story-card").first();
     const text = (await card.count()) ? (await card.innerText()).replace(/\s+/g, " ").trim() : "NOT FOUND IN LIVE DOM";
-    console.log(`ROUND22_LIVE_CARD ${sid} :: ${text}`);
+    console.log(`ROUND23_LIVE_CARD ${sid} :: ${text}`);
     await page.locator("#search").fill("");
     await page.waitForTimeout(80);
   }
@@ -423,10 +423,10 @@ try {
     .then(() => page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 }))
     .then(() => page.locator("#dataQuality").innerText())
     .catch(() => "");
-  console.log("ROUND22_ABOUT_SUMMARIES :: " + [await page.locator("#sharedDetailsSummary").textContent().catch(() => ""), await page.locator("#oneSharedDetailSummary").textContent().catch(() => ""), await page.locator("#oneSharedOnlySummary").textContent().catch(() => ""), await page.locator("#noSharedDetailSummary").textContent().catch(() => "")].map((line) => String(line || "").replace(/\s+/g, " ").trim()).join(" | "));
+  console.log("ROUND23_ABOUT_SUMMARIES :: " + [await page.locator("#sharedDetailsSummary").textContent().catch(() => ""), await page.locator("#oneSharedDetailSummary").textContent().catch(() => ""), await page.locator("#oneSharedOnlySummary").textContent().catch(() => ""), await page.locator("#noSharedDetailSummary").textContent().catch(() => "")].map((line) => String(line || "").replace(/\s+/g, " ").trim()).join(" | "));
   for (const sel of ["#sharedDetailsSummary", "#oneSharedDetailSummary", "#oneSharedOnlySummary", "#noSharedDetailSummary"]) {
     const line = await page.locator(sel).textContent().catch(() => "");
-    console.log(`ROUND22_ABOUT_LINE ${sel} :: ${String(line || "").replace(/\s+/g, " ").trim()}`);
+    console.log(`ROUND23_ABOUT_LINE ${sel} :: ${String(line || "").replace(/\s+/g, " ").trim()}`);
   }
 } finally {
   await browser.close();

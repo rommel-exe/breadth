@@ -122,22 +122,22 @@ def main() -> int:
         sid for sid, story in stories.items()
         if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy")
     }
-    check("hand-check covers all 104 raw multi-outlet cards", hand_ids == current_cards and len(hand_ids) == 104, f"hand={len(hand_ids)} current={len(current_cards)}")
-    check("index rawMultiOutletCards is 104", int(quality.get("rawMultiOutletCards") or 0) == 104, str(quality.get("rawMultiOutletCards")))
-    check("index multiOutletCards is clean count 100", int(quality.get("cleanMultiOutletCards") or 0) == 100 and int(quality.get("multiOutletCards") or 0) == 100, f"{quality.get('cleanMultiOutletCards')}/{quality.get('multiOutletCards')}")
+    check("hand-check covers all 102 raw multi-outlet cards", hand_ids == current_cards and len(hand_ids) == 102, f"hand={len(hand_ids)} current={len(current_cards)}")
+    check("index rawMultiOutletCards is 102", int(quality.get("rawMultiOutletCards") or 0) == 102, str(quality.get("rawMultiOutletCards")))
+    check("index multiOutletCards is clean count 98", int(quality.get("cleanMultiOutletCards") or 0) == 98 and int(quality.get("multiOutletCards") or 0) == 98, f"{quality.get('cleanMultiOutletCards')}/{quality.get('multiOutletCards')}")
     check("index storiesWithTwoSharedDetails matches live hand-check for Round 20 strict facts", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for story in stories.values() if int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("nonNews") and len(story.get("sharedFacts") or []) >= 2), str(quality.get("storiesWithTwoSharedDetails")))
-    check("index keeps four separate Round 22 shared-detail numbers that sum to 100",
-          int(quality.get("storiesWithTwoSharedDetails") or 0) == 28
-          and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 18
-          and int(quality.get("storiesWithOneSharedDetailOnly") or 0) == 29
-          and int(quality.get("storiesWithNoSharedDetail") or 0) == 25
-          and sum(int(quality.get(k) or 0) for k in ("storiesWithTwoSharedDetails", "storiesWithOneSharedPlusOutletDetail", "storiesWithOneSharedDetailOnly", "storiesWithNoSharedDetail")) == 100
+    check("index keeps four separate Round 22 shared-detail numbers that sum to 98",
+          int(quality.get("storiesWithTwoSharedDetails") or 0) == 27
+          and int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == 16
+          and int(quality.get("storiesWithOneSharedDetailOnly") or 0) == 28
+          and int(quality.get("storiesWithNoSharedDetail") or 0) == 27
+          and sum(int(quality.get(k) or 0) for k in ("storiesWithTwoSharedDetails", "storiesWithOneSharedPlusOutletDetail", "storiesWithOneSharedDetailOnly", "storiesWithNoSharedDetail")) == 98
           and "storiesWithTwoRealDetails" not in quality,
           f"{quality.get('storiesWithTwoSharedDetails')}/{quality.get('storiesWithOneSharedPlusOutletDetail')}/{quality.get('storiesWithOneSharedDetailOnly')}/{quality.get('storiesWithNoSharedDetail')}")
     check("About row count matches round20 shared-detail hand-check", int(quality.get("storiesWithTwoSharedDetails") or 0) == sum(1 for card in hand.get("cards") or [] if len(card.get("expected_facts") or []) >= 2))
     check("titleDuplicateGroups stays within known snapshot allowance 1", int(quality.get("titleDuplicateGroups") or 0) <= 1)
     check("duplicateLinks is 0", int(quality.get("duplicateLinks") or 0) == 0)
-    check("story count is 1302", int(index.get("storyCount") or 0) == 1302, str(index.get("storyCount")))
+    check("story count is 1304", int(index.get("storyCount") or 0) == 1304, str(index.get("storyCount")))
     for card in hand["cards"]:
         story = stories.get(card["id"])
         check("hand card exists " + card["id"], story is not None)
@@ -238,14 +238,14 @@ def main() -> int:
     app_text = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
     about_text = (ROOT / "docs" / "about.html").read_text(encoding="utf-8")
     check("single-fact UI says One detail in common and renders the fact", "One detail in common" in app_text and "facts.length === 1" in app_text and "facts.map" in app_text)
-    check("About loads cache-busted runs.js round 22", "runs.js?v=round22" in about_text)
+    check("About loads cache-busted runs.js round 23", "runs.js?v=round23" in about_text)
 
     if failures:
         print(f"Round 18 fact quality gate FAILED ({len(failures)} of {checks} checks):")
         for item in failures[:40]:
             print(" -", item)
         return 1
-    print(f"Round 18/19 fact quality gate PASS: {checks} checks; 104 raw hand-checked cards; {hand.get('hand_checked_cards_with_two_or_more_facts')} of 81 clean cards with 2+ clean shared facts; {hand.get('hand_checked_cards_with_any_fact')} with any clean shared fact")
+    print(f"Round 18/19 fact quality gate PASS: {checks} checks; 102 raw hand-checked cards; {hand.get('hand_checked_cards_with_two_or_more_facts')} of 81 clean cards with 2+ clean shared facts; {hand.get('hand_checked_cards_with_any_fact')} with any clean shared fact")
     return 0
 
 

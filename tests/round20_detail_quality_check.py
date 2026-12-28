@@ -53,9 +53,9 @@ def main() -> int:
         and not story.get("nonNews")
     ]
     clean_ids = {str(story.get("id")) for story in clean}
-    check("clean denominator is 100", len(clean) == 100, str(len(clean)))
-    check("raw multi-outlet count is 104", int(quality.get("rawMultiOutletCards") or 0) == 104, str(quality.get("rawMultiOutletCards")))
-    check("clean multi-outlet count is 100", int(quality.get("cleanMultiOutletCards") or 0) == 100, str(quality.get("cleanMultiOutletCards")))
+    check("clean denominator is 98", len(clean) == 98, str(len(clean)))
+    check("raw multi-outlet count is 102", int(quality.get("rawMultiOutletCards") or 0) == 102, str(quality.get("rawMultiOutletCards")))
+    check("clean multi-outlet count is 98", int(quality.get("cleanMultiOutletCards") or 0) == 98, str(quality.get("cleanMultiOutletCards")))
 
     # Distinct real detail count from the live data.
     current: dict[str, list[str]] = {}
@@ -77,16 +77,16 @@ def main() -> int:
             one_count += 1
         elif not audit["shared"]:
             z_count += 1
-    check("shared-two count X equals new snapshot 28", x_count == 28, str(x_count))
+    check("shared-two count X equals new snapshot 27", x_count == 27, str(x_count))
     check("index storiesWithTwoSharedDetails equals counted X", int(quality.get("storiesWithTwoSharedDetails") or 0) == x_count, f"index={quality.get('storiesWithTwoSharedDetails')} counted={x_count}")
     check("index storiesWithOneSharedPlusOutletDetail equals counted Y", int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == y_count, f"index={quality.get('storiesWithOneSharedPlusOutletDetail')} counted={y_count}")
     check("index storiesWithOneSharedDetailOnly equals counted one-only", int(quality.get("storiesWithOneSharedDetailOnly") or 0) == one_count, f"index={quality.get('storiesWithOneSharedDetailOnly')} counted={one_count}")
     check("index storiesWithNoSharedDetail equals counted Z", int(quality.get("storiesWithNoSharedDetail") or 0) == z_count, f"index={quality.get('storiesWithNoSharedDetail')} counted={z_count}")
-    check("four About buckets sum to clean denominator", x_count + y_count + one_count + z_count == 100, f"{x_count}+{y_count}+{one_count}+{z_count}")
-    check("About uses four separate numbers on clean denominator", int(quality.get("cleanMultiOutletCards") or 0) == 100 and "storiesWithTwoRealDetails" not in quality)
+    check("four About buckets sum to clean denominator", x_count + y_count + one_count + z_count == 98, f"{x_count}+{y_count}+{one_count}+{z_count}")
+    check("About uses four separate numbers on clean denominator", int(quality.get("cleanMultiOutletCards") or 0) == 98 and "storiesWithTwoRealDetails" not in quality)
 
     # Verdict file covers all 81 clean cards with matching counts.
-    check("verdict file covers all 100 clean cards", len(verdicts.get("cards") or []) == 100 and {str(card.get("id")) for card in verdicts.get("cards") or []} == clean_ids, f"{len(verdicts.get('cards') or [])}")
+    check("verdict file covers all 98 clean cards", len(verdicts.get("cards") or []) == 98 and {str(card.get("id")) for card in verdicts.get("cards") or []} == clean_ids, f"{len(verdicts.get('cards') or [])}")
     check("verdict file two-plus count equals cards with 2+ real details", int(verdicts.get("cards_with_two_or_more") or 0) == sum(1 for details in current.values() if len(details) >= 2), str(verdicts.get("cards_with_two_or_more")))
     for card in verdicts.get("cards") or []:
         sid = str(card.get("id"))
@@ -156,7 +156,7 @@ def main() -> int:
     check("front page has News as of element", 'id="newsAsOf"' in index_html)
     check("front page renders News as of time", "News as of ${updated}" in app_text)
     check("front page shows stale line over 3 hours", "minutes >= 180" in app_text and "over 3 hours old" in app_text)
-    check("About uses Round 22 cache bust", "runs.js?v=round22" in about_text)
+    check("About uses Round 23 cache bust", "runs.js?v=round23" in about_text)
     check("About renders two shared details row", "Two or more shared details" in runs_text and "storiesWithTwoSharedDetails" in runs_text)
     check("About renders one shared plus one outlet detail row", "One shared detail plus one outlet detail" in runs_text and "storiesWithOneSharedPlusOutletDetail" in runs_text)
     check("About renders one shared detail only row", "One shared detail only" in runs_text and "storiesWithOneSharedDetailOnly" in runs_text)
@@ -174,7 +174,7 @@ def main() -> int:
         for item in failures[:50]:
             print(" -", item)
         return 1
-    print(f"Round 20 detail quality gate PASS: {checks} checks; 104 raw / 100 clean cards; {x_count} of 100 with 2+ distinct real details; verdicts cover 100 cards; {len(fixtures['duplicate_number_fixtures'])} duplicate, {len(fixtures['restatement_fixtures'])} restatement, {len(fixtures['opinion_fixtures'])} opinion, {len(fixtures['two_event_fixtures'])} two-event fixtures")
+    print(f"Round 20 detail quality gate PASS: {checks} checks; 102 raw / 98 clean cards; {x_count} of 98 with 2+ distinct real details; verdicts cover 98 cards; {len(fixtures['duplicate_number_fixtures'])} duplicate, {len(fixtures['restatement_fixtures'])} restatement, {len(fixtures['opinion_fixtures'])} opinion, {len(fixtures['two_event_fixtures'])} two-event fixtures")
     return 0
 
 

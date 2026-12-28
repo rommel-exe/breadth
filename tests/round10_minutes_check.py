@@ -53,9 +53,9 @@ genuine = [
 covered = sum(1 for item in genuine if len(item.get("sharedFacts") or []) >= 2)
 quality = index.get("quality") or {}
 assert covered == int(quality.get("storiesWithTwoSharedDetails") or 0), (covered, quality.get("storiesWithTwoSharedDetails"))
-assert sum(int(quality.get(k) or 0) for k in ("storiesWithTwoSharedDetails", "storiesWithOneSharedPlusOutletDetail", "storiesWithOneSharedDetailOnly", "storiesWithNoSharedDetail")) == 100
+assert sum(int(quality.get(k) or 0) for k in ("storiesWithTwoSharedDetails", "storiesWithOneSharedPlusOutletDetail", "storiesWithOneSharedDetailOnly", "storiesWithNoSharedDetail")) == int(quality.get("cleanMultiOutletCards") or 0)
 for item in genuine:
     for fact in item.get("sharedFacts") or []:
         assert not str(fact).strip().isdigit(), (item["headline"], fact)
         assert not (len(fact.split()) == 1 and fact.lower() == "hobart"), (item["headline"], fact)
-print(f"Round 10/22 minutes/facts check: zero guard OK, {covered}/{len(genuine)} genuine cards have 2+ shared facts; four buckets sum to 100, 0 bare digits, 0 lone Hobart")
+print(f"Round 10/22 minutes/facts check: zero guard OK, {covered}/{len(genuine)} genuine cards have 2+ shared facts; four buckets sum to cleanMultiOutletCards, 0 bare digits, 0 lone Hobart")

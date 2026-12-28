@@ -1,20 +1,19 @@
 {
-  "round": 20,
+  "round": 23,
   "snapshot": "2026-12-28T06:31:55Z",
-  "total_cards": 100,
-  "cards_with_two_or_more": 46,
-  "cards_with_one": 48,
-  "cards_with_zero": 6,
+  "total_cards": 98,
+  "cards_with_two_or_more": 43,
+  "cards_with_one": 47,
+  "cards_with_zero": 8,
   "cards": [
     {
       "id": "s_003542e5f19c",
-      "headline": "Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead",
-      "detail_count": 4,
+      "headline": "Fragile ceasefire between Russia and Ukraine appears to hold",
+      "detail_count": 3,
       "verdict": "two_or_more_real_details",
       "details": [
         "A 48-hour Christmas truce between Ukraine and Russia was largely holding ahead of its expiry on Friday night, though Moscow had not yet responded to calls for an extension.",
         "Russia launched 52 attack drones just before the first of three US-brokered holiday truces took effect in Ukraine.",
-        "A two-day Christmas ceasefire appears to be holding.",
         "Soldiers in Zaporizhzhia region welcome the temporary truce but have doubts it will produce long term benefits."
       ]
     },
@@ -34,7 +33,7 @@
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "Hasina will attempt to enter Bangladesh on Monday, her Awami League party says, after living in exile in India since fleeing mass uprising in 2024 Ousted Bangladesh prime minister Sheikh Hasina faces."
+        "Hasina will attempt to enter Bangladesh on Monday, her Awami League party says, after living in exile in India since fleeing a mass uprising in 2024."
       ]
     },
     {
@@ -49,7 +48,7 @@
     },
     {
       "id": "s_0cb25a4c9064",
-      "headline": "Trump calls Taiwan part of China in social media post",
+      "headline": "Trump to allow China AI chip export bill to become law",
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
@@ -78,11 +77,9 @@
     {
       "id": "s_147cf39941c7",
       "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day."
-      ]
+      "detail_count": 0,
+      "verdict": "zero_real_details",
+      "details": []
     },
     {
       "id": "s_18357bf5ae30",
@@ -110,7 +107,7 @@
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "A Dutch court has ordered an immediate ban on the sale of Meta glasses in the Netherlands, citing privacy concerns."
+        "Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’."
       ]
     },
     {
@@ -141,15 +138,6 @@
       ]
     },
     {
-      "id": "s_20d3d0079f2f",
-      "headline": "‘Devastating day’: Celebrated Sydney restaurant forced to cancel bookings",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "Flight to Seoul forced to dump fuel and return home after wing fault"
-      ]
-    },
-    {
       "id": "s_231c37a377d3",
       "headline": "Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash",
       "detail_count": 1,
@@ -161,11 +149,9 @@
     {
       "id": "s_2357975317a9",
       "headline": "Wet and chilly Christmas but spirit of giving strong",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "A wet and windy Christmas Day in Australia's most populous city has kept residents away from beaches with a warning to stay safe on the roads."
-      ]
+      "detail_count": 0,
+      "verdict": "zero_real_details",
+      "details": []
     },
     {
       "id": "s_25f820090a0a",
@@ -276,7 +262,7 @@
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader",
+        "The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader.",
         "Israel also carried out 21 airstrikes on the Shaara Heights near Nabi Chit, with eight fighter jets taking part in the attacks, two security officials and witnesses told Reuters."
       ]
     },
@@ -343,7 +329,7 @@
       "detail_count": 3,
       "verdict": "two_or_more_real_details",
       "details": [
-        "Pre-race favourite Tribeca LOYAL maintains first position Supermaxi seven nautical miles ahead of InfoTrack on Monday Pre-race favourite Tribeca LOYAL is in the box seat to claim Sydney to Hobart.",
+        "Tribeca LOYAL holds first position, seven nautical miles ahead of InfoTrack on Monday.",
         "Light winds have slowed the race to Hobart, with the line honours winner not expected to reach the finish until late Monday afternoon, as a ‘small crisis’ unfolds aboard InfoTrack.",
         "Two supermaxis are in a battle for line honours in the 81st edition of the Sydney to Hobart yacht race, which has been labelled a tactical affair."
       ]
@@ -355,7 +341,7 @@
       "verdict": "two_or_more_real_details",
       "details": [
         "The retail giant first reported hackers had compromised customer information on its online systems and e-commerce platforms.",
-        "Bunnings Warehouse cannot confirm the extent of data breaches weeks."
+        "Bunnings Warehouse cannot confirm the extent of the data breaches."
       ]
     },
     {
@@ -364,7 +350,7 @@
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "One of the world’s most famous and reclusive musicians has posted a surprising and cryptic message just days after rumours of his return exploded, fuelling speculation that new music could finally.",
+        "One of the world’s most famous and reclusive musicians has posted a surprising and cryptic message just days after rumours of his return exploded.",
         "US rapper Frank Ocean has teased a new song on social media - an as-yet-unnamed track featuring Canadian actor Taylor Russell."
       ]
     },
@@ -446,11 +432,9 @@
     {
       "id": "s_6df7ce934969",
       "headline": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "KPMG global chiefs back bailout of scandal-hit Australian offshoot."
-      ]
+      "detail_count": 0,
+      "verdict": "zero_real_details",
+      "details": []
     },
     {
       "id": "s_7336298cd650",
@@ -477,25 +461,26 @@
       "verdict": "two_or_more_real_details",
       "details": [
         "The Sydney to Hobart has turned into a fast-moving offshore battle, with the front pack breaking clear and the fleet already hit by retirements.",
-        "Tribeca LOYAL is leading the Sydney to Hobart."
+        "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire."
       ]
     },
     {
       "id": "s_779e1e48402d",
       "headline": "Bridge closes until January 18 as council begins 24-hour maintenance blitz",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
       "details": [
-        "An iconic bridge will be closed for essential maintenance in the longest vehicle shutdown in the structure’s history, impacting 100,000 daily motorists.",
-        "Brisbane’s iconic Story Bridge will be closed for three weeks."
+        "An iconic bridge will be closed for essential maintenance in the longest vehicle shutdown in the structure’s history, impacting 100,000 daily motorists."
       ]
     },
     {
       "id": "s_784d616d4cd2",
       "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
-      "detail_count": 0,
-      "verdict": "zero_real_details",
-      "details": []
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "Alexis Mac Allister’s header gave Liverpool the lead before John Egan’s equaliser earned Hull a 1-1 draw."
+      ]
     },
     {
       "id": "s_7868f877844e",
@@ -543,13 +528,15 @@
     {
       "id": "s_801083bad381",
       "headline": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
-      "detail_count": 0,
-      "verdict": "zero_real_details",
-      "details": []
+      "detail_count": 1,
+      "verdict": "one_real_detail",
+      "details": [
+        "Ilia Gruev’s own goal in the 28th minute came from an official distance of 30.8 metres."
+      ]
     },
     {
       "id": "s_827d3facdd46",
-      "headline": "Too soon to blame Russia for blast: Serbia’s presidential frontrunner",
+      "headline": "Serbia's Radomir Saicic has won a presidential race",
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
@@ -571,7 +558,7 @@
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "Labor is haemorrhaging support across every demographic and state, with Victorians, Queenslanders, women, part-time workers, mortgage-holders, young Australians and Christians abandoning Anthony.",
+        "Labor is haemorrhaging support across every demographic and state, with Victorians, Queenslanders, women, part-time workers, mortgage-holders, young Australians and Christians abandoning Anthony Albanese.",
         "Fresh analysis has revealed the extent of Anthony Albanese’s poll pain, setting the Prime Minister up for a tough 2027."
       ]
     },
@@ -592,7 +579,7 @@
       "details": [
         "Popovic took over the top job in September 2024 and guided the team to direct qualification to the 2026 World Cup where they were knocked out by Egypt in the Round of 32.",
         "Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic.",
-        "It is no great surprise that Socceroos coach Tony Popovic has opted to depart the role – he had made his intentions quite clear",
+        "It is no great surprise that Socceroos coach Tony Popovic has opted to depart the role – he had made his intentions quite clear.",
         "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach."
       ]
     },
@@ -611,7 +598,7 @@
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "Water cannon is fired at pro-Netanyahu protesters amid clashes with police",
+        "Water cannon is fired at pro-Netanyahu protesters amid clashes with police.",
         "Thousands of government opponents are demonstrating in Tel Aviv against Israel's new government led by Prime Minister Gadi Eisenkot, clashing with police."
       ]
     },
@@ -639,7 +626,7 @@
       "detail_count": 1,
       "verdict": "one_real_detail",
       "details": [
-        "US ‘unable to meet major combat’: secret report reveals weakness"
+        "US ‘unable to meet major combat’: secret report reveals weakness."
       ]
     },
     {
@@ -657,17 +644,8 @@
       "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
-        "Trailer confirms Sam Neill's posthumous Zelda role",
+        "Trailer confirms Sam Neill's posthumous Zelda role.",
         "Uli Latukefu will play Ganondorf."
-      ]
-    },
-    {
-      "id": "s_a4dc61fe534a",
-      "headline": "‘Rusty relic’ avoids worst-case scenario as larger ship scoops it out of harbour",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "After more than 20 years berthed at Waverton, the severely corroded Cape Don began its final journey to a ship graveyard in Western Australia."
       ]
     },
     {
@@ -720,11 +698,9 @@
     {
       "id": "s_b6faba34045a",
       "headline": "Alleged Xmas intruder rescued after chase",
-      "detail_count": 1,
-      "verdict": "one_real_detail",
-      "details": [
-        "Accused Christmas Eve intruder rescued in Diggers Rest."
-      ]
+      "detail_count": 0,
+      "verdict": "zero_real_details",
+      "details": []
     },
     {
       "id": "s_c0eaee38c9a3",
@@ -775,10 +751,9 @@
     {
       "id": "s_cd043eb9f5a2",
       "headline": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
       "details": [
-        "Tasmanian GPs are warning the public to protect vulnerable residents after Covid cases more than doubled in three weeks.",
         "Rise in Covid-19 notifications in November is likely due to lower population immunity and the new PJ.2.1 variant, authorities say."
       ]
     },
@@ -865,12 +840,11 @@
     {
       "id": "s_f0536a87ff23",
       "headline": "Renshaw to miss Boxing Day Test, replacement locked in",
-      "detail_count": 3,
+      "detail_count": 2,
       "verdict": "two_or_more_real_details",
       "details": [
         "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson.",
-        "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out.",
-        "Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return."
+        "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out."
       ]
     },
     {
@@ -910,17 +884,16 @@
       "verdict": "two_or_more_real_details",
       "details": [
         "South African opener Aiden Markram is likely to come under scrutiny by match officials after throwing his bat and inadvertently endangering a crowd member.",
-        "Bat flung in frustration strikes England supporter Rabada lauds Atkinson after crucial innings Cricket South Africa has apologised to a member of England’s Barmy Army supporters group who was struck."
+        "Aiden Markram threw the bat that struck an England fan in the Centurion crowd, prompting an apology from Cricket South Africa."
       ]
     },
     {
       "id": "s_f521e437bc06",
       "headline": "No money, no homes, no hope: Nepal flood survivors despair at slow progress",
-      "detail_count": 2,
-      "verdict": "two_or_more_real_details",
+      "detail_count": 1,
+      "verdict": "one_real_detail",
       "details": [
-        "More than four months after floods and landslides killed 34 Australians in Nepal, the extraordinary way Aussies have responded has been revealed.",
-        "More than $20m raised by Australians to rebuild Nepal after deadly floods."
+        "Thousands of families in Nepal are still without proper housing more than three months on after floods and landslides destroyed their homes."
       ]
     },
     {
