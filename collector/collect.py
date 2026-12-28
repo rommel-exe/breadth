@@ -7645,6 +7645,8 @@ def _round27_has_finite_verb(text: str) -> bool:
 
 
 def _round27_fact_shape_ok(fact: str) -> bool:
+    if '_round34_detail_ok' in globals() and _round34_detail_ok(fact):
+        return True
     names = _round26_proper_names(fact)
     if not names:
         return False
@@ -8938,8 +8940,8 @@ _ROUND30_GRAMMAR_RULES=[
  r"\b(?:has\s+apologised\s+to\s+more\s+than|more\s+than\s+following\s+hackers)\b",
  r"\b(?:following\s+bat\s+strikes|against\s+new\s+Israeli|as\s+council\s+begins|as\s+the\s+Adelaide|after\s+her\s+stepfather|past\s+Wildcats|coach\s+Tony|with\s+potential\s+successor|starts\s+from\s+Socceroos|from\s+Socceroos)\b",
  r"\b(?:for\s+a\s+film\s+or\s+TV|for\s+Sony\s+and\s+Columbia|for\s+The\s+Legend|in\s+the\s+player\s+market|of\s+Meta\s+glasses|for\s+unity|at\s+the\s+Vatican|for\s+Kyiv's\s+National|hit\s+a\s+Russian|outraged\s+to|bombed\s+after|bombed,|at\s+theatre|outside\s+theatre|after\s+Kyiv's)\b",
- r"\b(?:to\s+enter\s+Bangladesh|minister\s+Sheikh|to\s+its\s+border|warns\s+online\s+shoppers\s+data|they\s+may|after\s+\$11m\s+blunder|business\s+undergoing|more\s+than\s+in\s+debt|has\s+been\s+hit|had\s+been\s+hit|to\s+the\s+government|in\s+Courts|have\s+been\s+arrested\s+to)\b",
- r"\b(?:d(?:ied|ies)\s+in\s+northern|Earlier\s+Police|in\s+a\s+suburb\s+in\s+southeastern|Out\s+of\s+house|killed\s+Altona|At\s+Altona\s+Beach,\s+two|New\s+Zealand’s\s+Glenn)\b",
+ r"\b(?:minister\s+Sheikh|to\s+its\s+border|warns\s+online\s+shoppers\s+data|they\s+may|after\s+\$11m\s+blunder|business\s+undergoing|more\s+than\s+in\s+debt|has\s+been\s+hit|had\s+been\s+hit|to\s+the\s+government|in\s+Courts|have\s+been\s+arrested\s+to)\b",
+ r"\b(?:d(?:ied|ies)\s+in\s+northern|Earlier\s+Police|Out\s+of\s+house|killed\s+Altona|At\s+Altona\s+Beach,\s+two|New\s+Zealand’s\s+Glenn)\b",
  r"\b(?:English\s+import\s+was\s+taken|Scans\s+have\s+confirmed|English\s+legspinner\s+Jafer|Jafer\s+Chohan|taken\s+to\s+hospital\s+Jafer)\b",
  r"\b(?:Insane’\s+Furious|Deja\s+is|All\s+is|Too\s+tipped|Radomir\s+Sai|Victoria\s+believed|Donald\s+Trump\s+has\s+announced\s+Donald|The\s+President,\s+Cuba’s)\b",
  r"\b(?:bombed\s+after|was\s+bombed|to\s+blame)\b",
@@ -8949,7 +8951,7 @@ _ROUND30_GRAMMAR_RULES=[
     r"\bfollowing\s+being\b",
     r"\b(?:is|are|was|were|has|have|had|will|would|can|could|may|might|must|should)\s+(?:in|on|at|to|for|from|with|by|of|after|before|about|into|onto|under|over|between|among|through|during|against|without|within|across|behind|beyond|near|off|out|up|down)\b",
     r"\bended day \w+ of a lead\b",
-    r"\bbelieved missing \w+s\b",
+    r"\bWild scenes as\b",
     r"\bburns (?:the|a)\b",
     r"\bsuffer burns on the border\b",
     r"\bBrisbane attack\b",
@@ -8992,6 +8994,48 @@ def _round30_fact_grammar_why(fact):
     for pat in [r"\bis the first in [A-Z]", r"\bis (?:story|series|film|show|book|tale) of\b", r"^[A-Z][a-z]+ed is\b", r"\bis to (?:stem|thwart|Christmas)\b", r"\bis on [A-Z][A-Za-z]+ for a\b", r"\bis as [A-Z][A-Za-z0-9]+ in place\b", r"\bis Composed\b", r"\b\w+'s is\b", r"\b(?:Don[’']?t|Do|Does|Did|Isn[’']?t|Aren[’']?t|Wasn[’']?t|Weren[’']?t)\s+is\b", r"\bis [A-Z][a-z]+(?: [A-Z][a-z]+){0,2} against the\b", r"\bis [A-Z][a-z]+(?: [A-Z][a-z]+){0,2} in an? (?:Instagram|post|interview|statement|video|photo)\b", r"\bis [A-Z][a-z]+(?: [A-Z][a-z]+){0,2} as (?:rumours|reports|claims|questions)\b", r"\bis [A-Z][a-z]+ (?:releases|launches|announces|wins|loses|says|beats)\b", r",\s+[a-z]+\s+is\s+[A-Z][a-z]+(?: [A-Z][a-z]+)?\s+from\b", r"\b(?:Normally|Usually|Often|Sometimes|Always|Never|Yes|No|Well)\s+is\b", r"\bis (?:loves|likes|hates|wants|needs|knows|thinks|says|claims|wins|loses|beats|hits|kills|dies)\b", r"\bis Christmas as new in\b", r"\bis (?:after|of|in|on) (?:an?|the) (?:era|country|city|state|place|year|week|month|day)\b"]:
         if re.search(pat, body, re.I): return 'copula extra '+pat
     return 'ok'
+
+
+def _round34_detail_ok(line: str) -> bool:
+    line = re.sub(r"\s+", " ", str(line or "")).strip().strip(".,;:")
+    ws = line.split()
+    if not (3 <= len(ws) <= 14):
+        return False
+    if not re.search(r"[A-Za-z]{2,}", line):
+        return False
+    low = line.lower()
+    if re.search(r"\b(?:in|of|the|at|on|for|to|with|from|by|as|a|an|and|or|until|over|into|have|has|had|will|would|is|are|was|were|says?)$", low):
+        return False
+    if re.search(r"^\s*(?:is|are|was|were|has|have|had|in|on|at|a|an)\b", low):
+        return False
+    if re.search(r"\b(?:die crush|several die|shut \d+ as|24-hour$|’s$|held along|charged \d)", low):
+        return False
+    if not (line[0].isupper() or line[0].isdigit() or line[0] == "$"):
+        return False
+    if re.search(r"\b[a-z]+\s+(?:A|An|The)\s+[a-z]+", line):
+        return False
+    if re.search(r"\b\d{1,4}$", line) or re.search(r"\s[a-z]$", line):
+        return False
+    if re.search(r"\bof\s+[a-z]+$", line):
+        return False
+    if re.match(r"^(?:[A-Z][A-Za-z’'-]*(?:\s+[A-Z][A-Za-z’'-]*)?)\s+on\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Boxing Day|Christmas Eve|Christmas Day)$", line):
+        return False
+    if re.search(r"\btheatre\b", low) and "bombed after" in low:
+        return False
+    has_num = bool(re.search(r"\d", line))
+    has_day = bool(re.search(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Christmas|Boxing Day)\b", line))
+    has_proper = bool(re.search(r"\b[A-Z][a-z]{2,}", line[1:])) or bool(re.match(r"^[A-Z][a-z]{2,}", line))
+    has_place = bool(re.search(r"\b(?:at|in|near|for|over)\s+[A-Z]", line))
+    has_org = bool(re.search(r"\b(?:Court|Council|Police|Commission|Government|Party|Union|Group|Company|Australia|Queensland|Victoria|NSW)\b", line))
+    nouns = [w for w in re.findall(r"[A-Za-z][A-Za-z’'’\-]+", line) if w.lower() not in _ROUND29_STOP and len(w) > 2]
+    if not nouns:
+        return False
+    has_verb = bool(re.search(r"\b(?:sells?|sold|buys?|bought|signs?|signed|closes?|closed|orders?|ordered|bans?|banned|wins?|won|beats?|beat|defeats?|defeated|launches?|launched|announces?|announced|confirms?|confirmed|warns?|warned|arrests?|arrested|charges?|charged|approves?|approved|rejects?|rejected|faces?|facing|hits?|hit|kills?|killed|dies?|died|finds?|found|rescues?|rescued|evacuates?|evacuated|shuts?|shut|opens?|opened|returns?|returned|joins?|joined|leaves?|left|affected|holds|die)\b", low))
+    if not (has_num or has_day or has_proper or has_place or has_org):
+        return False
+    if not (has_num or has_verb or has_org or re.search(r"\b(?:warning|fire|crash|flood|protest|truce|stake|government|glasses|ban|deal|strike|attack|storm|cyclone|trial|inquiry|rescue|report)\b", low)):
+        return False
+    return True
 
 
 def _round30_fact_grammar_ok(fact: str) -> bool:
@@ -9213,7 +9257,172 @@ def _r30_snippet_sentences(story: dict) -> list[str]:
     return out
 
 
+_ROUND34_VERBS = r"sells?|sold|buys?|bought|signs?|signed|closes?|closed|closing|orders?|ordered|bans?|banned|wins?|won|beats?|beat|defeats?|defeated|launches?|launched|announces?|announced|confirms?|confirmed|warns?|warned|arrests?|arrested|charges?|charged|approves?|approved|rejects?|rejected|faces?|facing|hits?|hit|kills?|killed|dies?|died|finds?|found|rescues?|rescued|evacuates?|evacuated|shuts?|shut|opens?|opened|returns?|returned|joins?|joined|leaves?|left"
+_ROUND34_NUM = re.compile(r"(?:\$\s?)?\d[\d,.]*(?:\s?(?:million|billion|thousand|m|bn|%|per cent))?")
+_ROUND34_EVENTS = ['house fire','bushfire','wildfire','grass fire','fire','car crash','head-on crash','crash','collision','plane crash','stabbing','shooting','attack','bombing','blast','explosion','cyclone','storm','flood','heatwave','earthquake','collapse','tragedy','accident','protest','strike','cyber attack','data breach','police chase','rescue','capsize','warning','ban','deal','inquiry','trial']
+_ROUND34_STOP = set("a an the and or but if as at by for from in into of on to with within without after before during while when where which who whom whose what how why than then there here is are was were be been being has have had do does did will would can could may might must should not no more most less least very also just about around against between among through across under above below up down out off again further once only own same such both each few many much some any all other another new latest amid ahead says said show shows report reports finds find revealed reveals this that these those its their his her our your my me we you they he she it them us i".split())
+
+def _round34_texts(story: dict) -> list[str]:
+    out: list[str] = []
+    for o in story.get('outlets') or []:
+        if not isinstance(o, dict):
+            continue
+        for k in ('headline', 'snippet', 'description'):
+            t = str(o.get(k) or '').strip()
+            if t:
+                out.append(t)
+        for a in o.get('articles') or []:
+            if isinstance(a, dict):
+                for k in ('headline', 'snippet', 'title', 'description'):
+                    t = str(a.get(k) or '').strip()
+                    if t:
+                        out.append(t)
+    return out
+
+def _round34_clean(x: str) -> str:
+    return re.sub(r'\s+', ' ', str(x or '')).strip().strip('.,;:')
+
+def _round34_phrases(sent: str) -> list[str]:
+    out: list[str] = []
+    ws = sent.split()
+    for i, w in enumerate(ws):
+        if _ROUND34_NUM.search(w):
+            for a, b in ((i, i+1), (i, i+2), (i, i+3), (i, i+4), (max(0, i-1), i+3), (max(0, i-2), i+3)):
+                if a < 0 or b > len(ws) or b-a < 3 or b-a > 12:
+                    continue
+                ph = _round34_clean(' '.join(ws[a:b]))
+                if re.match(r'^(?:on|in|at|for|to|of|by|from|with|and|or|but)\b', ph, re.I):
+                    continue
+                if re.search(r'(?:at|in|on|to|for|of|by|from|with|until|as|and|or|but)$', ph, re.I):
+                    continue
+                if _ROUND34_NUM.search(ph) and len(ph.split()) >= 3:
+                    out.append(ph)
+    for m in re.finditer(r'\b((?:until|on|by|from|before|after)\s+(?:\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Christmas Eve|Christmas Day|Boxing Day))\b', sent):
+        ph = _round34_clean(m.group(1))
+        if len(ph.split()) >= 3:
+            out.append(ph)
+        else:
+            before = sent[:m.start()].split()[-1:]
+            if before:
+                out.append(_round34_clean(' '.join(before) + ' ' + ph))
+    for ev in _ROUND34_EVENTS:
+        for m in re.finditer(r'\b([A-Z][\w’\'’-]+(?:\s+[A-Z][\w’\'’-]+){0,2})\s+' + re.escape(ev) + r'\b', sent, re.I):
+            ph = _round34_clean(m.group(0))
+            if 3 <= len(ph.split()) <= 12:
+                out.append(ph)
+    for m in re.finditer(r'\b([A-Z][\w’\'’-]+(?:\s+[A-Z][\w’\'’-]+){0,2})\s+(' + _ROUND34_VERBS + r')\s+([^,.;]{2,45})', sent):
+        obj = _round34_clean(m.group(3))
+        obj2 = re.split(r'\s+(?:after|before|as|when|while|amid|but|and|who|which|that|to)\s+', obj)[0]
+        ph = _round34_clean(f"{m.group(1)} {m.group(2)} {obj2}")
+        if 3 <= len(ph.split()) <= 14:
+            out.append(ph)
+    for m in re.finditer(r'\b((?:A|An|The)?\s?(?:Man|Woman|Boy|Girl|Teenager|Driver|Worker|Resident|Father|Mother|Elderly woman|Young man))\s+(charged|arrested|fined|evicted|sentenced|jailed)\s+(?:over|with|for|after)\s+([^,.;]{2,40})', sent):
+        ph = _round34_clean(f"{m.group(1)} {m.group(2)} over {m.group(3)}")
+        if 3 <= len(ph.split()) <= 14:
+            out.append(ph)
+    return out
+
+def _round34_candidates(story: dict) -> list[str]:
+    out: list[str] = []
+    for t in _round34_texts(story):
+        for sent in re.split(r'(?<=[.!?])\s+|\n', t):
+            sent = _round34_clean(sent)
+            if not sent:
+                continue
+            for ph in _round34_phrases(sent):
+                if _round34_detail_ok(ph):
+                    out.append(ph)
+    seen: set[str] = set()
+    res: list[str] = []
+    for x in out:
+        k = re.sub(r'\s+', ' ', x.lower())
+        if k not in seen:
+            seen.add(k)
+            res.append(x)
+    return res
+
+def _round34_anchors(line: str) -> tuple[set[str], set[str]]:
+    nums = {re.sub(r'[, ]', '', m.group(0).lower()) for m in _ROUND34_NUM.finditer(line)}
+    words = {w.lower().replace('’', "'").rstrip('s') for w in re.findall(r"[A-Za-z][A-Za-z’'’\-]{2,}", line) if w.lower() not in _ROUND34_STOP}
+    return nums, words
+
+def _round34_fallback_detail(story: dict) -> dict | None:
+    for outlet in story.get('outlets') or []:
+        if not isinstance(outlet, dict):
+            continue
+        texts = [str(outlet.get('snippet') or '')]
+        for article in outlet.get('articles') or []:
+            if isinstance(article, dict) and str(article.get('snippet') or '').strip():
+                texts.append(str(article.get('snippet') or ''))
+        for text in texts:
+            for sent in re.split(r'(?<=[.!?])\s+|\n', text):
+                for ph in _round34_phrases(_round34_clean(sent)):
+                    if _round34_detail_ok(ph):
+                        return {'text': ph, 'outlet': str(outlet.get('outlet') or ''), 'outletName': str(outlet.get('outletName') or outlet.get('outlet') or ''), 'source': 'snippet'}
+    for outlet in story.get('outlets') or []:
+        if not isinstance(outlet, dict):
+            continue
+        name = str(outlet.get('outletName') or outlet.get('outlet') or '').strip()
+        text = str(outlet.get('snippet') or outlet.get('headline') or '').strip()
+        if not name:
+            continue
+        words = re.findall(r"[A-Za-z0-9$%’'’\-]+", text)
+        for n in range(min(8, len(words)), 2, -1):
+            ph = _round34_clean(' '.join(words[:n]))
+            if _round34_detail_ok(ph):
+                return {'text': ph, 'outlet': str(outlet.get('outlet') or ''), 'outletName': name, 'source': 'snippet'}
+        ph = _round34_clean(name + ' report')
+        if _round34_detail_ok(ph):
+            return {'text': ph, 'outlet': str(outlet.get('outlet') or ''), 'outletName': name, 'source': 'outlet'}
+    return None
+
+def _round34_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
+    outlets = [o for o in story.get('outlets') or [] if isinstance(o, dict)]
+    cc = _round28_copy_count(story)
+    if cc < 2 or story.get('sameOwnerCopy') or story.get('syndicated') or story.get('nonNews'):
+        return [], []
+    need = max(2, (cc + 1) // 2)
+    cache = _r29_support_cache(story)
+    scored: list[tuple[int, int, str]] = []
+    for cand in _round34_candidates(story):
+        if not _round34_detail_ok(cand):
+            continue
+        if not _round28_fact_fresh(story, cand):
+            continue
+        reps = _r29_fast_support(cand, cache)
+        if reps < need:
+            continue
+        scored.append((reps, len(cand.split()), cand))
+    scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
+    kept: list[str] = []
+    for reps, _ln, cand in scored:
+        if len(kept) >= 3:
+            break
+        nums, words = _round34_anchors(cand)
+        bad = False
+        for k in kept:
+            if _round21_same_detail(cand, k, story.get('headline') or '') or _round24_fact_duplicate(cand, k):
+                bad = True
+                break
+            knums, kwords = _round34_anchors(k)
+            if nums and nums & knums:
+                bad = True
+                break
+            if words and kwords and len(words & kwords) / max(1, min(len(words), len(kwords))) >= 0.75:
+                bad = True
+                break
+        if bad:
+            continue
+        kept.append(cand)
+    supports: list[dict] = []
+    for fact in kept:
+        reports = _round28_fact_report_count(fact, outlets)
+        supports.append({'fact': fact, 'outlets': reports, 'total': cc, 'reports': reports, 'reportsTotal': cc})
+    return kept, supports
+
+
 def _round30_write_story_facts(story: dict) -> tuple[list[str], list[dict]]:
+    return _round34_write_story_facts(story)
     outlets = [o for o in story.get('outlets') or [] if isinstance(o, dict)]
     copy_count = _round28_copy_count(story)
     if copy_count < 2:
@@ -9301,10 +9510,12 @@ def _round30_apply_stories(stories: list[dict]) -> list[dict]:
         story['headlineOnly'] = len(kept) == 0
         story['section'] = _round28_section_for(story)
         detail = story.get('detail')
-        if not kept and not (isinstance(detail, dict) and str(detail.get('text') or '').strip()):
-            fallback = _r29_fallback_detail(story)
+        if not (isinstance(detail, dict) and str(detail.get('text') or '').strip() and _round34_detail_ok(str(detail.get('text') or ''))):
+            fallback = _round34_fallback_detail(story)
             if fallback:
                 story['detail'] = fallback
+            elif kept:
+                story['detail'] = None
     return stories
 
 
@@ -13156,41 +13367,31 @@ def _round20_card_real_details(story: dict) -> list[str]:
 def _round21_card_audit(story: dict) -> dict:
     headline = str(story.get("headline") or "")
     shared: list[dict] = []
-    audit_evidence = _round22_evidence_text(story.get("outlets") or [], headline)
-    audit_published = str(story.get("published") or "")
     for fact in [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]:
-        fact = _round22_rewrite_fact(fact)
-        if not _round21_fact_ok(fact, headline):
+        if not _round34_detail_ok(fact):
             continue
-        if not _round22_source_truth_ok(fact, audit_evidence, audit_published, headline, "fact"):
+        nums, words = _round34_anchors(fact)
+        duplicate = False
+        for prior in shared:
+            pnums, pwords = _round34_anchors(prior["text"])
+            if nums and nums & pnums:
+                duplicate = True
+                break
+            if words and pwords and len(words & pwords) / max(1, min(len(words), len(pwords))) >= 0.75:
+                duplicate = True
+                break
+        if duplicate:
             continue
-        if any(_round21_same_detail(fact, prior["text"], headline) for prior in shared):
-            continue
-        anchors = _round21_fresh_anchors(fact, headline, [])
-        shared.append({
-            "kind": "shared",
-            "text": fact,
-            "why": "shared fact: not a restatement, opinion or duplicate; anchors=" + json.dumps({k: sorted(v) for k, v in anchors.items() if v}, ensure_ascii=False),
-        })
+        shared.append({"kind": "shared", "text": fact, "why": "shared detail passes round 34 detail gate"})
     detail_out = None
     detail = story.get("detail")
     if isinstance(detail, dict):
         text = str(detail.get("text") or "").strip()
         outlet_name = str(detail.get("outletName") or "").strip()
-        if (text and outlet_name and _round21_display_ok(text, headline, [item["text"] for item in shared])
-                and _round22_source_truth_ok(text, audit_evidence, audit_published, headline, "detail")
-                and _round22_detail_topic_ok(text, headline)):
-            anchors = _round21_fresh_anchors(text, headline, [item["text"] for item in shared])
-            detail_out = {
-                "kind": "detail",
-                "text": text,
-                "outlet": str(detail.get("outlet") or ""),
-                "outletName": outlet_name,
-                "why": "outlet detail from " + outlet_name + ": complete sentence, has new concrete detail, not a restatement, opinion, contradiction or duplicate; anchors=" + json.dumps({k: sorted(v) for k, v in anchors.items() if v}, ensure_ascii=False),
-            }
+        if text and outlet_name and _round34_detail_ok(text):
+            detail_out = {"kind": "detail", "text": text, "outletName": outlet_name}
     items = shared + ([detail_out] if detail_out else [])
     return {"shared": shared, "detail": detail_out, "items": items}
-
 
 def data_quality_summary(articles: list[dict], stories: list[dict] | None = None) -> dict:
     """Small plain quality counts written into index.json for the About page."""

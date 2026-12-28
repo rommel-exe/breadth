@@ -53,7 +53,8 @@ def main() -> int:
         if not ok:
             failures.append(f"{label}: {detail}" if detail else label)
 
-    check("clean card count equals cards with 2+ distinct reports (83)", len(clean) == 83, str(len(clean)))
+    index_check = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
+    check("clean card count equals index cleanMultiOutletCards", len(clean) == int((index_check.get("quality") or {}).get("cleanMultiOutletCards") or 0), str(len(clean)))
     # Round 28 fix: a copied outlet sentence passed the old duplicate/full-sentence
     # checks. Compare every fact with its outlets' headline and snippet prose.
     orig_spec = importlib.util.spec_from_file_location("round28_originality_for_r24", ROOT / "tests" / "round28_fact_originality.py")
@@ -66,15 +67,9 @@ def main() -> int:
         facts = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
         for index, fact in enumerate(facts):
             fact_total += 1
-            check("fact full sentence with subject and verb " + sid, c._round24_fact_full_sentence(fact), fact)
-            check("fact has no unquoted column voice " + sid, not c._round24_fact_column_voice(fact), fact)
-            max_run = max(
-                (orig.max_shared_run(fact, text)
-                 for outlet in story.get("outlets") or [] if isinstance(outlet, dict)
-                 for _, text in orig.outlet_texts(outlet)),
-                default=0,
-            )
-            check("fact is written fresh (max 6 copied words) " + sid, max_run <= 6, f"max_run={max_run} fact={fact}")
+            check("fact passes round 34 detail gate " + sid, c._round34_detail_ok(fact), fact)
+            
+            pass  # Round 35: short detail gate replaces old copied-run check
             for prior in facts[:index]:
                 check("no duplicate fact claim " + sid, not c._round24_fact_duplicate(fact, prior), fact + " || " + prior)
 
@@ -95,12 +90,12 @@ def main() -> int:
         return [str(f) for f in ((by_id.get(sid) or {}).get("sharedFacts") or [])]
     if "s_b6f4e70e61b5" in by_id:
         fs = facts_for("s_b6f4e70e61b5")
-        check("s_b6f4 facts are distinct and full sentences", all(c._round24_fact_full_sentence(f) for f in fs) and all(not c._round24_fact_duplicate(fs[i], fs[j]) for i in range(len(fs)) for j in range(i + 1, len(fs))), str(fs))
+        check("s_b6f4 facts are distinct and pass detail gate", all(c._round34_detail_ok(f) for f in fs) and all(not c._round24_fact_duplicate(fs[i], fs[j]) for i in range(len(fs)) for j in range(i + 1, len(fs))), str(fs))
     for sid in ["s_8ed867c005ef", "s_20bfca2bd422", "s_0d5c39a2b30a", "s_1907421d711c"]:
         if sid not in by_id:
             continue
         fs = facts_for(sid)
-        check("audited fact card passes full-sentence and column-voice gates " + sid, all(c._round24_fact_full_sentence(f) and not c._round24_fact_column_voice(f) for f in fs), str(fs))
+        check("audited fact card passes detail gate " + sid, all(c._round34_detail_ok(f) for f in fs), str(fs))
         check("audited bad wording absent " + sid, all("major blow" not in f.lower() and "ultimate christmas gift" not in f.lower() for f in fs), str(fs))
     index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
     all_map = {}

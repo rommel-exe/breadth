@@ -56,12 +56,12 @@ def main() -> int:
     for story in clean:
         sid = str(story["id"])
         for fact in story.get("sharedFacts") or []:
-            check("fact lint " + sid, c._round25_lint_ok(str(fact), []), str(fact))
+            check("fact detail gate " + sid, c._round34_detail_ok(str(fact)), str(fact))
             max_run = max((orig.max_shared_run(str(fact), text) for o in story.get("outlets") or [] if isinstance(o, dict) for _, text in orig.outlet_texts(o)), default=0)
             check("fact not copied from outlet prose " + sid, max_run <= 6, f"max_run={max_run} {fact}")
         d = story.get("detail")
         if isinstance(d, dict) and str(d.get("text") or "").strip():
-            check("detail lint " + sid, c._round25_lint_ok(str(d["text"]), [str(d.get("outletName") or ""), str(d.get("outlet") or "")]), str(d["text"]))
+            check("detail gate " + sid, c._round34_detail_ok(str(d["text"])), str(d["text"]))
     cf = " ".join(by.get("s_cf0f1491bc0a", {}).get("sharedFacts") or [])
     check("jet ski lede fact removed", "Sunday jet ski trip" not in cf, cf)
     for sid in ("s_7a8078df5141", "s_b6e6412fbc57"):

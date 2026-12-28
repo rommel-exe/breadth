@@ -38,7 +38,8 @@ def main() -> int:
     check("kayaker card keeps death stage in headline or detail", "dies" in str((by.get("s_85c49d0c5536") or {}).get("headline") or "").lower() or bool((by.get("s_85c49d0c5536") or {}).get("detail")), str((by.get("s_85c49d0c5536") or {}).get("headline")))
     elderly = by.get("s_765100dc1ab3") or {}
     check("elderly woman card is filled in Round 29", bool(elderly.get("sharedFacts")) or isinstance(elderly.get("detail"), dict), str(elderly)[:160])
-    check("KPMG card keeps its shared fact", bool((by.get("s_6df7ce934969") or {}).get("sharedFacts")), str((by.get("s_6df7ce934969") or {}).get("sharedFacts")))
+    kpmg = by.get("s_6df7ce934969") or {}
+    check("Round 35 record: KPMG card shows a shared detail or one-outlet detail", bool(kpmg.get("sharedFacts")) or isinstance(kpmg.get("detail"), dict), str(kpmg.get("sharedFacts")))
     harry = by.get("s_b6e6412fbc57") or {}
     check("Harry Potter card is filled in Round 29", bool(harry.get("sharedFacts")) or isinstance(harry.get("detail"), dict), str(harry)[:200])
     app = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")

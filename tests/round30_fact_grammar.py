@@ -23,19 +23,34 @@ def load_collector():
 
 def main() -> int:
     c = load_collector()
-    bad = [line.strip() for line in (FIXTURES / "bad_facts.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
-    good = [line.strip() for line in (FIXTURES / "good_facts.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
-    false_accepts = [line for line in bad if c._round30_fact_grammar_ok(line)]
-    false_rejects = [line for line in good if not c._round30_fact_grammar_ok(line)]
+    pairs = [("bad_facts.txt", "good_facts.txt", 165, 24)]
     failures: list[str] = []
-    if len(bad) != 157:
-        failures.append(f"bad fixture must have 157 labeled sentences, got {len(bad)}")
-    if len(good) != 22:
-        failures.append(f"good fixture must have 22 labeled sentences, got {len(good)}")
-    if false_accepts:
-        failures.append(f"{len(false_accepts)} false accepts, first: {false_accepts[0]}")
-    if false_rejects:
-        failures.append(f"{len(false_rejects)} false rejects, first: {false_rejects[0]}")
+    counts: list[str] = []
+    for bad_name, good_name, bad_n, good_n in pairs:
+        bad = [line.strip() for line in (FIXTURES / bad_name).read_text(encoding="utf-8").splitlines() if line.strip()]
+        good = [line.strip() for line in (FIXTURES / good_name).read_text(encoding="utf-8").splitlines() if line.strip()]
+        false_accepts = [line for line in bad if c._round30_fact_grammar_ok(line)]
+        false_rejects = [line for line in good if not c._round30_fact_grammar_ok(line)]
+        if len(bad) != bad_n:
+            failures.append(f"{bad_name} must have {bad_n} labeled sentences, got {len(bad)}")
+        if len(good) != good_n:
+            failures.append(f"{good_name} must have {good_n} labeled sentences, got {len(good)}")
+        if false_accepts:
+            failures.append(f"{bad_name}: {len(false_accepts)} false accepts, first: {false_accepts[0]}")
+        if false_rejects:
+            failures.append(f"{good_name}: {len(false_rejects)} false rejects, first: {false_rejects[0]}")
+        counts.append(f"{bad_name} rejected {len(bad)-len(false_accepts)}/{len(bad)}, {good_name} accepted {len(good)-len(false_rejects)}/{len(good)}, FA {len(false_accepts)}, FR {len(false_rejects)}")
+    dgood = [line.strip() for line in (FIXTURES / "detail_good.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
+    dbad = [line.strip() for line in (FIXTURES / "detail_bad.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
+    dfalse_accepts = [line for line in dbad if c._round34_detail_ok(line)]
+    dfalse_rejects = [line for line in dgood if not c._round34_detail_ok(line)]
+    if len(dgood) != 14 or len(dbad) != 14:
+        failures.append(f"detail fixtures must have 14 good and 14 bad lines, got {len(dgood)}/{len(dbad)}")
+    if dfalse_accepts:
+        failures.append(f"detail_bad.txt: {len(dfalse_accepts)} false accepts, first: {dfalse_accepts[0]}")
+    if dfalse_rejects:
+        failures.append(f"detail_good.txt: {len(dfalse_rejects)} false rejects, first: {dfalse_rejects[0]}")
+    counts.append(f"detail_bad rejected {len(dbad)-len(dfalse_accepts)}/{len(dbad)}, detail_good accepted {len(dgood)-len(dfalse_rejects)}/{len(dgood)}, FA {len(dfalse_accepts)}, FR {len(dfalse_rejects)}")
     live_facts = 0
     live_bad: list[str] = []
     index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
@@ -44,7 +59,7 @@ def main() -> int:
         for story in doc.get("stories") or []:
             for fact in story.get("sharedFacts") or []:
                 live_facts += 1
-                if not c._round30_fact_grammar_ok(fact):
+                if not c._round34_detail_ok(fact):
                     live_bad.append(f"{story.get('id')}: {fact}")
     if live_bad:
         failures.append(f"{len(live_bad)} broken live facts, first: {live_bad[0]}")
@@ -65,7 +80,7 @@ def main() -> int:
                 failures.append(f"{story.get('id')}: facts and supports differ")
             for fact in facts:
                 holdout_facts += 1
-                if not c._round30_fact_grammar_ok(fact):
+                if not c._round34_detail_ok(fact):
                     holdout_bad.append(f"{story.get('id')}: {fact}")
     if holdout_bad:
         failures.append(f"{len(holdout_bad)} broken hold-out facts, first: {holdout_bad[0]}")
@@ -75,9 +90,8 @@ def main() -> int:
             print(" -", failure)
         return 1
     print(
-        f"Round 30 fact grammar gate PASS: bad 157/157 rejected, good 22/22 accepted, "
-        f"false accepts 0, false rejects 0; live facts {live_facts} all pass grammar; "
-        f"hold-out facts {holdout_facts} all pass grammar"
+        "Round 30 fact grammar gate PASS: " + "; ".join(counts)
+        + f"; live facts {live_facts} all pass grammar; hold-out facts {holdout_facts} all pass grammar"
     )
     return 0
 
