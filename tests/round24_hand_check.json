@@ -5,7 +5,7 @@
   "clean_multi_outlet_cards": 98,
   "method": "Round 24 rebuilt hand check for all 98 clean cards on the 06:31:55Z snapshot: headline-backing tokens, section rule verdict, empty-card status, fact/detail fixes and visible follow-up chain notes.",
   "counts": {
-    "headline_backing_flagged": 34,
+    "headline_backing_flagged": 35,
     "section_rule_unplaceable_or_conflict": 51,
     "empty_allowed": 1,
     "follow_up_groups": 7
@@ -30,6 +30,7 @@
     "s_779e1e48402d",
     "s_784d616d4cd2",
     "s_7a8078df5141",
+    "s_7b1b5c9f92cb",
     "s_801083bad381",
     "s_85c49d0c5536",
     "s_8a5e55ced23e",
@@ -142,7 +143,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.667,
+      "headline_backing_score": 0.67,
       "headline_backing_missing": [
         "appear",
         "fragil"
@@ -172,7 +173,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.333,
+      "headline_backing_score": 0.33,
       "headline_backing_missing": [
         "extrem",
         "fans",
@@ -207,7 +208,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.273,
+      "headline_backing_score": 0.27,
       "headline_backing_missing": [
         "arrest",
         "face",
@@ -250,7 +251,7 @@
       ],
       "detail": "Briton has not played since August due to bone bruising.",
       "detail_outlet": "Guardian Australia",
-      "headline_backing_score": 0.429,
+      "headline_backing_score": 0.43,
       "headline_backing_missing": [
         "ace",
         "comeba",
@@ -374,7 +375,7 @@
       "facts": [],
       "detail": "Multiple weather warnings are in place as a slow-moving low-pressure system threatens to bring more wild weather to NSW throughout a chilly Christmas.",
       "detail_outlet": "The Advertiser",
-      "headline_backing_score": 0.444,
+      "headline_backing_score": 0.44,
       "headline_backing_missing": [
         "eve",
         "power",
@@ -407,7 +408,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.444,
+      "headline_backing_score": 0.44,
       "headline_backing_missing": [
         "comple",
         "happy",
@@ -439,7 +440,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.417,
+      "headline_backing_score": 0.42,
       "headline_backing_missing": [
         "211",
         "crackd",
@@ -506,7 +507,7 @@
       "facts": [],
       "detail": "Attorney general accuses One Nation of ‘getting into bed’ with progressive parties as debate on bill delayed until February.",
       "detail_outlet": "Guardian Australia",
-      "headline_backing_score": 0.154,
+      "headline_backing_score": 0.15,
       "headline_backing_missing": [
         "bail",
         "bid",
@@ -544,7 +545,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.545,
+      "headline_backing_score": 0.55,
       "headline_backing_missing": [
         "contin",
         "dolphi",
@@ -645,7 +646,7 @@
       "facts": [],
       "detail": "Many Australians are experiencing their coldest Christmas on record as weather warnings cover much of the country’s south-east.",
       "detail_outlet": "Australian Financial Review",
-      "headline_backing_score": 0.167,
+      "headline_backing_score": 0.17,
       "headline_backing_missing": [
         "chilly",
         "giving",
@@ -679,7 +680,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.364,
+      "headline_backing_score": 0.36,
       "headline_backing_missing": [
         "1",
         "braces",
@@ -802,7 +803,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.111,
+      "headline_backing_score": 0.11,
       "headline_backing_missing": [
         "death",
         "five",
@@ -837,7 +838,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.556,
+      "headline_backing_score": 0.56,
       "headline_backing_missing": [
         "chadia",
         "jihadi",
@@ -927,7 +928,7 @@
       "facts": [],
       "detail": "A part-time spinner tore through Australia at the MCG, leaving a weakness before the upcoming India tour.",
       "detail_outlet": "The West Australian",
-      "headline_backing_score": 0.857,
+      "headline_backing_score": 0.86,
       "headline_backing_missing": [
         "expose"
       ],
@@ -955,7 +956,7 @@
       ],
       "detail": "Frenchman flattens Paul with one second left in the sixth round.",
       "detail_outlet": "Guardian Australia",
-      "headline_backing_score": 0.333,
+      "headline_backing_score": 0.33,
       "headline_backing_missing": [
         "boxing",
         "brutal",
@@ -1056,7 +1057,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.857,
+      "headline_backing_score": 0.86,
       "headline_backing_missing": [
         "partne"
       ],
@@ -1140,7 +1141,7 @@
       ],
       "detail": "Human remains found by fisherman at Bundaberg river mouth.",
       "detail_outlet": "The Courier-Mail",
-      "headline_backing_score": 0.714,
+      "headline_backing_score": 0.71,
       "headline_backing_missing": [
         "riverb",
         "strang"
@@ -1169,7 +1170,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.182,
+      "headline_backing_score": 0.18,
       "headline_backing_missing": [
         "18",
         "age",
@@ -1236,7 +1237,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.714,
+      "headline_backing_score": 0.71,
       "headline_backing_missing": [
         "evenin",
         "hurtin",
@@ -1315,7 +1316,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.857,
+      "headline_backing_score": 0.86,
       "headline_backing_missing": [
         "posts"
       ],
@@ -1398,7 +1399,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.429,
+      "headline_backing_score": 0.43,
       "headline_backing_missing": [
         "christ",
         "die",
@@ -1427,7 +1428,7 @@
       "facts": [],
       "detail": "Best-selling author slams social media criticism of the casting of British actor Paapa Essiedu as Professor Severus Snape in the new Harry Potter TV show.",
       "detail_outlet": "The West Australian",
-      "headline_backing_score": 0.286,
+      "headline_backing_score": 0.29,
       "headline_backing_missing": [
         "fans",
         "hbo",
@@ -1459,7 +1460,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.125,
+      "headline_backing_score": 0.12,
       "headline_backing_missing": [
         "clingi",
         "concer",
@@ -1493,7 +1494,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.625,
+      "headline_backing_score": 0.62,
       "headline_backing_missing": [
         "cmrg",
         "deal",
@@ -1524,7 +1525,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.643,
+      "headline_backing_score": 0.64,
       "headline_backing_missing": [
         "pretty",
         "scary",
@@ -1556,7 +1557,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.429,
+      "headline_backing_score": 0.43,
       "headline_backing_missing": [
         "drough",
         "lift",
@@ -1618,7 +1619,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.909,
+      "headline_backing_score": 0.91,
       "headline_backing_missing": [
         "misses"
       ],
@@ -1787,7 +1788,7 @@
       "facts": [],
       "detail": "Aaron Hardie says the Perth Scorchers have one of their best squads in franchise history and are ready to face Melbourne Stars on Boxing Day.",
       "detail_outlet": "The West Australian",
-      "headline_backing_score": 0.889,
+      "headline_backing_score": 0.89,
       "headline_backing_missing": [
         "squad"
       ],
@@ -1874,7 +1875,7 @@
       ],
       "detail": "But a rising star of Australian cricket is quickly closing the gap.",
       "detail_outlet": "The West Australian",
-      "headline_backing_score": 0.167,
+      "headline_backing_score": 0.17,
       "headline_backing_missing": [
         "aussie",
         "builds",
@@ -1941,7 +1942,7 @@
       "facts": [],
       "detail": "Ilia Gruev’s own goal in the 28th minute came from an official distance of 30.8 metres.",
       "detail_outlet": "Guardian Australia",
-      "headline_backing_score": 0.182,
+      "headline_backing_score": 0.18,
       "headline_backing_missing": [
         "aston",
         "comedy",
@@ -2041,7 +2042,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.455,
+      "headline_backing_score": 0.45,
       "headline_backing_missing": [
         "deep",
         "desert",
@@ -2072,7 +2073,7 @@
       "facts": [],
       "detail": "Brisbane have weathered a back-and-forth Queensland derby to secure an important 16-point victory over Cairns in the NBL.",
       "detail_outlet": "The West Australian",
-      "headline_backing_score": 0.143,
+      "headline_backing_score": 0.14,
       "headline_backing_missing": [
         "bigs",
         "bullet",
@@ -2132,7 +2133,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.714,
+      "headline_backing_score": 0.71,
       "headline_backing_missing": [
         "eye",
         "glory"
@@ -2221,7 +2222,7 @@
       "facts": [],
       "detail": "Convicted mushroom killer Erin Patterson is set to see out her third Christmas in a maximum-security prison as she nervously awaits the first hurdle in her latest court bid.",
       "detail_outlet": "Herald Sun",
-      "headline_backing_score": 0.583,
+      "headline_backing_score": 0.58,
       "headline_backing_missing": [
         "appeal",
         "decisi",
@@ -2317,7 +2318,7 @@
       ],
       "detail": "Uli Latukefu will play Ganondorf.",
       "detail_outlet": "Guardian Australia",
-      "headline_backing_score": 0.333,
+      "headline_backing_score": 0.33,
       "headline_backing_missing": [
         "first",
         "legend",
@@ -2349,7 +2350,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.429,
+      "headline_backing_score": 0.43,
       "headline_backing_missing": [
         "hack",
         "label",
@@ -2410,7 +2411,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.273,
+      "headline_backing_score": 0.27,
       "headline_backing_missing": [
         "advice",
         "avoidi",
@@ -2602,7 +2603,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.125,
+      "headline_backing_score": 0.12,
       "headline_backing_missing": [
         "arrive",
         "first",
@@ -2673,7 +2674,7 @@
       "facts": [],
       "detail": "Labor is facing questions over how it can support large pay rises for disability workers while announcing a freeze in NDIS budgets.",
       "detail_outlet": "Australian Financial Review",
-      "headline_backing_score": 0.667,
+      "headline_backing_score": 0.67,
       "headline_backing_missing": [
         "promis",
         "puts",
@@ -2701,7 +2702,7 @@
       "facts": [],
       "detail": "Rise in Covid-19 notifications in November is likely due to lower population immunity and the new PJ.2.1 variant, authorities say.",
       "detail_outlet": "Guardian Australia",
-      "headline_backing_score": 0.125,
+      "headline_backing_score": 0.12,
       "headline_backing_missing": [
         "austra",
         "cases",
@@ -2736,7 +2737,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.444,
+      "headline_backing_score": 0.44,
       "headline_backing_missing": [
         "choppe",
         "island",
@@ -2795,7 +2796,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.667,
+      "headline_backing_score": 0.67,
       "headline_backing_missing": [
         "sends",
         "way"
@@ -2824,7 +2825,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.545,
+      "headline_backing_score": 0.55,
       "headline_backing_missing": [
         "family",
         "plea",
@@ -2859,7 +2860,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.556,
+      "headline_backing_score": 0.56,
       "headline_backing_missing": [
         "begin",
         "d-day",
@@ -2888,7 +2889,7 @@
       "facts": [],
       "detail": "Boxing Day sales forecast to hit $1.64 billion as retailers urge shoppers out.",
       "detail_outlet": "The West Australian",
-      "headline_backing_score": 0.286,
+      "headline_backing_score": 0.29,
       "headline_backing_missing": [
         "aussie",
         "big",
@@ -2950,7 +2951,7 @@
       ],
       "detail": "Hasina was sentenced to death in absentia for crimes against humanity over a crackdown on protesters in 2024.",
       "detail_outlet": "Guardian Australia",
-      "headline_backing_score": 0.556,
+      "headline_backing_score": 0.56,
       "headline_backing_missing": [
         "aide",
         "home",
@@ -2990,7 +2991,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.571,
+      "headline_backing_score": 0.57,
       "headline_backing_missing": [
         "locked",
         "miss",
@@ -3053,7 +3054,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.444,
+      "headline_backing_score": 0.44,
       "headline_backing_missing": [
         "brothe",
         "contin",
@@ -3132,7 +3133,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.636,
+      "headline_backing_score": 0.64,
       "headline_backing_missing": [
         "face",
         "hits",
@@ -3161,7 +3162,7 @@
       "facts": [],
       "detail": "Thousands of families in Nepal are still without proper housing more than three months on after floods and landslides destroyed their homes.",
       "detail_outlet": "Guardian Australia",
-      "headline_backing_score": 0.222,
+      "headline_backing_score": 0.22,
       "headline_backing_missing": [
         "despai",
         "flood",
@@ -3196,7 +3197,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.286,
+      "headline_backing_score": 0.29,
       "headline_backing_missing": [
         "beat",
         "injure",
@@ -3228,7 +3229,7 @@
       ],
       "detail": "NSW Police arrested a man in Newcastle after he fled the scene of an alleged assault in a Jeep.",
       "detail_outlet": "The Courier-Mail",
-      "headline_backing_score": 0.667,
+      "headline_backing_score": 0.67,
       "headline_backing_missing": [
         "chest",
         "driver",
@@ -3258,7 +3259,7 @@
       ],
       "detail": "",
       "detail_outlet": "",
-      "headline_backing_score": 0.625,
+      "headline_backing_score": 0.62,
       "headline_backing_missing": [
         "custom",
         "electr",
