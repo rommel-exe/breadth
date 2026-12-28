@@ -21,8 +21,9 @@ jobs:
           DL=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles.org/dl/[^" ]+/r23test.tar.gz' | head -1)
           test -n "$DL"
           curl -fsSL "$DL" -o /tmp/r23test.tar.gz
-          tar -xzf /tmp/r23test.tar.gz -C /tmp
-          cp /tmp/tests/deployed_browser_check.mjs tests/deployed_browser_check.mjs
+          rm -rf /tmp/r23test && mkdir -p /tmp/r23test
+          tar --no-same-owner -xzf /tmp/r23test.tar.gz -C /tmp/r23test
+          cp /tmp/r23test/tests/deployed_browser_check.mjs tests/deployed_browser_check.mjs
       - name: Commit browser check fix and remove temp workflow
         run: |
           node --check tests/deployed_browser_check.mjs
