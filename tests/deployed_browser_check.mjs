@@ -268,21 +268,32 @@ try {
   check("About genuine multi-outlet count matches index", categories[1][1] === Number(q.genuineMultiOutletStories), `${categories[1][1]} vs ${q.genuineMultiOutletStories}`);
   check("About same-owner copy count matches index", categories[2][1] === Number(q.sameOwnerCopyStories), `${categories[2][1]} vs ${q.sameOwnerCopyStories}`);
   check("About syndicated non-news count matches index", categories[3][1] === Number(q.syndicatedStories), `${categories[3][1]} vs ${q.syndicatedStories}`);
+  const cleanDen = Number(q.cleanMultiOutletCards);
+  const rawQualityText = quality["Multi-outlet cards (raw)"] || "";
+  const cleanQualityText = quality["Multi-outlet cards (clean news)"] || "";
+  check(
+    "About shows raw and clean multi-outlet counts",
+    Number(q.rawMultiOutletCards) === 85
+      && cleanDen === 81
+      && Number(q.multiOutletCards) === cleanDen
+      && rawQualityText.includes("85")
+      && cleanQualityText.includes("81"),
+    `raw="${rawQualityText}", clean="${cleanQualityText}", index raw=${q.rawMultiOutletCards} clean=${cleanDen}`
+  );
   const sharedDetailText = quality["Stories with 2 or more shared details"] || "";
   const sharedDetailMatch = sharedDetailText.match(/(\d+)\s+of\s+(\d+)/);
   const sharedSummary = await page.locator("#sharedDetailsSummary").textContent().catch(() => "");
   check(
-    "About shows stories with 2 or more shared details and matches index",
+    "About shows stories with 2 or more shared details and matches clean index",
     Boolean(sharedDetailMatch)
       && Number(sharedDetailMatch[1]) === Number(q.storiesWithTwoSharedDetails)
-      && Number(sharedDetailMatch[2]) === Number(q.multiOutletCards)
-      && Number(q.multiOutletCards) === 78
-      && Number(q.storiesWithTwoSharedDetails) >= 15,
-    `row="${sharedDetailText}", index=${q.storiesWithTwoSharedDetails} of ${q.multiOutletCards}`
+      && Number(sharedDetailMatch[2]) === cleanDen
+      && Number(q.storiesWithTwoSharedDetails) >= 40,
+    `row="${sharedDetailText}", index=${q.storiesWithTwoSharedDetails} of ${cleanDen}`
   );
   check(
     "About renders the exact shared-details summary sentence from data",
-    String(sharedSummary || "").replace(/\s+/g, " ").trim() === `Stories with 2 or more shared details: ${Number(q.storiesWithTwoSharedDetails)} of ${Number(q.multiOutletCards)}`,
+    String(sharedSummary || "").replace(/\s+/g, " ").trim() === `Stories with 2 or more shared details: ${Number(q.storiesWithTwoSharedDetails)} of ${cleanDen}`,
     `summary="${String(sharedSummary || "").replace(/\s+/g, " ").trim()}"`
   );
 

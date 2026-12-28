@@ -115,8 +115,9 @@ def main() -> int:
             failures.append(f"{story.get('id')}: sharedFactSupport does not match rendered facts")
         if not facts and support:
             failures.append(f"{story.get('id')}: sharedFactSupport should be empty when sharedFacts is empty")
+        headline = str(story.get("headline") or "")
         for fact in facts:
-            if not c._fact_is_real_detail(fact, headline_tokens):
+            if not c._fact_is_round17_detail(fact, headline_tokens, headline) or not c._round19_fact_ok(fact, headline):
                 failures.append(f"{story.get('id')}: rendered fact is not a real detail: {fact!r}")
             if fact.strip().isdigit() or fact.strip().lower() in {
                 "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",

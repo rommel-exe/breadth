@@ -187,6 +187,40 @@
           "published": "2026-12-24T15:54:00Z"
         }
       ]
+    },
+    {
+      "id": "rates-vs-measles",
+      "description": "Round 19 split: Mercury and Herald Sun interest-rates card must stay separate from the Guardian measles story.",
+      "forbidden_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "articles": [
+        {
+          "outlet": "mercury",
+          "section": "Business",
+          "headline": "Aussie households face tough 2027 as economists delay interest rate cut predictions",
+          "published": "2026-12-27T09:00:00Z"
+        },
+        {
+          "outlet": "herald-sun",
+          "section": "Business",
+          "headline": "Aussie households face tough 2027 as economists delay interest rate cut predictions",
+          "published": "2026-12-27T09:05:00Z"
+        },
+        {
+          "outlet": "guardian-au",
+          "section": "Health",
+          "headline": "Experts warn of ‘massive surge’ in measles cases in 2027 as vaccination rates decline",
+          "published": "2026-12-27T08:00:00Z"
+        }
+      ]
     }
   ]
 }

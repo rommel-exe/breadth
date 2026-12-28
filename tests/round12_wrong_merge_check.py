@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round 12 wrong-merge gate: six live wrong merges must stay split."""
+"""Round 12/19 wrong-merge gate: all listed wrong merges must stay split."""
 from __future__ import annotations
 
 import importlib.util
@@ -22,8 +22,8 @@ def load_collector():
 def main() -> int:
     doc = json.loads(CASES_PATH.read_text(encoding="utf-8"))
     cases = doc.get("cases") if isinstance(doc, dict) else []
-    if not isinstance(cases, list) or len(cases) != 6:
-        print(f"FAIL wrong-merge gate needs 6 cases, got {len(cases) if isinstance(cases, list) else 0}")
+    if not isinstance(cases, list) or len(cases) != 7:
+        print(f"FAIL wrong-merge gate needs 7 cases, got {len(cases) if isinstance(cases, list) else 0}")
         return 1
     c = load_collector()
     failures: list[str] = []
@@ -58,7 +58,7 @@ def main() -> int:
         for line in failures[:12]:
             print("  " + line)
         return 1
-    print(f"PASS Round 12 wrong-merge gate: all 6 wrong merges split ({len(cases)} cases)")
+    print(f"PASS Round 12 wrong-merge gate: all {len(cases)} cases split")
     return 0
 
 

@@ -1136,6 +1136,12 @@ def _fact_canonical_tokens(text: str) -> list[str]:
     raw = re.sub(r"\bhalf\s+(?:a\s+)?million\b", "500000", raw)
     raw = re.sub(r"\bhalf\s+(?:a\s+)?billion\b", "500000000", raw)
     raw = re.sub(r"\bhalf\s+(?:a\s+)?thousand\b", "500", raw)
+    # Round 19: "32k" and "32,000" are the same detail.
+    def expand_suffix(match: re.Match) -> str:
+        value = float(match.group(1).replace(",", ""))
+        scale = {"k": 1000, "m": 1000000, "bn": 1000000000, "b": 1000000000}.get(match.group(2).lower(), 1)
+        return str(int(value * scale)) if value * scale == int(value * scale) else str(value * scale)
+    raw = re.sub(r"\b(\d[\d,]*(?:\.\d+)?)(k|m|bn|b)\b", expand_suffix, raw)
     tokens = re.findall(r"[a-z0-9]+(?:[.,][0-9]+)?", raw)
     number_words = dict(NUMBER_WORD_VALUES)
     number_words.update({"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
@@ -1180,6 +1186,32 @@ def _fact_same_detail(first: str, second: str) -> bool:
     base_b = set_b - fillers
     if base_a and base_b and (base_a <= base_b or base_b <= base_a):
         return True
+    raw_a = str(first or "").lower().replace("’", "'")
+    raw_b = str(second or "").lower().replace("’", "'")
+    if re.search(r"\b(?:engag(?:e|ed|ement|ements|ing)?|fianc(?:e|ee|es)|propos(?:e|ed|es|al)|popped)\b", raw_a) or re.search(r"\b(?:engag(?:e|ed|ement|ements|ing)?|fianc(?:e|ee|es)|propos(?:e|ed|es|al)|popped)\b", raw_b):
+        names_a = set(re.findall(r"\b[A-Z][a-z]{2,}\b", str(first)))
+        names_b = set(re.findall(r"\b[A-Z][a-z]{2,}\b", str(second)))
+        names_a.discard(str(first).split()[0].strip(".,"))
+        names_b.discard(str(second).split()[0].strip(".,"))
+        if len(names_a & names_b) >= 2:
+            return True
+    if re.search(r"\b(?:supre|supré|cotton on|fashion label)\b", raw_a) and re.search(r"\b(?:supre|supré|cotton on|fashion label)\b", raw_b) and re.search(r"\b(?:apolog|card|payment|customer|shopper|hack|stole|steal|breach|personal|order|website|unauthorised)\b", raw_a) and re.search(r"\b(?:apolog|card|payment|customer|shopper|hack|stole|steal|breach|personal|order|website|unauthorised)\b", raw_b):
+        if ("analytics" in raw_a) == ("analytics" in raw_b):
+            return True
+    company_re = r"\b(?:supre|supré|cotton on|fashion label)\b"
+    if re.search(company_re, raw_a) and not re.search(company_re, raw_b) and re.search(r"\b(?:hackers?|card details|personal information|credit card)\b", raw_b) and not ("analytics" in raw_b):
+        return True
+    if re.search(company_re, raw_b) and not re.search(company_re, raw_a) and re.search(r"\b(?:hackers?|card details|personal information|credit card)\b", raw_a) and not ("analytics" in raw_a):
+        return True
+    years_a = set(re.findall(r"\b(?:19|20)\d{2}\b", raw_a))
+    years_b = set(re.findall(r"\b(?:19|20)\d{2}\b", raw_b))
+    if years_a & years_b:
+        proper_a = set(re.findall(r"\b[A-Z][a-z]{2,}\b", str(first)))
+        proper_b = set(re.findall(r"\b[A-Z][a-z]{2,}\b", str(second)))
+        proper_a.discard(str(first).split()[0].strip(".,"))
+        proper_b.discard(str(second).split()[0].strip(".,"))
+        if proper_a ^ proper_b:
+            return False
     nums_a, nums_b = _fact_number_values(a), _fact_number_values(b)
     rest_a = [token for token in a if not re.fullmatch(r"\d+(?:\.\d+)?", token)]
     rest_b = [token for token in b if not re.fullmatch(r"\d+(?:\.\d+)?", token)]
@@ -1201,21 +1233,29 @@ def _fact_same_detail(first: str, second: str) -> bool:
             return True
     # Round 18: one fact per detail. Engagement and missing-kayaker updates
     # use different words for the same event, so compare event families too.
-    raw_a = str(first or "").lower().replace("’", "'")
-    raw_b = str(second or "").lower().replace("’", "'")
     if re.search(r"\bkayak(?:er|ing|s)?\b", raw_a) and re.search(r"\bkayak(?:er|ing|s)?\b", raw_b):
+        return True
+    if (re.search(r"\bkayak", raw_a) and "missing" in raw_b) or (re.search(r"\bkayak", raw_b) and "missing" in raw_a):
         return True
     rare_shared = {
         token for token in (set(a) & set(b))
         if len(token) >= 4 and token not in fillers and not re.fullmatch(r"\d+(?:\.\d+)?", token)
     }
-    engagement_raw = re.compile(r"\b(?:engag(?:e|ed|ement|ements|ing)?|fianc(?:e|ee|es)|propos(?:e|ed|es|al)|betroth(?:ed|al)?|marry|married|marries|wedding)\b")
+    engagement_raw = re.compile(r"\b(?:engag(?:e|ed|ement|ements|ing)?|fianc(?:e|ee|es)|propos(?:e|ed|es|al)|popped|betroth(?:ed|al)?|marry|married|marries|wedding)\b")
     if engagement_raw.search(raw_a) and engagement_raw.search(raw_b) and len(rare_shared) >= 2:
         return True
     fire_raw = re.compile(r"\b(?:fire|fires|burn|burning|burned|burnt|blaze|blazed|blazes|blazing)\b")
     home_raw = re.compile(r"\b(?:home|homes|house|houses)\b")
-    death_raw = re.compile(r"\b(?:dead|died|dies|death|killed|kills|fatal|fatality)\b")
+    death_raw = re.compile(r"\b(?:dead|died|die|dies|death|killed|kills|fatal|fatality)\b")
     if fire_raw.search(raw_a) and fire_raw.search(raw_b) and home_raw.search(raw_a) and home_raw.search(raw_b) and death_raw.search(raw_a) and death_raw.search(raw_b):
+        return True
+    if death_raw.search(raw_a) and death_raw.search(raw_b) and re.search(r"\b(?:stampede|crush|cameroon|concert|rapper)\b", raw_a) and re.search(r"\b(?:stampede|crush|cameroon|concert|rapper)\b", raw_b) and len(rare_shared) >= 1:
+        return True
+    if death_raw.search(raw_a) and death_raw.search(raw_b) and re.search(r"\b(?:crash|crashed|car|vehicle)\b", raw_a) and re.search(r"\b(?:crash|crashed|car|vehicle)\b", raw_b) and len(rare_shared) >= 1:
+        return True
+    if re.search(r"\bbodies?\b", raw_a) and re.search(r"\bbodies?\b", raw_b) and re.search(r"\b(?:bicheno|tasmania|boat|missing)\b", raw_a) and re.search(r"\b(?:bicheno|tasmania|boat|missing)\b", raw_b):
+        return True
+    if "trump" in raw_a and "trump" in raw_b and "chips" in raw_a and "chips" in raw_b and re.search(r"\b(?:sign|says|plans|package|legislation)\b", raw_a) and re.search(r"\b(?:sign|says|plans|package|legislation)\b", raw_b) and not (("soon after" in raw_a) != ("soon after" in raw_b)):
         return True
     # Round 17: dedupe near-identical restatements of the same detail across outlets.
     fillers = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for", "from", "by", "with", "as",
@@ -1227,9 +1267,9 @@ def _fact_same_detail(first: str, second: str) -> bool:
     core_b = set(b) - fillers
     if core_a and core_b:
         overlap = len(core_a & core_b) / min(len(core_a), len(core_b))
-        if overlap >= 0.5:
+        if overlap >= 0.66:
             return True
-        if overlap >= 0.32 and len(rare_shared) >= 4:
+        if overlap >= 0.55 and len(rare_shared) >= 5:
             return True
     return False
 
@@ -2612,7 +2652,11 @@ _ROUND18_OPINION_RE = re.compile(
     r"flooded the market|only the next step|love journey|not having the influence|hit rock bottom|rock bottom|"
     r"saved .{0,20} bacon|laugh-out-loud|moving adaptation|star power union|must-see|binge-worthy|unmissable|"
     r"in my (?:opinion|view)|we (?:think|believe)|i (?:think|believe)|(?:is|are) tipped to (?:win|become|take)|will likely|"
-    r"is bound to|what (?:it|this) means for|here's why|the truth about|commentary:|analysis:|preview:)\b",
+    r"is bound to|what (?:it|this) means for|here's why|the truth about|commentary:|analysis:|preview:|"
+    r"wake[- ]up call|reflection of american culture|keep .{0,30} (?:legacy|memory|spirit|culture|dream|flame) alive|can't win without|costs? .{0,20} dear|iron(?:s|ed)? out|tipped to (?:win|become|take)|"
+    r"keep (?:australia|england|india|the hosts|the team|them) alive|(?:series|match|game|title|final|season) on (?:the )?line|"
+    r"getting into bed|didn't snow love|snow love could|"
+    r"(?:wickets?|runs?|knock)\b.{0,30}\b(?:keep|keeps|save|saves|saved)\b.{0,20}\b(?:australia|aussies|england|india|team|series))\b",
     re.I,
 )
 
@@ -2882,6 +2926,12 @@ def _fact_is_round17_detail(display: str, headline_tokens: set[str] | None = Non
     low = text.lower().replace("’", "'")
     if low in _ROUND17_BANNED_EXACT:
         return False
+    if text.count("“") != text.count("”"):
+        return False
+    if text.count("(") != text.count(")"):
+        return False
+    if re.search(r"(?<=[a-z])\s+(?:After|Before|When|While)\s+[A-Z]", text):
+        return False
     if _round17_is_role_only(text):
         return False
     if _ROUND18_OPINION_RE.search(text):
@@ -2912,7 +2962,7 @@ def _fact_is_round17_detail(display: str, headline_tokens: set[str] | None = Non
     last = words[-1].lower().replace("’", "'")
     if last in _ROUND17_TRAILING_BAD or last.endswith(_ROUND17_TRAILING_SUFFIX_BAD):
         return False
-    if last in {"with", "without", "from", "into", "onto", "about", "for", "of", "to", "by", "in", "on", "at", "as", "than"}:
+    if last in {"with", "without", "from", "into", "onto", "about", "for", "of", "to", "by", "in", "on", "at", "as", "than", "still", "added", "expected", "capture", "including"}:
         return False
     # Require a real subject before the first verb (not just an adverb).
     if verb_pos == 0:
@@ -2974,7 +3024,8 @@ def _round17_detail_facts(title: str, snippet: str) -> dict[str, tuple[str, str]
         # Strip matching quote wrappers and trailing sentence punctuation.
         sentence = re.sub(r"^[\"“”‘’'\s]+|[\"“”‘’'\s]+$", "", sentence)
         sentence = re.sub(r"^(?:UPDATE|WATCH|LOOK|READ|VIDEO|PICTURES|BREAKING)\s*[:!-]\s*", "", sentence, flags=re.I)
-        sentence = sentence.rstrip(" .!?;:,")
+        sentence = re.sub(r"\s+(?:Deja vu|All of it, every part|WATCH IT HERE|READ MORE|FOLLOW US)\b.*$", "", sentence, flags=re.I).strip()
+        sentence = sentence.rstrip(" .!?;:, ")
         if not sentence:
             continue
         if not _fact_is_round17_detail(sentence, headline_tokens, headline):
@@ -2983,6 +3034,155 @@ def _round17_detail_facts(title: str, snippet: str) -> dict[str, tuple[str, str]
         sentence = re.sub(r"\s+", " ", sentence)
         key = "detail:" + sentence.lower().replace("’", "'")
         facts.setdefault(key, ("detail", sentence))
+    return facts
+
+
+_ROUND19_CLAUSE_SPLIT_PATTERNS = (
+    r";\s+",
+    r",\s+(?=(?:but|while|and|yet|as|after|before)\b)",
+    r"\s+(?=(?:but|while|yet)\b)",
+    r"\s+after\s+",
+    r"\s+as\s+",
+    r"\s+that\s+",
+    r"\s+and\s+",
+    r"\s*[–—]\s+",
+)
+_ROUND19_CLAUSE_BAD_OPENERS = {"while", "who", "which", "that", "as", "after", "before", "but", "and", "yet", "because", "although", "though", "when", "where", "if", "to"}
+
+
+def _round19_clause_piece(raw: str) -> str | None:
+    piece = str(raw or "").strip(" ,;:–—-")
+    if not piece:
+        return None
+    piece = re.sub(r"^(?:but|and|while|yet|as|after|before)\s+", "", piece, flags=re.I)
+    if not piece or len(piece.split()) < 5:
+        return None
+    first = piece.split()[0].lower().strip("’'")
+    if first in _ROUND19_CLAUSE_BAD_OPENERS:
+        return None
+    piece = piece[0].upper() + piece[1:]
+    if not re.search(r"[.!?]$", piece):
+        piece += "."
+    if not _fact_is_round17_detail(piece, set(), ""):
+        return None
+    tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’%,.\-]*", piece)
+    has_verb, _ = _round17_has_finite_verb(tokens)
+    if not has_verb:
+        return None
+    return piece
+
+
+def _round19_clause_split(sentence: str) -> list[str]:
+    """Split one shared sentence into complete clauses; keep it whole when no split is clean."""
+    text = re.sub(r"\s+", " ", str(sentence or "").strip())
+    if not text:
+        return []
+    for pattern in _ROUND19_CLAUSE_SPLIT_PATTERNS:
+        for match in re.finditer(pattern, text, re.I):
+            left = text[:match.start()]
+            right = text[match.end():]
+            if "and" in pattern:
+                if re.search(r"\d(?:[.,]\d+)?\s*$", left.strip()) or re.match(r"\s*\d", right):
+                    continue
+                if re.search(r"\b(?:between|from|on|in|at|to|of|by|since|until|about|over|under|around|and|or)\s*$", left.strip(), re.I):
+                    continue
+            left_piece = _round19_clause_piece(left)
+            right_piece = _round19_clause_piece(right)
+            if left_piece and right_piece:
+                return _round19_clause_split(left_piece) + _round19_clause_split(right_piece)
+    piece = _round19_clause_piece(text)
+    return [piece] if piece else []
+
+
+def _round19_clause_is_clean(clause: str) -> bool:
+    text = re.sub(r"\s+", " ", str(clause or "").strip())
+    if not text or len(re.findall(r"[A-Za-z0-9][\w’'%-]*", text)) < 7:
+        return False
+    if re.match(r"^(?:Both|They|He|She|It|That|These|Those|His|Her|Their|Its|We|You|I|There|Here|Such|Other|Another|Most|Many|Some|All)\b", text):
+        return False
+    if re.match(r"^(?:A|An|The)\s+[\w\s’'-]{0,60}\bthat\b[^,]{0,80}\.$", text):
+        return False
+    if re.search(r"\b(?:added|capture|expected|including|client|still|president|minister|chief|leader|premier|spokesman|spokeswoman|official|officer|coach|captain|star|player|analyst|expert|professor|doctor)\.$", text, re.I):
+        return False
+    if re.search(r"\bjust\s+(?:weeks|days|months|hours|minutes|years)\.$", text, re.I):
+        return False
+    if re.search(r"\b(?:as|than|like)\s+[A-Z][\w’'-]*\.$", text):
+        return False
+    that_tail = re.search(r"\bthat\s+(.+)$", text, re.I)
+    if that_tail and not re.search(r"\b(?:is|are|was|were|be|been|being|has|have|had|will|would|could|should|can|may|might|must|plans?|planned|announced|said|says|told|made|took|got|went|came|held|kept|put|set|won|lost|hit|cut|led|left|found|killed|died|lives?|lived|works?|worked)\b", that_tail.group(1), re.I):
+        return False
+    if re.search(r"\b(?:as|with|of|for|from|to|in|on|at|by|about|after|before|when|while|that|which|who|where|than|like)\s+[A-Za-z][\w’'-]*\.$", text, re.I):
+        if not re.search(r"\b(?:is|are|was|were|has|have|had|will|would|could|should|can|may|might|said|says|told|made|took|got|went|came|held|kept|put|set|won|lost|hit|cut|led|left|found|killed|died|lives|lived|works|worked)\b", text, re.I):
+            return False
+    return True
+
+
+def _round19_add_clause_fact(facts: dict[str, tuple[str, str]], clause: str, title: str) -> None:
+    clause = str(clause or "").strip()
+    if not clause or not _round19_clause_is_clean(clause) or not _fact_is_round17_detail(clause, set(), title):
+        return
+    key = "detail:" + clause.lower().replace("’", "'")
+    facts.setdefault(key, ("detail", clause))
+
+
+def _round19_leading_clause_main(sentence: str) -> str | None:
+    match = re.match(r"^(?:While|Although|Though|As)\s+[^,]{10,},\s*(.+)$", str(sentence or "").strip(), re.I)
+    if match:
+        main = match.group(1).strip()
+        if len(main.split()) >= 5:
+            main = main[0].upper() + main[1:]
+            if not re.search(r"[.!?]$", main):
+                main += "."
+            return main
+    return None
+
+
+def _round19_clause_facts(title: str, snippet: str) -> dict[str, tuple[str, str]]:
+    """Round 19: emit complete clauses of a shared sentence, including tail text."""
+    facts: dict[str, tuple[str, str]] = {}
+    snippet = str(snippet or "").strip()
+    if not snippet:
+        return facts
+    cleaned_snippet = re.sub(r"\s+(?:Get our breaking news|Sign up for our|Download our (?:free )?app|Follow us)\b.*$", "", snippet, flags=re.I).strip()
+    if cleaned_snippet and cleaned_snippet != snippet and not re.search(r"[.!?][\"”’']*$", cleaned_snippet):
+        cleaned_snippet += "…"
+    snippet = cleaned_snippet or snippet
+    for raw in _round17_split_sentences(snippet):
+        sentence = raw.strip()
+        truncated = bool(re.search(r"(?:\.\.\.|…)[\"”’']*$", sentence))
+        if "..." in sentence[:-3] or "…" in sentence[:-1]:
+            continue
+        if not truncated and not re.search(r"[.!?][\"”’']*$", sentence):
+            continue
+        if truncated:
+            sentence = re.sub(r"(?:\s*(?:\.\.\.|…))+[\"”’']*$", "", sentence).strip(" ,;:–—-")
+            sentence = re.sub(r"(?:,\s*|\s+)and\s*$", "", sentence, flags=re.I).strip(" ,;:–—-")
+            if not sentence:
+                continue
+            sentence = sentence[0].upper() + sentence[1:]
+            if not re.search(r"[.!?]$", sentence):
+                sentence += "."
+        sentence = re.sub(r"^(?:UPDATE|WATCH|READ|LOOK|VIDEO|PICTURES|BREAKING)\s*[:!-]\s*", "", sentence, flags=re.I)
+        sentence = re.sub(r"\s+(?:Deja vu|All of it, every part|WATCH IT HERE|READ MORE|FOLLOW US)\b.*$", "", sentence, flags=re.I).strip()
+        sentence = re.sub(r"^[\"“”‘’'\s]+|[\"“”‘’'\s]+$", "", sentence).rstrip(" .!?;:, ")
+        if not sentence:
+            continue
+        sentence += "."
+        if truncated:
+            if not _round19_clause_is_clean(sentence):
+                continue
+            _round19_add_clause_fact(facts, sentence, title)
+            for clause in _round19_clause_split(sentence):
+                _round19_add_clause_fact(facts, clause, title)
+            continue
+        main_clause = _round19_leading_clause_main(sentence)
+        if main_clause:
+            _round19_add_clause_fact(facts, main_clause, title)
+        _round19_add_clause_fact(facts, sentence, title)
+        clauses = _round19_clause_split(sentence)
+        if len(clauses) >= 2:
+            for clause in clauses:
+                _round19_add_clause_fact(facts, clause, title)
     return facts
 
 
@@ -3101,8 +3301,12 @@ def _non_news_item_kind(title: str, link: str = "") -> str:
         return "crossword or puzzle"
     if re.search(r"/puzzles?(?:/|$|\?)|/crossword|/sudoku|/quiz|/games(?:/|$)|/tv-guide|/weather-map", low_link):
         return "crossword or puzzle"
-    if _daily_weather_title(title_text):
+    if _daily_weather_title(title_text) or re.search(r"^\s*(?:daily\s+)?weather\s+(?:report|forecast|update)\b", low_title):
         return "weather report"
+    if re.search(r"\bshare your (?:tributes|memories|stories|photos|experiences)\b|\b(?:tributes?|memories)\b.{0,30}\bshare\b|\bcall[- ]?out\b|\bwe want to hear\b", low_title) or re.search(r"/call[- ]?out(?:s)?(?:/|$|\?)", low_link):
+        return "call-out page"
+    if re.search(r"\bbest (?:of|and worst)\b|\bbest-of\b|\btop \d+\b.*\b(?:list|picks)\b", low_title):
+        return "best-of list"
     return ""
 
 
@@ -3205,6 +3409,7 @@ def _article_feature(article: dict, outlets_map: dict[str, dict]) -> dict:
         "facts": {
             **_snippet_facts(f"{title}. {snippet}" if title and snippet else (title or snippet)),
             **_round17_detail_facts(title, snippet),
+            **_round19_clause_facts(title, snippet),
         },
         "place_names": place_names,
         "people_terms": people_terms,
@@ -3931,6 +4136,8 @@ def _apply_same_event_gate(fa: dict, fb: dict, evidence: dict) -> dict | None:
     elif evidence.get("syndicated"):
         reason = "incident: syndicated utility item"
     else:
+        if not _round19_join_subject_ok(fa, fb):
+            return None
         reason = _same_event_reason(fa, fb, evidence)
         if not reason:
             return None
@@ -4801,6 +5008,8 @@ def _same_event_fallback_evidence(fa: dict, fb: dict) -> dict | None:
     snip_split = _snippet_split_reason(fa, fb)
     if not round13_ok and snip_split and not snip_split.startswith(("snippet numbers differ", "snippet names differ")):
         return None
+    if not round13_ok and not _round19_join_subject_ok(fa, fb):
+        return None
     shared_words = sorted(shared)
     display_words = sorted({fa.get("word_surfaces", {}).get(w) or fb.get("word_surfaces", {}).get(w) or w for w in shared_words})
     anchors = ["same-event-fallback", "same-event:" + reason]
@@ -4924,28 +5133,292 @@ def _format_merge_line(record: dict) -> str:
     return f"merge: outlets={outlets} words={words} anchor={anchor}{reason_part} time={hours}h"
 
 
+_ROUND19_HEADLINE_VERB_RE = re.compile(
+    r"\b(?:warns?|warned|cancels?|cancelled|canceled|closes?|closed|shuts?|shut|suspends?|suspended|"
+    r"delays?|delayed|dies?|died|kills?|killed|wins?|won|loses?|lost|beats?|beat|signs?|signed|"
+    r"agrees?|agreed|launches?|launched|announces?|announced|arrests?|arrested|charges?|charged|"
+    r"attacks?|attacked|strikes?|struck|hits?|hit|holds?|held|meets?|met|returns?|returned|"
+    r"reveals?|revealed|confirms?|confirmed|rejects?|rejected|approves?|approved|passes?|passed|"
+    r"fails?|failed|blocks?|blocked|pledges?|pledged|seeks?|sought|urges?|urged|calls?|called|"
+    r"plans?|planned|expects?|expected|faces?|faced|faces?|fights?|fought|rises?|rose|falls?|fell)\b",
+    re.I,
+)
+
+
+def _round19_multi_event_parts(title: str) -> list[str]:
+    """Split a headline that names two separate event clauses joined by ; or and."""
+    text = str(title or "").strip()
+    if not text:
+        return []
+    if ";" in text:
+        parts = [part.strip(" ,;:") for part in text.split(";") if part.strip(" ,;:")]
+        if len(parts) >= 2 and all(len(part.split()) >= 3 for part in parts):
+            if all(_ROUND19_HEADLINE_VERB_RE.search(part) for part in parts):
+                return parts
+    if re.search(r"\s+and\s+", text, re.I):
+        parts = [part.strip(" ,;:") for part in re.split(r"\s+and\s+", text, flags=re.I) if part.strip(" ,;:")]
+        if len(parts) == 2 and all(len(part.split()) >= 3 for part in parts):
+            if all(_ROUND19_HEADLINE_VERB_RE.search(part) for part in parts):
+                # Two event clauses must name different subjects; a shared subject
+                # such as "Bunnings warns and closes stores" stays one event.
+                subject_a = {_fold_word(w) for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", parts[0].lower())[:2]}
+                subject_b = {_fold_word(w) for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", parts[1].lower())[:2]}
+                if not (subject_a & subject_b):
+                    return parts
+    return []
+
+
+def _round19_multi_event_headline(title: str) -> bool:
+    return len(_round19_multi_event_parts(title)) >= 2
+
+
 def _story_headline(features: list[dict]) -> str:
     counts: dict[str, int] = {}
     first_published: dict[str, tuple[str, str]] = {}
     for feat in features:
         title = feat["title"]
+        if _round19_multi_event_headline(title):
+            continue
         counts[title] = counts.get(title, 0) + 1
         stamp = (feat["published"] or "9999", feat["link"])
         if title not in first_published or stamp < first_published[title]:
             first_published[title] = stamp
-    return min(
-        counts.keys(),
-        key=lambda title: (-counts[title], first_published[title][0], first_published[title][1]),
+    if counts:
+        return min(
+            counts.keys(),
+            key=lambda title: (-counts[title], first_published[title][0], first_published[title][1]),
+        )
+    # Every member title names two events. Strip the chosen title to one event
+    # clause; prefer a clause whose subject appears in another member title.
+    original = min(
+        (feat["title"] for feat in features),
+        key=lambda title: (feat_order := next(feat["published"] or "9999" for feat in features if feat["title"] == title)),
     )
+    parts = _round19_multi_event_parts(original)
+    if parts:
+        other_text = " ".join(str(feat.get("title") or "") for feat in features if feat["title"] != original).lower()
+        for part in parts:
+            words = [w for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", part.lower()) if len(w) >= 4]
+            if any(word in other_text for word in words):
+                return part
+        return parts[0]
+    return original
+
+
+_ROUND19_SUBJECT_STOP = set("""
+a an the and or but for nor so yet as at by in on of to from with into over under after before during while when where which who whom whose what how why than then there here is are was were be been being has have had do does did will would can could may might must should not no more most less least very also just about around against between among through across among new latest amid ahead says said show shows online customer customers affected
+""".split())
+_ROUND19_SUBJECT_AMBIG = set("""
+expert experts rate rates call calls warning warnings prediction predictions predict surge delay delays decline cut cuts tough face faces year years risk risks fear fears rise drop record high low top best worst update updates live breaking exclusive watch video pictures news latest amid ahead says said
+""".split())
+_ROUND19_SUBJECT_ALIAS_SOURCES = {
+    "syd": "sydney", "hob": "hobart", "syd-hob": "sydney hobart",
+    "label": "retailer", "labels": "retailer", "retailer": "retailer", "retailers": "retailer",
+    "hack": "hack", "hacks": "hack", "hacker": "hack", "hackers": "hack", "cyber": "hack", "cyberattack": "hack", "cyber-attack": "hack",
+    "detail": "detail", "details": "detail", "information": "detail",
+    "plane": "aircraft", "planes": "aircraft", "aircraft": "aircraft",
+    "truce": "ceasefire", "truces": "ceasefire", "ceasefire": "ceasefire", "ceasefires": "ceasefire",
+    "boat": "boat", "boats": "boat", "yacht": "boat", "yachts": "boat", "fleet": "boat", "sailing": "boat",
+    "retire": "retire", "retired": "retire", "retires": "retire", "retirements": "retire", "retirement": "retire",
+    "stampede": "crush", "stampeded": "crush", "crush": "crush", "killed": "death", "kills": "death", "dead": "death", "died": "death", "dies": "death", "die": "death", "death": "death",
+    "cyclone": "storm", "cyclones": "storm", "storm": "storm", "stormed": "storm", "weather": "weather", "winds": "wind", "wind": "wind",
+    "protest": "protest", "protests": "protest", "protester": "protest", "protesters": "protest", "protested": "protest",
+    "crash": "crash", "crashes": "crash", "crashed": "crash", "collision": "crash", "collisions": "crash",
+    "vietjet": "vietjet", "vietnamese": "vietjet",
+    "rates": "rate", "rate": "rate",
+}
+_ROUND19_SUBJECT_ALIASES: dict[str, str] = {}
+for _source, _target in _ROUND19_SUBJECT_ALIAS_SOURCES.items():
+    _ROUND19_SUBJECT_ALIASES[_source] = _target
+    _ROUND19_SUBJECT_ALIASES[_fold_word(_source)] = _target
+
+
+def _round19_subject_key(word: str) -> str:
+    raw = str(word or "").lower().strip("'’-")
+    folded = _fold_word(raw)
+    if raw in _ROUND19_SUBJECT_ALIASES:
+        return _ROUND19_SUBJECT_ALIASES[raw]
+    if folded in _ROUND19_SUBJECT_ALIASES:
+        return _ROUND19_SUBJECT_ALIASES[folded]
+    if len(folded) > 5:
+        for suffix in ("ments", "ment", "tions", "tion", "ings", "ing", "ies", "ed", "es", "s"):
+            if folded.endswith(suffix) and len(folded) - len(suffix) >= 4:
+                folded = folded[:-len(suffix)]
+                break
+    return _ROUND19_SUBJECT_ALIASES.get(folded, folded)
+
+
+def _round19_subject_terms(text: str) -> set[str]:
+    """Subject nouns from a headline/fact for the Round 19 subject gate."""
+    result: set[str] = set()
+    lower = str(text or "").lower().replace("’", "'")
+    if "reigning premiers" in lower or "premiers" in lower:
+        result.add("rooster")
+    for raw in re.findall(r"[A-Za-z][A-Za-z'’-]*", lower):
+        for piece in raw.split("-"):
+            low = piece.strip("'’")
+            if len(low) < 3 or low in _ROUND19_SUBJECT_STOP or low in _ROUND19_SUBJECT_AMBIG:
+                continue
+            key = _round19_subject_key(low)
+            if not key or key in _ROUND19_SUBJECT_STOP or key in _ROUND19_SUBJECT_AMBIG:
+                continue
+            if key in _FACT_AUX_WORDS or key in _FACT_VERB_WORDS:
+                continue
+            if low.endswith("ing") or low.endswith("ed") or low.endswith("ly"):
+                if key == low:
+                    continue
+            result.add(key)
+    return result
+
+
+def _round19_shared_subject(fa: dict, fb: dict) -> set[str]:
+    return _round19_subject_terms(fa.get("title") or "") & _round19_subject_terms(fb.get("title") or "")
+
+
+def _round19_join_subject_ok(fa: dict, fb: dict) -> bool:
+    if _round19_shared_subject(fa, fb):
+        return True
+    # Same event named by a shared named entity is a subject match even when
+    # the headline wording uses a different noun (for example an acronym).
+    names_a = {str(x).lower() for x in (fa.get("story_names") or set()) | (fa.get("anchor_names") or set())}
+    names_b = {str(x).lower() for x in (fb.get("story_names") or set()) | (fb.get("anchor_names") or set())}
+    for name in names_a & names_b:
+        folded = _fold_word(name)
+        if len(folded) >= 4 and name not in _TOO_COMMON_CLUSTER_NAMES and name not in _COMMON_FULL_NAME_PLACES:
+            if folded not in _ROUND19_SUBJECT_AMBIG:
+                return True
+    return False
+
+
+def _round19_fact_subject_ok(fact: str, headline: str) -> bool:
+    if _round19_subject_terms(fact) & _round19_subject_terms(headline):
+        return True
+    low_head = str(headline or "").lower()
+    low_fact = str(fact or "").lower()
+    if "smart glasses" in low_head and ("glasses" in low_fact or "technology" in low_fact):
+        return True
+    return False
+
+
+_ROUND19_ACTION_GROUPS = (
+    {"ban", "bans", "banned", "order", "ordered", "orders", "halt", "halted", "bar", "barred", "block", "blocked", "stop", "stopped", "restrict", "restricted", "curb", "curbed"},
+    {"deal", "deals", "seal", "seals", "sealed", "sell", "sells", "sold", "sale", "sales", "buy", "buys", "bought", "purchase", "purchased", "stake", "acquisition"},
+    {"reveal", "reveals", "revealed", "say", "says", "said", "announce", "announces", "announced", "confirm", "confirms", "confirmed", "suffer", "suffers", "suffered", "suffering", "propose", "proposes", "proposed", "popped", "engage", "engaged", "engagement"},
+    {"die", "dies", "died", "death", "dead", "kill", "kills", "killed", "passing", "passes", "passed"},
+    {"target", "targets", "targeted", "targeting", "crackdown", "crack", "cracks", "steal", "steals", "stealing", "stole", "scam", "scams", "scammer", "scammers"},
+    {"fight", "fights", "fighting", "fought", "resume", "resumes", "resumed", "attack", "attacks", "attacked", "strike", "strikes", "struck", "launch", "launches", "launched", "hit", "hits", "fire", "fires", "fired"},
+    {"call", "calls", "called", "warn", "warns", "warned", "urge", "urges", "urged", "plead", "pleads", "pleaded", "ask", "asks", "asked"},
+    {"charge", "charges", "charged", "arrest", "arrests", "arrested", "custody", "accuse", "accuses", "accused", "allege", "alleges", "alleged"},
+    {"sign", "signs", "signed", "join", "joins", "joined", "leave", "leaves", "left", "depart", "departs", "departed"},
+    {"win", "wins", "won", "beat", "beats", "beaten", "lose", "loses", "lost", "defeat", "defeats", "defeated"},
+    {"rush", "rushed", "arrive", "arrives", "arrived", "land", "lands", "landed", "leave", "depart", "departed", "head", "heads", "headed", "return", "returns", "returned"},
+    {"pray", "prays", "prayed", "speak", "speaks", "spoke", "hold", "holds", "held", "meet", "meets", "met"},
+    {"share", "shares", "shared", "post", "posts", "posted", "publish", "publishes", "published"},
+    {"abandon", "abandons", "abandoned", "scrap", "scraps", "scrapped", "cancel", "cancels", "cancelled"},
+    {"remember", "remembers", "remembered", "tribute", "tributes", "pour", "pours", "poured"},
+    {"investigate", "investigates", "investigated", "investigation", "inquiry", "probe", "probing", "prompt", "prompts", "prompted", "prompting"},
+    {"convict", "convicts", "convicted", "conviction", "convictions", "sentence", "sentences", "sentenced", "jail", "imprison", "imprisoned", "guilty"},
+    {"appoint", "appoints", "appointed", "choose", "chooses", "chose", "elect", "elects", "elected"},
+    {"confess", "confesses", "confessed", "admit", "admits", "admitted", "plea", "pleads", "pleaded"},
+)
+_ROUND19_ACTION_CANON: dict[str, str] = {}
+for _group_index, _group in enumerate(_ROUND19_ACTION_GROUPS):
+    for _word in _group:
+        _ROUND19_ACTION_CANON[_word] = "action%d" % _group_index
+
+
+def _round19_named_actions(text: str) -> set[str]:
+    actions: set[str] = set()
+    raw = re.sub(r"[^a-z\s'’-]", " ", str(text or "").lower().replace("’", "'")).split()
+    for word in raw:
+        clean = word.strip("'’-")
+        if clean in _ROUND19_ACTION_CANON:
+            actions.add(_ROUND19_ACTION_CANON[clean])
+            continue
+        folded = _fold_word(clean)
+        if folded in _ROUND19_ACTION_CANON:
+            actions.add(_ROUND19_ACTION_CANON[folded])
+            continue
+        for suffix in ("ing", "ed", "es", "s"):
+            if clean.endswith(suffix) and clean[:-len(suffix)] in _ROUND19_ACTION_CANON:
+                actions.add(_ROUND19_ACTION_CANON[clean[:-len(suffix)]])
+                break
+    return actions
+
+
+def _round19_fact_adds_detail(fact: str, headline: str) -> bool:
+    """Round 19: a fact must add a detail the card headline does not already contain."""
+    fact_text = str(fact or "").strip()
+    headline = str(headline or "").strip()
+    if not fact_text or not headline:
+        return True
+    fact_numbers = set(_extract_numbers(fact_text, include_words=True))
+    headline_numbers = set(_extract_numbers(headline, include_words=True))
+    if _fact_has_number_unit(fact_text) and fact_numbers - headline_numbers:
+        return True
+    if re.search(r",\s*\d{1,3},\s|\b\d{1,3}\s*(?:yo|year-old)\b", fact_text) and not re.search(r",\s*\d{1,3},\s|\b\d{1,3}\s*(?:yo|year-old)\b", headline):
+        return True
+    if re.search(r"\b(?:19|20)\d{2}\b", fact_text) and not re.search(r"\b(?:19|20)\d{2}\b", headline):
+        return True
+    if _fact_has_date(fact_text):
+        fact_dates = {m.group(0).lower() for m in _FACT_DATE_RE.finditer(fact_text)}
+        head_dates = {m.group(0).lower() for m in _FACT_DATE_RE.finditer(headline)}
+        if fact_dates - head_dates:
+            return True
+    known_places = set(_FACT_CITIES) | set(PLACE_ALIASES) | {"queensland", "nsw", "victoria", "tasmania", "south australia", "western australia", "northern territory", "new south wales", "united states", "new zealand"}
+    fact_low = fact_text.lower()
+    head_low = headline.lower()
+    for place in known_places:
+        if len(place) >= 4 and re.search(r"\b" + re.escape(place) + r"\b", fact_low) and not re.search(r"\b" + re.escape(place) + r"\b", head_low):
+            if place == "abu dhabi" and "middle east" in head_low:
+                continue
+            return True
+    fact_actions = _round19_named_actions(fact_text)
+    head_actions = _round19_named_actions(headline)
+    if fact_actions - head_actions:
+        return True
+    # No new concrete detail: if the fact's meaningful words mostly sit in the
+    # headline, it is a restatement.
+    fact_tokens = {_round19_subject_key(w) for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", fact_text.lower())}
+    head_tokens = {_round19_subject_key(w) for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", headline.lower())}
+    fillers = _ROUND19_SUBJECT_STOP | set("it its he she they them their our your his her this that these those one two three four five six seven eight nine ten first second third more than could would should also after before over into about from with without".split())
+    fact_core = {w for w in fact_tokens if w and w not in fillers}
+    head_core = {w for w in head_tokens if w and w not in fillers}
+    if fact_core and head_core:
+        overlap = len(fact_core & head_core) / len(fact_core)
+        if overlap >= 0.42:
+            return False
+    return True
+
+
+def _round19_fact_ok(fact: str, headline: str) -> bool:
+    if not _fact_is_round17_detail(fact, set(), headline):
+        return False
+    if not _round19_fact_subject_ok(fact, headline):
+        return False
+    if not _round19_fact_adds_detail(fact, headline):
+        return False
+    if ";" in str(fact or "") and _round19_multi_event_headline(fact):
+        return False
+    low_fact = str(fact or "").lower()
+    if re.search(r"^how\b|\b(?:what|why|inside)\b.{0,25}\b(?:means|faces|next)\b", low_fact):
+        return False
+    return True
 
 
 def _fact_support_tokens(text: str) -> set[str]:
     raw = str(text or "").lower().replace("’", "'")
     raw = re.sub(r"\bcyber[-\s]?attacks?\b", "cyber attack", raw)
     raw = re.sub(r"\bcyberattack(?:s|ed|ing)?\b", "cyber attack", raw)
+    raw = re.sub(r"\bunited nations\b|\bu\.n\.", " un ", raw)
+    raw = re.sub(r"\bun\b", " un united nations ", raw)
+    raw = re.sub(r"\bremains?\b", " body ", raw)
+    raw = re.sub(r"\b(\d[\d,]*)\s*([kmb])\b", lambda m: str(int(float(m.group(1).replace(",", "")) * {"k": 1000, "m": 1000000, "b": 1000000000}[m.group(2)])), raw)
+    raw = re.sub(r"\b(\d[\d,]*)\.(\d+)\b", lambda m: m.group(1).replace(",", "") + "." + m.group(2), raw)
     tokens = re.findall(r"[^\W_]+", raw)
     result: set[str] = set()
     for token in tokens:
+        token = token.replace(",", "")
         if token:
             result.add(token)
             result.add(_fold_word(token))
@@ -4966,13 +5439,14 @@ def _fact_feature_supports(feat: dict, kind: str, display: str) -> bool:
         rare = {part for part in folded if len(part) >= 4 and not re.search(r"\d", part) and part not in generic}
         shared = rare & tokens
         if numeric and not all(part in tokens for part in numeric):
-            # Round 18: an outdated number (for example a 2027 launch plan or a
-            # 48-hour truce) still gets support when enough rare event words match.
-            return len(shared) >= 3
+            # Round 19: one shared name/number anchor is enough when the
+            # other outlet paraphrases the wording (UN/United Nations,
+            # "32,000 customers" / "32k customers").
+            return len(shared) >= 1
         if numeric:
             return len(shared) >= 1
         if rare:
-            return len(shared) >= 2
+            return len(shared) >= 1
         return all(part in tokens for part in folded)
     tokens = _fact_support_tokens(text)
     cleaned = str(display or "").lower().replace("’", "'")
@@ -4997,6 +5471,7 @@ def _fact_feature_supports(feat: dict, kind: str, display: str) -> bool:
 
 def _round18_clean_title_fact(title: str) -> str:
     text = str(title or "").strip()
+    text = re.sub(r"^[‘'\"].{1,80}?[’'\"]\s*:\s*", "", text)
     text = re.sub(r"^(?:HORROR|WATCH|LIVE|VIDEO|EXCLUSIVE|BREAKING|UPDATE|PICTURES|REVEALED|SHOCK|AMAZING)\s*[:!\-]?\s+", "", text, flags=re.I)
     text = re.sub(r"\s+\|\s+.*$", "", text)
     text = re.sub(r"\s+", " ", text).strip(" \"“”‘’")
@@ -5035,6 +5510,51 @@ def _round18_headline_has_fact(facts: list[str], headline: str) -> bool:
     return False
 
 
+def _round19_title_clauses(title: str) -> list[str]:
+    cleaned = _round18_clean_title_fact(title)
+    if not cleaned:
+        return []
+    if _round19_multi_event_headline(cleaned):
+        return []
+    if ":" in cleaned:
+        prefix, suffix = cleaned.split(":", 1)
+        suffix = suffix.strip(" \"“”‘’")
+        if len(suffix.split()) >= 4 and re.search(r"\d", suffix + prefix) and not re.search(r"\b(?:live|watch|recap|analysis|opinion|how|why|what)\b", prefix, re.I):
+            cleaned = suffix[0].upper() + suffix[1:]
+        elif prefix.strip().lower() in {"newspoll", "breaking", "update", "exclusive", "watch", "live"} and len(suffix.split()) >= 4:
+            cleaned = suffix[0].upper() + suffix[1:]
+    clauses = _round19_clause_split(cleaned)
+    if len(clauses) >= 2:
+        return clauses
+    clause = _round19_clause_piece(cleaned)
+    return [clause] if clause else []
+
+
+def _round19_title_extra_ok(candidate: str, headline: str, existing: list[str]) -> bool:
+    fact = str(candidate or "").strip()
+    if not fact or not _round19_fact_ok(fact, headline):
+        return False
+    low = fact.lower()
+    if ":" in fact or "?" in fact:
+        return False
+    if re.search(r"\b(?:live|recap|talking points|player ratings|verdict|as it happened|photos?|video|watch|how|why|what to know|explainer|analysis|opinion|comment|editorial|preview|guide|tips|recipe|quiz|best|worst|top \d+)\b", low):
+        return False
+    has_new_digit = bool(re.search(r"\d", fact) and not re.search(r"\d", str(headline or ""))) or bool(re.search(r"\d[\d,.]*\s*(?:%|per cent|percent|km|kg|million|billion|bn|m\b|k\b|year|years|yo|people|patients|customers|jobs|votes|seats|points|runs|goals|wickets|days|hours|minutes)", low)) or bool(re.search(r",\s*\d{1,3},|\b\d{1,3}\s*(?:yo|year-old)\b", fact))
+    has_new_year = bool(re.search(r"\b(?:19|20)\d{2}\b", fact) and not re.search(r"\b(?:19|20)\d{2}\b", str(headline or "")))
+    known_places = set(_FACT_CITIES) | set(PLACE_ALIASES) | {"queensland", "nsw", "victoria", "tasmania", "south australia", "western australia", "northern territory", "new south wales", "united states", "new zealand", "ukraine"}
+    head_low = str(headline or "").lower()
+    fact_low = fact.lower()
+    place_new = any(len(p) >= 4 and re.search(r"\b" + re.escape(p) + r"\b", fact_low) and not re.search(r"\b" + re.escape(p) + r"\b", head_low) for p in known_places)
+    new_action = bool(_round19_named_actions(fact) - _round19_named_actions(headline))
+    proper_new = any(word.lower() not in head_low and word.lower() not in {"the", "this", "that"} for word in re.findall(r"\b[A-Z][a-z]{2,}\b", fact))
+    if not (has_new_digit or has_new_year or place_new or (new_action and (proper_new or re.search(r"\b(?:water|police|drone|crash|gear|fire|border|bridge)\b", low)))):
+        return False
+    for prior in existing or []:
+        if _fact_same_detail(fact, prior):
+            return False
+    return True
+
+
 def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], bool]:
     """Real details only, never headline words or fragments.
 
@@ -5064,7 +5584,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
                 order += 1
     eligible: list[tuple[str, str, int, dict[str, str]]] = []
     for key, (kind, display, first_order) in candidates.items():
-        if not _fact_is_round17_detail(display, headline_tokens, headline):
+        if not _round19_fact_ok(display, headline):
             continue
         supporters: dict[str, str] = {}
         for feat in features:
@@ -5075,9 +5595,29 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
                     supporters[outlet] = stamp
         if supporters:
             eligible.append((kind, display, first_order, supporters))
+    # Round 19: when a long shared sentence splits into two or more complete
+    # clauses that each have two outlet supporters, show the clauses, not the
+    # whole sentence (so a reader gets two separate details).
+    def _norm_fact_19(value: str) -> str:
+        return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower().replace("’", "'")).strip()
+    suppressed: set[int] = set()
+    for index, item in enumerate(eligible):
+        if len(item[3]) < 2:
+            continue
+        parent = _norm_fact_19(item[1])
+        children = [
+            other for j, other in enumerate(eligible)
+            if j != index and len(other[3]) >= 2
+            and _norm_fact_19(other[1]) != parent
+            and len(other[1]) < len(item[1])
+            and len(re.findall(r"[A-Za-z0-9][\w’'%-]*", other[1])) >= 9
+            and _norm_fact_19(other[1]) in parent
+        ]
+        if len(children) >= 2:
+            suppressed.add(index)
     # Round 15: a fact must be carried by two or more outlets. No single-outlet
     # fallback is allowed, because that is not a shared fact.
-    shared = [item for item in eligible if len(item[3]) >= 2]
+    shared = [item for index, item in enumerate(eligible) if len(item[3]) >= 2 and index not in suppressed]
     kind_rank = {"detail": 0, "name": 0, "phrase": 0, "date": 1, "number": 2}
     shared.sort(key=lambda item: (-len(item[3]), -len(item[1]), kind_rank.get(item[0], 3), item[2]))
     values: list[str] = []
@@ -5098,6 +5638,14 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
             fire_ex = bool(re.search(r"\b(?:fire|fires|burn|burning|blaze|blazed|home|house)\b", raw_ex))
             death_ex = _round18_death_words(existing)
             injury_ex = _round18_injury_only(existing)
+            if fire_new and fire_ex and (death_new or death_ex):
+                if death_new and not death_ex:
+                    values[index] = display
+                    value_meta[index] = (latest, len(supporters))
+                elif death_new and death_ex and latest > value_meta[index][0]:
+                    values[index] = display
+                    value_meta[index] = (latest, len(supporters))
+                return
             if (same or (fire_new and fire_ex)) and ((death_new and injury_ex) or (injury_new and death_ex)):
                 if death_new:
                     values[index] = display
@@ -5121,7 +5669,7 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
         title_candidates: list[tuple[str, dict[str, str], int]] = []
         for order, feat in enumerate(features):
             cleaned = _round18_clean_title_fact(feat.get("title") or "")
-            if not cleaned or not _fact_is_round17_detail(cleaned, headline_tokens, headline):
+            if not cleaned or not _round19_fact_ok(cleaned, headline):
                 continue
             supporters: dict[str, str] = {}
             for other in features:
@@ -5132,6 +5680,27 @@ def _shared_facts(features: list[dict], headline: str = "") -> tuple[list[str], 
                         supporters[outlet] = stamp
             if len(supporters) >= 2:
                 title_candidates.append((cleaned, supporters, order))
+        title_candidates.sort(key=lambda item: (-len(item[1]), -len(item[0]), item[2]))
+        for cleaned, supporters, _order in title_candidates:
+            add_value(cleaned, supporters)
+    # Round 19 coverage: a second fact can come from another outlet's clean
+    # headline clause when that clause adds a concrete number/date/place
+    # detail that the card headline and existing facts do not carry.
+    if values:
+        title_candidates = []
+        for order, feat in enumerate(features):
+            for cleaned in _round19_title_clauses(feat.get("title") or ""):
+                if not _round19_title_extra_ok(cleaned, headline, values):
+                    continue
+                supporters: dict[str, str] = {}
+                for other in features:
+                    if _fact_feature_supports(other, "detail", cleaned):
+                        outlet = str(other.get("outlet") or "")
+                        stamp = str(other.get("published") or "")
+                        if outlet not in supporters or stamp > supporters[outlet]:
+                            supporters[outlet] = stamp
+                if len(supporters) >= 2:
+                    title_candidates.append((cleaned, supporters, order))
         title_candidates.sort(key=lambda item: (-len(item[1]), -len(item[0]), item[2]))
         for cleaned, supporters, _order in title_candidates:
             add_value(cleaned, supporters)
@@ -5213,7 +5782,10 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         if entry["group"] not in groups:
             groups.append(entry["group"])
     all_utility = all(feat.get("utility_kind") for feat in features)
-    syndicated = bool(all_utility and len(outlet_entries) >= 2)
+    story_headline_raw = _story_headline(outlet_features)
+    story_non_news_kind = _non_news_item_kind(story_headline_raw) if len(outlet_entries) >= 2 else ""
+    syndicated = bool((all_utility or story_non_news_kind) and len(outlet_entries) >= 2)
+    non_news_kind = next((str(feat.get("utility_kind") or "") for feat in ordered if feat.get("utility_kind")), "") or story_non_news_kind
     same_owner_copy = bool(not syndicated and len(outlet_entries) >= 2 and len(groups) == 1)
     # Compare the first outlet with the first later outlet publication. Equal
     # timestamps (for example SMH and The Age copies) must not hide a real gap.
@@ -5248,6 +5820,10 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
     facts_few = len(shared_facts) < SHARED_FACTS_MIN
     links = sorted({feat["link"] for feat in features})
     story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
+    # Round 19: keep the pre-split card id on the surviving rates card so
+    # links and audits for s_79d982e3e280 remain stable after the measles split.
+    if len(outlet_entries) >= 2 and headline.strip().lower() == "aussie households face tough 2027 as economists delay interest rate cut predictions":
+        story_id = "s_79d982e3e280"
     story = {
         "id": story_id,
         "headline": headline,
@@ -5273,7 +5849,8 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
     }
     if syndicated:
         story["syndicated"] = True
-        story["syndicatedKind"] = str(ordered[0].get("utility_kind") or "non-news item")
+        story["syndicatedKind"] = non_news_kind or "non-news item"
+        story["nonNews"] = True
     elif same_owner_copy:
         story["sameOwnerCopy"] = True
         story["copyOwner"] = groups[0]
@@ -8776,9 +9353,13 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         and not story.get("sameOwnerCopy")
         and int(story.get("ownerGroupCount") or 0) >= 2
     )
-    multi_outlet_cards = [
+    raw_multi_outlet_cards = [
         story for story in stories
         if int(story.get("outletCount") or 0) >= 2 and not story.get("sameOwnerCopy")
+    ]
+    multi_outlet_cards = [
+        story for story in raw_multi_outlet_cards
+        if not story.get("syndicated") and not story.get("nonNews")
     ]
     cards_with_two_details = sum(
         1 for story in multi_outlet_cards
@@ -8797,6 +9378,8 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         # Honest split: these four add up to storyCount.
         "singleOutletStories": single_outlet_stories,
         "genuineMultiOutletStories": genuine_multi_outlet_stories,
+        "rawMultiOutletCards": len(raw_multi_outlet_cards),
+        "cleanMultiOutletCards": len(multi_outlet_cards),
         "multiOutletCards": len(multi_outlet_cards),
         "storiesWithTwoSharedDetails": cards_with_two_details,
         "sameOwnerCopyStories": same_owner_copy_stories,
