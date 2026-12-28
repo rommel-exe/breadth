@@ -1,0 +1,42 @@
+{
+  "round": 22,
+  "note": "Six live lines from the Round 22 source-truth audit; each pattern must not appear in that card line type.",
+  "cases": [
+    {
+      "card_id": "s_a7e4be438ebe",
+      "line_type": "shared_fact",
+      "must_not_contain": "separate breach|hackers stole",
+      "article_says": "Supré is the current event; hackers may have / potentially stole card details."
+    },
+    {
+      "card_id": "s_85c49d0c5536",
+      "line_type": "shared_fact",
+      "must_not_contain": "missing, feared dead",
+      "article_says": "Divers located a body; the father has died."
+    },
+    {
+      "card_id": "s_765100dc1ab3",
+      "line_type": "shared_fact",
+      "must_not_contain": "they were pulled",
+      "article_says": "The woman died in the home; only the man was taken out."
+    },
+    {
+      "card_id": "s_286b549b59f3",
+      "line_type": "shared_fact",
+      "must_not_contain": "will premiere",
+      "article_says": "The performance went on as planned; card is after the Dec 24 premiere."
+    },
+    {
+      "card_id": "s_1b436cd0771b",
+      "line_type": "detail",
+      "must_not_contain": "sinks",
+      "article_says": "Debate was delayed until February; not killed."
+    },
+    {
+      "card_id": "s_ccdcf9524509",
+      "line_type": "detail",
+      "must_not_contain": "halves her daughter",
+      "article_says": "Headline is disability-worker pay; detail was about a mother’s care hours."
+    }
+  ]
+}

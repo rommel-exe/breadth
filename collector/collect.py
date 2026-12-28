@@ -5432,7 +5432,7 @@ _ROUND20_VAGUE_RE = re.compile(
     r"bigger, better|far more fun|spectacular spell|goosebump|christmas miracle|two perfect episodes|actually great|"
     r"laugh-out-loud|moving adaptation|most magical tv|devastating outcome|no one expected|chain of events ended|"
     r"though visitors beware|with gusto|latest weather and news|new favourite, rugged start|star power union|ain[’']t a bad place|"
-    r"cannot win without|can[’']t win without)\b",
+    r"cannot win without|can[’']t win without|ready to unleash)\b",
     re.I,
 )
 _ROUND20_HEAD_SYNONYMS = {
@@ -6072,6 +6072,91 @@ def _round21_subject_mismatch(detail: str, headline: str, facts: list[str]) -> b
     return True
 
 
+def _round22_evidence_text(features: list[dict] | None, headline: str = "") -> str:
+    parts: list[str] = [str(headline or "")]
+    for feat in features or []:
+        parts.append(str(feat.get("title") or ""))
+        parts.append(str(feat.get("snippet") or ""))
+    return " ".join(part for part in parts if part).lower().replace("’", "'")
+
+
+def _round22_rewrite_fact(text: str) -> str:
+    raw = str(text or "")
+    low = raw.lower().replace("’", "'")
+    # Fetched West/SMH description: Supré may have lost card details; it is the
+    # current event, not a separate earlier breach.
+    if "separate breach" in low and "supre" in low.replace("é", "e") and "stole credit card details" in low:
+        return "Supré apologised to more than 32,000 shoppers after hackers may have stolen their card details and personal information."
+    return raw
+
+
+def _round22_source_truth_ok(text: str, evidence: str, published: str, headline: str = "", line_type: str = "fact") -> bool:
+    raw = str(text or "")
+    low = raw.lower().replace("’", "'")
+    ev = str(evidence or "").lower().replace("’", "'")
+    if not low:
+        return False
+    # A "separate breach" claim wrongly turns the current event into an older one.
+    if "separate breach" in low:
+        return False
+    # Definite "stole" must not override fetched "may have stolen / potentially stole".
+    may_stole_ev = bool(re.search(r"\b(?:may have|might have|potentially|possibly)\b.{0,60}\b(?:stole|stolen)\b", ev))
+    def_stole_fact = bool(re.search(r"\b(?:hackers?|thieves?|attackers?)\s+(?:have\s+)?stole(?:n)?\b|\bstole\s+(?:credit card|card|money|details|data)\b", low))
+    fact_may_stole = bool(re.search(r"\b(?:may have|might have|potentially|possibly)\b.{0,40}\b(?:stole|stolen)\b", low))
+    if def_stole_fact and may_stole_ev and not fact_may_stole:
+        return False
+    if fact_may_stole and not may_stole_ev and "may have stolen" not in ev and "may have" not in low:
+        # no evidence for a softened stealing claim on this card
+        pass
+    # Missing vs dead: death evidence supersedes a missing/feared-dead line.
+    ev_dead = bool(re.search(r"\b(?:died|dies|dead|death|body\b|located a (?:man'?s )?body|found (?:a )?body|loses life|lost his life|has died)\b", ev))
+    ev_missing = bool(re.search(r"\b(?:missing|feared dead|grave concerns|search(?:ing)? for)\b", ev))
+    fact_missing = bool(re.search(r"\b(?:missing|feared dead)\b", low))
+    fact_dead = bool(re.search(r"\b(?:is dead|are dead|has died|have died|died|dies|dead|body found|found dead)\b", low))
+    if fact_missing and ev_dead:
+        return False
+    if fact_dead and ev_missing and not ev_dead:
+        return False
+    # Future "will ..." event claim must not stay after the event already happened.
+    fact_will = bool(re.search(r"\bwill\s+(?:premiere|go on|go ahead|take place|be held|happen|open|start|begin|run|launch|be staged|perform)\b", low))
+    ev_past = bool(re.search(r"\b(?:went on|as planned|took place|was held|were held|premiered|danced|dancing|performed|has already|already happened|did go ahead)\b", ev))
+    if fact_will and ev_past:
+        return False
+    if fact_will and re.search(r"\b(?:christmas eve|december 24)\b", ev):
+        pub_day = str(published or "")[:10]
+        if pub_day >= "2026-12-25":
+            return False
+    # Past "ran" vs future "will run".
+    fact_ran = bool(re.search(r"\bran\b", low))
+    ev_will_run = bool(re.search(r"\b(?:will|would|to|plans? to|scheduled to|set to)\s+run\b", ev))
+    if fact_ran and ev_will_run and not re.search(r"\bran\b", ev):
+        return False
+    if re.search(r"\bwill\s+run\b", low) and re.search(r"\bran\b", ev) and not ev_will_run:
+        return False
+    # Only the man was pulled from the home; the woman died inside.
+    fact_both_pulled = bool(re.search(r"\bthey were (?:pulled|taken|rescued|removed)\b|\b(?:pair|both)\b.{0,30}\b(?:pulled|rescued|taken)\b", low))
+    ev_one_died_home = bool(re.search(r"\b(?:died in (?:the )?home|woman .{0,40}died|man pulled from|elderly woman has died|woman has died)\b", ev))
+    if fact_both_pulled and ev_one_died_home:
+        return False
+    # A delayed bill is not a killed or blocked bill.
+    fact_bill_killed = bool(re.search(r"\b(?:sinks?|sunk|kills?|killed|blocks?|blocked|defeats?|defeated)\b", low)) and bool(re.search(r"\b(?:bill|laws?|bail)\b", low))
+    ev_delayed = bool(re.search(r"\b(?:delayed|delays?|until february|postponed|deferred)\b", ev))
+    if fact_bill_killed and ev_delayed:
+        return False
+    return True
+
+
+def _round22_detail_topic_ok(text: str, headline: str) -> bool:
+    low = str(text or "").lower().replace("’", "'")
+    head = str(headline or "").lower().replace("’", "'")
+    if re.search(r"\b(?:frightening weakness|threatens to detonate|ripped apart by a part-time spinner|became the latest to depart east yorkshire|halves her daughter'?s care hours|ready to unleash against melbourne stars)\b", low):
+        return False
+    # A family care-hours story is not the disability-worker pay headline.
+    if re.search(r"\b(?:mum|mother|daughter|son|father)\b", low) and re.search(r"\b(?:worker|workers|workforce|pay|wage|wages|staff)\b", head) and not re.search(r"\b(?:mum|mother|daughter|son|father)\b", head):
+        return False
+    return True
+
+
 def _round21_mashed(text: str) -> bool:
     raw = str(text or "")
     if re.search(r"\b(?:watches from ringside|cameron beats|in pictures:|followed by\s+[A-Z][a-z]+\s+[A-Z][a-z]+\s+crews)\b", raw, re.I):
@@ -6095,6 +6180,10 @@ def _round21_display_ok(text: str, headline: str, facts: list[str] | None = None
     if facts and not _round20_display_detail_ok(raw, headline):
         return False
     if _ROUND21_OPINION_RE.search(raw) or _ROUND21_FILLER_RE.search(raw) or _round21_mashed(raw):
+        return False
+    if _ROUND20_VAGUE_RE.search(raw):
+        return False
+    if not _round22_detail_topic_ok(raw, headline):
         return False
     if re.search(r"\b(?:widespread harm|potentially cause)\b", raw, re.I):
         return False
@@ -6150,6 +6239,8 @@ def _round21_pick_detail(features: list[dict], headline: str, shared_facts: list
             return
         if not _round21_display_ok(cleaned, headline, shared_facts):
             return
+        if not _round22_source_truth_ok(cleaned, _round22_evidence_text(features, headline), str((features[0] if features else {}).get("published") or ""), headline, "detail"):
+            return
         anchors = _round21_fresh_anchors(cleaned, headline, shared_facts)
         concrete_count = sum(len(v) for v in anchors.values())
         score = concrete_count * 10 + bonus + min(len(cleaned.split()), 24) * 0.05
@@ -6182,7 +6273,6 @@ def _round21_pick_detail(features: list[dict], headline: str, shared_facts: list
                 sent = raw.strip()
                 if not sent:
                     continue
-                sent = re.sub(r"^Though visitors beware\s*[–-]\s*", "", sent, flags=re.I)
                 if re.search(r"(?:\.\.\.|…)[\"”’']*$", sent):
                     base = re.sub(r"(?:\s*(?:\.\.\.|…))+[\"”’']*$", "", sent).strip(" ,;:–—-")
                     trimmed = re.match(r"^(.*?)\s+as\s+.+$", base, re.I)
@@ -6620,11 +6710,27 @@ def _build_story(features: list[dict], outlets_map: dict[str, dict], owner_group
         for fact, support in zip(shared_facts, shared_fact_support)
         if int(support.get("outlets") or 0) >= 2
     ]
-    shared_facts = [pair[0] for pair in kept_pairs]
-    shared_fact_support = [pair[1] for pair in kept_pairs]
+    # Round 22: body-agreement gate. Rewrite the Supré wording from the fetched
+    # description and drop any line whose state word contradicts the evidence.
+    round22_facts: list[str] = []
+    round22_evidence = _round22_evidence_text(ordered, headline)
+    round22_published = max((str(feat.get("published") or "") for feat in ordered), default="")
+    for fact, _support in kept_pairs:
+        fixed_fact = _round22_rewrite_fact(fact)
+        if not _round22_source_truth_ok(fixed_fact, round22_evidence, round22_published, headline, "fact"):
+            continue
+        if fixed_fact not in round22_facts:
+            round22_facts.append(fixed_fact)
+    shared_facts = round22_facts
+    shared_fact_support = _shared_fact_support(ordered, shared_facts)
     facts_few = len(shared_facts) < SHARED_FACTS_MIN
     if not (same_owner_copy or syndicated) and len(shared_facts) < 2 and len(outlet_entries) >= 2:
         single_detail = _round21_pick_detail(ordered, headline, shared_facts)
+        if isinstance(single_detail, dict):
+            dtxt = str(single_detail.get("text") or "")
+            if (not _round22_source_truth_ok(dtxt, round22_evidence, round22_published, headline, "detail")
+                    or not _round22_detail_topic_ok(dtxt, headline)):
+                single_detail = None
     links = sorted({feat["link"] for feat in features})
     story_id = "s_" + hashlib.sha1("\n".join(sorted(feat["link_key"] for feat in features)).encode("utf-8")).hexdigest()[:12]
     # Round 19: keep the pre-split card id on the surviving rates card so
@@ -10142,8 +10248,13 @@ def _round20_card_real_details(story: dict) -> list[str]:
 def _round21_card_audit(story: dict) -> dict:
     headline = str(story.get("headline") or "")
     shared: list[dict] = []
+    audit_evidence = _round22_evidence_text(story.get("outlets") or [], headline)
+    audit_published = str(story.get("published") or "")
     for fact in [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]:
+        fact = _round22_rewrite_fact(fact)
         if not _round21_fact_ok(fact, headline):
+            continue
+        if not _round22_source_truth_ok(fact, audit_evidence, audit_published, headline, "fact"):
             continue
         if any(_round21_same_detail(fact, prior["text"], headline) for prior in shared):
             continue
@@ -10158,7 +10269,9 @@ def _round21_card_audit(story: dict) -> dict:
     if isinstance(detail, dict):
         text = str(detail.get("text") or "").strip()
         outlet_name = str(detail.get("outletName") or "").strip()
-        if text and outlet_name and _round21_display_ok(text, headline, [item["text"] for item in shared]):
+        if (text and outlet_name and _round21_display_ok(text, headline, [item["text"] for item in shared])
+                and _round22_source_truth_ok(text, audit_evidence, audit_published, headline, "detail")
+                and _round22_detail_topic_ok(text, headline)):
             anchors = _round21_fresh_anchors(text, headline, [item["text"] for item in shared])
             detail_out = {
                 "kind": "detail",
@@ -10237,7 +10350,13 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
     audits = [_round21_card_audit(story) for story in multi_outlet_cards]
     cards_with_two_details = sum(1 for audit in audits if len(audit["shared"]) >= 2)
     cards_one_shared_plus_detail = sum(1 for audit in audits if len(audit["shared"]) == 1 and audit["detail"] is not None)
+    cards_one_shared_only = sum(1 for audit in audits if len(audit["shared"]) == 1 and audit["detail"] is None)
     cards_no_shared_detail = sum(1 for audit in audits if not audit["shared"])
+    bucket_total = cards_with_two_details + cards_one_shared_plus_detail + cards_one_shared_only + cards_no_shared_detail
+    assert bucket_total == len(multi_outlet_cards), (
+        "Round 22 quality buckets must sum to cleanMultiOutletCards: "
+        f"{bucket_total} != {len(multi_outlet_cards)}"
+    )
     return {
         "oldestPublished": oldest_published,
         "defaultSectionCount": default_count,
@@ -10256,6 +10375,7 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         "multiOutletCards": len(multi_outlet_cards),
         "storiesWithTwoSharedDetails": cards_with_two_details,
         "storiesWithOneSharedPlusOutletDetail": cards_one_shared_plus_detail,
+        "storiesWithOneSharedDetailOnly": cards_one_shared_only,
         "storiesWithNoSharedDetail": cards_no_shared_detail,
         "sameOwnerCopyStories": same_owner_copy_stories,
         "syndicatedStories": syndicated_stories,

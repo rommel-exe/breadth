@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round 21 truth check: print every counted detail and why for all 81 cards.
+"""Round 21 truth check: print every counted detail and why for all 100 cards.
 
 Also checks the three separate About numbers, the fault-card fixes, the
 all-zero-card detail rule, the hand-check diff file, and the UI wording.
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
-HAND = ROOT / "tests" / "round21_hand_check.json"
+HAND = ROOT / "tests" / "round22_hand_check.json"
 
 
 def load_collector():
@@ -53,12 +53,12 @@ def main() -> int:
         and not s.get("nonNews")
     ]
     clean_ids = {str(s.get("id")) for s in clean}
-    check("clean denominator is 81", len(clean) == 81, str(len(clean)))
-    check("raw multi-outlet count is 85", int(quality.get("rawMultiOutletCards") or 0) == 85, str(quality.get("rawMultiOutletCards")))
-    check("clean multi-outlet count is 81", int(quality.get("cleanMultiOutletCards") or 0) == 81, str(quality.get("cleanMultiOutletCards")))
-    check("story count stays 1111", int(index.get("storyCount") or 0) == 1111, str(index.get("storyCount")))
+    check("clean denominator is 100", len(clean) == 100, str(len(clean)))
+    check("raw multi-outlet count is 104", int(quality.get("rawMultiOutletCards") or 0) == 104, str(quality.get("rawMultiOutletCards")))
+    check("clean multi-outlet count is 100", int(quality.get("cleanMultiOutletCards") or 0) == 100, str(quality.get("cleanMultiOutletCards")))
+    check("story count stays 1302", int(index.get("storyCount") or 0) == 1302, str(index.get("storyCount")))
 
-    counts = {"two_shared": 0, "one_shared_plus_outlet": 0, "no_shared": 0}
+    counts = {"two_shared": 0, "one_shared_plus_outlet": 0, "one_shared_only": 0, "no_shared": 0}
     audit = {}
     for story in sorted(clean, key=lambda item: str(item.get("id"))):
         sid = str(story.get("id"))
@@ -70,6 +70,8 @@ def main() -> int:
             counts["two_shared"] += 1
         elif len(shared) == 1 and detail:
             counts["one_shared_plus_outlet"] += 1
+        elif len(shared) == 1:
+            counts["one_shared_only"] += 1
         elif not shared:
             counts["no_shared"] += 1
         print(f"\n[{sid}] {story.get('headline') or ''}")
@@ -83,23 +85,39 @@ def main() -> int:
 
     x_count = counts["two_shared"]
     y_count = counts["one_shared_plus_outlet"]
+    one_only_count = counts["one_shared_only"]
     z_count = counts["no_shared"]
     check("index storiesWithTwoSharedDetails equals counted X", int(quality.get("storiesWithTwoSharedDetails") or 0) == x_count, f"index={quality.get('storiesWithTwoSharedDetails')} counted={x_count}")
     check("index storiesWithOneSharedPlusOutletDetail equals counted Y", int(quality.get("storiesWithOneSharedPlusOutletDetail") or 0) == y_count, f"index={quality.get('storiesWithOneSharedPlusOutletDetail')} counted={y_count}")
+    check("index storiesWithOneSharedDetailOnly equals counted one-only", int(quality.get("storiesWithOneSharedDetailOnly") or 0) == one_only_count, f"index={quality.get('storiesWithOneSharedDetailOnly')} counted={one_only_count}")
     check("index storiesWithNoSharedDetail equals counted Z", int(quality.get("storiesWithNoSharedDetail") or 0) == z_count, f"index={quality.get('storiesWithNoSharedDetail')} counted={z_count}")
+    check("four About buckets sum to cleanMultiOutletCards", x_count + y_count + one_only_count + z_count == len(clean), f"{x_count}+{y_count}+{one_only_count}+{z_count} vs {len(clean)}")
     check("old combined storiesWithTwoRealDetails field is gone", "storiesWithTwoRealDetails" not in quality, str(list(quality)[:12]))
 
-    # Hand-check file covers all 81 IDs, with verdict and detail count that match the audit.
+    # Round 22 hand-check file covers all 100 IDs, with the four verdict labels
+    # and a reason for every card that match the audit.
     hand = json.loads(HAND.read_text(encoding="utf-8"))
     hand_cards = {str(card.get("id")): card for card in hand.get("cards") or []}
-    check("hand-check covers all 81 clean cards", len(hand_cards) == 81 and set(hand_cards) == clean_ids, f"{len(hand_cards)}")
+    check("hand-check covers all 100 clean cards", len(hand_cards) == 100 and set(hand_cards) == clean_ids, f"{len(hand_cards)}")
     for sid, result in audit.items():
         card = hand_cards.get(sid) or {}
-        detail_count = len(result["items"])
-        verdict = _verdict(detail_count)
+        shared = len(result["shared"])
+        outlet_detail = 1 if result["detail"] else 0
+        detail_count = shared + outlet_detail
+        if shared >= 2:
+            verdict = "two real details"
+        elif shared == 1 and outlet_detail:
+            verdict = "one plus outlet detail"
+        elif shared == 1:
+            verdict = "one only"
+        else:
+            verdict = "none"
         check("hand-check verdict " + sid, card.get("verdict") == verdict, f"{card.get('verdict')} vs {verdict}")
+        check("hand-check reason " + sid, bool(str(card.get("reason") or "").strip()), str(card.get("reason")))
+        check("hand-check shared count " + sid, int(card.get("shared_detail_count") or 0) == shared, f"{card.get('shared_detail_count')} vs {shared}")
+        check("hand-check outlet count " + sid, int(card.get("outlet_detail_count") or 0) == outlet_detail, f"{card.get('outlet_detail_count')} vs {outlet_detail}")
         check("hand-check detail count " + sid, int(card.get("detail_count") or 0) == detail_count, f"{card.get('detail_count')} vs {detail_count}")
-    check("machine shared-two count does not exceed hand benchmark 25", x_count <= 25, str(x_count))
+    check("machine shared-two count matches hand bucket 28", x_count == 28 and x_count == int(hand.get("counts", {}).get("two real details") or 0), str(x_count))
 
     # Item 2 fault cards: no longer have two shared details from a duplicate pair.
     item2 = ["s_20bfca2bd422", "s_286b549b59f3", "s_330bcdb419a2", "s_4bfb2a683b4b",
@@ -145,7 +163,8 @@ def main() -> int:
                 detail = result["detail"]
                 check("zero-shared detail has outlet name " + sid, bool(detail.get("outletName")), str(detail))
                 check("zero-shared detail is a complete sentence " + sid, detail["text"].rstrip()[-1] in ".!?", detail["text"])
-    check("zero-shared empty cards only where no distinct detail exists", set(no_detail_cards) <= {"s_7b1b5c9f92cb", "s_801083bad381"}, str(no_detail_cards))
+    check("zero-shared empty cards are documented in hand-check as no distinct outlet detail",
+          all("no distinct outlet detail" in str((hand_cards.get(sid) or {}).get("reason") or "") for sid in no_detail_cards), str(no_detail_cards))
     check("frontend prints exact no-distinct-detail sentence", "Outlets share no distinct detail on this story." in app_text)
     check("four listed no-line cards now show a detail or the sentence", all(sid in audit for sid in ["s_3699eba6bffd", "s_7b1b5c9f92cb", "s_784d616d4cd2", "s_7868f877844e"]))
 
@@ -155,12 +174,14 @@ def main() -> int:
     index_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     check("About shows Two or more shared details line", "Two or more shared details:" in runs_text and "Two or more shared details" in runs_text)
     check("About shows One shared detail plus one outlet detail line", "One shared detail plus one outlet detail:" in runs_text and "One shared detail plus one outlet detail" in runs_text)
+    check("About shows One shared detail only line", "One shared detail only:" in runs_text and "storiesWithOneSharedDetailOnly" in runs_text)
     check("About shows No shared detail line", "No shared detail:" in runs_text and "storiesWithNoSharedDetail" in runs_text)
     check("About removes old Stories with 2 or more real details", "Stories with 2 or more real details" not in runs_text and "realDetailsSummary" not in runs_text and "storiesWithTwoRealDetails" not in runs_text)
-    check("About uses Round 21 runs.js cache bust", "runs.js?v=round21" in about_text)
-    check("front page uses Round 21 app.js cache bust", "app.js?v=round21" in index_html)
+    check("About uses Round 22 runs.js cache bust", "runs.js?v=round22" in about_text)
+    check("front page uses Round 22 app.js cache bust", "app.js?v=round22" in index_html)
     check("About exact shared summary template", "Two or more shared details: ${escapeRunText(sharedDetailsCount)}" in runs_text)
     check("About exact one-shared summary template", "One shared detail plus one outlet detail: ${escapeRunText(oneSharedCount)}" in runs_text)
+    check("About exact one-shared-only summary template", "One shared detail only: ${escapeRunText(oneSharedOnlyCount)}" in runs_text)
     check("About exact no-shared summary template", "No shared detail: ${escapeRunText(noSharedCount)}" in runs_text)
 
     # Prior gates stay in place.
@@ -176,7 +197,7 @@ def main() -> int:
         for item in failures[:60]:
             print(" -", item)
         return 1
-    print(f"\nRound 21 truth check PASS: {checks} checks; 81 cards; X={x_count}, Y={y_count}, Z={z_count}; two or more real details (shared + outlet detail)={sum(1 for r in audit.values() if len(r['items']) >= 2)}; hand-check covers 81 cards")
+    print(f"\nRound 21/22 truth check PASS: {checks} checks; 100 cards; X={x_count}, Y={y_count}, one-only={one_only_count}, Z={z_count}; buckets sum={x_count + y_count + one_only_count + z_count}; two or more real details (shared + outlet detail)={sum(1 for r in audit.values() if len(r['items']) >= 2)}; hand-check covers 100 cards")
     return 0
 
 

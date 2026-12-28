@@ -305,8 +305,8 @@ try {
   const cleanQualityText = quality["Multi-outlet cards (clean news)"] || "";
   check(
     "About shows raw and clean multi-outlet counts",
-    Number(q.rawMultiOutletCards) >= 85
-      && cleanDen >= 81
+    Number(q.rawMultiOutletCards) >= 100
+      && cleanDen >= 100
       && Number(q.multiOutletCards) === cleanDen
       && rawQualityText.includes(String(q.rawMultiOutletCards))
       && cleanQualityText.includes(String(cleanDen)),
@@ -342,6 +342,23 @@ try {
     String(oneSharedSummary || "").replace(/\s+/g, " ").trim() === `One shared detail plus one outlet detail: ${Number(q.storiesWithOneSharedPlusOutletDetail)} of ${cleanDen}`,
     `summary="${String(oneSharedSummary || "").replace(/\s+/g, " ").trim()}"`
   );
+  const oneSharedOnlyText = quality["One shared detail only"] || "";
+  const oneSharedOnlyMatch = oneSharedOnlyText.match(/(\d+)\s+of\s+(\d+)/);
+  const oneSharedOnlySummary = await page.locator("#oneSharedOnlySummary").textContent().catch(() => "");
+  check(
+    "About shows one shared detail only and matches clean index",
+    Boolean(oneSharedOnlyMatch)
+      && Number(oneSharedOnlyMatch[1]) === Number(q.storiesWithOneSharedDetailOnly)
+      && Number(oneSharedOnlyMatch[2]) === cleanDen,
+    `row="${oneSharedOnlyText}", index=${q.storiesWithOneSharedDetailOnly} of ${cleanDen}`
+  );
+  check(
+    "About renders the exact one-shared-only summary sentence from data",
+    String(oneSharedOnlySummary || "").replace(/\s+/g, " ").trim() === `One shared detail only: ${Number(q.storiesWithOneSharedDetailOnly)} of ${cleanDen}`,
+    `summary="${String(oneSharedOnlySummary || "").replace(/\s+/g, " ").trim()}"`
+  );
+  const bucketSum = Number(q.storiesWithTwoSharedDetails) + Number(q.storiesWithOneSharedPlusOutletDetail) + Number(q.storiesWithOneSharedDetailOnly) + Number(q.storiesWithNoSharedDetail);
+  check("About four shared-detail buckets sum to clean multi-outlet cards", bucketSum === cleanDen, `${q.storiesWithTwoSharedDetails}+${q.storiesWithOneSharedPlusOutletDetail}+${q.storiesWithOneSharedDetailOnly}+${q.storiesWithNoSharedDetail}=${bucketSum} vs ${cleanDen}`);
   const noSharedText = quality["No shared detail"] || "";
   const noSharedMatch = noSharedText.match(/(\d+)\s+of\s+(\d+)/);
   const noSharedSummary = await page.locator("#noSharedDetailSummary").textContent().catch(() => "");
@@ -380,25 +397,25 @@ try {
   await page.waitForTimeout(200);
   check("no horizontal overflow at desktop width (About)", await scrollWidthOk(page));
 
-  // Round 21 live DOM card samples (searched on the deployed page).
+  // Round 22 live DOM card samples (searched on the deployed page).
   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#feed > article.article", { timeout: 60000 });
   const liveSamples = [
-    ["s_ec44630ac263", "tunnel escape"],
-    ["s_f521e437bc06", "Nepal flood survivors"],
-    ["s_64e8cbf9ab1f", "JK Rowling loves the new Harry Potter"],
-    ["s_f032449133ae", "Sheikh Hasina plans to return home"],
-    ["s_a4d03225dc54", "First trailer for The Legend of Zelda movie"],
-    ["s_330bcdb419a2", "Pope Leo prays for"],
-    ["s_3872db8bec68", "Jake Paul"],
-    ["s_7b1b5c9f92cb", "Urgent calls for tougher regulation on smart glasses"],
+    ["s_a7e4be438ebe", "Card details stolen"],
+    ["s_85c49d0c5536", "Kangaroo Lake"],
+    ["s_765100dc1ab3", "Elderly woman dies"],
+    ["s_286b549b59f3", "theatre was bombed"],
+    ["s_1b436cd0771b", "Victorian Coalition fury"],
+    ["s_ccdcf9524509", "NDIS freeze"],
+    ["s_4d5d5bdb3f4d", "Jelena Dokic announces engagement"],
+    ["s_7336298cd650", "Queen Camilla misses royal family"],
   ];
   for (const [sid, query] of liveSamples) {
     await page.locator("#search").fill(query);
     await page.waitForTimeout(350);
     const card = page.locator("article.story-card").first();
     const text = (await card.count()) ? (await card.innerText()).replace(/\s+/g, " ").trim() : "NOT FOUND IN LIVE DOM";
-    console.log(`ROUND21_LIVE_CARD ${sid} :: ${text}`);
+    console.log(`ROUND22_LIVE_CARD ${sid} :: ${text}`);
     await page.locator("#search").fill("");
     await page.waitForTimeout(80);
   }
@@ -406,10 +423,10 @@ try {
     .then(() => page.waitForSelector("#dataQuality dl.quality-list", { timeout: 60000 }))
     .then(() => page.locator("#dataQuality").innerText())
     .catch(() => "");
-  console.log("ROUND21_ABOUT_SUMMARIES :: " + ["#sharedDetailsSummary", "#oneSharedDetailSummary", "#noSharedDetailSummary"].map(async (sel) => (await page.locator(sel).textContent().catch(() => "")) || "").join(" | "));
-  for (const sel of ["#sharedDetailsSummary", "#oneSharedDetailSummary", "#noSharedDetailSummary"]) {
+  console.log("ROUND22_ABOUT_SUMMARIES :: " + [await page.locator("#sharedDetailsSummary").textContent().catch(() => ""), await page.locator("#oneSharedDetailSummary").textContent().catch(() => ""), await page.locator("#oneSharedOnlySummary").textContent().catch(() => ""), await page.locator("#noSharedDetailSummary").textContent().catch(() => "")].map((line) => String(line || "").replace(/\s+/g, " ").trim()).join(" | "));
+  for (const sel of ["#sharedDetailsSummary", "#oneSharedDetailSummary", "#oneSharedOnlySummary", "#noSharedDetailSummary"]) {
     const line = await page.locator(sel).textContent().catch(() => "");
-    console.log(`ROUND21_ABOUT_LINE ${sel} :: ${String(line || "").replace(/\s+/g, " ").trim()}`);
+    console.log(`ROUND22_ABOUT_LINE ${sel} :: ${String(line || "").replace(/\s+/g, " ").trim()}`);
   }
 } finally {
   await browser.close();

@@ -150,6 +150,7 @@ function renderDataQuality(index, outletsData, healthData) {
     ["Multi-outlet cards (clean news)", countText(quality.cleanMultiOutletCards ?? quality.multiOutletCards, "cards")],
     ["Two or more shared details", `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
     ["One shared detail plus one outlet detail", `${runNumber(quality.storiesWithOneSharedPlusOutletDetail ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
+    ["One shared detail only", `${runNumber(quality.storiesWithOneSharedDetailOnly ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
     ["No shared detail", `${runNumber(quality.storiesWithNoSharedDetail ?? 0)} of ${runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0)}`],
     ["Same-owner copy cards", countText(quality.sameOwnerCopyStories ?? 0, "cards")],
     ["Syndicated non-news cards", countText(quality.syndicatedStories ?? 0, "cards")],
@@ -176,9 +177,11 @@ function renderDataQuality(index, outletsData, healthData) {
   const cleanDenominator = runNumber(quality.cleanMultiOutletCards ?? quality.multiOutletCards ?? 0);
   const sharedDetailsCount = `${runNumber(quality.storiesWithTwoSharedDetails ?? 0)} of ${cleanDenominator}`;
   const oneSharedCount = `${runNumber(quality.storiesWithOneSharedPlusOutletDetail ?? 0)} of ${cleanDenominator}`;
+  const oneSharedOnlyCount = `${runNumber(quality.storiesWithOneSharedDetailOnly ?? 0)} of ${cleanDenominator}`;
   const noSharedCount = `${runNumber(quality.storiesWithNoSharedDetail ?? 0)} of ${cleanDenominator}`;
   wrap.innerHTML = `<p id="sharedDetailsSummary" class="quality-shared-details">Two or more shared details: ${escapeRunText(sharedDetailsCount)}</p>
     <p id="oneSharedDetailSummary" class="quality-shared-details">One shared detail plus one outlet detail: ${escapeRunText(oneSharedCount)}</p>
+    <p id="oneSharedOnlySummary" class="quality-shared-details">One shared detail only: ${escapeRunText(oneSharedOnlyCount)}</p>
     <p id="noSharedDetailSummary" class="quality-shared-details">No shared detail: ${escapeRunText(noSharedCount)}</p>
     <dl class="quality-list">${detail}</dl>
     <h3 class="quality-subhead">Outlet notes</h3>

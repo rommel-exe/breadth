@@ -3,28 +3,73 @@
   "split_case": {
     "rates_id": "s_79d982e3e280",
     "rates_headline": "Aussie households face tough 2027 as economists delay interest rate cut predictions",
-    "rates_outlets": ["mercury", "herald-sun"],
+    "rates_outlets": [
+      "mercury",
+      "herald-sun"
+    ],
     "measles_id": "s_93324e877b17",
     "measles_headline": "Experts warn of ‘massive surge’ in measles cases in 2027 as vaccination rates decline",
     "measles_outlet": "guardian-au",
     "measles_fact": "Experts warn of ‘massive surge’ in measles cases in 2027 as vaccination rates decline"
   },
   "opinion_fixtures": [
-    {"card_id": "s_1b436cd0771b", "fact": "Jess Wilson’s Christmas Eve bail laws defeat a wake-up call"},
-    {"card_id": "s_94d399b75126", "fact": "Three final session wickets keep Australia alive in Melbourne"},
-    {"card_id": "s_1dbb17058bec", "fact": "Clint Eastwood’s career, as an actor and director, became a reflection of American culture"}
+    {
+      "card_id": "s_1b436cd0771b",
+      "fact": "Jess Wilson’s Christmas Eve bail laws defeat a wake-up call"
+    },
+    {
+      "card_id": "s_94d399b75126",
+      "fact": "Three final session wickets keep Australia alive in Melbourne"
+    },
+    {
+      "card_id": "s_1dbb17058bec",
+      "fact": "Clint Eastwood’s career, as an actor and director, became a reflection of American culture"
+    }
   ],
   "restatement_fixtures": [
-    {"card_id": "s_20cf914f0254", "headline": "Middle East energy giant returns with $615 million deal for piece of Browse gas project", "fact": "Woodside sells stake in Browse gas project to Abu Dhabi giant"},
-    {"card_id": "s_6ba08a87c029", "headline": "WA iron ore: Fortescue seals deal with China’s iron ore cartel CMRG", "fact": "Fortescue irons out China ore deal but sales take a hit"},
-    {"card_id": "s_827d3facdd46", "headline": "Serbia’s Saicic tipped to win presidential vote", "fact": "Serbia's Saicic tipped to win presidential vote"},
-    {"card_id": "s_801083bad381", "headline": "Gruev own goal costs Leeds dear", "fact": "Gruev own goal costs Leeds dear"},
-    {"card_id": "s_1aae61323d75", "headline": "Dutch court bans sale of Meta smart glasses over personal privacy concerns", "fact": "A Dutch court has ordered an immediate ban on the sale of Meta glasses"}
+    {
+      "card_id": "s_20cf914f0254",
+      "headline": "Middle East energy giant returns with $615 million deal for piece of Browse gas project",
+      "fact": "Woodside sells stake in Browse gas project to Abu Dhabi giant"
+    },
+    {
+      "card_id": "s_6ba08a87c029",
+      "headline": "WA iron ore: Fortescue seals deal with China’s iron ore cartel CMRG",
+      "fact": "Fortescue irons out China ore deal but sales take a hit"
+    },
+    {
+      "card_id": "s_827d3facdd46",
+      "headline": "Serbia’s Saicic tipped to win presidential vote",
+      "fact": "Serbia's Saicic tipped to win presidential vote"
+    },
+    {
+      "card_id": "s_801083bad381",
+      "headline": "Gruev own goal costs Leeds dear",
+      "fact": "Gruev own goal costs Leeds dear"
+    },
+    {
+      "card_id": "s_1aae61323d75",
+      "headline": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+      "fact": "A Dutch court has ordered an immediate ban on the sale of Meta glasses"
+    }
   ],
   "multi_event_fixture": "Bunnings warns of suspected cyberattack; Melbourne to Hobart yacht race cancelled",
   "recovered_cards": [
-    "s_cc57483d506e", "s_3699eba6bffd", "s_34ed595d863a", "s_51656d7cceec",
-    "s_547f1b46308c", "s_cd043eb9f5a2", "s_f032449133ae", "s_7b1b5c9f92cb"
+    "s_3699eba6bffd",
+    "s_34ed595d863a",
+    "s_51656d7cceec",
+    "s_547f1b46308c",
+    "s_cd043eb9f5a2",
+    "s_f032449133ae",
+    "s_7b1b5c9f92cb",
+    "s_85c49d0c5536",
+    "s_765100dc1ab3",
+    "s_1b436cd0771b"
   ],
-  "non_news_cards": ["s_82ab67abd777", "s_f3ab753b51be", "s_4e89aad14a1e", "s_1dbb17058bec"]
+  "non_news_cards": [
+    "s_82ab67abd777",
+    "s_f3ab753b51be",
+    "s_4e89aad14a1e",
+    "s_1dbb17058bec"
+  ]
 }
