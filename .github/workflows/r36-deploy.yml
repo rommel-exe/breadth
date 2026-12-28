@@ -1,0 +1,28 @@
+name: R36 deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and apply tar
+        run: |
+          curl -fsSL https://pomf2.lain.la/f/uxyyb79x.tar.gz -o /tmp/r36.tar.gz
+          tar -xzf /tmp/r36.tar.gz
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add collector/collect.py tests tools/round30_apply_live.py tools/tests.workflow.yml docs/app.js docs/runs.js docs/data/index.json docs/data/stories
+          git commit -m 'Round 36: verbatim quoted detail lines, stricter gate, fixtures and gates'
+          git push origin main
+      - name: Try to update Tests workflow
+        continue-on-error: true
+        run: |
+          cp tools/tests.workflow.yml .github/workflows/tests.yml
+          git add .github/workflows/tests.yml
+          git commit -m 'Round 36: add split adversarial checks and round 36 verbatim gate to Tests'
+          git push origin main || true
