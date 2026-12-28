@@ -753,11 +753,15 @@ function renderSyndicatedStoryCard(story) {
   const section = String(story.section || primary.section || "").trim() || "Section not stated";
   const snippet = String(primary.snippet || "").trim();
   const names = outlets.map((entry) => entry.outletName || outletInfo(entry.outlet).name || entry.outlet).filter(Boolean);
-  const sourceLine = names.length ? `Same syndicated item from ${names.join(", ")}.` : "Same syndicated item from more than one outlet.";
+  const isNonNews = Boolean(story.nonNews);
+  const countLabel = isNonNews ? "Puzzle, not a news story" : "Syndicated item";
+  const sourceLine = isNonNews
+    ? "Not a news story. Not counted as outlet coverage."
+    : (names.length ? `Same syndicated item from ${names.join(", ")}.` : "Same syndicated item from more than one outlet.");
   return `
-      <article class="article story-card syndicated-card" aria-label="${escapeHtml(`Syndicated item: ${story.headline || ""}`)}">
+      <article class="article story-card syndicated-card" aria-label="${escapeHtml(`${countLabel}: ${story.headline || ""}`)}">
         <div class="article-top story-top">
-          <span class="story-count">Syndicated item</span>
+          <span class="story-count">${escapeHtml(countLabel)}</span>
           <span class="section">${escapeHtml(section)}</span>
           <span class="time"><time datetime="${escapeHtml(story.published || primary.published || "")}" title="${escapeHtml(absoluteTime)}">${escapeHtml(relativeTime)}</time><span class="sr-only"> (${escapeHtml(absoluteTime)})</span></span>
         </div>
