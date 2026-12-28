@@ -6481,7 +6481,7 @@ def _round21_display_ok(text: str, headline: str, facts: list[str] | None = None
         return False
     if re.search(r"\b(?:Premier League|NRL|AFL|NBA|BBL)\b", raw, re.I) and re.search(r"\b(?:live|as it happened)\b", raw, re.I):
         return False
-    if re.search(r"\bthe\s+[A-Z][a-z]+\.$", raw):
+    if re.search(r"(?:^|[.!?]\s+)the\s+[A-Z][a-z]+\.$", raw):
         return False
     if re.search(r"\b(?:ready to|set to|ahead of|preview|unleash)\b", str(headline or ""), re.I) and re.search(r"\b(?:have|has|had)\s+(?:snapped|won|beaten|lost|defeated|claimed)\b|\b\d+-run (?:win|victory)\b|\b(?:leads?|secures?|seals?|clinches?)\b.{0,45}\b(?:win|victory)\b", raw, re.I):
         return False

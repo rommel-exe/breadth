@@ -73,7 +73,8 @@ def deployed_main(url: str) -> int:
             text = str(detail.get("text") or "").strip()
             checked_details += 1
             check("live detail names outlet " + str(story.get("id")), bool(str(detail.get("outletName") or "").strip()), str(detail))
-            check("live detail passes display rules " + str(story.get("id")), c._round21_display_ok(text, headline, facts), text)
+            detail_facts = [] if str(detail.get("source") or "") == "one-outlet fact" else facts
+            check("live detail passes display rules " + str(story.get("id")), c._round21_display_ok(text, headline, detail_facts), text)
 
     if failures:
         print(f"Deployed Round 21 fact check FAILED ({len(failures)} of {checks} checks):")
