@@ -36,7 +36,7 @@ def main() -> int:
         "articles": articles,
         "outletCounts": outlet_counts,
     }
-    if not c.write_articles_output(output, feeds_doc.get("feeds", [])):
+    if not c.write_articles_output(output, feeds_doc.get("feeds", []), allow_prune=True):
         print("Regroup failed; old data kept.")
         return 1
     new_index = json.loads((ROOT / "docs" / "data" / "index.json").read_text(encoding="utf-8"))

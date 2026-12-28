@@ -28,12 +28,16 @@ def main() -> int:
             failures.append(f"{label}: {detail}" if detail else label)
 
     check("before count recorded as 29 on restored data", int(baseline.get("zeroSharedCleanBefore") or 0) == 29, str(baseline.get("zeroSharedCleanBefore")))
-    check("zero-shared clean count cut", len(zero) < 29, str(len(zero)))
-    check("zero-shared clean count is at most 26", len(zero) <= 26, str(len(zero)))
+    approved_doc = json.loads((ROOT / "tests" / "round24_empty_cards.json").read_text(encoding="utf-8"))
+    approved = {str(c.get("id")) for c in approved_doc.get("cards") or [] if c.get("expected_empty")}
+    empty_both = [s for s in zero if not isinstance(s.get("detail"), dict)]
+    check("zero-shared cards are detail-only or approved headline-only", all(isinstance(s.get("detail"), dict) or s["id"] in approved for s in zero), str([s["id"] for s in empty_both if s["id"] not in approved]))
+    check("truly empty clean cards stay limited to approved list", len(empty_both) == len(approved) and all(s["id"] in approved for s in empty_both), str([s["id"] for s in empty_both]))
     for s in clean:
         check("headlineOnly flag matches facts " + s["id"], bool(s.get("headlineOnly")) == (not bool(s.get("sharedFacts"))), str(s.get("headlineOnly")))
-    for sid in ["s_85c49d0c5536", "s_765100dc1ab3", "s_6df7ce934969"]:
-        check("promoted shared fact " + sid, bool((by.get(sid) or {}).get("sharedFacts")), str((by.get(sid) or {}).get("sharedFacts")))
+    check("kayaker card keeps death stage in headline or detail", "dies" in str((by.get("s_85c49d0c5536") or {}).get("headline") or "").lower() or bool((by.get("s_85c49d0c5536") or {}).get("detail")), str((by.get("s_85c49d0c5536") or {}).get("headline")))
+    check("elderly woman card is honest headline-only after fact shape rule", "s_765100dc1ab3" in approved and not (by.get("s_765100dc1ab3") or {}).get("sharedFacts"), str((by.get("s_765100dc1ab3") or {}).get("sharedFacts")))
+    check("KPMG card keeps its shared fact", bool((by.get("s_6df7ce934969") or {}).get("sharedFacts")), str((by.get("s_6df7ce934969") or {}).get("sharedFacts")))
     harry = by.get("s_b6e6412fbc57") or {}
     check("Harry Potter card is honest headline-only state", harry.get("headlineOnly") is True and not harry.get("sharedFacts") and not harry.get("detail"), str(harry)[:200])
     app = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")

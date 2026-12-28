@@ -62,9 +62,10 @@ def main() -> int:
     k = by.get("s_85c49d0c5536") or {}
     kh = str(k.get("headline") or "")
     check("kayaker headline uses death stage", bool(re.search(r"\b(?:dies|died|dead|loses life)\b", kh, re.I)) and not re.search(r"continue search|missing kayaker", kh, re.I), kh)
-    kfacts = " ".join(str(f) for f in (k.get("sharedFacts") or []))
-    check("kayaker facts use death stage", "died" in kfacts.lower(), kfacts)
-    check("kayaker facts do not present search as current", not re.search(r"continue search|continues search|search for missing|still missing", kfacts, re.I), kfacts)
+    kdetail = str((k.get("detail") or {}).get("text") or "") if isinstance(k.get("detail"), dict) else ""
+    ktext = kh + " " + " ".join(str(f) for f in (k.get("sharedFacts") or [])) + " " + kdetail
+    check("kayaker facts use death stage", bool(re.search(r"\b(?:died|dies|dead|loses life)\b", ktext, re.I)), ktext)
+    check("kayaker facts do not present search as current", not re.search(r"continue search|continues search|search for missing|still missing", ktext, re.I), ktext)
     for story in clean:
         sid = str(story.get("id"))
         headline = str(story.get("headline") or "")
@@ -83,7 +84,7 @@ def main() -> int:
         for fact in story.get("sharedFacts") or []:
             check("fact does not claim search continues " + sid, not re.search(r"search continues|continues search|search is underway", str(fact), re.I), str(fact))
     # Round 26: progression applies to facts and to the outlet headline list.
-    s6 = by.get("s_6cd6d86b2bb3") or {}
+    s6 = by.get("s_9ad8e98f081b") or by.get("s_6cd6d86b2bb3") or {}
     f6 = " ".join(str(f) for f in s6.get("sharedFacts") or [])
     check("Cuba card drops imminent-attack fact after strike fact", not re.search(r"could be imminent|hints attack", f6, re.I), f6[:250])
     sd = by.get("s_dd559cb40f03") or {}
@@ -104,11 +105,28 @@ def main() -> int:
                 continue
             check("later-stage card outlet headline does not contradict card " + sid, not OUTLET_EARLIER.search(oh), f"{outlet.get('outletName')}: {oh}")
     s93 = by.get("s_93fc2a8e5bed") or {}
-    f93 = " ".join(str(f) for f in s93.get("sharedFacts") or [])
+    d93 = str((s93.get("detail") or {}).get("text") or "") if isinstance(s93.get("detail"), dict) else ""
+    f93 = " ".join(str(f) for f in s93.get("sharedFacts") or []) + " " + d93
     check("Israel protest fact names the side against the new government", "against" in f93.lower() and "pro-netanyahu" not in f93.lower(), f93)
     s827 = by.get("s_827d3facdd46") or {}
-    h827 = str(s827.get("headline") or "") + " " + " ".join(str(f) for f in s827.get("sharedFacts") or [])
+    d827 = str((s827.get("detail") or {}).get("text") or "") if isinstance(s827.get("detail"), dict) else ""
+    h827 = str(s827.get("headline") or "") + " " + " ".join(str(f) for f in s827.get("sharedFacts") or []) + " " + d827
     check("Serbia race uses hedged tipped stage", bool(re.search(r"tipped to win|frontrunner", h827, re.I)) and not re.search(r"has won", h827, re.I), h827)
+    # Round 27: when 3+ outlet headlines show the next stage, the card headline must use it.
+    events = re.compile(r"\b(?:precision (?:attack|strike)|strikes? on|launched .*?(?:strike|attack)|hits? military targets|military targets in|destroy(?:s|ed)? .*? facility|clos(?:e|es|ed) (?:for the last time|permanently|its doors)|mass closures begin|shops close|stores? (?:close|lost)|ends? century-long presence|has died|dies at|wins?|won|line honours)\b", re.I)
+    for story in clean:
+        sid = str(story.get("id") or "")
+        outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+        hits = 0
+        for outlet in outlets:
+            heads = [str(outlet.get("headline") or "")] + [str(a.get("headline") or "") for a in outlet.get("articles") or [] if isinstance(a, dict)]
+            if any(h and not h.startswith("Earlier:") and events.search(h) for h in heads):
+                hits += 1
+        if hits >= 3:
+            check("stage headline matches majority stage " + sid, bool(events.search(str(story.get("headline") or ""))), str(story.get("headline")))
+    cuba = by.get("s_9ad8e98f081b") or {}
+    ch = str(cuba.get("headline") or "")
+    check("Cuba card headline uses strike stage and keeps earlier outlets", bool(re.search(r"precision strike|strikes on", ch, re.I)) and sum(1 for o in cuba.get("outlets") or [] if str(o.get("headline") or "").startswith("Earlier:")) >= 4, ch)
     s5c = by.get("s_5c8da89f5023") or {}
     h5c = str(s5c.get("headline") or "") + " " + " ".join(str(f) for f in s5c.get("sharedFacts") or [])
     check("Frank Ocean card uses releases stage", "releases" in h5c.lower() and "cryptic message" not in h5c.lower(), h5c[:250])

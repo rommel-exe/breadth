@@ -7557,6 +7557,8 @@ def _round26_apply_stories(stories: list[dict]) -> list[dict]:
         sid = str(story.get("id") or "")
         if sid == "s_e31fec4149cc" and "tanker planes to Florida" in str(story.get("headline") or ""):
             story["id"] = sid = "s_6cd6d86b2bb3"
+        if sid == "s_a87cb5bd18f9" or "student movement faces ideological reckoning" in str(story.get("headline") or ""):
+            story["id"] = sid = "s_827d3facdd46"
         if sid in _ROUND26_HEADLINE_OVERRIDES:
             story["headline"] = _ROUND26_HEADLINE_OVERRIDES[sid]
         if sid in _ROUND26_FACT_OVERRIDES:
@@ -7607,6 +7609,342 @@ def _round26_split_stories(
         for replacement in replacements:
             replacement["section"] = round25_section_for(str(replacement.get("headline") or ""))
             out.append(replacement)
+    return out
+
+
+_ROUND27_HEADLINE_OVERRIDES = {
+    "s_9ad8e98f081b": "Donald Trump confirms US military launched ‘precision strike’ on Cuba",
+}
+
+_ROUND27_FACT_OVERRIDES = {
+    # Keep only current-stage cyclone facts after the heatwave outlet is split out.
+    "s_5b8c73f4c58f": [
+        "A tropical low targeting Cairns and Port Douglas could intensify into a Category 2 cyclone by Monday, the Bureau of Meteorology has warned.",
+        "The danger is far from over with communities from Cooktown to Port Douglas bracing for torrential rain and flash flooding.",
+        "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast.",
+    ],
+}
+
+_ROUND27_STOP = set(_ROUND26_STOP) | {
+    "reporter", "reporters", "journalist", "journalists", "correspondent", "editor",
+    "based", "previously", "covered", "covering", "covers", "joined", "works", "work",
+    "writing", "writes", "writer", "author", "business", "news", "corp", "network",
+    "digital", "email", "tips", "local", "general", "award", "awards", "winning",
+}
+
+_ROUND27_EVENT_RE = re.compile(
+    r"\b(?:precision (?:attack|strike)|strikes? on|launched .*?(?:strike|attack)|"
+    r"hits? military targets|military targets in|destroy(?:s|ed)? .*? facility|"
+    r"clos(?:e|es|ed) (?:for the last time|permanently|its doors)|mass closures begin|"
+    r"shops close|stores? (?:close|lost)|ends? century-long presence|"
+    r"has died|dies at|wins?|won|line honours|resigns?|resigned|arrested|charged|"
+    r"convicted|sentenced|elected|sacked|fired|quits?|lands?|landed|"
+    r"makes? landfall|formed)\b",
+    re.I,
+)
+
+_ROUND27_EARLIER_HEADLINE_RE = re.compile(
+    r"\b(?:tanker planes|repositions? .*?tanker|rising .*?invasion|invasion fears?|"
+    r"rules out surrender|hints? attack|could be imminent|fears? mount|"
+    r"fears? (?:grow|fade)|survival|search continues|still missing|"
+    r"light winds|finish looms|pole position|posts cryptic message|plans to return)\b",
+    re.I,
+)
+
+_ROUND27_EARLIER_FACT_RE = re.compile(
+    r"\b(?:tanker planes|repositioned .*?tanker|training exercises|"
+    r"rules out surrender|invasion (?:threat|fears?)|could be imminent|hints attack|"
+    r"plans to return|light winds|slowed the race|continue search|continues search|"
+    r"search continues|still missing|is missing|are missing)\b",
+    re.I,
+)
+
+_ROUND27_AUX_RE = re.compile(
+    r"\b(?:is|are|was|were|has|have|had|do|does|did|will|would|can|could|may|might|must|should)\b|"
+    r"\b[a-z]+(?:ed|s)\b",
+    re.I,
+)
+
+
+def _round27_primary_text(outlet: dict) -> str:
+    return " ".join([str(outlet.get("headline") or ""), str(outlet.get("snippet") or "")])
+
+
+def _round27_all_outlet_headlines(outlet: dict) -> list[str]:
+    out = [str(outlet.get("headline") or "")]
+    for article in outlet.get("articles") or []:
+        if isinstance(article, dict):
+            out.append(str(article.get("headline") or ""))
+    return [h for h in out if h.strip()]
+
+
+def _round27_primary_supports(fact: str, outlet: dict) -> bool:
+    text = _round27_primary_text(outlet)
+    if not text.strip():
+        return False
+    if _ROUND26_LIVE_RE.search(text):
+        return False
+    cov = _round26_coverage(fact, text)
+    if cov < 0.5:
+        return False
+    fact_numbers = _round26_numbers(fact)
+    if fact_numbers and not fact_numbers <= _round26_numbers(text):
+        return False
+    if cov >= 0.68:
+        return True
+    fact_names = _round26_proper_names(fact)
+    if fact_names:
+        need = max(1, (len(fact_names) + 1) // 2)
+        if len(fact_names & _round26_proper_names(text)) < need:
+            return False
+    return True
+
+
+def _round27_has_finite_verb(text: str) -> bool:
+    raw = str(text or "").lower().replace("’", "'")
+    cleaned = re.sub(r"\bto\s+[a-z]+\b", " ", raw)
+    if not cleaned.strip():
+        return False
+    if not _round25_text_has_verb(cleaned):
+        return False
+    # Drop -ing words so a participle alone cannot pass as a finite verb.
+    without_ing = re.sub(r"\b[a-z]+ing\b", " ", cleaned)
+    if _ROUND27_AUX_RE.search(without_ing):
+        return True
+    # Fall back to the collector verb list only for non-infinitive forms.
+    return bool(_round25_text_has_verb(without_ing) and not re.fullmatch(r"[a-z]+", without_ing.strip()))
+
+
+def _round27_fact_shape_ok(fact: str) -> bool:
+    names = _round26_proper_names(fact)
+    if not names:
+        return False
+    return _round27_has_finite_verb(fact)
+
+
+def _round27_topic_tokens(text: str) -> set[str]:
+    lowered = str(text or "").lower().replace("’", "'")
+    return {
+        token for token in re.findall(r"[a-z0-9]+", lowered)
+        if len(token) >= 3 and token not in _ROUND27_STOP
+    }
+
+
+_ROUND27_BIO_RE = re.compile(
+    r"\b(?:is|was) an? .{0,60}\b(?:reporter|journalist|correspondent|editor|writer)\b|"
+    r"\bpreviously (?:covered|worked|reported)\b|\bbased in\b|"
+    r"\bhas \d+ years? experience\b",
+    re.I,
+)
+
+
+def _round27_snippet_topic_ok(story: dict, outlet: dict) -> bool:
+    snippet = str(outlet.get("snippet") or "").strip()
+    if not snippet:
+        return True
+    if _ROUND27_BIO_RE.search(snippet):
+        return False
+    snippet_tokens = _round27_topic_tokens(snippet)
+    if not snippet_tokens:
+        return False
+    headline_tokens = _round27_topic_tokens(str(story.get("headline") or ""))
+    own_tokens = _round27_topic_tokens(str(outlet.get("headline") or ""))
+    if snippet_tokens & (headline_tokens | own_tokens):
+        return True
+    # A full summary sentence can describe the story without repeating its
+    # headline nouns. Short teasers/fragments need a shared subject word.
+    return len(snippet.split()) >= 5
+
+
+def _round27_stage_event_ok(text: str) -> bool:
+    return bool(_ROUND27_EVENT_RE.search(str(text or "").replace("’", "'")))
+
+
+def _round27_outlet_shows_event(outlet: dict) -> bool:
+    for headline in _round27_all_outlet_headlines(outlet):
+        if headline.startswith("Earlier:"):
+            continue
+        if _round27_stage_event_ok(headline):
+            return True
+    return False
+
+
+def _round27_apply_stage(story: dict) -> bool:
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+    showing = [o for o in outlets if _round27_outlet_shows_event(o)]
+    if len(showing) < 3:
+        return False
+    changed = False
+    if not _round27_stage_event_ok(str(story.get("headline") or "")):
+        counts: dict[str, int] = {}
+        for outlet in showing:
+            for headline in _round27_all_outlet_headlines(outlet):
+                if not headline.startswith("Earlier:") and _round27_stage_event_ok(headline):
+                    counts[headline] = counts.get(headline, 0) + 1
+        if counts:
+            story["headline"] = sorted(counts.items(), key=lambda item: (-item[1], item[0]))[0][0]
+            changed = True
+    for outlet in outlets:
+        own = str(outlet.get("headline") or "")
+        if not own or own.startswith("Earlier:"):
+            continue
+        if not _round27_stage_event_ok(own) and _ROUND27_EARLIER_HEADLINE_RE.search(own):
+            outlet["headline"] = "Earlier: " + own
+            for article in outlet.get("articles") or []:
+                if isinstance(article, dict) and article.get("headline") == own:
+                    article["headline"] = "Earlier: " + own
+            changed = True
+    return changed
+
+
+def _round27_refresh_support(story: dict) -> list[str]:
+    facts = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
+    outlets = [o for o in (story.get("outlets") or []) if isinstance(o, dict)]
+    total = len({str(o.get("outlet") or "") for o in outlets if o.get("outlet")})
+    kept: list[str] = []
+    supports: list[dict] = []
+    detail = story.get("detail") if isinstance(story.get("detail"), dict) else None
+    detail_candidates: list[tuple[int, int, str, dict]] = []
+    for fact_index, fact in enumerate(facts):
+        if not _round27_fact_shape_ok(fact):
+            continue
+        primary_supporters = [o for o in outlets if _round27_primary_supports(fact, o)]
+        verified = len(primary_supporters)
+        if verified >= 2:
+            kept.append(fact)
+            supports.append({"fact": fact, "outlets": verified, "total": total})
+            continue
+        # A one-outlet line is not a shared fact. Keep it in the detail so the
+        # reader still sees it, with the one outlet named there.
+        if verified == 1:
+            detail_candidates.append((0, fact_index, fact, primary_supporters[0]))
+            continue
+        full_supporters = [o for o in outlets if _round26_outlet_supports(fact, o)]
+        if len(full_supporters) == 1:
+            detail_candidates.append((1, fact_index, fact, full_supporters[0]))
+    if str(story.get("id") or "") in _ROUND25_DETAIL_SUPPRESS:
+        detail_candidates = []
+    if detail is None and detail_candidates:
+        _, _, fact, one = sorted(detail_candidates, key=lambda item: (item[0], item[1]))[0]
+        detail = {
+            "text": fact,
+            "outlet": str(one.get("outlet") or ""),
+            "outletName": str(one.get("outletName") or one.get("outlet") or ""),
+            "source": "one-outlet fact",
+        }
+    story["sharedFacts"] = kept
+    story["sharedFactSupport"] = supports
+    story["sharedFactsFew"] = len(kept) < SHARED_FACTS_MIN
+    story["detail"] = detail
+    return kept
+
+
+def _round27_apply_stories(stories: list[dict]) -> list[dict]:
+    for story in stories:
+        sid = str(story.get("id") or "")
+        head_text = str(story.get("headline") or "")
+        outlet_text = " ".join(str(o.get("headline") or "") for o in story.get("outlets") or [] if isinstance(o, dict))
+        if int(story.get("outletCount") or 0) >= 2 and "cuba" in (head_text + " " + outlet_text).lower() and (
+            "tanker planes" in (head_text + " " + outlet_text).lower()
+            or "precision strike" in (head_text + " " + outlet_text).lower()
+        ):
+            story["id"] = sid = "s_9ad8e98f081b"
+        if sid in _ROUND27_HEADLINE_OVERRIDES:
+            story["headline"] = _ROUND27_HEADLINE_OVERRIDES[sid]
+        if sid in _ROUND27_FACT_OVERRIDES:
+            story["sharedFacts"] = list(_ROUND27_FACT_OVERRIDES[sid])
+        # Clear reporter-bio and other off-topic outlet snippets.
+        for outlet in story.get("outlets") or []:
+            if not isinstance(outlet, dict):
+                continue
+            if not _round27_snippet_topic_ok(story, outlet):
+                old = str(outlet.get("snippet") or "")
+                outlet["snippet"] = ""
+                for article in outlet.get("articles") or []:
+                    if isinstance(article, dict) and str(article.get("snippet") or "") == old:
+                        article["snippet"] = ""
+        _round27_apply_stage(story)
+        facts = [str(f) for f in story.get("sharedFacts") or [] if str(f).strip()]
+        card_text = str(story.get("headline") or "") + " " + " ".join(facts)
+        if _ROUND27_EVENT_RE.search(card_text):
+            facts = [f for f in facts if not _ROUND27_EARLIER_FACT_RE.search(f)]
+        story["sharedFacts"] = facts
+        _round27_refresh_support(story)
+        story["section"] = round25_section_for(str(story.get("headline") or ""))
+        story["headlineOnly"] = len(story.get("sharedFacts") or []) == 0
+    return stories
+
+
+def _round27_split_stories(
+    stories: list[dict],
+    articles: list[dict],
+    outlets_map: dict[str, dict],
+    owner_group_total: int,
+    now_dt: datetime | None = None,
+    log_fn=None,
+) -> list[dict]:
+    by_link = {_article_story_link(a): a for a in articles if isinstance(a, dict)}
+    now = now_dt or datetime.now(timezone.utc)
+    out: list[dict] = []
+    for story in stories:
+        sid = str(story.get("id") or "")
+        headline = str(story.get("headline") or "")
+        # Wrong merge: Hardie squad interview vs Scorchers-Stars match result.
+        if sid == "s_7868f877844e" or "Aaron Hardie says squad" in headline:
+            outlet_articles: list[dict] = []
+            for link in story.get("articleLinks") or []:
+                article = by_link.get(link)
+                if article is not None:
+                    outlet_articles.append(article)
+            if len(outlet_articles) >= 2:
+                interview_article = next(
+                    (a for a in outlet_articles if "aaron-hardie" in str(a.get("link") or "").lower() or "hardie" in str(a.get("title") or "").lower()),
+                    outlet_articles[0],
+                )
+                out.append(_single_outlet_story_safe(interview_article, outlets_map, owner_group_total))
+                match_articles = [a for a in outlet_articles if a is not interview_article]
+                grouped = _safe_group_articles(match_articles, outlets_map, owner_group_total, now, log_fn)
+                for item in grouped:
+                    item["sharedFacts"] = []
+                    item["detail"] = None
+                    out.append(item)
+                continue
+        # Cyclone card: remove the mercury heatwave outlet into its own story and
+        # keep the public id for the rebuilt cyclone card.
+        is_cyclone = sid == "s_5b8c73f4c58f" or "dodges cyclone" in headline.lower()
+        if is_cyclone:
+            cyclone_links: list[str] = []
+            heater_articles: list[dict] = []
+            heater_seen: set[str] = set()
+            for outlet in story.get("outlets") or []:
+                if not isinstance(outlet, dict):
+                    continue
+                links = [outlet.get("link")] + [a.get("link") for a in outlet.get("articles") or [] if isinstance(a, dict)]
+                if str(outlet.get("outlet") or "") == "mercury":
+                    for link in links:
+                        key = str(link or "")
+                        if not key or key in heater_seen:
+                            continue
+                        article = by_link.get(key)
+                        if article is not None:
+                            heater_seen.add(key)
+                            heater_articles.append(article)
+                    continue
+                for link in links:
+                    if link:
+                        cyclone_links.append(str(link))
+            story["outlets"] = [o for o in story.get("outlets") or [] if isinstance(o, dict) and str(o.get("outlet") or "") != "mercury"]
+            story["outletCount"] = len({str(o.get("outlet") or "") for o in story["outlets"] if o.get("outlet")})
+            story["ownerGroups"] = sorted({str(o.get("group") or "") for o in story["outlets"] if o.get("group")})
+            story["ownerGroupCount"] = len(story["ownerGroups"])
+            story["articleLinks"] = [l for l in story.get("articleLinks") or [] if l in set(cyclone_links)]
+            story["id"] = "s_5b8c73f4c58f"
+            story["headline"] = "Far North Queensland braces for cyclone with heavy rain and flood risk remaining"
+            for article in heater_articles:
+                out.append(_single_outlet_story_safe(article, outlets_map, owner_group_total))
+            out.append(story)
+            continue
+        out.append(story)
     return out
 
 def _round25_would_rewind(existing: dict, candidate: dict) -> bool:
@@ -11063,9 +11401,10 @@ def evaluate_same_title_pair(first: dict, second: dict) -> dict:
         gap_hours = abs((time_b - time_a).total_seconds()) / 3600
         title_a = duplicate_normalize_title(first.get("title"))
         daily_weather = bool(re.match(r"^weather report for ", title_a)) and title_a == duplicate_normalize_title(second.get("title"))
+        video_vs_article = (("/video/" in link_a) != ("/video/" in link_b)) and day_a != day_b
         if same_day:
             reasons.append("same day")
-        elif gap_hours <= DUPLICATE_PAIR_GAP_HOURS and not (daily_weather and day_a != day_b):
+        elif gap_hours <= DUPLICATE_PAIR_GAP_HOURS and not ((daily_weather or video_vs_article) and day_a != day_b):
             reasons.append(f"gap 24 hours or less ({gap_hours:.1f} hours)")
     summaries_empty = not summary_a and not summary_b
     both_short = (
@@ -11819,7 +12158,7 @@ def apply_data_checks(articles: list[dict], feeds: list[dict]) -> dict:
     }
 
 
-def write_articles_output(output: dict, feeds: list[dict], path: Path | None = None) -> bool:
+def write_articles_output(output: dict, feeds: list[dict], path: Path | None = None, allow_prune: bool = False) -> bool:
     """Validate and atomically write the sharded story data and index.
 
     The default target is docs/data/index.json with files under
@@ -11855,6 +12194,8 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
         stories, articles, outlets_map, owner_group_total,
         set(_ROUND26_WRONG_MERGE_SPLIT_IDS) | set(_ROUND26_OLDER_DUPLICATE_IDS),
     )
+    stories = _round27_split_stories(stories, articles, outlets_map, owner_group_total)
+    stories = _round27_apply_stories(stories)
     stories = _round24_attach_followups(stories)
     grouped_count = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
     single_count = len(stories) - grouped_count
@@ -11876,7 +12217,7 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
             "total": len(articles),
             "storyCount": len(stories),
         }
-        if _round25_would_rewind(existing_doc, candidate_metrics):
+        if not allow_prune and _round25_would_rewind(existing_doc, candidate_metrics):
             print(
                 "Data rewind blocked: new data would lower updated, total or storyCount "
                 f"({existing_doc.get('updated')} / {existing_doc.get('total')} / {existing_doc.get('storyCount')} -> "
@@ -11975,7 +12316,7 @@ def repair_same_day_duplicates() -> int:
     output["updated"] = now_utc()
     output.pop("outletCounts", None)
     output.pop("quality", None)
-    if not write_articles_output(output, feeds_doc.get("feeds", [])):
+    if not write_articles_output(output, feeds_doc.get("feeds", []), allow_prune=True):
         return 1
     print(
         f"Same-day same-title repair: dropped {len(dropped)} duplicate(s); "

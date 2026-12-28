@@ -52,7 +52,7 @@ def main() -> int:
         if not ok:
             failures.append(f"{label}: {detail}" if detail else label)
 
-    check("clean card count is 93", len(clean) == 93, str(len(clean)))
+    check("clean card count is 94", len(clean) == 94, str(len(clean)))
     fact_total = 0
     for story in clean:
         sid = str(story.get("id"))

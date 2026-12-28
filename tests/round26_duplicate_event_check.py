@@ -18,7 +18,7 @@ DATA = ROOT / "docs" / "data"
 
 KNOWN_EVENT_GROUPS = {
     "David Jones": ["s_01833c15849b", "s_c4bda534a137"],
-    "Cuba": ["s_6cd6d86b2bb3", "s_f98448de4ff5"],
+    "Cuba": ["s_9ad8e98f081b", "s_6cd6d86b2bb3", "s_f98448de4ff5"],
     "China chips": ["s_c845418a238f", "s_440c89741105"],
     "Sheikh Hasina": ["s_f032449133ae", "s_f2d8d0c00a98"],
     "Sydney to Hobart": ["s_8f515cea3fb5", "s_774de33b7493", "s_f4138280f691", "s_dd559cb40f03"],
@@ -113,6 +113,44 @@ def main() -> int:
                 f"{pair[0]} / {pair[1]} outlets={len(shared_outlets)} subjects={','.join(sorted(shared_subjects))}"
             )
 
+    # Round 27: split wrong merges, separate different subjects, fix stages and junk snippets.
+    all_by_id = {str(story.get("id")): story for story in stories}
+    hardie_cards = [s for s in stories if "aaron hardie says squad" in str(s.get("headline") or "").lower() or "aaron-hardie" in " ".join(str(o.get("link") or "") for o in s.get("outlets") or [])]
+    if not hardie_cards or any(int(c.get("outletCount") or 0) != 1 for c in hardie_cards):
+        failures.append(f"Hardie interview was not split into its own single-outlet card: {[c.get('id') for c in hardie_cards]}")
+    for card in hardie_cards:
+        if any("finn allen" in str(f).lower() or "drought-breaking" in str(f).lower() for f in card.get("sharedFacts") or []):
+            failures.append(f"Hardie interview still carries match fact: {card.get('id')}")
+    if not any("finn allen half century" in str(s.get("headline") or "").lower() for s in stories):
+        failures.append("Scorchers-Stars match story is missing after Hardie split")
+    cyclone = all_by_id.get("s_5b8c73f4c58f") or {}
+    cyc_outs = {str(o.get("outlet") or "") for o in cyclone.get("outlets") or [] if isinstance(o, dict)}
+    if not cyclone or "mercury" in cyc_outs:
+        failures.append("cyclone card still includes the mercury heatwave outlet")
+    if not re.search(r"cyclone", str(cyclone.get("headline") or ""), re.I) or re.search(r"dodges cyclone", str(cyclone.get("headline") or ""), re.I):
+        failures.append(f"cyclone card headline does not match the coming-cyclone majority: {cyclone.get('headline')}")
+    if not any("heatwave" in str(s.get("headline") or "").lower() and {str(o.get("outlet") or "") for o in s.get("outlets") or []} == {"mercury"} for s in stories):
+        failures.append("mercury heatwave story was not separated from the cyclone card")
+    cuba = all_by_id.get("s_9ad8e98f081b") or {}
+    cuba_head = str(cuba.get("headline") or "")
+    if not re.search(r"precision strike|strikes on", cuba_head, re.I):
+        failures.append(f"Cuba card headline is still frozen at the earlier stage: {cuba_head}")
+    earlier_count = sum(1 for o in cuba.get("outlets") or [] if str(o.get("headline") or "").startswith("Earlier:"))
+    if earlier_count < 4:
+        failures.append(f"Cuba card earlier outlet headlines not kept as Earlier: {earlier_count}")
+    for fact in cuba.get("sharedFacts") or []:
+        if re.search(r"tanker planes|training exercises", str(fact), re.I):
+            failures.append(f"Cuba card still carries earlier-stage fact: {fact[:100]}")
+    dj = all_by_id.get("s_c4bda534a137") or {}
+    dt = next((o for o in dj.get("outlets") or [] if str(o.get("outlet") or "") == "daily-telegraph"), {})
+    if "reporter at news corp" in str(dt.get("snippet") or "").lower():
+        failures.append("David Jones daily-telegraph row still uses the reporter bio as snippet")
+    for sid, needle in (("s_05f4c9819910", "Hometown heroes"), ("s_b617c45e9bb0", "Hazlewood wicket"), ("s_866f55b85ae9", "Fresh analysis")):
+        card = all_by_id.get(sid) or {}
+        if any(needle.lower() in str(f).lower() for f in card.get("sharedFacts") or []):
+            failures.append(f"{sid} still shows removed Round 27 fact: {needle}")
+    if not isinstance((all_by_id.get("s_866f55b85ae9") or {}).get("detail"), dict):
+        failures.append("s_866f55b85ae9 one-outlet line was not moved to detail")
     print(
         f"Round 26 duplicate event scan: clean={len(clean)} known_groups={len(KNOWN_EVENT_GROUPS)} "
         f"split_groups={sum(1 for label, ids in KNOWN_EVENT_GROUPS.items() if len([sid for sid in ids if sid in by_id]) > 1)} "

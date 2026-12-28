@@ -66,6 +66,14 @@ def date_span_days(dates: list[str]) -> int:
     return (max(parsed) - min(parsed)).days
 
 
+def series_title_key(title: str | None) -> str:
+    """Normalise daily/series labels so day two and day three are not near duplicates."""
+    key = normalize_title(title)
+    ordinals = r"(one|two|three|four|five|six|seven|eight|nine|ten|\d+)"
+    key = re.sub(rf"\b(day|round|stage|part|game|test|leg|match)\s+{ordinals}\b", r"\1 #", key)
+    return key
+
+
 def raw_variant_flags(link: str | None) -> dict[str, bool]:
     text = link or ""
     parsed = urllib.parse.urlsplit(text)
@@ -162,7 +170,8 @@ def audit_articles(articles: list[dict]) -> dict:
                 if not second_tokens:
                     continue
                 jaccard = len(first_tokens & second_tokens) / len(first_tokens | second_tokens)
-                if jaccard >= 0.8 and normalize_title(first.get("title")) != normalize_title(second.get("title")):
+                same_series = series_title_key(first.get("title")) == series_title_key(second.get("title"))
+                if jaccard >= 0.8 and normalize_title(first.get("title")) != normalize_title(second.get("title")) and not same_series:
                     near_pairs.append({
                         "outlet": outlet,
                         "score": round(jaccard, 3),

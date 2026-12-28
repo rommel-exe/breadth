@@ -72,12 +72,8 @@ def proper_names(text: str) -> set[str]:
 
 
 def outlet_text(outlet: dict) -> str:
-    parts = [str(outlet.get("headline") or ""), str(outlet.get("snippet") or "")]
-    for article in outlet.get("articles") or []:
-        if isinstance(article, dict):
-            parts.append(str(article.get("headline") or ""))
-            parts.append(str(article.get("snippet") or ""))
-    return " ".join(parts)
+    # Round 27: only the outlet's own displayed headline and snippet support a fact.
+    return " ".join([str(outlet.get("headline") or ""), str(outlet.get("snippet") or "")])
 
 
 def outlet_supports(fact: str, outlet: dict) -> bool:
@@ -166,6 +162,17 @@ def main() -> int:
                     over_two += 1
                     if len(examples) < 8:
                         examples.append(f"{sid}: stated {stated}, verified {verified}")
+            if stated != verified:
+                failures.append(f"{sid}: stated {stated} != verified {verified}: {fact[:90]}")
+            if verified < 2:
+                failures.append(f"{sid}: one-outlet fact left in shared facts ({verified} primary outlet): {fact[:90]}")
+            if not outlet_text(next((o for o in story.get("outlets") or [] if isinstance(o, dict)), {})).strip() and stated:
+                failures.append(f"{sid}: empty outlet text counted: {fact[:90]}")
+    for sid, needle in (("s_05f4c9819910", "Hometown heroes"), ("s_866f55b85ae9", "Fresh analysis"), ("s_b617c45e9bb0", "Hazlewood wicket")):
+        story = next((x for x in clean if str(x.get("id")) == sid), {})
+        check_facts = " ".join(str(f) for f in story.get("sharedFacts") or [])
+        if needle.lower() in check_facts.lower():
+            failures.append(f"{sid}: removed Round 27 fact is still shared: {needle}")
     print(
         f"Round 26 fact support scan: clean={len(clean)} facts={fact_count} "
         f"overstated={over_count} overstated_by_2_or_more={over_two}"

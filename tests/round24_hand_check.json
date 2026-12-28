@@ -1,27 +1,71 @@
 {
-  "round": 26,
-  "snapshot": "2026-12-28T10:32:17Z",
-  "total_cards": 1435,
-  "clean_multi_outlet_cards": 93,
-  "method": "Round 26 live rebuild; every clean card reviewed against its facts, detail, outlet headlines and section rule.",
+  "round": 27,
+  "snapshot": "2026-12-28T11:31:51Z",
+  "total_cards": 1454,
+  "clean_multi_outlet_cards": 94,
+  "method": "Round 27 live rebuild; every clean card reviewed against its facts, detail, outlet headlines and section rule.",
   "counts": {
-    "cards": 93
+    "cards": 94
   },
   "cards": [
     {
-      "id": "s_345133bc4a60",
+      "id": "s_9ad8e98f081b",
+      "headline": "Donald Trump confirms US military launched ‘precision strike’ on Cuba",
+      "section": "World",
+      "outletCount": 11,
+      "facts": [
+        "President Donald Trump has announced the United States has launched a “precision attack” against Cuba, targeting a military facility and naval shipyard in the Port of Havana."
+      ],
+      "detail": {
+        "text": "Havana has signalled it will defy the US as Trump’s language lays the groundwork for a broader intervention US attacks Cuba.",
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "source": "one-outlet fact"
+      },
+      "headline_backing_verdict": "accepted_paraphrase",
+      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
+      "section_verdict": "kept",
+      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "empty_status": "filled",
+      "empty_reason": "Card has at least one shared fact or outlet detail."
+    },
+    {
+      "id": "s_827d3facdd46",
+      "headline": "Serbia's Radomir Saicic tipped to win presidential vote",
+      "section": "World",
+      "outletCount": 3,
+      "facts": [],
+      "detail": {
+        "text": "Serbia's Radomir Saicic is tipped to win a presidential race boycotted by the main opposition party and overshadowed by a deadly munitions plant explosion.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
+      "headline_backing_verdict": "reworded",
+      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
+      "section_verdict": "kept",
+      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "empty_status": "filled",
+      "empty_reason": "Card has at least one shared fact or outlet detail."
+    },
+    {
+      "id": "s_09925a235b60",
       "headline": "Two killed when struck by jet-ski at Altona Pier",
       "section": "News",
       "outletCount": 9,
       "facts": [
-        "A major emergency operation is unfolding at Altona Beach, with reports of multiple people being injured following a jetski incident.",
         "A man and a young girl have died after being struck by a jetski while swimming off Melbourne’s Altona Pier on Monday evening."
       ],
-      "detail": null,
+      "detail": {
+        "text": "A major emergency operation is unfolding at Altona Beach, with reports of multiple people being injured following a jetski incident.",
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
+      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
       "empty_status": "filled",
       "empty_reason": "Card has at least one shared fact or outlet detail."
     },
@@ -30,33 +74,17 @@
       "headline": "Stunning catch sends Steve Smith on his way",
       "section": "Sport",
       "outletCount": 3,
-      "facts": [
-        "New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
-    },
-    {
-      "id": "s_6cd6d86b2bb3",
-      "headline": "US military repositions 19 tanker planes to Florida amid rising Cuba invasion fears",
-      "section": "World",
-      "outletCount": 11,
-      "facts": [
-        "President Donald Trump has announced the United States has launched a “precision attack” against Cuba, targeting a military facility and naval shipyard in the Port of Havana.",
-        "The US military has repositioned almost 20 tanker planes from around the country to Florida, just a stone’s throw from Cuba, over the last 24 hours, flight data has shown.",
-        "The US military is conducting amphibious and maritime training exercises in the Caribbean Sea near Cuba as questions mount over a potential US invasion.",
-        "Cuba called the attack a violation of international law."
-      ],
-      "detail": null,
-      "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
-      "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
       "empty_status": "filled",
       "empty_reason": "Card has at least one shared fact or outlet detail."
     },
@@ -66,11 +94,14 @@
       "section": "Culture",
       "outletCount": 4,
       "facts": [
-        "Festivalgoers have been left outraged and out-of-pocket after the last minute cancellation of one of Australia’s biggest music festivals.",
-        "Severe weather sees the cancellation of the first two days of major music festival Beyond the Valley.",
-        "Thousands of West Aussies have been left stranded and out of pocket in Victoria."
+        "Festivalgoers have been left outraged and out-of-pocket after the last minute cancellation of one of Australia’s biggest music festivals."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Severe weather sees the cancellation of the first two days of major music festival Beyond the Valley.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -83,12 +114,13 @@
       "headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
       "section": "Business",
       "outletCount": 8,
-      "facts": [
-        "Monday marks the end of an era as nine David Jones stores close, kicking off the first major wave of closures in a dramatic downsizing of Australia’s oldest department store brand.",
-        "David Jones has ended the century-long presence of department stores on the eastern side of Hay Street Mall in Perth’s CBD.",
-        "Shoppers have taken their final opportunities to grab a bargain at several David Jones stores as many close their doors."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Monday marks the end of an era as nine David Jones stores close, kicking off the first major wave of closures in a dramatic downsizing of Australia’s oldest department store brand.",
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -97,36 +129,39 @@
       "empty_reason": "Card has at least one shared fact or outlet detail."
     },
     {
-      "id": "s_0102ca732bf8",
-      "headline": "Queensland dodges cyclone but rain on the way",
+      "id": "s_5b8c73f4c58f",
+      "headline": "Far North Queensland braces for cyclone with heavy rain and flood risk remaining",
       "section": "News",
       "outletCount": 7,
       "facts": [
-        "Queensland is bracing for a brutal heatwave, with Outback temperatures set to soar to a blistering 47C this week as the Far North cleans up after dodging a tropical cyclone.",
-        "A tropical low targeting Cairns and Port Douglas could intensify into a Category 2 cyclone by Monday, the Bureau of Meteorology has warned.",
         "The danger is far from over with communities from Cooktown to Port Douglas bracing for torrential rain and flash flooding."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Residents and travellers around Cooktown are expected to be inundated with heavy rain when a tropical storm crosses the northern Australian coast.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
+      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
       "empty_status": "filled",
       "empty_reason": "Card has at least one shared fact or outlet detail."
     },
     {
-      "id": "s_06be53d7e9bb",
+      "id": "s_6dffdc7b9bf8",
       "headline": "Man fined, evicted from MCG after entering field dressed as ICC official during Boxing Day Test",
       "section": "Sport",
-      "outletCount": 3,
+      "outletCount": 4,
       "facts": [
         "A photo posted by a LinkedIn user captured the man dressed as an International Cricket Council (ICC) official being escorted out by police."
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
+      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
       "empty_status": "filled",
       "empty_reason": "Card has at least one shared fact or outlet detail."
     },
@@ -135,11 +170,13 @@
       "headline": "England seize upper hand against South Africa in second Test despite Bavuma defiance",
       "section": "Sport",
       "outletCount": 2,
-      "facts": [
-        "England's sparkling bowlers restricted South Africa to 247 on day one of the second Test.",
-        "Only captain Temba Bavuma spared the Proteas from total collapse."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "England's sparkling bowlers restricted South Africa to 247 on day one of the second Test.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -152,11 +189,13 @@
       "headline": "Tribeca LOYAL takes Sydney to Hobart line honours after River Derwent thriller",
       "section": "Sport",
       "outletCount": 6,
-      "facts": [
-        "Victorious Sydney Hobart Yacht Race line honours skipper Anthony Bell has declared this year’s race “one of the toughest” contests he and his crew had undertaken.",
-        "Tribeca LOYAL's honours victory in the 81st edition of the Sydney to Hobart yacht race wasn't decided until the home stretch in the River Derwent."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Victorious Sydney Hobart Yacht Race line honours skipper Anthony Bell has declared this year’s race “one of the toughest” contests he and his crew had undertaken.",
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "reworded",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -165,15 +204,34 @@
       "empty_reason": "Card has at least one shared fact or outlet detail."
     },
     {
+      "id": "s_f8d8aa0c2a4e",
+      "headline": "Steve Smith retirement rumour swirls as struggling Aussies fuel ‘end of an era’ claim",
+      "section": "News",
+      "outletCount": 3,
+      "facts": [
+        "There is mounting speculation that Australia’s Test series against New Zealand could be superstar Steve Smith’s last.",
+        "Smith has taken a series by series approach and at 37 he is not getting any younger."
+      ],
+      "detail": null,
+      "headline_backing_verdict": "accepted_paraphrase",
+      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
+      "section_verdict": "kept",
+      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "empty_status": "filled",
+      "empty_reason": "Card has at least one shared fact or outlet detail."
+    },
+    {
       "id": "s_05f4c9819910",
       "headline": "Boland and Carey bring the MCG to its feet",
       "section": "Sport",
       "outletCount": 5,
-      "facts": [
-        "Hometown heroes Scott Boland and Todd Murphy breathed life into Australia’s flagging campaign with crucial late strikes, but the hosts face a brutal day in the heat to keep any hopes alive.",
-        "Australia off-spinner Todd Murphy has praised the bravery of Alex Carey after the wicketkeeper added another stunning entry to his long list of catches when positioned up to the stumps."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Australia off-spinner Todd Murphy has praised the bravery of Alex Carey after the wicketkeeper added another stunning entry to his long list of catches when positioned up to the stumps.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -182,18 +240,21 @@
       "empty_reason": "Card has at least one shared fact or outlet detail."
     },
     {
-      "id": "s_cef6511b656b",
+      "id": "s_366c8289cebd",
       "headline": "Bangladesh’s ousted PM Sheikh Hasina faces ‘immediate’ arrest if she returns Monday, prosecutor warns",
       "section": "World",
       "outletCount": 2,
-      "facts": [
-        "Hasina will attempt to enter Bangladesh on Monday, her Awami League party says, after living in exile in India since fleeing a mass uprising in 2024."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Following Bangladesh's ousted Prime Minister Sheikh Hasina arrival in India after more than two years in a self-imposed exile, she said she was barred from returning home from India.",
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "source": "snippet"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
+      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
+      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
       "empty_status": "filled",
       "empty_reason": "Card has at least one shared fact or outlet detail."
     },
@@ -203,10 +264,14 @@
       "section": "Sport",
       "outletCount": 7,
       "facts": [
-        "Cameron Bancroft may not have loved the decision to be retired out on Sunday night, but the Thunder batter says the game is bigger than just one player as the gutsy call worked wonders for his team.",
-        "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades."
+        "Cameron Bancroft may not have loved the decision to be retired out on Sunday night, but the Thunder batter says the game is bigger than just one player as the gutsy call worked wonders for his team."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -219,11 +284,13 @@
       "headline": "Bunnings cannot confirm extent of customer data breaches after cyber-attack",
       "section": "Tech",
       "outletCount": 2,
-      "facts": [
-        "The retail giant first reported hackers had compromised customer information on its online systems and e-commerce platforms.",
-        "Bunnings Warehouse says the data breach could be worse than first thought, with more online shoppers potentially affected."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Bunnings Warehouse says the data breach could be worse than first thought, with more online shoppers potentially affected.",
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -236,10 +303,13 @@
       "headline": "Customers of liquidated camper trailer business thrown major lifeline by investor group",
       "section": "Business",
       "outletCount": 4,
-      "facts": [
-        "Customers of liquidated Lifestyle Camper Trailers have been offered a lifeline by an investor group after the company racked up more than $11m in debt."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Customers of liquidated Lifestyle Camper Trailers have been offered a lifeline by an investor group after the company racked up more than $11m in debt.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -253,10 +323,14 @@
       "section": "Sport",
       "outletCount": 9,
       "facts": [
-        "Popovic took over the top job in September 2024 and guided the team to direct qualification to the 2026 World Cup where they were knocked out by Egypt in the Round of 32.",
-        "Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic."
+        "Popovic took over the top job in September 2024 and guided the team to direct qualification to the 2026 World Cup where they were knocked out by Egypt in the Round of 32."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -285,16 +359,14 @@
       "headline": "Captain’s runs keep Australia alive but they can’t win without his wickets",
       "section": "Sport",
       "outletCount": 3,
-      "facts": [
-        "Hazlewood wicket to start the final session."
-      ],
+      "facts": [],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
       "id": "s_28e9483dc321",
@@ -354,11 +426,13 @@
       "headline": "Hawks beat 'pathetic' Breakers, sweat on star's injury",
       "section": "Sport",
       "outletCount": 2,
-      "facts": [
-        "Illawarra guard Raul Neto has limped off late in the game as the Hawks posted their fifth win on the trot with an 11-point triumph over the NZ Breakers.",
-        "New Zealand Breakers coach Gordon Herbert has launched a scathing assessment of his side's performance against the Illawarra Hawks."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Illawarra guard Raul Neto has limped off late in the game as the Hawks posted their fifth win on the trot with an 11-point triumph over the NZ Breakers.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -371,9 +445,7 @@
       "headline": "Russian strikes on Kyiv kill one and injure 13 after Christmas ceasefire expires",
       "section": "World",
       "outletCount": 5,
-      "facts": [
-        "Russian missile and drone strikes on Kyiv killed one person and injured 13 others shortly after a 48-hour Christmas ceasefire expired Friday, Ukrainian authorities said."
-      ],
+      "facts": [],
       "detail": {
         "text": "President calls on Ukrainians to be vigilant after strikes on Kyiv and says some of the missiles used were from North Korea.",
         "outlet": "guardian-au",
@@ -392,16 +464,14 @@
       "headline": "Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc",
       "section": "Sport",
       "outletCount": 3,
-      "facts": [
-        "The young gun removed Phil Salt with the first ball of the T20 series against England earlier this month and has done it in back-to-back games in the BBL."
-      ],
+      "facts": [],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
       "id": "s_06abdd73f551",
@@ -424,10 +494,13 @@
       "headline": "Jelena Dokic announces engagement to partner Yane Veselinov",
       "section": "News",
       "outletCount": 7,
-      "facts": [
-        "Australian tennis star Jelena Dokic has ended the year with the happiest news of all, announcing her engagement to Melbourne hospitality manager Yane Veselinov."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Australian tennis star Jelena Dokic has ended the year with the happiest news of all, announcing her engagement to Melbourne hospitality manager Yane Veselinov.",
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -440,10 +513,13 @@
       "headline": "Rapper Frank Ocean releases first new music since 2021",
       "section": "Culture",
       "outletCount": 4,
-      "facts": [
-        "US rapper Frank Ocean has released his first new music since 2021, teasing a new song on social media featuring Canadian actor Taylor Russell."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "US rapper Frank Ocean has released his first new music since 2021, teasing a new song on social media featuring Canadian actor Taylor Russell.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "reworded",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -472,10 +548,13 @@
       "headline": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
       "section": "Business",
       "outletCount": 2,
-      "facts": [
-        "The operation, dubbed Tiana, shuttered black market stores in 50 suburbs and towns statewide as part of the first trial of “90-day activations”, aimed at crime prevention and high-visibility policing."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "The operation, dubbed Tiana, shuttered black market stores in 50 suburbs and towns statewide as part of the first trial of “90-day activations”, aimed at crime prevention and high-visibility policing.",
+        "outlet": "herald-sun",
+        "outletName": "Herald Sun",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -489,10 +568,14 @@
       "section": "Politics",
       "outletCount": 5,
       "facts": [
-        "Labor is haemorrhaging support across every demographic and state, with Victorians, Queenslanders, women, part-time workers, mortgage-holders, young Australians and Christians abandoning Anthony Albanese.",
-        "Fresh analysis has revealed the extent of Anthony Albanese’s poll pain, setting the Prime Minister up for a tough 2027."
+        "Labor is haemorrhaging support across every demographic and state, with Victorians, Queenslanders, women, part-time workers, mortgage-holders, young Australians and Christians abandoning Anthony Albanese."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Fresh analysis has revealed the extent of Anthony Albanese’s poll pain, setting the Prime Minister up for a tough 2027.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -527,22 +610,6 @@
       ],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
-      "section_verdict": "kept",
-      "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
-    },
-    {
-      "id": "s_827d3facdd46",
-      "headline": "Serbia's Radomir Saicic tipped to win presidential vote",
-      "section": "World",
-      "outletCount": 2,
-      "facts": [
-        "Serbia's Radomir Saicic is tipped to win a presidential race boycotted by the main opposition party and overshadowed by a deadly munitions plant explosion."
-      ],
-      "detail": null,
-      "headline_backing_verdict": "reworded",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept World: matches the ordered Round 25/26 section table.",
@@ -603,10 +670,13 @@
       "headline": "Oakleigh Chargers captain and Caulfield Grammar footballer Boyden George dies at age 18",
       "section": "Sport",
       "outletCount": 4,
-      "facts": [
-        "The football community has led a chorus of tributes for a talented 18-year-old athlete who died in a crash in the Wheatbelt days after he signed a contract with the South Fremantle Bulldogs."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "The football community has led a chorus of tributes for a talented 18-year-old athlete who died in a crash in the Wheatbelt days after he signed a contract with the South Fremantle Bulldogs.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -638,9 +708,7 @@
       "headline": "Young dad dies in kayak tragedy at Kangaroo Lake in northern Victoria",
       "section": "News",
       "outletCount": 9,
-      "facts": [
-        "A 24-year-old Bayswater North father has died after a kayaking trip in Victoria’s northwest on Boxing Day."
-      ],
+      "facts": [],
       "detail": {
         "text": "Father loses life in kayak tragedy just six weeks after birth of daughter.",
         "outlet": "smh",
@@ -659,10 +727,13 @@
       "headline": "Police hunt rider after tunnel escape",
       "section": "News",
       "outletCount": 7,
-      "facts": [
-        "A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane’s tunnel network during a police pursuit."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "A motorcyclist is on the run after dramatic vision captured him vanishing into Brisbane’s tunnel network during a police pursuit.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -675,9 +746,7 @@
       "headline": "Police arrest driver after man allegedly stabbed in chest with spear gun",
       "section": "News",
       "outletCount": 7,
-      "facts": [
-        "A 39-year-old man is in police custody following an alleged spear gun attack at a service station in Newcastle’s west on Sunday morning."
-      ],
+      "facts": [],
       "detail": {
         "text": "NSW Police arrested a man in Newcastle after he fled the scene of an alleged assault in a Jeep.",
         "outlet": "courier-mail",
@@ -696,16 +765,14 @@
       "headline": "Elderly woman dies after man pulled from house fire in Logan",
       "section": "News",
       "outletCount": 8,
-      "facts": [
-        "An elderly woman has died and a man is seriously injured after a fire that took five fire crews to battle blazed through a home."
-      ],
+      "facts": [],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept News: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
       "id": "s_a345f8ab0a3d",
@@ -731,10 +798,13 @@
       "headline": "Head-on crash in regional NSW leaves one dead, five injured",
       "section": "News",
       "outletCount": 3,
-      "facts": [
-        "Two children were hospitalised with injuries after fatal crash near Bega."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Two children were hospitalised with injuries after fatal crash near Bega.",
+        "outlet": "canberra-times",
+        "outletName": "The Canberra Times",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -766,10 +836,13 @@
       "headline": "Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks this summer",
       "section": "News",
       "outletCount": 3,
-      "facts": [
-        "Aussies have been warned to avoid wearing yellow while swimming in the ocean to reduce the likelihood they fall victim to a shark attack."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Aussies have been warned to avoid wearing yellow while swimming in the ocean to reduce the likelihood they fall victim to a shark attack.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -817,10 +890,13 @@
       "headline": "Christmas Day retirement home fire kills 14 in Brazil",
       "section": "World",
       "outletCount": 2,
-      "facts": [
-        "A fire at a retirement home killed at least 14 people on Christmas Day (December 25) in Porto Belo, a coastal city in southern Brazil's Santa Catarina state, local authorities said."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "A fire at a retirement home killed at least 14 people on Christmas Day (December 25) in Porto Belo, a coastal city in southern Brazil's Santa Catarina state, local authorities said.",
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -833,10 +909,13 @@
       "headline": "Protest against new Israeli government turns violent",
       "section": "World",
       "outletCount": 4,
-      "facts": [
-        "Thousands of government opponents are demonstrating in Tel Aviv against Israel's new government led by Prime Minister Gadi Eisenkot, clashing with police."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Thousands of government opponents are demonstrating in Tel Aviv against Israel's new government led by Prime Minister Gadi Eisenkot, clashing with police.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -868,11 +947,13 @@
       "headline": "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
       "section": "Sport",
       "outletCount": 5,
-      "facts": [
-        "Scans have confirmed English legspinner Jafer Chohan suffered a facial fracture after a sickening collision that left blood on the SCG turf on Saturday night.",
-        "An English import was taken to hospital in an ambulance after a horror on-field collision in the Sixers' BBL win over the Heat."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "An English import was taken to hospital in an ambulance after a horror on-field collision in the Sixers' BBL win over the Heat.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -891,24 +972,22 @@
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept Tech: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline_only",
-      "empty_reason": "Headline-only state: outlets share the headline, but no shared fact and no detail are supported."
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
       "id": "s_779e1e48402d",
       "headline": "Bridge closes until January 18 as council begins 24-hour maintenance blitz",
       "section": "Politics",
       "outletCount": 4,
-      "facts": [
-        "An iconic bridge will be closed for essential maintenance in the longest vehicle shutdown in the structure’s history, impacting 100,000 daily motorists."
-      ],
+      "facts": [],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept Politics: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
       "id": "s_784d616d4cd2",
@@ -940,29 +1019,22 @@
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline_only",
-      "empty_reason": "Headline-only state: outlets share the headline, but no shared fact and no detail are supported."
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
-      "id": "s_7868f877844e",
-      "headline": "Perth Scorchers’ Aaron Hardie says squad is one of the best in franchise history",
+      "id": "s_b49e7a01c1e5",
+      "headline": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
       "section": "Sport",
       "outletCount": 2,
-      "facts": [
-        "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers."
-      ],
-      "detail": {
-        "text": "Aaron Hardie says the Perth Scorchers have one of their best squads in franchise history and are ready to face Melbourne Stars on Boxing Day.",
-        "outlet": "the-west-australian",
-        "outletName": "The West Australian",
-        "source": "snippet"
-      },
+      "facts": [],
+      "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
-      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
+      "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 27 checks.",
       "section_verdict": "kept",
-      "section_reason": "Kept Sport: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "section_reason": "Kept: matches the ordered Round 25/26 section table.",
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
       "id": "s_f521e437bc06",
@@ -1004,9 +1076,7 @@
       "headline": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
       "section": "Sport",
       "outletCount": 3,
-      "facts": [
-        "Jake Paul has suffered a stunning knockout loss to Cedric Doumbe in their cruiserweight contest in Dubai."
-      ],
+      "facts": [],
       "detail": {
         "text": "Frenchman flattens Paul with one second left in the sixth round.",
         "outlet": "guardian-au",
@@ -1031,8 +1101,8 @@
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept Culture: matches the ordered Round 25/26 section table.",
-      "empty_status": "headline_only",
-      "empty_reason": "Headline-only state: outlets share the headline, but no shared fact and no detail are supported."
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
       "id": "s_7336298cd650",
@@ -1055,12 +1125,13 @@
       "headline": "Fragile ceasefire between Russia and Ukraine appears to hold",
       "section": "World",
       "outletCount": 8,
-      "facts": [
-        "A 48-hour Christmas truce between Ukraine and Russia was largely holding ahead of its expiry on Friday night, though Moscow had not yet responded to calls for an extension.",
-        "Russia launched 52 attack drones just before the first of three US-brokered holiday truces took effect in Ukraine.",
-        "Soldiers in Zaporizhzhia region welcome the temporary truce but have doubts it will produce long term benefits."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "A 48-hour Christmas truce between Ukraine and Russia was largely holding ahead of its expiry on Friday night, though Moscow had not yet responded to calls for an extension.",
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1074,10 +1145,14 @@
       "section": "News",
       "outletCount": 7,
       "facts": [
-        "Emergency crews warned South Coast residents might have to flee their homes.",
-        "Wild footage has emerged of the moment a group of people were lashed by massive waves at a popular NSW beach as the state battles a cold, wet Christmas Day."
+        "Emergency crews warned South Coast residents might have to flee their homes."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Wild footage has emerged of the moment a group of people were lashed by massive waves at a popular NSW beach as the state battles a cold, wet Christmas Day.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1122,10 +1197,13 @@
       "headline": "Weather cans controversial beach party",
       "section": "Lifestyle",
       "outletCount": 2,
-      "facts": [
-        "Partygoers have abandoned controversial beach parties in Sydney."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Partygoers have abandoned controversial beach parties in Sydney.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1138,11 +1216,13 @@
       "headline": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
       "section": "News",
       "outletCount": 3,
-      "facts": [
-        "Emergency services rushed to the scene following reports of a house fire in Booragoon on Thursday evening.",
-        "Man, 37, charged over Christmas Eve house fire which left property with $500,000 damage bill."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Emergency services rushed to the scene following reports of a house fire in Booragoon on Thursday evening.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1155,10 +1235,13 @@
       "headline": "Pope Leo laments ‘tangled threads’ of world affairs at Christmas Eve Mass",
       "section": "World",
       "outletCount": 4,
-      "facts": [
-        "Thousands of Catholic faithful gathered at the Vatican on Thursday (December 24) as Pope Leo lamented the \"tangled threads\" of world affairs during a Christmas Eve Mass in St. Peter's Basilica."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Thousands of Catholic faithful gathered at the Vatican on Thursday (December 24) as Pope Leo lamented the \"tangled threads\" of world affairs during a Christmas Eve Mass in St. Peter's Basilica.",
+        "outlet": "the-australian",
+        "outletName": "The Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1191,10 +1274,14 @@
       "section": "Tech",
       "outletCount": 7,
       "facts": [
-        "Supré apologised to more than 32,000 shoppers after hackers may have stolen their card details and personal information.",
-        "Supré has discovered an external website analytics service had allowed hackers to capture the personal information of customers who placed orders."
+        "Supré apologised to more than 32,000 shoppers after hackers may have stolen their card details and personal information."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Supré has discovered an external website analytics service had allowed hackers to capture the personal information of customers who placed orders.",
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1207,9 +1294,7 @@
       "headline": "Human body parts found in strange package on riverbank",
       "section": "News",
       "outletCount": 2,
-      "facts": [
-        "Human body parts have been uncovered in a suspicious package at a rivermouth, prompting a homicide investigation."
-      ],
+      "facts": [],
       "detail": {
         "text": "Human remains found by fisherman at Bundaberg river mouth.",
         "outlet": "courier-mail",
@@ -1229,10 +1314,14 @@
       "section": "Sport",
       "outletCount": 8,
       "facts": [
-        "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson.",
-        "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out."
+        "The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out.",
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1245,11 +1334,13 @@
       "headline": "VietJet Australia’s first plane arrives to take on Qantas and Virgin",
       "section": "Business",
       "outletCount": 2,
-      "facts": [
-        "A brand-new budget domestic airline has landed in Australia, with plans to launch across the country in 2027.",
-        "Named after a native flower, the aircraft landed in Brisbane on Christmas Eve."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "A brand-new budget domestic airline has landed in Australia, with plans to launch across the country in 2027.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1317,10 +1408,14 @@
       "section": "News",
       "outletCount": 10,
       "facts": [
-        "Police have found the bodies of two men after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five.",
-        "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno."
+        "Police have found the bodies of two men after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five."
       ],
-      "detail": null,
+      "detail": {
+        "text": "Police say the group of five, including children aged 11, 12 and 14, was checking cray pots when it set out from Bicheno.",
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1390,16 +1485,14 @@
       "headline": "First trailer for The Legend of Zelda movie released",
       "section": "Culture",
       "outletCount": 2,
-      "facts": [
-        "Trailer confirms Sam Neill's posthumous Zelda role."
-      ],
+      "facts": [],
       "detail": null,
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
       "section_reason": "Kept Culture: matches the ordered Round 25/26 section table.",
-      "empty_status": "filled",
-      "empty_reason": "Card has at least one shared fact or outlet detail."
+      "empty_status": "headline-only",
+      "empty_reason": "No shared fact or detail is supported; headline-only state is shown."
     },
     {
       "id": "s_1b436cd0771b",
@@ -1425,10 +1518,13 @@
       "headline": "WA iron ore: Fortescue seals deal with China’s iron ore cartel CMRG",
       "section": "Business",
       "outletCount": 2,
-      "facts": [
-        "Andrew Forrest’s Fortescue has finalised a brutal negotiation with China’s iron ore buying cartel that has sent shares soaring more than 6 per cent."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Andrew Forrest’s Fortescue has finalised a brutal negotiation with China’s iron ore buying cartel that has sent shares soaring more than 6 per cent.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1441,10 +1537,13 @@
       "headline": "China threatens retaliation after Trump signs bill restricting chips",
       "section": "Tech",
       "outletCount": 5,
-      "facts": [
-        "Soon after announcing the US had agreed to extend a trade truce with China, Donald Trump moved to restrict the communist nation's access to American AI chips."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Soon after announcing the US had agreed to extend a trade truce with China, Donald Trump moved to restrict the communist nation's access to American AI chips.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1508,9 +1607,7 @@
       "headline": "British ace to skip Australian Open to protect comeback",
       "section": "Sport",
       "outletCount": 2,
-      "facts": [
-        "Former British No.1 Jack Draper, who shot to No.4 in the world before being bedevilled by injuries, has withdrawn from Australian Open qualifying."
-      ],
+      "facts": [],
       "detail": {
         "text": "Briton has not played since August due to bone bruising.",
         "outlet": "guardian-au",
@@ -1564,10 +1661,13 @@
       "headline": "UN confirms Catherine Pollard as interim chief",
       "section": "World",
       "outletCount": 2,
-      "facts": [
-        "Guyanese diplomat Catherine Pollard will become the first woman to lead United Nations when she becomes interim secretary general in January."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "Guyanese diplomat Catherine Pollard will become the first woman to lead United Nations when she becomes interim secretary general in January.",
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",
@@ -1599,10 +1699,13 @@
       "headline": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
       "section": "Business",
       "outletCount": 2,
-      "facts": [
-        "The US International Trade Commission has recommended a four-year regime of tariff and quota restrictions on lamb imports to protect America’s domestic industry."
-      ],
-      "detail": null,
+      "facts": [],
+      "detail": {
+        "text": "The US International Trade Commission has recommended a four-year regime of tariff and quota restrictions on lamb imports to protect America’s domestic industry.",
+        "outlet": "afr",
+        "outletName": "Australian Financial Review",
+        "source": "one-outlet fact"
+      },
       "headline_backing_verdict": "accepted_paraphrase",
       "headline_backing_reason": "Reviewed against this card headline, shared facts and outlet headlines under Round 26 checks.",
       "section_verdict": "kept",

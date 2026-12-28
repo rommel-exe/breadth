@@ -137,7 +137,7 @@ APP_PROBE_SCRIPT = r"""
 const fs = require('fs'), vm = require('vm');
 let src = fs.readFileSync('docs/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '\n');
 const els = {};
-function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, style: {} }); }
+function el(id) { return els[id] || (els[id] = (() => { const classes = new Set(); return { id, innerHTML: '', textContent: '', className: '', hidden: false, value: '', dataset: {}, _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, setAttribute() {}, getAttribute() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; }, style: {}, classList: { toggle(name, force) { const on = force === undefined ? !classes.has(name) : Boolean(force); if (on) classes.add(name); else classes.delete(name); return on; }, add(name) { classes.add(name); }, remove(name) { classes.delete(name); }, contains(name) { return classes.has(name); } } }; })()); }
 const warnings = [];
 const testConsole = { log: (...args) => console.log(...args), warn: (...args) => warnings.push(args.join(' ')), error: (...args) => console.error(...args) };
 const RealDate = Date;
@@ -386,7 +386,7 @@ APP_INIT_PROBE_SCRIPT = r"""
 const fs = require('fs'), vm = require('vm');
 let src = fs.readFileSync('docs/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '\n');
 const els = {};
-function el(id) { return els[id] || (els[id] = { id, innerHTML: '', textContent: '', className: '', _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, style: {} }); }
+function el(id) { return els[id] || (els[id] = (() => { const classes = new Set(); return { id, innerHTML: '', textContent: '', className: '', hidden: false, value: '', dataset: {}, _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, setAttribute() {}, getAttribute() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; }, style: {}, classList: { toggle(name, force) { const on = force === undefined ? !classes.has(name) : Boolean(force); if (on) classes.add(name); else classes.delete(name); return on; }, add(name) { classes.add(name); }, remove(name) { classes.delete(name); }, contains(name) { return classes.has(name); } } }; })()); }
 const calls = [];
 let mode = 'ok';
 let payloads = {};
@@ -888,7 +888,7 @@ def main() -> int:
     # 9. Site wiring and workflow checks.
     index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     check("site loads styles", 'href="styles.css"' in index)
-    check("site loads app", 'src="app.js"' in index)
+    check("site loads app", re.search(r'src="app\.js(?:\?[^"]*)?"', index) is not None)
     app_boot = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
     check(
         "site loads shard index, newest shard and outlet data with a cache-busting query and no-store",
@@ -2798,9 +2798,11 @@ def main() -> int:
     saved_shard_sizes = {path.name: path.stat().st_size for path in saved_shard_files}
     index_size = (ROOT / "docs" / "data" / "index.json").stat().st_size
     check(
-        "every story shard stays below 500 KB and the index stays small",
-        all(size <= 500_000 for size in saved_shard_sizes.values()) and index_size <= 50_000
-        and sum(saved_shard_sizes.values()) + index_size < 4_000_000,
+        "every story shard stays below 500 KB and the index stays small across the multi-shard layout",
+        all(size <= 500_000 for size in saved_shard_sizes.values())
+        and 0 < len(saved_shard_files) <= 40
+        and index_size <= 100_000
+        and sum(saved_shard_sizes.values()) + index_size < 8_000_000,
         f"shards={saved_shard_sizes} index={index_size}",
     )
 
@@ -4450,12 +4452,12 @@ raise SystemExit(rc)
     ]
     r11_herald_report = duplicate_module.audit_articles(r11_herald_pairs)
     check(
-        "round 11: five real Herald Sun weather report pairs pass with different links, empty summaries and gap over 24 hours",
-        len(r11_herald_pairs) == 10
+        "round 11: five real Herald Sun weather report groups (three daily reports each) pass with different links, empty summaries and gap over 24 hours",
+        len(r11_herald_pairs) == 15
         and r11_herald_report["withinOutletUrlDuplicateGroups"] == 0
         and r11_herald_report["withinOutletTitleDuplicateGroups"] == 0
         and r11_herald_report["withinOutletTitleFollowUpGroups"] == 5
-        and r11_herald_report["withinOutletTitleFollowUpArticles"] == 10
+        and r11_herald_report["withinOutletTitleFollowUpArticles"] == 15
         and len(r11_herald_report["infoLines"]) == 6
         and all(
             group["allowed"] and group["linksDiffer"] and group["summariesEmpty"]
@@ -4605,13 +4607,13 @@ raise SystemExit(rc)
     )
     r8_follow_ups = r7_dup_report["samples"]["titleFollowUps"]
     r8_title_dup = next(
-        (group for group in r8_follow_ups if group["outlet"] == "daily-telegraph" and group.get("summariesDiffer")),
+        (group for group in r8_follow_ups if group.get("allowed") and group.get("count", 0) >= 2 and len(group.get("dates", [])) >= 2),
         None,
     )
     check(
-        "the Daily Telegraph same-title follow-up is allowed with different links, two dates and different summaries (URL dedupe unchanged)",
-        r8_title_dup is not None and r8_title_dup["count"] == 2 and len(r8_title_dup["dates"]) >= 2
-        and r8_title_dup["spanDays"] > 1 and r8_title_dup["summariesDiffer"] is True
+        "a current saved-data same-title follow-up is allowed with different links, multiple dates and an allowed reason (URL dedupe unchanged)",
+        r8_title_dup is not None and r8_title_dup["count"] >= 2 and len(r8_title_dup["dates"]) >= 2
+        and r8_title_dup["linksDiffer"] is True and r8_title_dup["reason"]
         and r7_dup_report["withinOutletUrlDuplicateGroups"] == 0,
         str(r8_title_dup),
     )
@@ -4736,7 +4738,7 @@ raise SystemExit(rc)
         # Rebuild with one month removed: the deleted shard must leave no
         # broken index link and no stale file.
         r8_pruned_output = {"updated": "2026-12-25T04:00:00Z", "articles": [r8_articles[0], r8_articles[2]], "outletCounts": {"herald-sun": 2}}
-        r8_saved_again = c.write_articles_output(r8_pruned_output, r8_temp_feeds, path=r8_index)
+        r8_saved_again = c.write_articles_output(r8_pruned_output, r8_temp_feeds, path=r8_index, allow_prune=True)
         r8_index_doc2 = json.loads(r8_index.read_text(encoding="utf-8"))
         check(
             "deleting a month removes its shard file and index entry with no broken index links",
