@@ -1,0 +1,69 @@
+name: Round 23 apply
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download and apply Round 23 files
+        run: |
+          PAGE=$(curl -fsSL https://tmpfiles.org/woA18E7qNAKy/r23ship.tar.gz)
+          DL=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles.org/dl/[^" ]+/r23ship.tar.gz' | head -1)
+          test -n "$DL"
+          curl -fsSL "$DL" -o /tmp/r23ship.tar.gz
+          rm -rf /tmp/r23ship && mkdir -p /tmp/r23ship
+          tar -xzf /tmp/r23ship.tar.gz -C /tmp/r23ship
+          rm -rf docs
+          cp -a /tmp/r23ship/docs ./docs
+          cp -a /tmp/r23ship/tests/. tests/
+          cp /tmp/r23ship/collector/collect.py collector/collect.py
+      - name: Validate and run gates
+        run: |
+          python3 collector/collect.py --validate-data
+          node --check docs/app.js
+          node --check docs/runs.js
+          python3 tests/round23_text_gate.py
+          python3 tests/round23_support_check.py
+          python3 tests/round23_wrong_merge_check.py
+          python3 tests/round10_minutes_check.py
+          python3 tests/round18_fact_quality_check.py
+          python3 tests/round19_fact_quality_check.py
+          python3 tests/round20_detail_quality_check.py
+          python3 tests/round21_detail_truth_check.py
+          python3 tests/round22_source_truth_check.py
+      - name: Commit Round 23 and remove temp workflow
+        run: |
+          git add -A docs collector/collect.py tests
+          git rm .github/workflows/r23-apply.yml
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          git commit -m "Round 23: split wrong merges, fix headline/text/support gates and fill cards"
+          attempt=1
+          max_attempts=4
+          while [ "$attempt" -le "$max_attempts" ]; do
+            git pull --rebase origin main || { git rebase --abort || true; sleep 2; attempt=$((attempt + 1)); continue; }
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            attempt=$((attempt + 1))
+            sleep 2
+          done
+          exit 1
