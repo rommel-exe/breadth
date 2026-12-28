@@ -16130,7 +16130,12 @@ def data_quality_summary(articles: list[dict], stories: list[dict] | None = None
         for reason in story.get("agreementRejectedReasons") or []:
             reason = str(reason)
             agreement_rejected_reason_counts[reason] = agreement_rejected_reason_counts.get(reason, 0) + 1
-    headline_only_cards = sum(1 for audit in audits if not audit["items"])
+    headline_only_cards = sum(
+        1 for story in broad_clean_cards
+        if not story.get("singleReport")
+        and not [f for f in story.get("sharedFacts") or [] if str(f).strip()]
+        and not (isinstance(story.get("detail"), dict) and str(story.get("detail").get("text") or "").strip())
+    )
     headline_only_outlet_rows = sum(
         1 for story in multi_outlet_cards
         for outlet in story.get("outlets") or []

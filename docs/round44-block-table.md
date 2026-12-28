@@ -1,7 +1,7 @@
 # Round 44 block table (item 6)
 
 Base snapshot the user read: `2026-12-28T23:02:21Z` (39 cards 1+, 11 cards 2+, 67 blocked clean cards).
-Latest refreshed base: `2026-12-28T23:02:21Z` (106 clean cards). Round 44 result: `2026-12-28T23:46:10Z` (109 clean cards, 54 cards 1+, 13 cards 2+, 55 blocked, 0 broken verbatim lines).
+Latest refreshed base: `2026-12-28T23:02:21Z` (106 clean cards). Round 44 result: `2026-12-28T23:56:10Z` (109 clean cards, 54 cards 1+, 13 cards 2+, 55 blocked, 0 broken verbatim lines).
 
 ## A. Cards still fully blocked by a Round 43/44 reason in the final run
 
