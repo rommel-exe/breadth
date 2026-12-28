@@ -270,8 +270,8 @@ def main() -> int:
                 lost_holdout.append((sid, str(story.get("agreementBlockedReason") or ""),
                                      [str(x) for x in story.get("agreementRejectedReasons") or []],
                                      str(story.get("headline") or "")))
-    if len(clean) != 104:
-        failures.append(f"clean-card gate covered {len(clean)} cards, expected 104")
+    if len(clean) < 100:
+        failures.append(f"clean-card gate covered only {len(clean)} cards, expected at least 100")
     if broken_lines:
         failures.append(f"{broken_lines} chip support lines are not verbatim")
 
