@@ -103,3 +103,9 @@ jobs:
         run: python tests/round43_agreement_elements.py --deployed-url https://rommel-exe.github.io/breadth/
       - name: Round 44 article-keyed cross-outlet merge-rule precision check
         run: python tests/round44_cross_outlet_merge.py --deployed-url https://rommel-exe.github.io/breadth/
+      - name: Round 45 blocked audit, chip subject, clean proof line and ceiling gate
+        run: python tests/round45_agreement_fixes.py --deployed-url https://rommel-exe.github.io/breadth/
+      - name: Round 45 independent hold-out rebuild from raw article text
+        run: python tests/round45_holdout_independent.py --deployed-url https://rommel-exe.github.io/breadth/
+      - name: Round 45 three merge candidate keys and shipped key-a check
+        run: python tests/round45_merge_candidates.py --deployed-url https://rommel-exe.github.io/breadth/
