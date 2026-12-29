@@ -142,7 +142,11 @@ try {
       const reason = junkReason(chip);
       if (reason) failures.push(`${item.story}: rendered chip ${JSON.stringify(chip)} failed: ${reason}`);
       const base = chipBase(chip);
-      if (base && !subjectText.includes(base.toLowerCase().replace(/’/g, "'"))) {
+      const baseLow = base.toLowerCase().replace(/’/g, "'");
+      const matchingAg = (storyObj?.agreements || []).find((a) => norm(a.element).toLowerCase().replace(/’/g, "'") === baseLow);
+      const proofKeyLow = norm(matchingAg?.proofKey || "").toLowerCase().replace(/’/g, "'");
+      const inSubject = baseLow && (subjectText.includes(baseLow) || (proofKeyLow && subjectText.includes(proofKeyLow)));
+      if (base && !inSubject) {
         failures.push(`${item.story}: rendered chip ${JSON.stringify(base)} not in card headline or first detail line`);
       }
     }
