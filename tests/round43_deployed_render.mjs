@@ -150,7 +150,14 @@ try {
       failures.push(`required chip rule ${JSON.stringify(rule.element)}: no matching clean card found`);
       continue;
     }
-    const carrying = candidates.find((story) => (story.agreements || []).some((a) => norm(a.element) === rule.element));
+    const expectedChips = [rule.element, ...(rule.companions || [])];
+    const carriesChip = (story) => (story.agreements || []).some((a) => norm(a.element) === rule.element);
+    // Prefer a card that carries the subject and all expected companion chips;
+    // a regenerated snapshot can also carry partial cards with the same element.
+    const carrying = candidates.find((story) => {
+      const els = (story.agreements || []).map((a) => norm(a.element));
+      return expectedChips.every((chip) => els.includes(chip));
+    }) || candidates.find(carriesChip);
     if (!carrying) {
       if (rule.knownBroken) {
         knownBrokenCount += 1;
@@ -161,7 +168,6 @@ try {
       continue;
     }
     const item = byStory.get(String(carrying.id));
-    const expectedChips = [rule.element, ...(rule.companions || [])];
     for (const chip of expectedChips) {
       if (!item?.chips.some((c) => chipBase(c) === chip)) {
         failures.push(`required chip rule ${JSON.stringify(rule.element)} story=${carrying.id}: expected ${JSON.stringify(chip)} not rendered; got ${JSON.stringify(item?.chips || [])}`);
