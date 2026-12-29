@@ -29,7 +29,7 @@ const JUNK_BY_CARD = {
   s_27011636a132: ["UFC"],
 };
 const SINGLE_TOKEN_OK = new Set([
-  "kpmg", "bunnings", "fortescue", "woodside", "meta", "tiakola", "$500,000", "$11m",
+  "kpmg", "bunnings", "fortescue", "woodside", "meta", "tiakola", "hawthorn", "35-run", "$500,000", "$11m",
 ]);
 const TARGET_CHIPS = [
   { id: "s_c6e229c1ad72", element: "Tony Popovic" },

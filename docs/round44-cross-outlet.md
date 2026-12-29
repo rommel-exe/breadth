@@ -4,16 +4,17 @@ Rule tested (not shipped): shared allowlisted named entity in both stories' arti
 plus a shared event verb from both stories' verbatim detail lines, plus same-day publish,
 plus a shared place OR shared numeral, with disjoint owner groups.
 
-Result on the latest refreshed corpus: 128 proposed pairs, deterministic 100-pair hand-read
-sample, 7 true merges, 93 false merges, precision 0.070 (floor 0.95) -> NOT shipped.
+Result on the latest refreshed corpus (`updated=2026-12-29T00:01:38Z`): 118 proposed
+pairs, deterministic 93-pair hand-read sample, 7 true merges, 86 false merges, precision
+0.075 (floor 0.95) -> NOT shipped.
 Seeded 100 single-outlet recall: old headline rule 0/100, new rule 1/100 (+1 story).
-Old headline rule proposed 115 pairs; new rule proposed 128 pairs.
+Old headline rule proposed 115 pairs; new rule proposed 118 pairs.
 
-False-merge classes in the 100 hand-read rows:
-1. `shared_broad_entity_plus_shared_place` (85): broad entity/country/city plus the same
+False-merge classes in the hand-read sample:
+1. `shared_broad_entity_plus_shared_place` (78): broad entity/country/city plus the same
    broad place token, different events. Examples: NSW seizes MV Cape Don || Three charged
-   after window fall; wild Christmas storm || red carpet looks; Anzac Hill viewpoint ||
-   Qantas Las Vegas flight.
+   after window fall; wild Christmas storm || red carpet looks; Australia Test skipper
+   shortage || Anzac Hill viewpoint.
 2. `shared_broad_entity_plus_generic_verb` (4): broad entity plus generic verb such as
    has/have/say, no specific event match. Examples: US military buildup ahead of Cuba
    strikes || Democrats seek limits on Trump war powers; Covid cases surge || Australia
