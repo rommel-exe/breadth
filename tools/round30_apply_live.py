@@ -111,6 +111,8 @@ def main() -> int:
     for path, doc in docs:
         stories = doc.get("stories") or []
         c._round30_apply_stories(stories, corpus_state=r39_state)
+        for _story in stories:
+            c._round45_refresh_first_metrics(_story)
         doc["stories"] = stories
     all_stories = [s for _path, doc in docs for s in (doc.get("stories") or [])]
     articles = []

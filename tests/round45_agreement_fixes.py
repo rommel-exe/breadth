@@ -180,7 +180,7 @@ def build_docs(index: dict, stories: list[dict], base_cards: list[dict]) -> tupl
     lines = [
         "# Round 45 item 1: blocked-card audit table",
         "",
-        f"Base: Round 44 deployed data updated {index.get('updated')} ({len(base_cards)} blocked cards at 2026-12-29T00:01:38Z).",
+        f"Base: Round 44 deployed data updated 2026-12-29T00:01:38Z ({len(base_cards)} blocked cards). Current corpus updated {index.get('updated')}.",
         "Every base blocked card is listed with its final state. Each rejected candidate shows its rule id and two outlet lines that held it; if no candidate was shared across two owner groups, the card-level audit entry names that rule and the two outlet lines.",
         "",
         "| # | Card | Headline | Final state | Chips / blocked rule | Rejected candidates (rule + two outlet lines) |",

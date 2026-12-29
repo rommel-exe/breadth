@@ -1,6 +1,6 @@
 # Round 45 item 4: independent hold-out rebuild from raw article text
 
-Deployed corpus updated: 2026-12-29T01:29:25Z. Floor: 0.60 (not lowered).
+Deployed corpus updated: 2026-12-29T01:51:29Z. Floor: 0.60 (not lowered).
 Independent raw-text rebuild: **32/55 = 0.582**; stored chip cards in same hold-out: 28/55.
 
 This script uses only raw outlet headline/snippet/description/article fields and its own sentence splitter, candidate extractor and two-owner-group check. It does not import the collector and does not read stored proof lines when rebuilding.

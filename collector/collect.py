@@ -12508,6 +12508,42 @@ def _round45_merge_key_a_pairs(stories: list[dict]) -> list[tuple[str, str]]:
     return sorted(pairs)
 
 
+def _round45_refresh_first_metrics(story: dict) -> None:
+    if story.get("syndicated") or story.get("sameOwnerCopy") or int(story.get("outletCount") or 0) < 2:
+        return
+    timed = []
+    for outlet in story.get("outlets") or []:
+        if not isinstance(outlet, dict):
+            continue
+        published = outlet.get("published")
+        if not published:
+            articles = outlet.get("articles") or []
+            if articles and isinstance(articles[0], dict):
+                published = articles[0].get("published")
+        dt = _round45_merge_parse_dt(str(published or ""))
+        if dt is not None:
+            timed.append((dt, outlet, str(published or "")))
+    if len(timed) < 2:
+        return
+    timed.sort(key=lambda item: (item[0], str(item[1].get("outlet") or "")))
+    first_dt, first_outlet, first_published = timed[0]
+    later = [(dt, outlet, pub) for dt, outlet, pub in timed if dt > first_dt]
+    minutes = 0
+    if later:
+        gap = (later[0][0] - first_dt).total_seconds()
+        if gap > 60:
+            minutes = max(1, int(round(gap / 60.0)))
+    story["minutesAhead"] = minutes
+    first = dict(story.get("first") or {})
+    first.update({
+        "outlet": first_outlet.get("outlet"),
+        "outletName": first_outlet.get("outletName"),
+        "published": first_published,
+        "minutesAhead": minutes,
+    })
+    story["first"] = first
+
+
 def _round45_merge_key_a(stories: list[dict]) -> list[dict]:
     pairs = _round45_merge_key_a_pairs(stories)
     if not pairs:
@@ -12564,6 +12600,7 @@ def _round45_merge_key_a(stories: list[dict]) -> list[dict]:
                 if link not in links:
                     links.append(link)
         keeper["articleLinks"] = links
+        _round45_refresh_first_metrics(keeper)
         out.append(keeper)
     return out
 
