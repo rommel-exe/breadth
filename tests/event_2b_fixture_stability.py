@@ -40,7 +40,7 @@ def main():
     assert sum(len(c.get('records') or []) for c in cards) == len(records), 'proof rule must not hide outlets'
     # Piece type must match before a merge.
     base = {'articleLink': 'a', 'outlet': 'smh', 'ownerGroup': 'Nine', 'action': 'death',
-            'subject': {'surface': 'Jarman Impey', 'type': 'person', 'key': 'jarman_impey'},
+            'subject': {'surface': 'Stability Witness', 'type': 'person', 'key': 'stability_witness'},
             'groupable': True, 'place': None, 'day': {'iso': '2026-12-29', 'source': 'published'}, 'pieceType': 'straight_news', 'fullText': {}}
     other = {**base, 'articleLink': 'b', 'outlet': 'the-australian', 'ownerGroup': 'News Corp'}
     assert E.compatible(base, other) is True

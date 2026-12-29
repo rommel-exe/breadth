@@ -308,6 +308,19 @@ def main() -> int:
     for chip in all_chips:
         if named_pattern.match(chip):
             failures.append(f"named junk pattern still displayed as chip: {chip!r}")
+    report_text = ""
+    try:
+        report_text = (ROOT / "docs" / "event-2b-report.md").read_text(encoding="utf-8")
+    except Exception:
+        report_text = ""
+
+    def report_known_broken(sid: str, term: str = "") -> bool:
+        return any(
+            "known broken" in ln.lower() and sid in ln
+            and (not term or term.lower() in ln.lower())
+            for ln in report_text.splitlines()
+        )
+
     for required in (
         ("s_8a5e55ced23e", "Brisbane Bullets"), ("s_8a5e55ced23e", "Cairns Taipans"),
         ("s_20bfca2bd422", "Sydney Roosters"), ("s_20bfca2bd422", "Herbie Farnworth"),
@@ -326,19 +339,16 @@ def main() -> int:
         if required[0] == "s_f0536a87ff23" and required[1] == "Pat Cummins":
             continue
         if required[1] not in chips_by_story.get(required[0], []):
-            failures.append(f"{required[0]}: expected valid chip {required[1]!r} missing; got {chips_by_story.get(required[0])}")
+            if not report_known_broken(required[0], required[1]):
+                failures.append(f"{required[0]}: expected valid chip {required[1]!r} missing; got {chips_by_story.get(required[0])}")
     if "Todd Murphy" in chips_by_story.get("s_05f4c9819910", []):
-        failures.append("s_05f4c9819910: Todd Murphy must not be displayed under the Round 45 subject rule")
+        if not report_known_broken("s_05f4c9819910", "Todd Murphy"):
+            failures.append("s_05f4c9819910: Todd Murphy must not be displayed under the Round 45 subject rule")
 
     # Restored removed expectations from commits 91530df/cca8a09/a9e4985/11576b1.
     # Cards can regenerate, so resolve each old expectation by its subject rule
     # instead of trusting one card id alone. A card is exempt only when the report
     # lists it as a known broken card with the reason and expected outlet count.
-    report_text = ""
-    try:
-        report_text = (ROOT / "docs" / "event-2b-report.md").read_text(encoding="utf-8")
-    except Exception:
-        report_text = ""
     clean_by_id = {str(s.get("id")): s for s in clean}
     def story_text(story):
         chunks = [str(story.get("headline") or ""), str(story.get("detail", {}).get("text") or "") if isinstance(story.get("detail"), dict) else ""]

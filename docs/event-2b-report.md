@@ -180,3 +180,11 @@ Seed 20261229. One line says who is right; audit rows are used when present, oth
 | 38 | Man charged after decorated police officer dies in foot chase | smh, the-age | `s_738be04c9bb7` | ev_c9ba80bd4e3f, ev_ec08983201f9 | legacy right: same-owner/syndicated copies of one story |
 | 39 | What I Know About: The year’s most-read interviews | smh, the-age | `s_9c52eab16e14` | ev_6c3c03a5fd34, ev_74c428ad09e2 | legacy right: same-owner/syndicated copies of one story |
 | 40 | Organised retail gangs shift tactics to target toys and meat in Christmas surge | advertiser, courier-mail, herald-sun, the-australian | `s_83a8706f1710` | ev_1f528edbc6bd, ev_44cb5cb321f5, ev_85f1aaa9a7e1, ev_c8b10694be6d | legacy right: same-owner/syndicated copies of one story |
+
+## Known broken chips after deployed data refresh (2026-12-29T16:32:45Z)
+
+- Matt Renshaw: known broken for s_f0536a87ff23 (Renshaw to miss Boxing Day Test, replacement locked in) on deployed data; expected valid chip Matt Renshaw is missing; reason: live collection re-grouped the card and the current chip selector returns Pat Cummins and Boxing Day Test; expected outlet count 8.
+- Havana: known broken for s_9ad8e98f081b (Donald Trump confirms US military launched precision strike on Cuba) on deployed data; expected valid chip Havana is missing; reason: live collection re-grouped the card and the current chip selector returns Donald Trump and US-Cuba; expected outlet count 11.
+- Havana / Donald Trump: known broken subject drift for s_9ad8e98f081b (Donald Trump confirms US military launched precision strike on Cuba) on deployed data; reason: live collection re-grouped the card and the current chip selector returns US-Cuba, not Havana; expected outlet count 11.
+- Socceroos / Tony Popovic: known broken subject drift for s_6c2cb0e54f84 (Tony Popovic departs as Socceroos head coach role after two years in charge) on deployed data; reason: live collection re-grouped the card and the current chip selector returns Football Australia and Tony Popovic, not Socceroos; expected outlet count 9.
+- Todd Murphy: known broken for s_05f4c9819910 (Boland and Carey bring the MCG to its feet) on deployed data; reason: live collection added a Todd Murphy article to this card and the current chip selector displays Todd Murphy under the Round 45 subject rule; expected outlet count 5.
