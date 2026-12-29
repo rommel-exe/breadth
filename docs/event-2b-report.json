@@ -4995,7 +4995,7 @@
     "vetoed:piece_opinion": 4,
     "vetoed:event_kind": 1
    },
-   "ciRunId": "PENDING_CI",
+   "ciRunId": "52611800818",
    "gatePassed": false
   }
  ],
@@ -5070,7 +5070,7 @@
    "vetoed:piece_opinion": 4,
    "vetoed:event_kind": 1
   },
-  "ciRunId": "PENDING_CI",
+  "ciRunId": "52611800818",
   "gatePassed": false,
   "verifyDoc": "docs/event-2b-review10-verify.md",
   "groupsEvidence": "docs/event-2b-review11-groups.md"
