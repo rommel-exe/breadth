@@ -1,0 +1,1260 @@
+{
+ "snapshot": {
+  "fixture": "fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz",
+  "updated": "2026-12-29T06:04:36Z",
+  "articles": 3033,
+  "legacyStories": 1823
+ },
+ "card": {
+  "stories": 120,
+  "verdicts": {
+   "split": 54,
+   "over-merged": 12,
+   "pure": 54
+  },
+  "faultTypes": {
+   "split": 54,
+   "stage": 9,
+   "different_event": 3
+  },
+  "pairPrecision": 0.9689,
+  "pairTrue": 1560,
+  "pairFalse": 50,
+  "pairTotal": 1610,
+  "groupRecall": 0.314,
+  "recalledGroups": 27,
+  "multiArticleGroups": 86,
+  "splitGroups": 59,
+  "articlePurity": 0.6867,
+  "pureArticles": 366,
+  "wrongArticles": 167
+ },
+ "perStory": [
+  {
+   "n": 1,
+   "story": "s_b6faba34045a",
+   "engineCard": "ev_9937ed4066a5",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 2,
+   "story": "s_af19cd22b3b0",
+   "engineCard": "ev_06cd06433dd3",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 3,
+   "story": "s_e2b8cc875b2d",
+   "engineCard": "ev_200479e2d037",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 4,
+   "story": "s_2ac8421e55f5",
+   "engineCard": "ev_dd13f985b343",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 5,
+   "story": "s_550d54228427",
+   "engineCard": "ev_9c103fc4464c",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "herald-sun",
+    "mercury"
+   ]
+  },
+  {
+   "n": 6,
+   "story": "s_2769fd26b7ce",
+   "engineCard": "ev_812fcc56c879",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 7,
+   "story": "s_f8dbd001b5df",
+   "engineCard": "ev_248ac9e1bf6a",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 8,
+   "story": "s_706473562a94",
+   "engineCard": "ev_a2dd9245a962",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 9,
+   "story": "s_286b549b59f3",
+   "engineCard": "ev_2acd7af8fd24",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 10,
+   "story": "s_facd6953ea18",
+   "engineCard": "ev_e415338905d0",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 11,
+   "story": "s_ac0bd25be41c",
+   "engineCard": "ev_5fc635ef5c53",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "courier-mail"
+   ]
+  },
+  {
+   "n": 12,
+   "story": "s_93fc2a8e5bed",
+   "engineCard": "ev_86c2dc1f8e03",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 13,
+   "story": "s_1aae61323d75",
+   "engineCard": "ev_6f7bfd888d7b",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 14,
+   "story": "s_c5d6b14a9792",
+   "engineCard": "ev_46ba3077e8f7",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "advertiser",
+    "mercury"
+   ]
+  },
+  {
+   "n": 15,
+   "story": "s_06abdd73f551",
+   "engineCard": "ev_f75bb4ecfe4f",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 16,
+   "story": "s_7b1b5c9f92cb",
+   "engineCard": "ev_7d9911e9a2cb",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 17,
+   "story": "s_765100dc1ab3",
+   "engineCard": "ev_3f39bc465f38",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 18,
+   "story": "s_27011636a132",
+   "engineCard": "ev_6934c5d68ec0",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 19,
+   "story": "s_972a7072576c",
+   "engineCard": "ev_36423d8122b5",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 20,
+   "story": "s_0d5c39a2b30a",
+   "engineCard": "ev_a119378a82b6",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 21,
+   "story": "s_b6e6412fbc57",
+   "engineCard": "ev_704048693b82",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 22,
+   "story": "s_101228c0e481",
+   "engineCard": "ev_c5a4d5b297cf",
+   "verdict": "over-merged",
+   "faultType": "different_event",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 23,
+   "story": "s_a3e4716499ef",
+   "engineCard": "ev_4dfb25c94c4d",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 24,
+   "story": "s_61caa9fff815",
+   "engineCard": "ev_8305d05a3c0b",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 25,
+   "story": "s_c6d042620744",
+   "engineCard": "ev_e816da920a32",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 26,
+   "story": "s_6dffdc7b9bf8",
+   "engineCard": "ev_2e9126cfc8a4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 27,
+   "story": "s_d433ff4b035e",
+   "engineCard": "ev_2920588a919a",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 28,
+   "story": "s_f4e37b9c005e",
+   "engineCard": "ev_e862c580b762",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 29,
+   "story": "s_cd043eb9f5a2",
+   "engineCard": "ev_2c5a44554c49",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 30,
+   "story": "s_62d618950c5e",
+   "engineCard": "ev_3adc9d08790e",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 31,
+   "story": "s_6c2cb0e54f84",
+   "engineCard": "ev_593a05b91f2b",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 32,
+   "story": "s_3b3e4bd02115",
+   "engineCard": "ev_8d93615350ad",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 33,
+   "story": "s_827d3facdd46",
+   "engineCard": "ev_c03be153e0cf",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "the-australian"
+   ]
+  },
+  {
+   "n": 34,
+   "story": "s_e7b3b5d2f12b",
+   "engineCard": "ev_545592e0b477",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 35,
+   "story": "s_147cf39941c7",
+   "engineCard": "ev_9a18e43b6f34",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 36,
+   "story": "s_ac1ca76be46a",
+   "engineCard": "ev_239d9513e4b4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 37,
+   "story": "s_d3a9e4e1043c",
+   "engineCard": "ev_5e31e100fa97",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 38,
+   "story": "s_5320d972f4a0",
+   "engineCard": "ev_f5424c83078d",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 39,
+   "story": "s_a34dd973d86a",
+   "engineCard": "ev_b70f31f18f41",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "the-australian",
+    "herald-sun"
+   ]
+  },
+  {
+   "n": 40,
+   "story": "s_6de5cdaacd12",
+   "engineCard": "ev_bd9af984c849",
+   "verdict": "over-merged",
+   "faultType": "different_event",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 41,
+   "story": "s_67c32353f593",
+   "engineCard": "ev_948b8755f772",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 42,
+   "story": "s_7a8078df5141",
+   "engineCard": "ev_6339627e91a3",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 43,
+   "story": "s_6d5e6d20c7d5",
+   "engineCard": "ev_76b98a5279ca",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 44,
+   "story": "s_0f492d6218fe",
+   "engineCard": "ev_d3e8a2c9aa8f",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 45,
+   "story": "s_915d7e7b1a21",
+   "engineCard": "ev_d69650a1d0e6",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "mercury"
+   ]
+  },
+  {
+   "n": 46,
+   "story": "s_d1176784c2f5",
+   "engineCard": "ev_e1f347082f1f",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 47,
+   "story": "s_ec44630ac263",
+   "engineCard": "ev_e7e598fbd224",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 48,
+   "story": "s_28e9483dc321",
+   "engineCard": "ev_8270f64a79cb",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 49,
+   "story": "s_3887b87f64f3",
+   "engineCard": "ev_29274bcd455a",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 50,
+   "story": "s_1907421d711c",
+   "engineCard": "ev_8347fa16ef24",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 51,
+   "story": "s_b80f76399bdb",
+   "engineCard": "ev_c9e5af2d2bb4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "guardian-au"
+   ]
+  },
+  {
+   "n": 52,
+   "story": "s_a7e4be438ebe",
+   "engineCard": "ev_07b956b992a7",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 53,
+   "story": "s_777f8c5773f4",
+   "engineCard": "ev_5561ef515da4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 54,
+   "story": "s_46ebbfdc910b",
+   "engineCard": "ev_ac6686afa5bb",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "advertiser",
+    "courier-mail"
+   ]
+  },
+  {
+   "n": 55,
+   "story": "s_20bfca2bd422",
+   "engineCard": "ev_5161bcaf64fd",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 56,
+   "story": "s_f0536a87ff23",
+   "engineCard": "ev_992d9ba91752",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 57,
+   "story": "s_8d458bae0d8e",
+   "engineCard": "ev_ea9212e7f64d",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 58,
+   "story": "s_18a1fd4a1d9d",
+   "engineCard": "ev_497a6a6f6332",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 59,
+   "story": "s_1b436cd0771b",
+   "engineCard": "ev_c477b94e10ec",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 60,
+   "story": "s_64e8cbf9ab1f",
+   "engineCard": "ev_4be75be27176",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 61,
+   "story": "s_d4d8db483bb8",
+   "engineCard": "ev_27a45fe4b502",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "mercury"
+   ]
+  },
+  {
+   "n": 62,
+   "story": "s_a4d03225dc54",
+   "engineCard": "ev_fbc62d3912d5",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 63,
+   "story": "s_4d5d5bdb3f4d",
+   "engineCard": "ev_63e0549fd403",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 64,
+   "story": "s_c845418a238f",
+   "engineCard": "ev_319a9588f76d",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 65,
+   "story": "s_6df7ce934969",
+   "engineCard": "ev_47f13f42bbf7",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 66,
+   "story": "s_9ad8e98f081b",
+   "engineCard": "ev_7e735c58f901",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 67,
+   "story": "s_f8d8aa0c2a4e",
+   "engineCard": "ev_c1ad6ad7e906",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 68,
+   "story": "s_6b4195ad75ca",
+   "engineCard": "ev_69c2f85d1ad0",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 69,
+   "story": "s_4f410798911a",
+   "engineCard": "ev_d69650a1d0e6",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 70,
+   "story": "s_f1861099b532",
+   "engineCard": "ev_ce215e3cf553",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 71,
+   "story": "s_3d128e483f99",
+   "engineCard": "ev_a778cee38853",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 72,
+   "story": "s_0d5e187e9b07",
+   "engineCard": "ev_be5a3225c84c",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 73,
+   "story": "s_003542e5f19c",
+   "engineCard": "ev_fff559603d84",
+   "verdict": "over-merged",
+   "faultType": "different_event",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 74,
+   "story": "s_11487b9b7175",
+   "engineCard": "ev_1bd1829e8533",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 75,
+   "story": "s_34ed595d863a",
+   "engineCard": "ev_4a13a45b7a46",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 76,
+   "story": "s_3699eba6bffd",
+   "engineCard": "ev_99192ba722ef",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 77,
+   "story": "s_2f05eef6f55b",
+   "engineCard": "ev_747b9d5b8ec1",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 78,
+   "story": "s_3872db8bec68",
+   "engineCard": "ev_cf491b51d4a5",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 79,
+   "story": "s_6ad4373bcadf",
+   "engineCard": "ev_92c2d5d91287",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 80,
+   "story": "s_2357975317a9",
+   "engineCard": "ev_a15ba0763f7f",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 81,
+   "story": "s_88bde88e1c49",
+   "engineCard": "ev_88bde88e1c49",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 82,
+   "story": "s_35d89e4f0596",
+   "engineCard": "ev_0f3ffdf98beb",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 83,
+   "story": "s_d37171fda3c0",
+   "engineCard": "ev_d37171fda3c0",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 84,
+   "story": "s_1260ed503070",
+   "engineCard": "ev_1260ed503070",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 85,
+   "story": "s_73ca723b2044",
+   "engineCard": "ev_73ca723b2044",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 86,
+   "story": "s_35a435015a21",
+   "engineCard": "ev_f4fc467b13c1",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 87,
+   "story": "s_6274830d357e",
+   "engineCard": "ev_6274830d357e",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 88,
+   "story": "s_b94870e4e09f",
+   "engineCard": "ev_b94870e4e09f",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 89,
+   "story": "s_e44fd4e4a1b7",
+   "engineCard": "ev_e44fd4e4a1b7",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 90,
+   "story": "s_a2e857a499a4",
+   "engineCard": "ev_a2e857a499a4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 91,
+   "story": "s_8794b785387a",
+   "engineCard": "ev_8794b785387a",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 92,
+   "story": "s_94b9f1913966",
+   "engineCard": "ev_94b9f1913966",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 93,
+   "story": "s_e00919cec26b",
+   "engineCard": "ev_e00919cec26b",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 94,
+   "story": "s_212e9e184d30",
+   "engineCard": "ev_0f3ffdf98beb",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 95,
+   "story": "s_fc91bcc79250",
+   "engineCard": "ev_fc91bcc79250",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 96,
+   "story": "s_511cae8b5a8a",
+   "engineCard": "ev_511cae8b5a8a",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 97,
+   "story": "s_cdc7190f62a2",
+   "engineCard": "ev_cdc7190f62a2",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 98,
+   "story": "s_1035e73495de",
+   "engineCard": "ev_1035e73495de",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 99,
+   "story": "s_ee1e096ea952",
+   "engineCard": "ev_0f3ffdf98beb",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 100,
+   "story": "s_45af582127c3",
+   "engineCard": "ev_45af582127c3",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 101,
+   "story": "s_2d306427a7f4",
+   "engineCard": "ev_0f3ffdf98beb",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 102,
+   "story": "s_c7a31382c621",
+   "engineCard": "ev_c7a31382c621",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 103,
+   "story": "s_350f4a6b8c50",
+   "engineCard": "ev_350f4a6b8c50",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 104,
+   "story": "s_f73db6792473",
+   "engineCard": "ev_f73db6792473",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 105,
+   "story": "s_06197b953b3e",
+   "engineCard": "ev_06197b953b3e",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 106,
+   "story": "s_b2a5769a13cb",
+   "engineCard": "ev_b2a5769a13cb",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 107,
+   "story": "s_51927e1bdec0",
+   "engineCard": "ev_51927e1bdec0",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 108,
+   "story": "s_58c1648ca185",
+   "engineCard": "ev_fff559603d84",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 109,
+   "story": "s_f0891fff4089",
+   "engineCard": "ev_f0891fff4089",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 110,
+   "story": "s_734b63228bb2",
+   "engineCard": "ev_734b63228bb2",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 111,
+   "story": "s_4e3060731b6e",
+   "engineCard": "ev_4e3060731b6e",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 112,
+   "story": "s_09a304ff8f00",
+   "engineCard": "ev_09a304ff8f00",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 113,
+   "story": "s_fb1e94104b88",
+   "engineCard": "ev_fb1e94104b88",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 114,
+   "story": "s_215fc1d54161",
+   "engineCard": "ev_215fc1d54161",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 115,
+   "story": "s_276d97f6f437",
+   "engineCard": "ev_276d97f6f437",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 116,
+   "story": "s_fd588dfe87f9",
+   "engineCard": "ev_fd588dfe87f9",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 117,
+   "story": "s_aca1bb206bad",
+   "engineCard": "ev_aca1bb206bad",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 118,
+   "story": "s_634fc70faa84",
+   "engineCard": "ev_634fc70faa84",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 119,
+   "story": "s_2fe0b2aea8b4",
+   "engineCard": "ev_2fe0b2aea8b4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 120,
+   "story": "s_45ca08fbcf46",
+   "engineCard": "ev_45ca08fbcf46",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  }
+ ]
+}

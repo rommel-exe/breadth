@@ -139,10 +139,7 @@ def main():
     ap.add_argument('--fetch', action='store_true')
     ap.add_argument('--out', default=str(ROOT / 'site' / 'event-preview.html'))
     args = ap.parse_args()
-    if args.data_dir:
-        cache_dir = args.data_dir
-    else:
-        cache_dir = '/tmp/live2' if Path('/tmp/live2/index.json').exists() else '/tmp/live_2b'
+    cache_dir = args.data_dir or None
     idx, _stories, articles = load_live(cache_dir, args.fetch)
     render(articles, idx, Path(args.out))
     return 0

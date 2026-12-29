@@ -1,920 +1,2049 @@
 {
+ "snapshot": {
+  "fixture": "fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz",
+  "updated": "2026-12-29T06:04:36Z",
+  "articles": 3033,
+  "legacyStories": 1823
+ },
  "engine": "event2b",
  "engineFlagEnv": "BREADTH_EVENT_ENGINE",
  "engineFlagDefault": "legacy (old engine; live site unchanged)",
- "liveUpdated": "2026-12-29T06:34:35Z",
- "liveStoryCount": 1836,
- "liveArticleCount": 3068,
- "summary": {
-  "articles": 3068,
-  "fullRecords": 1402,
-  "fullRecordRate": 0.457,
-  "groupableRecords": 1150,
-  "proofMissingRecords": 921,
-  "recordReasonCounts": {
-   "ok": 1150,
-   "no_action_pattern": 1199,
-   "action_cue_but_no_typed_subject": 389,
-   "match_opponent_missing": 151,
-   "subject_type_rejected": 61,
-   "strike_target_missing": 3,
-   "election_person_ambiguous": 28,
-   "broad_place_single": 51,
-   "generic_subject_rejected": 17,
-   "role_subject_needs_place": 19
-  },
-  "cards": 658,
-  "cardsWithTwoOutlets": 145,
-  "cardsWithTwoOwnerGroups": 60,
-  "cardsWithChip": 627,
-  "cardsWithOneFact": 60,
-  "cardsWithTwoFacts": 47,
-  "cardsWithProofMissing": 492,
-  "articlesOnTwoOutletCards": 596,
-  "cardReasonCounts": {
-   "single_outlet_no_group": 598,
-   "ok": 59,
-   "subject_not_in_headline_or_lead": 1
-  }
+ "gate": {
+  "passed": true,
+  "failures": [],
+  "rule": "event2b multi-outlet cards >= legacy multi-outlet cards; event2b one-fact cards >= legacy one-fact cards; audit pair precision >= 0.95 on the frozen fixture"
  },
- "coverage": {
-  "fullRecords": 1402,
-  "fullRecordRate": 0.457,
-  "fullRecordRateWithoutBroadSingle": 0.4404,
-  "groupableRecords": 1150,
-  "groupableRecordRate": 0.3748,
-  "recordReasonCounts": {
-   "ok": 1150,
-   "no_action_pattern": 1199,
-   "action_cue_but_no_typed_subject": 389,
-   "match_opponent_missing": 151,
-   "subject_type_rejected": 61,
-   "strike_target_missing": 3,
-   "election_person_ambiguous": 28,
-   "broad_place_single": 51,
-   "generic_subject_rejected": 17,
-   "role_subject_needs_place": 19
-  },
-  "cardReasonCounts": {
-   "single_outlet_no_group": 598,
-   "ok": 59,
-   "subject_not_in_headline_or_lead": 1
-  }
- },
- "cards": {
-  "total": 658,
-  "multiOutlet": 145,
-  "multiOwnerGroup": 60,
-  "withChip": 627,
-  "withOneAgreedFact": 60,
-  "withTwoAgreedFacts": 47,
-  "withProofMissing": 492,
-  "articlesOnTwoOutletCards": 596
- },
- "cardTable": {
+ "table": {
   "legacy": {
-   "cards": 1836,
-   "cardsWithTwoOutlets": 437,
-   "cardsWithOneAgreedFact": 66,
+   "cards": 1823,
+   "cardsWithTwoOutlets": 433,
+   "cardsWithOneAgreedFact": 65,
    "cardsWithTwoAgreedFacts": 29,
-   "articlesOnTwoOutletCards": 1604,
-   "cleanMultiOutletCards": 120,
-   "cleanMultiOutletStories": 120
+   "articlesOnTwoOutletCards": 1579,
+   "pairPrecision": 0.9397,
+   "groupRecall": 0.9535,
+   "articlePurity": 0.8987
   },
   "event2b": {
-   "cards": 658,
-   "cardsWithTwoOutlets": 145,
-   "cardsWithOneAgreedFact": 60,
-   "cardsWithTwoAgreedFacts": 47,
-   "articlesOnTwoOutletCards": 596
+   "cards": 1985,
+   "cardsWithTwoOutlets": 443,
+   "cardsWithOneAgreedFact": 74,
+   "cardsWithTwoAgreedFacts": 57,
+   "articlesOnTwoOutletCards": 1461,
+   "pairPrecision": 0.9689,
+   "groupRecall": 0.314,
+   "articlePurity": 0.6867
   }
  },
- "event2bWorseThanLegacy": {
-  "cardsWithOneAgreedFact": true,
-  "cardsWithTwoAgreedFacts": false,
-  "cardsWithTwoOutlets": true,
-  "articlesOnTwoOutletCards": true
- },
- "mergeHandRead": {
-  "source": "tests/event_2b_merge_sample.json",
-  "method": "round-robin over all multi-outlet cards sorted by action, subject key, card id; one cross-outlet pair per card per pass",
-  "pairs": 100,
-  "correct": 100,
-  "wrong": 0,
-  "precision": 1.0,
-  "emptyOrGenericKeyMerges": 0,
-  "emptyOrGenericKeyPairIds": []
- },
- "perAction": {
-  "ceasefire": {
-   "cueArticles": 22,
-   "fullRecords": 21,
-   "groupableRecords": 21,
-   "singleOutletCards": 4,
-   "multiOutletCards": 2,
-   "agreedFactCards": 1,
-   "twoFactCards": 1,
-   "handReadPairs": 5,
-   "handReadCorrect": 5,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 1,
-   "labelledArticlePairs": 35,
-   "labelledRecalledPairs": 35,
-   "labelledRecall": 1.0,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "ok": 21,
-    "action_cue_but_no_typed_subject": 1
-   }
+ "cardCounts": {
+  "legacy": {
+   "cards": 1823,
+   "cardsWithTwoOutlets": 433,
+   "cardsWithOneAgreedFact": 65,
+   "cardsWithTwoAgreedFacts": 29,
+   "articlesOnTwoOutletCards": 1579
   },
-  "military_strike": {
-   "cueArticles": 163,
-   "fullRecords": 145,
-   "groupableRecords": 142,
-   "singleOutletCards": 27,
-   "multiOutletCards": 9,
-   "agreedFactCards": 3,
-   "twoFactCards": 3,
-   "handReadPairs": 12,
-   "handReadCorrect": 12,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 5,
-   "labelledArticlePairs": 4775,
-   "labelledRecalledPairs": 1399,
-   "labelledRecall": 0.293,
-   "labelledRecoveredGroups": 5,
-   "recordReasonCounts": {
-    "ok": 142,
-    "strike_target_missing": 3,
-    "action_cue_but_no_typed_subject": 18
-   }
-  },
-  "death": {
-   "cueArticles": 248,
-   "fullRecords": 177,
-   "groupableRecords": 171,
-   "singleOutletCards": 70,
-   "multiOutletCards": 27,
-   "agreedFactCards": 9,
-   "twoFactCards": 8,
-   "handReadPairs": 19,
-   "handReadCorrect": 19,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 10,
-   "labelledArticlePairs": 1624,
-   "labelledRecalledPairs": 311,
-   "labelledRecall": 0.1915,
-   "labelledRecoveredGroups": 6,
-   "recordReasonCounts": {
-    "ok": 171,
-    "action_cue_but_no_typed_subject": 55,
-    "subject_type_rejected": 16,
-    "role_subject_needs_place": 6
-   }
-  },
-  "missing_person": {
-   "cueArticles": 54,
-   "fullRecords": 45,
-   "groupableRecords": 45,
-   "singleOutletCards": 9,
-   "multiOutletCards": 6,
-   "agreedFactCards": 3,
-   "twoFactCards": 2,
-   "handReadPairs": 7,
-   "handReadCorrect": 7,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "ok": 45,
-    "action_cue_but_no_typed_subject": 7,
-    "subject_type_rejected": 2
-   }
-  },
-  "accident_at_work": {
-   "cueArticles": 8,
-   "fullRecords": 7,
-   "groupableRecords": 4,
-   "singleOutletCards": 4,
-   "multiOutletCards": 0,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "ok": 4,
-    "broad_place_single": 3,
-    "action_cue_but_no_typed_subject": 1
-   }
-  },
-  "injury": {
-   "cueArticles": 65,
-   "fullRecords": 56,
-   "groupableRecords": 50,
-   "singleOutletCards": 28,
-   "multiOutletCards": 8,
-   "agreedFactCards": 5,
-   "twoFactCards": 5,
-   "handReadPairs": 2,
-   "handReadCorrect": 2,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 5,
-   "labelledArticlePairs": 78,
-   "labelledRecalledPairs": 25,
-   "labelledRecall": 0.3205,
-   "labelledRecoveredGroups": 4,
-   "recordReasonCounts": {
-    "ok": 50,
-    "role_subject_needs_place": 6,
-    "generic_subject_rejected": 2,
-    "action_cue_but_no_typed_subject": 6,
-    "subject_type_rejected": 1
-   }
-  },
-  "crash": {
-   "cueArticles": 20,
-   "fullRecords": 14,
-   "groupableRecords": 12,
-   "singleOutletCards": 9,
-   "multiOutletCards": 1,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 1,
-   "handReadCorrect": 1,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 1,
-   "labelledArticlePairs": 3,
-   "labelledRecalledPairs": 3,
-   "labelledRecall": 1.0,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "broad_place_single": 2,
-    "action_cue_but_no_typed_subject": 6,
-    "ok": 12
-   }
-  },
-  "fire": {
-   "cueArticles": 68,
-   "fullRecords": 47,
-   "groupableRecords": 23,
-   "singleOutletCards": 13,
-   "multiOutletCards": 2,
-   "agreedFactCards": 1,
-   "twoFactCards": 1,
-   "handReadPairs": 3,
-   "handReadCorrect": 3,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 5,
-   "labelledArticlePairs": 88,
-   "labelledRecalledPairs": 23,
-   "labelledRecall": 0.2614,
-   "labelledRecoveredGroups": 3,
-   "recordReasonCounts": {
-    "ok": 23,
-    "action_cue_but_no_typed_subject": 20,
-    "broad_place_single": 24,
-    "subject_type_rejected": 1
-   }
-  },
-  "weather_event": {
-   "cueArticles": 191,
-   "fullRecords": 171,
-   "groupableRecords": 149,
-   "singleOutletCards": 91,
-   "multiOutletCards": 6,
-   "agreedFactCards": 4,
-   "twoFactCards": 3,
-   "handReadPairs": 6,
-   "handReadCorrect": 6,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 5,
-   "labelledArticlePairs": 152,
-   "labelledRecalledPairs": 20,
-   "labelledRecall": 0.1316,
-   "labelledRecoveredGroups": 2,
-   "recordReasonCounts": {
-    "ok": 149,
-    "action_cue_but_no_typed_subject": 18,
-    "broad_place_single": 22,
-    "subject_type_rejected": 2
-   }
-  },
-  "election_vote": {
-   "cueArticles": 34,
-   "fullRecords": 30,
-   "groupableRecords": 2,
-   "singleOutletCards": 2,
-   "multiOutletCards": 0,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 2,
-   "labelledArticlePairs": 22,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": 0.0,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "election_person_ambiguous": 28,
-    "subject_type_rejected": 1,
-    "action_cue_but_no_typed_subject": 3,
-    "ok": 2
-   }
-  },
-  "resignation_appointment": {
-   "cueArticles": 62,
-   "fullRecords": 50,
-   "groupableRecords": 50,
-   "singleOutletCards": 14,
-   "multiOutletCards": 8,
-   "agreedFactCards": 4,
-   "twoFactCards": 3,
-   "handReadPairs": 6,
-   "handReadCorrect": 6,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 3,
-   "labelledArticlePairs": 251,
-   "labelledRecalledPairs": 73,
-   "labelledRecall": 0.2908,
-   "labelledRecoveredGroups": 3,
-   "recordReasonCounts": {
-    "ok": 50,
-    "action_cue_but_no_typed_subject": 12
-   }
-  },
-  "match_result": {
-   "cueArticles": 273,
-   "fullRecords": 207,
-   "groupableRecords": 56,
-   "singleOutletCards": 20,
-   "multiOutletCards": 8,
-   "agreedFactCards": 5,
-   "twoFactCards": 4,
-   "handReadPairs": 2,
-   "handReadCorrect": 2,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 8,
-   "labelledArticlePairs": 978,
-   "labelledRecalledPairs": 59,
-   "labelledRecall": 0.0603,
-   "labelledRecoveredGroups": 4,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 63,
-    "match_opponent_missing": 151,
-    "ok": 56,
-    "subject_type_rejected": 3
-   }
-  },
-  "transfer": {
-   "cueArticles": 21,
-   "fullRecords": 18,
-   "groupableRecords": 18,
-   "singleOutletCards": 5,
-   "multiOutletCards": 4,
-   "agreedFactCards": 3,
-   "twoFactCards": 1,
-   "handReadPairs": 4,
-   "handReadCorrect": 4,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "ok": 18,
-    "action_cue_but_no_typed_subject": 3
-   }
-  },
-  "award": {
-   "cueArticles": 12,
-   "fullRecords": 8,
-   "groupableRecords": 8,
-   "singleOutletCards": 6,
-   "multiOutletCards": 1,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 4,
-    "ok": 8
-   }
-  },
-  "cyber_breach": {
-   "cueArticles": 60,
-   "fullRecords": 39,
-   "groupableRecords": 39,
-   "singleOutletCards": 12,
-   "multiOutletCards": 9,
-   "agreedFactCards": 4,
-   "twoFactCards": 3,
-   "handReadPairs": 7,
-   "handReadCorrect": 7,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 2,
-   "labelledArticlePairs": 29,
-   "labelledRecalledPairs": 12,
-   "labelledRecall": 0.4138,
-   "labelledRecoveredGroups": 2,
-   "recordReasonCounts": {
-    "ok": 39,
-    "subject_type_rejected": 1,
-    "action_cue_but_no_typed_subject": 20
-   }
-  },
-  "outbreak": {
-   "cueArticles": 8,
-   "fullRecords": 6,
-   "groupableRecords": 6,
-   "singleOutletCards": 2,
-   "multiOutletCards": 1,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "ok": 6,
-    "subject_type_rejected": 2
-   }
-  },
-  "recall": {
-   "cueArticles": 3,
-   "fullRecords": 2,
-   "groupableRecords": 2,
-   "singleOutletCards": 2,
-   "multiOutletCards": 0,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "ok": 2,
-    "action_cue_but_no_typed_subject": 1
-   }
-  },
-  "charge": {
-   "cueArticles": 50,
-   "fullRecords": 29,
-   "groupableRecords": 29,
-   "singleOutletCards": 20,
-   "multiOutletCards": 3,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 3,
-   "handReadCorrect": 3,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 7,
-   "labelledArticlePairs": 61,
-   "labelledRecalledPairs": 2,
-   "labelledRecall": 0.0328,
-   "labelledRecoveredGroups": 2,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 14,
-    "ok": 29,
-    "subject_type_rejected": 5,
-    "generic_subject_rejected": 2
-   }
-  },
-  "arrest": {
-   "cueArticles": 23,
-   "fullRecords": 15,
-   "groupableRecords": 15,
-   "singleOutletCards": 10,
-   "multiOutletCards": 2,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 3,
-   "handReadCorrect": 3,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 3,
-   "labelledArticlePairs": 60,
-   "labelledRecalledPairs": 3,
-   "labelledRecall": 0.05,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 4,
-    "generic_subject_rejected": 4,
-    "ok": 15
-   }
-  },
-  "sentence": {
-   "cueArticles": 26,
-   "fullRecords": 15,
-   "groupableRecords": 14,
-   "singleOutletCards": 5,
-   "multiOutletCards": 4,
-   "agreedFactCards": 2,
-   "twoFactCards": 1,
-   "handReadPairs": 3,
-   "handReadCorrect": 3,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 1,
-   "labelledArticlePairs": 14,
-   "labelledRecalledPairs": 2,
-   "labelledRecall": 0.1429,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 8,
-    "ok": 14,
-    "subject_type_rejected": 3,
-    "role_subject_needs_place": 1
-   }
-  },
-  "court_ruling": {
-   "cueArticles": 48,
-   "fullRecords": 41,
-   "groupableRecords": 37,
-   "singleOutletCards": 25,
-   "multiOutletCards": 4,
-   "agreedFactCards": 1,
-   "twoFactCards": 1,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 2,
-   "labelledArticlePairs": 97,
-   "labelledRecalledPairs": 3,
-   "labelledRecall": 0.0309,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 5,
-    "ok": 37,
-    "role_subject_needs_place": 4,
-    "subject_type_rejected": 2
-   }
-  },
-  "assault_attack": {
-   "cueArticles": 46,
-   "fullRecords": 31,
-   "groupableRecords": 31,
-   "singleOutletCards": 17,
-   "multiOutletCards": 4,
-   "agreedFactCards": 1,
-   "twoFactCards": 1,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 1,
-   "labelledArticlePairs": 6,
-   "labelledRecalledPairs": 6,
-   "labelledRecall": 1.0,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "ok": 31,
-    "action_cue_but_no_typed_subject": 15
-   }
-  },
-  "protest": {
-   "cueArticles": 27,
-   "fullRecords": 24,
-   "groupableRecords": 24,
-   "singleOutletCards": 12,
-   "multiOutletCards": 6,
-   "agreedFactCards": 3,
-   "twoFactCards": 3,
-   "handReadPairs": 1,
-   "handReadCorrect": 1,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 1,
-   "labelledArticlePairs": 9,
-   "labelledRecalledPairs": 2,
-   "labelledRecall": 0.2222,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "ok": 24,
-    "action_cue_but_no_typed_subject": 3
-   }
-  },
-  "closure": {
-   "cueArticles": 60,
-   "fullRecords": 41,
-   "groupableRecords": 41,
-   "singleOutletCards": 22,
-   "multiOutletCards": 6,
-   "agreedFactCards": 1,
-   "twoFactCards": 1,
-   "handReadPairs": 8,
-   "handReadCorrect": 8,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 3,
-   "labelledArticlePairs": 127,
-   "labelledRecalledPairs": 18,
-   "labelledRecall": 0.1417,
-   "labelledRecoveredGroups": 2,
-   "recordReasonCounts": {
-    "ok": 41,
-    "action_cue_but_no_typed_subject": 17,
-    "subject_type_rejected": 2
-   }
-  },
-  "rescue": {
-   "cueArticles": 35,
-   "fullRecords": 20,
-   "groupableRecords": 18,
-   "singleOutletCards": 6,
-   "multiOutletCards": 4,
-   "agreedFactCards": 1,
-   "twoFactCards": 1,
-   "handReadPairs": 1,
-   "handReadCorrect": 1,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 1,
-   "labelledArticlePairs": 20,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": 0.0,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "ok": 18,
-    "role_subject_needs_place": 2,
-    "subject_type_rejected": 6,
-    "generic_subject_rejected": 2,
-    "action_cue_but_no_typed_subject": 7
-   }
-  },
-  "approval_licence": {
-   "cueArticles": 31,
-   "fullRecords": 21,
-   "groupableRecords": 21,
-   "singleOutletCards": 17,
-   "multiOutletCards": 2,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 1,
-   "labelledArticlePairs": 6,
-   "labelledRecalledPairs": 3,
-   "labelledRecall": 0.5,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "ok": 21,
-    "action_cue_but_no_typed_subject": 5,
-    "subject_type_rejected": 4,
-    "generic_subject_rejected": 1
-   }
-  },
-  "business_result": {
-   "cueArticles": 33,
-   "fullRecords": 14,
-   "groupableRecords": 14,
-   "singleOutletCards": 9,
-   "multiOutletCards": 2,
-   "agreedFactCards": 2,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 6,
-   "labelledArticlePairs": 21,
-   "labelledRecalledPairs": 3,
-   "labelledRecall": 0.1429,
-   "labelledRecoveredGroups": 3,
-   "recordReasonCounts": {
-    "ok": 14,
-    "subject_type_rejected": 3,
-    "generic_subject_rejected": 6,
-    "action_cue_but_no_typed_subject": 10
-   }
-  },
-  "price_rate": {
-   "cueArticles": 21,
-   "fullRecords": 6,
-   "groupableRecords": 6,
-   "singleOutletCards": 6,
-   "multiOutletCards": 0,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 14,
-    "ok": 6,
-    "subject_type_rejected": 1
-   }
-  },
-  "strike_dispute": {
-   "cueArticles": 8,
-   "fullRecords": 6,
-   "groupableRecords": 6,
-   "singleOutletCards": 0,
-   "multiOutletCards": 2,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 3,
-   "handReadCorrect": 3,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 2,
-    "ok": 6
-   }
-  },
-  "announcement": {
-   "cueArticles": 149,
-   "fullRecords": 96,
-   "groupableRecords": 96,
-   "singleOutletCards": 46,
-   "multiOutletCards": 14,
-   "agreedFactCards": 7,
-   "twoFactCards": 5,
-   "handReadPairs": 4,
-   "handReadCorrect": 4,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 19,
-   "labelledArticlePairs": 397,
-   "labelledRecalledPairs": 59,
-   "labelledRecall": 0.1486,
-   "labelledRecoveredGroups": 13,
-   "recordReasonCounts": {
-    "subject_type_rejected": 6,
-    "ok": 96,
-    "action_cue_but_no_typed_subject": 47
-   }
+  "event2b": {
+   "cards": 1985,
+   "cardsWithTwoOutlets": 443,
+   "cardsWithOneAgreedFact": 74,
+   "cardsWithTwoAgreedFacts": 57,
+   "articlesOnTwoOutletCards": 1461
   }
  },
- "actionsCannotCarry": [
+ "summary": {
+  "articles": 3033,
+  "fullRecords": 1384,
+  "fullRecordRate": 0.4563,
+  "groupableRecords": 1132,
+  "proofMissingRecords": 908,
+  "recordReasonCounts": {
+   "no_action_pattern": 1185,
+   "action_cue_but_no_typed_subject": 386,
+   "match_opponent_missing": 151,
+   "ok": 1132,
+   "subject_type_rejected": 61,
+   "broad_place_single": 51,
+   "strike_target_missing": 3,
+   "generic_subject_rejected": 17,
+   "role_subject_needs_place": 19,
+   "election_person_ambiguous": 28
+  },
+  "cards": 1985,
+  "cardsWithTwoOutlets": 443,
+  "cardsWithTwoOwnerGroups": 99,
+  "cardsWithChip": 702,
+  "cardsWithOneFact": 74,
+  "cardsWithTwoFacts": 57,
+  "cardsWithProofMissing": 1762,
+  "articlesOnTwoOutletCards": 1461,
+  "cardReasonCounts": {
+   "single_outlet_no_group": 1542,
+   "same_owner_copy": 344,
+   "ok": 73,
+   "subject_not_in_headline_or_lead": 17,
+   "group_fact_not_shared": 9
+  }
+ },
+ "auditScore": {
+  "stories": 120,
+  "verdicts": {
+   "split": 54,
+   "over-merged": 12,
+   "pure": 54
+  },
+  "faultTypes": {
+   "split": 54,
+   "stage": 9,
+   "different_event": 3
+  },
+  "pairPrecision": 0.9689,
+  "pairTrue": 1560,
+  "pairFalse": 50,
+  "pairTotal": 1610,
+  "groupRecall": 0.314,
+  "recalledGroups": 27,
+  "multiArticleGroups": 86,
+  "splitGroups": 59,
+  "articlePurity": 0.6867,
+  "pureArticles": 366,
+  "wrongArticles": 167
+ },
+ "legacyAuditScore": {
+  "stories": 120,
+  "verdicts": {
+   "pure": 109,
+   "over-merged": 11
+  },
+  "faultTypes": {
+   "different_event": 11
+  },
+  "pairPrecision": 0.9397,
+  "pairTrue": 3024,
+  "pairFalse": 194,
+  "pairTotal": 3218,
+  "groupRecall": 0.9535,
+  "recalledGroups": 82,
+  "multiArticleGroups": 86,
+  "splitGroups": 4,
+  "articlePurity": 0.8987,
+  "pureArticles": 479,
+  "wrongArticles": 54
+ },
+ "pieceType": {
+  "counts": {
+   "straight_news": 2964,
+   "analysis": 12,
+   "opinion": 14,
+   "live_blog": 19,
+   "follow_up": 24
+  },
+  "types": [
+   "straight_news",
+   "analysis",
+   "opinion",
+   "live_blog",
+   "follow_up"
+  ],
+  "rule": "merge requires equal pieceType; typed from title and summary only",
+  "killedAllPairs": 506,
+  "killedOpinionAnalysisPairs": 148,
+  "straightNewsPairsSplit": 3,
+  "pairsAddedByRule": 5,
+  "legacyMixedOpinionAnalysisCards": 6,
+  "legacyMixedOpinionAnalysisPairs": 227,
+  "auditNote": "The audit sheet names 22 opinion/analysis faults in its larger review; it does not list those pairs. On the frozen fixture the piece rule kills 148 mixed opinion/analysis-news pairs and splits 3 straight-news pairs (order drift from union-find grouping); every legacy mixed opinion/analysis card is blocked from merging across piece types."
+ },
+ "fullText": {
+  "recordField": "fullText.number, fullText.day",
+  "rule": "confirm-only veto: a conflicting fetched number/day blocks a merge; missing fields never add or widen a merge",
+  "fixtureCardDelta": 0,
+  "fixtureCards": 1985,
+  "recommendation": "delta is 0 on the fixture; recommend deleting collector/full_text.py unless a future measurement shows a card delta"
+ },
+ "proofMissingOutlets": {
+  "totalOutletRows": 3033,
+  "outletRowsWithoutProof": 2302,
+  "shareWithoutProof": 0.759,
+  "cardsWithAnyProofMissing": 1762,
+  "multiOutletRows": 1461,
+  "multiOutletRowsWithoutProof": 925,
+  "multiOutletShareWithoutProof": 0.6331,
+  "multiOutletCardsWithProofMissing": 385
+ },
+ "splitLegacyCards": [
   {
-   "action": "accident_at_work",
-   "why": "no multi-outlet merge; 7 full records, main reason ok"
+   "legacyCard": "s_64e8cbf9ab1f",
+   "headline": "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?",
+   "outlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_4be75be27176",
+    "ev_c06ae7d63907"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
   },
   {
-   "action": "election_vote",
-   "why": "no multi-outlet merge; 30 full records, main reason election_person_ambiguous"
+   "legacyCard": "s_97c443091907",
+   "headline": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+   "outlets": [
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_65fd372e44c1",
+    "ev_60b08558ff6e"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
-   "action": "recall",
-   "why": "no multi-outlet merge; 2 full records, main reason ok"
+   "legacyCard": "s_553fc79e3c44",
+   "headline": "Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_059ac14b194b",
+    "ev_7823e54b8038",
+    "ev_3e110326f522"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
-   "action": "price_rate",
-   "why": "no multi-outlet merge; 6 full records, main reason action_cue_but_no_typed_subject"
+   "legacyCard": "s_ce87657615c7",
+   "headline": "Financial advisers overhaul cyber security defences amid fears of major data breaches",
+   "outlets": [
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_041c31237bc8",
+    "ev_bc515317ef37"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_5a39a48fae31",
+   "headline": "Simply irresistible: Penfolds Magill Estate’s marron, carrot, kumquat starter tops Michelin Guide best dishes list for 2026",
+   "outlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_21dbd2df0793",
+    "ev_1f2c60e8f31f"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_3872db8bec68",
+   "headline": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
+   "outlets": [
+    "advertiser",
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_cf491b51d4a5",
+    "ev_906f6c30effd",
+    "ev_b12e1e004c54",
+    "ev_2407d3a7c6ba"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_147cf39941c7",
+   "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
+   "outlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_9a18e43b6f34",
+    "ev_41b3be24e41f",
+    "ev_c8a77698ba77"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_ea9c6def5e99",
+   "headline": "World news live: Chilling footage shows what Iran is building",
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_9d2fd7097952",
+    "ev_8aa6040a4504"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_d3a9e4e1043c",
+   "headline": "Ex-AFL player and anti-violence advocate charged over alleged one-punch attack",
+   "outlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_5e31e100fa97",
+    "ev_b4c5b298c6a5"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_547f1b46308c",
+   "headline": "UN confirms Catherine Pollard as interim chief",
+   "outlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_d43f3b4c9637",
+    "ev_b39f3ef607cd"
+   ],
+   "whoIsRight": "event2b right: split headlines describe different events"
+  },
+  {
+   "legacyCard": "s_1cfc6407f89b",
+   "headline": "The best places to watch Sydney’s NYE fireworks",
+   "outlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_57ef773c6a42",
+    "ev_d14dfc310faa"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_27011636a132",
+   "headline": "Dustin Poirier says he has ‘irreversible’ brain damage",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_6934c5d68ec0",
+    "ev_bb999d04b0b2"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_9bf85df96bc5",
+   "headline": "Thousands of hotel rooms planned across Australia as global luxury brands expand",
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_2080e3f1cb84",
+    "ev_d819fd962529"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_cd043eb9f5a2",
+   "headline": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
+   "outlets": [
+    "guardian-au",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_2c5a44554c49",
+    "ev_54b5988cc110"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_550d54228427",
+   "headline": "Arrest made after body found in home",
+   "outlets": [
+    "canberra-times",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_9c103fc4464c",
+    "ev_0fab8cf4dbf4",
+    "ev_eb27c5433084",
+    "ev_3212ea07f63f",
+    "ev_3b14f3b78bf1",
+    "ev_b17f7110704e",
+    "+1 more"
+   ],
+   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (herald-sun, mercury)"
+  },
+  {
+   "legacyCard": "s_a34dd973d86a",
+   "headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_b70f31f18f41",
+    "ev_7c19684f1230",
+    "ev_06cd06433dd3",
+    "ev_dfada313048f",
+    "ev_0817d4c755c7",
+    "ev_0c775f4356d2",
+    "+2 more"
+   ],
+   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (the-australian, herald-sun)"
+  },
+  {
+   "legacyCard": "s_b80f76399bdb",
+   "headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outlets": [
+    "guardian-au",
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_c9e5af2d2bb4",
+    "ev_b4276cd596d3"
+   ],
+   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (guardian-au)"
+  },
+  {
+   "legacyCard": "s_78073bcfb517",
+   "headline": "Family taken to hospital after car runs over tent at Riverland campsite",
+   "outlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_24d6b635ee94",
+    "ev_2ec52bbca891"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_293cd1021d6c",
+   "headline": "NextDC fends off rivals in battle for control of data centre giant",
+   "outlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_b1d1c336be95",
+    "ev_d420b9bb28c6",
+    "ev_b6466881b0f6",
+    "ev_e2ee0b9eee6e",
+    "ev_0ab64ccbfbdb",
+    "ev_10634f310b2b",
+    "+5 more"
+   ],
+   "whoIsRight": "event2b right: mixed piece types in legacy card"
+  },
+  {
+   "legacyCard": "s_eaec47d61848",
+   "headline": "Aussies set to spend big in Boxing Day blitz",
+   "outlets": [
+    "courier-mail",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_22d010eb8ac6",
+    "ev_312639bb15cb"
+   ],
+   "whoIsRight": "event2b right: split headlines describe different events"
+  },
+  {
+   "legacyCard": "s_51656d7cceec",
+   "headline": "Human body parts found in strange package on riverbank",
+   "outlets": [
+    "courier-mail",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_0e9fac7f4259",
+    "ev_69ff088ba1e3"
+   ],
+   "whoIsRight": "event2b right: split headlines describe different events"
+  },
+  {
+   "legacyCard": "s_7a8078df5141",
+   "headline": "Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc",
+   "outlets": [
+    "advertiser",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_6339627e91a3",
+    "ev_f8e72d1d02d6"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_ffd2568044bc",
+   "headline": "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_484bb848c5f1",
+    "ev_78c65d468da1"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_5b8c73f4c58f",
+   "headline": "Far North Queensland braces for cyclone with heavy rain and flood risk remaining",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_7e671142ec5a",
+    "ev_ed6f00913628",
+    "ev_a9337ae89eea",
+    "ev_cf85aeec9a0b",
+    "ev_95551ed96ecf",
+    "ev_96894ebc798f",
+    "+9 more"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_6ef50152a54c",
+   "headline": "Taylor demands answers on cyber outages as Labor shutters websites for holidays",
+   "outlets": [
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_6538f153b3f4",
+    "ev_d3c05d71723a",
+    "ev_10e8d0e50a0f"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_62d618950c5e",
+   "headline": "Mother killed as tree falls on holiday home",
+   "outlets": [
+    "advertiser",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_3adc9d08790e",
+    "ev_72f790da8336",
+    "ev_55aca4fc0ab6"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_166b676a5486",
+   "headline": "Putin admits Russian missile crossed into Finland, says it was ‘unintentional’",
+   "outlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_1891c314c636",
+    "ev_dac0f414f34a",
+    "ev_c580bb074982",
+    "ev_c535c45da3fb"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_779e1e48402d",
+   "headline": "Bridge closes until January 18 as council begins 24-hour maintenance blitz",
+   "outlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_3109986826b9",
+    "ev_1a539f16aca0"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_d1176784c2f5",
+   "headline": "US launches strikes on Cuba in a major escalation",
+   "outlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_e1f347082f1f",
+    "ev_8305d05a3c0b",
+    "ev_7e735c58f901",
+    "ev_c2f5a2de0106",
+    "ev_f4b4e94d44b6",
+    "ev_c9565ae5e930"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_1907421d711c",
+   "headline": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
+   "outlets": [
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_8347fa16ef24",
+    "ev_a2fdeba19f04"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_30b014e9f77e",
+   "headline": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
+   "outlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_f46f25fb71b3",
+    "ev_c45887d52a38"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_79d982e3e280",
+   "headline": "Aussie households face tough 2027 as economists delay interest rate cut predictions",
+   "outlets": [
+    "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_a1447a31adf9",
+    "ev_fec5105a8d80"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_9ad8e98f081b",
+   "headline": "Donald Trump confirms US military launched ‘precision strike’ on Cuba",
+   "outlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_7e735c58f901",
+    "ev_d3bcefc0dee5",
+    "ev_47b6d34a28d1",
+    "ev_8305d05a3c0b",
+    "ev_afd03b791102",
+    "ev_091492934125",
+    "+12 more"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_85c49d0c5536",
+   "headline": "Young dad dies in kayak tragedy at Kangaroo Lake in northern Victoria",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_cbe7f3d9ca40",
+    "ev_224fde4e11ff",
+    "ev_4eeee1ae1612",
+    "ev_739a4e86120f",
+    "ev_b8817cbfbbac"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_b33c0b13c560",
+   "headline": "Borderline banter",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_f97e43f10361",
+    "ev_0d397e42bbc4"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_43aafcf8ae7d",
+   "headline": "Warning for cash users as fake $50 and $100 banknotes surge across Australia",
+   "outlets": [
+    "courier-mail",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_00fefe5d9778",
+    "ev_d6ca38209ef8"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_1cff1e02c6f1",
+   "headline": "Father dies and 7-year-old daughter rescued after kayak capsizes on Central Coast lake",
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_ab057c100e74",
+    "ev_48bfc9fbe5ca"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_874479ea979f",
+   "headline": "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_2ddc879096c6",
+    "ev_54d07e4cfe08"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_718e98bfdce6",
+   "headline": "Crosscourt: Ex-Adelaide 36ers coach Mike Wells reveals emotional reason behind shock exit, Sydney, Melbourne welcome back injured stars",
+   "outlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_6d1b4c3ea261",
+    "ev_486cc38f95ea"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_862d053936fb",
+   "headline": "‘Just terrible news’: Aussie TV veteran dead",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_70605b8a1d81",
+    "ev_f4f18a67bf40"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   }
  ],
- "twoA": {
-  "own": {
-   "source": "docs/event-2a-ceiling.json",
-   "liveUpdated": "2026-12-29T06:04:36Z",
-   "groupingScore": {
-    "storyCards": 200,
-    "articleCount": 835,
-    "labelledGroups": 190,
-    "multiArticleGroups": 93,
-    "splitGroups": 7,
-    "recallGroups": 0.9247,
-    "splitExamples": [
-     {
-      "groupId": "CUBA",
-      "articles": 105,
-      "cards": [
-       "s_4aaf77a4c0aa",
-       "s_61caa9fff815",
-       "s_67c32353f593",
-       "s_9ad8e98f081b",
-       "s_a3e4716499ef",
-       "s_ccb38f007e83",
-       "s_d1176784c2f5",
-       "s_e07d76c1652b",
-       "s_e7b3b5d2f12b",
-       "s_f2bf1aedff01"
-      ]
-     },
-     {
-      "groupId": "IMPEY",
-      "articles": 55,
-      "cards": [
-       "s_cd10b37f5124",
-       "s_f4e37b9c005e"
-      ]
-     },
-     {
-      "groupId": "TEST",
-      "articles": 44,
-      "cards": [
-       "s_05f4c9819910",
-       "s_2f4b56229a6d",
-       "s_3699eba6bffd",
-       "s_6274830d357e",
-       "s_6423b0503702",
-       "s_91b8fc2e3f5a",
-       "s_cbb0d0832f35",
-       "s_f8d8aa0c2a4e"
-      ]
-     }
-    ],
-    "impureCards": 10,
-    "wrongArticles": 22,
-    "precisionPairs": 0.9546,
-    "precisionExamples": [
-     {
-      "storyId": "s_5b8c73f4c58f",
-      "articles": 19,
-      "groups": {
-       "QHEATWAVE": 2,
-       "CYCLONE": 12,
-       "FIREDANGER": 5
-      },
-      "wrongArticles": 7
-     },
-     {
-      "storyId": "s_ac0bd25be41c",
-      "articles": 4,
-      "groups": {
-       "G_M037": 1,
-       "HILLRIVER": 1,
-       "HERVEY_FOUND": 1,
-       "IRUKANDJI": 1
-      },
-      "wrongArticles": 3
-     },
-     {
-      "storyId": "s_46ebbfdc910b",
-      "articles": 23,
-      "groups": {
-       "ALTONA": 20,
-       "G_M026_UTEFALL": 2,
-       "TREE": 1
-      },
-      "wrongArticles": 3
-     }
-    ],
-    "splitGroupArticles": 264
-   }
+ "perStory": [
+  {
+   "n": 1,
+   "story": "s_b6faba34045a",
+   "engineCard": "ev_9937ed4066a5",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
   },
-  "audit": {
-   "path": "docs/event-2a-audit.md",
-   "present": true,
-   "status": "present",
-   "detail": "read-only audit sheet present; reconciled per story in docs/event-2a-reconciliation.md; 9 disagreements, corrected pair precision 0.9633, group recall 0.8684, article purity 0.9675 on 120 stories"
+  {
+   "n": 2,
+   "story": "s_af19cd22b3b0",
+   "engineCard": "ev_06cd06433dd3",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 3,
+   "story": "s_e2b8cc875b2d",
+   "engineCard": "ev_200479e2d037",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 4,
+   "story": "s_2ac8421e55f5",
+   "engineCard": "ev_dd13f985b343",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 5,
+   "story": "s_550d54228427",
+   "engineCard": "ev_9c103fc4464c",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "herald-sun",
+    "mercury"
+   ]
+  },
+  {
+   "n": 6,
+   "story": "s_2769fd26b7ce",
+   "engineCard": "ev_812fcc56c879",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 7,
+   "story": "s_f8dbd001b5df",
+   "engineCard": "ev_248ac9e1bf6a",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 8,
+   "story": "s_706473562a94",
+   "engineCard": "ev_a2dd9245a962",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 9,
+   "story": "s_286b549b59f3",
+   "engineCard": "ev_2acd7af8fd24",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 10,
+   "story": "s_facd6953ea18",
+   "engineCard": "ev_e415338905d0",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 11,
+   "story": "s_ac0bd25be41c",
+   "engineCard": "ev_5fc635ef5c53",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "courier-mail"
+   ]
+  },
+  {
+   "n": 12,
+   "story": "s_93fc2a8e5bed",
+   "engineCard": "ev_86c2dc1f8e03",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 13,
+   "story": "s_1aae61323d75",
+   "engineCard": "ev_6f7bfd888d7b",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 14,
+   "story": "s_c5d6b14a9792",
+   "engineCard": "ev_46ba3077e8f7",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "advertiser",
+    "mercury"
+   ]
+  },
+  {
+   "n": 15,
+   "story": "s_06abdd73f551",
+   "engineCard": "ev_f75bb4ecfe4f",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 16,
+   "story": "s_7b1b5c9f92cb",
+   "engineCard": "ev_7d9911e9a2cb",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 17,
+   "story": "s_765100dc1ab3",
+   "engineCard": "ev_3f39bc465f38",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 18,
+   "story": "s_27011636a132",
+   "engineCard": "ev_6934c5d68ec0",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 19,
+   "story": "s_972a7072576c",
+   "engineCard": "ev_36423d8122b5",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 20,
+   "story": "s_0d5c39a2b30a",
+   "engineCard": "ev_a119378a82b6",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 21,
+   "story": "s_b6e6412fbc57",
+   "engineCard": "ev_704048693b82",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 22,
+   "story": "s_101228c0e481",
+   "engineCard": "ev_c5a4d5b297cf",
+   "verdict": "over-merged",
+   "faultType": "different_event",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 23,
+   "story": "s_a3e4716499ef",
+   "engineCard": "ev_4dfb25c94c4d",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 24,
+   "story": "s_61caa9fff815",
+   "engineCard": "ev_8305d05a3c0b",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 25,
+   "story": "s_c6d042620744",
+   "engineCard": "ev_e816da920a32",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 26,
+   "story": "s_6dffdc7b9bf8",
+   "engineCard": "ev_2e9126cfc8a4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 27,
+   "story": "s_d433ff4b035e",
+   "engineCard": "ev_2920588a919a",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 28,
+   "story": "s_f4e37b9c005e",
+   "engineCard": "ev_e862c580b762",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 29,
+   "story": "s_cd043eb9f5a2",
+   "engineCard": "ev_2c5a44554c49",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 30,
+   "story": "s_62d618950c5e",
+   "engineCard": "ev_3adc9d08790e",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 31,
+   "story": "s_6c2cb0e54f84",
+   "engineCard": "ev_593a05b91f2b",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 32,
+   "story": "s_3b3e4bd02115",
+   "engineCard": "ev_8d93615350ad",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 33,
+   "story": "s_827d3facdd46",
+   "engineCard": "ev_c03be153e0cf",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "the-australian"
+   ]
+  },
+  {
+   "n": 34,
+   "story": "s_e7b3b5d2f12b",
+   "engineCard": "ev_545592e0b477",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 35,
+   "story": "s_147cf39941c7",
+   "engineCard": "ev_9a18e43b6f34",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 36,
+   "story": "s_ac1ca76be46a",
+   "engineCard": "ev_239d9513e4b4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 37,
+   "story": "s_d3a9e4e1043c",
+   "engineCard": "ev_5e31e100fa97",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 38,
+   "story": "s_5320d972f4a0",
+   "engineCard": "ev_f5424c83078d",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 39,
+   "story": "s_a34dd973d86a",
+   "engineCard": "ev_b70f31f18f41",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "the-australian",
+    "herald-sun"
+   ]
+  },
+  {
+   "n": 40,
+   "story": "s_6de5cdaacd12",
+   "engineCard": "ev_bd9af984c849",
+   "verdict": "over-merged",
+   "faultType": "different_event",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 41,
+   "story": "s_67c32353f593",
+   "engineCard": "ev_948b8755f772",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 42,
+   "story": "s_7a8078df5141",
+   "engineCard": "ev_6339627e91a3",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 43,
+   "story": "s_6d5e6d20c7d5",
+   "engineCard": "ev_76b98a5279ca",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 44,
+   "story": "s_0f492d6218fe",
+   "engineCard": "ev_d3e8a2c9aa8f",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 45,
+   "story": "s_915d7e7b1a21",
+   "engineCard": "ev_d69650a1d0e6",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "mercury"
+   ]
+  },
+  {
+   "n": 46,
+   "story": "s_d1176784c2f5",
+   "engineCard": "ev_e1f347082f1f",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 47,
+   "story": "s_ec44630ac263",
+   "engineCard": "ev_e7e598fbd224",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 48,
+   "story": "s_28e9483dc321",
+   "engineCard": "ev_8270f64a79cb",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 49,
+   "story": "s_3887b87f64f3",
+   "engineCard": "ev_29274bcd455a",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 50,
+   "story": "s_1907421d711c",
+   "engineCard": "ev_8347fa16ef24",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 51,
+   "story": "s_b80f76399bdb",
+   "engineCard": "ev_c9e5af2d2bb4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "guardian-au"
+   ]
+  },
+  {
+   "n": 52,
+   "story": "s_a7e4be438ebe",
+   "engineCard": "ev_07b956b992a7",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 53,
+   "story": "s_777f8c5773f4",
+   "engineCard": "ev_5561ef515da4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 54,
+   "story": "s_46ebbfdc910b",
+   "engineCard": "ev_ac6686afa5bb",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "advertiser",
+    "courier-mail"
+   ]
+  },
+  {
+   "n": 55,
+   "story": "s_20bfca2bd422",
+   "engineCard": "ev_5161bcaf64fd",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 56,
+   "story": "s_f0536a87ff23",
+   "engineCard": "ev_992d9ba91752",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 57,
+   "story": "s_8d458bae0d8e",
+   "engineCard": "ev_ea9212e7f64d",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 58,
+   "story": "s_18a1fd4a1d9d",
+   "engineCard": "ev_497a6a6f6332",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 59,
+   "story": "s_1b436cd0771b",
+   "engineCard": "ev_c477b94e10ec",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 60,
+   "story": "s_64e8cbf9ab1f",
+   "engineCard": "ev_4be75be27176",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 61,
+   "story": "s_d4d8db483bb8",
+   "engineCard": "ev_27a45fe4b502",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "mercury"
+   ]
+  },
+  {
+   "n": 62,
+   "story": "s_a4d03225dc54",
+   "engineCard": "ev_fbc62d3912d5",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 63,
+   "story": "s_4d5d5bdb3f4d",
+   "engineCard": "ev_63e0549fd403",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 64,
+   "story": "s_c845418a238f",
+   "engineCard": "ev_319a9588f76d",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 65,
+   "story": "s_6df7ce934969",
+   "engineCard": "ev_47f13f42bbf7",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 66,
+   "story": "s_9ad8e98f081b",
+   "engineCard": "ev_7e735c58f901",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 67,
+   "story": "s_f8d8aa0c2a4e",
+   "engineCard": "ev_c1ad6ad7e906",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 68,
+   "story": "s_6b4195ad75ca",
+   "engineCard": "ev_69c2f85d1ad0",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 69,
+   "story": "s_4f410798911a",
+   "engineCard": "ev_d69650a1d0e6",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 70,
+   "story": "s_f1861099b532",
+   "engineCard": "ev_ce215e3cf553",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 71,
+   "story": "s_3d128e483f99",
+   "engineCard": "ev_a778cee38853",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 72,
+   "story": "s_0d5e187e9b07",
+   "engineCard": "ev_be5a3225c84c",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 73,
+   "story": "s_003542e5f19c",
+   "engineCard": "ev_fff559603d84",
+   "verdict": "over-merged",
+   "faultType": "different_event",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 74,
+   "story": "s_11487b9b7175",
+   "engineCard": "ev_1bd1829e8533",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "no",
+   "wrongOutlets": [
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 75,
+   "story": "s_34ed595d863a",
+   "engineCard": "ev_4a13a45b7a46",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 76,
+   "story": "s_3699eba6bffd",
+   "engineCard": "ev_99192ba722ef",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 77,
+   "story": "s_2f05eef6f55b",
+   "engineCard": "ev_747b9d5b8ec1",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 78,
+   "story": "s_3872db8bec68",
+   "engineCard": "ev_cf491b51d4a5",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 79,
+   "story": "s_6ad4373bcadf",
+   "engineCard": "ev_92c2d5d91287",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 80,
+   "story": "s_2357975317a9",
+   "engineCard": "ev_a15ba0763f7f",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "multi",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 81,
+   "story": "s_88bde88e1c49",
+   "engineCard": "ev_88bde88e1c49",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 82,
+   "story": "s_35d89e4f0596",
+   "engineCard": "ev_0f3ffdf98beb",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 83,
+   "story": "s_d37171fda3c0",
+   "engineCard": "ev_d37171fda3c0",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 84,
+   "story": "s_1260ed503070",
+   "engineCard": "ev_1260ed503070",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 85,
+   "story": "s_73ca723b2044",
+   "engineCard": "ev_73ca723b2044",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 86,
+   "story": "s_35a435015a21",
+   "engineCard": "ev_f4fc467b13c1",
+   "verdict": "split",
+   "faultType": "split",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 87,
+   "story": "s_6274830d357e",
+   "engineCard": "ev_6274830d357e",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 88,
+   "story": "s_b94870e4e09f",
+   "engineCard": "ev_b94870e4e09f",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 89,
+   "story": "s_e44fd4e4a1b7",
+   "engineCard": "ev_e44fd4e4a1b7",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 90,
+   "story": "s_a2e857a499a4",
+   "engineCard": "ev_a2e857a499a4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 91,
+   "story": "s_8794b785387a",
+   "engineCard": "ev_8794b785387a",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 92,
+   "story": "s_94b9f1913966",
+   "engineCard": "ev_94b9f1913966",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 93,
+   "story": "s_e00919cec26b",
+   "engineCard": "ev_e00919cec26b",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 94,
+   "story": "s_212e9e184d30",
+   "engineCard": "ev_0f3ffdf98beb",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 95,
+   "story": "s_fc91bcc79250",
+   "engineCard": "ev_fc91bcc79250",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 96,
+   "story": "s_511cae8b5a8a",
+   "engineCard": "ev_511cae8b5a8a",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 97,
+   "story": "s_cdc7190f62a2",
+   "engineCard": "ev_cdc7190f62a2",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 98,
+   "story": "s_1035e73495de",
+   "engineCard": "ev_1035e73495de",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 99,
+   "story": "s_ee1e096ea952",
+   "engineCard": "ev_0f3ffdf98beb",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 100,
+   "story": "s_45af582127c3",
+   "engineCard": "ev_45af582127c3",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 101,
+   "story": "s_2d306427a7f4",
+   "engineCard": "ev_0f3ffdf98beb",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 102,
+   "story": "s_c7a31382c621",
+   "engineCard": "ev_c7a31382c621",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 103,
+   "story": "s_350f4a6b8c50",
+   "engineCard": "ev_350f4a6b8c50",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 104,
+   "story": "s_f73db6792473",
+   "engineCard": "ev_f73db6792473",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 105,
+   "story": "s_06197b953b3e",
+   "engineCard": "ev_06197b953b3e",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 106,
+   "story": "s_b2a5769a13cb",
+   "engineCard": "ev_b2a5769a13cb",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 107,
+   "story": "s_51927e1bdec0",
+   "engineCard": "ev_51927e1bdec0",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 108,
+   "story": "s_58c1648ca185",
+   "engineCard": "ev_fff559603d84",
+   "verdict": "over-merged",
+   "faultType": "stage",
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 109,
+   "story": "s_f0891fff4089",
+   "engineCard": "ev_f0891fff4089",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 110,
+   "story": "s_734b63228bb2",
+   "engineCard": "ev_734b63228bb2",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 111,
+   "story": "s_4e3060731b6e",
+   "engineCard": "ev_4e3060731b6e",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 112,
+   "story": "s_09a304ff8f00",
+   "engineCard": "ev_09a304ff8f00",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 113,
+   "story": "s_fb1e94104b88",
+   "engineCard": "ev_fb1e94104b88",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 114,
+   "story": "s_215fc1d54161",
+   "engineCard": "ev_215fc1d54161",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 115,
+   "story": "s_276d97f6f437",
+   "engineCard": "ev_276d97f6f437",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 116,
+   "story": "s_fd588dfe87f9",
+   "engineCard": "ev_fd588dfe87f9",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 117,
+   "story": "s_aca1bb206bad",
+   "engineCard": "ev_aca1bb206bad",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 118,
+   "story": "s_634fc70faa84",
+   "engineCard": "ev_634fc70faa84",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 119,
+   "story": "s_2fe0b2aea8b4",
+   "engineCard": "ev_2fe0b2aea8b4",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
+  },
+  {
+   "n": 120,
+   "story": "s_45ca08fbcf46",
+   "engineCard": "ev_45ca08fbcf46",
+   "verdict": "pure",
+   "faultType": null,
+   "auditKind": "single",
+   "auditLabel": "yes",
+   "wrongOutlets": []
   }
+ ],
+ "mergeHandRead": {
+  "source": "tests/event_2b_merge_sample.json"
  }
 }
