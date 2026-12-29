@@ -5,7 +5,7 @@ Snapshot: 2026-12-29T07:32:30Z. Before = review-5 commit c2c10ac cards loaded fr
 | Rule | Merged pairs | Correct rows merged | Wrong merged | Wrong by fault | Merged pair precision |
 |---|---:|---:|---:|---|---:|
 | Before: review 5 c2c10ac | 92 | 62 | 30 | Different event 4, Opinion/analysis 10, Stage/update 16 | 0.6739 |
-| After: today | 35 | 35 | 0 | none | 1.0 |
+| After: today | 32 | 30 | 2 | Opinion/analysis 2 | 0.9375 |
 
-Wrong merges removed by anchor assignment: 30.
+Wrong merges removed by anchor assignment: 28.
 

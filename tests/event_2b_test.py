@@ -401,9 +401,107 @@ def test_preview_page_and_flag_default():
     assert cards >= 50, f'preview has only {cards} cards'
 
 
+def test_review8_nine_overmerge_cards_expected_no_merge():
+    doc = json.loads((ROOT / 'tests' / 'event_2b_review8_overmerge_fixtures.json').read_text(encoding='utf-8'))
+    assert len(doc['cases']) == 9, len(doc['cases'])
+    for case in doc['cases']:
+        ra = E.extract_record(case['articleA'], ACTIONS, ALIASES)
+        rb = E.extract_record(case['articleB'], ACTIONS, ALIASES)
+        assert case['expected'] == 'no_merge'
+        assert E.compatible(ra, rb) is False, (case['cardId'], case['titleA'], case['titleB'])
+        assert isinstance(case['expectedVetoType'], str) and case['expectedVetoType']
+        assert E.hard_veto(ra, rb) or not E.pair_identity_proof(ra, rb).get('ok')
+
+
+def test_review8_one_test_per_hard_veto_rule():
+    doc = json.loads((ROOT / 'tests' / 'event_2b_review8_overmerge_fixtures.json').read_text(encoding='utf-8'))
+    by_card = {c['cardId']: c for c in doc['cases']}
+    # Locality veto: differing named locality, even inside the same country/region umbrella.
+    c = by_card['ev_73df64472543']
+    a = E.extract_record(c['articleA'], ACTIONS, ALIASES); b = E.extract_record(c['articleB'], ACTIONS, ALIASES)
+    assert 'locality_veto' in E.pair_identity_proof(a, b)['reason']
+    assert E.hard_veto(a, b)['type'] == 'locality'
+    # Victim count veto: one victim vs two victims.
+    c = by_card['ev_400286cfffbe']
+    a = E.extract_record(c['articleA'], ACTIONS, ALIASES); b = E.extract_record(c['articleB'], ACTIONS, ALIASES)
+    assert E.hard_veto(a, b)['type'] == 'victim_count'
+    # Victim type veto: differing victim type (one side specified, other side another type or unspecified).
+    va = {'action': 'death', 'title': 'Man dies after boat accident near Altona', 'summary': '',
+          'subject': {'surface': 'Altona', 'type': 'place', 'key': 'altona'}}
+    vb = {'action': 'death', 'title': 'Woman dies after boat accident near Altona', 'summary': '',
+          'subject': {'surface': 'Altona', 'type': 'place', 'key': 'altona'}}
+    ra = E.extract_record(va, ACTIONS, ALIASES); rb = E.extract_record(vb, ACTIONS, ALIASES)
+    assert E.hard_veto(ra, rb)['type'] == 'victim_type'
+    # Event-kind veto: military strike vs ceasefire.
+    c = by_card['ev_508e1f43b4e8']
+    a = E.extract_record(c['articleA'], ACTIONS, ALIASES); b = E.extract_record(c['articleB'], ACTIONS, ALIASES)
+    assert E.hard_veto(a, b)['type'] == 'event_kind'
+    # Generic-noun-only match is never identity: unnamed path rejects man/child/body alone.
+    ga = {'action': 'death', 'title': 'Man dies in crash at Ballarat', 'summary': '',
+          'subject': {'surface': 'Ballarat', 'type': 'place', 'key': 'ballarat'}}
+    gb = {'action': 'death', 'title': 'Man dies in crash near Ballarat', 'summary': '',
+          'subject': {'surface': 'Ballarat', 'type': 'place', 'key': 'ballarat'}}
+    assert E.unnamed_event_proof(E.extract_record(ga, ACTIONS, ALIASES), E.extract_record(gb, ACTIONS, ALIASES)) is None
+
+
+def test_review8_single_combined_fixture_and_metrics():
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from snapshot_fixture import load_fixture
+    idx, stories, articles = load_fixture()
+    assert idx['updated'] == '2026-12-29T07:32:30Z', idx.get('updated')
+    assert len(stories) == 1884 and len(articles) == 3115, (len(stories), len(articles))
+    links = {a['link'] for a in articles}
+    scored = json.loads((ROOT / 'docs' / 'event-2b-audit-411-scored.json').read_text(encoding='utf-8'))
+    assert len(scored['rowsDetail']) == 411, len(scored['rowsDetail'])
+    for row in scored['rowsDetail']:
+        assert row['linkA'] in links and row['linkB'] in links, row['row']
+    pairs = json.loads((ROOT / 'docs' / 'event-2b-audit-merge-pairs.json').read_text(encoding='utf-8'))
+    flat = pairs.get('pairs') or pairs.get('rows') or []
+    assert len(flat) == 150, len(flat)
+    for row in flat:
+        if isinstance(row, dict) and 'linkA' in row:
+            assert row['linkA'] in links and row['linkB'] in links
+    report = json.loads((ROOT / 'docs' / 'event-2b-report.json').read_text(encoding='utf-8'))
+    assert report['snapshot']['updated'] == '2026-12-29T07:32:30Z'
+    assert scored['snapshot'] == report['snapshot']['updated']
+    assert report['snapshot']['updated'] == '2026-12-29T07:32:30Z'
+    assert report['roundMetrics']['snapshot'] == '2026-12-29T07:32:30Z'
+    assert report['roundMetrics']['pairTotal'] == 411
+    assert report['roundMetrics']['realNewsGroups'] == 84
+    trend = report['gateTrend']['reviews']
+    assert [r['review'] for r in trend] == [5, 6, 7]
+    assert trend[0]['pairPrecision'] > trend[1]['pairPrecision'] > trend[2]['pairPrecision']
+
+
+def test_review8_subject_probe_40_zero_wrong():
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from snapshot_fixture import load_fixture
+    idx, stories, articles = load_fixture()
+    by_title = {}
+    for a in articles:
+        by_title.setdefault((a.get('outlet'), (a.get('title') or '').strip()), a)
+    probe = json.loads((ROOT / 'docs' / 'event-2b-review8-subject-probe.json').read_text(encoding='utf-8'))
+    assert probe['total'] == 40 and probe['wrong'] == 0, (probe['total'], probe['wrong'])
+    heads = {r['headline'] for r in probe['probe']}
+    assert any(h.startswith('Wall St drops as') or h.startswith('Wall St drops on') for h in heads)
+    assert any(h.startswith('Cooma, NSW: Murder charge laid') for h in heads)
+    assert any(h.startswith('Forrest Highway crash: Teen driver airlifted') for h in heads)
+    wrong = []
+    for item in probe['probe']:
+        art = by_title.get((item['outlet'], (item['headline'] or '').strip()))
+        if not art:
+            art = next((a for a in articles if (a.get('title') or '').strip() == (item['headline'] or '').strip()), None)
+        assert art is not None, item['headline']
+        rec = E.extract_record(art, ACTIONS, ALIASES)
+        surf = (rec.get('subject') or {}).get('surface')
+        if (surf or '').lower() != item['expectedSubject'].lower():
+            wrong.append((item['headline'], item['expectedSubject'], surf))
+    assert not wrong, wrong[:5]
+
 if __name__ == '__main__':
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
     for fn in tests:
         fn()
         print(f'PASS {fn.__name__}')
     print(f'PASS event_2b_test ({len(tests)} tests)')
+

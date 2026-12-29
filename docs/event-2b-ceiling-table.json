@@ -1,15 +1,15 @@
 {
  "snapshot": {
-  "fixture": "fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz",
-  "updated": "2026-12-29T06:04:36Z",
-  "articles": 3033,
-  "legacyStories": 1823
+  "fixture": "fixtures/event_2b_combined_snapshot_2026-12-29T07_32_30Z.json.gz",
+  "updated": "2026-12-29T07:32:30Z",
+  "articles": 3115,
+  "legacyStories": 1884
  },
  "summary": {
   "auditGroups": 86,
   "fullyTypedGroups": 32,
   "reachableGroups": 26,
-  "recalledToday": 17,
+  "recalledToday": 18,
   "maxRecallIfAllTypedGroupedPerfectly": 0.3721,
   "maxRecallIfAllReachableGroupedPerfectly": 0.3023,
   "unreachableReasons": {
@@ -168,8 +168,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different subject: place:jurien_bay, place:myalup"
   },
   {
    "n": 12,
@@ -221,7 +221,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 2)"
+   "reason": "unreachable: no typed record on 2 link(s) (no_action_pattern 2)"
   },
   {
    "n": 16,
@@ -536,8 +536,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different subject: organisation:afl, person:kevin_caton"
   },
   {
    "n": 38,
@@ -567,7 +567,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 6 link(s) (subject_not_in_headline 3, action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_type_rejected 1)"
+   "reason": "unreachable: no typed record on 8 link(s) (no_action_pattern 3, subject_not_in_headline 3, action_cue_but_no_typed_subject 1, subject_type_rejected 1)"
   },
   {
    "n": 40,
@@ -581,7 +581,7 @@
    ],
    "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different piece type: opinion, straight_news"
+   "reason": "reachable, not recalled today: different subject: person:marcus_rashford, team:manchester_united"
   },
   {
    "n": 41,
@@ -657,7 +657,7 @@
    ],
    "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different subject: country:china, country:cuba, country:u_s, country:united_states"
+   "reason": "reachable, not recalled today: different action: business_result, military_strike"
   },
   {
    "n": 46,
@@ -698,7 +698,7 @@
    ],
    "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different subject: country:england, country:south_africa"
+   "reason": "reachable, not recalled today: different subject: country:england, country:south_africa, person:david_bedingham"
   },
   {
    "n": 49,
@@ -739,7 +739,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 6 link(s) (subject_not_in_headline 3, no_action_pattern 2, action_cue_but_no_typed_subject 1)"
+   "reason": "unreachable: no typed record on 7 link(s) (subject_not_in_headline 3, no_action_pattern 3, action_cue_but_no_typed_subject 1)"
   },
   {
    "n": 52,
@@ -952,8 +952,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: same typed key but grouped apart (split_across_cards)"
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 66,
@@ -1026,8 +1026,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different slot: place"
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 71,
@@ -1091,7 +1091,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 1, no_action_pattern 1)"
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
   },
   {
    "n": 76,
@@ -1196,7 +1196,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 6 link(s) (subject_not_in_headline 3, action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_type_rejected 1)"
+   "reason": "unreachable: no typed record on 8 link(s) (no_action_pattern 3, subject_not_in_headline 3, action_cue_but_no_typed_subject 1, subject_type_rejected 1)"
   },
   {
    "n": 83,
@@ -1247,8 +1247,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different slot: place"
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 86,

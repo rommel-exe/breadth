@@ -1,6 +1,6 @@
 # Stage 2B blind audit score: all 120 stories
 
-Snapshot: 2026-12-29T06:04:36Z. All lines are generated from the frozen fixture; no sampling.
+Snapshot: 2026-12-29T07:32:30Z. All lines are generated from the frozen fixture; no sampling.
 
 | Story | Engine card | Verdict | Fault type |
 |---|---|---|---|
@@ -11,11 +11,11 @@ Snapshot: 2026-12-29T06:04:36Z. All lines are generated from the frozen fixture;
 | 5 `s_550d54228427` | `ev_3502b6ef95a2` | split | split |
 | 6 `s_2769fd26b7ce` | `ev_d52bb0a90d29` | split | split |
 | 7 `s_f8dbd001b5df` | `ev_248ac9e1bf6a` | split | split |
-| 8 `s_706473562a94` | `ev_4e2447cba0bb` | split | split |
-| 9 `s_286b549b59f3` | `ev_508e1f43b4e8` | over-merged | different_event |
+| 8 `s_706473562a94` | `ev_1923ca2ead41` | split | split |
+| 9 `s_286b549b59f3` | `ev_310e303bdb3d` | pure | - |
 | 10 `s_facd6953ea18` | `ev_2a435bfb30ed` | split | split |
-| 11 `s_ac0bd25be41c` | `ev_73df64472543` | over-merged | different_event |
-| 12 `s_93fc2a8e5bed` | `ev_95c007ae253b` | split | split |
+| 11 `s_ac0bd25be41c` | `ev_5fc635ef5c53` | split | split |
+| 12 `s_93fc2a8e5bed` | `ev_0a7a3c2a051b` | split | split |
 | 13 `s_1aae61323d75` | `ev_89cfd8e0867b` | split | split |
 | 14 `s_c5d6b14a9792` | `ev_46ba3077e8f7` | split | split |
 | 15 `s_06abdd73f551` | `ev_224583b19c27` | split | split |
@@ -35,33 +35,33 @@ Snapshot: 2026-12-29T06:04:36Z. All lines are generated from the frozen fixture;
 | 29 `s_cd043eb9f5a2` | `ev_2c5a44554c49` | split | split |
 | 30 `s_62d618950c5e` | `ev_6ad4a8d85dff` | split | split |
 | 31 `s_6c2cb0e54f84` | `ev_593a05b91f2b` | split | split |
-| 32 `s_3b3e4bd02115` | `ev_a446b0e6f655` | split | split |
+| 32 `s_3b3e4bd02115` | `ev_fce6563b1178` | split | split |
 | 33 `s_827d3facdd46` | `ev_c03be153e0cf` | split | split |
 | 34 `s_e7b3b5d2f12b` | `ev_545592e0b477` | split | split |
 | 35 `s_147cf39941c7` | `ev_9a18e43b6f34` | split | split |
 | 36 `s_ac1ca76be46a` | `ev_239d9513e4b4` | pure | - |
-| 37 `s_d3a9e4e1043c` | `ev_9311067744ff` | pure | - |
+| 37 `s_d3a9e4e1043c` | `ev_5e31e100fa97` | split | split |
 | 38 `s_5320d972f4a0` | `ev_71a319c23f47` | split | split |
 | 39 `s_a34dd973d86a` | `ev_b70f31f18f41` | split | split |
 | 40 `s_6de5cdaacd12` | `ev_9e3ab0928763` | split | split |
 | 41 `s_67c32353f593` | `ev_948b8755f772` | split | split |
-| 42 `s_7a8078df5141` | `ev_6d26ba74d16a` | split | split |
+| 42 `s_7a8078df5141` | `ev_6339627e91a3` | split | split |
 | 43 `s_6d5e6d20c7d5` | `ev_76b98a5279ca` | split | split |
 | 44 `s_0f492d6218fe` | `ev_d3e8a2c9aa8f` | split | split |
 | 45 `s_915d7e7b1a21` | `ev_302f9cfd600f` | pure | - |
-| 46 `s_d1176784c2f5` | `ev_e1f347082f1f` | split | split |
+| 46 `s_d1176784c2f5` | `ev_5c97da80c672` | split | split |
 | 47 `s_ec44630ac263` | `ev_590ccf2829c5` | split | split |
 | 48 `s_28e9483dc321` | `ev_8270f64a79cb` | pure | - |
 | 49 `s_3887b87f64f3` | `ev_b55a331a1ed1` | split | split |
 | 50 `s_1907421d711c` | `ev_8347fa16ef24` | split | split |
-| 51 `s_b80f76399bdb` | `ev_0ab92db7fc79` | over-merged | different_event |
+| 51 `s_b80f76399bdb` | `ev_c9e5af2d2bb4` | pure | - |
 | 52 `s_a7e4be438ebe` | `ev_07b956b992a7` | split | split |
 | 53 `s_777f8c5773f4` | `ev_1d79777c20e9` | over-merged | different_event |
-| 54 `s_46ebbfdc910b` | `ev_d6008179c0b7` | split | split |
+| 54 `s_46ebbfdc910b` | `ev_5c67287dc290` | split | split |
 | 55 `s_20bfca2bd422` | `ev_783fe50b337f` | over-merged | stage |
 | 56 `s_f0536a87ff23` | `ev_e9d69d04d95a` | split | split |
 | 57 `s_8d458bae0d8e` | `ev_ea9212e7f64d` | split | split |
-| 58 `s_18a1fd4a1d9d` | `ev_8008d8b0a363` | over-merged | stage |
+| 58 `s_18a1fd4a1d9d` | `ev_f028711ac68a` | over-merged | different_event |
 | 59 `s_1b436cd0771b` | `ev_c477b94e10ec` | split | split |
 | 60 `s_64e8cbf9ab1f` | `ev_4be75be27176` | split | split |
 | 61 `s_d4d8db483bb8` | `ev_fa1698e1d0a4` | over-merged | different_event |
@@ -69,19 +69,19 @@ Snapshot: 2026-12-29T06:04:36Z. All lines are generated from the frozen fixture;
 | 63 `s_4d5d5bdb3f4d` | `ev_63e0549fd403` | pure | - |
 | 64 `s_c845418a238f` | `ev_951fdf63fe84` | split | split |
 | 65 `s_6df7ce934969` | `ev_04e3a0feba43` | pure | - |
-| 66 `s_9ad8e98f081b` | `ev_94e18b44a02e` | split | split |
+| 66 `s_9ad8e98f081b` | `ev_600afde381b6` | split | split |
 | 67 `s_f8d8aa0c2a4e` | `ev_3f3e24ec5a6f` | over-merged | different_event |
-| 68 `s_6b4195ad75ca` | `ev_bd75eebb2300` | split | split |
+| 68 `s_6b4195ad75ca` | `ev_33f5e76809ee` | over-merged | different_event |
 | 69 `s_4f410798911a` | `ev_c247fb230a3c` | split | split |
-| 70 `s_f1861099b532` | `ev_ce215e3cf553` | pure | - |
+| 70 `s_f1861099b532` | `ev_4604519b6e5f` | over-merged | different_event |
 | 71 `s_3d128e483f99` | `ev_a778cee38853` | split | split |
 | 72 `s_0d5e187e9b07` | `ev_be5a3225c84c` | split | split |
-| 73 `s_003542e5f19c` | `ev_bcd4943edf29` | split | split |
+| 73 `s_003542e5f19c` | `ev_fff559603d84` | over-merged | different_event |
 | 74 `s_11487b9b7175` | `ev_0ee749f4528e` | split | split |
 | 75 `s_34ed595d863a` | `ev_4a13a45b7a46` | split | split |
 | 76 `s_3699eba6bffd` | `ev_4ad8921ce63b` | split | split |
 | 77 `s_2f05eef6f55b` | `ev_747b9d5b8ec1` | pure | - |
-| 78 `s_3872db8bec68` | `ev_cf491b51d4a5` | split | split |
+| 78 `s_3872db8bec68` | `ev_7723bdeaae89` | split | split |
 | 79 `s_6ad4373bcadf` | `ev_a8fa42eee6c7` | split | split |
 | 80 `s_2357975317a9` | `ev_615317a5a35a` | split | split |
 | 81 `s_88bde88e1c49` | `ev_88bde88e1c49` | pure | - |
@@ -90,7 +90,7 @@ Snapshot: 2026-12-29T06:04:36Z. All lines are generated from the frozen fixture;
 | 84 `s_1260ed503070` | `ev_1260ed503070` | pure | - |
 | 85 `s_73ca723b2044` | `ev_73ca723b2044` | pure | - |
 | 86 `s_35a435015a21` | `ev_f4fc467b13c1` | split | split |
-| 87 `s_6274830d357e` | `ev_6274830d357e` | pure | - |
+| 87 `s_6274830d357e` | `ev_f574ebea1e69` | over-merged | stage |
 | 88 `s_b94870e4e09f` | `ev_b94870e4e09f` | pure | - |
 | 89 `s_e44fd4e4a1b7` | `ev_e44fd4e4a1b7` | pure | - |
 | 90 `s_a2e857a499a4` | `ev_a2e857a499a4` | pure | - |
@@ -111,7 +111,7 @@ Snapshot: 2026-12-29T06:04:36Z. All lines are generated from the frozen fixture;
 | 105 `s_06197b953b3e` | `ev_fa1698e1d0a4` | over-merged | different_event |
 | 106 `s_b2a5769a13cb` | `ev_b2a5769a13cb` | pure | - |
 | 107 `s_51927e1bdec0` | `ev_51927e1bdec0` | pure | - |
-| 108 `s_58c1648ca185` | `ev_bcd4943edf29` | over-merged | stage |
+| 108 `s_58c1648ca185` | `ev_fff559603d84` | over-merged | stage |
 | 109 `s_f0891fff4089` | `ev_f0891fff4089` | pure | - |
 | 110 `s_734b63228bb2` | `ev_734b63228bb2` | pure | - |
 | 111 `s_4e3060731b6e` | `ev_4e3060731b6e` | pure | - |

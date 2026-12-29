@@ -1,0 +1,366 @@
+{
+ "total": 40,
+ "wrong": 0,
+ "probe": [
+  {
+   "headline": "Wall St drops on China bill jitters, Cuba strikes",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Wall St",
+   "actualSubject": "Wall St",
+   "actualKey": "wall_st",
+   "actualType": "organisation",
+   "match": true
+  },
+  {
+   "headline": "Cooma, NSW: Murder charge laid after elderly man’s body found in chest freezer",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Cooma",
+   "actualSubject": "Cooma",
+   "actualKey": "cooma",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Forrest Highway crash: Teen driver airlifted to Royal Perth Hospital after ute rolls in Myalup, man injured",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Myalup",
+   "actualSubject": "Myalup",
+   "actualKey": "myalup",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
+   "outlet": "smh",
+   "expectedSubject": "Shane Warne",
+   "actualSubject": "Shane Warne",
+   "actualKey": "shane_warne",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Weather report for Bendigo",
+   "outlet": "herald-sun",
+   "expectedSubject": "Bendigo",
+   "actualSubject": "Bendigo",
+   "actualKey": "bendigo",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Weather report for Bayside",
+   "outlet": "herald-sun",
+   "expectedSubject": "Bayside",
+   "actualSubject": "Bayside",
+   "actualKey": "bayside",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Croatia detour lands T20 world record holder BBL deal",
+   "outlet": "courier-mail",
+   "expectedSubject": "BBL",
+   "actualSubject": "BBL",
+   "actualKey": "bbl",
+   "actualType": "organisation",
+   "match": true
+  },
+  {
+   "headline": "Jarman Impey: AFL star’s emotional interview about dad’s death resurfaces after Murray River boat accident",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Lions beat Giants, roar into NFC North title contention",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Lions",
+   "actualSubject": "Lions",
+   "actualKey": "lions",
+   "actualType": "team",
+   "match": true
+  },
+  {
+   "headline": "Rockingham man arrested after horror attack on mother and child in public bathroom of Warnbro Centre",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Rockingham",
+   "actualSubject": "Rockingham",
+   "actualKey": "rockingham",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Police investigate after teenage car passenger suffers serious head injuries during rock attack in Bentley",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Bentley",
+   "actualSubject": "Bentley",
+   "actualKey": "bentley",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Here’s a radical thought. Why not take NextDC’s suitors at their word?",
+   "outlet": "afr",
+   "expectedSubject": "NextDC",
+   "actualSubject": "NextDC",
+   "actualKey": "nextdc",
+   "actualType": "organisation",
+   "match": true
+  },
+  {
+   "headline": "Flat Boxing Day sales an ominous sign, says Gerry Harvey",
+   "outlet": "afr",
+   "expectedSubject": "Gerry Harvey",
+   "actualSubject": "Gerry Harvey",
+   "actualKey": "gerry_harvey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Bondi terror attack ruling prompts NSW push to overhaul child crime victim payments",
+   "outlet": "herald-sun",
+   "expectedSubject": "Bondi",
+   "actualSubject": "Bondi",
+   "actualKey": "bondi",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Trump claims ‘we’re not finished’ after Cuba strikes; UN security council to hold emergency talks – live",
+   "outlet": "guardian-au",
+   "expectedSubject": "Trump",
+   "actualSubject": "Trump",
+   "actualKey": "donald_trump",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Australian gas buyers face new geopolitical risk after Cuba strikes",
+   "outlet": "courier-mail",
+   "expectedSubject": "Cuba",
+   "actualSubject": "Cuba",
+   "actualKey": "cuba",
+   "actualType": "country",
+   "match": true
+  },
+  {
+   "headline": "Launceston’s BeerFest doubles in size despite Boags axe",
+   "outlet": "mercury",
+   "expectedSubject": "Launceston",
+   "actualSubject": "Launceston",
+   "actualKey": "underwood",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Tasmania",
+   "actualSubject": "Tasmania",
+   "actualKey": "tasmania",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Port fans at Alberton react to Jarman Impey’s tragic death",
+   "outlet": "advertiser",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Bentley",
+   "actualSubject": "Bentley",
+   "actualKey": "bentley",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "The eight countries where Trump has ordered military strikes this year",
+   "outlet": "smh",
+   "expectedSubject": "Trump",
+   "actualSubject": "Trump",
+   "actualKey": "donald_trump",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Albanese calls for de-escalation as DFAT issues Cuba travel ban",
+   "outlet": "afr",
+   "expectedSubject": "Albanese",
+   "actualSubject": "Albanese",
+   "actualKey": "anthony_albanese",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Footy fans devastated as ex-Port star Jarman Impey’s body found",
+   "outlet": "advertiser",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Jarman Impey: AFL star’s body found in tragic end to police search following boat accident on Murray River",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Body found in search for Jarman Impey",
+   "outlet": "smh",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy",
+   "outlet": "afr",
+   "expectedSubject": "Trump’s Havana",
+   "actualSubject": "Trump’s Havana",
+   "actualKey": "trump_havana",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Videos show Jarman Impey enjoying Murray River before boat crash",
+   "outlet": "smh",
+   "expectedSubject": "Murray River",
+   "actualSubject": "Murray River",
+   "actualKey": "murray_river",
+   "actualType": "place",
+   "match": true
+  },
+  {
+   "headline": "Jarman Impey missing: Speedboat videos Hawthorn AFL star shared days before Murray River boating accident",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outlet": "smh",
+   "expectedSubject": "Impey",
+   "actualSubject": "Impey",
+   "actualKey": "jarman_impey",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Trump defiant as protests against Cuba strike grow",
+   "outlet": "the-west-australian",
+   "expectedSubject": "Trump",
+   "actualSubject": "Trump",
+   "actualKey": "donald_trump",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "'We're not finished': Trump says after strike on Cuba",
+   "outlet": "smh",
+   "expectedSubject": "Trump",
+   "actualSubject": "Trump",
+   "actualKey": "donald_trump",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Former QLD police commissioner’s son lands Adelaide Strikers deal after breaking cricket world record",
+   "outlet": "the-australian",
+   "expectedSubject": "Former QLD police",
+   "actualSubject": "Former QLD police",
+   "actualKey": "former_qld_police",
+   "actualType": "organisation",
+   "match": true
+  },
+  {
+   "headline": "Trump threatens mores strikes against Cuba",
+   "outlet": "daily-telegraph",
+   "expectedSubject": "Trump",
+   "actualSubject": "Trump",
+   "actualKey": "donald_trump",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "outlet": "the-west-australian",
+   "expectedSubject": "AFL",
+   "actualSubject": "AFL",
+   "actualKey": "afl",
+   "actualType": "organisation",
+   "match": true
+  },
+  {
+   "headline": "Trump’s war on Cuba is impulsive, ill-conceived and disastrous | Moira Donegan",
+   "outlet": "guardian-au",
+   "expectedSubject": "Trump",
+   "actualSubject": "Trump",
+   "actualKey": "donald_trump",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Tributes flow for AFL star Jarman Impey after tragic boating accident on Murray River",
+   "outlet": "the-australian",
+   "expectedSubject": "Jarman Impey",
+   "actualSubject": "Jarman Impey",
+   "actualKey": "afl",
+   "actualType": "organisation",
+   "match": true
+  },
+  {
+   "headline": "The Guardian view on Trump and Cuba: this president is normalising rogue state behaviour | Editorial",
+   "outlet": "guardian-au",
+   "expectedSubject": "Trump",
+   "actualSubject": "Trump",
+   "actualKey": "donald_trump",
+   "actualType": "person",
+   "match": true
+  },
+  {
+   "headline": "Brazil leads leftwing Latin America in denouncing Trump’s Cuba attack",
+   "outlet": "guardian-au",
+   "expectedSubject": "Trump",
+   "actualSubject": "Trump",
+   "actualKey": "donald_trump",
+   "actualType": "person",
+   "match": true
+  }
+ ]
+}

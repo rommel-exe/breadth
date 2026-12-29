@@ -30,7 +30,7 @@ def main():
     a, records, cards = run_once()
     b, _, _ = run_once()
     assert a == b, 'two runs on the frozen fixture must produce identical digits'
-    assert a['updated'] == '2026-12-29T06:04:36Z'
+    assert a['updated'] == '2026-12-29T07:32:30Z'
     assert a['multi'] >= 1 and a['oneFact'] >= 1, a
     # Every agreed fact carries one verbatim sentence and link; outlets stay on cards.
     assert all((f.get('proof') or {}).get('sentence') and (f.get('proof') or {}).get('articleLink')

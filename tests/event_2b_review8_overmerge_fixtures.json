@@ -1,0 +1,495 @@
+{
+ "snapshot": "2026-12-29T07:32:30Z",
+ "cases": [
+  {
+   "cardId": "ev_d6008179c0b7",
+   "wrongPairs": 42,
+   "articleA": {
+    "outlet": "the-west-australian",
+    "outletName": "The West Australian",
+    "title": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
+    "link": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
+    "published": "2026-12-28T09:08:34Z",
+    "section": "News",
+    "sectionRaw": "news",
+    "sectionSource": "url",
+    "summary": "Police have released two men arrested after a pair of swimmers were fatally struck by a jet ski at a Melbourne beach.",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-28T09:32:19Z",
+    "fullText": {
+     "link": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
+     "outlet": "the-west-australian",
+     "status": "ok",
+     "fetchedAt": "2026-12-29T11:26:55Z",
+     "httpStatus": 200,
+     "number": null,
+     "numbers": [],
+     "day": "2026-12-28",
+     "daySource": "jsonld",
+     "places": [
+      "melbourne",
+      "australia",
+      "rockingham",
+      "western_australia"
+     ]
+    }
+   },
+   "articleB": {
+    "outlet": "advertiser",
+    "outletName": "The Advertiser",
+    "title": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
+    "link": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
+    "published": "2026-12-28T01:32:00Z",
+    "section": "News",
+    "sectionRaw": "news",
+    "sectionSource": "url",
+    "summary": "A 66-year-old man who died after being struck by a rogue jet ski at Altona Beach on Monday afternoon has been remembered by Melbourne’s Islamic community as much-loved and “humble”.",
+    "summarySource": "feed",
+    "source": "bing",
+    "firstSeen": "2026-12-29T02:13:30Z"
+   },
+   "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
+   "titleB": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
+   "expected": "no_merge",
+   "expectedVetoType": "victim_identity",
+   "vetoReason": "victim_identity_veto:place_day_only:altona"
+  },
+  {
+   "cardId": "ev_73df64472543",
+   "wrongPairs": 16,
+   "articleA": {
+    "outlet": "the-west-australian",
+    "outletName": "The West Australian",
+    "title": "Forrest Highway crash: Teen driver airlifted to Royal Perth Hospital after ute rolls in Myalup, man injured",
+    "link": "https://thewest.com.au/news/disaster-and-emergency/forrest-highway-crash-teen-driver-airlifted-to-royal-perth-hospital-after-ute-rolls-in-myalup-man-injured-c-23345566",
+    "published": "2026-12-28T00:52:13Z",
+    "section": "News",
+    "sectionRaw": "news",
+    "sectionSource": "url",
+    "summary": "A teenage driver has been airlifted to hospital and her passenger seriously injured after their ute rolled on a major highway.",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-28T05:40:29Z",
+    "fullText": {
+     "link": "https://thewest.com.au/news/disaster-and-emergency/forrest-highway-crash-teen-driver-airlifted-to-royal-perth-hospital-after-ute-rolls-in-myalup-man-injured-c-23345566",
+     "outlet": "the-west-australian",
+     "status": "ok",
+     "fetchedAt": "2026-12-29T11:25:15Z",
+     "httpStatus": 200,
+     "number": null,
+     "numbers": [],
+     "day": "2026-12-28",
+     "daySource": "jsonld",
+     "places": [
+      "perth",
+      "myalup",
+      "australia",
+      "rockingham",
+      "western_australia"
+     ]
+    }
+   },
+   "articleB": {
+    "outlet": "herald-sun",
+    "outletName": "Herald Sun",
+    "title": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
+    "link": "https://www.heraldsun.com.au/news/western-australia/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
+    "published": "2026-12-28T15:11:00Z",
+    "section": "News",
+    "sectionRaw": "news",
+    "sectionSource": "url",
+    "summary": "A teenager has been rushed to hospital after being hit by a rock in an alleged violent attack. The 17-year-old boy was struck in the head by a large rock early on Tuesday while travelling in a car...",
+    "summarySource": "feed",
+    "source": "bing",
+    "firstSeen": "2026-12-29T03:01:20Z"
+   },
+   "titleA": "Forrest Highway crash: Teen driver airlifted to Royal Perth Hospital after ute rolls in Myalup, man injured",
+   "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
+   "expected": "no_merge",
+   "expectedVetoType": "locality",
+   "vetoReason": "locality_veto:myalup,rockingham_vs_bentley"
+  },
+  {
+   "cardId": "ev_4e2447cba0bb",
+   "wrongPairs": 8,
+   "articleA": {
+    "outlet": "the-west-australian",
+    "outletName": "The West Australian",
+    "title": "England face record chase after Bedingham brilliance",
+    "link": "https://thewest.com.au/sport/cricket/england-face-record-chase-after-bedingham-brilliance-c-23347870",
+    "published": "2026-12-28T16:58:51Z",
+    "section": "Sport",
+    "sectionRaw": "sport",
+    "sectionSource": "url",
+    "summary": "South Africa ended day three of the second Test with a lead of 385 thanks to a superb 182 by David Bedingham, with England needing to make history for victory.",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-28T17:02:46Z",
+    "fullText": {
+     "link": "https://thewest.com.au/sport/cricket/england-face-record-chase-after-bedingham-brilliance-c-23347870",
+     "outlet": "the-west-australian",
+     "status": "ok",
+     "fetchedAt": "2026-12-29T11:26:45Z",
+     "httpStatus": 200,
+     "number": null,
+     "numbers": [],
+     "day": "2026-12-28",
+     "daySource": "jsonld",
+     "places": [
+      "england",
+      "australia",
+      "rockingham",
+      "western_australia"
+     ]
+    }
+   },
+   "articleB": {
+    "outlet": "courier-mail",
+    "outletName": "The Courier-Mail",
+    "title": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+    "link": "https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
+    "published": "2026-12-27T15:18:00Z",
+    "section": "Sport",
+    "sectionRaw": "sport",
+    "sectionSource": "url",
+    "summary": "South African opener Aiden Markram is likely to come under scrutiny by match officials after throwing his bat and inadvertently endangering a crowd member.",
+    "summarySource": "feed",
+    "source": "bing",
+    "firstSeen": "2026-12-28T05:40:29Z"
+   },
+   "titleA": "England face record chase after Bedingham brilliance",
+   "titleB": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+   "expected": "no_merge",
+   "expectedVetoType": "locality",
+   "vetoReason": "locality_veto:rockingham_vs_centurion"
+  },
+  {
+   "cardId": "ev_0c775f4356d2",
+   "wrongPairs": 5,
+   "articleA": {
+    "outlet": "courier-mail",
+    "outletName": "The Courier-Mail",
+    "title": "Fears mount for David Jones survival as major lender Hilco targets debt recovery",
+    "link": "https://www.couriermail.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
+    "published": "2026-12-27T16:33:00Z",
+    "section": "Business",
+    "sectionRaw": "business",
+    "sectionSource": "url",
+    "summary": "Fears are mounting that David Jones will fail to find a buyer to rescue the collapsed department store chain, with hopes of putting a deal to creditors by year’s end dashed and major lender Hilco...",
+    "summarySource": "feed",
+    "source": "bing",
+    "firstSeen": "2026-12-28T09:32:19Z"
+   },
+   "articleB": {
+    "outlet": "herald-sun",
+    "outletName": "Herald Sun",
+    "title": "Hopes fade for David Jones rescue deal",
+    "link": "https://www.heraldsun.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
+    "published": "2026-12-28T22:48:54Z",
+    "section": "Business",
+    "sectionRaw": "business",
+    "sectionSource": "url",
+    "summary": "",
+    "summarySource": "none",
+    "source": "google-news",
+    "googleId": "CBMi9AFBVV95cUxQcXAyRVE5elFrWVMxMGkyVVFCZWstRkc2ZVAwWUJLQXFnT05TN21BRFNFYnByUFVucklRd3daMXJ2Z1NXMW1kMjB0TWh4Y1M1UkJiWl9LWW9IN1o5eVhjNkNkX19SamRNSFJHVlBLRTZWckQ3S2JUcW9iZGlxdE5iRTJ3eGlCRXlWOFRCOVpDSzd3TWVyb1NNZEVaOTh3dGVHSGp2NXM0Zmp6ZEZBbU4teUxDcHEyUzJEdm4xWmVRWlVQaTZIaTRiTFM4Y3R0aGdZa2JhRGY0ampaY3pIa3VPTFdHMlBqazY4V2hvbG9WRUtOS0Qy",
+    "firstSeen": "2026-12-28T23:01:15Z"
+   },
+   "titleA": "Fears mount for David Jones survival as major lender Hilco targets debt recovery",
+   "titleB": "Hopes fade for David Jones rescue deal",
+   "expected": "no_merge",
+   "expectedVetoType": "no_shared_rare_entity",
+   "vetoReason": "no_shared_rare_entity"
+  },
+  {
+   "cardId": "ev_508e1f43b4e8",
+   "wrongPairs": 3,
+   "articleA": {
+    "outlet": "the-west-australian",
+    "outletName": "The West Australian",
+    "title": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+    "link": "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387",
+    "published": "2026-12-24T01:23:32Z",
+    "section": "Culture",
+    "summary": "Ukraine's ballerinas are dancing this Christmas, just weeks after Kyiv's National Opera House was damaged in a Russian drone attack that killed a musician.",
+    "source": "direct",
+    "firstSeen": "2026-12-25T01:12:25Z",
+    "sectionRaw": "entertainment",
+    "sectionSource": "url",
+    "summarySource": "feed",
+    "fullText": {
+     "link": "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387",
+     "outlet": "the-west-australian",
+     "status": "ok",
+     "fetchedAt": "2026-12-29T11:25:14Z",
+     "httpStatus": 200,
+     "number": null,
+     "numbers": [],
+     "day": "2026-12-24",
+     "daySource": "jsonld",
+     "places": [
+      "ukraine",
+      "australia",
+      "rockingham",
+      "western_australia"
+     ]
+    }
+   },
+   "articleB": {
+    "outlet": "guardian-au",
+    "outletName": "Guardian Australia",
+    "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+    "link": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+    "published": "2026-12-24T13:52:43Z",
+    "section": "World",
+    "summary": "Proposal for two-week Christmas ceasefire comes as Kyiv and Moscow accuse each other of violating initial truce The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a…",
+    "source": "direct",
+    "firstSeen": "2026-12-25T01:12:25Z",
+    "sectionRaw": "Ukraine",
+    "sectionSource": "legacy",
+    "summarySource": "feed"
+   },
+   "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+   "titleB": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+   "expected": "no_merge",
+   "expectedVetoType": "event_kind",
+   "vetoReason": "event_kind_veto:military_strike_vs_ceasefire"
+  },
+  {
+   "cardId": "ev_95c007ae253b",
+   "wrongPairs": 3,
+   "articleA": {
+    "outlet": "the-west-australian",
+    "outletName": "The West Australian",
+    "title": "Pro-Netanyahu protesters clash with Israeli police",
+    "link": "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
+    "published": "2026-12-26T22:47:12Z",
+    "section": "Politics",
+    "sectionRaw": "politics",
+    "sectionSource": "url",
+    "summary": "Thousands of government opponents are demonstrating in Tel Aviv against Israel's new government led by Prime Minister Gadi Eisenkot, clashing with police.",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-27T07:14:12Z",
+    "fullText": {
+     "link": "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
+     "outlet": "the-west-australian",
+     "status": "ok",
+     "fetchedAt": "2026-12-29T11:25:18Z",
+     "httpStatus": 200,
+     "number": null,
+     "numbers": [],
+     "day": "2026-12-26",
+     "daySource": "jsonld",
+     "places": [
+      "israel",
+      "australia",
+      "rockingham",
+      "western_australia"
+     ]
+    }
+   },
+   "articleB": {
+    "outlet": "guardian-au",
+    "outletName": "Guardian Australia",
+    "title": "Caribbean countries offer to mediate talks between Cuba and the US",
+    "link": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+    "published": "2026-12-27T19:52:14Z",
+    "section": "World",
+    "sectionRaw": "Trump administration",
+    "sectionSource": "category",
+    "summary": "Trump is reportedly angry after alleging Cuba is building more drones and missiles, according to call with Fox Donald Trump reportedly cast Cuba ’s drones and missiles as a direct threat to the…",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-27T20:56:44Z",
+    "fullText": {
+     "link": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+     "outlet": "guardian-au",
+     "status": "ok",
+     "fetchedAt": "2026-12-29T11:25:32Z",
+     "httpStatus": 200,
+     "number": {
+      "kind": "distance",
+      "value": "2",
+      "unit": "m",
+      "raw": "2m"
+     },
+     "numbers": [
+      {
+       "kind": "distance",
+       "value": "2",
+       "unit": "m",
+       "raw": "2m"
+      }
+     ],
+     "day": "2026-12-27",
+     "daySource": "jsonld",
+     "places": [
+      "cuba",
+      "australia",
+      "ukraine",
+      "havana",
+      "united_states",
+      "tel_aviv",
+      "venezuela",
+      "trinidad_and_tobago",
+      "brazil"
+     ]
+    }
+   },
+   "titleA": "Pro-Netanyahu protesters clash with Israeli police",
+   "titleB": "Caribbean countries offer to mediate talks between Cuba and the US",
+   "expected": "no_merge",
+   "expectedVetoType": "event_kind",
+   "vetoReason": "event_kind_veto:protest_vs_military_strike"
+  },
+  {
+   "cardId": "ev_0ab92db7fc79",
+   "wrongPairs": 2,
+   "articleA": {
+    "outlet": "smh",
+    "outletName": "The Sydney Morning Herald",
+    "title": "Qantas launches first non-stop Las Vegas flight from Australia",
+    "link": "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+    "published": "2026-12-28T23:14:00Z",
+    "section": "Lifestyle",
+    "sectionRaw": "Travel / Travel news",
+    "sectionSource": "category",
+    "summary": "From neon lights and desert road trips to legally questionable elopements, the airline’s new seasonal service puts it all within easy reach.",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-28T23:31:12Z"
+   },
+   "articleB": {
+    "outlet": "guardian-au",
+    "outletName": "Guardian Australia",
+    "title": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+    "link": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights",
+    "published": "2026-12-28T01:18:43Z",
+    "section": "Business",
+    "sectionRaw": "Air transport",
+    "sectionSource": "category",
+    "summary": "New airline’s first plane arrives as it makes pitch of putting fun back in air travel – but it needs regulatory approval The next challenger to Australia’s domestic airline duopoly has entered the…",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-28T05:40:29Z"
+   },
+   "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+   "expected": "no_merge",
+   "expectedVetoType": "no_shared_rare_entity",
+   "vetoReason": "no_shared_rare_entity"
+  },
+  {
+   "cardId": "ev_400286cfffbe",
+   "wrongPairs": 2,
+   "articleA": {
+    "outlet": "courier-mail",
+    "outletName": "The Courier-Mail",
+    "title": "Two swimmers killed after being hit by a jet ski next to Altona Pier",
+    "link": "https://www.couriermail.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
+    "published": "2026-12-27T22:56:00Z",
+    "section": "News",
+    "sectionRaw": "news",
+    "sectionSource": "url",
+    "summary": "Two swimmers, including a young girl, have been killed after they were struck by an out-of-control jet ski at Altona Beach.",
+    "summarySource": "feed",
+    "source": "bing",
+    "firstSeen": "2026-12-28T13:31:46Z"
+   },
+   "articleB": {
+    "outlet": "smh",
+    "outletName": "The Sydney Morning Herald",
+    "title": "‘He is loved by everyone’: Altona jet-ski victim remembered as humble and down-to-earth",
+    "link": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+    "published": "2026-12-28T22:55:58Z",
+    "section": "News",
+    "sectionRaw": "National / Victoria",
+    "sectionSource": "category",
+    "summary": "A 66-year-old man was among two people killed on Monday evening after a jet-ski crashed into swimmers at the popular Melbourne beach.",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-28T23:01:15Z",
+    "fullText": {
+     "link": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+     "outlet": "smh",
+     "status": "ok",
+     "fetchedAt": "2026-12-29T11:26:57Z",
+     "httpStatus": 200,
+     "number": {
+      "kind": "distance",
+      "value": "70",
+      "unit": "km",
+      "raw": "70 kilometres"
+     },
+     "numbers": [
+      {
+       "kind": "distance",
+       "value": "70",
+       "unit": "km",
+       "raw": "70 kilometres"
+      }
+     ],
+     "day": "2026-12-29",
+     "daySource": "visible",
+     "places": [
+      "altona",
+      "melbourne",
+      "lebanon",
+      "australia",
+      "new_south_wales",
+      "victoria",
+      "south_australia",
+      "murray_river",
+      "adelaide",
+      "sydney"
+     ]
+    }
+   },
+   "titleA": "Two swimmers killed after being hit by a jet ski next to Altona Pier",
+   "titleB": "‘He is loved by everyone’: Altona jet-ski victim remembered as humble and down-to-earth",
+   "expected": "no_merge",
+   "expectedVetoType": "victim_count",
+   "vetoReason": "victim_count_veto:2_vs_1"
+  },
+  {
+   "cardId": "ev_8008d8b0a363",
+   "wrongPairs": 1,
+   "articleA": {
+    "outlet": "the-west-australian",
+    "outletName": "The West Australian",
+    "title": "Woolworths halts facial recognition amid cyber woes",
+    "link": "https://thewest.com.au/business/retail/woolworths-halts-facial-recognition-amid-cyber-woes-c-23349595",
+    "published": "2026-12-29T03:35:15Z",
+    "section": "Business",
+    "sectionRaw": "business",
+    "sectionSource": "url",
+    "summary": "Australia's biggest supermarket chain has paused a controversial facial recognition trial as disruptions from recent cyberattacks on the company persist.",
+    "summarySource": "feed",
+    "source": "direct",
+    "firstSeen": "2026-12-29T04:01:31Z"
+   },
+   "articleB": {
+    "outlet": "the-australian",
+    "outletName": "The Australian",
+    "title": "Woolworths unleashes grocery fire sales as cyber attack losses climb to $1.1bn",
+    "link": "https://www.theaustralian.com.au/nation/woolworths-unleashes-grocery-fire-sales-as-cyber-attack-losses-climb-to-11bn/news-story/13771a6c3aab789d415e337a63a5da0c",
+    "published": "2026-12-28T01:30:00Z",
+    "section": "News",
+    "sectionRaw": "nation",
+    "sectionSource": "url",
+    "summary": "Woolworths has unleashed a nationwide wave of fire sales on perishable groceries – from carrots and zucchinis to mangoes and meat – as it battles supply disruptions from the cyber attack and uses...",
+    "summarySource": "feed",
+    "source": "bing",
+    "firstSeen": "2026-12-28T10:02:09Z",
+    "googleId": "CBMi8gFBVV95cUxPdlU0YUF6cXJrb3FDTVZrRFYyUUJNYXJaNWRJUzdVTlF0Z2xNU093Zzh5ZW1kdFNLMVUzaEp0MHZzNkQ1cWFIRmFrekNuZU50Vkd2UFF2LWdDTW9BZkZYZ21YMUxTbTVaWVNacFBnZVhSQVBBaHAzelp5LVR1NzNkaVo5SFAxVkg5eUlfNGFIM2loLVFUS29IeGN4ZHhCRmVVYm5TSVYzMnRwc1YweHlSOHpGNXFZY2pBVFF4S2tYRXJPN1ZTU0xuWElkeTdfdk4yVTJoVzdnVUljYUhmbE1Tek0zQmp3MWNuUTMxeDV4NWdwdw"
+   },
+   "titleA": "Woolworths halts facial recognition amid cyber woes",
+   "titleB": "Woolworths unleashes grocery fire sales as cyber attack losses climb to $1.1bn",
+   "expected": "no_merge",
+   "expectedVetoType": "no_shared_rare_entity",
+   "vetoReason": "no_shared_rare_entity"
+  }
+ ]
+}

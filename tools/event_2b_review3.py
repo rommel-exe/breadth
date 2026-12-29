@@ -623,6 +623,18 @@ def main():
             legacy_mixed_cards += 1
             legacy_mixed_pairs += sum(1 for l in links if piece_by_link[l] in {'opinion', 'analysis'}) * sum(1 for l in links if piece_by_link[l] == 'straight_news')
     split_rows = split_cards_table(stories, articles, cards_wide, audit_rows)
+    round_metrics = {
+        'snapshot': idx.get('updated'),
+        'pairPrecisionFullAudit': new_score['pairPrecision'],
+        'pairTrue': new_score['pairTrue'],
+        'pairFalse': new_score['pairFalse'],
+        'pairTotal': new_score['pairTotal'],
+        'wrongPairCount': new_score['pairFalse'],
+        'realNewsRecallFixed84': double_score['realNews']['recall'],
+        'realNewsRecalled': double_score['realNews']['recalled'],
+        'realNewsGroups': double_score['realNews']['groups'],
+        'linkCoverage': coverage_new['linkCoverage'],
+    }
     gate_failures = []
     if new_cards['cardsWithTwoOutlets'] < legacy['cardsWithTwoOutlets']:
         gate_failures.append(f"multi-outlet cards {new_cards['cardsWithTwoOutlets']} < legacy {legacy['cardsWithTwoOutlets']}")
@@ -632,9 +644,13 @@ def main():
     if new_score['articlePurity'] < legacy_score['articlePurity']:
         gate_failures.append(f"article purity {new_score['articlePurity']} < legacy {legacy_score['articlePurity']}")
     if new_score['pairPrecision'] < 0.96:
-        gate_failures.append(f"audit pair precision {new_score['pairPrecision']} < 0.96")
-    gate_rule = ('event2b real-news audit group recall >= 0.95 (all 86 groups minus non-news listing/weather pages); article purity >= legacy; audit pair precision >= 0.96; '
-                 'multi-outlet cards >= legacy multi-outlet cards on the frozen 06:04:36Z fixture')
+        gate_failures.append(f"full 411-pair audit precision {new_score['pairPrecision']} ({new_score['pairTrue']}/{new_score['pairTotal']}, {new_score['pairFalse']} wrong pairs) < 0.96")
+    if new_score['pairFalse'] != 0:
+        gate_failures.append(f"full audit wrong pairs {new_score['pairFalse']} != 0")
+    if coverage_new['linkCoverage'] < 0.6:
+        gate_failures.append(f"link coverage {coverage_new['linkCoverage']} ({coverage_new['linksOnBiggestCorrectCard']}/{coverage_new['expectedLinks']}) < 0.6")
+    gate_rule = ('event2b real-news audit group recall >= 0.95 on the fixed 84-group file; article purity >= legacy; full 411-pair audit precision >= 0.96 with 0 wrong pairs; link coverage >= 0.6; '
+                 'multi-outlet cards >= legacy multi-outlet cards on the one combined fixture')
     before_by_n = {p['n']: p for p in noft_score['perStory']}
     after_by_n = {p['n']: p for p in wide_score['perStory']}
     returned = [(n, before_by_n[n]['verdict'], after_by_n[n]['verdict'], before_by_n[n]['story'])
@@ -649,10 +665,12 @@ def main():
     old_missing = old_proof_missing_rows(cards_wide, actions_by_id)
     old_missing_cards = len({c['id'] for c, _r in old_missing})
     result = {
-        'snapshot': {'fixture': 'fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz', 'updated': idx.get('updated'),
+        'snapshot': {'fixture': args.snapshot or 'fixtures/event_2b_combined_snapshot_2026-12-29T07_32_30Z.json.gz', 'updated': idx.get('updated'),
                      'articles': len(articles), 'legacyStories': len(stories)},
         'engine': 'event2b', 'engineFlagEnv': 'BREADTH_EVENT_ENGINE', 'engineFlagDefault': 'legacy (old engine; live site unchanged)',
         'gate': {'passed': not gate_failures, 'failures': gate_failures, 'rule': gate_rule},
+        'roundMetrics': round_metrics,
+        'gateTrend': json.loads((ROOT / 'docs' / 'event-2b-gate-trend.json').read_text(encoding='utf-8')) if (ROOT / 'docs' / 'event-2b-gate-trend.json').exists() else None,
         'table': table,
         'cardCounts': {'legacy': {**legacy, **complete_legacy}, 'event2b': {**new_cards, **complete_final}},
         'summary': summary,
@@ -803,13 +821,18 @@ def main():
         anchor_before = pair_audit_current.get('anchorBefore') or {}
         anchor_after = pair_audit_current.get('anchorAfter') or {}
         lines = [
-            '# Stage 2B event engine report (frozen 06:04:36Z fixture)', '',
-            f"Snapshot: `{idx.get('updated')}`, {len(articles)} articles, {len(stories)} legacy stories. Every number below is offline from `fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz`.",
+            f"# Stage 2B event engine report (one combined fixture, {idx.get('updated')})", '',
+            f"Snapshot: `{idx.get('updated')}`, {len(articles)} articles, {len(stories)} legacy stories. Every number below is offline from `fixtures/event_2b_combined_snapshot_2026-12-29T07_32_30Z.json.gz`.",
             'The flag stays `legacy`; live cards still use the old engine. Stage 2 is not done; 2C is on hold.', '',
             '## Gate', '',
             f"Gate passed: **{result['gate']['passed']}**. Rule: {result['gate']['rule']}.",
             f"Failures: {', '.join(gate_failures) if gate_failures else 'none'}.",
-            f"Numbers: group recall {new_score['groupRecall']} ({new_score['recalledGroups']} / {new_score['multiArticleGroups']}), legacy {legacy_score['groupRecall']} ({legacy_score['recalledGroups']} / {legacy_score['multiArticleGroups']}); article purity {new_score['articlePurity']} vs legacy {legacy_score['articlePurity']}; pair precision {new_score['pairPrecision']} vs bar 0.96; multi-outlet cards {new_cards['cardsWithTwoOutlets']} vs legacy {legacy['cardsWithTwoOutlets']}.", '',
+            f"Numbers from this one snapshot: full 411-pair audit precision {new_score['pairPrecision']} ({new_score['pairTrue']} / {new_score['pairTotal']}, {new_score['pairFalse']} wrong pairs); recall on fixed 84-group file {double_score['realNews']['recall']} ({double_score['realNews']['recalled']} / {double_score['realNews']['groups']}); link coverage {coverage_new['linkCoverage']} ({coverage_new['linksOnBiggestCorrectCard']} / {coverage_new['expectedLinks']}); article purity {new_score['articlePurity']} vs legacy {legacy_score['articlePurity']}; multi-outlet cards {new_cards['cardsWithTwoOutlets']} vs legacy {legacy['cardsWithTwoOutlets']}.", '',
+            '### Gate metric trend (reviews 5, 6, 7, current)', '',
+            '| Review | Snapshot | Full pair precision | Correct / total | Wrong pairs | Recall fixed 84 | Link coverage | Multi-outlet cards | Purity | Gate |',
+            '|---|---|---:|---:|---:|---:|---:|---:|---:|---|',
+            *[f"| {t['review']} | `{t['snapshot']}` | {t['pairPrecision']} | {t['pairTrue']} / {t['pairTotal']} | {t['wrongPairs']} | {t['realNewsRecall']} | {t['linkCoverage'] if t['linkCoverage'] is not None else 'n/a'} | {t['multiOutletCards']} | {t['articlePurity']} | {'pass' if t['gatePassed'] else 'fail'} |" for t in (result.get('gateTrend') or {}).get('reviews', [])],
+            f"| current (8) | `{idx.get('updated')}` | {new_score['pairPrecision']} | {new_score['pairTrue']} / {new_score['pairTotal']} | {new_score['pairFalse']} | {double_score['realNews']['recall']} ({double_score['realNews']['recalled']} / {double_score['realNews']['groups']}) | {coverage_new['linkCoverage']} | {new_cards['cardsWithTwoOutlets']} | {new_score['articlePurity']} | {'pass' if not gate_failures else 'fail'} |", '',
             f"Serving refusal: `{result['servingRefusal']['oneCodePath']}`. Gate passed read: {result['servingRefusal']['gatePassedRead']}. CI runs the refusal test always; the gate check fails only when `BREADTH_EVENT_ENGINE=event2b` and the gate fails, so a `legacy` push reports the gate and does not fail.", '',
             '## Review 5: ceiling, anchor assignment and fact-level proof', '',
             f"- Ceiling table: `{result['ceilingTable']['file']}`. Fully typed groups {ceiling_summary['fullyTypedGroups']} / {ceiling_summary['auditGroups']} (max recall {ceiling_summary['maxRecallIfAllTypedGroupedPerfectly']}); reachable groupable groups {ceiling_summary['reachableGroups']} / {ceiling_summary['auditGroups']} (max recall {ceiling_summary['maxRecallIfAllReachableGroupedPerfectly']}); recalled today {ceiling_summary['recalledToday']} / {ceiling_summary['auditGroups']}.", '',

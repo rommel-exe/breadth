@@ -1,6 +1,7 @@
 {
  "rareEntityMaxArticles": 20,
  "actionVetoPairs": [
+  "announcement_vs_approval_licence",
   "announcement_vs_death",
   "approval_licence_vs_death",
   "approval_licence_vs_injury",
@@ -93,13 +94,13 @@
  "doubleScore": {
   "all86": {
    "groups": 86,
-   "recalled": 17,
-   "recall": 0.1977
+   "recalled": 18,
+   "recall": 0.2093
   },
   "realNews": {
    "groups": 84,
-   "recalled": 17,
-   "recall": 0.2024
+   "recalled": 18,
+   "recall": 0.2143
   },
   "excludedNonNews": [
    {
@@ -158,8 +159,8 @@
  "linkCoverage": {
   "event2b": {
    "expectedLinks": 678,
-   "linksOnBiggestCorrectCard": 125,
-   "linkCoverage": 0.1844
+   "linksOnBiggestCorrectCard": 150,
+   "linkCoverage": 0.2212
   },
   "legacy": {
    "expectedLinks": 678,

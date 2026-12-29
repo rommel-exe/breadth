@@ -1,9 +1,9 @@
 {
  "snapshot": {
-  "fixture": "fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz",
-  "updated": "2026-12-29T06:04:36Z",
-  "articles": 3033,
-  "legacyStories": 1823
+  "fixture": "fixtures/event_2b_combined_snapshot_2026-12-29T07_32_30Z.json.gz",
+  "updated": "2026-12-29T07:32:30Z",
+  "articles": 3115,
+  "legacyStories": 1884
  },
  "engine": "event2b",
  "engineFlagEnv": "BREADTH_EVENT_ENGINE",
@@ -11,98 +11,156 @@
  "gate": {
   "passed": false,
   "failures": [
-   "multi-outlet cards 112 < legacy 433",
-   "real-news audit group recall 0.2024 (17 / 84) < 0.95 (legacy 0.9535)",
-   "article purity 0.7448 < legacy 0.8987",
-   "audit pair precision 0.8005 < 0.96"
+   "multi-outlet cards 119 < legacy 462",
+   "real-news audit group recall on fixed 84-group file 0.2143 (18 / 84) < 0.95 (legacy 0.8721)",
+   "fixed 84-group recall 18/84 < 40/84",
+   "link coverage 0.2212 < 0.6"
   ],
-  "rule": "event2b real-news audit group recall >= 0.95 (all 86 groups minus non-news listing/weather pages); article purity >= legacy; audit pair precision >= 0.96; multi-outlet cards >= legacy multi-outlet cards on the frozen 06:04:36Z fixture"
+  "rule": "event2b real-news recall >= 0.95 on the fixed 84-group file; article purity >= legacy; full fixed 411-pair audit precision >= 0.96, >= 50 correct merges and 0 wrong pairs; link coverage >= 0.6; multi-outlet cards >= legacy multi-outlet cards on the one combined fixture"
+ },
+ "roundMetrics": {
+  "snapshot": "2026-12-29T07:32:30Z",
+  "pairPrecisionFullAudit": 1.0,
+  "pairTrue": 237,
+  "pairFalse": 0,
+  "pairTotal": 411,
+  "wrongPairCount": 0,
+  "realNewsRecallFixed84": 0.2143,
+  "realNewsRecalled": 18,
+  "realNewsGroups": 84,
+  "linkCoverage": 0.2212,
+  "correctMergeTargetMet": true,
+  "recallTargetMet": false
+ },
+ "gateTrend": {
+  "file": "docs/event-2b-gate-trend.json",
+  "reviews": [
+   {
+    "review": 5,
+    "commit": "c2c10ac",
+    "pairPrecision": 0.9724,
+    "pairTrue": 953,
+    "pairTotal": 980,
+    "wrongPairs": 27,
+    "realNewsRecall": "16/86 (0.186, fixed-84 not yet defined)",
+    "linkCoverage": null,
+    "multiOutletCards": 138,
+    "articlePurity": 0.7223,
+    "gatePassed": false
+   },
+   {
+    "review": 6,
+    "commit": "374293b",
+    "pairPrecision": 0.8871,
+    "pairTrue": 338,
+    "pairTotal": 381,
+    "wrongPairs": 43,
+    "realNewsRecall": "22/84 (0.2619)",
+    "linkCoverage": 0.2271,
+    "multiOutletCards": 148,
+    "articlePurity": 0.7542,
+    "gatePassed": false
+   },
+   {
+    "review": 7,
+    "commit": "07c3b5a",
+    "pairPrecision": 0.8005,
+    "pairTrue": 329,
+    "pairTotal": 411,
+    "wrongPairs": 82,
+    "realNewsRecall": "17/84 (0.2024)",
+    "linkCoverage": 0.1844,
+    "multiOutletCards": 112,
+    "articlePurity": 0.7448,
+    "gatePassed": false
+   }
+  ]
  },
  "table": {
   "legacy": {
-   "cards": 1823,
-   "cardsWithTwoOutlets": 433,
-   "cardsWithOneAgreedFact": 65,
-   "cardsWithTwoAgreedFacts": 29,
-   "articlesOnTwoOutletCards": 1579,
-   "pairPrecision": 0.9397,
-   "groupRecall": 0.9535,
-   "articlePurity": 0.8987,
-   "multiOutletCards": 433,
-   "completeMultiOutletCards": 433,
+   "cards": 1884,
+   "cardsWithTwoOutlets": 462,
+   "cardsWithOneAgreedFact": 75,
+   "cardsWithTwoAgreedFacts": 33,
+   "articlesOnTwoOutletCards": 1799,
+   "pairPrecision": 0.9507,
+   "groupRecall": 0.8721,
+   "articlePurity": 0.6904,
+   "multiOutletCards": 462,
+   "completeMultiOutletCards": 462,
    "partialMultiOutletCards": 0,
    "unmatchedMultiOutletCards": 0
   },
   "event2b": {
-   "cards": 2669,
-   "cardsWithTwoOutlets": 112,
-   "cardsWithOneAgreedFact": 38,
-   "cardsWithTwoAgreedFacts": 30,
-   "articlesOnTwoOutletCards": 453,
-   "pairPrecision": 0.8005,
-   "groupRecall": 0.1977,
-   "articlePurity": 0.7448,
-   "multiOutletCards": 112,
-   "completeMultiOutletCards": 45,
-   "partialMultiOutletCards": 64,
+   "cards": 2748,
+   "cardsWithTwoOutlets": 119,
+   "cardsWithOneAgreedFact": 42,
+   "cardsWithTwoAgreedFacts": 31,
+   "articlesOnTwoOutletCards": 463,
+   "pairPrecision": 0.9958,
+   "groupRecall": 0.2093,
+   "articlePurity": 0.773,
+   "multiOutletCards": 119,
+   "completeMultiOutletCards": 44,
+   "partialMultiOutletCards": 72,
    "unmatchedMultiOutletCards": 3
   }
  },
  "cardCounts": {
   "legacy": {
-   "cards": 1823,
-   "cardsWithTwoOutlets": 433,
-   "cardsWithOneAgreedFact": 65,
-   "cardsWithTwoAgreedFacts": 29,
-   "articlesOnTwoOutletCards": 1579,
-   "multiOutletCards": 433,
-   "completeMultiOutletCards": 433,
+   "cards": 1884,
+   "cardsWithTwoOutlets": 462,
+   "cardsWithOneAgreedFact": 75,
+   "cardsWithTwoAgreedFacts": 33,
+   "articlesOnTwoOutletCards": 1799,
+   "multiOutletCards": 462,
+   "completeMultiOutletCards": 462,
    "partialMultiOutletCards": 0,
    "unmatchedMultiOutletCards": 0
   },
   "event2b": {
-   "cards": 2669,
-   "cardsWithTwoOutlets": 112,
-   "cardsWithOneAgreedFact": 38,
-   "cardsWithTwoAgreedFacts": 30,
-   "articlesOnTwoOutletCards": 453,
-   "multiOutletCards": 112,
-   "completeMultiOutletCards": 45,
-   "partialMultiOutletCards": 64,
+   "cards": 2748,
+   "cardsWithTwoOutlets": 119,
+   "cardsWithOneAgreedFact": 42,
+   "cardsWithTwoAgreedFacts": 31,
+   "articlesOnTwoOutletCards": 463,
+   "multiOutletCards": 119,
+   "completeMultiOutletCards": 44,
+   "partialMultiOutletCards": 72,
    "unmatchedMultiOutletCards": 3
   }
  },
  "summary": {
-  "articles": 3033,
-  "fullRecords": 1151,
-  "fullRecordRate": 0.3795,
-  "groupableRecords": 890,
-  "proofMissingRecords": 792,
+  "articles": 3115,
+  "fullRecords": 1174,
+  "fullRecordRate": 0.3769,
+  "groupableRecords": 907,
+  "proofMissingRecords": 818,
   "recordReasonCounts": {
-   "no_action_pattern": 1185,
-   "action_cue_but_no_typed_subject": 368,
-   "ok": 890,
-   "place_generic_subject": 157,
-   "subject_type_rejected": 64,
-   "subject_not_in_headline": 213,
-   "region_only_subject": 82,
+   "no_action_pattern": 1250,
+   "action_cue_but_no_typed_subject": 366,
+   "ok": 907,
+   "place_generic_subject": 159,
+   "subject_type_rejected": 68,
+   "subject_not_in_headline": 206,
+   "region_only_subject": 86,
    "generic_subject_rejected": 17,
-   "role_subject_rejected": 35,
+   "role_subject_rejected": 34,
    "election_person_ambiguous": 22
   },
-  "cards": 2669,
-  "cardsWithTwoOutlets": 112,
-  "cardsWithTwoOwnerGroups": 76,
-  "cardsWithChip": 783,
-  "cardsWithOneFact": 38,
-  "cardsWithTwoFacts": 30,
-  "cardsWithProofMissing": 2472,
-  "articlesOnTwoOutletCards": 453,
+  "cards": 2748,
+  "cardsWithTwoOutlets": 119,
+  "cardsWithTwoOwnerGroups": 79,
+  "cardsWithChip": 803,
+  "cardsWithOneFact": 42,
+  "cardsWithTwoFacts": 31,
+  "cardsWithProofMissing": 2557,
+  "articlesOnTwoOutletCards": 463,
   "cardReasonCounts": {
-   "single_outlet_no_group": 2557,
-   "ok": 38,
-   "group_fact_not_shared": 37,
-   "same_owner_copy": 36,
+   "single_outlet_no_group": 2629,
+   "ok": 42,
+   "group_fact_not_shared": 36,
+   "same_owner_copy": 40,
    "subject_not_in_headline_or_lead": 1
   }
  },
@@ -110,868 +168,49 @@
   "stories": 120,
   "verdicts": {
    "split": 63,
-   "over-merged": 12,
-   "pure": 45
+   "over-merged": 13,
+   "pure": 44
   },
   "faultTypes": {
    "split": 63,
    "stage": 4,
-   "different_event": 8
+   "different_event": 9
   },
-  "pairPrecision": 0.8005,
-  "pairTrue": 329,
-  "pairFalse": 82,
+  "pairPrecision": 1.0,
+  "pairTrue": 237,
+  "pairFalse": 0,
   "pairTotal": 411,
-  "groupRecall": 0.1977,
-  "recalledGroups": 17,
+  "groupRecall": 0.2093,
+  "recalledGroups": 18,
   "multiArticleGroups": 86,
-  "splitGroups": 69,
-  "articlePurity": 0.7448,
-  "pureArticles": 397,
-  "wrongArticles": 136,
-  "wrongPairs": [
-   {
-    "cardId": "ev_508e1f43b4e8",
-    "linkA": "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387",
-    "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
-    "titleB": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_508e1f43b4e8",
-    "linkA": "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
-    "titleA": "The theatre was bombed, but Ukraine’s Christmas show will go on",
-    "outletA": "smh",
-    "linkB": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
-    "titleB": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_508e1f43b4e8",
-    "linkA": "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
-    "titleA": "The theatre was bombed, but Ukraine’s Christmas show will go on",
-    "outletA": "the-age",
-    "linkB": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
-    "titleB": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_95c007ae253b",
-    "linkA": "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
-    "titleA": "Pro-Netanyahu protesters clash with Israeli police",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
-    "titleB": "Caribbean countries offer to mediate talks between Cuba and the US",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_95c007ae253b",
-    "linkA": "https://www.afr.com/world/middle-east/eisenkot-stands-ground-as-israel-protests-turns-violent-again-20261227-p61ow4",
-    "titleA": "Eisenkot stands ground as Israel protests turn violent again",
-    "outletA": "afr",
-    "linkB": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
-    "titleB": "Caribbean countries offer to mediate talks between Cuba and the US",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_95c007ae253b",
-    "linkA": "https://www.theaustralian.com.au/news/water-cannon-is-fired-at-pronetanyahu-protesters-amid-clashes-with-police/video/13069b5b77c6beca3981942637f13164",
-    "titleA": "Water cannon is fired at pro-Netanyahu protesters amid clashes with police",
-    "outletA": "the-australian",
-    "linkB": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
-    "titleB": "Caribbean countries offer to mediate talks between Cuba and the US",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_4e2447cba0bb",
-    "linkA": "https://thewest.com.au/sport/cricket/england-face-record-chase-after-bedingham-brilliance-c-23347870",
-    "titleA": "England face record chase after Bedingham brilliance",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
-    "titleB": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
-    "outletB": "courier-mail",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_4e2447cba0bb",
-    "linkA": "https://thewest.com.au/sport/cricket/england-face-record-chase-after-bedingham-brilliance-c-23347870",
-    "titleA": "England face record chase after Bedingham brilliance",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
-    "titleB": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_4e2447cba0bb",
-    "linkA": "https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794",
-    "titleA": "South Africa apologise after bat hits England fan",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theguardian.com/sport/2026/dec/27/south-africa-england-second-test-day-two-match-report-cricket",
-    "titleB": "Gus Atkinson rescues England with bat in second Test before South Africa dig in",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_4e2447cba0bb",
-    "linkA": "https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794",
-    "titleA": "South Africa apologise after bat hits England fan",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
-    "titleB": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_4e2447cba0bb",
-    "linkA": "https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
-    "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
-    "outletA": "courier-mail",
-    "linkB": "https://www.theguardian.com/sport/2026/dec/27/south-africa-england-second-test-day-two-match-report-cricket",
-    "titleB": "Gus Atkinson rescues England with bat in second Test before South Africa dig in",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_4e2447cba0bb",
-    "linkA": "https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
-    "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
-    "outletA": "courier-mail",
-    "linkB": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
-    "titleB": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_4e2447cba0bb",
-    "linkA": "https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
-    "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
-    "outletA": "the-australian",
-    "linkB": "https://www.theguardian.com/sport/2026/dec/27/south-africa-england-second-test-day-two-match-report-cricket",
-    "titleB": "Gus Atkinson rescues England with bat in second Test before South Africa dig in",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_4e2447cba0bb",
-    "linkA": "https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
-    "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
-    "outletA": "the-australian",
-    "linkB": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
-    "titleB": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_0c775f4356d2",
-    "linkA": "https://www.couriermail.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleA": "Fears mount for David Jones survival as major lender Hilco targets debt recovery",
-    "outletA": "courier-mail",
-    "linkB": "https://www.heraldsun.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleB": "Hopes fade for David Jones rescue deal",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_0c775f4356d2",
-    "linkA": "https://www.couriermail.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleA": "Fears mount for David Jones survival as major lender Hilco targets debt recovery",
-    "outletA": "courier-mail",
-    "linkB": "https://www.theaustralian.com.au/business/retail/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleB": "Fears mount for David Jones survival as major lender Hilco targets debt recovery",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_0c775f4356d2",
-    "linkA": "https://www.dailytelegraph.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleA": "Hopes fade for David Jones rescue deal",
-    "outletA": "daily-telegraph",
-    "linkB": "https://www.heraldsun.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleB": "Hopes fade for David Jones rescue deal",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_0c775f4356d2",
-    "linkA": "https://www.dailytelegraph.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleA": "Hopes fade for David Jones rescue deal",
-    "outletA": "daily-telegraph",
-    "linkB": "https://www.theaustralian.com.au/business/retail/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleB": "Fears mount for David Jones survival as major lender Hilco targets debt recovery",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_0c775f4356d2",
-    "linkA": "https://www.heraldsun.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleA": "Hopes fade for David Jones rescue deal",
-    "outletA": "herald-sun",
-    "linkB": "https://www.theaustralian.com.au/business/retail/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
-    "titleB": "Fears mount for David Jones survival as major lender Hilco targets debt recovery",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletB": "advertiser",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
-    "outletB": "advertiser",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleB": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletB": "courier-mail",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
-    "outletB": "courier-mail",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleB": "AFL star feared missing is named after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletB": "daily-telegraph",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "Body found in Murray River during search for missing AFL star Jarman Impey",
-    "outletB": "daily-telegraph",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "titleB": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "titleB": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outletB": "mercury",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
-    "titleA": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleB": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletB": "mercury",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
-    "titleA": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletB": "advertiser",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
-    "titleA": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
-    "titleA": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleB": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletB": "courier-mail",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
-    "outletB": "courier-mail",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleB": "AFL star feared missing is named after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletB": "daily-telegraph",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "Body found in Murray River during search for missing AFL star Jarman Impey",
-    "outletB": "daily-telegraph",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "titleB": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "titleB": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outletB": "mercury",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
-    "outletA": "advertiser",
-    "linkB": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleB": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletB": "mercury",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleA": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
-    "outletA": "advertiser",
-    "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleA": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
-    "outletA": "advertiser",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleA": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletA": "courier-mail",
-    "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleA": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletA": "courier-mail",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleA": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
-    "outletA": "courier-mail",
-    "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleA": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
-    "outletA": "courier-mail",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleA": "AFL star feared missing is named after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletA": "daily-telegraph",
-    "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleA": "AFL star feared missing is named after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletA": "daily-telegraph",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleA": "Body found in Murray River during search for missing AFL star Jarman Impey",
-    "outletA": "daily-telegraph",
-    "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleA": "Body found in Murray River during search for missing AFL star Jarman Impey",
-    "outletA": "daily-telegraph",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "titleA": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outletA": "herald-sun",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletA": "herald-sun",
-    "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletA": "herald-sun",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletA": "herald-sun",
-    "linkB": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "titleB": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outletB": "mercury",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outletA": "herald-sun",
-    "linkB": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleB": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletB": "mercury",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleA": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletA": "the-australian",
-    "linkB": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "titleB": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outletB": "mercury",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_d6008179c0b7",
-    "linkA": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
-    "titleA": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
-    "outletA": "the-australian",
-    "linkB": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "titleB": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outletB": "mercury",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_400286cfffbe",
-    "linkA": "https://www.couriermail.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Two swimmers killed after being hit by a jet ski next to Altona Pier",
-    "outletA": "courier-mail",
-    "linkB": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
-    "titleB": "‘He is loved by everyone’: Altona jet-ski victim remembered as humble and down-to-earth",
-    "outletB": "smh",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_400286cfffbe",
-    "linkA": "https://www.couriermail.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "titleA": "Two swimmers killed after being hit by a jet ski next to Altona Pier",
-    "outletA": "courier-mail",
-    "linkB": "https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
-    "titleB": "‘He is loved by everyone’: Altona jet-ski victim remembered as humble and down-to-earth",
-    "outletB": "the-age",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/disaster-and-emergency/forrest-highway-crash-teen-driver-airlifted-to-royal-perth-hospital-after-ute-rolls-in-myalup-man-injured-c-23345566",
-    "titleA": "Forrest Highway crash: Teen driver airlifted to Royal Perth Hospital after ute rolls in Myalup, man injured",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.heraldsun.com.au/news/western-australia/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/disaster-and-emergency/forrest-highway-crash-teen-driver-airlifted-to-royal-perth-hospital-after-ute-rolls-in-myalup-man-injured-c-23345566",
-    "titleA": "Forrest Highway crash: Teen driver airlifted to Royal Perth Hospital after ute rolls in Myalup, man injured",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/disaster-and-emergency/forrest-highway-crash-teen-driver-airlifted-to-royal-perth-hospital-after-ute-rolls-in-myalup-man-injured-c-23345566",
-    "titleA": "Forrest Highway crash: Teen driver airlifted to Royal Perth Hospital after ute rolls in Myalup, man injured",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb",
-    "titleB": "Man charged with murder after body found in freezer in NSW Snowy Mountains",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/disaster-and-emergency/hill-river-quad-bike-incident-man-airlifted-to-royal-perth-hospital-several-injured-near-jurien-bay-c-23345904",
-    "titleA": "Hill River quad bike incident: Man airlifted to Royal Perth Hospital, several injured near Jurien Bay",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.heraldsun.com.au/news/western-australia/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/disaster-and-emergency/hill-river-quad-bike-incident-man-airlifted-to-royal-perth-hospital-several-injured-near-jurien-bay-c-23345904",
-    "titleA": "Hill River quad bike incident: Man airlifted to Royal Perth Hospital, several injured near Jurien Bay",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/disaster-and-emergency/hill-river-quad-bike-incident-man-airlifted-to-royal-perth-hospital-several-injured-near-jurien-bay-c-23345904",
-    "titleA": "Hill River quad bike incident: Man airlifted to Royal Perth Hospital, several injured near Jurien Bay",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb",
-    "titleB": "Man charged with murder after body found in freezer in NSW Snowy Mountains",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/nsw/cooma-nsw-murder-charge-laid-after-elderly-mans-body-found-in-chest-freezer-c-23348106",
-    "titleA": "Cooma, NSW: Murder charge laid after elderly man’s body found in chest freezer",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.heraldsun.com.au/news/western-australia/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/nsw/cooma-nsw-murder-charge-laid-after-elderly-mans-body-found-in-chest-freezer-c-23348106",
-    "titleA": "Cooma, NSW: Murder charge laid after elderly man’s body found in chest freezer",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
-    "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.heraldsun.com.au/news/western-australia/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
-    "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
-    "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb",
-    "titleB": "Man charged with murder after body found in freezer in NSW Snowy Mountains",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
-    "titleA": "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.heraldsun.com.au/news/western-australia/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "herald-sun",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
-    "titleA": "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/breaking-news/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleB": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
-    "titleA": "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb",
-    "titleB": "Man charged with murder after body found in freezer in NSW Snowy Mountains",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://www.heraldsun.com.au/news/western-australia/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleA": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletA": "herald-sun",
-    "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb",
-    "titleB": "Man charged with murder after body found in freezer in NSW Snowy Mountains",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_73df64472543",
-    "linkA": "https://www.theaustralian.com.au/breaking-news/teen-hospitalised-with-serious-injuries-after-rock-thrown-through-car-window-in-bentley-perth/news-story/9e513d0fdfa1cc57ed7c6809b4909ecc",
-    "titleA": "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth",
-    "outletA": "the-australian",
-    "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb",
-    "titleB": "Man charged with murder after body found in freezer in NSW Snowy Mountains",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_0ab92db7fc79",
-    "linkA": "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
-    "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
-    "outletA": "smh",
-    "linkB": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights",
-    "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_0ab92db7fc79",
-    "linkA": "https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
-    "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
-    "outletA": "the-age",
-    "linkB": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights",
-    "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
-    "outletB": "guardian-au",
-    "reason": "pair links do not share an audit event group"
-   },
-   {
-    "cardId": "ev_8008d8b0a363",
-    "linkA": "https://thewest.com.au/business/retail/woolworths-halts-facial-recognition-amid-cyber-woes-c-23349595",
-    "titleA": "Woolworths halts facial recognition amid cyber woes",
-    "outletA": "the-west-australian",
-    "linkB": "https://www.theaustralian.com.au/nation/woolworths-unleashes-grocery-fire-sales-as-cyber-attack-losses-climb-to-11bn/news-story/13771a6c3aab789d415e337a63a5da0c",
-    "titleB": "Woolworths unleashes grocery fire sales as cyber attack losses climb to $1.1bn",
-    "outletB": "the-australian",
-    "reason": "pair links do not share an audit event group"
-   }
-  ]
+  "splitGroups": 68,
+  "articlePurity": 0.773,
+  "pureArticles": 412,
+  "wrongArticles": 121,
+  "wrongPairs": []
  },
  "legacyAuditScore": {
   "stories": 120,
   "verdicts": {
-   "pure": 109,
-   "over-merged": 11
+   "pure": 98,
+   "over-merged": 16,
+   "split": 6
   },
   "faultTypes": {
-   "different_event": 11
+   "different_event": 16,
+   "split": 6
   },
-  "pairPrecision": 0.9397,
-  "pairTrue": 3024,
-  "pairFalse": 194,
-  "pairTotal": 3218,
-  "groupRecall": 0.9535,
-  "recalledGroups": 82,
+  "pairPrecision": 0.9507,
+  "pairTrue": 3957,
+  "pairFalse": 205,
+  "pairTotal": 4162,
+  "groupRecall": 0.8721,
+  "recalledGroups": 75,
   "multiArticleGroups": 86,
-  "splitGroups": 4,
-  "articlePurity": 0.8987,
-  "pureArticles": 479,
-  "wrongArticles": 54,
+  "splitGroups": 11,
+  "articlePurity": 0.6904,
+  "pureArticles": 368,
+  "wrongArticles": 165,
   "wrongPairs": [
    {
     "cardId": "s_c5d6b14a9792",
@@ -2912,14 +2151,124 @@
     "titleB": "Serbia’s student movement faces ideological reckoning after presidential election",
     "outletB": "guardian-au",
     "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://thewest.com.au/lifestyle/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid-c-23347043",
+    "titleA": "Urgent warning issued by federal police after deadly ‘Happy Water’ party drug seized in Sydney raid",
+    "outletA": "the-west-australian",
+    "linkB": "https://www.adelaidenow.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleB": "Police issue urgent warning amid wild beach scenes",
+    "outletB": "advertiser",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://thewest.com.au/lifestyle/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid-c-23347043",
+    "titleA": "Urgent warning issued by federal police after deadly ‘Happy Water’ party drug seized in Sydney raid",
+    "outletA": "the-west-australian",
+    "linkB": "https://www.themercury.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleB": "Police issue urgent warning amid wild beach scenes",
+    "outletB": "mercury",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://thewest.com.au/news/crime/warnings-over-powerful-new-happy-water-drug-cocktail-c-23349964",
+    "titleA": "Warnings over powerful new 'Happy Water' drug cocktail",
+    "outletA": "the-west-australian",
+    "linkB": "https://www.adelaidenow.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleB": "Police issue urgent warning amid wild beach scenes",
+    "outletB": "advertiser",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://thewest.com.au/news/crime/warnings-over-powerful-new-happy-water-drug-cocktail-c-23349964",
+    "titleA": "Warnings over powerful new 'Happy Water' drug cocktail",
+    "outletA": "the-west-australian",
+    "linkB": "https://www.themercury.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleB": "Police issue urgent warning amid wild beach scenes",
+    "outletB": "mercury",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://www.adelaidenow.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleA": "Police issue urgent warning amid wild beach scenes",
+    "outletA": "advertiser",
+    "linkB": "https://www.dailytelegraph.com.au/news/breaking-news/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid/news-story/9f171119a5b0656cd9af237bc548eece",
+    "titleB": "Drug 8 times stronger than MDMA hits streets",
+    "outletB": "daily-telegraph",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://www.adelaidenow.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleA": "Police issue urgent warning amid wild beach scenes",
+    "outletA": "advertiser",
+    "linkB": "https://www.theaustralian.com.au/breaking-news/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid/news-story/9f171119a5b0656cd9af237bc548eece",
+    "titleB": "Urgent warning issued by federal police after deadly ‘Happy Water’ party drug seized in Sydney raid",
+    "outletB": "the-australian",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://www.adelaidenow.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleA": "Police issue urgent warning amid wild beach scenes",
+    "outletA": "advertiser",
+    "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb",
+    "titleB": "‘Extremely dangerous’ drug cocktail known as Happy Water seized for first time in Australia",
+    "outletB": "guardian-au",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://www.adelaidenow.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleA": "Police issue urgent warning amid wild beach scenes",
+    "outletA": "advertiser",
+    "linkB": "https://www.themercury.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleB": "Police issue urgent warning amid wild beach scenes",
+    "outletB": "mercury",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://www.dailytelegraph.com.au/news/breaking-news/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid/news-story/9f171119a5b0656cd9af237bc548eece",
+    "titleA": "Drug 8 times stronger than MDMA hits streets",
+    "outletA": "daily-telegraph",
+    "linkB": "https://www.themercury.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleB": "Police issue urgent warning amid wild beach scenes",
+    "outletB": "mercury",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://www.theaustralian.com.au/breaking-news/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid/news-story/9f171119a5b0656cd9af237bc548eece",
+    "titleA": "Urgent warning issued by federal police after deadly ‘Happy Water’ party drug seized in Sydney raid",
+    "outletA": "the-australian",
+    "linkB": "https://www.themercury.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleB": "Police issue urgent warning amid wild beach scenes",
+    "outletB": "mercury",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "s_32ecece68b3b",
+    "linkA": "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb",
+    "titleA": "‘Extremely dangerous’ drug cocktail known as Happy Water seized for first time in Australia",
+    "outletA": "guardian-au",
+    "linkB": "https://www.themercury.com.au/news/south-australia/adelaide-drivers-trapped-in-15km-queue-to-access-aldinga-beach-in-34c-heat/news-story/6e54a0eb402e8ed479b6d51e673e7df2",
+    "titleB": "Police issue urgent warning amid wild beach scenes",
+    "outletB": "mercury",
+    "reason": "pair links do not share an audit event group"
    }
   ]
  },
  "pieceType": {
   "counts": {
-   "straight_news": 2876,
+   "straight_news": 2956,
    "analysis": 33,
-   "opinion": 83,
+   "opinion": 85,
    "live_blog": 19,
    "follow_up": 22
   },
@@ -2931,12 +2280,12 @@
    "follow_up"
   ],
   "rule": "merge requires equal pieceType; typed from title and summary only",
-  "killedAllPairs": 71,
-  "killedOpinionAnalysisPairs": 55,
-  "straightNewsPairsSplit": 0,
-  "pairsAddedByRule": 2,
-  "legacyMixedOpinionAnalysisCards": 16,
-  "legacyMixedOpinionAnalysisPairs": 574,
+  "killedAllPairs": 179,
+  "killedOpinionAnalysisPairs": 115,
+  "straightNewsPairsSplit": 4,
+  "pairsAddedByRule": 91,
+  "legacyMixedOpinionAnalysisCards": 22,
+  "legacyMixedOpinionAnalysisPairs": 674,
   "fixedStraightPairs": [
    [
     "the-west-australian",
@@ -2957,46 +2306,44 @@
     "Australia’s bowlers fight back against New Zealand to leave Boxing Day Test up for grabs"
    ]
   ],
-  "auditNote": "Piece rule kills 55 mixed opinion/analysis-news pairs. The 3 straight-news pairs split in review 2 were a bad match_result place slot ('Boxing Day' and 'MCG Cummins' kept as places); after normalising sport place slots to venue aliases, straight-news pairs split by the piece rule: 0."
+  "auditNote": "Piece rule kills 115 mixed opinion/analysis-news pairs. The 3 straight-news pairs split in review 2 were a bad match_result place slot ('Boxing Day' and 'MCG Cummins' kept as places); after normalising sport place slots to venue aliases, straight-news pairs split by the piece rule: 4."
  },
  "fullText": {
   "recordField": "fullText.number, fullText.day, fullText.places",
   "rule": "widening confirm: same typed subject + action plus a fetched number, day or place from the page confirms a pair the summary record alone rejects; conflicting fetched number/day still blocks",
   "fetchedFixtureArticles": 194,
   "before": {
-   "groupRecall": 0.1977,
-   "recalledGroups": 17,
-   "pairPrecision": 0.8357,
-   "pairTrue": 351,
-   "pairTotal": 420,
-   "articlePurity": 0.7824,
-   "multiOutletCards": 105,
-   "completeMultiOutletCards": 45,
-   "partialMultiOutletCards": 57,
+   "groupRecall": 0.2093,
+   "recalledGroups": 18,
+   "pairPrecision": 1.0,
+   "pairTrue": 501,
+   "pairTotal": 501,
+   "articlePurity": 0.803,
+   "multiOutletCards": 111,
+   "completeMultiOutletCards": 44,
+   "partialMultiOutletCards": 64,
    "unmatchedMultiOutletCards": 3
   },
   "after": {
-   "groupRecall": 0.1977,
-   "recalledGroups": 17,
-   "pairPrecision": 0.8005,
-   "pairTrue": 329,
-   "pairTotal": 411,
-   "articlePurity": 0.7448,
-   "multiOutletCards": 112,
-   "completeMultiOutletCards": 45,
-   "partialMultiOutletCards": 64,
+   "groupRecall": 0.2093,
+   "recalledGroups": 18,
+   "pairPrecision": 0.9958,
+   "pairTrue": 470,
+   "pairTotal": 472,
+   "articlePurity": 0.773,
+   "multiOutletCards": 119,
+   "completeMultiOutletCards": 44,
+   "partialMultiOutletCards": 72,
    "unmatchedMultiOutletCards": 3
   },
   "returnedSplitStories": [],
   "otherVerdictChanges": [],
   "remainingSplitReasons": {
-   "action_but_no_typed_subject": 24,
-   "no_action_pattern": 27,
-   "same_record_fields_different_card_grouping": 4,
-   "different_action": 3,
-   "piece_type_mismatch": 1,
-   "different_subject_key": 3,
-   "slot_mismatch_place_target_opponent": 1
+   "action_but_no_typed_subject": 23,
+   "no_action_pattern": 29,
+   "same_record_fields_different_card_grouping": 3,
+   "different_action": 4,
+   "different_subject_key": 4
   },
   "remainingSplitExamples": {
    "action_but_no_typed_subject": [
@@ -3007,7 +2354,6 @@
     7,
     10,
     12,
-    15,
     16,
     17,
     22,
@@ -3028,7 +2374,9 @@
    "no_action_pattern": [
     3,
     8,
+    11,
     14,
+    15,
     18,
     20,
     21,
@@ -3057,53 +2405,48 @@
    "same_record_fields_different_card_grouping": [
     13,
     32,
-    68,
     82
    ],
    "different_action": [
     24,
     35,
+    46,
     74
    ],
-   "piece_type_mismatch": [
-    40
-   ],
    "different_subject_key": [
-    46,
+    37,
+    40,
     49,
     86
-   ],
-   "slot_mismatch_place_target_opponent": [
-    73
    ]
   },
   "recommendation": "keep collector/full_text.py; widening confirm recovers groups but recall is still far below legacy because most split stories have no shared typed subject/action for the confirm rule to use"
  },
  "proofMissingOutlets": {
   "rule": "each agreed fact carries one verbatim summary sentence from one outlet that states subject and action, plus its article link; outlets without their own proof line stay on the card",
-  "cards": 2669,
-  "outletRowsOnCards": 3033,
-  "agreedFacts": 68,
-  "agreedFactsWithProof": 68,
+  "cards": 2748,
+  "outletRowsOnCards": 3115,
+  "agreedFacts": 73,
+  "agreedFactsWithProof": 73,
   "agreedFactsWithoutProof": 0,
-  "cardsWithAgreedFact": 38,
+  "cardsWithAgreedFact": 42,
   "cardsWithAgreedFactNoProof": 0,
-  "multiOutletCards": 112,
-  "multiOutletCardsWithAgreedFact": 38,
+  "multiOutletCards": 119,
+  "multiOutletCardsWithAgreedFact": 42,
   "multiOutletCardsWithAgreedFactNoProof": 0,
   "outletsHiddenByProofRule": 0
  },
  "proofAtFactLevel": {
   "rule": "each agreed fact carries one verbatim summary sentence from one outlet that states subject and action, plus its article link; outlets without their own proof line stay on the card",
-  "cards": 2669,
-  "outletRowsOnCards": 3033,
-  "agreedFacts": 68,
-  "agreedFactsWithProof": 68,
+  "cards": 2748,
+  "outletRowsOnCards": 3115,
+  "agreedFacts": 73,
+  "agreedFactsWithProof": 73,
   "agreedFactsWithoutProof": 0,
-  "cardsWithAgreedFact": 38,
+  "cardsWithAgreedFact": 42,
   "cardsWithAgreedFactNoProof": 0,
-  "multiOutletCards": 112,
-  "multiOutletCardsWithAgreedFact": 38,
+  "multiOutletCards": 119,
+  "multiOutletCardsWithAgreedFact": 42,
   "multiOutletCardsWithAgreedFactNoProof": 0,
   "outletsHiddenByProofRule": 0
  },
@@ -3122,7 +2465,7 @@
    "auditGroups": 86,
    "fullyTypedGroups": 32,
    "reachableGroups": 26,
-   "recalledToday": 17,
+   "recalledToday": 18,
    "maxRecallIfAllTypedGroupedPerfectly": 0.3721,
    "maxRecallIfAllReachableGroupedPerfectly": 0.3023,
    "unreachableReasons": {
@@ -3136,13 +2479,13 @@
  "doubleScore": {
   "all86": {
    "groups": 86,
-   "recalled": 17,
-   "recall": 0.1977
+   "recalled": 18,
+   "recall": 0.2093
   },
   "realNews": {
    "groups": 84,
-   "recalled": 17,
-   "recall": 0.2024
+   "recalled": 18,
+   "recall": 0.2143
   },
   "excludedNonNews": [
    {
@@ -3201,8 +2544,8 @@
  "linkCoverage": {
   "event2b": {
    "expectedLinks": 678,
-   "linksOnBiggestCorrectCard": 125,
-   "linkCoverage": 0.1844
+   "linksOnBiggestCorrectCard": 150,
+   "linkCoverage": 0.2212
   },
   "legacy": {
    "expectedLinks": 678,
@@ -3213,7 +2556,7 @@
  "review7": {
   "snapshotPolicy": "round report numbers use the single snapshot passed to --snapshot; pair audit uses its own --snapshot",
   "subjectInHeadline": {
-   "subjects": 1151,
+   "subjects": 1174,
    "notInHeadline": 0,
    "examples": []
   },
@@ -3221,7 +2564,7 @@
    "total": 60,
    "labels": {
     "analysis": 20,
-    "straight": 20,
+    "straight_news": 20,
     "opinion": 20
    },
    "predicted": {
@@ -3243,6 +2586,7 @@
     46,
     47,
     48,
+    50,
     52,
     54,
     55,
@@ -3291,33 +2635,32 @@
    "listingWeather": 2
   },
   "partialCardBlockers": {
-   "partialCards": 64,
+   "partialCards": 72,
    "partialCardsByPrimaryBlockingReason": {
-    "grouped_elsewhere_or_identity_block": 43,
-    "subject_type_rejected": 2,
-    "action_cue_but_no_typed_subject": 5,
-    "no_action_pattern": 9,
+    "grouped_elsewhere_or_identity_block": 45,
+    "subject_type_rejected": 1,
+    "no_action_pattern": 15,
+    "action_cue_but_no_typed_subject": 6,
     "subject_not_in_headline": 3,
     "region_only_subject": 1,
     "role_subject_rejected": 1
    },
    "missingLinksByBlockingReason": {
-    "no_action_pattern": 114,
-    "action_cue_but_no_typed_subject": 40,
-    "grouped_elsewhere_or_identity_block": 567,
-    "subject_type_rejected": 9,
-    "subject_not_in_headline": 28,
-    "region_only_subject": 11,
-    "role_subject_rejected": 3
+    "no_action_pattern": 112,
+    "grouped_elsewhere_or_identity_block": 589,
+    "action_cue_but_no_typed_subject": 55,
+    "subject_not_in_headline": 29,
+    "subject_type_rejected": 7,
+    "region_only_subject": 12,
+    "role_subject_rejected": 5
    },
    "biggestCause": "grouped_elsewhere_or_identity_block",
-   "biggestCauseMissingLinks": 567,
+   "biggestCauseMissingLinks": 589,
    "ruleChangeWithMostCoverageImpact": {
-    "reason": "allow unnamed-event identity matching for already-typed records (currently grouped_elsewhere_or_identity_block)",
-    "affectedMissingLinkRows": 567,
-    "currentCoverage": 0.1844,
-    "coverageUpperBoundAfterFix": 1.0,
-    "note": "upper bound; not every typed link should join the same card"
+    "reason": "grouped_elsewhere_or_identity_block",
+    "linksRecovered": 589,
+    "currentCoverage": -0.1932,
+    "coverageAfterFix": 0.6755
    },
    "note": "Primary reason per partial card is the most common blocking reason among its missing links; counts of missing links can exceed partial cards."
   }
@@ -3421,8 +2764,8 @@
    "headline": "Wall St drops on China bill jitters, Cuba strikes",
    "beforeReason": "action_cue_but_no_typed_subject",
    "rule": "military_strike alias-entity subject fallback",
-   "afterAction": "military_strike",
-   "afterSubject": "china",
+   "afterAction": "business_result",
+   "afterSubject": "wall_st",
    "afterTyped": true,
    "afterGroupable": true,
    "afterReason": null,
@@ -3537,6 +2880,7 @@
  "review6Rules": {
   "rareEntityMaxArticles": 20,
   "actionVetoPairs": [
+   "announcement_vs_approval_licence",
    "announcement_vs_death",
    "approval_licence_vs_death",
    "approval_licence_vs_injury",
@@ -3630,8 +2974,8 @@
  "landingTable": {
   "groups": 86,
   "statusCounts": {
-   "split_across_cards": 69,
-   "recalled_one_card": 17
+   "split_across_cards": 68,
+   "recalled_one_card": 18
   },
   "file": "docs/event-2b-audit-landing-table.md",
   "json": "docs/event-2b-audit-landing-table.json"
@@ -3642,13 +2986,13 @@
   "groupsWithAllUntypedStories": 16,
   "groupsFullyTyped": 32,
   "expectedLinks": 678,
-  "untypedLinks": 181,
+  "untypedLinks": 185,
   "untypedLinkReasonCounts": {
    "action_cue_but_no_typed_subject": 46,
-   "no_action_pattern": 72,
+   "no_action_pattern": 79,
    "subject_type_rejected": 7,
    "generic_subject_rejected": 2,
-   "subject_not_in_headline": 48,
+   "subject_not_in_headline": 45,
    "role_subject_rejected": 6
   }
  },
@@ -3716,124 +3060,6 @@
  },
  "splitLegacyCards": [
   {
-   "legacyCard": "s_e600a8ceb7d0",
-   "headline": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "herald-sun",
-    "mercury",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_358ad1764568",
-    "ev_b7b1f7e5bd31",
-    "ev_aa7db2af3823",
-    "ev_f38d6c71278e",
-    "ev_9fde6fefd51f",
-    "ev_1d89f22a2815",
-    "+3 more"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
-  },
-  {
-   "legacyCard": "s_de8ed58fffdd",
-   "headline": "Festival partially cancelled amid fire warning",
-   "outlets": [
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_b48b39d483f2",
-    "ev_37c632a91b15"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_46ebbfdc910b",
-   "headline": "Horror moment young man killed in ute fall caught on camera",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "guardian-au",
-    "herald-sun",
-    "mercury",
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_d6008179c0b7",
-    "ev_34d8a72fea4e",
-    "ev_a8974f68fcdd",
-    "ev_8f3dd908e253",
-    "ev_400286cfffbe",
-    "ev_21df02abf947",
-    "+10 more"
-   ],
-   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (advertiser, courier-mail)"
-  },
-  {
-   "legacyCard": "s_70af69062540",
-   "headline": "Forget social media. We need to stop AI chatbots coming for our kids",
-   "outlets": [
-    "advertiser",
-    "daily-telegraph",
-    "mercury"
-   ],
-   "event2bCards": [
-    "ev_ee52ce10b66c",
-    "ev_641cb6771ed2",
-    "ev_d6efe7e44db2"
-   ],
-   "whoIsRight": "event2b right: mixed piece types in legacy card"
-  },
-  {
-   "legacyCard": "s_3872db8bec68",
-   "headline": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
-   "outlets": [
-    "advertiser",
-    "guardian-au",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_cf491b51d4a5",
-    "ev_906f6c30effd",
-    "ev_5bb367f5eef9"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_994de6f3baa0",
-   "headline": "Murphy claims first wicket on home soil",
-   "outlets": [
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_dc896a9ab721",
-    "ev_d535aec1b5f5"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_398d29a79239",
-   "headline": "‘Working until I die’: First Guardian collapse victims plead for federal government rescue",
-   "outlets": [
-    "herald-sun",
-    "the-australian"
-   ],
-   "event2bCards": [
-    "ev_5bbcaf857243",
-    "ev_974b876a04d9"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
    "legacyCard": "s_d4d8db483bb8",
    "headline": "Whitby bushfire: ‘Watch and act’ alert issued for blaze burning in WA’s south threatening lives and homes",
    "outlets": [
@@ -3847,232 +3073,94 @@
    "whoIsRight": "event2b right: audit marks legacy outlet row wrong (mercury)"
   },
   {
-   "legacyCard": "s_b9e7d1d5ec2e",
-   "headline": "David Jones collapsed while this 177-year-old retailer is thriving",
-   "outlets": [
-    "advertiser",
-    "afr"
-   ],
-   "event2bCards": [
-    "ev_077a7b32a094",
-    "ev_06cd06433dd3",
-    "ev_7eb9e4077dfa"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 0.29)"
-  },
-  {
-   "legacyCard": "s_279521e1a00c",
-   "headline": "‘Feed your microbes’: Geelong professor shares top diet tips to boost brain health",
+   "legacyCard": "s_ce87657615c7",
+   "headline": "Financial advisers overhaul cyber security defences amid fears of major data breaches",
    "outlets": [
     "daily-telegraph",
-    "herald-sun"
+    "the-australian"
    ],
    "event2bCards": [
-    "ev_ac8bb6ba8d00",
-    "ev_0389bded7474"
+    "ev_041c31237bc8",
+    "ev_bc515317ef37"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
-   "legacyCard": "s_f1e17744f91c",
-   "headline": "Big things, little packages: Top small cars for 2027",
+   "legacyCard": "s_fc4629052e93",
+   "headline": "When this Broadway star comes to lunch, so does his dog",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_5151f1ee2de1",
+    "ev_65e892671600"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_4217f14d0e8c",
+   "headline": "The 26 coolest scientific achievements of 2026",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_91a34531aa23",
+    "ev_bbcba27d9a13"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_6c2cb0e54f84",
+   "headline": "Tony Popovic departs as Socceroos head coach role after two years in charge",
    "outlets": [
     "advertiser",
+    "courier-mail",
     "daily-telegraph",
-    "herald-sun"
-   ],
-   "event2bCards": [
-    "ev_3a17777dc5f5",
-    "ev_8178f8f1d76a",
-    "ev_dd08bfc35e57"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_0a24605b530a",
-   "headline": "Trump has embarked on a bout of old-fashioned gunboat diplomacy – but to what end?",
-   "outlets": [
+    "guardian-au",
+    "herald-sun",
+    "mercury",
     "smh",
-    "the-age"
+    "the-age",
+    "the-west-australian"
    ],
    "event2bCards": [
-    "ev_05bf71593a5e",
-    "ev_9a8eafdebfc9"
+    "ev_593a05b91f2b",
+    "ev_1c134fb7714f",
+    "ev_cee9f32b3ca3",
+    "ev_ddd70997150c",
+    "ev_b237afbe7f3c",
+    "ev_7c1f3ef29186",
+    "+5 more"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_358d17cc9402",
+   "headline": "Bank bosses warn of divided Australian economy as high interest rates batter households",
+   "outlets": [
+    "herald-sun",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_56e8c378b7cb",
+    "ev_4745a7233f9f"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
-   "legacyCard": "s_aaa14b1e4c42",
-   "headline": "Summer in stockings: My first job as a ‘lady in black’ at DJs",
+   "legacyCard": "s_8e0dd88e944c",
+   "headline": "Drysdale MP Clinton Howe ends six-year beard streak to raise thousands for Foodbank",
    "outlets": [
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_769d94abac30",
-    "ev_70db0460f341"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_9d7b3781b768",
-   "headline": "Among the ashes, Craig still hopes his best mate will come home",
-   "outlets": [
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_11c7fa65f0dc",
-    "ev_863dc511d61d"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_36430bfcf956",
-   "headline": "Marilee Fiebig breaks silence on Andrew Shue marriage after their famous exes’ romance scandal",
-   "outlets": [
-    "advertiser",
+    "courier-mail",
+    "herald-sun",
     "mercury"
    ],
    "event2bCards": [
-    "ev_75e50d763fec",
-    "ev_aae0d4ca7d28"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_bc2757dad58e",
-   "headline": "‘Envy of the golf fraternity’: How a club’s fight for survival landed it in the Supreme Court",
-   "outlets": [
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_45e92449f906",
-    "ev_3bfa5fd96248"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_147cf39941c7",
-   "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
-   "outlets": [
-    "advertiser",
-    "daily-telegraph",
-    "herald-sun",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_9a18e43b6f34",
-    "ev_0e8397c87296",
-    "ev_c8a77698ba77",
-    "ev_1276c8a47799"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_e380279988a4",
-   "headline": "The best Boxing Day sales to shop in 2026",
-   "outlets": [
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_84051d56623b",
-    "ev_5e422459f37f"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_1aae61323d75",
-   "headline": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
-   "outlets": [
-    "guardian-au",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_89cfd8e0867b",
-    "ev_4d3e17ecbcd2"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_cd10b37f5124",
-   "headline": "AFL star Jarman Impey dies in boat crash months after welcoming baby boy",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "herald-sun",
-    "mercury",
-    "smh",
-    "the-age",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_661daf910c44",
-    "ev_ee3c695af2d0",
-    "ev_af03df155b2d",
-    "ev_9aa5bc6adbfe",
-    "ev_31d88671da5b",
-    "ev_9783efe3ace3"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
-  },
-  {
-   "legacyCard": "s_7336298cd650",
-   "headline": "Queen Camilla misses royal family Christmas church service after falling ill with flu",
-   "outlets": [
-    "advertiser",
-    "daily-telegraph",
-    "herald-sun",
-    "mercury",
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_eaf4fc976a86",
-    "ev_39d0f8f64911",
-    "ev_53b00fb26be3"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
-  },
-  {
-   "legacyCard": "s_f3e9db0b5437",
-   "headline": "Bodies of two men found after Tasmania boat accident as death toll rises to five",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "guardian-au",
-    "herald-sun",
-    "mercury",
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_513b2ec0d21b",
-    "ev_daa4e539660e",
-    "ev_0dd3f9941dad",
-    "ev_d8c976b91847",
-    "ev_4cb624522897",
-    "ev_da69d059dfb0",
-    "+5 more"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
-  },
-  {
-   "legacyCard": "s_975d8eacc359",
-   "headline": "Sydney cancer crisis, patients forced to wait months",
-   "outlets": [
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_dcb3d8ce22bc",
-    "ev_fb839d63e335"
+    "ev_43725cdbf7a4",
+    "ev_d7fab7490243",
+    "ev_f6a4554f8717"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
@@ -4092,60 +3180,134 @@
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
-   "legacyCard": "s_e2b8cc875b2d",
-   "headline": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
+   "legacyCard": "s_c845418a238f",
+   "headline": "China threatens retaliation after Trump signs bill restricting chips",
    "outlets": [
-    "courier-mail",
-    "herald-sun",
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "the-australian",
     "the-west-australian"
    ],
    "event2bCards": [
-    "ev_200479e2d037",
-    "ev_912773467b6a",
-    "ev_0bdeffcb23ef"
+    "ev_951fdf63fe84",
+    "ev_e7589ec8021d",
+    "ev_5d47e55585da",
+    "ev_0848ef76e314",
+    "ev_6f237d321b86",
+    "ev_b8c98705b767",
+    "+1 more"
    ],
    "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
   },
   {
-   "legacyCard": "s_7617294f966e",
-   "headline": "Superquiz, Monday, December 28",
+   "legacyCard": "s_aec576ae9607",
+   "headline": "Man charged over $500,000 Christmas Eve house fire in Perth’s south",
+   "outlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_73871fcbe41d",
+    "ev_d905e14d2793",
+    "ev_bad4791ffca6"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_25ade026fdb9",
+   "headline": "Labor loses ‘dad vote’ to One Nation while women turn from Coalition to Hanson",
    "outlets": [
     "smh",
     "the-age"
    ],
    "event2bCards": [
-    "ev_178f058e149a",
-    "ev_2a3765382f9c",
-    "ev_792d10702b47",
-    "ev_b2b64945b072"
+    "ev_cb4562ecc262",
+    "ev_19f4a18310e3"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
-   "legacyCard": "s_8508daa8be3f",
-   "headline": "‘Vandalism’: How Mosman will be transformed by $1b apartment frenzy",
+   "legacyCard": "s_dfb55e9559ee",
+   "headline": "‘Two in 200 metres’: Queensland dad allegedly caught speeding twice in seven minutes",
    "outlets": [
-    "smh",
-    "the-age"
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
    ],
    "event2bCards": [
-    "ev_ae2911b8f914",
-    "ev_2d1a25b9e7fb"
+    "ev_0df1192410d4",
+    "ev_d18cd1f466bf",
+    "ev_092f2c09ce73",
+    "ev_960124bbf085",
+    "ev_da46348b0a00"
    ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
   },
   {
-   "legacyCard": "s_5a39a48fae31",
-   "headline": "Simply irresistible: Penfolds Magill Estate’s marron, carrot, kumquat starter tops Michelin Guide best dishes list for 2026",
+   "legacyCard": "s_09e91b4bfc0f",
+   "headline": "Mother killed as tree falls on holiday home",
    "outlets": [
     "advertiser",
     "daily-telegraph",
-    "herald-sun"
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
    ],
    "event2bCards": [
-    "ev_6246218daa52",
-    "ev_6dfce543d89f",
-    "ev_1f2c60e8f31f"
+    "ev_6ad4a8d85dff",
+    "ev_72f790da8336",
+    "ev_d1ce067ed3d2",
+    "ev_6dcabf84ffff",
+    "ev_09f9f8d186b1",
+    "ev_c4ea504aeabc"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_9de20841a7ef",
+   "headline": "Sydney’s great income divide: The areas where wages lag across the city",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_ab65b148596f",
+    "ev_32d35b4d7282"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_974cec562884",
+   "headline": "Iran war exposed US weaknesses an adversary like China could exploit, secret military report finds",
+   "outlets": [
+    "smh",
+    "the-age",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_7b50da7a9ab7",
+    "ev_e498c8bb167e",
+    "ev_9aa2185af974"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_3477907d6c20",
+   "headline": "NFL: These seven Australians are in contention for a rare Super Bowl appearance",
+   "outlets": [
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_a7b7dd8bdeff",
+    "ev_50a22bc1c96d",
+    "ev_d4c2a9d02573"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
@@ -4163,169 +3325,361 @@
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
-   "legacyCard": "s_bba286ce3812",
-   "headline": "Timing of US attack ‘very questionable’",
+   "legacyCard": "s_1025a86023c7",
+   "headline": "Is this mascarpone and pancetta number the world’s fanciest cob loaf?",
    "outlets": [
     "smh",
     "the-age"
    ],
    "event2bCards": [
-    "ev_2f861770c25b",
-    "ev_56245ac7b39c"
+    "ev_286a94183f35",
+    "ev_f4de56aff9ac"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
-   "legacyCard": "s_1dbb17058bec",
-   "headline": "Share your tributes and memories of Clint Eastwood",
+   "legacyCard": "s_d3a9e4e1043c",
+   "headline": "Ex-AFL player and anti-violence advocate charged over alleged one-punch attack",
    "outlets": [
-    "guardian-au",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_75b17a56c724",
-    "ev_5a2f2b4813a4",
-    "ev_ee180779cd24",
-    "ev_f92d3869d082",
-    "ev_94ebff238dc8",
-    "ev_cca8067e56d1"
-   ],
-   "whoIsRight": "event2b right: mixed piece types in legacy card"
-  },
-  {
-   "legacyCard": "s_d6bd480da369",
-   "headline": "Ratepayers to help foot the bill for councillor security overhaul",
-   "outlets": [
-    "daily-telegraph",
-    "herald-sun"
-   ],
-   "event2bCards": [
-    "ev_f16b9dfc2157",
-    "ev_94075e8b4a14"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_6e4db2b348eb",
-   "headline": "Vaughany gets behind the VERY expensive tools!",
-   "outlets": [
-    "mercury",
-    "the-australian"
-   ],
-   "event2bCards": [
-    "ev_e8c8b88d3c77",
-    "ev_33e9012e13ff"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_cbe3cc2ecdd9",
-   "headline": "James Corden’s award show outburst sparked co-star feud: ‘I will never speak to you again’",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "herald-sun"
-   ],
-   "event2bCards": [
-    "ev_2428db656341",
-    "ev_00b5e54225ba"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_93f5784b0ebf",
-   "headline": "Calls for transparency over South Australia death in custody",
-   "outlets": [
-    "smh",
-    "the-age"
-   ],
-   "event2bCards": [
-    "ev_f12536da7573",
-    "ev_077d0de47efb"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_79ca467252d4",
-   "headline": "Australian holidaymakers face travel chaos as heavy snow grounds flights across Japan",
-   "outlets": [
-    "courier-mail",
-    "daily-telegraph"
-   ],
-   "event2bCards": [
-    "ev_00d3823d6987",
-    "ev_469fd4404c3c"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_a7e4be438ebe",
-   "headline": "Card details stolen in major hack on popular label",
-   "outlets": [
-    "afr",
-    "daily-telegraph",
-    "guardian-au",
-    "herald-sun",
     "smh",
     "the-age",
     "the-west-australian"
    ],
    "event2bCards": [
-    "ev_07b956b992a7",
-    "ev_20a72c364560",
-    "ev_ace4de35f74d",
-    "ev_262c5b1205e4",
-    "ev_e50e31edc344",
-    "ev_31dca58a0544",
-    "+2 more"
+    "ev_5e31e100fa97",
+    "ev_b4c5b298c6a5"
    ],
    "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
   },
   {
-   "legacyCard": "s_8d458bae0d8e",
-   "headline": "Holiday horror as family run over by Jeep",
+   "legacyCard": "s_18a1fd4a1d9d",
+   "headline": "Woolworths unleashes grocery fire sales as cyber attack losses climb to $1.1bn",
+   "outlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_a9555624666e",
+    "ev_f028711ac68a"
+   ],
+   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (the-west-australian)"
+  },
+  {
+   "legacyCard": "s_bc6f7823d75d",
+   "headline": "Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_c5d057e9a4e3",
+    "ev_70212bddbe25"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_6e975d4fb14c",
+   "headline": "Sydney Roosters 2027 scouting report: Best 19, rookies to watch, will mass exodus cloud title defence?",
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_9bd30602e0f2",
+    "ev_fd3323bf0e2a"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_fa2b600db2bf",
+   "headline": "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
    "outlets": [
     "advertiser",
     "courier-mail",
     "daily-telegraph",
     "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_5fb2147cd5f7",
+    "ev_6eb2c88a6b2c",
+    "ev_5768efcb5bb6",
+    "ev_d1247fdf03ae",
+    "ev_f6adc3cdc3c5"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_e07d76c1652b",
+   "headline": "Australians in Cuba deliver message of condemnation",
+   "outlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_72134453db0c",
+    "ev_453da796cb77",
+    "ev_857ea5991994"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_88cbcd5aec20",
+   "headline": "Hamilton has been a global hit. But it’s not allowed to tour one of the world’s biggest markets",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_842051376099",
+    "ev_e62a5f5ebb21"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_34ed595d863a",
+   "headline": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+   "outlets": [
+    "afr",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_4a13a45b7a46",
+    "ev_85e20f13e303"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_d1176784c2f5",
+   "headline": "US launches strikes on Cuba in a major escalation",
+   "outlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
     "mercury",
+    "smh",
+    "the-age",
     "the-australian",
     "the-west-australian"
    ],
    "event2bCards": [
-    "ev_ea9212e7f64d",
-    "ev_72e7e15a0b72",
-    "ev_dba76db4a7ea",
-    "ev_e9f4e615baf1",
-    "ev_e7723a7362f4"
+    "ev_5c97da80c672",
+    "ev_600afde381b6",
+    "ev_f2a49179bb71",
+    "ev_a44e155417ff",
+    "ev_a4adaa275a73",
+    "ev_60cf2285fa64",
+    "+8 more"
    ],
    "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
   },
   {
-   "legacyCard": "s_1907421d711c",
-   "headline": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
+   "legacyCard": "s_706473562a94",
+   "headline": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
    "outlets": [
+    "courier-mail",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_1923ca2ead41",
+    "ev_4841b1a69028"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_7a8078df5141",
+   "headline": "Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc",
+   "outlets": [
+    "advertiser",
     "herald-sun",
     "the-west-australian"
    ],
    "event2bCards": [
-    "ev_8347fa16ef24",
-    "ev_1373e5a9a68e"
+    "ev_6339627e91a3",
+    "ev_f8e72d1d02d6"
    ],
    "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
   },
   {
-   "legacyCard": "s_b7af8ed3e9a9",
-   "headline": "North Queensland truck driver given three months to live saved by brother’s stem cells",
+   "legacyCard": "s_550d54228427",
+   "headline": "Arrest made after body found in home",
    "outlets": [
-    "courier-mail",
-    "herald-sun"
+    "canberra-times",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
    ],
    "event2bCards": [
-    "ev_ea1789f3b264",
-    "ev_e084546f8930"
+    "ev_3502b6ef95a2",
+    "ev_64e1c19f1d5b",
+    "ev_eb27c5433084",
+    "ev_3212ea07f63f",
+    "ev_3b14f3b78bf1",
+    "ev_24d891eafbda",
+    "+2 more"
+   ],
+   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (herald-sun, mercury)"
+  },
+  {
+   "legacyCard": "s_a34dd973d86a",
+   "headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_b70f31f18f41",
+    "ev_7c19684f1230",
+    "ev_06cd06433dd3",
+    "ev_dfada313048f",
+    "ev_74f7548bcc29",
+    "ev_c8f312ba177e",
+    "+7 more"
+   ],
+   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (the-australian, herald-sun)"
+  },
+  {
+   "legacyCard": "s_afd2d422c0bf",
+   "headline": "They didn’t know many of their neighbours before a fire destroyed their home. Now they have hugged everyone in town",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_555e7654448b",
+    "ev_0ce31a7208ab"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_1c53d745cef4",
+   "headline": "Why I’ll ignore the Christmas ‘bloat’ warnings and aim to eat 47 roast potatoes",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_611436955784",
+    "ev_0678952d62e8"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_caacf3270cd8",
+   "headline": "New year, new rules: Thousands at stake in the 2027 shake-up",
+   "outlets": [
+    "courier-mail",
+    "daily-telegraph"
+   ],
+   "event2bCards": [
+    "ev_669a650cc183",
+    "ev_63443ad64bfd"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_68c48ac3cdbe",
+   "headline": "The Japanese star who moved his life – and dogs – for A League shot",
+   "outlets": [
+    "advertiser",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_f38694adc48f",
+    "ev_2a884ff7d9d6"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_bbb1d98a5e64",
+   "headline": "‘Not completely happy’: Cameron Bancroft reacts to Sydney Thunder retiring him out",
+   "outlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_3556ad1082aa",
+    "ev_0749059ffdd7"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_85b284df4d0b",
+   "headline": "The best places to watch Sydney’s NYE fireworks",
+   "outlets": [
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_57ef773c6a42",
+    "ev_f75952028548",
+    "ev_5d6e7506f908",
+    "ev_89219db27aed"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_738be04c9bb7",
+   "headline": "Man charged after decorated police officer dies in foot chase",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_c9ba80bd4e3f",
+    "ev_ec08983201f9"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_9c52eab16e14",
+   "headline": "What I Know About: The year’s most-read interviews",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_6c3c03a5fd34",
+    "ev_74c428ad09e2"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_83a8706f1710",
+   "headline": "Organised retail gangs shift tactics to target toys and meat in Christmas surge",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_1f528edbc6bd",
+    "ev_44cb5cb321f5",
+    "ev_85f1aaa9a7e1",
+    "ev_c8b10694be6d"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   }
@@ -4407,7 +3761,7 @@
   {
    "n": 8,
    "story": "s_706473562a94",
-   "engineCard": "ev_4e2447cba0bb",
+   "engineCard": "ev_1923ca2ead41",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -4417,9 +3771,9 @@
   {
    "n": 9,
    "story": "s_286b549b59f3",
-   "engineCard": "ev_508e1f43b4e8",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_310e303bdb3d",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -4437,9 +3791,9 @@
   {
    "n": 11,
    "story": "s_ac0bd25be41c",
-   "engineCard": "ev_73df64472543",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_5fc635ef5c53",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -4449,7 +3803,7 @@
   {
    "n": 12,
    "story": "s_93fc2a8e5bed",
-   "engineCard": "ev_95c007ae253b",
+   "engineCard": "ev_0a7a3c2a051b",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -4652,7 +4006,7 @@
   {
    "n": 32,
    "story": "s_3b3e4bd02115",
-   "engineCard": "ev_a446b0e6f655",
+   "engineCard": "ev_fce6563b1178",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -4704,9 +4058,9 @@
   {
    "n": 37,
    "story": "s_d3a9e4e1043c",
-   "engineCard": "ev_9311067744ff",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_5e31e100fa97",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -4757,7 +4111,7 @@
   {
    "n": 42,
    "story": "s_7a8078df5141",
-   "engineCard": "ev_6d26ba74d16a",
+   "engineCard": "ev_6339627e91a3",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -4799,7 +4153,7 @@
   {
    "n": 46,
    "story": "s_d1176784c2f5",
-   "engineCard": "ev_e1f347082f1f",
+   "engineCard": "ev_5c97da80c672",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -4849,9 +4203,9 @@
   {
    "n": 51,
    "story": "s_b80f76399bdb",
-   "engineCard": "ev_0ab92db7fc79",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_c9e5af2d2bb4",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -4881,7 +4235,7 @@
   {
    "n": 54,
    "story": "s_46ebbfdc910b",
-   "engineCard": "ev_d6008179c0b7",
+   "engineCard": "ev_5c67287dc290",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -4924,9 +4278,9 @@
   {
    "n": 58,
    "story": "s_18a1fd4a1d9d",
-   "engineCard": "ev_8008d8b0a363",
+   "engineCard": "ev_f028711ac68a",
    "verdict": "over-merged",
-   "faultType": "stage",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -5008,7 +4362,7 @@
   {
    "n": 66,
    "story": "s_9ad8e98f081b",
-   "engineCard": "ev_94e18b44a02e",
+   "engineCard": "ev_600afde381b6",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -5028,9 +4382,9 @@
   {
    "n": 68,
    "story": "s_6b4195ad75ca",
-   "engineCard": "ev_bd75eebb2300",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_33f5e76809ee",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -5048,9 +4402,9 @@
   {
    "n": 70,
    "story": "s_f1861099b532",
-   "engineCard": "ev_ce215e3cf553",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_4604519b6e5f",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -5078,9 +4432,9 @@
   {
    "n": 73,
    "story": "s_003542e5f19c",
-   "engineCard": "ev_bcd4943edf29",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_fff559603d84",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -5130,7 +4484,7 @@
   {
    "n": 78,
    "story": "s_3872db8bec68",
-   "engineCard": "ev_cf491b51d4a5",
+   "engineCard": "ev_7723bdeaae89",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -5220,9 +4574,9 @@
   {
    "n": 87,
    "story": "s_6274830d357e",
-   "engineCard": "ev_6274830d357e",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_f574ebea1e69",
+   "verdict": "over-merged",
+   "faultType": "stage",
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -5430,7 +4784,7 @@
   {
    "n": 108,
    "story": "s_58c1648ca185",
-   "engineCard": "ev_bcd4943edf29",
+   "engineCard": "ev_fff559603d84",
    "verdict": "over-merged",
    "faultType": "stage",
    "auditKind": "single",

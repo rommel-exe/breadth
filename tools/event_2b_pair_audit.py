@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'collector'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import event as E
 
-SNAPSHOT = ROOT / 'fixtures' / 'event_2b_pairs_snapshot_2026-12-29T07_32_30Z.json.gz'
+SNAPSHOT = ROOT / 'fixtures' / 'event_2b_combined_snapshot_2026-12-29T07_32_30Z.json.gz'
 APPENDIX = ROOT / 'docs' / 'event-2b-audit-merge-appendix.md'
 LABELS = ROOT / 'docs' / 'event-2b-audit-merge-pairs.json'
 

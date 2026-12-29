@@ -1,0 +1,44 @@
+{
+ "file": "docs/event-2b-gate-trend.json",
+ "reviews": [
+  {
+   "review": 5,
+   "commit": "c2c10ac",
+   "pairPrecision": 0.9724,
+   "pairTrue": 953,
+   "pairTotal": 980,
+   "wrongPairs": 27,
+   "realNewsRecall": "16/86 (0.186, fixed-84 not yet defined)",
+   "linkCoverage": null,
+   "multiOutletCards": 138,
+   "articlePurity": 0.7223,
+   "gatePassed": false
+  },
+  {
+   "review": 6,
+   "commit": "374293b",
+   "pairPrecision": 0.8871,
+   "pairTrue": 338,
+   "pairTotal": 381,
+   "wrongPairs": 43,
+   "realNewsRecall": "22/84 (0.2619)",
+   "linkCoverage": 0.2271,
+   "multiOutletCards": 148,
+   "articlePurity": 0.7542,
+   "gatePassed": false
+  },
+  {
+   "review": 7,
+   "commit": "07c3b5a",
+   "pairPrecision": 0.8005,
+   "pairTrue": 329,
+   "pairTotal": 411,
+   "wrongPairs": 82,
+   "realNewsRecall": "17/84 (0.2024)",
+   "linkCoverage": 0.1844,
+   "multiOutletCards": 112,
+   "articlePurity": 0.7448,
+   "gatePassed": false
+  }
+ ]
+}

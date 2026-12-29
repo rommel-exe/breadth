@@ -357,6 +357,11 @@ class AliasBook:
                 if key and region:
                     self.place_region[key] = region
         # Longest surfaces first for scanning.
+        self.person_surface_map = {}
+        for canonical, info in self.entities.items():
+            if (info.get('type') or '') == 'person':
+                for surface in info.get('surfaces') or []:
+                    self.person_surface_map[surface.lower().strip()] = canonical
         self.surfaces_sorted = sorted(self.surface_map, key=len, reverse=True)
 
     def region_for_place(self, key: str) -> str:
@@ -372,6 +377,9 @@ class AliasBook:
     def normalize(self, surface: str, subject_type: str = '', action: str = '', text: str = ''):
         raw = str(surface or '').strip(" ,.;:'’\"“”")
         low = re.sub(r'\s+', ' ', raw.lower().replace('’', "'"))
+        # A person's name is never canonicalised to a country or place when typed as a person.
+        if subject_type and low in self.person_surface_map:
+            return self.person_surface_map[low], 'person'
         # Longest alias match wins when a surface contains an alias plus a modifier.
         for rule in self.context:
             rule_surfaces = {s.lower().strip() for s in rule.get('surfaces') or []}
@@ -605,13 +613,54 @@ def _proper_phrases(text: str):
     return out
 
 
+
+def _unknown_person_from_title(title: str):
+    """Grammar rule: a named person after a role noun is the subject person."""
+    role = r'(?:star|player|gun|captain|coach|champion|driver|jockey|boxer|singer|actor|actress|soldier|officer|worker|winner|author|chef|artist|model|presenter)'
+    m = re.search(role + r'\s+([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,2})', title)
+    if not m:
+        return None
+    phrase = re.sub(r'[’\']s$', '', m.group(1)).strip(" .,'’")
+    words = phrase.split()
+    while len(words) > 1 and words[-1].lower() in {'says', 'said', 'wins', 'win', 'dies', 'died', 'faces', 'beats', 'beat', 'signs', 'sign', 'joins', 'join', 'quits', 'quit'}:
+        words.pop()
+    phrase = ' '.join(words)
+    if len(phrase) < 4 or _is_generic_surface(phrase):
+        return None
+    return phrase
+
+def _choose_proper_headline(title: str, action: str, aliases: AliasBook):
+    """Choose a named entity from the headline by grammar, not by a stored alias."""
+    for _pos, phrase in _proper_phrases(title):
+        low = phrase.lower().strip()
+        if low in {'wall st', 'wall street'}:
+            return {'surface': phrase, 'type': 'organisation', 'canonical': 'wall_st'}
+        if low in GENERIC_MATCH_NOUNS or _is_generic_surface(phrase):
+            continue
+        typ = classify_phrase(phrase, action, aliases)
+        if typ not in SUBJECT_TYPES or typ == 'role':
+            continue
+        clean = _clean_and_validate_subject(phrase, typ, action, aliases)
+        if not clean:
+            continue
+        canon, normtyp = aliases.normalize(clean, typ, action, str(title))
+        if normtyp in SUBJECT_TYPES:
+            typ = normtyp
+        if not canon or typ == 'role' or canon in GENERIC_SUBJECTS or canon in TEMPORAL_NON_ENTITIES:
+            continue
+        if not _allowed_subject(typ, action, clean, canon):
+            continue
+        return {'surface': clean, 'type': typ, 'canonical': canon}
+    return None
+
+
 def _choose_alias_entity(title: str, summary: str, action: str, aliases: AliasBook):
     if action in PERSON_ACTIONS:
         preferred = ['person', 'role', 'organisation']
     elif action in TEAM_ACTIONS:
-        preferred = ['team', 'country', 'person', 'organisation']
+        preferred = ['person', 'team', 'country', 'organisation']
     elif action in ORG_ACTIONS:
-        preferred = ['organisation', 'person', 'role', 'team']
+        preferred = ['person', 'organisation', 'role', 'team']
     elif action in PLACE_ACTIONS:
         preferred = ['place', 'organisation']
     else:
@@ -657,9 +706,9 @@ def _choose_generic_entity(title: str, summary: str, action: str, aliases: Alias
     if action in PERSON_ACTIONS:
         preferred = ['person', 'role', 'organisation']
     elif action in TEAM_ACTIONS:
-        preferred = ['team', 'organisation', 'country', 'person']
+        preferred = ['person', 'team', 'organisation', 'country']
     elif action in ORG_ACTIONS:
-        preferred = ['organisation', 'person', 'role', 'team']
+        preferred = ['person', 'organisation', 'role', 'team']
     elif action in PLACE_ACTIONS:
         preferred = ['place', 'organisation']
     else:
@@ -1043,6 +1092,7 @@ ACTION_VETO_PAIRS = frozenset(tuple(sorted(p)) for p in {
     ('cyber_breach', 'weather_event'), ('cyber_breach', 'fire'),
     ('weather_event', 'business_result'), ('weather_event', 'approval_licence'),
     ('weather_event', 'closure'), ('weather_event', 'award'),
+    ('announcement', 'approval_licence'),
 })
 
 STAGE_LADDERS = {
@@ -1155,8 +1205,9 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
                 action = act
                 break
     if action is None:
+        action_text = re.sub(r'(?<=[A-Za-z])[-–](?=[A-Za-z])', ' ', text)
         for act in actions:
-            if re.search(act['actionRegex'], text, re.I):
+            if re.search(act['actionRegex'], action_text, re.I):
                 action = act
                 break
     if action is not None and action.get('id') == 'match_result' and re.search(
@@ -1164,6 +1215,12 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         # A court/tribunal "win" is a court_ruling, not a sports result.
         action = next((a for a in actions if a['id'] == 'court_ruling'), action)
     if action is None:
+        base['reasonCode'] = 'no_action_pattern'
+        return base
+    if action.get('id') == 'rescue' and re.search(r'\brescue deal\b|\bsurvival\b|debt recovery|creditors|lender', title + ' ' + summary, re.I):
+        base['reasonCode'] = 'no_action_pattern'
+        return base
+    if action.get('id') == 'cyber_breach' and not re.search(r'\b(?:breach|breached|hacked|hack|exposes?|exposed|leak(?:ed)?|stolen|ransomware|cyber[- ]?attack)\b', title, re.I):
         base['reasonCode'] = 'no_action_pattern'
         return base
     base['action'] = action['id']
@@ -1174,7 +1231,14 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     rejected_generic = False
     rejected_type = False
     scan_title = _agency_stripped_title(title)
-    if action_id == 'military_strike':
+    market = re.match(r'^(Wall St(?:reet)?|ASX(?: 200)?|Shares|Stocks|Markets|Oil|Gold|Bitcoin|Australian dollar)\b.*?\b(drops?|falls?|climbs?|rises?|plunges?|surges?|gains?|slumps?)\b', title, re.I)
+    if market:
+        action_id = 'business_result'
+        action = next((a for a in actions if a['id'] == 'business_result'), action)
+        base['action'] = action_id
+        subject = {'surface': market.group(1), 'type': 'organisation'}
+        pattern_source = 'business_result.market_subject_verb'
+    elif action_id == 'military_strike':
         ent = _military_actor(title, summary, aliases)
         if ent:
             subject = {'surface': ent['surface'], 'type': ent['type']}
@@ -1240,6 +1304,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
             (_choose_role_entity, 'role_title', (scan_title, summary, action_id, aliases)),
             (_choose_place_entity, 'locative_place', (scan_title, summary, action_id, aliases, action.get('placeRegex') or '')),
             (_choose_headline_single, 'headline_single', (scan_title, action_id, aliases)),
+            (_choose_proper_headline, 'headline_proper', (scan_title, action_id, aliases)),
         )
         if subject is None:
             for fn, label, args in fallbacks:
@@ -1258,6 +1323,9 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         else:
             base['reasonCode'] = 'action_cue_but_no_typed_subject'
         return base
+    unknown_person = _unknown_person_from_title(title) if action_id in (PERSON_ACTIONS | TEAM_ACTIONS | {'announcement', 'business_result'}) else None
+    if unknown_person and _allowed_subject('person', action_id, unknown_person) and subject.get('type') != 'place':
+        subject = {'surface': unknown_person, 'type': 'person'}
     canonical, canon_type = aliases.normalize(subject['surface'], subject['type'], action_id, text)
     if canon_type in SUBJECT_TYPES:
         subject['type'] = canon_type
@@ -1294,6 +1362,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
             (_choose_generic_entity, 'headline_name', (scan_title, '', action_id, aliases)),
             (_choose_org_entity, 'headline_org', (scan_title, '', action_id, aliases)),
             (_choose_team_result_entity, 'headline_team', (scan_title, action_id, aliases)),
+            (_choose_proper_headline, 'headline_proper', (scan_title, action_id, aliases)),
         ):
             ent = fn(*args)
             if ent:
@@ -1680,6 +1749,142 @@ def record_region_keys(rec: dict, aliases=None):
     return out
 
 
+GENERIC_MATCH_NOUNS = {
+    'man', 'woman', 'men', 'women', 'child', 'children', 'body', 'hospital', 'police',
+    'crash', 'star', 'charge', 'killed', 'death', 'death', 'pair', 'family', 'person',
+    'driver', 'teen', 'teenager', 'boy', 'girl', 'player', 'worker', 'victim', 'swimmer',
+    'swimmers', 'fan', 'fans', 'afl player', 'afl star', 'footy star', 'young gun',
+}
+RELATION_VALUES = {'mother', 'father', 'mum', 'dad', 'son', 'daughter', 'parent'}
+BROAD_LOCALITY_KEYS = {
+    'australia', 'new_south_wales', 'victoria', 'queensland', 'western_australia',
+    'south_australia', 'northern_territory', 'tasmania', 'australian_capital_territory',
+    'united_states', 'new_zealand', 'china', 'russia', 'ukraine', 'iran', 'israel', 'cuba',
+    'serbia', 'bangladesh', 'brazil', 'germany', 'france', 'pakistan', 'afghanistan', 'chad',
+    'nigeria', 'cameroon', 'singapore', 'united_kingdom', 'canada', 'japan', 'india',
+    'indonesia', 'mexico', 'venezuela', 'taiwan', 'lebanon', 'south_africa', 'england',
+    'sydney', 'melbourne', 'brisbane', 'perth', 'adelaide', 'hobart', 'darwin', 'canberra',
+}
+VICTIM_TYPE_WORDS = {
+    'man': 'man', 'woman': 'woman', 'boy': 'boy', 'girl': 'girl', 'child': 'child',
+    'children': 'child', 'teen': 'teen', 'teenager': 'teen', 'driver': 'driver',
+    'player': 'player', 'afl player': 'player', 'afl star': 'player', 'footy star': 'player',
+    'swimmer': 'swimmer', 'swimmers': 'swimmer', 'fan': 'fan', 'worker': 'worker',
+    'officer': 'officer', 'police officer': 'officer', 'baby': 'baby', 'mother': 'parent',
+    'father': 'parent', 'mum': 'parent', 'dad': 'parent', 'elderly man': 'elderly_man',
+    'elderly woman': 'elderly_woman', 'couple': 'couple', 'pair': 'pair',
+}
+WORD_COUNTS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
+               'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
+
+
+def named_localities(rec: dict, aliases=None):
+    if '_namedLocalities' in rec:
+        return rec['_namedLocalities']
+    aliases = aliases or _default_aliases()
+    out = set()
+    # Named locality comes from the record's own subject/place slots and its
+    # title/summary. Fetched fullText places are not identity fields here.
+    for slot in ('subject', 'place', 'target', 'opponent'):
+        val = rec.get(slot) or {}
+        if isinstance(val, dict) and val.get('key'):
+            typ = val.get('type') or ('place' if slot == 'place' else '')
+            if typ == 'place' and val['key'] not in BROAD_LOCALITY_KEYS:
+                out.add(val['key'])
+    p0 = rec.get('place') or {}
+    if isinstance(p0, dict) and p0.get('key') and p0['key'] not in BROAD_LOCALITY_KEYS:
+        out.add(p0['key'])
+    text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
+    for m in aliases.scan(text):
+        if m.get('type') == 'place' and m.get('canonical') and m['canonical'] not in BROAD_LOCALITY_KEYS:
+            out.add(m['canonical'])
+    place = (rec.get('place') or {}).get('key')
+    if place and place not in BROAD_LOCALITY_KEYS:
+        out.add(place)
+    rec['_namedLocalities'] = out
+    return out
+
+
+def victim_profile(rec: dict):
+    if '_victimProfile' in rec:
+        return rec['_victimProfile']
+    title = str(rec.get('title') or '')
+    low = title.lower()
+    types = set()
+    for word, cat in VICTIM_TYPE_WORDS.items():
+        if cat == 'pair':
+            continue
+        pat = r'\b' + re.escape(word) + r'\b'
+        if word == 'man':
+            pat += r'(?!\s+(?:utd|united|city))'
+        if re.search(pat, low):
+            types.add(cat)
+    # "elderly man" implies man too, but keep both categories for comparison.
+    if 'elderly_man' in types:
+        types.add('man')
+    if 'elderly_woman' in types:
+        types.add('woman')
+    if re.search(r'\bpair\b', low):
+        if 'woman' in types and 'man' not in types:
+            types.add('man')
+        elif 'man' in types and 'woman' not in types:
+            types.add('woman')
+    count = None
+    m = re.search(r'\bfamily of (two|three|four|five|\d+)\b', low)
+    if not m:
+        m = re.search(r'\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:people|men|women|children|swimmers|workers|drivers|players|victims|killed|dead|injured|hospitalised)\b', low)
+    if m:
+        val = m.group(1)
+        count = int(val) if val.isdigit() else WORD_COUNTS.get(val)
+    if count is None and (' and ' in low or ' along with ' in low or ' pair ' in ' ' + low + ' '):
+        # Two named victim types joined by "and" means at least two victims.
+        if len(types) >= 2:
+            count = 2
+    if count is None and len({t for t in types if t not in ('elderly_man', 'elderly_woman')}) >= 2:
+        count = 2
+    if count is None and re.search(r'\bvictim\b', low) and not re.search(r'\bvictims\b', low):
+        count = 1
+    prof = {'types': types, 'count': count}
+    rec['_victimProfile'] = prof
+    return prof
+
+
+def hard_veto(a: dict, b: dict):
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if tuple(sorted((aa, bb))) in {('ceasefire', 'military_strike'), ('military_strike', 'protest')}:
+        return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
+    la, lb = named_localities(a), named_localities(b)
+    if la and lb and la.isdisjoint(lb):
+        return {'reason': 'locality_veto:' + ','.join(sorted(la)[:2]) + '_vs_' + ','.join(sorted(lb)[:2]),
+                'type': 'locality'}
+    pa, pb = victim_profile(a), victim_profile(b)
+    if pa['count'] is not None and pb['count'] is not None and pa['count'] != pb['count']:
+        return {'reason': f"victim_count_veto:{pa['count']}_vs_{pb['count']}", 'type': 'victim_count'}
+    # A match report with a named fan/victim on one side only is not the same event.
+    if (aa == 'match_result' or bb == 'match_result') and bool(pa['types']) != bool(pb['types']):
+        return {'reason': 'victim_type_veto:match_result_unspecified', 'type': 'victim_type'}
+    if pa['types'] and pb['types'] and pa['types'] != pb['types']:
+        protected = {'child', 'girl', 'boy', 'baby'}
+        if (pa['types'] & protected) != (pb['types'] & protected):
+            return {'reason': 'victim_type_veto:protected_minor_mismatch', 'type': 'victim_type'}
+        if not (pa['types'] <= pb['types'] or pb['types'] <= pa['types']):
+            return {'reason': 'victim_type_veto:' + ','.join(sorted(pa['types'])) + '_vs_' + ','.join(sorted(pb['types'])),
+                    'type': 'victim_type'}
+    if pa['types'] and pb['types'] and pa['count'] == pb['count']:
+        sa, sb = a.get('subject') or {}, b.get('subject') or {}
+        same_place_subject = (sa.get('type') == sb.get('type') == 'place' and sa.get('key') and sa.get('key') == sb.get('key'))
+        if same_place_subject:
+            ta = re.sub(r'[^a-z0-9]+', ' ', str(a.get('title') or '').lower()).strip()
+            tb = re.sub(r'[^a-z0-9]+', ' ', str(b.get('title') or '').lower()).strip()
+            if ta != tb and aa == bb:
+                va, vb = record_unnamed_values(a), record_unnamed_values(b)
+                specific = {(t, v) for (t, v) in (va & vb)
+                            if t in ('number', 'street', 'victim_age', 'victim_name') or (t == 'victim_role' and v in RELATION_VALUES)}
+                if not specific:
+                    return {'reason': 'victim_identity_veto:place_day_only:' + str(sa.get('key')), 'type': 'victim_identity'}
+    return None
+
+
 def record_unnamed_values(rec: dict):
     if '_unnamedValues' in rec:
         return rec['_unnamedValues']
@@ -1697,7 +1902,9 @@ def record_unnamed_values(rec: dict):
     for m in AGE_RE.finditer(text):
         out.add(('victim_age', f'{m.group(1)}yo'))
     for m in VICTIM_RE.finditer(text):
-        out.add(('victim_role', m.group(1).lower()))
+        role = m.group(1).lower()
+        if role not in GENERIC_MATCH_NOUNS and role in RELATION_VALUES:
+            out.add(('victim_role', role))
     subj = rec.get('subject') or {}
     if subj.get('type') == 'person' and subj.get('key'):
         out.add(('victim_name', str(subj['key'])))
@@ -1711,6 +1918,9 @@ def unnamed_event_proof(a: dict, b: dict):
     if not fa or fa != fb or fa not in UNNAMED_FAMILIES:
         return None
     if action_veto(a, b) or stage_person_veto(a, b):
+        return None
+    hv = hard_veto(a, b)
+    if hv:
         return None
     if not within_event_window(a, b):
         return None
@@ -1728,7 +1938,10 @@ def unnamed_event_proof(a: dict, b: dict):
     if not shared_regions:
         return None
     va, vb = record_unnamed_values(a), record_unnamed_values(b)
-    shared_values = va & vb
+    shared_values = {(t, v) for (t, v) in (va & vb)
+                     if (t in ('number', 'street', 'victim_age', 'victim_name')
+                         and v not in GENERIC_MATCH_NOUNS)
+                     or (t == 'victim_role' and v in RELATION_VALUES)}
     # Number or street/address values are exact; victim age/role need the same region/day/family.
     if not shared_values:
         return None
@@ -1803,7 +2016,11 @@ def pair_confirmation(a: dict, b: dict):
     if ka and kb:
         if ka == kb:
             return {'type': 'number', 'value': f'{ka[0]} {ka[1]}'.strip()}
-        return None
+        # A conflicting fetched number vetoes a person/emergency pair; for
+        # non-emergency records it does not confirm, so place/day still decides.
+        if (a.get('action') in ('death', 'injury', 'fire', 'crash', 'rescue', 'assault_attack', 'missing_person')
+                or b.get('action') in ('death', 'injury', 'fire', 'crash', 'rescue', 'assault_attack', 'missing_person')):
+            return None
     aliases = _default_aliases()
     pa = (a.get('place') or {}).get('key') or ''
     pb = (b.get('place') or {}).get('key') or ''
@@ -1836,6 +2053,9 @@ def pair_identity_proof(a: dict, b: dict):
         return {'ok': False, 'reason': f'stage_rung:{sv[0][1]}_vs_{sv[1][1]}', 'stageVeto': f'{sv[0][1]}_vs_{sv[1][1]}'}
     if not within_event_window(a, b):
         return {'ok': False, 'reason': 'outside_time_window'}
+    hv = hard_veto(a, b)
+    if hv:
+        return {'ok': False, 'reason': hv['reason'], 'hardVeto': hv['type'], 'actionVeto': 'allowed', 'stageVeto': 'allowed'}
     sh = shared_rare_entity(a, b)
     conf = pair_confirmation(a, b)
     if sh and conf:
