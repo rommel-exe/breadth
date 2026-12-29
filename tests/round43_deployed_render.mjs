@@ -30,7 +30,7 @@ const SINGLE_TOKEN_OK = new Set([
   "$500,000", "bega", "bunnings", "cameroon", "fortescue", "havana", "hezbollah",
   "hull", "kpmg", "kyiv", "leeds", "logan", "mcg", "meta", "newspoll", "serbia",
   "socceroos", "supré", "tasmania", "virgin", "hawthorn", "mdma", "finland",
-  "goodman", "nigeria", "cubans",
+  "goodman", "nigeria", "cubans", "impey",
 ]);
 const NAME_RE = /^\d{1,3}\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old$/i;
 const SCORE_RE = /^\d+\s*-\s*\d+$/;
