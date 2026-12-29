@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T11:03:30Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T11:03:30Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T11:03:30Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T11:03:30Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,7 +112,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T11:03:30Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 20,
       "backup429Day": "2026-12-29"
@@ -128,7 +128,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T11:03:30Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 20,
       "backup429Day": "2026-12-29"
@@ -144,7 +144,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T11:03:30Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 21,
       "backup429Day": "2026-12-29"
@@ -176,7 +176,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T10:17:02Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 24,
       "backup429Day": "2026-12-29"
@@ -192,7 +192,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T10:17:02Z",
+      "lastNewAt": "2026-12-29T11:32:53Z",
       "noNew24h": false,
       "backup429": 24,
       "backup429Day": "2026-12-29"
