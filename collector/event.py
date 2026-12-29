@@ -9,6 +9,7 @@ code for every card.
 No record ever groups on an empty subject, an empty action, or none/other.
 """
 from __future__ import annotations
+import copy
 
 import collections
 import datetime as dt
@@ -2909,7 +2910,69 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         if outlet_groups and art.get('outlet') in outlet_groups:
             rec['ownerGroup'] = outlet_groups[art['outlet']]
         records.append(rec)
+    # Same normalised title and same published day is one syndicated event.
+    # Canonicalise the event fields deterministically so identical text gives
+    # identical records, then force those records into one card.
+    def _norm_title(t):
+        return ' '.join(re.findall(r'[a-z0-9]+', str(t or '').lower()))
+    by_td = {}
+    for rec in records:
+        day = (rec.get('day') or {}).get('iso') or str(rec.get('published') or '')[:10]
+        nt = _norm_title(rec.get('title'))
+        if len(nt) >= 20 and day:
+            by_td.setdefault((nt, day), []).append(rec)
+    shared_keys = ('subject', 'action', 'patternId', 'number', 'place', 'day', 'proof', 'groupable',
+                   'reasonCode', 'objects', 'object', 'objectStates', 'outcomes', 'venues', 'victimAges',
+                   'textHours', 'publishedHour', 'documentTypes', 'fullText', 'pieceType')
+    for key, bucket in by_td.items():
+        if len(bucket) < 2:
+            continue
+        canon = min(bucket, key=lambda r: str(r.get('articleLink') or ''))
+        for rec in bucket:
+            if rec is canon:
+                continue
+            for k in shared_keys:
+                rec[k] = copy.deepcopy(canon.get(k))
     groups = group_records(records, enforce_piece_type, include_all=True, anchor=anchor)
+    # Hard same-title-same-day card merge (even when the parser found no record).
+    td_parent = list(range(len(groups)))
+    def _tdf(x):
+        while td_parent[x] != x:
+            td_parent[x] = td_parent[td_parent[x]]; x = td_parent[x]
+        return x
+    td_owner = {}
+    for gi, g in enumerate(groups):
+        for rec in g['records']:
+            day = (rec.get('day') or {}).get('iso') or str(rec.get('published') or '')[:10]
+            nt = _norm_title(rec.get('title'))
+            if len(nt) < 20 or not day:
+                continue
+            key = (nt, day)
+            if key in td_owner:
+                td_parent[_tdf(gi)] = _tdf(td_owner[key])
+            else:
+                td_owner[key] = gi
+            break
+    if len(groups) > 1 and len({_tdf(i) for i in range(len(groups))}) < len(groups):
+        merged_td = {}
+        for gi, g in enumerate(groups):
+            merged_td.setdefault(_tdf(gi), []).append(g)
+        new_groups = []
+        for parts in merged_td.values():
+            if len(parts) == 1:
+                new_groups.append(parts[0])
+            else:
+                all_recs = [r for p in parts for r in p['records']]
+                all_recs.sort(key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+                full = [r for r in all_recs if r.get('groupable') and r.get('subject') and r.get('action') and (r.get('subject') or {}).get('key')]
+                first = full[0] if full else all_recs[0]
+                raw = '|'.join(sorted(str(r.get('articleLink')) for r in all_recs))
+                new_groups.append({'id': 'ev_' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12],
+                    'action': first.get('action') if full else None,
+                    'subjectKey': (first.get('subject') or {}).get('key', '') if full else '',
+                    'subjectType': (first.get('subject') or {}).get('type', '') if full else '',
+                    'records': all_recs})
+        groups = new_groups
     cards = []
     for g in groups:
         # Recompute owner groups from current outlet map if supplied.

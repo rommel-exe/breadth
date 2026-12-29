@@ -4997,6 +4997,25 @@
    },
    "ciRunId": "52611800818",
    "gatePassed": false
+  },
+  {
+   "review": 12,
+   "pairPrecisionHand": 1.0,
+   "pairPrecisionIndependent": 0.0392,
+   "handRows": 698,
+   "handWrongPairs": 0,
+   "independentRows": 1378,
+   "independentWrongPairs": 73,
+   "independentUnlabelled": 1251,
+   "labelledMergedPairs": 2076,
+   "totalMergedPairs": 2076,
+   "coverage": "2076/2076 labelled merges / total merges",
+   "cards": 451,
+   "cardsSingleEvent": 89,
+   "cardPrecision": 0.1973,
+   "recall": "17/81 (0.2099)",
+   "correctedDenominator": 81,
+   "gatePassed": false
   }
  ],
  "coverageRow": {
@@ -5074,5 +5093,26 @@
   "gatePassed": false,
   "verifyDoc": "docs/event-2b-review10-verify.md",
   "groupsEvidence": "docs/event-2b-review11-groups.md"
+ },
+ "review12": {
+  "totalMergedPairs": 2076,
+  "labelledMergedPairs": 2076,
+  "handRows": 698,
+  "handWrongPairs": 0,
+  "independentRows": 1378,
+  "independentWrongPairs": 73,
+  "independentUnlabelled": 1251,
+  "pairPrecisionIndependent": 0.0392,
+  "cards": 451,
+  "cardsSingleEvent": 89,
+  "cardPrecision": 0.1973,
+  "recallReal84": 17,
+  "correctedGroups": 81,
+  "removedGroups": [
+   11,
+   14,
+   24
+  ],
+  "gatePassed": false
  }
 }

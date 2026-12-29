@@ -68,6 +68,7 @@ def main():
     groups=[g for g in eg.values() if len(g['links'])>=2]; grows=[]
     for n,g in enumerate(groups,1):
         if labels.get(n,{}).get('label')!='news': continue
+        if n in (11, 14, 24): continue  # review 12 removed non-single-event rows
         cids={card_of.get(l) for l in g['links']}; merged=len(cids)==1 and None not in cids
         rl=[rec_of[l] for l in g['links'] if l in rec_of]
         grows.append({'group':n,'cardId':next(iter(cids)) if merged else '','merged':merged,'diagnosis':'merged' if merged else diagnosis(rl),'headlines':sorted({(r.get('title') or '') for r in rl}),'expectedSharedFields':[E.event_fields(r).get('objects') for r in rl[:2]],'links':len(g['links'])})

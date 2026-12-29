@@ -24,3 +24,7 @@ The checker now returns `unlabelled` by default. `correct` needs positive facts 
 Review 11 result from this command: 1,485 merged pairs, 689 hand rows (0 wrong), 796 independent rows (70 wrong, 684 unlabelled), independent precision 0.0528, card precision 0.6429 (112 cards, 72 singleEvent), recall 16/84, diagnosis counts in `docs/event-2b-review10-groups.json`. The command prints `REVIEW11_FAIL`.
 
 The 84-group evidence table is `docs/event-2b-review11-groups.md`.
+
+
+## Review 12
+Same-title-same-day hard merge added. Corrected group set removes groups 11, 14, 24 (81 groups). Result: cards=451, pairs=2076, hand wrong=0, independent wrong=73, unlabelled=1251, card precision=0.1973, recall=17/81, REVIEW11_FAIL (same pass check).
