@@ -1,4 +1,4 @@
-{"snapshot":"2026-12-29T07:32:30Z","sampleSize":150,"fullyMerged":14,"split":136,"note":"Each row is [n, mergedArticles, totalArticles, split, primaryReason]. Headline and outlets for n are in docs/event-2b-audit.md Appendix B row n.","clusters":[
+{"snapshot":"2026-12-29T07:32:30Z","sampleSize":150,"fullyMerged":14,"split":136,"note":"Each row is [n, mergedArticles, totalArticles, split, primaryReason]. Headline and outlets for n are in docs/event-2b-audit-recall-appendix.md row n.","clusters":[
 [1,0,2,true,"proof_sentence_missing"],
 [2,0,3,true,"proof_sentence_missing"],
 [3,3,9,true,"proof_sentence_missing"],

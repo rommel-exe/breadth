@@ -1,4 +1,4 @@
-{"snapshot":"2026-12-29T07:32:30Z","sampleSize":150,"populationPairs":536,"multiOutletCards":61,"note":"Each row is [n, verdict, fault]. Pair details for n are in docs/event-2b-audit.md Appendix A row n.","pairs":[
+{"snapshot":"2026-12-29T07:32:30Z","sampleSize":150,"populationPairs":536,"multiOutletCards":61,"note":"Each row is [n, verdict, fault]. Pair details for n are in docs/event-2b-audit-merge-appendix.md row n.","pairs":[
 [1,"correct",null],
 [2,"correct",null],
 [3,"correct",null],
