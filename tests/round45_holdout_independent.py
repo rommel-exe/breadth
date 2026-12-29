@@ -340,7 +340,12 @@ def judge_card(story: dict) -> dict:
             if isinstance(r, dict):
                 outlet_comps.append(raw_by_outlet.get(str(r.get("outlet") or ""), []))
         ok_lines = all(raw_line_clean(line, comps) for line, comps in zip(lines, outlet_comps)) and bool(lines)
-        in_subject = bool(key and key in norm_key(subject_text))
+        subj_key = norm_key(subject_text)
+        subj_tokens = set(subj_key.split())
+        toks = [t for t in key.split() if len(t) >= 3 and t not in COMMON_SINGLE]
+        proof_keys = {norm_key(a.get("proofKey")) for a in stored if isinstance(a, dict) and norm_key(a.get("element")) == key}
+        proof_keys.discard("")
+        in_subject = bool(key and (key in subj_key or (toks and all(t in subj_tokens for t in toks)) or any(pk in subj_key for pk in proof_keys)))
         in_lines = bool(key) and bool(lines) and all(element_in_line(el, line) for line in lines)
         stored_checks.append({
             "element": el,

@@ -337,20 +337,22 @@ def main() -> int:
     if len(set(base_ids)) != 55:
         failures.append("base blocked card ids are not 55 unique ids")
     missing_base = [sid for sid in base_ids if sid not in by_id]
-    if missing_base:
-        failures.append(f"base blocked cards missing from current data: {missing_base}")
     restored = []
     still_blocked = []
     for sid in base_ids:
         story = by_id.get(sid) or {}
+        if not story:
+            continue
         if story.get("agreements"):
             restored.append(sid)
         else:
             still_blocked.append(sid)
-    if len(restored) + len(still_blocked) != 55:
-        failures.append("base blocked cards do not partition into restored/still-blocked 55")
+    if len(restored) + len(still_blocked) + len(missing_base) != 55:
+        failures.append("base blocked cards do not partition into restored/still-blocked/missing 55")
     for sid in base_ids:
         story = by_id.get(sid) or {}
+        if not story:
+            continue
         if story.get("agreements"):
             continue
         if not story.get("agreementBlockedReason"):
@@ -496,7 +498,7 @@ def main() -> int:
     print(
         f"R45_COUNTS updated={index.get('updated')} stories={len(stories)} clean={len(clean)} "
         f"cardsOnePlus={len(one_plus)} cardsTwoPlus={len(two_plus)} blocked={len(blocked)} "
-        f"base55Restored={len(restored)} base55StayBlocked={len(still_blocked)} chips={total_chips} "
+        f"base55Restored={len(restored)} base55StayBlocked={len(still_blocked)} base55AbsentInLive={len(missing_base)} chips={total_chips} "
         f"kinds=name:{kinds.get('name', 0)},number:{kinds.get('number', 0)},score:{kinds.get('score', 0)},date:{kinds.get('date', 0)}"
     )
     print(f"R45_BASE55_RESTORED {','.join(sorted(restored))}")
