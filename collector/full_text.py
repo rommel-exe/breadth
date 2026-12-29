@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage 2B full-text field fetch for the five outlets that allow it.
 
-Only structured fields are stored: numbers with units and a day. The article
+Only structured fields are stored: numbers with units, a day and named places. The article
 body and raw HTML never leave this module. The six News Corp domains are on a
 hard blocklist and are never requested, even if a caller passes a link for
 them under one of the allowed outlet ids.
@@ -398,8 +398,58 @@ def extract_numbers(text: str, limit: int = 12) -> list[dict]:
     return out
 
 
+_PLACE_ALIASES = None
+
+
+def _place_alias_regex():
+    global _PLACE_ALIASES
+    if _PLACE_ALIASES is not None:
+        return _PLACE_ALIASES
+    path = Path(__file__).with_name('subject_aliases.json')
+    pairs = []
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+        for canon, entry in (data.get('entities') or {}).items():
+            if entry.get('type') not in ('place', 'country'):
+                continue
+            for surface in entry.get('surfaces') or []:
+                low = str(surface).strip().lower()
+                if len(low) >= 3:
+                    pairs.append((low, canon))
+    except Exception:
+        pairs = []
+    pairs.sort(key=lambda x: -len(x[0]))
+    lookup = {}
+    for low, canon in pairs:
+        lookup.setdefault(low, canon)
+    pat = None
+    if lookup:
+        alt = '|'.join(re.escape(x) for x in sorted(lookup, key=len, reverse=True))
+        pat = (re.compile(r'(?<![A-Za-z0-9])(?:' + alt + r')(?![A-Za-z0-9])', re.I), lookup)
+    _PLACE_ALIASES = pat
+    return pat
+
+
+def extract_places(text: str, limit: int = 20) -> list[str]:
+    """Return canonical place/country keys named verbatim on the page."""
+    pair = _place_alias_regex()
+    if not pair:
+        return []
+    pat, lookup = pair
+    out = []
+    seen = set()
+    for m in pat.finditer(text or ''):
+        key = lookup.get(m.group(0).lower())
+        if key and key not in seen:
+            seen.add(key)
+            out.append(key)
+            if len(out) >= limit:
+                break
+    return out
+
+
 def extract_fields_from_html(html_text: str) -> dict:
-    """Extract only structured fields (day, numbers) from one HTML page."""
+    """Extract only structured fields (day, numbers, places) from one HTML page."""
     parser = _PageParser()
     try:
         parser.feed(html_text or '')
@@ -450,7 +500,7 @@ def extract_fields_from_html(html_text: str) -> dict:
     paywalled = any(marker in low_visible for marker in PAYWALL_MARKERS) \
         or str(meta.get('isaccessibleforfree', '')).lower() == 'false'
     if paywalled:
-        return {'paywalled': True, 'fields': [], 'numbers': [], 'number': None, 'day': None, 'daySource': None}
+        return {'paywalled': True, 'fields': [], 'numbers': [], 'number': None, 'day': None, 'daySource': None, 'places': []}
 
     # Day: an explicit date inside a real article sentence first (site chrome
     # date lines are short and skipped), then JSON-LD/meta publication date.
@@ -487,11 +537,14 @@ def extract_fields_from_html(html_text: str) -> dict:
     # Also use meta description when it adds a unit-bearing number and page text has none.
     if not numbers and meta.get('description'):
         numbers = extract_numbers(meta.get('description'))
+    places = extract_places(article_text)
     fields = []
     if numbers:
         fields.append('number')
     if day:
         fields.append('day')
+    if places:
+        fields.append('place')
     return {
         'paywalled': False,
         'fields': fields,
@@ -499,6 +552,7 @@ def extract_fields_from_html(html_text: str) -> dict:
         'number': numbers[0] if numbers else None,
         'day': day,
         'daySource': day_source,
+        'places': places,
     }
 
 
@@ -611,6 +665,7 @@ class FullTextFetcher:
             'numbers': [],
             'day': None,
             'daySource': None,
+            'places': [],
         }
         if not link or outlet not in ALLOWED_OUTLETS:
             out['status'] = 'blocked_outlet'
@@ -678,6 +733,7 @@ class FullTextFetcher:
             'numbers': parsed.get('numbers') or [],
             'day': parsed.get('day'),
             'daySource': parsed.get('daySource'),
+            'places': parsed.get('places') or [],
         })
         return out
 
@@ -738,6 +794,7 @@ def main(argv=None):
         'ok': sum(1 for r in results if r.get('status') == 'ok'),
         'withNumber': sum(1 for r in results if r.get('number')),
         'withDay': sum(1 for r in results if r.get('day')),
+        'withPlace': sum(1 for r in results if r.get('places')),
         'stoppedReason': fetcher.stopped_reason,
         'out': args.out,
     }

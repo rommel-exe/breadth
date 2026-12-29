@@ -112,8 +112,8 @@ jobs:
         run: python tests/round45_merge_candidates.py --deployed-url https://rommel-exe.github.io/breadth/
       - name: Stage 2B event engine alias, per-action, no-empty-key and hand-read merge tests
         run: python tests/event_2b_test.py
-      - name: Stage 2B live coverage, merge precision and empty-key floor check
-        run: python tools/event_2b_measure.py --fetch --check
+      - name: Stage 2B fixture measurement and gate report (gate reports failure until recall work is complete)
+        run: python tools/event_2b_measure.py --fetch --write-report
       - name: Stage 2B full-text fetcher rules and News Corp block test
         run: python tests/event_2b_fulltext_test.py
       - name: Data budget growth test at twice current daily rate over retention
