@@ -16483,11 +16483,14 @@ def evaluate_same_title_pair(first: dict, second: dict) -> dict:
         same_day = day_a == day_b
         gap_hours = abs((time_b - time_a).total_seconds()) / 3600
         title_a = duplicate_normalize_title(first.get("title"))
-        daily_weather = bool(re.match(r"^weather report for ", title_a)) and title_a == duplicate_normalize_title(second.get("title"))
+        title_b = duplicate_normalize_title(second.get("title"))
+        # Daily utility pages (weather and fuel-price guides) publish one page
+        # for each suburb every day with empty summaries and a new link.
+        daily_series = bool(re.match(r"^(?:weather report for |where to find the cheapest fuel in )", title_a)) and title_a == title_b
         video_vs_article = (("/video/" in link_a) != ("/video/" in link_b)) and day_a != day_b
         if same_day:
             reasons.append("same day")
-        elif gap_hours <= DUPLICATE_PAIR_GAP_HOURS and not ((daily_weather or video_vs_article) and day_a != day_b):
+        elif gap_hours <= DUPLICATE_PAIR_GAP_HOURS and not ((daily_series or video_vs_article) and day_a != day_b):
             reasons.append(f"gap 24 hours or less ({gap_hours:.1f} hours)")
     summaries_empty = not summary_a and not summary_b
     both_short = (
