@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "mergePairs": [
+    {
+      "a": "KPMG",
+      "b": "KPMG Australia",
+      "why": "same audit firm"
+    },
+    {
+      "a": "US",
+      "b": "US military",
+      "why": "same state actor"
+    },
+    {
+      "a": "US military",
+      "b": "Donald Trump",
+      "action": "military_strike",
+      "text": "Donald Trump orders US military strike on Cuba",
+      "why": "the article uses the US president for the same ordering actor in a military strike"
+    },
+    {
+      "a": "Sydney Swans",
+      "b": "Swans",
+      "why": "same AFL club"
+    },
+    {
+      "a": "NextDC",
+      "b": "NEXTDC",
+      "why": "same company, case difference"
+    },
+    {
+      "a": "Supré",
+      "b": "Supre",
+      "why": "same retailer, accent difference"
+    },
+    {
+      "a": "New South Wales",
+      "b": "NSW",
+      "why": "same state"
+    },
+    {
+      "a": "Murray River",
+      "b": "River Murray",
+      "why": "same waterway"
+    },
+    {
+      "a": "NDIS",
+      "b": "National Disability Insurance Scheme",
+      "why": "same scheme"
+    },
+    {
+      "a": "Woolworths",
+      "b": "Woolworths Group",
+      "why": "same company"
+    }
+  ],
+  "nearMissPairs": [
+    {
+      "a": "Sydney",
+      "b": "Sydney Swans",
+      "why": "place is not the club"
+    },
+    {
+      "a": "Trump administration",
+      "b": "Trump voters",
+      "why": "government is not the voters"
+    },
+    {
+      "a": "Australia",
+      "b": "Western Australia",
+      "why": "country is not the state"
+    },
+    {
+      "a": "Donald Trump",
+      "b": "Donald Trump Jr",
+      "why": "father and son are different people"
+    },
+    {
+      "a": "Australia",
+      "b": "The Australian",
+      "why": "country is not the newspaper"
+    },
+    {
+      "a": "Hawthorn Hawks",
+      "b": "Illawarra Hawks",
+      "why": "two different clubs with Hawks in the name"
+    },
+    {
+      "a": "Sydney Swans",
+      "b": "Sydney Sixers",
+      "why": "two different Sydney clubs"
+    },
+    {
+      "a": "KPMG",
+      "b": "KPMG Australia staff",
+      "why": "firm is not a staff group string"
+    },
+    {
+      "a": "Woolworths",
+      "b": "Woolworths NSW",
+      "why": "company is not a store-place string"
+    },
+    {
+      "a": "New South Wales",
+      "b": "South Australia",
+      "why": "two different states"
+    }
+  ],
+  "genericRejected": [
+    "man",
+    "woman",
+    "people",
+    "police",
+    "workers",
+    "residents",
+    "driver",
+    "suspect",
+    "officials",
+    "authorities",
+    "company",
+    "government",
+    "council"
+  ]
+}

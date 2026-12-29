@@ -1,0 +1,931 @@
+{
+ "engine": "event2b",
+ "engineFlagEnv": "BREADTH_EVENT_ENGINE",
+ "engineFlagDefault": "legacy (old engine; live site unchanged)",
+ "liveUpdated": "2026-12-29T06:34:35Z",
+ "liveStoryCount": 1836,
+ "liveArticleCount": 3068,
+ "summary": {
+  "articles": 3068,
+  "fullRecords": 1279,
+  "fullRecordRate": 0.4169,
+  "groupableRecords": 351,
+  "recordReasonCounts": {
+   "proof_sentence_missing": 700,
+   "ok": 351,
+   "no_action_pattern": 1193,
+   "action_cue_but_no_typed_subject": 510,
+   "match_opponent_missing": 152,
+   "subject_type_rejected": 66,
+   "strike_target_missing": 3,
+   "election_person_ambiguous": 27,
+   "broad_place_single": 46,
+   "generic_subject_rejected": 20
+  },
+  "cards": 190,
+  "cardsWithTwoOutlets": 60,
+  "cardsWithChip": 190,
+  "cardsWithOneFact": 16,
+  "cardsWithTwoFacts": 11,
+  "cardReasonCounts": {
+   "single_outlet_no_group": 174,
+   "ok": 16
+  }
+ },
+ "coverage": {
+  "fullRecords": 1279,
+  "fullRecordRate": 0.4169,
+  "fullRecordRateWithoutBroadSingle": 0.4019,
+  "groupableRecords": 351,
+  "groupableRecordRate": 0.1144,
+  "recordReasonCounts": {
+   "proof_sentence_missing": 700,
+   "ok": 351,
+   "no_action_pattern": 1193,
+   "action_cue_but_no_typed_subject": 510,
+   "match_opponent_missing": 152,
+   "subject_type_rejected": 66,
+   "strike_target_missing": 3,
+   "election_person_ambiguous": 27,
+   "broad_place_single": 46,
+   "generic_subject_rejected": 20
+  },
+  "cardReasonCounts": {
+   "single_outlet_no_group": 174,
+   "ok": 16
+  }
+ },
+ "cards": {
+  "total": 190,
+  "multiOutlet": 60,
+  "withChip": 190,
+  "withOneAgreedFact": 16,
+  "withTwoAgreedFacts": 11
+ },
+ "mergeHandRead": {
+  "source": "tests/event_2b_merge_sample.json",
+  "method": "round-robin over all multi-outlet cards sorted by action, subject key, card id; one cross-outlet pair per card per pass",
+  "pairs": 100,
+  "correct": 100,
+  "wrong": 0,
+  "precision": 1.0,
+  "emptyOrGenericKeyMerges": 0,
+  "emptyOrGenericKeyPairIds": []
+ },
+ "perAction": {
+  "ceasefire": {
+   "cueArticles": 22,
+   "fullRecords": 21,
+   "groupableRecords": 12,
+   "singleOutletCards": 3,
+   "multiOutletCards": 3,
+   "agreedFactCards": 1,
+   "twoFactCards": 0,
+   "handReadPairs": 5,
+   "handReadCorrect": 5,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 1,
+   "labelledArticlePairs": 35,
+   "labelledRecalledPairs": 3,
+   "labelledRecall": 0.0857,
+   "labelledRecoveredGroups": 1,
+   "recordReasonCounts": {
+    "ok": 12,
+    "proof_sentence_missing": 9,
+    "action_cue_but_no_typed_subject": 1
+   }
+  },
+  "military_strike": {
+   "cueArticles": 163,
+   "fullRecords": 145,
+   "groupableRecords": 59,
+   "singleOutletCards": 11,
+   "multiOutletCards": 7,
+   "agreedFactCards": 2,
+   "twoFactCards": 2,
+   "handReadPairs": 12,
+   "handReadCorrect": 12,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 5,
+   "labelledArticlePairs": 4775,
+   "labelledRecalledPairs": 165,
+   "labelledRecall": 0.0346,
+   "labelledRecoveredGroups": 3,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 83,
+    "ok": 59,
+    "strike_target_missing": 3,
+    "action_cue_but_no_typed_subject": 18
+   }
+  },
+  "death": {
+   "cueArticles": 248,
+   "fullRecords": 162,
+   "groupableRecords": 56,
+   "singleOutletCards": 19,
+   "multiOutletCards": 13,
+   "agreedFactCards": 3,
+   "twoFactCards": 3,
+   "handReadPairs": 19,
+   "handReadCorrect": 19,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 10,
+   "labelledArticlePairs": 1624,
+   "labelledRecalledPairs": 65,
+   "labelledRecall": 0.04,
+   "labelledRecoveredGroups": 3,
+   "recordReasonCounts": {
+    "ok": 56,
+    "action_cue_but_no_typed_subject": 75,
+    "proof_sentence_missing": 106,
+    "subject_type_rejected": 11
+   }
+  },
+  "missing_person": {
+   "cueArticles": 54,
+   "fullRecords": 40,
+   "groupableRecords": 22,
+   "singleOutletCards": 1,
+   "multiOutletCards": 4,
+   "agreedFactCards": 2,
+   "twoFactCards": 1,
+   "handReadPairs": 7,
+   "handReadCorrect": 7,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "ok": 22,
+    "proof_sentence_missing": 18,
+    "action_cue_but_no_typed_subject": 13,
+    "subject_type_rejected": 1
+   }
+  },
+  "accident_at_work": {
+   "cueArticles": 8,
+   "fullRecords": 5,
+   "groupableRecords": 1,
+   "singleOutletCards": 1,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 2,
+    "broad_place_single": 2,
+    "ok": 1,
+    "action_cue_but_no_typed_subject": 3
+   }
+  },
+  "injury": {
+   "cueArticles": 65,
+   "fullRecords": 45,
+   "groupableRecords": 13,
+   "singleOutletCards": 9,
+   "multiOutletCards": 2,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 2,
+   "handReadCorrect": 2,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 5,
+   "labelledArticlePairs": 78,
+   "labelledRecalledPairs": 8,
+   "labelledRecall": 0.1026,
+   "labelledRecoveredGroups": 2,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 32,
+    "action_cue_but_no_typed_subject": 15,
+    "generic_subject_rejected": 2,
+    "subject_type_rejected": 3,
+    "ok": 13
+   }
+  },
+  "crash": {
+   "cueArticles": 20,
+   "fullRecords": 13,
+   "groupableRecords": 6,
+   "singleOutletCards": 4,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 1,
+   "handReadCorrect": 1,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 1,
+   "labelledArticlePairs": 3,
+   "labelledRecalledPairs": 3,
+   "labelledRecall": 1.0,
+   "labelledRecoveredGroups": 1,
+   "recordReasonCounts": {
+    "broad_place_single": 2,
+    "action_cue_but_no_typed_subject": 7,
+    "ok": 6,
+    "proof_sentence_missing": 5
+   }
+  },
+  "fire": {
+   "cueArticles": 76,
+   "fullRecords": 43,
+   "groupableRecords": 12,
+   "singleOutletCards": 8,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 3,
+   "handReadCorrect": 3,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 5,
+   "labelledArticlePairs": 88,
+   "labelledRecalledPairs": 7,
+   "labelledRecall": 0.0795,
+   "labelledRecoveredGroups": 2,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 11,
+    "action_cue_but_no_typed_subject": 30,
+    "ok": 12,
+    "broad_place_single": 20,
+    "subject_type_rejected": 3
+   }
+  },
+  "weather_event": {
+   "cueArticles": 191,
+   "fullRecords": 171,
+   "groupableRecords": 16,
+   "singleOutletCards": 3,
+   "multiOutletCards": 3,
+   "agreedFactCards": 2,
+   "twoFactCards": 1,
+   "handReadPairs": 6,
+   "handReadCorrect": 6,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 5,
+   "labelledArticlePairs": 152,
+   "labelledRecalledPairs": 6,
+   "labelledRecall": 0.0395,
+   "labelledRecoveredGroups": 1,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 133,
+    "action_cue_but_no_typed_subject": 18,
+    "ok": 16,
+    "broad_place_single": 22,
+    "subject_type_rejected": 2
+   }
+  },
+  "election_vote": {
+   "cueArticles": 34,
+   "fullRecords": 30,
+   "groupableRecords": 1,
+   "singleOutletCards": 1,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 2,
+   "labelledArticlePairs": 22,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": 0.0,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "election_person_ambiguous": 27,
+    "subject_type_rejected": 1,
+    "proof_sentence_missing": 2,
+    "action_cue_but_no_typed_subject": 3,
+    "ok": 1
+   }
+  },
+  "resignation_appointment": {
+   "cueArticles": 61,
+   "fullRecords": 50,
+   "groupableRecords": 17,
+   "singleOutletCards": 5,
+   "multiOutletCards": 4,
+   "agreedFactCards": 1,
+   "twoFactCards": 0,
+   "handReadPairs": 6,
+   "handReadCorrect": 6,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 3,
+   "labelledArticlePairs": 251,
+   "labelledRecalledPairs": 3,
+   "labelledRecall": 0.012,
+   "labelledRecoveredGroups": 1,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 33,
+    "ok": 17,
+    "action_cue_but_no_typed_subject": 11
+   }
+  },
+  "match_result": {
+   "cueArticles": 273,
+   "fullRecords": 198,
+   "groupableRecords": 15,
+   "singleOutletCards": 8,
+   "multiOutletCards": 2,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 2,
+   "handReadCorrect": 2,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 8,
+   "labelledArticlePairs": 978,
+   "labelledRecalledPairs": 11,
+   "labelledRecall": 0.0112,
+   "labelledRecoveredGroups": 2,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 72,
+    "match_opponent_missing": 152,
+    "proof_sentence_missing": 31,
+    "subject_type_rejected": 3,
+    "ok": 15
+   }
+  },
+  "transfer": {
+   "cueArticles": 21,
+   "fullRecords": 17,
+   "groupableRecords": 10,
+   "singleOutletCards": 2,
+   "multiOutletCards": 2,
+   "agreedFactCards": 1,
+   "twoFactCards": 1,
+   "handReadPairs": 4,
+   "handReadCorrect": 4,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 7,
+    "action_cue_but_no_typed_subject": 4,
+    "ok": 10
+   }
+  },
+  "award": {
+   "cueArticles": 12,
+   "fullRecords": 8,
+   "groupableRecords": 2,
+   "singleOutletCards": 2,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 4,
+    "proof_sentence_missing": 6,
+    "ok": 2
+   }
+  },
+  "cyber_breach": {
+   "cueArticles": 59,
+   "fullRecords": 30,
+   "groupableRecords": 17,
+   "singleOutletCards": 6,
+   "multiOutletCards": 3,
+   "agreedFactCards": 1,
+   "twoFactCards": 0,
+   "handReadPairs": 7,
+   "handReadCorrect": 7,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 2,
+   "labelledArticlePairs": 29,
+   "labelledRecalledPairs": 6,
+   "labelledRecall": 0.2069,
+   "labelledRecoveredGroups": 1,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 13,
+    "action_cue_but_no_typed_subject": 28,
+    "ok": 17,
+    "subject_type_rejected": 1
+   }
+  },
+  "outbreak": {
+   "cueArticles": 8,
+   "fullRecords": 5,
+   "groupableRecords": 4,
+   "singleOutletCards": 0,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 1,
+    "subject_type_rejected": 2,
+    "ok": 4,
+    "action_cue_but_no_typed_subject": 1
+   }
+  },
+  "recall": {
+   "cueArticles": 3,
+   "fullRecords": 0,
+   "groupableRecords": 0,
+   "singleOutletCards": 0,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 3
+   }
+  },
+  "charge": {
+   "cueArticles": 50,
+   "fullRecords": 29,
+   "groupableRecords": 10,
+   "singleOutletCards": 6,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 3,
+   "handReadCorrect": 3,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 7,
+   "labelledArticlePairs": 61,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": 0.0,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 15,
+    "ok": 10,
+    "proof_sentence_missing": 19,
+    "subject_type_rejected": 4,
+    "generic_subject_rejected": 2
+   }
+  },
+  "arrest": {
+   "cueArticles": 23,
+   "fullRecords": 14,
+   "groupableRecords": 4,
+   "singleOutletCards": 1,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 3,
+   "handReadCorrect": 3,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 3,
+   "labelledArticlePairs": 60,
+   "labelledRecalledPairs": 3,
+   "labelledRecall": 0.05,
+   "labelledRecoveredGroups": 1,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 5,
+    "generic_subject_rejected": 4,
+    "proof_sentence_missing": 10,
+    "ok": 4
+   }
+  },
+  "sentence": {
+   "cueArticles": 26,
+   "fullRecords": 13,
+   "groupableRecords": 5,
+   "singleOutletCards": 0,
+   "multiOutletCards": 2,
+   "agreedFactCards": 1,
+   "twoFactCards": 1,
+   "handReadPairs": 3,
+   "handReadCorrect": 3,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 1,
+   "labelledArticlePairs": 14,
+   "labelledRecalledPairs": 1,
+   "labelledRecall": 0.0714,
+   "labelledRecoveredGroups": 1,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 10,
+    "ok": 5,
+    "subject_type_rejected": 3,
+    "proof_sentence_missing": 8
+   }
+  },
+  "court_ruling": {
+   "cueArticles": 48,
+   "fullRecords": 34,
+   "groupableRecords": 5,
+   "singleOutletCards": 5,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 2,
+   "labelledArticlePairs": 97,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": 0.0,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 11,
+    "proof_sentence_missing": 29,
+    "ok": 5,
+    "subject_type_rejected": 3
+   }
+  },
+  "assault_attack": {
+   "cueArticles": 46,
+   "fullRecords": 30,
+   "groupableRecords": 11,
+   "singleOutletCards": 10,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 1,
+   "labelledArticlePairs": 6,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": 0.0,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 19,
+    "ok": 11,
+    "action_cue_but_no_typed_subject": 16
+   }
+  },
+  "protest": {
+   "cueArticles": 27,
+   "fullRecords": 24,
+   "groupableRecords": 9,
+   "singleOutletCards": 7,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 1,
+   "handReadCorrect": 1,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 1,
+   "labelledArticlePairs": 9,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": 0.0,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "ok": 9,
+    "proof_sentence_missing": 15,
+    "action_cue_but_no_typed_subject": 3
+   }
+  },
+  "closure": {
+   "cueArticles": 60,
+   "fullRecords": 33,
+   "groupableRecords": 14,
+   "singleOutletCards": 2,
+   "multiOutletCards": 4,
+   "agreedFactCards": 1,
+   "twoFactCards": 1,
+   "handReadPairs": 8,
+   "handReadCorrect": 8,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 3,
+   "labelledArticlePairs": 127,
+   "labelledRecalledPairs": 10,
+   "labelledRecall": 0.0787,
+   "labelledRecoveredGroups": 2,
+   "recordReasonCounts": {
+    "ok": 14,
+    "action_cue_but_no_typed_subject": 24,
+    "subject_type_rejected": 3,
+    "proof_sentence_missing": 19
+   }
+  },
+  "rescue": {
+   "cueArticles": 35,
+   "fullRecords": 18,
+   "groupableRecords": 3,
+   "singleOutletCards": 1,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 1,
+   "handReadCorrect": 1,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 1,
+   "labelledArticlePairs": 20,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": 0.0,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 15,
+    "ok": 3,
+    "generic_subject_rejected": 4,
+    "subject_type_rejected": 6,
+    "action_cue_but_no_typed_subject": 7
+   }
+  },
+  "approval_licence": {
+   "cueArticles": 31,
+   "fullRecords": 14,
+   "groupableRecords": 2,
+   "singleOutletCards": 2,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 1,
+   "labelledArticlePairs": 6,
+   "labelledRecalledPairs": 3,
+   "labelledRecall": 0.5,
+   "labelledRecoveredGroups": 1,
+   "recordReasonCounts": {
+    "ok": 2,
+    "action_cue_but_no_typed_subject": 11,
+    "proof_sentence_missing": 12,
+    "subject_type_rejected": 5,
+    "generic_subject_rejected": 1
+   }
+  },
+  "business_result": {
+   "cueArticles": 33,
+   "fullRecords": 12,
+   "groupableRecords": 3,
+   "singleOutletCards": 3,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 6,
+   "labelledArticlePairs": 21,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": 0.0,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "proof_sentence_missing": 9,
+    "subject_type_rejected": 3,
+    "generic_subject_rejected": 7,
+    "action_cue_but_no_typed_subject": 11,
+    "ok": 3
+   }
+  },
+  "price_rate": {
+   "cueArticles": 21,
+   "fullRecords": 3,
+   "groupableRecords": 1,
+   "singleOutletCards": 1,
+   "multiOutletCards": 0,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 17,
+    "subject_type_rejected": 1,
+    "proof_sentence_missing": 2,
+    "ok": 1
+   }
+  },
+  "strike_dispute": {
+   "cueArticles": 8,
+   "fullRecords": 6,
+   "groupableRecords": 5,
+   "singleOutletCards": 0,
+   "multiOutletCards": 2,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 3,
+   "handReadCorrect": 3,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 2,
+    "ok": 5,
+    "proof_sentence_missing": 1
+   }
+  },
+  "announcement": {
+   "cueArticles": 149,
+   "fullRecords": 66,
+   "groupableRecords": 16,
+   "singleOutletCards": 9,
+   "multiOutletCards": 2,
+   "agreedFactCards": 1,
+   "twoFactCards": 1,
+   "handReadPairs": 4,
+   "handReadCorrect": 4,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 19,
+   "labelledArticlePairs": 397,
+   "labelledRecalledPairs": 18,
+   "labelledRecall": 0.0453,
+   "labelledRecoveredGroups": 5,
+   "recordReasonCounts": {
+    "subject_type_rejected": 11,
+    "proof_sentence_missing": 50,
+    "action_cue_but_no_typed_subject": 72,
+    "ok": 16
+   }
+  }
+ },
+ "actionsCannotCarry": [
+  {
+   "action": "accident_at_work",
+   "why": "no multi-outlet merge; 5 full records, main reason action_cue_but_no_typed_subject"
+  },
+  {
+   "action": "election_vote",
+   "why": "no multi-outlet merge; 30 full records, main reason election_person_ambiguous"
+  },
+  {
+   "action": "award",
+   "why": "no multi-outlet merge; 8 full records, main reason proof_sentence_missing"
+  },
+  {
+   "action": "recall",
+   "why": "no full record; main reason action_cue_but_no_typed_subject"
+  },
+  {
+   "action": "court_ruling",
+   "why": "no multi-outlet merge; 34 full records, main reason proof_sentence_missing"
+  },
+  {
+   "action": "assault_attack",
+   "why": "no multi-outlet merge; 30 full records, main reason proof_sentence_missing"
+  },
+  {
+   "action": "approval_licence",
+   "why": "no multi-outlet merge; 14 full records, main reason proof_sentence_missing"
+  },
+  {
+   "action": "business_result",
+   "why": "no multi-outlet merge; 12 full records, main reason action_cue_but_no_typed_subject"
+  },
+  {
+   "action": "price_rate",
+   "why": "no multi-outlet merge; 3 full records, main reason action_cue_but_no_typed_subject"
+  }
+ ],
+ "twoA": {
+  "own": {
+   "source": "docs/event-2a-ceiling.json",
+   "liveUpdated": "2026-12-29T06:04:36Z",
+   "groupingScore": {
+    "storyCards": 200,
+    "articleCount": 835,
+    "labelledGroups": 190,
+    "multiArticleGroups": 93,
+    "splitGroups": 7,
+    "recallGroups": 0.9247,
+    "splitExamples": [
+     {
+      "groupId": "CUBA",
+      "articles": 105,
+      "cards": [
+       "s_4aaf77a4c0aa",
+       "s_61caa9fff815",
+       "s_67c32353f593",
+       "s_9ad8e98f081b",
+       "s_a3e4716499ef",
+       "s_ccb38f007e83",
+       "s_d1176784c2f5",
+       "s_e07d76c1652b",
+       "s_e7b3b5d2f12b",
+       "s_f2bf1aedff01"
+      ]
+     },
+     {
+      "groupId": "IMPEY",
+      "articles": 55,
+      "cards": [
+       "s_cd10b37f5124",
+       "s_f4e37b9c005e"
+      ]
+     },
+     {
+      "groupId": "TEST",
+      "articles": 44,
+      "cards": [
+       "s_05f4c9819910",
+       "s_2f4b56229a6d",
+       "s_3699eba6bffd",
+       "s_6274830d357e",
+       "s_6423b0503702",
+       "s_91b8fc2e3f5a",
+       "s_cbb0d0832f35",
+       "s_f8d8aa0c2a4e"
+      ]
+     }
+    ],
+    "impureCards": 10,
+    "wrongArticles": 22,
+    "precisionPairs": 0.9546,
+    "precisionExamples": [
+     {
+      "storyId": "s_5b8c73f4c58f",
+      "articles": 19,
+      "groups": {
+       "QHEATWAVE": 2,
+       "CYCLONE": 12,
+       "FIREDANGER": 5
+      },
+      "wrongArticles": 7
+     },
+     {
+      "storyId": "s_ac0bd25be41c",
+      "articles": 4,
+      "groups": {
+       "G_M037": 1,
+       "HILLRIVER": 1,
+       "HERVEY_FOUND": 1,
+       "IRUKANDJI": 1
+      },
+      "wrongArticles": 3
+     },
+     {
+      "storyId": "s_46ebbfdc910b",
+      "articles": 23,
+      "groups": {
+       "ALTONA": 20,
+       "G_M026_UTEFALL": 2,
+       "TREE": 1
+      },
+      "wrongArticles": 3
+     }
+    ],
+    "splitGroupArticles": 264
+   }
+  },
+  "audit": {
+   "path": "docs/event-2a-audit.md",
+   "present": false,
+   "status": "blocked_missing",
+   "detail": "docs/event-2a-audit.md was not on origin/main (HTTP 404) at measurement time; the independent 120-story audit sheet could not be read or reconciled in this run"
+  }
+ }
+}

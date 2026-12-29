@@ -1,0 +1,1722 @@
+{
+ "version": 1,
+ "entities": {
+  "united_states": {
+   "type": "country",
+   "surfaces": [
+    "United States",
+    "United States of America",
+    "US",
+    "U.S.",
+    "USA",
+    "U.S.A.",
+    "American"
+   ]
+  },
+  "australia": {
+   "type": "country",
+   "surfaces": [
+    "Australia",
+    "Commonwealth of Australia"
+   ]
+  },
+  "new_zealand": {
+   "type": "country",
+   "surfaces": [
+    "New Zealand",
+    "NZ",
+    "Kiwi"
+   ]
+  },
+  "china": {
+   "type": "country",
+   "surfaces": [
+    "China",
+    "People's Republic of China",
+    "Chinese"
+   ]
+  },
+  "russia": {
+   "type": "country",
+   "surfaces": [
+    "Russia",
+    "Russian Federation",
+    "Russian"
+   ]
+  },
+  "ukraine": {
+   "type": "country",
+   "surfaces": [
+    "Ukraine",
+    "Ukrainian"
+   ]
+  },
+  "iran": {
+   "type": "country",
+   "surfaces": [
+    "Iran",
+    "Iranian"
+   ]
+  },
+  "israel": {
+   "type": "country",
+   "surfaces": [
+    "Israel",
+    "Israeli"
+   ]
+  },
+  "cuba": {
+   "type": "country",
+   "surfaces": [
+    "Cuba"
+   ]
+  },
+  "serbia": {
+   "type": "country",
+   "surfaces": [
+    "Serbia"
+   ]
+  },
+  "bangladesh": {
+   "type": "country",
+   "surfaces": [
+    "Bangladesh"
+   ]
+  },
+  "brazil": {
+   "type": "country",
+   "surfaces": [
+    "Brazil"
+   ]
+  },
+  "germany": {
+   "type": "country",
+   "surfaces": [
+    "Germany",
+    "German"
+   ]
+  },
+  "france": {
+   "type": "country",
+   "surfaces": [
+    "France",
+    "French"
+   ]
+  },
+  "pakistan": {
+   "type": "country",
+   "surfaces": [
+    "Pakistan",
+    "Pakistani"
+   ]
+  },
+  "afghanistan": {
+   "type": "country",
+   "surfaces": [
+    "Afghanistan"
+   ]
+  },
+  "chad": {
+   "type": "country",
+   "surfaces": [
+    "Chad"
+   ]
+  },
+  "nigeria": {
+   "type": "country",
+   "surfaces": [
+    "Nigeria"
+   ]
+  },
+  "cameroon": {
+   "type": "country",
+   "surfaces": [
+    "Cameroon"
+   ]
+  },
+  "singapore": {
+   "type": "country",
+   "surfaces": [
+    "Singapore"
+   ]
+  },
+  "united_kingdom": {
+   "type": "country",
+   "surfaces": [
+    "United Kingdom",
+    "UK",
+    "U.K.",
+    "Britain",
+    "British"
+   ]
+  },
+  "canada": {
+   "type": "country",
+   "surfaces": [
+    "Canada"
+   ]
+  },
+  "japan": {
+   "type": "country",
+   "surfaces": [
+    "Japan",
+    "Japanese"
+   ]
+  },
+  "india": {
+   "type": "country",
+   "surfaces": [
+    "India",
+    "Indian"
+   ]
+  },
+  "indonesia": {
+   "type": "country",
+   "surfaces": [
+    "Indonesia"
+   ]
+  },
+  "mexico": {
+   "type": "country",
+   "surfaces": [
+    "Mexico"
+   ]
+  },
+  "venezuela": {
+   "type": "country",
+   "surfaces": [
+    "Venezuela"
+   ]
+  },
+  "taiwan": {
+   "type": "country",
+   "surfaces": [
+    "Taiwan"
+   ]
+  },
+  "lebanon": {
+   "type": "country",
+   "surfaces": [
+    "Lebanon",
+    "Lebanese"
+   ]
+  },
+  "kpmg": {
+   "type": "organisation",
+   "surfaces": [
+    "KPMG",
+    "KPMG Australia",
+    "KPMG International"
+   ]
+  },
+  "woolworths": {
+   "type": "organisation",
+   "surfaces": [
+    "Woolworths",
+    "Woolworths Group"
+   ]
+  },
+  "nextdc": {
+   "type": "organisation",
+   "surfaces": [
+    "NextDC",
+    "NEXTDC"
+   ]
+  },
+  "david_jones": {
+   "type": "organisation",
+   "surfaces": [
+    "David Jones"
+   ]
+  },
+  "supre": {
+   "type": "organisation",
+   "surfaces": [
+    "Supré",
+    "Supre"
+   ]
+  },
+  "qantas": {
+   "type": "organisation",
+   "surfaces": [
+    "Qantas",
+    "Qantas Group"
+   ]
+  },
+  "bunnings": {
+   "type": "organisation",
+   "surfaces": [
+    "Bunnings",
+    "Bunnings Warehouse"
+   ]
+  },
+  "ndis": {
+   "type": "organisation",
+   "surfaces": [
+    "NDIS",
+    "National Disability Insurance Scheme"
+   ]
+  },
+  "accc": {
+   "type": "organisation",
+   "surfaces": [
+    "ACCC",
+    "Australian Competition and Consumer Commission"
+   ]
+  },
+  "afl": {
+   "type": "organisation",
+   "surfaces": [
+    "AFL",
+    "Australian Football League"
+   ]
+  },
+  "nrl": {
+   "type": "organisation",
+   "surfaces": [
+    "NRL",
+    "National Rugby League"
+   ]
+  },
+  "bbl": {
+   "type": "organisation",
+   "surfaces": [
+    "BBL",
+    "Big Bash League"
+   ]
+  },
+  "nbl": {
+   "type": "organisation",
+   "surfaces": [
+    "NBL",
+    "National Basketball League"
+   ]
+  },
+  "abc": {
+   "type": "organisation",
+   "surfaces": [
+    "ABC",
+    "Australian Broadcasting Corporation"
+   ]
+  },
+  "cricket_australia": {
+   "type": "organisation",
+   "surfaces": [
+    "Cricket Australia"
+   ]
+  },
+  "football_australia": {
+   "type": "organisation",
+   "surfaces": [
+    "Football Australia"
+   ]
+  },
+  "nsw_police": {
+   "type": "organisation",
+   "surfaces": [
+    "NSW Police",
+    "New South Wales Police"
+   ]
+  },
+  "victoria_police": {
+   "type": "organisation",
+   "surfaces": [
+    "Victoria Police"
+   ]
+  },
+  "afp": {
+   "type": "organisation",
+   "surfaces": [
+    "AFP",
+    "Australian Federal Police",
+    "Federal Police",
+    "federal police"
+   ]
+  },
+  "bureau_of_meteorology": {
+   "type": "organisation",
+   "surfaces": [
+    "Bureau of Meteorology",
+    "BoM"
+   ]
+  },
+  "sydney_swans": {
+   "type": "team",
+   "surfaces": [
+    "Sydney Swans",
+    "Swans"
+   ]
+  },
+  "sydney_sixers": {
+   "type": "team",
+   "surfaces": [
+    "Sydney Sixers"
+   ]
+  },
+  "sydney_thunder": {
+   "type": "team",
+   "surfaces": [
+    "Sydney Thunder"
+   ]
+  },
+  "melbourne_renegades": {
+   "type": "team",
+   "surfaces": [
+    "Melbourne Renegades"
+   ]
+  },
+  "illawarra_hawks": {
+   "type": "team",
+   "surfaces": [
+    "Illawarra Hawks"
+   ]
+  },
+  "hawthorn_hawks": {
+   "type": "team",
+   "surfaces": [
+    "Hawthorn Hawks",
+    "Hawthorn"
+   ]
+  },
+  "manchester_united": {
+   "type": "team",
+   "surfaces": [
+    "Manchester United",
+    "Man United",
+    "Man Utd"
+   ]
+  },
+  "nottingham_forest": {
+   "type": "team",
+   "surfaces": [
+    "Nottingham Forest"
+   ]
+  },
+  "perth_scorchers": {
+   "type": "team",
+   "surfaces": [
+    "Perth Scorchers"
+   ]
+  },
+  "brisbane_heat": {
+   "type": "team",
+   "surfaces": [
+    "Brisbane Heat"
+   ]
+  },
+  "donald_trump": {
+   "type": "person",
+   "surfaces": [
+    "Donald Trump",
+    "President Donald Trump",
+    "President Trump",
+    "Trump"
+   ]
+  },
+  "trump_administration": {
+   "type": "organisation",
+   "surfaces": [
+    "Trump administration"
+   ]
+  },
+  "trump_voters": {
+   "type": "role",
+   "surfaces": [
+    "Trump voters"
+   ]
+  },
+  "vladimir_putin": {
+   "type": "person",
+   "surfaces": [
+    "Vladimir Putin",
+    "President Vladimir Putin",
+    "Putin"
+   ]
+  },
+  "volodymyr_zelenskyy": {
+   "type": "person",
+   "surfaces": [
+    "Volodymyr Zelenskyy",
+    "Volodymyr Zelensky",
+    "Zelenskyy",
+    "Zelensky"
+   ]
+  },
+  "tony_popovic": {
+   "type": "person",
+   "surfaces": [
+    "Tony Popovic",
+    "Popovic"
+   ]
+  },
+  "jarman_impey": {
+   "type": "person",
+   "surfaces": [
+    "Jarman Impey",
+    "Impey"
+   ]
+  },
+  "jelena_dokic": {
+   "type": "person",
+   "surfaces": [
+    "Jelena Dokic",
+    "Dokic"
+   ]
+  },
+  "nathan_cleary": {
+   "type": "person",
+   "surfaces": [
+    "Nathan Cleary",
+    "Cleary"
+   ]
+  },
+  "mary_fowler": {
+   "type": "person",
+   "surfaces": [
+    "Mary Fowler",
+    "Fowler"
+   ]
+  },
+  "jim_maxwell": {
+   "type": "person",
+   "surfaces": [
+    "Jim Maxwell",
+    "Maxwell"
+   ]
+  },
+  "cameron_bancroft": {
+   "type": "person",
+   "surfaces": [
+    "Cameron Bancroft",
+    "Bancroft"
+   ]
+  },
+  "kevin_caton": {
+   "type": "person",
+   "surfaces": [
+    "Kevin Caton",
+    "Caton"
+   ]
+  },
+  "scott_yung": {
+   "type": "person",
+   "surfaces": [
+    "Scott Yung",
+    "Yung"
+   ]
+  },
+  "aiden_markram": {
+   "type": "person",
+   "surfaces": [
+    "Aiden Markram",
+    "Markram"
+   ]
+  },
+  "boyden_george": {
+   "type": "person",
+   "surfaces": [
+    "Boyden George"
+   ]
+  },
+  "jafer_chohan": {
+   "type": "person",
+   "surfaces": [
+    "Jafer Chohan",
+    "Chohan"
+   ]
+  },
+  "jake_paul": {
+   "type": "person",
+   "surfaces": [
+    "Jake Paul"
+   ]
+  },
+  "cedric_doumbe": {
+   "type": "person",
+   "surfaces": [
+    "Cédric Doumbé",
+    "Cedric Doumbe",
+    "Doumbé",
+    "Doumbe"
+   ]
+  },
+  "radomir_saicic": {
+   "type": "person",
+   "surfaces": [
+    "Radomir Saicic",
+    "Radomir Saičić",
+    "Saicic",
+    "Saičić"
+   ]
+  },
+  "sheikh_hasina": {
+   "type": "person",
+   "surfaces": [
+    "Sheikh Hasina",
+    "Sheik Hasina",
+    "Hasina"
+   ]
+  },
+  "anthony_albanese": {
+   "type": "person",
+   "surfaces": [
+    "Anthony Albanese",
+    "Albanese"
+   ]
+  },
+  "angus_taylor": {
+   "type": "person",
+   "surfaces": [
+    "Angus Taylor"
+   ]
+  },
+  "marco_rubio": {
+   "type": "person",
+   "surfaces": [
+    "Marco Rubio",
+    "Rubio"
+   ]
+  },
+  "jd_vance": {
+   "type": "person",
+   "surfaces": [
+    "JD Vance",
+    "J.D. Vance"
+   ]
+  },
+  "scott_bessent": {
+   "type": "person",
+   "surfaces": [
+    "Scott Bessent"
+   ]
+  },
+  "benjamin_netanyahu": {
+   "type": "person",
+   "surfaces": [
+    "Benjamin Netanyahu",
+    "Netanyahu"
+   ]
+  },
+  "gadi_eisenkot": {
+   "type": "person",
+   "surfaces": [
+    "Gadi Eisenkot",
+    "Eisenkot"
+   ]
+  },
+  "pope_leo": {
+   "type": "person",
+   "surfaces": [
+    "Pope Leo XIV",
+    "Pope Leo"
+   ]
+  },
+  "raul_neto": {
+   "type": "person",
+   "surfaces": [
+    "Raul Neto"
+   ]
+  },
+  "matt_renshaw": {
+   "type": "person",
+   "surfaces": [
+    "Matt Renshaw",
+    "Renshaw"
+   ]
+  },
+  "pat_cummins": {
+   "type": "person",
+   "surfaces": [
+    "Pat Cummins",
+    "Cummins"
+   ]
+  },
+  "steve_smith": {
+   "type": "person",
+   "surfaces": [
+    "Steve Smith"
+   ]
+  },
+  "alex_carey": {
+   "type": "person",
+   "surfaces": [
+    "Alex Carey",
+    "Carey"
+   ]
+  },
+  "todd_murphy": {
+   "type": "person",
+   "surfaces": [
+    "Todd Murphy"
+   ]
+  },
+  "scott_boland": {
+   "type": "person",
+   "surfaces": [
+    "Scott Boland",
+    "Boland"
+   ]
+  },
+  "marcus_rashford": {
+   "type": "person",
+   "surfaces": [
+    "Marcus Rashford",
+    "Rashford"
+   ]
+  },
+  "tom_blundell": {
+   "type": "person",
+   "surfaces": [
+    "Tom Blundell",
+    "Blundell"
+   ]
+  },
+  "david_bedingham": {
+   "type": "person",
+   "surfaces": [
+    "David Bedingham",
+    "Bedingham"
+   ]
+  },
+  "mohammed_ali_sharf": {
+   "type": "person",
+   "surfaces": [
+    "Mohammed Ali Sharf",
+    "Abu Issa"
+   ]
+  },
+  "frank_ocean": {
+   "type": "person",
+   "surfaces": [
+    "Frank Ocean"
+   ]
+  },
+  "sydney": {
+   "type": "place",
+   "surfaces": [
+    "Sydney"
+   ]
+  },
+  "melbourne": {
+   "type": "place",
+   "surfaces": [
+    "Melbourne"
+   ]
+  },
+  "brisbane": {
+   "type": "place",
+   "surfaces": [
+    "Brisbane"
+   ]
+  },
+  "perth": {
+   "type": "place",
+   "surfaces": [
+    "Perth"
+   ]
+  },
+  "adelaide": {
+   "type": "place",
+   "surfaces": [
+    "Adelaide"
+   ]
+  },
+  "hobart": {
+   "type": "place",
+   "surfaces": [
+    "Hobart"
+   ]
+  },
+  "darwin": {
+   "type": "place",
+   "surfaces": [
+    "Darwin"
+   ]
+  },
+  "canberra": {
+   "type": "place",
+   "surfaces": [
+    "Canberra"
+   ]
+  },
+  "new_south_wales": {
+   "type": "place",
+   "surfaces": [
+    "New South Wales",
+    "NSW"
+   ]
+  },
+  "victoria": {
+   "type": "place",
+   "surfaces": [
+    "Victoria"
+   ]
+  },
+  "queensland": {
+   "type": "place",
+   "surfaces": [
+    "Queensland",
+    "Qld"
+   ]
+  },
+  "western_australia": {
+   "type": "place",
+   "surfaces": [
+    "Western Australia",
+    "WA"
+   ]
+  },
+  "south_australia": {
+   "type": "place",
+   "surfaces": [
+    "South Australia",
+    "SA"
+   ]
+  },
+  "northern_territory": {
+   "type": "place",
+   "surfaces": [
+    "Northern Territory",
+    "NT"
+   ]
+  },
+  "tasmania": {
+   "type": "place",
+   "surfaces": [
+    "Tasmania",
+    "Tas"
+   ]
+  },
+  "murray_river": {
+   "type": "place",
+   "surfaces": [
+    "Murray River",
+    "River Murray"
+   ]
+  },
+  "altona": {
+   "type": "place",
+   "surfaces": [
+    "Altona",
+    "Altona Pier",
+    "Altona Beach"
+   ]
+  },
+  "cooma": {
+   "type": "place",
+   "surfaces": [
+    "Cooma"
+   ]
+  },
+  "logan": {
+   "type": "place",
+   "surfaces": [
+    "Logan"
+   ]
+  },
+  "bega": {
+   "type": "place",
+   "surfaces": [
+    "Bega",
+    "Bega Valley"
+   ]
+  },
+  "kgari": {
+   "type": "place",
+   "surfaces": [
+    "K'gari",
+    "Fraser Coast"
+   ]
+  },
+  "kangaroo_lake": {
+   "type": "place",
+   "surfaces": [
+    "Kangaroo Lake"
+   ]
+  },
+  "daylesford": {
+   "type": "place",
+   "surfaces": [
+    "Daylesford"
+   ]
+  },
+  "moama": {
+   "type": "place",
+   "surfaces": [
+    "Moama"
+   ]
+  },
+  "torrumbarry": {
+   "type": "place",
+   "surfaces": [
+    "Torrumbarry"
+   ]
+  },
+  "swan_hill": {
+   "type": "place",
+   "surfaces": [
+    "Swan Hill"
+   ]
+  },
+  "wallsend": {
+   "type": "place",
+   "surfaces": [
+    "Wallsend"
+   ]
+  },
+  "newcastle": {
+   "type": "place",
+   "surfaces": [
+    "Newcastle"
+   ]
+  },
+  "bentley": {
+   "type": "place",
+   "surfaces": [
+    "Bentley"
+   ]
+  },
+  "warnbro": {
+   "type": "place",
+   "surfaces": [
+    "Warnbro"
+   ]
+  },
+  "rockingham": {
+   "type": "place",
+   "surfaces": [
+    "Rockingham"
+   ]
+  },
+  "orange": {
+   "type": "place",
+   "surfaces": [
+    "Orange"
+   ]
+  },
+  "moora": {
+   "type": "place",
+   "surfaces": [
+    "Moora"
+   ]
+  },
+  "guildford": {
+   "type": "place",
+   "surfaces": [
+    "Guildford"
+   ]
+  },
+  "ellenbrook": {
+   "type": "place",
+   "surfaces": [
+    "Ellenbrook"
+   ]
+  },
+  "moorebank": {
+   "type": "place",
+   "surfaces": [
+    "Moorebank"
+   ]
+  },
+  "booragoon": {
+   "type": "place",
+   "surfaces": [
+    "Booragoon"
+   ]
+  },
+  "myalup": {
+   "type": "place",
+   "surfaces": [
+    "Myalup"
+   ]
+  },
+  "jurien_bay": {
+   "type": "place",
+   "surfaces": [
+    "Jurien Bay"
+   ]
+  },
+  "whitby": {
+   "type": "place",
+   "surfaces": [
+    "Whitby"
+   ]
+  },
+  "underwood": {
+   "type": "place",
+   "surfaces": [
+    "Underwood",
+    "Launceston"
+   ]
+  },
+  "porto_belo": {
+   "type": "place",
+   "surfaces": [
+    "Porto Belo"
+   ]
+  },
+  "yaounde": {
+   "type": "place",
+   "surfaces": [
+    "Yaounde",
+    "Yaoundé"
+   ]
+  },
+  "havana": {
+   "type": "place",
+   "surfaces": [
+    "Havana"
+   ]
+  },
+  "kyiv": {
+   "type": "place",
+   "surfaces": [
+    "Kyiv",
+    "Kiev"
+   ]
+  },
+  "tel_aviv": {
+   "type": "place",
+   "surfaces": [
+    "Tel Aviv"
+   ]
+  },
+  "centurion": {
+   "type": "place",
+   "surfaces": [
+    "Centurion"
+   ]
+  },
+  "mcg": {
+   "type": "place",
+   "surfaces": [
+    "MCG",
+    "Melbourne Cricket Ground"
+   ]
+  },
+  "scg": {
+   "type": "place",
+   "surfaces": [
+    "SCG",
+    "Sydney Cricket Ground"
+   ]
+  },
+  "story_bridge": {
+   "type": "place",
+   "surfaces": [
+    "Story Bridge"
+   ]
+  },
+  "sydney_roosters": {
+   "type": "team",
+   "surfaces": [
+    "Sydney Roosters",
+    "Roosters"
+   ]
+  },
+  "dolphins": {
+   "type": "team",
+   "surfaces": [
+    "Dolphins",
+    "Redcliffe Dolphins"
+   ]
+  },
+  "melbourne_storm": {
+   "type": "team",
+   "surfaces": [
+    "Melbourne Storm"
+   ]
+  },
+  "penrith_panthers": {
+   "type": "team",
+   "surfaces": [
+    "Penrith Panthers",
+    "Panthers"
+   ]
+  },
+  "brisbane_broncos": {
+   "type": "team",
+   "surfaces": [
+    "Brisbane Broncos",
+    "Broncos"
+   ]
+  },
+  "cronulla_sharks": {
+   "type": "team",
+   "surfaces": [
+    "Cronulla Sharks",
+    "Sharks"
+   ]
+  },
+  "canterbury_bulldogs": {
+   "type": "team",
+   "surfaces": [
+    "Canterbury Bulldogs",
+    "Bulldogs"
+   ]
+  },
+  "south_sydney_rabbitohs": {
+   "type": "team",
+   "surfaces": [
+    "South Sydney Rabbitohs",
+    "Rabbitohs"
+   ]
+  },
+  "north_queensland_cowboys": {
+   "type": "team",
+   "surfaces": [
+    "North Queensland Cowboys",
+    "Cowboys"
+   ]
+  },
+  "canberra_raiders": {
+   "type": "team",
+   "surfaces": [
+    "Canberra Raiders",
+    "Raiders"
+   ]
+  },
+  "gold_coast_titans": {
+   "type": "team",
+   "surfaces": [
+    "Gold Coast Titans",
+    "Titans"
+   ]
+  },
+  "newcastle_knights": {
+   "type": "team",
+   "surfaces": [
+    "Newcastle Knights",
+    "Knights"
+   ]
+  },
+  "st_george_illawarra_dragons": {
+   "type": "team",
+   "surfaces": [
+    "St George Illawarra Dragons",
+    "Dragons"
+   ]
+  },
+  "west_tigers": {
+   "type": "team",
+   "surfaces": [
+    "Wests Tigers",
+    "Wests",
+    "Tigers"
+   ]
+  },
+  "parramatta_eels": {
+   "type": "team",
+   "surfaces": [
+    "Parramatta Eels",
+    "Eels"
+   ]
+  },
+  "manly_sea_eagles": {
+   "type": "team",
+   "surfaces": [
+    "Manly Sea Eagles",
+    "Sea Eagles"
+   ]
+  },
+  "russia_ukraine": {
+   "type": "organisation",
+   "surfaces": [
+    "Russia and Ukraine",
+    "Ukraine and Russia",
+    "Russia-Ukraine",
+    "Ukraine-Russia",
+    "Ukraine, Russia",
+    "Russia, Ukraine"
+   ]
+  },
+  "trump_administration_people": {
+   "type": "organisation",
+   "surfaces": [
+    "Trump administration officials"
+   ]
+  },
+  "turkey": {
+   "type": "country",
+   "surfaces": [
+    "Turkish"
+   ]
+  },
+  "syria": {
+   "type": "country",
+   "surfaces": [
+    "Syrian"
+   ]
+  },
+  "yemen": {
+   "type": "country",
+   "surfaces": [
+    "Yemeni"
+   ]
+  },
+  "saudi": {
+   "type": "country",
+   "surfaces": [
+    "Saudi"
+   ]
+  },
+  "ethiopia": {
+   "type": "country",
+   "surfaces": [
+    "Ethiopian"
+   ]
+  },
+  "sudan": {
+   "type": "country",
+   "surfaces": [
+    "Sudanese"
+   ]
+  },
+  "italy": {
+   "type": "country",
+   "surfaces": [
+    "Italian",
+    "Italy"
+   ]
+  },
+  "spain": {
+   "type": "country",
+   "surfaces": [
+    "Spanish",
+    "Spain"
+   ]
+  },
+  "south_korea": {
+   "type": "country",
+   "surfaces": [
+    "South Korean",
+    "South Korea"
+   ]
+  },
+  "north_korea": {
+   "type": "country",
+   "surfaces": [
+    "North Korean",
+    "North Korea"
+   ]
+  },
+  "south_africa": {
+   "type": "country",
+   "surfaces": [
+    "South African",
+    "South Africa"
+   ]
+  },
+  "england": {
+   "type": "country",
+   "surfaces": [
+    "English",
+    "England"
+   ]
+  },
+  "sri_lanka": {
+   "type": "country",
+   "surfaces": [
+    "Sri Lanka"
+   ]
+  },
+  "west_indies": {
+   "type": "country",
+   "surfaces": [
+    "West Indies"
+   ]
+  },
+  "ireland": {
+   "type": "country",
+   "surfaces": [
+    "Ireland"
+   ]
+  },
+  "scotland": {
+   "type": "country",
+   "surfaces": [
+    "Scotland"
+   ]
+  },
+  "wales": {
+   "type": "country",
+   "surfaces": [
+    "Wales"
+   ]
+  },
+  "fiji": {
+   "type": "country",
+   "surfaces": [
+    "Fiji"
+   ]
+  },
+  "samoa": {
+   "type": "country",
+   "surfaces": [
+    "Samoa"
+   ]
+  },
+  "tonga": {
+   "type": "country",
+   "surfaces": [
+    "Tonga"
+   ]
+  },
+  "papua_new_guinea": {
+   "type": "country",
+   "surfaces": [
+    "Papua New Guinea",
+    "PNG"
+   ]
+  },
+  "argentina": {
+   "type": "country",
+   "surfaces": [
+    "Argentina"
+   ]
+  },
+  "netherlands": {
+   "type": "country",
+   "surfaces": [
+    "Netherlands"
+   ]
+  },
+  "belgium": {
+   "type": "country",
+   "surfaces": [
+    "Belgium"
+   ]
+  },
+  "croatia": {
+   "type": "country",
+   "surfaces": [
+    "Croatia"
+   ]
+  },
+  "denmark": {
+   "type": "country",
+   "surfaces": [
+    "Denmark"
+   ]
+  },
+  "norway": {
+   "type": "country",
+   "surfaces": [
+    "Norway"
+   ]
+  },
+  "sweden": {
+   "type": "country",
+   "surfaces": [
+    "Sweden"
+   ]
+  },
+  "poland": {
+   "type": "country",
+   "surfaces": [
+    "Poland"
+   ]
+  },
+  "greece": {
+   "type": "country",
+   "surfaces": [
+    "Greece"
+   ]
+  },
+  "egypt": {
+   "type": "country",
+   "surfaces": [
+    "Egypt"
+   ]
+  },
+  "vietnam": {
+   "type": "country",
+   "surfaces": [
+    "Vietnam"
+   ]
+  },
+  "thailand": {
+   "type": "country",
+   "surfaces": [
+    "Thailand"
+   ]
+  },
+  "malaysia": {
+   "type": "country",
+   "surfaces": [
+    "Malaysia"
+   ]
+  },
+  "philippines": {
+   "type": "country",
+   "surfaces": [
+    "Philippines"
+   ]
+  },
+  "zimbabwe": {
+   "type": "country",
+   "surfaces": [
+    "Zimbabwe"
+   ]
+  },
+  "kenya": {
+   "type": "country",
+   "surfaces": [
+    "Kenya"
+   ]
+  },
+  "ghana": {
+   "type": "country",
+   "surfaces": [
+    "Ghana"
+   ]
+  },
+  "morocco": {
+   "type": "country",
+   "surfaces": [
+    "Morocco"
+   ]
+  },
+  "colombia": {
+   "type": "country",
+   "surfaces": [
+    "Colombia"
+   ]
+  },
+  "chile": {
+   "type": "country",
+   "surfaces": [
+    "Chile"
+   ]
+  },
+  "peru": {
+   "type": "country",
+   "surfaces": [
+    "Peru"
+   ]
+  },
+  "ecuador": {
+   "type": "country",
+   "surfaces": [
+    "Ecuador"
+   ]
+  },
+  "uruguay": {
+   "type": "country",
+   "surfaces": [
+    "Uruguay"
+   ]
+  },
+  "paraguay": {
+   "type": "country",
+   "surfaces": [
+    "Paraguay"
+   ]
+  },
+  "bolivia": {
+   "type": "country",
+   "surfaces": [
+    "Bolivia"
+   ]
+  },
+  "costa_rica": {
+   "type": "country",
+   "surfaces": [
+    "Costa Rica"
+   ]
+  },
+  "jamaica": {
+   "type": "country",
+   "surfaces": [
+    "Jamaica"
+   ]
+  },
+  "trinidad_and_tobago": {
+   "type": "country",
+   "surfaces": [
+    "Trinidad and Tobago"
+   ]
+  },
+  "barbados": {
+   "type": "country",
+   "surfaces": [
+    "Barbados"
+   ]
+  },
+  "qatar": {
+   "type": "country",
+   "surfaces": [
+    "Qatar"
+   ]
+  },
+  "uae": {
+   "type": "country",
+   "surfaces": [
+    "United Arab Emirates",
+    "UAE"
+   ]
+  },
+  "iraq": {
+   "type": "country",
+   "surfaces": [
+    "Iraq"
+   ]
+  },
+  "jordan": {
+   "type": "country",
+   "surfaces": [
+    "Jordan"
+   ]
+  },
+  "libya": {
+   "type": "country",
+   "surfaces": [
+    "Libya"
+   ]
+  },
+  "tunisia": {
+   "type": "country",
+   "surfaces": [
+    "Tunisia"
+   ]
+  },
+  "algeria": {
+   "type": "country",
+   "surfaces": [
+    "Algeria"
+   ]
+  },
+  "gerry_harvey": {
+   "type": "person",
+   "surfaces": [
+    "Gerry Harvey"
+   ]
+  },
+  "christopher_burton": {
+   "type": "person",
+   "surfaces": [
+    "Christopher Burton"
+   ]
+  },
+  "mike_pezzullo": {
+   "type": "person",
+   "surfaces": [
+    "Mike Pezzullo"
+   ]
+  },
+  "master_builders": {
+   "type": "organisation",
+   "surfaces": [
+    "Master Builders",
+    "Master Builders Australia"
+   ]
+  },
+  "beyond_the_valley": {
+   "type": "organisation",
+   "surfaces": [
+    "Beyond The Valley",
+    "Beyond the Valley"
+   ]
+  },
+  "congo": {
+   "type": "country",
+   "surfaces": [
+    "Congo",
+    "Democratic Republic of the Congo",
+    "DR Congo"
+   ]
+  },
+  "toowoomba": {
+   "type": "place",
+   "surfaces": [
+    "Toowoomba",
+    "South Toowoomba"
+   ]
+  },
+  "hervey_bay": {
+   "type": "place",
+   "surfaces": [
+    "Hervey Bay"
+   ]
+  },
+  "carrara": {
+   "type": "place",
+   "surfaces": [
+    "Carrara"
+   ]
+  },
+  "cottesloe": {
+   "type": "place",
+   "surfaces": [
+    "Cottesloe",
+    "Cottesloe Beach"
+   ]
+  },
+  "kharkiv": {
+   "type": "place",
+   "surfaces": [
+    "Kharkiv"
+   ]
+  },
+  "finland": {
+   "type": "country",
+   "surfaces": [
+    "Finland"
+   ]
+  },
+  "queen_camilla": {
+   "type": "person",
+   "surfaces": [
+    "Queen Camilla",
+    "Camilla"
+   ]
+  },
+  "riverland": {
+   "type": "place",
+   "surfaces": [
+    "Riverland",
+    "South Australia’s Riverland",
+    "South Australia's Riverland"
+   ]
+  },
+  "ingle_farm": {
+   "type": "place",
+   "surfaces": [
+    "Ingle Farm"
+   ]
+  },
+  "kapunda": {
+   "type": "place",
+   "surfaces": [
+    "Kapunda"
+   ]
+  },
+  "bondi": {
+   "type": "place",
+   "surfaces": [
+    "Bondi",
+    "Bondi Beach"
+   ]
+  },
+  "australian_box_office": {
+   "type": "organisation",
+   "surfaces": [
+    "Australian box office",
+    "Australian Box Office"
+   ]
+  }
+ },
+ "contextAliases": [
+  {
+   "surfaces": [
+    "Donald Trump",
+    "President Donald Trump",
+    "President Trump",
+    "Trump"
+   ],
+   "actions": [
+    "military_strike"
+   ],
+   "textAny": [
+    "strike",
+    "strikes",
+    "missile",
+    "bomb",
+    "warplanes",
+    "attack on cuba",
+    "attacks cuba"
+   ],
+   "canonical": "united_states",
+   "type": "country"
+  },
+  {
+   "surfaces": [
+    "US military",
+    "U.S. military",
+    "US forces",
+    "U.S. forces",
+    "American forces",
+    "United States military"
+   ],
+   "actions": [],
+   "textAny": [],
+   "canonical": "united_states",
+   "type": "country"
+  },
+  {
+   "surfaces": [
+    "Vladimir Putin",
+    "President Vladimir Putin",
+    "Putin"
+   ],
+   "actions": [
+    "military_strike"
+   ],
+   "textAny": [
+    "strike",
+    "strikes",
+    "missile",
+    "missiles",
+    "drone",
+    "attack",
+    "attacks",
+    "war",
+    "invasion",
+    "incursion",
+    "bomb"
+   ],
+   "canonical": "russia",
+   "type": "country"
+  },
+  {
+   "surfaces": [
+    "Volodymyr Zelenskyy",
+    "Volodymyr Zelensky",
+    "Zelenskyy",
+    "Zelensky"
+   ],
+   "actions": [
+    "military_strike"
+   ],
+   "textAny": [
+    "strike",
+    "strikes",
+    "missile",
+    "missiles",
+    "drone",
+    "attack",
+    "attacks",
+    "war",
+    "invasion",
+    "incursion",
+    "bomb"
+   ],
+   "canonical": "ukraine",
+   "type": "country"
+  },
+  {
+   "surfaces": [
+    "Benjamin Netanyahu",
+    "Netanyahu"
+   ],
+   "actions": [
+    "military_strike"
+   ],
+   "textAny": [
+    "strike",
+    "strikes",
+    "missile",
+    "missiles",
+    "drone",
+    "attack",
+    "attacks",
+    "war",
+    "invasion",
+    "incursion",
+    "bomb"
+   ],
+   "canonical": "israel",
+   "type": "country"
+  }
+ ]
+}

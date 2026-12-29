@@ -29,7 +29,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:ceasefire|truce|armistice|peace\\ deal|hostilities\\ pause)\\b",
    "corpusCueArticles": 27,
-   "labelledGroups": 1
+   "labelledGroups": 1,
+   "factTemplates": {
+    "subject": "{subject} ceasefire",
+    "number": "{number} {unit} truce",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "military_strike",
@@ -48,7 +54,7 @@
     "troops",
     "military attack"
    ],
-   "actionRegex": "\\b(?:air ?strike|strikes? on|bomb(?:ed|ing)?|missile|drone attack|airstrikes?|shelling|invasion|military (?:strike|operation|attack)|warplanes|troops|attacks?)\\b",
+   "actionRegex": "\\b(?:air ?strikes?|airstrikes?|strikes?\\b(?=[^.]{0,100}\\b(?:cuba|havana|war|missile|missiles|military|troops|air|naval|base|drone|drones|ukraine|russia|israel|iran|gaza|lebanon|syria|yemen|trump|putin|attack|attacks|bomb|bombed|bombing|invasion)\\b)|(?:US|U\\.S\\.|Russian|Ukrainian|Israeli|Iranian|Chinese|American|Turkish|Saudi)\\s+(?:military\\s+)?(?:strikes?|attacks?|bombs?|bombed|bombing|hits?|raids?)|bomb(?:ed|ing|s)?|missiles?|drone (?:attack|strike|incursion)s?|shelling|invasion|military (?:strikes?|operation|attack)|warplanes|troops)",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:launches?|launched|conducts?|carries? out|ordered|confirms?|hits?|strikes?|kills?)\\s+(?:a\\s+|an\\s+|the\\s+)?(?:air ?strike|strike|missile|attack|drone)?",
     "(?P<subject>(?:US|Russian|Ukrainian|Israeli|Iranian|Afghan|Chadian|Nigerian|US-led)\\s+(?:military|forces|warplanes|troops|jets|aircraft))",
@@ -63,7 +69,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:strike|strikes|airstrike|bombed|missile|drone\\ attack|shelling|invasion|warplanes|troops|military\\ attack)\\b",
    "corpusCueArticles": 170,
-   "labelledGroups": 6
+   "labelledGroups": 6,
+   "factTemplates": {
+    "subject": "{subject} military strike",
+    "number": "{number} {unit} in strike",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "death",
@@ -82,7 +94,7 @@
     "found dead",
     "murdered"
    ],
-   "actionRegex": "\\b(?:died|dies|dead|death(?:s)?|killed|kills|fatal(?:ities)?|body found|found dead|murder(?:ed)?)\\b",
+   "actionRegex": "\\b(?:died|dies|dead|death(?:s)?|killed|kills|fatal(?:ities)?|body found|found dead|murder(?:ed)?|passed away|tragic passing|mourn(?:s|ed|ing)?)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})(?:,?\\s+\\d{1,2})?\\s+(?:has\\s+)?(?:died|dies|is dead|was killed|killed|found dead)",
     "(?:killed|kills|killing|death of|murder of)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})",
@@ -98,7 +110,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:died|dies|dead|death|deaths|killed|kills|fatal|body\\ found|found\\ dead|murdered)\\b",
    "corpusCueArticles": 252,
-   "labelledGroups": 11
+   "labelledGroups": 11,
+   "factTemplates": {
+    "subject": "{subject} died",
+    "number": "{number} {unit} killed",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "missing_person",
@@ -125,7 +143,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:missing|search\\ for|desperate\\ search|feared\\ dead|not\\ been\\ found)\\b",
    "corpusCueArticles": 74,
-   "labelledGroups": 1
+   "labelledGroups": 1,
+   "factTemplates": {
+    "subject": "{subject} missing",
+    "number": "{number} {unit} missing",
+    "place": "near {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "injury",
@@ -157,7 +181,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:injured|injury|injuries|hospitalised|hospitalized|wounded|hurt|fracture|burns|airlifted)\\b",
    "corpusCueArticles": 86,
-   "labelledGroups": 8
+   "labelledGroups": 8,
+   "factTemplates": {
+    "subject": "{subject} injured",
+    "number": "{number} {unit} injured",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "crash",
@@ -174,7 +204,7 @@
     "capsize",
     "ploughed"
    ],
-   "actionRegex": "\\b(?:crash(?:ed|es)?|collision|collided|rolled|rollover|ploughed|plowed|smashed into|boat capsiz(?:e|ed)|capsized)\\b",
+   "actionRegex": "\\b(?:crash(?:ed)?\\s+(?:into|on|at|near|while|after|with|killed|involving)|car crash|truck crash|bus crash|horror crash|fatal crash|road crash|boat crash|jet[- ]?ski crash|jetski crash|collision|collided|rolled|rollover|ploughed|plowed|smashed into|boat capsiz(?:e|ed)|capsized)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:crash|collision|rollover)\\b",
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:crash(?:ed)?|collided|rolled|capsized)",
@@ -189,7 +219,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:crash|crashed|collision|collided|rolled|rollover|capsized|capsize|ploughed)\\b",
    "corpusCueArticles": 88,
-   "labelledGroups": 3
+   "labelledGroups": 3,
+   "factTemplates": {
+    "subject": "{subject} crash",
+    "number": "{number} {unit} in crash",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "fire",
@@ -204,7 +240,7 @@
     "burning",
     "inferno"
    ],
-   "actionRegex": "\\b(?:fire|fires|blaze|bushfire|flames|burn(?:ed|ing)|inferno)\\b",
+   "actionRegex": "\\b(?:bushfire|bushfires|house fire|grass fire|factory fire|car fire|fire (?:broke out|destroyed|destroys|at|in|near|crews|fighters)|blaze|flames|inferno|burned|burnt|burning|fire(?!\\s+(?:danger|weather|risk|ban)))\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:bushfire|fire|blaze|house fire)\\b",
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:fire|blaze|burns?)\\b",
@@ -219,7 +255,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:fire|fires|blaze|bushfire|flames|burning|inferno)\\b",
    "corpusCueArticles": 109,
-   "labelledGroups": 8
+   "labelledGroups": 8,
+   "factTemplates": {
+    "subject": "{subject} fire",
+    "number": "{number} {unit} affected",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "weather_event",
@@ -237,7 +279,7 @@
     "heavy rain",
     "fire danger"
    ],
-   "actionRegex": "\\b(?:cyclone|storm|flood(?:s|ing|ed)?|heatwave|severe weather|catastrophic fire danger|wild weather|damaging winds|heavy rain|thunderstorm)\\b",
+   "actionRegex": "\\b(?:cyclone|storm|flood(?:s|ing|ed)?|heatwave|severe weather|catastrophic fire danger|wild weather|damaging winds|heavy rain|weather (?:report|forecast|warning|update)|temperature(?:s)? (?:top|soar|above|plunge))\\b",
    "subjectRegexes": [
     "(?P<subject>Cyclone\\s+[A-Z][\\w\\'’.-]+|Tropical (?:low|cyclone)\\s+[A-Z]?[\\w\\'’.-]*)",
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:cyclone|storm|flood|heatwave|weather)\\b",
@@ -252,7 +294,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:cyclone|storm|flood|flooding|heatwave|severe\\ weather|wild\\ weather|damaging\\ winds|heavy\\ rain|fire\\ danger)\\b",
    "corpusCueArticles": 84,
-   "labelledGroups": 5
+   "labelledGroups": 5,
+   "factTemplates": {
+    "subject": "{subject} weather event",
+    "number": "{number} {unit}",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "assault_attack",
@@ -284,7 +332,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:attacked|attack|assaulted|assault|stabbed|slashed|shot|bashed|one\\-punch)\\b",
    "corpusCueArticles": 134,
-   "labelledGroups": 3
+   "labelledGroups": 3,
+   "factTemplates": {
+    "subject": "{subject} attacked",
+    "number": "{number} {unit} attacked",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "arrest",
@@ -312,7 +366,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:arrested|arrest|in\\ custody|police\\ custody|taken\\ into\\ custody)\\b",
    "corpusCueArticles": 42,
-   "labelledGroups": 4
+   "labelledGroups": 4,
+   "factTemplates": {
+    "subject": "{subject} arrested",
+    "number": "{number} {unit} arrested",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "charge",
@@ -340,7 +400,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:charged|charge|charges|accused\\ of|charge\\ laid)\\b",
    "corpusCueArticles": 99,
-   "labelledGroups": 10
+   "labelledGroups": 10,
+   "factTemplates": {
+    "subject": "{subject} charged",
+    "number": "{number} {unit} laid",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "sentence",
@@ -368,7 +434,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:sentenced|jailed|prison|behind\\ bars|jail\\ term|fined)\\b",
    "corpusCueArticles": 40,
-   "labelledGroups": 1
+   "labelledGroups": 1,
+   "factTemplates": {
+    "subject": "{subject} sentenced",
+    "number": "{number} {unit} sentence",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "court_ruling",
@@ -385,7 +457,7 @@
     "guilty",
     "acquitted"
    ],
-   "actionRegex": "\\b(?:court|tribunal|magistrate|judge|ruling|verdict|convicted|found guilty|acquitted|legal action)\\b",
+   "actionRegex": "\\b(?:court|tribunal|magistrate|judge|ruling|verdict|convicted|found guilty|acquitted|legal action|pleads? guilty|pleaded guilty|guilty plea)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:court|tribunal)\\b",
     "(?:court|tribunal|judge|magistrate)\\s+(?:rules?|orders?|finds?|hears?)\\s+(?:that\\s+)?(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})",
@@ -400,7 +472,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:court|tribunal|magistrate|judge|ruling|verdict|convicted|guilty|acquitted)\\b",
    "corpusCueArticles": 72,
-   "labelledGroups": 3
+   "labelledGroups": 3,
+   "factTemplates": {
+    "subject": "{subject} court ruling",
+    "number": "{number} {unit} ruling",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "election_vote",
@@ -430,7 +508,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:election|poll|referendum|presidential\\ vote|ballot|voters|vote)\\b",
    "corpusCueArticles": 34,
-   "labelledGroups": 5
+   "labelledGroups": 5,
+   "factTemplates": {
+    "subject": "{subject} election or vote",
+    "number": "{number} {unit} vote",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "resignation_appointment",
@@ -449,7 +533,7 @@
     "named as",
     "recall"
    ],
-   "actionRegex": "\\b(?:resign(?:ed|s|ation)?|step(?:s|ped)? (?:down|aside)|quit(?:s|ting)?|depart(?:s|ed|ure)?|retire(?:s|d|ment)?|appoint(?:ed|ment)?|recall(?:ed)?|named as)\\b",
+   "actionRegex": "\\b(?:resign(?:ed|s|ation)?|step(?:s|ped)? (?:down|aside)|quit(?:s|ting)?|depart(?:s|ed|ure)?|retire(?:s|d|ment)?|appoint(?:s|ed|ment)?|exit(?:s|ed)?|named (?:new )?(?:coach|ceo|chair|chief|director|president))\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:resigns?|resigned|steps? down|stepped down|quits?|departs?|departed|retires?|retired|appointed|recalled)",
     "(?:appoints?|appointed|names?|named|recalls?|recalled)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})",
@@ -464,7 +548,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:resign|resigned|steps\\ down|step\\ down|departs|quits|retire|retirement|appointed|named\\ as|recall)\\b",
    "corpusCueArticles": 45,
-   "labelledGroups": 4
+   "labelledGroups": 4,
+   "factTemplates": {
+    "subject": "{subject} resignation or appointment",
+    "number": "{number} {unit}",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "match_result",
@@ -501,7 +591,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:beat|beats|defeated|win|wins|won|loss|draw|score|wicket|knockout|line\\ honours|test|match)\\b",
    "corpusCueArticles": 250,
-   "labelledGroups": 11
+   "labelledGroups": 11,
+   "factTemplates": {
+    "subject": "{subject} match result",
+    "number": "{number}-{unit} score",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "transfer",
@@ -516,7 +612,7 @@
     "switch",
     "move to"
    ],
-   "actionRegex": "\\b(?:transfer|signs?|signed|joins?|joined|move to|switch to|deal worth)\\b",
+   "actionRegex": "\\b(?:transfer(?:s|red|ring)?|signs? (?:with|for|a|new|deal)|signed (?:with|for|by|a|new|deal)|joins? (?:the|from|as)|joined (?:the|from|as)|move to|switch to|deal worth|lands? [^.]{0,45}deal)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:signs?|signed|joins?|joined|moves? to|transferred)",
     "(?:signs?|signed|joins?|joined|signing of)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})"
@@ -530,7 +626,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:transfer|signs|signed|joins|joined|switch|move\\ to)\\b",
    "corpusCueArticles": 34,
-   "labelledGroups": 0
+   "labelledGroups": 0,
+   "factTemplates": {
+    "subject": "{subject} transfer",
+    "number": "{number} {unit} deal",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "award",
@@ -560,7 +662,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:award|awarded|wins|prize|medal|honour|honoured|named\\ best)\\b",
    "corpusCueArticles": 30,
-   "labelledGroups": 0
+   "labelledGroups": 0,
+   "factTemplates": {
+    "subject": "{subject} award",
+    "number": "{number} {unit}",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "cyber_breach",
@@ -578,7 +686,7 @@
     "phishing",
     "scam"
    ],
-   "actionRegex": "\\b(?:cyber ?(?:attack|breach|crime)|hack(?:ed|ers|ing)?|data breach|card details|ransomware|phishing|scam(?:s|mers)?)\\b",
+   "actionRegex": "\\b(?:cyber ?(?:attacks?|breach(?:es)?|crime)|hack(?:ed|ers|ing)?|data breach|card details|ransomware|phishing|scam(?:s|mers)?)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:cyber ?attack|hack|data breach|breach|warns?|apologises?|exposes?)\\b",
     "(?:cyber ?attack|hack|data breach|breach)\\s+(?:on|at|at retailer)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})",
@@ -593,7 +701,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:cyber\\ attack|cyberattack|cyber\\ breach|hacked|hackers|data\\ breach|card\\ details|ransomware|phishing|scam)\\b",
    "corpusCueArticles": 30,
-   "labelledGroups": 2
+   "labelledGroups": 2,
+   "factTemplates": {
+    "subject": "{subject} cyber breach",
+    "number": "{number} {unit} affected",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "outbreak",
@@ -625,7 +739,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:outbreak|epidemic|pandemic|virus|ebola|disease|infection|measles|flu)\\b",
    "corpusCueArticles": 9,
-   "labelledGroups": 1
+   "labelledGroups": 1,
+   "factTemplates": {
+    "subject": "{subject} outbreak",
+    "number": "{number} {unit}",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "recall",
@@ -654,7 +774,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:recall|recalled|withdrawn\\ from\\ sale|food\\ safety|contaminated|contamination|product\\ warning)\\b",
    "corpusCueArticles": 4,
-   "labelledGroups": 0
+   "labelledGroups": 0,
+   "factTemplates": {
+    "subject": "{subject} recall",
+    "number": "{number} {unit} recalled",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "accident_at_work",
@@ -684,7 +810,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:workplace|construction\\ site|factory|mine|fall\\ from|electrocuted|industrial\\ accident|at\\ work)\\b",
    "corpusCueArticles": 11,
-   "labelledGroups": 0
+   "labelledGroups": 0,
+   "factTemplates": {
+    "subject": "{subject} workplace accident",
+    "number": "{number} {unit} hurt",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "protest",
@@ -715,7 +847,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:protest|protests|protested|protesters|rally|rallies|demonstration|march|clashes)\\b",
    "corpusCueArticles": 40,
-   "labelledGroups": 1
+   "labelledGroups": 1,
+   "factTemplates": {
+    "subject": "{subject} protest",
+    "number": "{number} {unit} protested",
+    "place": "in {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "closure",
@@ -747,7 +885,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:closes|closed|closure|closed|shuts|shut\\ down|shutdown|axed|withdrawn|collapse)\\b",
    "corpusCueArticles": 71,
-   "labelledGroups": 5
+   "labelledGroups": 5,
+   "factTemplates": {
+    "subject": "{subject} closure",
+    "number": "{number} {unit} closed",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "rescue",
@@ -778,7 +922,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:rescued|rescue|winched|pulled\\ from|saved|search\\ and\\ rescue|CPR|survivors)\\b",
    "corpusCueArticles": 51,
-   "labelledGroups": 3
+   "labelledGroups": 3,
+   "factTemplates": {
+    "subject": "{subject} rescued",
+    "number": "{number} {unit} rescued",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "approval_licence",
@@ -810,7 +960,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:approves|approved|approval|clears|cleared|licence|license|permit|regulatory|ACCC)\\b",
    "corpusCueArticles": 31,
-   "labelledGroups": 2
+   "labelledGroups": 2,
+   "factTemplates": {
+    "subject": "{subject} approval or licence",
+    "number": "{number} {unit} approved",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "business_result",
@@ -845,7 +1001,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:profit|loss|losses|revenue|sales|earnings|shares\\ fall|shares\\ rise|box\\ office|turnover|bailout|liquidation|administration)\\b",
    "corpusCueArticles": 77,
-   "labelledGroups": 9
+   "labelledGroups": 9,
+   "factTemplates": {
+    "subject": "{subject} business result",
+    "number": "{number} {unit} result",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "price_rate",
@@ -866,7 +1028,7 @@
     "plunge",
     "fined"
    ],
-   "actionRegex": "\\b(?:price(?:s)?|rate(?:s)?|cost(?:s)?|inflation|interest rate|index|slump|rally|surge|soar(?:s|ed)?|plunge(?:s|d)?|fined?)\\b",
+   "actionRegex": "\\b(?:price[s]? (?:rise|rises|fall|falls|cut|cuts|hike|hikes|jump|jumps|surge|surges|soar|soars|plunge|plunges|slump|slumps|cap)|interest rates?|inflation|cost of living|(?:petrol|fuel|power|electricity|gas|energy) prices?|fined|fines|rate (?:cut|rise|hike|hold)|prices? (?:up|down))\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:price|rate|index|fined|fines|slumps?|rallies?|surges?|soars?|plunges?)\\b",
     "(?:price|rate|cost|index)\\s+(?:of|for)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})"
@@ -880,7 +1042,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:price|prices|rate|rates|cost|inflation|index|slump|rally|surge|soar|plunge|fined)\\b",
    "corpusCueArticles": 126,
-   "labelledGroups": 0
+   "labelledGroups": 0,
+   "factTemplates": {
+    "subject": "{subject} price or rate",
+    "number": "{number} {unit} change",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "strike_dispute",
@@ -896,7 +1064,7 @@
     "pay deal",
     "stop-work"
    ],
-   "actionRegex": "\\b(?:strike|strikes|walkout|industrial action|dispute|union|pay deal|stop-work)\\b",
+   "actionRegex": "\\b(?:strike action|workers?\\s+strikes?|staff\\s+strikes?|walkout|walk[- ]out|industrial action|pay dispute|union dispute|stop[- ]work|(?:workers?|staff|teachers?|nurses?|employees|pilots?|train|bus|airline|qantas|doctors)\\s+strikes?)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:strike|strikes|walkout|dispute|union)\\b",
     "(?:workers|staff|employees|union)\\s+at\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})"
@@ -910,7 +1078,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:strike|strikes|walkout|industrial\\ action|dispute|union|pay\\ deal|stop\\-work)\\b",
    "corpusCueArticles": 159,
-   "labelledGroups": 0
+   "labelledGroups": 0,
+   "factTemplates": {
+    "subject": "{subject} strike or dispute",
+    "number": "{number} {unit} affected",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   },
   {
    "id": "announcement",
@@ -944,7 +1118,13 @@
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
    "cueRegex": "\\b(?:announces|announced|launches|launched|unveils|warns|warning|calls\\ for|urges|plans|confirms)\\b",
    "corpusCueArticles": 200,
-   "labelledGroups": 38
+   "labelledGroups": 38,
+   "factTemplates": {
+    "subject": "{subject} announcement",
+    "number": "{number} {unit} announced",
+    "place": "at {place}",
+    "day": "on {day}"
+   }
   }
  ]
 }

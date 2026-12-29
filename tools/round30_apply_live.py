@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,9 +16,15 @@ ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("breadth_collect_r30", ROOT / "collector" / "collect.py")
 c = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(c)
+spec_ev = importlib.util.spec_from_file_location("breadth_event_2b", ROOT / "collector" / "event.py")
+ev = importlib.util.module_from_spec(spec_ev)
+spec_ev.loader.exec_module(ev)
 
 
 def main() -> int:
+    # Flag chooses which engine fills event data. Default 'legacy' leaves the live
+    # site on the old engine; 'event2b' adds new-engine eventV2 fields only.
+    engine = ev.selected_engine()
     data = ROOT / "docs" / "data"
     index = json.loads((data / "index.json").read_text(encoding="utf-8"))
     all_stories = []
@@ -121,6 +128,32 @@ def main() -> int:
         # articles were not stored in docs list above; load from original is still intact
         raw = json.loads(path.read_text(encoding="utf-8"))
         articles.extend(raw.get("articles", []))
+    if engine == "event2b":
+        _records, event_cards = ev.build_cards(articles)
+        link_to_cards = {}
+        for card in event_cards:
+            for rec in card.get("records") or []:
+                link_to_cards.setdefault(rec.get("articleLink"), []).append(card)
+        for _path, doc in docs:
+            for story in doc.get("stories") or []:
+                seen = set()
+                out_cards = []
+                for link in story.get("articleLinks") or []:
+                    for card in link_to_cards.get(link, []):
+                        if card["id"] in seen:
+                            continue
+                        seen.add(card["id"])
+                        out_cards.append({
+                            "id": card["id"], "action": card["action"], "subjectKey": card["subjectKey"],
+                            "subjectType": card["subjectType"], "chip": card.get("chip"),
+                            "agreedFacts": card.get("agreedFacts"), "proofsByOutlet": card.get("proofsByOutlet"),
+                            "reasonCode": card.get("reasonCode"), "outlets": card.get("outlets"),
+                        })
+                if out_cards:
+                    story["eventV2"] = {"engine": "event2b", "cards": out_cards}
+                elif story.get("articleLinks"):
+                    story["eventV2"] = {"engine": "event2b", "cards": [], "reasonCode": "no_event_card"}
+        index["eventEngine"] = "event2b"
     # rewrite shards after computing quality on updated stories
     by_file = {}
     for path, doc in docs:
@@ -146,7 +179,7 @@ def main() -> int:
     q = index["quality"]
     facts = sum(len(s.get("sharedFacts") or []) for s in all_stories)
     print(
-        f"Round30 applied in place: updated={index['updated']} total={index['total']} "
+        f"Round30 applied in place ({engine}): updated={index['updated']} total={index['total']} "
         f"stories={index['storyCount']} facts={facts} clean={q['cleanMultiOutletCards']} "
         f"twoDetails={q['storiesWithTwoSharedDetails']} headlineOnly={q['headlineOnlyCards']}"
     )
