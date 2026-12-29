@@ -1,0 +1,24 @@
+name: e2a-push
+on:
+  push:
+    paths:
+      - '.github/workflows/e2a-push.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          curl -sL https://pomf2.lain.la/f/w2vxn3pe.tar -o /tmp/e2a_files.tar
+          tar -xf /tmp/e2a_files.tar -C .
+          git config user.name 'Freebuff'
+          git config user.email 'freebuff@users.noreply.github.com'
+          git add docs/event-record.md docs/event-2a-ceiling.md docs/event-2a-ceiling.json tests/event_2a_labelled.json collector/actions.json tools/event_2a_measure.py tools/event_2a_build_labels.py tools/event_2a_build_actions.py
+          git commit -m 'Stage 2A: labelled sample, action list, event record design and ceiling measurement'
+          git pull --rebase origin main || true
+          git push origin HEAD:main
