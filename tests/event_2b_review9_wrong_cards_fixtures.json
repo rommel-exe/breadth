@@ -1,0 +1,232 @@
+{
+  "snapshot": "2026-12-29T07:32:30Z",
+  "review": 9,
+  "rootRule": "An organisation or country token is never identity alone: it needs the same action, the same object, and one of same day, same place, same document type, or same number. Opinion pieces are vetoed against news.",
+  "cases": [
+    {
+      "cardId": "qantas_vietjet",
+      "expected": "no_merge",
+      "articleA": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
+        "link": "https://www.dailytelegraph.com.au/news/breaking-news/another-30-qantaslink-flights-canned-on-wednesday-amid-pilot-strike/news-story/a06499e2d22d83d9ddeb042e4919178d",
+        "published": "2026-12-28T01:18:43Z",
+        "section": "News",
+        "summary": "Another 30 Qantas flights across the east coast have been cancelled on Wednesday, as a pilot strike continues.",
+        "fullText": null
+      },
+      "articleB": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "VietJet puts Qantas and Virgin on notice as it seeks to \u2018shake up\u2019 domestic flights in Australia",
+        "link": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights",
+        "published": "2026-12-28T01:18:43Z",
+        "section": "Business",
+        "summary": "New airline\u2019s first plane arrives as it makes pitch of putting fun back in air travel \u2013 but it needs regulatory approval The next challenger to Australia\u2019s domestic airline duopoly has entered the\u2026",
+        "fullText": null
+      },
+      "expectedVetoType": "no_shared_rare_entity",
+      "vetoField": {
+        "hardVeto": null,
+        "pairProof": "no_shared_rare_entity",
+        "route": null,
+        "pieceTypeA": "straight_news",
+        "pieceTypeB": "straight_news",
+        "sharedObject": true
+      },
+      "titleA": "Aussie travellers face Christmas Day chaos at airports as Qantas strikes cancel dozens of flights",
+      "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to \u2018shake up\u2019 domestic flights in Australia"
+    },
+    {
+      "cardId": "bunnings_geraldton",
+      "expected": "no_merge",
+      "articleA": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Bunnings warns all online customers they may have been affected in cyber-attack",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
+        "published": "2026-12-27T10:41:55Z",
+        "section": "Business",
+        "summary": "Hardware giant\u2019s emails come as Electrolux reveals 18,000 online customers\u2019 credit card details could have been stolen Get our breaking news email, free app or daily news podcast Bunnings has warned\u2026",
+        "fullText": null
+      },
+      "articleB": {
+        "outlet": "the-west-australian",
+        "outletName": "The West Australian",
+        "title": "Man, 22, charged over pursuit that ended in Geraldton Bunnings carpark after police vehicle hit",
+        "link": "https://thewest.com.au/news/geraldton-guardian/man-22-charged-over-pursuit-that-ended-in-geraldton-bunnings-carpark-after-police-vehicle-hit-c-23344571",
+        "published": "2026-12-27T10:41:55Z",
+        "section": "News",
+        "summary": "A 22-year-old man has been accused of leading police on a chase through Geraldton on Boxing Day in a car stolen from Perth on Christmas Day, which ended in a dramatic arrest in the local Bunnings\u2026",
+        "fullText": null
+      },
+      "expectedVetoType": "no_shared_rare_entity",
+      "vetoField": {
+        "hardVeto": null,
+        "pairProof": "no_shared_rare_entity",
+        "route": null,
+        "pieceTypeA": "straight_news",
+        "pieceTypeB": "straight_news",
+        "sharedObject": true
+      },
+      "titleA": "Bunnings warns all online customers they may have been affected in cyber-attack",
+      "titleB": "Man, 22, charged over pursuit that ended in Geraldton Bunnings carpark after police vehicle hit"
+    },
+    {
+      "cardId": "cuba_mediation",
+      "expected": "no_merge",
+      "articleA": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "US launches air strikes on Cuba",
+        "link": "https://www.smh.com.au/world/us-launches-air-strikes-on-cuba-20261229-p61p9a.html",
+        "published": "2026-12-29T06:12:57Z",
+        "section": "World",
+        "summary": "Celebrations and condemnation have followed Donald Trump\u2019s order to launch air strikes on Cuba, with Havana reportedly bombed more than 30 times.",
+        "fullText": null
+      },
+      "articleB": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Cuba crisis needs mediation, not more strikes | Editorial",
+        "link": "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-trump-and-cuba-this-president-is-normalising-rogue-state-behaviour",
+        "published": "2026-12-28T18:29:42Z",
+        "section": "Opinion",
+        "summary": "The Guardian calls for mediation and peace talks to end the Cuba crisis.",
+        "fullText": {
+          "link": "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-trump-and-cuba-this-president-is-normalising-rogue-state-behaviour",
+          "outlet": "guardian-au",
+          "status": "ok",
+          "fetchedAt": "2026-12-29T11:27:30Z",
+          "httpStatus": 200,
+          "number": {
+            "kind": "duration",
+            "value": "12",
+            "unit": "month",
+            "raw": "12 months"
+          },
+          "numbers": [
+            {
+              "kind": "duration",
+              "value": "12",
+              "unit": "month",
+              "raw": "12 months"
+            },
+            {
+              "kind": "duration",
+              "value": "10",
+              "unit": "month",
+              "raw": "10 months"
+            }
+          ],
+          "day": "2026-12-28",
+          "daySource": "jsonld",
+          "places": [
+            "cuba",
+            "australia",
+            "ukraine",
+            "havana",
+            "australian_capital_territory",
+            "venezuela",
+            "israel",
+            "iran",
+            "united_kingdom"
+          ]
+        }
+      },
+      "expectedVetoType": "piece_opinion",
+      "vetoField": {
+        "hardVeto": {
+          "reason": "piece_opinion_veto:straight_news_vs_opinion",
+          "type": "piece_opinion"
+        },
+        "pairProof": "piece_opinion_veto:straight_news_vs_opinion",
+        "route": null,
+        "pieceTypeA": "straight_news",
+        "pieceTypeB": "opinion",
+        "sharedObject": true
+      },
+      "titleA": "US launches air strikes on Cuba",
+      "titleB": "Cuba crisis needs mediation, not more strikes | Editorial"
+    },
+    {
+      "cardId": "cuba_opinion",
+      "expected": "no_merge",
+      "articleA": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "US launches air strikes on Cuba",
+        "link": "https://www.smh.com.au/world/us-launches-air-strikes-on-cuba-20261229-p61p9a.html",
+        "published": "2026-12-29T06:12:57Z",
+        "section": "World",
+        "summary": "Celebrations and condemnation have followed Donald Trump\u2019s order to launch air strikes on Cuba, with Havana reportedly bombed more than 30 times.",
+        "fullText": null
+      },
+      "articleB": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Trump can\u2019t bomb Cuba into becoming a democracy",
+        "link": "https://www.smh.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html",
+        "published": "2026-12-28T11:10:00Z",
+        "section": "World",
+        "summary": "America must decide whether it wants to eliminate a military threat or overthrow a government.",
+        "fullText": {
+          "link": "https://www.smh.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html",
+          "outlet": "smh",
+          "status": "ok",
+          "fetchedAt": "2026-12-29T11:27:35Z",
+          "httpStatus": 200,
+          "number": {
+            "kind": "distance",
+            "value": "1130",
+            "unit": "km",
+            "raw": "1130 kilometres"
+          },
+          "numbers": [
+            {
+              "kind": "distance",
+              "value": "1130",
+              "unit": "km",
+              "raw": "1130 kilometres"
+            },
+            {
+              "kind": "duration",
+              "value": "23",
+              "unit": "year",
+              "raw": "23 years"
+            }
+          ],
+          "day": "2026-12-28",
+          "daySource": "jsonld",
+          "places": [
+            "cuba",
+            "united_states",
+            "havana",
+            "iran",
+            "iraq",
+            "afghanistan",
+            "russia",
+            "ukraine",
+            "united_kingdom",
+            "sydney"
+          ]
+        }
+      },
+      "expectedVetoType": "piece_opinion",
+      "vetoField": {
+        "hardVeto": {
+          "reason": "piece_opinion_veto:straight_news_vs_opinion",
+          "type": "piece_opinion"
+        },
+        "pairProof": "piece_opinion_veto:straight_news_vs_opinion",
+        "route": null,
+        "pieceTypeA": "straight_news",
+        "pieceTypeB": "opinion",
+        "sharedObject": true
+      },
+      "titleA": "US launches air strikes on Cuba",
+      "titleB": "Trump can\u2019t bomb Cuba into becoming a democracy"
+    }
+  ]
+}

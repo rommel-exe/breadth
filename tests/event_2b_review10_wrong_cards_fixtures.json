@@ -1,0 +1,95 @@
+{
+  "snapshot": "2026-12-29T07:32:30Z",
+  "review": 10,
+  "cases": [
+    {
+      "cardId": "mulwala_fire_vs_impey_capsize",
+      "expected": "no_merge",
+      "articleA": {
+        "outlet": "daily-telegraph",
+        "outletName": "The Daily Telegraph",
+        "title": "Kids suffer burns from boat fire in the Murray River near Mulwala",
+        "link": "https://www.dailytelegraph.com.au/news/victoria/kids-suffer-burns-from-boat-fire-in-the-murray-river-near-mulwala/news-story/93f387e7a2305e63397dbc49dd822058",
+        "published": "2026-12-26T22:12:00Z",
+        "section": "News",
+        "summary": "Originally published as Kids suffer burns from boat fire in the Murray River near Mulwala A witness sleeping safely in Europe was woken at 3am and forced to flee after corrupt officers allegedly...",
+        "fullText": null
+      },
+      "articleB": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
+        "link": "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+        "published": "2026-12-28T11:57:00Z",
+        "section": "Sport",
+        "summary": "A desperate search is under way for a man, believed to be a well-known AFL star, missing in the Murray River after a boating incident in Moama.",
+        "fullText": null
+      },
+      "expectedVetoType": "object_state",
+      "vetoField": {
+        "hardVeto": {
+          "reason": "object_state_veto:burning_vs_capsized,missing",
+          "type": "object_state"
+        },
+        "pairProof": "object_state_veto:burning_vs_capsized,missing",
+        "pieceTypeA": "straight_news",
+        "pieceTypeB": "straight_news",
+        "objectStatesA": [
+          "burning"
+        ],
+        "objectStatesB": [
+          "capsized",
+          "missing"
+        ],
+        "outcomesA": [
+          "burned"
+        ],
+        "outcomesB": [
+          "missing"
+        ]
+      },
+      "titleA": "Kids suffer burns from boat fire in the Murray River near Mulwala",
+      "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River"
+    },
+    {
+      "cardId": "live_blog_multi_match_vs_report",
+      "expected": "no_merge",
+      "articleA": {
+        "outlet": "guardian-au",
+        "outletName": "Guardian Australia",
+        "title": "Manchester United v Nottingham Forest buildup, Palace host Arsenal \u2013 matchday live",
+        "link": "https://www.theguardian.com/football/live/2026/dec/27/manchester-united-v-nottingham-forest-buildup-palace-host-arsenal-matchday-live",
+        "published": "2026-12-27T08:43:38Z",
+        "section": "Sport",
+        "summary": "\u26bd Latest news and interviews ahead of the action \u26bd Get in touch | Premier League table | Top scorers James Maddison\u2019s return to scoring form is being leaned on heavily by Tottenham.",
+        "fullText": null
+      },
+      "articleB": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Rashford snaps goal drought to lift Man United",
+        "link": "https://www.smh.com.au/sport/soccer/rashford-snaps-goal-drought-to-lift-man-united-20261228-p61oy2.html",
+        "published": "2026-12-27T19:16:52Z",
+        "section": "Sport",
+        "summary": "Marcus Rashford's first goal for Manchester United in two years lifted the club entirely out of the relegation zone in their 2-0 home victory to Nottingham Forest.",
+        "fullText": null
+      },
+      "expectedVetoType": "piece_live_blog",
+      "vetoField": {
+        "hardVeto": {
+          "reason": "piece_live_blog_veto:live_blog_vs_straight_news",
+          "type": "piece_live_blog"
+        },
+        "pairProof": "piece_live_blog_veto:live_blog_vs_straight_news",
+        "pieceTypeA": "live_blog",
+        "pieceTypeB": "straight_news",
+        "objectStatesA": [],
+        "objectStatesB": [],
+        "outcomesA": [],
+        "outcomesB": []
+      },
+      "titleA": "Manchester United v Nottingham Forest buildup, Palace host Arsenal \u2013 matchday live",
+      "titleB": "Rashford snaps goal drought to lift Man United"
+    }
+  ]
+}

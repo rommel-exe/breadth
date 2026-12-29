@@ -30,15 +30,18 @@ def main():
     a, records, cards = run_once()
     b, _, _ = run_once()
     assert a == b, 'two runs on the frozen fixture must produce identical digits'
-    assert a['updated'] == '2026-12-29T06:04:36Z'
+    assert a['updated'] == '2026-12-29T07:32:30Z'
     assert a['multi'] >= 1 and a['oneFact'] >= 1, a
-    # The final shown cards require a clean verbatim proof line for every outlet.
-    assert all(not c.get('proofMissingOutlets') for c in cards), 'shown cards must not carry proof-missing outlets'
-    assert sum(len(c.get('records') or []) for c in cards) > 0
+    # Every agreed fact carries one verbatim sentence and link; outlets stay on cards.
+    assert all((f.get('proof') or {}).get('sentence') and (f.get('proof') or {}).get('articleLink')
+               for c in cards for f in (c.get('agreedFacts') or [])), 'agreed fact without verbatim proof'
+    assert not any(str(c.get('subjectKey') or '').startswith('copy:') for c in cards), 'copy subject key remains'
+    assert not any(len(c.get('outlets') or []) >= 2 and c.get('action') in E.PLACE_GENERIC_ACTIONS for c in cards), 'place-generic multi card remains'
+    assert sum(len(c.get('records') or []) for c in cards) == len(records), 'proof rule must not hide outlets'
     # Piece type must match before a merge.
     base = {'articleLink': 'a', 'outlet': 'smh', 'ownerGroup': 'Nine', 'action': 'death',
-            'subject': {'surface': 'Jarman Impey', 'type': 'person', 'key': 'jarman_impey'},
-            'groupable': True, 'place': None, 'day': None, 'pieceType': 'straight_news', 'fullText': {}}
+            'subject': {'surface': 'Stability Witness', 'type': 'person', 'key': 'stability_witness'},
+            'groupable': True, 'place': None, 'day': {'iso': '2026-12-29', 'source': 'published'}, 'pieceType': 'straight_news', 'fullText': {}}
     other = {**base, 'articleLink': 'b', 'outlet': 'the-australian', 'ownerGroup': 'News Corp'}
     assert E.compatible(base, other) is True
     assert E.compatible({**base, 'pieceType': 'opinion'}, other) is False

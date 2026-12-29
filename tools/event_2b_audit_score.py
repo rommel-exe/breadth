@@ -188,6 +188,8 @@ def score_engine(cards, articles, legacy_stories, audit_rows, audit_text_path):
     # A pair is true if both links share at least one audit event group.
     # Only pairs where both links belong to some audit story (including wrong links) are scored.
     pair_total = pair_true = pair_false = 0
+    wrong_pairs = []
+    article_by_link = {a.get('link'): a for a in articles}
     for c in cards:
         links = sorted(l for l in card_links[c['id']] if l in audit_links)
         for i in range(len(links)):
@@ -201,6 +203,12 @@ def score_engine(cards, articles, legacy_stories, audit_rows, audit_text_path):
                     pair_true += 1
                 else:
                     pair_false += 1
+                    aa, ab = article_by_link.get(a, {}), article_by_link.get(b, {})
+                    wrong_pairs.append({
+                        'cardId': c['id'], 'linkA': a, 'titleA': aa.get('title'), 'outletA': outlet_by_link.get(a),
+                        'linkB': b, 'titleB': ab.get('title'), 'outletB': outlet_by_link.get(b),
+                        'reason': 'pair links do not share an audit event group',
+                    })
     pair_precision = pair_true / pair_total if pair_total else 0.0
     # Group recall: audit event groups with >=2 links, all in one engine card.
     multi_groups = [g for g in event_groups.values() if len(g['links']) >= 2]
@@ -251,6 +259,7 @@ def score_engine(cards, articles, legacy_stories, audit_rows, audit_text_path):
         'multiArticleGroups': len(multi_groups), 'splitGroups': split_groups,
         'articlePurity': round(purity, 4), 'pureArticles': pure_articles, 'wrongArticles': wrong_articles,
         'perStory': per_story,
+        'wrongPairs': wrong_pairs,
     }
 
 

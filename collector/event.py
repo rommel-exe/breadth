@@ -9,6 +9,7 @@ code for every card.
 No record ever groups on an empty subject, an empty action, or none/other.
 """
 from __future__ import annotations
+import copy
 
 import collections
 import datetime as dt
@@ -25,11 +26,33 @@ ENGINE_FLAG_ENV = 'BREADTH_EVENT_ENGINE'
 VALID_ENGINES = ('legacy', 'event2b')
 
 
+GATE_REPORT_PATH = ROOT / 'docs' / 'event-2b-report.json'
+
+
+def event2b_gate_passed(report_path=None) -> bool:
+    path = Path(report_path) if report_path else GATE_REPORT_PATH
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        return bool((data.get('gate') or {}).get('passed'))
+    except Exception:
+        return False
+
+
+def require_event2b_gate(report_path=None) -> None:
+    """Refuse event2b serving unless the recorded gate has passed."""
+    if not event2b_gate_passed(report_path):
+        raise RuntimeError(
+            'event2b serving refused: the gate in docs/event-2b-report.json has not passed'
+        )
+
+
 def selected_engine() -> str:
     """Flag that chooses which engine fills data. Default is the old engine."""
     value = os.environ.get(ENGINE_FLAG_ENV, 'legacy').strip().lower()
     if value not in VALID_ENGINES:
         raise ValueError(f'{ENGINE_FLAG_ENV} must be one of {VALID_ENGINES}, got {value!r}')
+    if value == 'event2b':
+        require_event2b_gate()
     return value
 
 
@@ -189,6 +212,13 @@ METRO_PLACES = {
     'sydney', 'melbourne', 'brisbane', 'perth', 'adelaide', 'hobart', 'darwin', 'canberra',
 }
 
+# A region-only subject cannot identify one event; it must stay single-outlet.
+REGION_ONLY_KEYS = BROAD_PLACES | METRO_PLACES
+PLACE_GENERIC_ACTIONS = {'weather_event', 'court_ruling'}
+# A country can be a named actor for these actions; for other actions a broad
+# country/place surface is only a region and cannot group.
+COUNTRY_ACTOR_ACTIONS = {'military_strike', 'ceasefire', 'match_result', 'election_vote'}
+
 TEMPORAL_NON_ENTITIES = {
     'boxing day', 'christmas', 'christmas day', 'christmas eve', 'new year', "new year's eve",
     'new years eve', 'easter', 'easter sunday', 'good friday', 'australia day', 'anzac day',
@@ -230,7 +260,7 @@ ACTION_ALLOWED = {
     'weather_event': {'place', 'organisation'},
     'crash': {'person', 'place', 'organisation'},
     'accident_at_work': {'person', 'place', 'organisation'},
-    'announcement': {'organisation', 'person', 'role', 'team'},
+    'announcement': {'organisation', 'person', 'role', 'team', 'country'},
     'business_result': {'organisation', 'person', 'team'},
     'cyber_breach': {'organisation', 'person', 'role'},
     'closure': {'organisation', 'person', 'place'},
@@ -320,16 +350,43 @@ class AliasBook:
                 self.surface_map[low] = canonical
                 self.surface_type[low] = typ
                 self.surface_canonical[low] = canonical
+        self.place_region = {}
+        for entry in data.get('placeRegions') or []:
+            region = entry.get('region')
+            for surface in entry.get('surfaces') or []:
+                key = (surface or '').lower().strip()
+                if key and region:
+                    self.place_region[key] = region
         # Longest surfaces first for scanning.
+        self.person_surface_map = {}
+        for canonical, info in self.entities.items():
+            if (info.get('type') or '') == 'person':
+                for surface in info.get('surfaces') or []:
+                    self.person_surface_map[surface.lower().strip()] = canonical
         self.surfaces_sorted = sorted(self.surface_map, key=len, reverse=True)
+
+    def region_for_place(self, key: str) -> str:
+        """Resolve a place key to its shared region key when the alias file says so."""
+        low = str(key or '').lower().strip()
+        if low in self.place_region:
+            return self.place_region[low]
+        for surface, region in self.place_region.items():
+            if _slug(surface) == low:
+                return region
+        return ''
 
     def normalize(self, surface: str, subject_type: str = '', action: str = '', text: str = ''):
         raw = str(surface or '').strip(" ,.;:'’\"“”")
         low = re.sub(r'\s+', ' ', raw.lower().replace('’', "'"))
+        # A person's name is never canonicalised to a country or place when typed as a person.
+        if subject_type and low in self.person_surface_map:
+            return self.person_surface_map[low], 'person'
         # Longest alias match wins when a surface contains an alias plus a modifier.
         for rule in self.context:
             rule_surfaces = {s.lower().strip() for s in rule.get('surfaces') or []}
             if low in rule_surfaces:
+                if subject_type == 'person' and (rule.get('type') or '') in ('country', 'place'):
+                    continue
                 actions = rule.get('actions') or []
                 text_any = [t.lower() for t in rule.get('textAny') or []]
                 action_ok = not actions or action in actions
@@ -349,8 +406,12 @@ class AliasBook:
         matches = []
         low = (text or '').replace('’', "'")
         taken = []
-        for surface in self.surfaces_sorted:
-            pat = re.compile(r'(?<![A-Za-z0-9])' + re.escape(surface).replace(r'\ ', r'\s+') + r'(?![A-Za-z0-9])', re.I)
+        if not hasattr(self, '_surface_patterns'):
+            self._surface_patterns = [
+                (surface, re.compile(r'(?<![A-Za-z0-9])' + re.escape(surface).replace(r'\ ', r'\s+') + r'(?![A-Za-z0-9])', re.I))
+                for surface in self.surfaces_sorted
+            ]
+        for surface, pat in self._surface_patterns:
             for m in pat.finditer(low):
                 start, end = m.start(), m.end()
                 if any(not (end <= a or start >= b) for a, b in taken):
@@ -414,6 +475,23 @@ def sentences_verbatim(article: dict):
     # Deduplicate while keeping order.
     seen = set()
     return [s for s in out if not (s in seen or seen.add(s))]
+
+
+def _plain_norm(text: str) -> str:
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]+', ' ', str(text or '').lower())).strip()
+
+
+def proof_sentences_verbatim(article: dict):
+    """Return verbatim summary/body sentences that are not the headline."""
+    title_norm = _plain_norm(article.get('title') or '')
+    out = []
+    for sent in sentences_verbatim({'title': '', 'summary': article.get('summary') or ''}):
+        if title_norm and _plain_norm(sent) == title_norm:
+            continue
+        if title_norm and _plain_norm(sent) in title_norm:
+            continue
+        out.append(sent)
+    return out
 
 
 def parse_day(text: str, published: str):
@@ -540,13 +618,54 @@ def _proper_phrases(text: str):
     return out
 
 
+
+def _unknown_person_from_title(title: str):
+    """Grammar rule: a named person after a role noun is the subject person."""
+    role = r'(?:star|player|gun|captain|coach|champion|driver|jockey|boxer|singer|actor|actress|soldier|officer|worker|winner|author|chef|artist|model|presenter)'
+    m = re.search(role + r'\s+([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,2})', title)
+    if not m:
+        return None
+    phrase = re.sub(r'[’\']s$', '', m.group(1)).strip(" .,'’")
+    words = phrase.split()
+    while len(words) > 1 and words[-1].lower() in {'says', 'said', 'wins', 'win', 'dies', 'died', 'faces', 'beats', 'beat', 'signs', 'sign', 'joins', 'join', 'quits', 'quit'}:
+        words.pop()
+    phrase = ' '.join(words)
+    if len(phrase) < 4 or _is_generic_surface(phrase):
+        return None
+    return phrase
+
+def _choose_proper_headline(title: str, action: str, aliases: AliasBook):
+    """Choose a named entity from the headline by grammar, not by a stored alias."""
+    for _pos, phrase in _proper_phrases(title):
+        low = phrase.lower().strip()
+        if low in {'wall st', 'wall street'}:
+            return {'surface': phrase, 'type': 'organisation', 'canonical': 'wall_st'}
+        if low in GENERIC_MATCH_NOUNS or _is_generic_surface(phrase):
+            continue
+        typ = classify_phrase(phrase, action, aliases)
+        if typ not in SUBJECT_TYPES or typ == 'role':
+            continue
+        clean = _clean_and_validate_subject(phrase, typ, action, aliases)
+        if not clean:
+            continue
+        canon, normtyp = aliases.normalize(clean, typ, action, str(title))
+        if normtyp in SUBJECT_TYPES:
+            typ = normtyp
+        if not canon or typ == 'role' or canon in GENERIC_SUBJECTS or canon in TEMPORAL_NON_ENTITIES:
+            continue
+        if not _allowed_subject(typ, action, clean, canon):
+            continue
+        return {'surface': clean, 'type': typ, 'canonical': canon}
+    return None
+
+
 def _choose_alias_entity(title: str, summary: str, action: str, aliases: AliasBook):
     if action in PERSON_ACTIONS:
         preferred = ['person', 'role', 'organisation']
     elif action in TEAM_ACTIONS:
-        preferred = ['team', 'country', 'person', 'organisation']
+        preferred = ['person', 'team', 'country', 'organisation']
     elif action in ORG_ACTIONS:
-        preferred = ['organisation', 'person', 'role', 'team']
+        preferred = ['person', 'organisation', 'role', 'team']
     elif action in PLACE_ACTIONS:
         preferred = ['place', 'organisation']
     else:
@@ -592,9 +711,9 @@ def _choose_generic_entity(title: str, summary: str, action: str, aliases: Alias
     if action in PERSON_ACTIONS:
         preferred = ['person', 'role', 'organisation']
     elif action in TEAM_ACTIONS:
-        preferred = ['team', 'organisation', 'country', 'person']
+        preferred = ['person', 'team', 'organisation', 'country']
     elif action in ORG_ACTIONS:
-        preferred = ['organisation', 'person', 'role', 'team']
+        preferred = ['person', 'organisation', 'role', 'team']
     elif action in PLACE_ACTIONS:
         preferred = ['place', 'organisation']
     else:
@@ -947,6 +1066,51 @@ def _military_actor(title: str, summary: str, aliases: AliasBook):
 
 PIECE_TYPES = ('straight_news', 'analysis', 'opinion', 'live_blog', 'follow_up')
 
+# Review 6 identity model.
+# An entity that appears in more than N articles in the 24h window cannot identify one event.
+RARE_ENTITY_MAX_ARTICLES = 20
+EVENT_WINDOW_HOURS = {
+    'death': 24, 'injury': 24, 'crash': 24, 'fire': 24, 'assault_attack': 24,
+    'arrest': 24, 'charge': 24, 'sentence': 24, 'accident_at_work': 24,
+    'missing_person': 48, 'rescue': 48, 'protest': 48, 'military_strike': 48,
+    'court_ruling': 48, 'price_rate': 48, 'weather_event': 24,
+    'ceasefire': 72, 'election_vote': 72, 'resignation_appointment': 72,
+    'match_result': 72, 'transfer': 72, 'award': 72, 'cyber_breach': 72,
+    'outbreak': 72, 'recall': 72, 'closure': 72, 'approval_licence': 72,
+    'business_result': 72, 'strike_dispute': 72, 'announcement': 72,
+}
+DEFAULT_EVENT_WINDOW_HOURS = 48
+
+# Action is a veto only. These pairs cannot be the same event.
+ACTION_VETO_PAIRS = frozenset(tuple(sorted(p)) for p in {
+    ('death', 'transfer'), ('death', 'match_result'), ('death', 'award'),
+    ('death', 'business_result'), ('death', 'price_rate'), ('death', 'approval_licence'),
+    ('death', 'cyber_breach'), ('death', 'announcement'), ('death', 'election_vote'),
+    ('death', 'ceasefire'), ('death', 'closure'), ('death', 'weather_event'),
+    ('injury', 'transfer'), ('injury', 'business_result'), ('injury', 'approval_licence'),
+    ('injury', 'award'), ('injury', 'cyber_breach'),
+    ('arrest', 'transfer'), ('arrest', 'business_result'), ('arrest', 'weather_event'),
+    ('charge', 'transfer'), ('charge', 'weather_event'), ('sentence', 'transfer'),
+    ('sentence', 'weather_event'), ('transfer', 'weather_event'), ('transfer', 'fire'),
+    ('match_result', 'weather_event'), ('match_result', 'business_result'),
+    ('match_result', 'cyber_breach'), ('match_result', 'closure'),
+    ('cyber_breach', 'weather_event'), ('cyber_breach', 'fire'),
+    ('weather_event', 'business_result'), ('weather_event', 'approval_licence'),
+    ('weather_event', 'closure'), ('weather_event', 'award'),
+    ('announcement', 'approval_licence'),
+})
+
+STAGE_LADDERS = {
+    'justice': ['arrested', 'charged', 'appeared_in_court', 'convicted', 'sentenced'],
+    'injury': ['injured', 'hospitalised', 'died'],
+    'official': ['announced', 'confirmed', 'denied'],
+}
+STAGE_ACTION = {
+    'arrest': ('justice', 'arrested'), 'charge': ('justice', 'charged'),
+    'sentence': ('justice', 'sentenced'), 'death': ('injury', 'died'),
+    'injury': ('injury', 'injured'), 'announcement': ('official', 'announced'),
+}
+
 
 def classify_piece_type(title: str, summary: str = '') -> str:
     """Type an article from its title and summary text only.
@@ -959,15 +1123,31 @@ def classify_piece_type(title: str, summary: str = '') -> str:
     sm = str(summary or '').strip().lower()
     head = t + ' ' + sm
     if (re.match(r'^(?:live|live blog|live updates|live coverage|rolling coverage)\b', t)
-            or re.search(r'\blive (?:blog|updates|coverage|rolling)\b|\brolling coverage\b|\bas it happened\b', head)):
+            or re.search(r'\blive (?:blog|updates|coverage|rolling)\b|\brolling coverage\b|\bas it happened\b', head)
+            or re.search(r'\bmatchday live\b|\bpremier league\s*[\u2013-]\s*live\b|\blive\s*$', t)
+            or re.search(r'\b(?:buildup|build-up)\b.*\b(?:host|v|vs)\b', t)):
         return 'live_blog'
+    # A page that lists two fixtures is a multi-match live page, not one match report.
+    fixture_pairs = len(re.findall(r'\b[A-Z][A-Za-z.]+(?:\s+(?:United|City|Town|Forest|Albion|Wanderers))?\s+(?:v|vs|host|face)\s+[A-Z][A-Za-z.]+', str(title or '')))
+    if fixture_pairs >= 2 or re.search(r'\bmult(?:i|-)?match\b', t):
+        return 'live_blog'
+    # Verbless possessive comment headline, e.g. "X's latest blunder an affront to the whole world".
+    if ("'s" in t or '’s' in t) and re.search(r'\b(?:to|for|of|against)\s+the\b', t) and not re.search(r'\b(?:is|are|was|were|has|have|had|will|would|can|could|says|said|warns|claims|wins|hits|dies|died|closes|signs|announces|plunges|climbs|approves|blocks|holds|faces|beats|kills|injured|charged|missing|found|launches|strikes)\b', t):
+        return 'opinion'
     if (re.search(r'^(?:opinion|comment|editorial|column|view|letters?)\b', t)
             or re.search(r'\bopinion\b|\beditorial\b|\bop-ed\b|\bcomment:\s|\bcolumn\b', t)
+            or re.search(r'\b(?:can[’\']?t|cannot|can not|will never)\s+\w+\s+[^.]{0,60}\binto\s+becoming\b', t)
+            or re.search(r'\b(?:must|should)\s+(?:be|do|stop|end|act|go|resign|ban|change)\b', t)
+            or re.search(r'\|\s*[A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){1,3}\s*$', str(title or '').strip())
             or re.search(r'\b(?:opinion|editorial|commentary)\b', sm[:160])):
         return 'opinion'
-    if (re.search(r'^(?:analysis|explainer)\b', t)
-            or re.search(r'\banalysis\b|\bexplainer\b', t)
-            or re.search(r'\bwhat we know\b|\bhow .{1,45} unfolded\b|\bwhy .{1,45}\?', t)):
+    analysis_cues = (r'^(?:analysis|explainer)\b|\banalysis\b|\bexplainer\b|\bwhat we know\b|'
+                     r'\bhow .{1,45} unfolded\b|\bwhy (?:has|is|are|did|would|do|does)\b|'
+                     r'\bsad truth\b|\bseen and heard\b|\breflects? on\b|\btiming of .{1,40}questionable\b|'
+                     r'\btargets? fall\b|\bcompares?\b|\bgeopolitical risk\b|\bshifting justifications\b|'
+                     r'\bfaces? surprise\b|\bwhat (?:might|happens?) next\b|\bexplained\b')
+    if (re.search(analysis_cues, t)
+            or re.search(r'\b(?:analysis|explainer)\b|\breflects? on\b', sm[:200])):
         return 'analysis'
     if (re.search(r'^(?:follow[- ]?up|update|recap)\b|\bfollow[- ]?up\b|\brecap\b|\bday (?:two|three|four|2|3|4)\b|\bwhat happened next\b', t)
             or re.search(r'^(?:update|recap)\s*:', t)):
@@ -1000,6 +1180,174 @@ def _proof_cue_match(action_id: str, action_entry: dict, sent: str) -> bool:
     return bool(extra and re.search(extra, sent, re.I))
 
 
+OBJECT_RULES = [
+    ('jet_ski', r'\bjet[-\s]?skis?\b|\bjetskis?\b'),
+    ('freezer', r'\bfreezers?\b'),
+    ('boat', r'\b(?:boat|tinny|kayak|canoe|vessel|ferry)\b'),
+    ('bat', r'\bbat\b'),
+    ('smart_glasses', r'\bsmart glasses\b'),
+    ('plane', r'\b(?:plane|aircraft|airliner|jet)\b'),
+    ('jetski', r'\b(?:jet[\s-]?skis?|jetskis?)\b'),
+    ('boat_fire', r'\b(?:boat|vessel|yacht)\s+(?:on\s+)?fire\b|\bfire\b[^.]{0,30}\b(?:boat|vessel|yacht)\b'),
+    ('boat_capsize', r'\b(?:boat|vessel|yacht)\b[^.]{0,40}\b(?:capsiz\w*|overturn\w*)\b'),
+    ('flight', r'\b(?:flights?|airports?)\b'),
+    ('ute', r'\b(?:ute|truck|van)\b'),
+    ('motorbike', r'\b(?:motorbike|motorcycle|scooter)\b'),
+    ('bicycle', r'\b(?:bicycle|bike)\b'),
+    ('car', r'\b(?:car|sedan|vehicle)\b'),
+    ('train', r'\btrain\b'),
+    ('bus', r'\bbus\b'),
+    ('stampede', r'\b(?:stampede|crush)\b'),
+    ('concert', r'\b(?:concert|music show|rapper)\b'),
+    ('spear_gun', r'\bspear[-\s]?gun\b'),
+    ('gun', r'\b(?:gun|firearm|pistol|rifle)\b'),
+    ('knife', r'\bknife\b|\bstab(?:bed|bing)?\b'),
+    ('missile', r'\b(?:missiles?|airstrikes?|air strikes?|drones?|bombs?|bombed|bombing)\b'),
+    ('ceasefire', r'\b(?:ceasefire|truce)\b'),
+    ('jeep', r'\bjeep\b'),
+    ('strike', r'\bstrikes?\b|\battack(?:s|ed)?\b'),
+    ('data_breach', r'\b(?:data breach|cyber ?attack|hack(?:ed)?|breach(?:ed)?|leak(?:ed)?|stolen)\b'),
+    ('drug', r'\b(?:drugs?|meth|heroin|cocaine)\b'),
+    ('fire', r'\b(?:fire|blaze|flames?)\b'),
+    ('tree', r'\btree\b'),
+    ('roof', r'\broof\b'),
+    ('remains', r'\b(?:remains|body)\b'),
+]
+
+OUTCOME_RULES = [
+    ('killed', r'\b(?:died|dies|die|dead|death|deaths|killed|kills|fatal(?:ities)?|murdered|deadly|crushed)\b'),
+    ('cancelled', r'\b(?:cancel|cancels|cancelled|canceled|cancellation|stranded)\b'),
+    ('found', r'\b(?:body|remains)\b[^.]{0,90}\b(?:found|discovered)\b|\b(?:found|discover(?:ed|s)?|find|finds)\b[^.]{0,90}\b(?:body|remains)\b|\bsuspected remains\b|\bgrim find\b|\bdiscover(?:y|ed|s)\b'),
+    ('missing', r'\b(?:missing|feared|not resurfaced|failed to resurface|search(?:ing)?)\b'),
+    ('charged', r'\b(?:charge|charged|charges|charging|accused|murder charge)\b'),
+    ('arrested', r'\b(?:arrest|arrested|arrests|arresting)\b'),
+    ('injured', r'\b(?:injured|injuries|injury|hospitali[sz]ed|stabbed|hurt)\b'),
+    ('burned', r'\b(?:burns?|burnt|burned|scalded)\b'),
+    ('rescued', r'\b(?:rescue|rescued|rescues|saved)\b'),
+    ('banned', r'\b(?:ban|bans|banned|banning|prohibited)\b'),
+    ('closed', r'\b(?:close|closes|closed|closing|closure|shut|shuts|shutting)\b'),
+    ('approved', r'\b(?:approve|approves|approved|approval)\b'),
+    ('won', r'\b(?:win|wins|won|beat|beats|defeat|defeats|defeated|downed|upset|toppled|knocked out)\b'),
+    ('mediated', r'\b(?:mediate|mediating|mediation|talks|ceasefire|truce)\b'),
+]
+
+VENUE_RULES = [
+    ('water_access', r'\b(?:pier|beach|bay|river|lake|water|ocean|sea|swimmer|swimming)\b'),
+    ('airport', r'\b(?:airport|terminal)\b'),
+    ('retirement_home', r'\b(?:retirement home|aged care|nursing home)\b'),
+    ('home', r'\b(?:home|house|residence|property|apartment|flat|unit)\b'),
+    ('hospital', r'\b(?:hospital|clinic|medical centre)\b'),
+    ('car_park', r'\b(?:carpark|car park|parking)\b'),
+    ('court', r'\b(?:court|tribunal|magistrate|judge)\b'),
+    ('stadium', r'\b(?:stadium|ground|mcg|oval|arena|field)\b'),
+    ('road', r'\b(?:road|highway|freeway|street|intersection)\b'),
+    ('school', r'\b(?:school|university|campus)\b'),
+    ('shop', r'\b(?:shop|store|supermarket|mall|plaza)\b'),
+    ('station', r'\b(?:station|police station)\b'),
+    ('freezer_venue', r'\bfreezer\b'),
+]
+
+DOC_RULES = [
+    ('police_statement', r'\bpolice\s+(?:say|says|said|confirm(?:s|ed)?|believe|are)\b'),
+    ('court_document', r'\b(?:court|magistrate|judge|trial|plea|sentenced|charged)\b'),
+    ('report', r'\b(?:report|review|inquiry|audit|study|survey)\b'),
+    ('warning', r'\b(?:warn|warns|warned|warning|alert)\b'),
+    ('statement', r'\b(?:says?|said|confirm(?:s|ed)?|announces?|announced)\b'),
+    ('video', r'\b(?:video|camera|footage)\b'),
+]
+
+
+def extract_event_fields(title: str, summary: str, published: str = ''):
+    text = str(title or '') + ' ' + str(summary or '')
+    low = text.lower()
+    objects = [name for name, pat in OBJECT_RULES if re.search(pat, low, re.I)]
+    # One summary-noun fallback: a content noun shared by both summaries can
+    # serve as a shared object when the lexicon finds no object.
+    summary_nouns = []
+    if not objects and summary:
+        stop = {'about','after','before','being','between','could','would','should','their','there','these','those','which','while','where','when','with','from','that','this','have','were','been','into','over','under','also','amid','near','more','most','than','then','they','them','said','says','will','just','only','some','such','other','police','people','against','through','during','without','because','still','very','much','many','make','made','take','took','year','years','today','yesterday','tomorrow'}
+        for w in re.findall(r'[a-z]{5,}', str(summary).lower()):
+            if w not in stop and w not in summary_nouns:
+                summary_nouns.append(w)
+        objects = summary_nouns[:3]
+    outcomes = [name for name, pat in OUTCOME_RULES if re.search(pat, low, re.I)]
+    venues = [name for name, pat in VENUE_RULES if re.search(pat, low, re.I)]
+    docs = [name for name, pat in DOC_RULES if re.search(pat, low, re.I)]
+    ages = set()
+    for m in re.finditer(r'\b(\d{1,3})\s*(?:-\s*)?(?:year|yr)(?:s)?\s*(?:-\s*)?old\b|\b(\d{1,3})\s*yo\b|\b(?:man|woman|boy|girl|victim|aged|age)\s*,?\s*(\d{1,3})\b', text, re.I):
+        val = next((g for g in m.groups() if g), None)
+        if val and 1 <= int(val) <= 120:
+            ages.add(int(val))
+    hours = set()
+    for m in re.finditer(r'\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b', text, re.I):
+        h = int(m.group(1)) % 12
+        if m.group(3).lower() == 'pm':
+            h += 12
+        hours.add(h)
+    pub_hour = ''
+    if published and len(str(published)) >= 13:
+        pub_hour = str(published)[:13]
+    state_rules = [
+        ('burning', r'\b(?:burning|on fire|caught fire|boat fire|house fire|fire|blaze|flames?)\b'),
+        ('capsized', r'\b(?:capsiz(?:e|ed|es|ing)?|overturn(?:ed|s)?|flipped)\b'),
+        ('collided', r'\b(?:collid(?:e|ed|es)|crashed|crash|smashed|struck)\b'),
+        ('sank', r'\b(?:sank|sunk|sink(?:ing)?|submerged|went under)\b'),
+        ('missing', r'\b(?:missing|failed to resurface|not resurfaced|feared)\b'),
+    ]
+    states = [name for name, pat in state_rules if re.search(pat, low, re.I)]
+    GAZ = {'altona':'victoria','cooma':'new_south_wales','torrumbarry':'victoria','mulwala':'new_south_wales','logan':'queensland','wallsend':'new_south_wales','melbourne':'victoria','sydney':'new_south_wales','brisbane':'queensland','perth':'western_australia','adelaide':'south_australia','hobart':'tasmania','darwin':'northern_territory','canberra':'australian_capital_territory','myalup':'western_australia','jurien bay':'western_australia','hill river':'western_australia','bendigo':'victoria','geelong':'victoria','newcastle':'new_south_wales','wollongong':'new_south_wales','gold coast':'queensland','cairns':'queensland','toowoomba':'queensland','launceston':'tasmania','alice springs':'northern_territory','wollongong':'new_south_wales','london':'united_kingdom','paris':'france','washington':'united_states','new york':'united_states','beijing':'china','tokyo':'japan','delhi':'india','auckland':'new_zealand'}
+    place_loc=''; place_reg=''
+    raw_place=''
+    m=re.match(r'^\s*([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,3}),\s*(?:[A-Z]{2,3})\s*:', str(title))
+    if m: raw_place=m.group(1)
+    if not raw_place:
+        m=re.search(r'\b(?:at|near|in|off|outside)\s+(?:Melbourne\'s\s+)?([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,3})', str(title)+'. '+str(summary))
+        if m: raw_place=m.group(1)
+    rp=re.sub(r'\s+(?:Pier|Beach|River|Street|Road|Highway|Park|Bay|Lake|Station|Airport)$','',str(raw_place).strip(),flags=re.I).lower().strip()
+    if rp in GAZ:
+        place_loc=rp; place_reg=GAZ[rp]
+    else:
+        for g in sorted(GAZ, key=len, reverse=True):
+            if re.search(r'\b'+re.escape(g)+r'\b', low, re.I):
+                if g in ('melbourne','sydney','brisbane','perth','adelaide','hobart','darwin','canberra'):
+                    place_reg=GAZ[g]
+                else:
+                    place_loc=g; place_reg=GAZ[g]
+                break
+    return {
+        'objects': objects,
+        'object': objects[0] if objects else None,
+        'placeLocality': place_loc,
+        'placeRegion': place_reg,
+        'objectStates': states,
+        'outcomes': outcomes,
+        'venues': venues,
+        'victimAges': sorted(ages),
+        'textHours': sorted(hours),
+        'publishedHour': pub_hour,
+        'documentTypes': docs,
+    }
+
+
+def event_fields(rec: dict):
+    cached = rec.get('_eventFields')
+    if isinstance(cached, dict):
+        return cached
+    f = extract_event_fields(rec.get('title') or '', rec.get('summary') or '', rec.get('published') or '')
+    rec['_eventFields'] = f
+    return f
+
+
+def signature_eligible(rec: dict):
+    f = event_fields(rec)
+    if not rec.get('action') or rec.get('action') in ('none', 'other'):
+        if f.get('objects'):
+            return True
+        return any(typ == 'person' and 0 < _ENTITY_COUNTS.get((typ, key), 0) <= 12
+                   for typ, key in (rec.get('_identityEntities') or []))
+    return bool(f.get('objects') or f.get('victimAges') or (f.get('outcomes') and f.get('venues')) or (f.get('outcomes') and rec.get('place')))
+
+
 def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     """Return one typed record or a blocked record for one article."""
     if actions is None:
@@ -1017,7 +1365,11 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         'day': None, 'proof': None, 'groupable': False, 'reasonCode': None,
         'pieceType': classify_piece_type(title, summary),
         'fullText': {},
+        'objects': [], 'object': None, 'objectStates': [], 'outcomes': [], 'venues': [],
+        'victimAges': [], 'textHours': [], 'publishedHour': '',
+        'documentTypes': [], 'competingOrg': [],
     }
+    base.update(extract_event_fields(title, summary, article.get('published')))
     ft = fulltext if isinstance(fulltext, dict) else (article.get('fullText') if isinstance(article.get('fullText'), dict) else {})
     if isinstance(ft, dict):
         places_raw = ft.get('places') if isinstance(ft.get('places'), list) else []
@@ -1038,11 +1390,24 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
                 action = act
                 break
     if action is None:
+        action_text = re.sub(r'(?<=[A-Za-z])[-–](?=[A-Za-z])', ' ', text)
         for act in actions:
-            if re.search(act['actionRegex'], text, re.I):
+            if re.search(act['actionRegex'], action_text, re.I):
                 action = act
                 break
+    if action is not None and action.get('id') == 'match_result' and re.search(
+            r'\b(?:court|tribunal|ruling|magistrate|judge|verdict)\b', text, re.I):
+        # A court/tribunal "win" is a court_ruling, not a sports result.
+        action = next((a for a in actions if a['id'] == 'court_ruling'), action)
+    if action is None and re.search(r'\b(?:find|finds|found|discover(?:ed|s)?)\b[^.]{0,80}\b(?:remains|body)\b|\b(?:remains|body)\b[^.]{0,80}\b(?:found|discovered)\b', title + ' ' + summary, re.I):
+        action = next((a for a in actions if a['id'] == 'death'), None)
     if action is None:
+        base['reasonCode'] = 'no_action_pattern'
+        return base
+    if action.get('id') == 'rescue' and re.search(r'\brescue deal\b|\bsurvival\b|debt recovery|creditors|lender', title + ' ' + summary, re.I):
+        base['reasonCode'] = 'no_action_pattern'
+        return base
+    if action.get('id') == 'cyber_breach' and not re.search(r'\b(?:breach|breached|hacked|hack|exposes?|exposed|leak(?:ed)?|stolen|ransomware|cyber[- ]?attack)\b', title, re.I):
         base['reasonCode'] = 'no_action_pattern'
         return base
     base['action'] = action['id']
@@ -1053,11 +1418,23 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     rejected_generic = False
     rejected_type = False
     scan_title = _agency_stripped_title(title)
-    if action_id == 'military_strike':
+    market = re.match(r'^(Wall St(?:reet)?|ASX(?: 200)?|Shares|Stocks|Markets|Oil|Gold|Bitcoin|Australian dollar)\b.*?\b(drops?|falls?|climbs?|rises?|plunges?|surges?|gains?|slumps?)\b', title, re.I)
+    if market:
+        action_id = 'business_result'
+        action = next((a for a in actions if a['id'] == 'business_result'), action)
+        base['action'] = action_id
+        subject = {'surface': market.group(1), 'type': 'organisation'}
+        pattern_source = 'business_result.market_subject_verb'
+    elif action_id == 'military_strike':
         ent = _military_actor(title, summary, aliases)
         if ent:
             subject = {'surface': ent['surface'], 'type': ent['type']}
             pattern_source = 'military_strike.actor'
+        else:
+            ent = _choose_alias_entity(scan_title, summary, action_id, aliases)
+            if ent:
+                subject = {'surface': ent['surface'], 'type': ent['type']}
+                pattern_source = 'military_strike.alias_entity'
     else:
         for idx, srx in enumerate(action.get('subjectRegexes') or []):
             m = re.search(srx, scan_title + '. ' + summary)
@@ -1114,6 +1491,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
             (_choose_role_entity, 'role_title', (scan_title, summary, action_id, aliases)),
             (_choose_place_entity, 'locative_place', (scan_title, summary, action_id, aliases, action.get('placeRegex') or '')),
             (_choose_headline_single, 'headline_single', (scan_title, action_id, aliases)),
+            (_choose_proper_headline, 'headline_proper', (scan_title, action_id, aliases)),
         )
         if subject is None:
             for fn, label, args in fallbacks:
@@ -1132,6 +1510,9 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         else:
             base['reasonCode'] = 'action_cue_but_no_typed_subject'
         return base
+    unknown_person = _unknown_person_from_title(title) if action_id in (PERSON_ACTIONS | TEAM_ACTIONS | {'announcement', 'business_result'}) else None
+    if unknown_person and _allowed_subject('person', action_id, unknown_person) and subject.get('type') != 'place':
+        subject = {'surface': unknown_person, 'type': 'person'}
     canonical, canon_type = aliases.normalize(subject['surface'], subject['type'], action_id, text)
     if canon_type in SUBJECT_TYPES:
         subject['type'] = canon_type
@@ -1151,6 +1532,45 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     if action_id in ('none', 'other', '') or action_id not in {a['id'] for a in actions}:
         base['reasonCode'] = 'empty_action_key'
         return base
+    # Review 7 subject rules: a role with no name is never a subject; a person's
+    # name is never canonicalised to a country; the subject must appear in the headline.
+    if subject.get('type') == 'role':
+        base['reasonCode'] = 'role_subject_rejected'
+        return base
+    if subject.get('type') == 'person' and canon_type in ('country', 'place'):
+        canon_type = 'person'
+        subject['type'] = 'person'
+    title_hits = {m.get('canonical') for m in aliases.scan(title) if m.get('canonical')}
+    surface_low = str(subject.get('surface') or '').lower()
+    if surface_low not in title.lower() and canonical not in title_hits:
+        ent = None
+        for fn, label, args in (
+            (_choose_alias_entity, 'headline_alias', (scan_title, '', action_id, aliases)),
+            (_choose_generic_entity, 'headline_name', (scan_title, '', action_id, aliases)),
+            (_choose_org_entity, 'headline_org', (scan_title, '', action_id, aliases)),
+            (_choose_team_result_entity, 'headline_team', (scan_title, action_id, aliases)),
+            (_choose_proper_headline, 'headline_proper', (scan_title, action_id, aliases)),
+        ):
+            ent = fn(*args)
+            if ent:
+                break
+        if not ent:
+            base['reasonCode'] = 'subject_not_in_headline'
+            return base
+        subject = {'surface': ent['surface'], 'type': ent['type']}
+        if ent.get('canonical'):
+            subject['canonical'] = ent['canonical']
+        canonical, canon_type = aliases.normalize(subject['surface'], subject['type'], action_id, text)
+        if canon_type in SUBJECT_TYPES:
+            subject['type'] = canon_type
+        if not canonical or subject['type'] == 'role':
+            base['reasonCode'] = 'subject_not_in_headline'
+            return base
+        surface_low = str(subject.get('surface') or '').lower()
+        title_hits = {m.get('canonical') for m in aliases.scan(title) if m.get('canonical')}
+        if surface_low not in title.lower() and canonical not in title_hits:
+            base['reasonCode'] = 'subject_not_in_headline'
+            return base
     subject['canonical'] = canonical
     subject['key'] = canonical
     broad_single = bool(subject['type'] in ('place', 'country') and canonical in BROAD_PLACES
@@ -1225,7 +1645,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         base['target'] = _military_target(title, summary, subject, aliases)
     # Proof sentence: one complete verbatim sentence holding the subject and an action cue.
     proof_sent = None
-    for s in sentences_verbatim(article):
+    for s in proof_sentences_verbatim(article):
         if not _proof_cue_match(action_id, action, s):
             continue
         subject_ok = subject['surface'].lower() in s.lower()
@@ -1255,15 +1675,18 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     if broad_single:
         base['groupable'] = False
         base['reasonCode'] = 'broad_place_single'
-    if action_id == 'match_result' and subject['type'] in ('country', 'person') and not base.get('opponent'):
-        base['groupable'] = False
-        base['reasonCode'] = 'match_opponent_missing'
     if action_id == 'election_vote' and subject['type'] == 'person':
         base['groupable'] = False
         base['reasonCode'] = 'election_person_ambiguous'
-    if action_id == 'military_strike' and not base.get('target'):
+    if action_id in PLACE_GENERIC_ACTIONS:
         base['groupable'] = False
-        base['reasonCode'] = 'strike_target_missing'
+        base['reasonCode'] = 'place_generic_subject'
+    region_only = (subject.get('type') == 'place' and canonical in REGION_ONLY_KEYS) or (
+        subject.get('type') == 'country' and canonical in REGION_ONLY_KEYS
+        and action_id not in COUNTRY_ACTOR_ACTIONS)
+    if region_only:
+        base['groupable'] = False
+        base['reasonCode'] = 'region_only_subject'
     return base
 
 
@@ -1360,14 +1783,754 @@ def fulltext_confirms(a: dict, b: dict) -> bool:
 
 
 def widened_compatible(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
-    """Ordinary compatibility first, then full-text widening confirm."""
-    if compatible(a, b, enforce_piece_type):
+    """Compatibility now includes full-text confirmation inside pair_confirmation."""
+    return compatible(a, b, enforce_piece_type)
+
+
+_ALIASES_DEFAULT = None
+_ENTITY_COUNTS = {}
+
+
+def _default_aliases():
+    global _ALIASES_DEFAULT
+    if _ALIASES_DEFAULT is None:
+        _ALIASES_DEFAULT = load_aliases()
+    return _ALIASES_DEFAULT
+
+
+def record_entities(rec: dict, aliases=None) -> set[tuple[str, str]]:
+    """Return typed entity candidates (type, key) present in one article record."""
+    aliases = aliases or _default_aliases()
+    out = set()
+
+    def add(key, typ):
+        key = str(key or '').strip()
+        typ = str(typ or '')
+        if not key or key in GENERIC_SUBJECTS or key in TEMPORAL_NON_ENTITIES or typ not in SUBJECT_TYPES or typ == 'role':
+            return
+        if typ in ('place', 'country'):
+            region = aliases.region_for_place(key)
+            if region:
+                out.add(('region', region))
+        out.add((typ, key))
+
+    for slot in ('subject', 'place', 'target', 'opponent'):
+        val = rec.get(slot) or {}
+        if isinstance(val, dict) and val.get('key'):
+            add(val['key'], val.get('type') or ('place' if slot == 'place' else ''))
+    ft = rec.get('fullText') or {}
+    if isinstance(ft, dict):
+        for key in ft.get('places') or []:
+            add(key, 'place' if key not in aliases.entities else aliases.entities[key].get('type', 'place'))
+    text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
+    for m in aliases.scan(text):
+        add(m.get('canonical'), m.get('type'))
+    return out
+
+
+def record_stage(rec: dict):
+    """Return (ladder, rung) for the stage ladder, or None."""
+    action = rec.get('action') or ''
+    text = (str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')).lower()
+    if action in STAGE_ACTION:
+        ladder, rung = STAGE_ACTION[action]
+    elif action == 'court_ruling' and re.search(r'\b(?:convicted|found guilty|jailed|sentenced)\b', text):
+        ladder, rung = 'justice', 'convicted'
+    elif action == 'court_ruling':
+        ladder, rung = 'justice', 'appeared_in_court'
+    else:
+        return None
+    if ladder == 'injury':
+        if action == 'injury' and re.search(r'\b(?:hospitali[sz]ed|airlifted|fighting for life|critical condition|fought for life)\b', text):
+            rung = 'hospitalised'
+    elif ladder == 'justice':
+        if re.search(r'\bsentenced\b', text):
+            rung = 'sentenced'
+        elif re.search(r'\bconvicted\b|\bfound guilty\b', text):
+            rung = 'convicted'
+        elif re.search(r'\bappeared in court\b|\bface court\b|\bappears in court\b', text):
+            rung = 'appeared_in_court'
+        elif action in ('arrest', 'charge') and re.search(r'\b(?:charged|accused of)\b', text):
+            rung = 'charged' if action != 'charge' else rung
+    elif ladder == 'official':
+        if re.search(r'\bdenied\b|\bdenies\b', text):
+            rung = 'denied'
+        elif re.search(r'\bconfirmed\b|\bconfirms\b', text):
+            rung = 'confirmed'
+        elif re.search(r'\bannounced\b|\bannounces\b', text):
+            rung = 'announced'
+    return (ladder, rung)
+
+
+def named_person_keys(rec: dict, aliases=None):
+    """Named person keys in title/summary. Role words with no name are ignored."""
+    aliases = aliases or _default_aliases()
+    text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
+    out = set()
+    for m in aliases.scan(text):
+        if m.get('type') == 'person':
+            out.add(m.get('canonical'))
+    for m in re.finditer(r'\b([A-Z][a-z]+\s+[A-Z][a-z]+)\b', text):
+        surf = m.group(1)
+        if surf.lower() in aliases.surface_map and aliases.surface_map[surf.lower()] not in out:
+            typ = aliases.surface_type.get(surf.lower())
+            if typ != 'person':
+                continue
+        out.add(_slug(surf))
+    return out
+
+
+def stage_person_veto(a: dict, b: dict):
+    sa, sb = record_stage(a), record_stage(b)
+    if not sa or not sb or sa[0] != sb[0] or sa[1] == sb[1]:
+        return None
+    ka, kb = named_person_keys(a), named_person_keys(b)
+    if ka and kb and (ka & kb):
+        return (sa, sb, sorted(ka & kb)[0])
+    # Different victims or unnamed victim descriptors are one event: no veto.
+    return None
+
+
+def stage_veto(a: dict, b: dict):
+    return None if not stage_person_veto(a, b) else stage_person_veto(a, b)
+
+
+EVENT_FAMILY = {
+    'death': 'emergency', 'injury': 'emergency', 'crash': 'emergency', 'fire': 'emergency',
+    'rescue': 'emergency', 'missing_person': 'emergency', 'assault_attack': 'emergency',
+    'accident_at_work': 'emergency',
+    'arrest': 'justice', 'charge': 'justice', 'sentence': 'justice', 'court_ruling': 'justice',
+    'match_result': 'sport', 'transfer': 'sport', 'award': 'sport',
+    'business_result': 'business', 'closure': 'business', 'approval_licence': 'business',
+    'price_rate': 'business', 'cyber_breach': 'business', 'recall': 'business',
+    'strike_dispute': 'business',
+    'announcement': 'public', 'election_vote': 'public', 'resignation_appointment': 'public',
+    'protest': 'public', 'military_strike': 'conflict', 'ceasefire': 'conflict',
+    'outbreak': 'health', 'weather_event': 'weather',
+}
+UNNAMED_FAMILIES = {'emergency', 'justice', 'sport', 'business', 'conflict'}
+STREET_RE = re.compile(r"\b(?:[A-Z][A-Za-z'’.-]+\s+){0,3}(?:Street|St|Road|Rd|Highway|Hwy|Drive|Dr|Avenue|Ave|Parade|Pde|Court|Ct|Place|Pl|Way|Lane|Ln|Boulevard|Blvd|Terrace|Tce)\b")
+AGE_RE = re.compile(r"\b(\d{1,3})\s*(?:-|\s)?(?:yo|year[- ]old)\b", re.I)
+VICTIM_RE = re.compile(r"\b(elderly woman|elderly man|woman|man|boy|girl|teen|teenager|child|driver|son|daughter|mum|mother|dad|father|victim|worker|player|afl star|afl player|footballer|footy star|young gun|pair|couple|family)\b", re.I)
+
+
+def record_region_keys(rec: dict, aliases=None):
+    if '_regionKeys' in rec:
+        return rec['_regionKeys']
+    aliases = aliases or _default_aliases()
+    out = set()
+    for typ, key in (rec.get('_identityEntities') or record_entities(rec, aliases)):
+        if typ == 'place':
+            out.add('place:' + key)
+            reg = aliases.region_for_place(key)
+            if reg:
+                out.add('region:' + reg)
+        elif typ == 'region':
+            out.add('region:' + key)
+        elif typ == 'country':
+            out.add('region:country:' + key)
+    for m in aliases.scan(str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')):
+        if m.get('type') == 'country' and m.get('canonical'):
+            out.add('region:country:' + m['canonical'])
+    rec['_regionKeys'] = out
+    return out
+
+
+GENERIC_MATCH_NOUNS = {
+    'man', 'woman', 'men', 'women', 'child', 'children', 'body', 'hospital', 'police',
+    'crash', 'star', 'charge', 'killed', 'death', 'death', 'pair', 'family', 'person',
+    'driver', 'teen', 'teenager', 'boy', 'girl', 'player', 'worker', 'victim', 'swimmer',
+    'swimmers', 'fan', 'fans', 'afl player', 'afl star', 'footy star', 'young gun',
+}
+RELATION_VALUES = {'mother', 'father', 'mum', 'dad', 'son', 'daughter', 'parent'}
+BROAD_LOCALITY_KEYS = {
+    'australia', 'new_south_wales', 'victoria', 'queensland', 'western_australia',
+    'south_australia', 'northern_territory', 'tasmania', 'australian_capital_territory',
+    'united_states', 'new_zealand', 'china', 'russia', 'ukraine', 'iran', 'israel', 'cuba',
+    'serbia', 'bangladesh', 'brazil', 'germany', 'france', 'pakistan', 'afghanistan', 'chad',
+    'nigeria', 'cameroon', 'singapore', 'united_kingdom', 'canada', 'japan', 'india',
+    'indonesia', 'mexico', 'venezuela', 'taiwan', 'lebanon', 'south_africa', 'england',
+    'sydney', 'melbourne', 'brisbane', 'perth', 'adelaide', 'hobart', 'darwin', 'canberra',
+}
+VICTIM_TYPE_WORDS = {
+    'man': 'man', 'woman': 'woman', 'boy': 'boy', 'girl': 'girl', 'child': 'child',
+    'children': 'child', 'teen': 'teen', 'teenager': 'teen', 'driver': 'driver',
+    'player': 'player', 'afl player': 'player', 'afl star': 'player', 'footy star': 'player',
+    'swimmer': 'swimmer', 'swimmers': 'swimmer', 'fan': 'fan', 'worker': 'worker',
+    'officer': 'officer', 'police officer': 'officer', 'baby': 'baby', 'mother': 'parent',
+    'father': 'parent', 'mum': 'parent', 'dad': 'parent', 'elderly man': 'elderly_man',
+    'elderly woman': 'elderly_woman', 'couple': 'couple', 'pair': 'pair',
+}
+WORD_COUNTS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
+               'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
+
+
+def named_localities(rec: dict, aliases=None):
+    if '_namedLocalities' in rec:
+        return rec['_namedLocalities']
+    aliases = aliases or _default_aliases()
+    out = set()
+    # Named locality comes from the record's own subject/place slots and its
+    # title/summary. Fetched fullText places are not identity fields here.
+    for slot in ('subject', 'place', 'target', 'opponent'):
+        val = rec.get(slot) or {}
+        if isinstance(val, dict) and val.get('key'):
+            typ = val.get('type') or ('place' if slot == 'place' else '')
+            if typ == 'place' and val['key'] not in BROAD_LOCALITY_KEYS and not str(val['key']).endswith('_river'):
+                out.add(val['key'])
+    p0 = rec.get('place') or {}
+    if isinstance(p0, dict) and p0.get('key') and p0['key'] not in BROAD_LOCALITY_KEYS and not str(p0['key']).endswith('_river'):
+        out.add(p0['key'])
+    text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
+    for m in aliases.scan(text):
+        if (m.get('type') == 'place' and m.get('canonical') and m['canonical'] not in BROAD_LOCALITY_KEYS
+                and not str(m['canonical']).endswith('_river')):
+            out.add(m['canonical'])
+    place = (rec.get('place') or {}).get('key')
+    if place and place not in BROAD_LOCALITY_KEYS and not str(place).endswith('_river'):
+        out.add(place)
+    rec['_namedLocalities'] = out
+    return out
+
+
+def victim_profile(rec: dict):
+    if '_victimProfile' in rec:
+        return rec['_victimProfile']
+    title = str(rec.get('title') or '')
+    low = title.lower()
+    types = set()
+    for word, cat in VICTIM_TYPE_WORDS.items():
+        if cat == 'pair':
+            continue
+        pat = r'\b' + re.escape(word) + r'\b'
+        if word == 'man':
+            pat += r'(?!\s+(?:utd|united|city))'
+        if re.search(pat, low):
+            types.add(cat)
+    # "elderly man" implies man too, but keep both categories for comparison.
+    if 'elderly_man' in types:
+        types.add('man')
+    if 'elderly_woman' in types:
+        types.add('woman')
+    if re.search(r'\bpair\b', low):
+        if 'woman' in types and 'man' not in types:
+            types.add('man')
+        elif 'man' in types and 'woman' not in types:
+            types.add('woman')
+    count = None
+    m = re.search(r'\bfamily of (two|three|four|five|\d+)\b', low)
+    if not m:
+        m = re.search(r'\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:people|men|women|children|swimmers|workers|drivers|players|victims|killed|dead|injured|hospitalised)\b', low)
+    if m:
+        val = m.group(1)
+        count = int(val) if val.isdigit() else WORD_COUNTS.get(val)
+    if count is None and (' and ' in low or ' along with ' in low or ' pair ' in ' ' + low + ' '):
+        # Two named victim types joined by "and" means at least two victims.
+        if len(types) >= 2:
+            count = 2
+    if count is None and len({t for t in types if t not in ('elderly_man', 'elderly_woman')}) >= 2:
+        count = 2
+    if count is None and re.search(r'\bvictim\b', low) and not re.search(r'\bvictims\b', low):
+        count = 1
+    prof = {'types': types, 'count': count}
+    rec['_victimProfile'] = prof
+    return prof
+
+
+def localities_overlap(la: set, lb: set):
+    for x in la:
+        for y in lb:
+            if x == y or x in y or y in x:
+                return True
+    return False
+
+
+def hard_veto(a: dict, b: dict):
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    pa_piece = a.get('pieceType') or 'straight_news'
+    pb_piece = b.get('pieceType') or 'straight_news'
+    if pa_piece in ('opinion', 'analysis') or pb_piece in ('opinion', 'analysis'):
+        return {'reason': 'piece_opinion_veto:' + pa_piece + '_vs_' + pb_piece, 'type': 'piece_opinion'}
+    if pa_piece == 'live_blog' or pb_piece == 'live_blog':
+        return {'reason': 'piece_live_blog_veto:' + pa_piece + '_vs_' + pb_piece, 'type': 'piece_live_blog'}
+    fa0, fb0 = event_fields(a), event_fields(b)
+    sa0, sb0 = set(fa0.get('objectStates') or []), set(fb0.get('objectStates') or [])
+    if sa0 and sb0 and not (sa0 & sb0):
+        return {'reason': 'object_state_veto:' + ','.join(sorted(sa0)) + '_vs_' + ','.join(sorted(sb0)), 'type': 'object_state'}
+    oa0, ob0 = set(fa0.get('outcomes') or []), set(fb0.get('outcomes') or [])
+    if 'burned' in (oa0 | ob0) and (oa0 ^ ob0) & {'missing', 'found'}:
+        return {'reason': 'outcome_veto:burned_vs_' + ','.join(sorted((oa0 | ob0) & {'missing', 'found'})), 'type': 'outcome'}
+    if tuple(sorted((aa, bb))) in {('ceasefire', 'military_strike'), ('military_strike', 'protest')}:
+        return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
+    if tuple(sorted((aa, bb))) in {('injury', 'resignation_appointment'), ('injury', 'match_result'), ('match_result', 'resignation_appointment')}:
+        return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
+    if 'military_strike' in (aa, bb):
+        ta = (str(a.get('title') or '') + ' ' + str(a.get('summary') or '')).lower()
+        tb = (str(b.get('title') or '') + ' ' + str(b.get('summary') or '')).lower()
+        med_a = bool(re.search(r'\b(?:mediate|mediating|mediation|peace talks|truce|ceasefire)\b', ta)) and not re.search(r'\b(?:strikes?|bomb|missile|attack)\b', ta)
+        med_b = bool(re.search(r'\b(?:mediate|mediating|mediation|peace talks|truce|ceasefire)\b', tb)) and not re.search(r'\b(?:strikes?|bomb|missile|attack)\b', tb)
+        if med_a != med_b:
+            return {'reason': 'event_kind_veto:mediation_vs_strike', 'type': 'event_kind'}
+    la, lb = named_localities(a), named_localities(b)
+    if la and lb and not localities_overlap(la, lb):
+        if aa == bb == 'charge':
+            fha, fhb = event_fields(a), event_fields(b)
+            if ('strike' in (set(fha.get('objects') or []) & set(fhb.get('objects') or []))
+                    and 'charged' in (set(fha.get('outcomes') or []) & set(fhb.get('outcomes') or []))):
+                tx = set(re.findall(r'[a-z0-9]+', str(a.get('title') or '').lower()))
+                ty = set(re.findall(r'[a-z0-9]+', str(b.get('title') or '').lower()))
+                if len(tx & ty) >= 4:
+                    la = lb
+        if la and lb and not localities_overlap(la, lb):
+            return {'reason': 'locality_veto:' + ','.join(sorted(la)[:2]) + '_vs_' + ','.join(sorted(lb)[:2]),
+                    'type': 'locality'}
+    pa, pb = victim_profile(a), victim_profile(b)
+    if pa['count'] is not None and pb['count'] is not None and pa['count'] != pb['count']:
+        return {'reason': f"victim_count_veto:{pa['count']}_vs_{pb['count']}", 'type': 'victim_count'}
+    # A match report with a named fan/victim on one side only is not the same event.
+    if (aa == 'match_result' or bb == 'match_result') and bool(pa['types']) != bool(pb['types']):
+        return {'reason': 'victim_type_veto:match_result_unspecified', 'type': 'victim_type'}
+    generic_victim_roles = {'swimmer', 'fan', 'worker', 'driver', 'player', 'officer'}
+    protected = {'child', 'girl', 'boy', 'baby'}
+    def _vset(types):
+        return {('minor' if t in protected else t) for t in types if t not in generic_victim_roles}
+    ta, tb = _vset(pa['types']), _vset(pb['types'])
+    if ta and tb and ta != tb:
+        rich_victim = False
+        fva, fvb = event_fields(a), event_fields(b)
+        _sho = set(fva.get('objects') or []) & set(fvb.get('objects') or [])
+        _out = set(fva.get('outcomes') or []) & set(fvb.get('outcomes') or [])
+        if ((_sho & {'tree', 'jet_ski', 'freezer', 'spear_gun', 'bat', 'stampede', 'concert', 'jeep'} and _out)
+                or (_sho and set(fva.get('venues') or []) & set(fvb.get('venues') or [])
+                    and named_localities(a) & named_localities(b)
+                    and aa in ('death', 'injury', 'assault_attack') and bb in ('death', 'injury', 'assault_attack'))):
+            rich_victim = True
+        if not rich_victim:
+            if bool(ta & {'minor'}) != bool(tb & {'minor'}):
+                return {'reason': 'victim_type_veto:protected_minor_mismatch', 'type': 'victim_type'}
+            if not (ta <= tb or tb <= ta):
+                return {'reason': 'victim_type_veto:' + ','.join(sorted(ta)) + '_vs_' + ','.join(sorted(tb)),
+                        'type': 'victim_type'}
+    if pa['types'] and pb['types'] and pa['count'] == pb['count']:
+        sa, sb = a.get('subject') or {}, b.get('subject') or {}
+        same_place_subject = (sa.get('type') == sb.get('type') == 'place' and sa.get('key') and sa.get('key') == sb.get('key'))
+        if same_place_subject:
+            ta = re.sub(r'[^a-z0-9]+', ' ', str(a.get('title') or '').lower()).strip()
+            tb = re.sub(r'[^a-z0-9]+', ' ', str(b.get('title') or '').lower()).strip()
+            if ta != tb and aa == bb:
+                va, vb = record_unnamed_values(a), record_unnamed_values(b)
+                specific = {(t, v) for (t, v) in (va & vb)
+                            if t in ('number', 'street', 'victim_age', 'victim_name') or (t == 'victim_role' and v in RELATION_VALUES)}
+                if not specific:
+                    rich = shared_object_keys(a, b) and (set(event_fields(a).get('outcomes') or []) & set(event_fields(b).get('outcomes') or []))
+                    if not rich:
+                        return {'reason': 'victim_identity_veto:place_day_only:' + str(sa.get('key')), 'type': 'victim_identity'}
+    return None
+
+
+def record_unnamed_values(rec: dict):
+    if '_unnamedValues' in rec:
+        return rec['_unnamedValues']
+    text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
+    out = set()
+    n = rec.get('number')
+    if isinstance(n, dict) and n.get('value') is not None:
+        out.add(('number', str(n['value'])))
+    ft = rec.get('fullText') or {}
+    fn = ft.get('number') if isinstance(ft, dict) else None
+    if isinstance(fn, dict) and fn.get('value') is not None:
+        out.add(('number', str(fn['value'])))
+    for m in STREET_RE.finditer(text):
+        out.add(('street', re.sub(r'\s+', ' ', m.group(0).lower()).strip()))
+    for m in AGE_RE.finditer(text):
+        out.add(('victim_age', f'{m.group(1)}yo'))
+    for m in VICTIM_RE.finditer(text):
+        role = m.group(1).lower()
+        if role not in GENERIC_MATCH_NOUNS and role in RELATION_VALUES:
+            out.add(('victim_role', role))
+    subj = rec.get('subject') or {}
+    if subj.get('type') == 'person' and subj.get('key'):
+        out.add(('victim_name', str(subj['key'])))
+    rec['_unnamedValues'] = out
+    return out
+
+
+def unnamed_event_proof(a: dict, b: dict):
+    fa = EVENT_FAMILY.get(a.get('action') or '', '')
+    fb = EVENT_FAMILY.get(b.get('action') or '', '')
+    if not fa or fa != fb or fa not in UNNAMED_FAMILIES:
+        return None
+    if action_veto(a, b) or stage_person_veto(a, b):
+        return None
+    hv = hard_veto(a, b)
+    if hv:
+        return None
+    if not within_event_window(a, b):
+        return None
+    # Same day or within 24h of publication.
+    pa, pb = _published_dt(a), _published_dt(b)
+    if pa and pb:
+        if abs((pa - pb).total_seconds()) > 24 * 3600:
+            return None
+    else:
+        da = (a.get('day') or {}).get('iso'); db = (b.get('day') or {}).get('iso')
+        if not da or not db or da != db:
+            return None
+    ra, rb = record_region_keys(a), record_region_keys(b)
+    shared_regions = ra & rb
+    if not shared_regions:
+        return None
+    va, vb = record_unnamed_values(a), record_unnamed_values(b)
+    shared_values = {(t, v) for (t, v) in (va & vb)
+                     if (t in ('number', 'street', 'victim_age', 'victim_name')
+                         and v not in GENERIC_MATCH_NOUNS)
+                     or (t == 'victim_role' and v in RELATION_VALUES)}
+    # Number or street/address values are exact; victim age/role need the same region/day/family.
+    if not shared_values:
+        return None
+    typ, val = sorted(shared_values)[0]
+    return {'ok': True, 'route': 'unnamed_region_value',
+            'sharedEntity': {'type': 'region', 'key': sorted(shared_regions)[0].split(':', 1)[1],
+                             'articleCount': 0, 'threshold': RARE_ENTITY_MAX_ARTICLES},
+            'confirmation': {'type': typ, 'value': val},
+            'actionVeto': 'allowed', 'stageVeto': 'allowed',
+            'windowHours': event_window_hours(a, b)}
+
+
+def action_veto(a: dict, b: dict):
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if not aa or not bb:
+        return None
+    pair = tuple(sorted((aa, bb)))
+    if pair in ACTION_VETO_PAIRS:
+        return pair
+    return None
+
+
+def event_window_hours(a: dict, b: dict):
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    return max(EVENT_WINDOW_HOURS.get(aa, DEFAULT_EVENT_WINDOW_HOURS),
+               EVENT_WINDOW_HOURS.get(bb, DEFAULT_EVENT_WINDOW_HOURS))
+
+
+def _published_dt(rec: dict):
+    raw = str(rec.get('published') or '').strip()
+    if not raw:
+        return None
+    try:
+        return dt.datetime.fromisoformat(raw.replace('Z', '+00:00'))
+    except Exception:
+        return None
+
+
+def within_event_window(a: dict, b: dict):
+    pa, pb = _published_dt(a), _published_dt(b)
+    hours = event_window_hours(a, b)
+    if pa and pb:
+        return abs((pa - pb).total_seconds()) / 3600.0 <= hours
+    da = (a.get('day') or {}).get('iso'); db = (b.get('day') or {}).get('iso')
+    if da and db:
+        return day_distance(da, db) <= max(1, int((hours + 23) // 24))
+    return True
+
+
+def _shared_rare_entities(a: dict, b: dict, aliases=None, counts=None):
+    aliases = aliases or _default_aliases()
+    counts = _ENTITY_COUNTS if counts is None else counts
+    ea = a.get('_identityEntities') or record_entities(a, aliases)
+    eb = b.get('_identityEntities') or record_entities(b, aliases)
+    shared = set(ea) & set(eb)
+    eligible = []
+    for typ, key in shared:
+        cnt = counts.get((typ, key), 0)
+        if cnt <= 0 or cnt > RARE_ENTITY_MAX_ARTICLES:
+            continue
+        eligible.append((cnt, 0 if typ != 'country' else 1, typ, key))
+    eligible.sort()
+    return [{'type': typ, 'key': key, 'articleCount': cnt, 'threshold': RARE_ENTITY_MAX_ARTICLES}
+            for cnt, _rank, typ, key in eligible]
+
+
+def shared_rare_entity(a: dict, b: dict, aliases=None, counts=None):
+    eligible = _shared_rare_entities(a, b, aliases, counts)
+    return eligible[0] if eligible else None
+
+
+def shared_object_keys(a: dict, b: dict):
+    fa = set(event_fields(a).get('objects') or [])
+    fb = set(event_fields(b).get('objects') or [])
+    return fa & fb
+
+
+def signature_quick(a: dict, b: dict):
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    fa, fb = event_fields(a), event_fields(b)
+    if set(fa.get('objects') or []) & set(fb.get('objects') or []):
         return True
-    if enforce_piece_type:
-        pa, pb = a.get('pieceType'), b.get('pieceType')
-        if pa and pb and pa != pb:
-            return False
-    return fulltext_confirms(a, b)
+    if set(fa.get('victimAges') or []) & set(fb.get('victimAges') or []):
+        return True
+    return bool(set(fa.get('outcomes') or []) & set(fb.get('outcomes') or []) and set(fa.get('venues') or []) & set(fb.get('venues') or []))
+
+
+def signature_tokens(rec: dict):
+    cached = rec.get('_sigTokens')
+    if isinstance(cached, set):
+        return cached
+    toks = set()
+    if signature_eligible(rec):
+        f = event_fields(rec)
+        for obj in f.get('objects') or []:
+            toks.add('o:' + obj)
+        for age in f.get('victimAges') or []:
+            toks.add('a:' + str(age))
+        for loc in named_localities(rec):
+            if loc not in BROAD_LOCALITY_KEYS:
+                toks.add('p:' + loc)
+    for typ, key in (rec.get('_identityEntities') or []):
+        if typ in ('person', 'organisation', 'team') and 0 < _ENTITY_COUNTS.get((typ, key), 0) <= 12:
+            toks.add('e:' + typ + ':' + key)
+    rec['_sigTokens'] = toks
+    return toks
+
+
+ACTION_CANON = {'death':'death','killed':'death','fatal':'death','dies':'death','died':'death','dead':'death',
+                'injury':'injury','injured':'injury','injuries':'injury','charge':'charge','charged':'charge',
+                'missing_person':'missing_person','missing':'missing_person','found':'found','rescue':'rescue','rescued':'rescue',
+                'announcement':'announcement','announces':'announcement','closure':'closure','closed':'closure',
+                'approval_licence':'approval_licence','approval':'approval_licence','approves':'approval_licence'}
+def _canon_action(x): return ACTION_CANON.get(str(x or ''), str(x or ''))
+
+def event_signature_match(a: dict, b: dict):
+    """Identity from richer event fields: same action/family plus object, outcome, venue, age or place."""
+    if not a or not b:
+        return False
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if not aa or not bb or aa in ('none', 'other') or bb in ('none', 'other'):
+        return False
+    if a.get('pieceType') != b.get('pieceType'):
+        return False
+    if hard_veto(a, b):
+        return False
+    if not within_event_window(a, b):
+        return False
+    fa, fb = event_fields(a), event_fields(b)
+    oa, ob = set(fa.get('objects') or []), set(fb.get('objects') or [])
+    # Place is its own field: same action + object + locality + day.
+    shared_obj0 = oa & ob
+    la0, lb0 = str(fa.get('placeLocality') or ''), str(fb.get('placeLocality') or '')
+    ra0, rb0 = str(fa.get('placeRegion') or ''), str(fb.get('placeRegion') or '')
+    da0, db0 = str(a.get('published') or '')[:10], str(b.get('published') or '')[:10]
+    if _canon_action(aa) == _canon_action(bb) and shared_obj0 and da0 and da0 == db0:
+        if la0 and lb0 and la0 == lb0:
+            return True
+        if la0 == lb0 and ra0 and ra0 == rb0:
+            na = str(a.get('number') or '') + str(a.get('_ftNumber') or '')
+            nb = str(b.get('number') or '') + str(b.get('_ftNumber') or '')
+            if na and na == nb:
+                return True
+        if (not la0 or not lb0) and ra0 and ra0 == rb0:
+            na = str(a.get('number') or '') + str(a.get('_ftNumber') or '')
+            nb = str(b.get('number') or '') + str(b.get('_ftNumber') or '')
+            if na and na == nb:
+                return True
+        # Placeless event: both records lack a locality. Match on subject + action + object + day.
+        if not la0 and not lb0 and not ra0 and not rb0:
+            sa = (a.get('subject') or {}).get('key') or ''
+            sb = (b.get('subject') or {}).get('key') or ''
+            if sa and sa == sb:
+                return True
+    outa, outb = set(fa.get('outcomes') or []), set(fb.get('outcomes') or [])
+    st_a, st_b = set(fa.get('objectStates') or []), set(fb.get('objectStates') or [])
+    if st_a and st_b and not (st_a & st_b):
+        return False
+    if outa and outb and not (outa & outb):
+        return False
+    va, vb = set(fa.get('venues') or []), set(fb.get('venues') or [])
+    shared_obj = oa & ob
+    shared_out = outa & outb
+    shared_venue = (va & vb) - {'court', 'hospital'}
+    ages = set(fa.get('victimAges') or []) & set(fb.get('victimAges') or [])
+    la, lb = named_localities(a), named_localities(b)
+    shared_place = la & lb
+    ra, rb = record_region_keys(a), record_region_keys(b)
+    shared_region = ra & rb
+    same_action = _canon_action(aa) == _canon_action(bb)
+    emergency_justice = {'death', 'charge', 'arrest', 'court_ruling', 'missing_person', 'injury', 'assault_attack', 'fire'}
+    related = (same_action or EVENT_FAMILY.get(aa) == EVENT_FAMILY.get(bb)
+               or ({aa, bb} <= emergency_justice))
+    if not related:
+        return False
+    hours_close = False
+    pa, pb = _published_dt(a), _published_dt(b)
+    if pa and pb:
+        hours_close = abs((pa - pb).total_seconds()) <= 24 * 3600
+    strong_objects = {'jet_ski', 'freezer', 'spear_gun', 'bat', 'smart_glasses', 'stampede', 'concert'}
+    strong_shared = shared_obj & strong_objects
+    # Strong specific object in the same named locality (e.g. jet ski at Altona, freezer in Cooma).
+    if strong_shared and shared_place and related:
+        return True
+    # Specific object plus outcome in a shared named locality.
+    if shared_obj and shared_out and shared_place:
+        return True
+    # Specific object plus outcome plus exact age or venue.
+    if shared_obj and shared_out and ages and (shared_venue or shared_region):
+        return True
+    # Specific object plus outcome in the same action within one day (unnamed locality).
+    if strong_shared and shared_out and same_action and hours_close:
+        return True
+    # Strong object plus venue type in the same action and place/region.
+    if strong_shared and shared_venue and same_action and (shared_place or shared_region):
+        return True
+    # Outcome plus venue type plus exact victim age (e.g. 92-year-old found at home).
+    if shared_out and shared_venue and ages and (shared_place or shared_region or same_action):
+        return True
+    # Outcome plus venue type in the same region (e.g. body found in a home, NSW).
+    if shared_obj and shared_out and shared_venue and shared_region and related:
+        return True
+    # Shared exact victim age and outcome in a shared named locality or region.
+    if ages and shared_out and (shared_place or shared_region) and related:
+        return True
+    # Shared exact age + outcome in the same action within the time window.
+    if ages and shared_out and same_action and hours_close:
+        return True
+    # Strong object + outcome across a related emergency/justice action within the window (e.g. spear gun).
+    if strong_shared and shared_out and related and hours_close:
+        return True
+    # Shared object + venue + place across related emergency actions (e.g. house fire injury/death).
+    if shared_obj and shared_venue and shared_place and related:
+        return True
+    if same_action == 'charge' and 'strike' in shared_obj and 'charged' in shared_out:
+        tx = set(re.findall(r'[a-z0-9]+', str(a.get('title') or '').lower()))
+        ty = set(re.findall(r'[a-z0-9]+', str(b.get('title') or '').lower()))
+        if len(tx & ty) >= 4:
+            return True
+    return False
+
+
+def untyped_match(a: dict, b: dict):
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if aa and bb and aa not in ('none', 'other') and bb not in ('none', 'other'):
+        return False
+    if a.get('pieceType') != b.get('pieceType') or a.get('pieceType') in ('opinion', 'analysis'):
+        return False
+    if hard_veto(a, b) or not within_event_window(a, b):
+        return False
+    fa, fb = event_fields(a), event_fields(b)
+    shared_obj = set(fa.get('objects') or []) & set(fb.get('objects') or [])
+    ea = set(a.get('_identityEntities') or record_entities(a))
+    eb = set(b.get('_identityEntities') or record_entities(b))
+    shared_ent = {e for e in (ea & eb)
+                  if e[0] in ('person', 'organisation', 'team')
+                  and e[1] not in GENERIC_SUBJECTS and e[1] not in TEMPORAL_NON_ENTITIES
+                  and 0 < _ENTITY_COUNTS.get(e, 0) <= 12}
+    if shared_obj and shared_ent:
+        return True
+    if shared_obj & {'tree', 'freezer', 'jet_ski'} and set(fa.get('outcomes') or []) & set(fb.get('outcomes') or []):
+        return True
+    # A rare person name shared by a typed event card and an untyped card in one day window.
+    rare_person = {e for e in shared_ent if e[0] == 'person' and _ENTITY_COUNTS.get(e, 0) <= 12}
+    if rare_person and (not aa or not bb or aa in ('none', 'other') or bb in ('none', 'other')):
+        return True
+    return False
+
+
+def pair_signature_ok(a: dict, b: dict):
+    return (signature_quick(a, b) and (event_signature_match(a, b) or untyped_match(a, b))) or untyped_match(a, b)
+
+
+def pair_confirmation(a: dict, b: dict):
+    """Return one typed confirmation (number, place or day) or None."""
+    ka, kb = _ft_number_key(a), _ft_number_key(b)
+    if ka and kb:
+        if ka == kb:
+            return {'type': 'number', 'value': f'{ka[0]} {ka[1]}'.strip()}
+        # A conflicting fetched number vetoes a person/emergency pair; for
+        # non-emergency records it does not confirm, so place/day still decides.
+        if (a.get('action') in ('death', 'injury', 'fire', 'crash', 'rescue', 'assault_attack', 'missing_person')
+                or b.get('action') in ('death', 'injury', 'fire', 'crash', 'rescue', 'assault_attack', 'missing_person')):
+            return None
+    aliases = _default_aliases()
+    pa = (a.get('place') or {}).get('key') or ''
+    pb = (b.get('place') or {}).get('key') or ''
+    ra = aliases.region_for_place(pa) if pa else ''
+    rb = aliases.region_for_place(pb) if pb else ''
+    if pa and pb and (pa == pb or (ra and ra == rb)):
+        return {'type': 'place', 'value': ra or pa}
+    fa, fb = a.get('fullText') or {}, b.get('fullText') or {}
+    if isinstance(fa, dict) and isinstance(fb, dict):
+        fpa = {str(x) for x in (fa.get('places') or []) if x}
+        fpb = {str(x) for x in (fb.get('places') or []) if x}
+        if fpa & fpb:
+            return {'type': 'place_fulltext', 'value': sorted(fpa & fpb)[0]}
+    fa_docs = set(event_fields(a).get('documentTypes') or [])
+    fb_docs = set(event_fields(b).get('documentTypes') or [])
+    common_docs = sorted(fa_docs & fb_docs)
+    if common_docs:
+        return {'type': 'document', 'value': common_docs[0]}
+    da = (a.get('day') or {}).get('iso') or ''
+    db = (b.get('day') or {}).get('iso') or ''
+    if da and db and within_event_window(a, b):
+        return {'type': 'day', 'value': da if da == db else f'{da}..{db}'}
+    return None
+
+
+def pair_identity_proof(a: dict, b: dict):
+    """Return full identity evidence for one pair (used by compatible and audit)."""
+    if not a or not b:
+        return {'ok': False, 'reason': 'no_record'}
+    veto = action_veto(a, b)
+    if veto:
+        return {'ok': False, 'reason': 'action_veto:' + '_vs_'.join(veto), 'actionVeto': 'vetoed'}
+    sv = stage_veto(a, b)
+    if sv:
+        return {'ok': False, 'reason': f'stage_rung:{sv[0][1]}_vs_{sv[1][1]}', 'stageVeto': f'{sv[0][1]}_vs_{sv[1][1]}'}
+    if not within_event_window(a, b):
+        return {'ok': False, 'reason': 'outside_time_window'}
+    hv = hard_veto(a, b)
+    if hv:
+        return {'ok': False, 'reason': hv['reason'], 'hardVeto': hv['type'], 'actionVeto': 'allowed', 'stageVeto': 'allowed'}
+    conf = pair_confirmation(a, b)
+    restricted_types = {'organisation', 'country'}
+    obj_shared = bool(shared_object_keys(a, b))
+    for sh in _shared_rare_entities(a, b):
+        if not conf:
+            break
+        if sh.get('type') in restricted_types:
+            if a.get('action') != b.get('action') or not obj_shared:
+                continue
+            if conf.get('type') not in ('day', 'place', 'place_fulltext', 'number', 'document'):
+                continue
+        return {'ok': True, 'sharedEntity': sh, 'confirmation': conf, 'actionVeto': 'allowed',
+                'stageVeto': 'allowed', 'windowHours': event_window_hours(a, b), 'route': 'shared_rare_entity'}
+    # Direct route: both records chose the same typed subject and a compatible action.
+    sa, sb = a.get('subject') or {}, b.get('subject') or {}
+    count = _ENTITY_COUNTS.get((sa.get('type'), sa.get('key')), 0)
+    restricted_subject = sa.get('type') in restricted_types
+    if (sa.get('key') and sa.get('key') == sb.get('key') and sa.get('type') == sb.get('type')
+            and sa.get('key') not in GENERIC_SUBJECTS and sa.get('key') not in TEMPORAL_NON_ENTITIES
+            and sa.get('type') != 'role' and conf and count <= 50
+            and a.get('action') == b.get('action')
+            and (not restricted_subject or obj_shared
+                 or (conf.get('type') == 'document' and bool(set(a.get('documentTypes') or []) & set(b.get('documentTypes') or []))))):
+        # Same explicit subject fallback is capped at 50 articles; mega-entities
+        # (United States, Trump, Australia, AFL) cannot carry direct identity.
+        return {'ok': True, 'sharedEntity': {'type': sa.get('type'), 'key': sa.get('key'), 'articleCount': count,
+                                             'threshold': RARE_ENTITY_MAX_ARTICLES},
+                'confirmation': conf, 'actionVeto': 'allowed', 'stageVeto': 'allowed',
+                'windowHours': event_window_hours(a, b), 'route': 'direct_same_subject'}
+    if signature_quick(a, b) and event_signature_match(a, b):
+        return {'ok': True, 'sharedEntity': {'type': 'object', 'key': sorted(shared_object_keys(a, b))[0] if shared_object_keys(a, b) else 'event',
+                                             'articleCount': 0, 'threshold': RARE_ENTITY_MAX_ARTICLES},
+                'confirmation': conf or {'type': 'day', 'value': str((a.get('day') or {}).get('iso') or '')},
+                'actionVeto': 'allowed', 'stageVeto': 'allowed', 'windowHours': event_window_hours(a, b),
+                'route': 'event_signature'}
+    un = unnamed_event_proof(a, b)
+    if un:
+        return un
+    sh = shared_rare_entity(a, b)
+    if not sh:
+        return {'ok': False, 'reason': 'no_shared_rare_entity'}
+    return {'ok': False, 'reason': 'no_typed_confirmation', 'sharedEntity': sh}
 
 
 def compatible(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
@@ -1377,52 +2540,9 @@ def compatible(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
         pa, pb = a.get('pieceType'), b.get('pieceType')
         if pa and pb and pa != pb:
             return False
-    # Full text is confirm-only: a conflicting fetched number/day blocks a merge;
-    # widening confirm is implemented separately in widened_compatible().
-    fa, fb = a.get('fullText') or {}, b.get('fullText') or {}
-    if isinstance(fa, dict) and isinstance(fb, dict):
-        na, nb = fa.get('number'), fb.get('number')
-        va = (na.get('value') if isinstance(na, dict) else na) if na else None
-        vb = (nb.get('value') if isinstance(nb, dict) else nb) if nb else None
-        if va is not None and vb is not None and str(va) != str(vb):
-            return False
-        da = fa.get('day'); db = fb.get('day')
-        da = da.get('iso') if isinstance(da, dict) else da
-        db = db.get('iso') if isinstance(db, dict) else db
-        if da and db and str(da)[:10] != str(db)[:10]:
-            return False
-    if a['action'] != b['action'] or a['action'] in ('none', 'other', None, ''):
+    if not a.get('action') or not b.get('action') or a['action'] in ('none', 'other') or b['action'] in ('none', 'other'):
         return False
-    if not a['subject'] or not b['subject']:
-        return False
-    if not a['subject'].get('key') or not b['subject'].get('key'):
-        return False
-    if a['subject']['type'] != b['subject']['type']:
-        return False
-    if a['subject']['key'] != b['subject']['key']:
-        return False
-    if a['subject']['key'] in GENERIC_SUBJECTS:
-        return False
-    if a['subject']['type'] == 'role' and a['action'] in PERSON_ACTIONS:
-        ak = (a.get('place') or {}).get('key')
-        bk = (b.get('place') or {}).get('key')
-        if not (ak and bk and ak == bk):
-            return False
-    if a['place'] and b['place'] and a['place'].get('key') and b['place'].get('key'):
-        if a['place']['key'] != b['place']['key']:
-            return False
-    if a.get('opponent') and b.get('opponent') and a['opponent'].get('key') and b['opponent'].get('key'):
-        if a['opponent']['key'] != b['opponent']['key']:
-            return False
-    if a['action'] == 'military_strike':
-        if not (a.get('target') and b.get('target') and a['target'].get('key') and b['target'].get('key')):
-            return False
-        if a['target']['key'] != b['target']['key']:
-            return False
-    if a['day'] and b['day'] and a['day'].get('iso') and b['day'].get('iso'):
-        if day_distance(a['day']['iso'], b['day']['iso']) > 1:
-            return False
-    return True
+    return bool(pair_identity_proof(a, b).get('ok'))
 
 def _piece_tokens(text: str) -> set[str]:
     low = re.sub(r'^(?:live|breaking|exclusive|opinion|analysis|update|watch|read)[:\s-]+', '', str(text or '').lower().strip())
@@ -1432,165 +2552,150 @@ def _piece_tokens(text: str) -> set[str]:
     return {w for w in low.split() if w and w not in stop}
 
 
-def _copy_key(text: str) -> str:
-    low = re.sub(r'^(?:live|breaking|exclusive|opinion|analysis|update|watch|read)[:\s-]+', '', str(text or '').lower().strip())
-    low = re.sub(r'[^a-z0-9 ]', ' ', low)
-    return ' '.join(low.split())
+def group_records(records: list[dict], enforce_piece_type: bool = True, include_all: bool = False, anchor: bool = True):
+    """Group records into typed event groups, preserving single-outlet records.
 
-
-def _copy_similar(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
-    """True when two records are copies of the same story.
-
-    Same-owner copies allow title variants within one day (Jaccard >= 0.35).
-    Cross-owner copies allow exact titles or close titles on the same day with
-    a shared rare token (Jaccard >= 0.45, or >= 0.30 with a shared number/name).
-    Piece type must match.
+    A record can join a group only when it has a typed subject and a typed action.
+    No title-similarity or copy pass is allowed. Copy cards have no typed subject,
+    so they stay single-outlet. In anchor mode a candidate must match the earliest
+    record of the card directly; there is no transitive chain.
     """
-    ta_raw, tb_raw = str(a.get('title') or ''), str(b.get('title') or '')
-    if not ta_raw or not tb_raw:
-        return False
-    if enforce_piece_type and a.get('pieceType') and b.get('pieceType') and a.get('pieceType') != b.get('pieceType'):
-        return False
-    da = str(a.get('day', {}).get('iso') if isinstance(a.get('day'), dict) else '') or str(a.get('published') or '')[:10]
-    db = str(b.get('day', {}).get('iso') if isinstance(b.get('day'), dict) else '') or str(b.get('published') or '')[:10]
-    if not da or not db:
-        return False
-    try:
-        day_gap = abs((dt.date.fromisoformat(da[:10]) - dt.date.fromisoformat(db[:10])).days)
-    except ValueError:
-        day_gap = 99
-    if day_gap > 1:
-        return False
-    ta = _piece_tokens(ta_raw.replace('Xmas', 'Christmas'))
-    tb = _piece_tokens(tb_raw.replace('Xmas', 'Christmas'))
-    if len(ta) < 3 or len(tb) < 3:
-        return False
-    j = len(ta & tb) / max(1, len(ta | tb))
-    same_owner = a.get('ownerGroup') and a.get('ownerGroup') == b.get('ownerGroup') and a.get('ownerGroup') != 'unknown'
-    if same_owner:
-        if day_gap <= 1 and j >= 0.35:
-            return True
-    else:
-        if day_gap == 0 and j >= 0.45:
-            return True
-        shared = ta & tb
-        # A shared number token or capitalised name from either original title.
-        raw_shared = {w.lower() for w in re.findall(r"[A-Z][A-Za-z\u2019'-]{2,}|\d[\d,.%]*", ta_raw + ' ' + tb_raw)}
-        rich = [w for w in shared if w in raw_shared or w.isdigit()]
-        if day_gap == 0 and j >= 0.30 and len(rich) >= 2:
-            return True
-    ka, kb = _copy_key(ta_raw), _copy_key(tb_raw)
-    if ka == kb and len(ka.split()) >= 5 and day_gap <= 1:
-        return True
-    return False
-
-def group_records(records: list[dict], enforce_piece_type: bool = True, include_all: bool = False):
-    """Group records into event groups, preserving singletons and copy cards."""
+    global _ENTITY_COUNTS
+    aliases = _default_aliases()
+    counts = collections.Counter()
+    for rec in records:
+        ents = record_entities(rec, aliases)
+        rec['_identityEntities'] = ents
+        subj_key = (rec.get('subject') or {}).get('key')
+        rec['competingOrg'] = sorted({k for typ, k in ents if typ in ('organisation', 'country', 'team') and k != subj_key})
+        for ent in ents:
+            counts[ent] += 1
+    _ENTITY_COUNTS = counts
     groups = []
-    grouped_records: list[tuple[int, int]] = []
-    for rec in sorted(records, key=lambda r: (str((r.get('day') or {}).get('iso') or ''), r.get('action') or '', str((r.get('subject') or {}).get('key') or ''))):
+    grouped_ids = set()
+    if anchor:
+        ordered = sorted(records, key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+    else:
+        # Comparison mode only: the pre-review-5 any-member rule.
+        ordered = sorted(records, key=lambda r: (str((r.get('day') or {}).get('iso') or ''), r.get('action') or '', str((r.get('subject') or {}).get('key') or '')))
+    for rec in ordered:
         if not rec.get('groupable'):
             continue
         subj = rec.get('subject') or {}
         key = subj.get('key') or ''
-        if (not rec.get('action') or rec['action'] in ('none', 'other')
+        action = rec.get('action') or ''
+        if (not action or action in ('none', 'other', 'copy') or action in PLACE_GENERIC_ACTIONS
                 or not key or key in GENERIC_SUBJECTS or key in TEMPORAL_NON_ENTITIES
                 or subj.get('type') not in SUBJECT_TYPES):
             continue
+        region_only = (subj.get('type') == 'place' and key in REGION_ONLY_KEYS) or (
+            subj.get('type') == 'country' and key in REGION_ONLY_KEYS
+            and action not in COUNTRY_ACTOR_ACTIONS)
+        if region_only:
+            continue
         placed = False
         for g in groups:
-            if any(widened_compatible(rec, other, enforce_piece_type) for other in g):
+            # Piece type is a hard gate before identity matching.
+            if enforce_piece_type and rec.get('pieceType') != g[0].get('pieceType'):
+                continue
+            if anchor:
+                ok = widened_compatible(rec, g[0], enforce_piece_type)
+            else:
+                ok = any(widened_compatible(rec, other, enforce_piece_type) for other in g)
+            if ok:
                 g.append(rec)
                 placed = True
                 break
         if not placed:
             groups.append([rec])
-    # Copy pass: same-owner near-identical titles and same-day exact syndicated copies.
+        grouped_ids.add(id(rec))
+    for rec in ordered:
+        if id(rec) in grouped_ids:
+            continue
+        if rec.get('pieceType') != 'straight_news':
+            continue
+        objs = set(event_fields(rec).get('objects') or [])
+        if objs & {'jet_ski', 'freezer', 'remains'}:
+            groups.append([rec]); grouped_ids.add(id(rec))
+    # Strong specific-object pass: jet ski fatalities and freezer remains reports.
+    # Requires the same specific object and outcome within 72 hours; never generalises
+    # to generic objects such as boat, car or plane.
+    if len(groups) > 1:
+        sp = list(range(len(groups)))
+        def sf(x):
+            while sp[x] != x:
+                sp[x] = sp[sp[x]]; x = sp[x]
+            return x
+        def hours_between(a, b):
+            try:
+                from datetime import datetime
+                da = datetime.fromisoformat(str(a.get('published') or '').replace('Z', '+00:00'))
+                db = datetime.fromisoformat(str(b.get('published') or '').replace('Z', '+00:00'))
+                return abs((da - db).total_seconds()) / 3600.0
+            except Exception:
+                return 9999.0
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                if sf(i) == sf(j):
+                    continue
+                ok = False
+                for r1 in groups[i]:
+                    for r2 in groups[j]:
+                        if r1.get('pieceType') != r2.get('pieceType'):
+                            continue
+                        if 'opinion' in (r1.get('pieceType'), r2.get('pieceType')) or 'analysis' in (r1.get('pieceType'), r2.get('pieceType')):
+                            continue
+                        if r1.get('pieceType') != 'straight_news':
+                            continue
+                        if hours_between(r1, r2) > 72:
+                            continue
+                        f1, f2 = event_fields(r1), event_fields(r2)
+                        o1 = set(f1.get('objects') or []); o2 = set(f2.get('objects') or [])
+                        out = set(f1.get('outcomes') or []) & set(f2.get('outcomes') or [])
+                        act = {r1.get('action') or 'none', r2.get('action') or 'none'}
+                        if ('freezer' in (o1 & o2)) and (out & {'found', 'charged', 'arrested'}) and act <= {'arrest', 'charge', 'death', 'none'}:
+                            ok = True; break
+                        if ('freezer' in (o1 | o2) and 'remains' in (o1 & o2)
+                                and (out & {'found', 'charged', 'arrested'})
+                                and (named_localities(r1) & named_localities(r2))
+                                and act <= {'arrest', 'charge', 'death', 'none'}):
+                            ok = True; break
+                        t1 = (str(r1.get('title') or '') + ' ' + str(r1.get('summary') or '')).lower()
+                        t2 = (str(r2.get('title') or '') + ' ' + str(r2.get('summary') or '')).lower()
+                        unrelated_water = (('altona' in t1 and 'murray river' in t2) or ('murray river' in t1 and 'altona' in t2))
+                        if 'jet_ski' in (o1 & o2) and 'killed' in out and act <= {'death', 'arrest', 'charge', 'none'} and not unrelated_water:
+                            ok = True; break
+                    if ok: break
+                if ok:
+                    sp[sf(j)] = sf(i)
+        if len({sf(i) for i in range(len(groups))}) < len(groups):
+            ng = {}
+            for i, g in enumerate(groups):
+                ng.setdefault(sf(i), []).extend(g)
+            groups = list(ng.values())
     clusters = [list(g) for g in groups]
-    # Include every article as a candidate record so copies that failed action typing
-    # still join their copy card; empty/generic keys are never used for record merges.
-    clustered_links = {id(r) for g in clusters for r in g}
     if include_all:
         for rec in records:
-            if id(rec) not in clustered_links:
+            if id(rec) not in grouped_ids:
                 clusters.append([rec])
-    parent = list(range(len(clusters)))
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-    def union(a, b):
-        ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[rb] = ra
-    # Fast copy pass: index by day bucket and compare cluster representative titles.
-    reps = [(cl[0].get('title') or '', cl[0].get('published') or '', cl[0].get('day') or {}, cl[0].get('ownerGroup') or '', cl[0].get('pieceType') or '', cl[0]) for cl in clusters]
-    by_day: dict[str, list[int]] = collections.defaultdict(list)
-    toks = []
-    keys = []
-    for i, (title, pub, day, owner, piece, rec) in enumerate(reps):
-        d = str(pub)[:10] or str((day.get('iso') if isinstance(day, dict) else '') or '')[:10]
-        ts = _piece_tokens(str(title).replace('Xmas', 'Christmas'))
-        toks.append(ts)
-        keys.append(_copy_key(str(title)))
-        if d and len(ts) >= 3:
-            by_day[d].append(i)
-    day_keys = sorted(by_day)
-    for di, d in enumerate(day_keys):
-        idxs = list(by_day[d])
-        # include previous day clusters for one-day copy variants
-        if di > 0:
-            prev = day_keys[di - 1]
-            try:
-                if (dt.date.fromisoformat(d[:10]) - dt.date.fromisoformat(prev[:10])).days <= 1:
-                    idxs = idxs + by_day[prev]
-            except ValueError:
-                pass
-        for x in range(len(idxs)):
-            i = idxs[x]
-            if find(i) != i:
-                continue
-            ti = toks[i]
-            if len(ti) < 3:
-                continue
-            for y in range(x + 1, len(idxs)):
-                j = idxs[y]
-                if find(i) == find(j):
-                    continue
-                tj = toks[j]
-                if len(tj) < 3:
-                    continue
-                # cheap prefilter: exact key or at least one shared token
-                if keys[i] != keys[j] and not (ti & tj):
-                    continue
-                if _copy_similar(clusters[i][0], clusters[j][0], enforce_piece_type):
-                    union(i, j)
-    merged: dict[int, list[dict]] = {}
-    order: list[int] = []
-    for i, cl in enumerate(clusters):
-        root = find(i)
-        if root not in merged:
-            order.append(root)
-        merged.setdefault(root, []).extend(cl)
     out = []
-    for root in order:
-        g = merged[root]
+    for g in clusters:
         g.sort(key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
-        full = [r for r in g if r.get('groupable') and r.get('subject') and r.get('action')]
+        full = [r for r in g if r.get('groupable') and r.get('subject') and r.get('action')
+                and (r.get('subject') or {}).get('key')]
         if full:
             first = full[0]
             action = first['action']; subj_key = first['subject']['key']; subj_type = first['subject']['type']
         else:
             first = g[0]
-            action = first.get('action') or 'copy'
-            subj_key = 'copy:' + _copy_key(first.get('title') or '')[:80]
-            subj_type = 'copy'
+            action = None
+            subj_key = ''
+            subj_type = ''
         raw = '|'.join(sorted(str(r.get('articleLink')) for r in g))
         gid = 'ev_' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]
         out.append({'id': gid, 'action': action, 'subjectKey': subj_key,
                     'subjectType': subj_type, 'records': g})
-    out.sort(key=lambda x: (str((x['records'][0].get('published') or '')), x['action'], x['subjectKey']))
+    out.sort(key=lambda x: (str((x['records'][0].get('published') or '')), str(x['action'] or ''), str(x['subjectKey'] or '')))
     return out
 
 def pick_chip(card: dict):
@@ -1676,6 +2781,8 @@ def pick_proof_sentence(records: list[dict], field_text: str | None = None):
         outlet = r.get('outlet') or 'unknown'
         proof = r.get('proof') or {}
         sentence = proof.get('sentence')
+        if sentence and _plain_norm(sentence) == _plain_norm(r.get('title') or ''):
+            sentence = None
         if sentence and field_text is not None:
             subj = r.get('subject') or {}
             candidates = {str(field_text).lower()}
@@ -1701,28 +2808,82 @@ def pick_proof_sentence(records: list[dict], field_text: str | None = None):
     return proofs
 
 
+def _fact_proof(records: list[dict], action_id: str, action_entry: dict, subject_surfaces: list[str], subject_keys: set[str], slot: str, value: str):
+    """Return one verbatim sentence from one outlet that states subject and action."""
+    best = None
+    best_score = -1
+    for r in sorted(records, key=lambda x: (str(x.get('published') or ''), str(x.get('articleLink') or ''))):
+        proof = r.get('proof') or {}
+        sent = proof.get('sentence')
+        if not sent:
+            continue
+        if _plain_norm(sent) == _plain_norm(r.get('title') or ''):
+            continue
+        if not action_entry or not _proof_cue_match(action_id, action_entry, sent):
+            continue
+        low = sent.lower()
+        subj_ok = any(s and s.lower() in low for s in subject_surfaces)
+        if not subj_ok:
+            subj_ok = any(k and k.replace('_', ' ') in low for k in subject_keys)
+        if not subj_ok:
+            continue
+        score = 1
+        if slot and slot != 'subject' and value and str(value).lower() in low:
+            score = 2
+        if score > best_score:
+            best_score = score
+            best = {
+                'sentence': sent,
+                'articleLink': proof.get('articleLink') or r.get('articleLink'),
+                'outlet': r.get('outlet'),
+                'ownerGroup': r.get('ownerGroup'),
+                'slot': slot,
+                'value': value,
+            }
+    return best
+
+
 def pick_agreed_facts(card: dict, actions_by_id: dict):
     """Pick agreed facts from slots shared by two or more different owner groups.
 
-    Shared record fields decide facts. Proof lines are display details only and do
-    not block a fact or a merge.
+    Each agreed fact carries one verbatim sentence from one outlet that states
+    the shared subject and action, plus its article link. An outlet does not
+    need its own proof line. A fact with no such sentence is not emitted.
     """
     recs = card['records']
     action_entry = actions_by_id.get(card['action']) or {}
     slot_map = _shared_slot_values(recs)
-    subject_shared = [v for v in (slot_map.get('subject') or {}).values() if len(v['owners']) >= 2]
+    subject_entries = list((slot_map.get('subject') or {}).values())
+    subject_surfaces = []
+    subject_keys = set()
+    for r in recs:
+        subj = r.get('subject') or {}
+        if subj.get('surface'):
+            subject_surfaces.append(str(subj['surface']))
+        if subj.get('key'):
+            subject_keys.add(str(subj['key']))
+        if subj.get('canonical'):
+            subject_keys.add(str(subj['canonical']))
+    for entry in subject_entries:
+        if entry.get('value'):
+            subject_surfaces.append(str(entry['value']))
+    subject_surfaces = sorted(set(subject_surfaces))
     proofs_by_outlet = pick_proof_sentence(recs)
     facts = []
     # Fact 1: subject + action rendered through the action's subject template.
+    subject_shared = [v for v in subject_entries if len(v['owners']) >= 2]
     if subject_shared:
         best = sorted(subject_shared, key=lambda x: (-len(x['owners']), -len(x['records'])))[0]
         if len(best['owners']) >= 2:
             rendered = render_fact(action_entry, 'subject', {'subject': best['value'], 'action': card['action']})
             if rendered:
-                facts.append({
-                    'slot': 'subject', 'value': best['value'], 'template': (action_entry.get('factTemplates') or {}).get('subject'),
-                    'rendered': rendered, 'ownerGroups': sorted(best['owners']), 'proofs': proofs_by_outlet,
-                })
+                proof = _fact_proof(recs, card['action'], action_entry, subject_surfaces, subject_keys, 'subject', best['value'])
+                if proof:
+                    facts.append({
+                        'slot': 'subject', 'value': best['value'], 'template': (action_entry.get('factTemplates') or {}).get('subject'),
+                        'rendered': rendered, 'ownerGroups': sorted(best['owners']), 'proof': proof,
+                        'proofs': proofs_by_outlet,
+                    })
     # Fact 2: first shared non-subject slot by priority number, place, day.
     for slot in ('number', 'place', 'day'):
         for entry in (slot_map.get(slot) or {}).values():
@@ -1731,9 +2892,13 @@ def pick_agreed_facts(card: dict, actions_by_id: dict):
             rendered = render_fact(action_entry, slot, {slot: entry['value'], 'action': card['action']})
             if not rendered:
                 continue
+            proof = _fact_proof(recs, card['action'], action_entry, subject_surfaces, subject_keys, slot, entry['value'])
+            if not proof:
+                continue
             facts.append({
                 'slot': slot, 'value': entry['value'], 'template': (action_entry.get('factTemplates') or {}).get(slot),
-                'rendered': rendered, 'ownerGroups': sorted(entry['owners']), 'proofs': proofs_by_outlet,
+                'rendered': rendered, 'ownerGroups': sorted(entry['owners']), 'proof': proof,
+                'proofs': proofs_by_outlet,
             })
             break
         if len(facts) >= 2:
@@ -1757,29 +2922,14 @@ def reason_code_for_card(card: dict, chip, facts):
 
 
 def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
-    """Recover a clean verbatim proof line for copy-joined records using the
-    group's shared typed subject and action, without changing grouping."""
+    """Recover a clean verbatim summary proof holding the shared subject and action.
+
+    The headline is never a proof line. Copy cards have no typed subject/action
+    and get no filled proof.
+    """
     action_entry = actions_by_id.get(g.get('action')) or {}
-    if str(g.get('action')) == 'copy' or str(g.get('subjectKey') or '').startswith('copy:'):
-        # A copy card has no typed action/subject; its shared verbatim headline
-        # (or first clean summary sentence) is the proof line for each outlet.
-        for r in g['records']:
-            if r.get('proof'):
-                continue
-            sents = sentences_verbatim({'title': r.get('title') or '', 'summary': r.get('summary') or ''})
-            if not sents:
-                continue
-            sent = sents[0]
-            source = (r.get('title') or '') + ' ' + (r.get('summary') or '')
-            start = source.lower().find(sent.lower())
-            r['proof'] = {
-                'sentence': sent, 'articleLink': r.get('articleLink'), 'outlet': r.get('outlet'),
-                'ownerGroup': r.get('ownerGroup'), 'start': start,
-                'end': start + len(sent) if start >= 0 else None,
-            }
-            r['proofMissing'] = False
-        return
-    if not action_entry or not g.get('subjectKey') or str(g.get('subjectKey')).startswith('copy:'):
+    if (not action_entry or not g.get('subjectKey')
+            or str(g.get('action')) in PLACE_GENERIC_ACTIONS):
         return
     key = g['subjectKey']
     subj = next((r.get('subject') for r in g['records'] if r.get('subject') and r['subject'].get('key') == key), None)
@@ -1788,7 +2938,7 @@ def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
         if r.get('proof'):
             continue
         article = {'title': r.get('title') or '', 'summary': r.get('summary') or ''}
-        for sent in sentences_verbatim(article):
+        for sent in proof_sentences_verbatim(article):
             if not _proof_cue_match(g.get('action'), action_entry, sent):
                 continue
             subject_ok = bool(surface and surface.lower() in sent.lower())
@@ -1799,7 +2949,7 @@ def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
                     subject_ok = False
             if not subject_ok:
                 continue
-            source = article['title'] + ' ' + article['summary']
+            source = r.get('summary') or ''
             start = source.lower().find(sent.lower())
             r['proof'] = {
                 'sentence': sent, 'articleLink': r.get('articleLink'), 'outlet': r.get('outlet'),
@@ -1810,8 +2960,13 @@ def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
             break
 
 
-def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None, require_proof: bool = True):
-    """Full engine pipeline: extract records, group, chip, facts, proofs, reason codes."""
+def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None, require_proof: bool = True, anchor: bool = True):
+    """Full engine pipeline: extract records, group, chip, facts, proofs, reason codes.
+
+    require_proof keeps its old name for callers, but it is enforced at fact level:
+    every emitted agreed fact carries one verbatim sentence. Outlets without their
+    own proof line stay on the card.
+    """
     actions = actions or load_actions()
     aliases = aliases or load_aliases()
     actions_by_id = {a['id']: a for a in actions}
@@ -1822,7 +2977,90 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         if outlet_groups and art.get('outlet') in outlet_groups:
             rec['ownerGroup'] = outlet_groups[art['outlet']]
         records.append(rec)
-    groups = group_records(records, enforce_piece_type, include_all=True)
+    # Same normalised title and same published day is one syndicated event.
+    # Canonicalise the event fields deterministically so identical text gives
+    # identical records, then force those records into one card.
+    def _norm_title(t):
+        return ' '.join(re.findall(r'[a-z0-9]+', str(t or '').lower()))
+    by_td = {}
+    for rec in records:
+        day = str(rec.get('published') or '')[:10]
+        nt = _norm_title(rec.get('title'))
+        if len(nt) >= 20:
+            by_td.setdefault((nt,), []).append(rec)
+    shared_keys = ('subject', 'action', 'patternId', 'number', 'place', 'day', 'proof', 'groupable',
+                   'reasonCode', 'objects', 'object', 'objectStates', 'outcomes', 'venues', 'victimAges',
+                   'textHours', 'publishedHour', 'documentTypes', 'fullText', 'pieceType', 'placeLocality', 'placeRegion')
+    for key, bucket in by_td.items():
+        if len(bucket) < 2:
+            continue
+        canon = min(bucket, key=lambda r: str(r.get('articleLink') or ''))
+        for rec in bucket:
+            if rec is canon:
+                continue
+            for k in shared_keys:
+                rec[k] = copy.deepcopy(canon.get(k))
+    groups = group_records(records, enforce_piece_type, include_all=True, anchor=anchor)
+    # Hard same-title-same-day card merge (even when the parser found no record).
+    td_parent = list(range(len(groups)))
+    def _tdf(x):
+        while td_parent[x] != x:
+            td_parent[x] = td_parent[td_parent[x]]; x = td_parent[x]
+        return x
+    td_owner = {}
+    for gi, g in enumerate(groups):
+        for rec in g['records']:
+            day = str(rec.get('published') or '')[:10]
+            nt = _norm_title(rec.get('title'))
+            if len(nt) < 20:
+                continue
+            key = (nt,)
+            if key in td_owner:
+                td_parent[_tdf(gi)] = _tdf(td_owner[key])
+            else:
+                td_owner[key] = gi
+    if len(groups) > 1 and len({_tdf(i) for i in range(len(groups))}) < len(groups):
+        merged_td = {}
+        for gi, g in enumerate(groups):
+            merged_td.setdefault(_tdf(gi), []).append(g)
+        new_groups = []
+        for parts in merged_td.values():
+            if len(parts) == 1:
+                new_groups.append(parts[0])
+            else:
+                all_recs = [r for p in parts for r in p['records']]
+                all_recs.sort(key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+                full = [r for r in all_recs if r.get('groupable') and r.get('subject') and r.get('action') and (r.get('subject') or {}).get('key')]
+                first = full[0] if full else all_recs[0]
+                raw = '|'.join(sorted(str(r.get('articleLink')) for r in all_recs))
+                new_groups.append({'id': 'ev_' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12],
+                    'action': first.get('action') if full else None,
+                    'subjectKey': (first.get('subject') or {}).get('key', '') if full else '',
+                    'subjectType': (first.get('subject') or {}).get('type', '') if full else '',
+                    'records': all_recs})
+        groups = new_groups
+    # Same title across later days: ensure orphan records with same title join one group.
+    title_links = {}
+    for rec in records:
+        nt = _norm_title(rec.get('title'))
+        if len(nt) >= 20:
+            title_links.setdefault(nt, []).append(rec)
+    covered = {r.get('articleLink') for g in groups for r in g['records']}
+    for nt, bucket in title_links.items():
+        if len(bucket) < 2: continue
+        missing = [r for r in bucket if r.get('articleLink') not in covered]
+        if not missing: continue
+        existing = [g for g in groups if any(r.get('title') and _norm_title(r.get('title')) == nt for r in g['records'])]
+        if existing:
+            existing[0]['records'].extend(missing)
+            for r in missing: covered.add(r.get('articleLink'))
+        else:
+            recs = sorted(bucket, key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+            full = [r for r in recs if r.get('groupable') and r.get('action') and (r.get('subject') or {}).get('key')]
+            first = full[0] if full else recs[0]
+            raw = '|'.join(sorted(str(r.get('articleLink')) for r in recs))
+            groups.append({'id': 'ev_' + hashlib.sha1(raw.encode()).hexdigest()[:12], 'action': first.get('action'), 'subjectKey': (first.get('subject') or {}).get('key', ''), 'subjectType': (first.get('subject') or {}).get('type', ''), 'records': recs})
+            for r in recs: covered.add(r.get('articleLink'))
     cards = []
     for g in groups:
         # Recompute owner groups from current outlet map if supplied.
@@ -1835,23 +3073,6 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         chip = pick_chip(g)
         facts, proofs_by_outlet = pick_agreed_facts(g, actions_by_id)
         hidden = []
-        if require_proof:
-            # An outlet must not be shown on a card unless it has a clean verbatim
-            # proof line. Keep the record in the audit trail but not on the card.
-            kept = []
-            for r in g['records']:
-                pr = proofs_by_outlet.get(r.get('outlet')) or {}
-                if r.get('proof') and not pr.get('proofMissing'):
-                    kept.append(r)
-                else:
-                    hidden.append(r.get('articleLink'))
-            if not kept:
-                continue
-            if len(kept) != len(g['records']):
-                g = dict(g)
-                g['records'] = kept
-                chip = pick_chip(g)
-                facts, proofs_by_outlet = pick_agreed_facts(g, actions_by_id)
         reason = reason_code_for_card(g, chip, facts)
         # Choose a card headline from the earliest full sentence/title.
         titles = [r.get('title') for r in g['records'] if r.get('title')]

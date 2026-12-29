@@ -1,0 +1,10 @@
+{
+ "snapshot": "2026-12-29T07:32:30Z",
+ "engine": "event2b-review8",
+ "pairPrecision": 1.0,
+ "pairTrue": 237,
+ "pairFalse": 0,
+ "pairTotal": 237,
+ "fixedAuditRows": 411,
+ "wrongPairs": []
+}

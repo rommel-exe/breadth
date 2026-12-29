@@ -1,0 +1,8489 @@
+{
+ "review": 11,
+ "cards": [
+  {
+   "cardId": "ev_6a38b6921c5d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "hotel",
+    "prestigious",
+    "world"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-16",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4002b4b3a533",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "charge"
+   ],
+   "distinctObjects": [
+    "appeal",
+    "blake",
+    "shinn"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-18",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_33cbd05a014b",
+   "recordCount": 6,
+   "outlets": 5,
+   "distinctActions": [
+    "strike_dispute"
+   ],
+   "distinctObjects": [
+    "flight",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "melbourne"
+   ],
+   "distinctDays": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_e1ea45c554e9",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9e820bbc5b01",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "boat"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_fea53bdf7e50",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "assault_attack"
+   ],
+   "distinctObjects": [
+    "considering",
+    "donald",
+    "trump"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_310e303bdb3d",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_992d9ba91752",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "injury"
+   ],
+   "distinctObjects": [
+    "early",
+    "received",
+    "train",
+    "weatherald"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_f482bbaa4a3a",
+   "recordCount": 3,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "plane"
+   ],
+   "distinctPlaces": [
+    "brisbane",
+    "qantas"
+   ],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_fff559603d84",
+   "recordCount": 12,
+   "outlets": 8,
+   "distinctActions": [
+    "ceasefire"
+   ],
+   "distinctObjects": [
+    "ceasefire",
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "ukraine",
+    "zaporizhzhia"
+   ],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_3535b0ed6592",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_daa4e539660e",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "boat"
+   ],
+   "distinctPlaces": [
+    "bicheno"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7073fb6e258b",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "boat",
+    "data_breach"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_238027bc2dc6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "gun"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_245263576ce6",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "sentence"
+   ],
+   "distinctObjects": [
+    "australians",
+    "behind",
+    "facing"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e15e60d9f80d",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "australia",
+    "india",
+    "leaves"
+   ],
+   "distinctPlaces": [
+    "melbourne"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_547dbc6c5249",
+   "recordCount": 3,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "accused",
+    "bicycle",
+    "executing",
+    "teenager"
+   ],
+   "distinctPlaces": [
+    "canley hotel",
+    "jason buhach"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_a3dfa2b6968a",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result",
+    "protest"
+   ],
+   "distinctObjects": [
+    "adelaide",
+    "bryce",
+    "cotton",
+    "players",
+    "score",
+    "superstar"
+   ],
+   "distinctPlaces": [
+    "christmas eve"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_1b9a9eb18aa0",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "arrives",
+    "christmas",
+    "creators"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1326c7aab1b2",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "cross",
+    "recipient",
+    "victoria"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0b180c128f6c",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "brutally",
+    "knocked",
+    "mocked"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e81854d65bbd",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "africa",
+    "aiming",
+    "dismissed",
+    "hosts",
+    "robinson",
+    "south"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-26"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_9937ed4066a5",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "rescue"
+   ],
+   "distinctObjects": [
+    "jumping",
+    "santa",
+    "wannabe"
+   ],
+   "distinctPlaces": [
+    "diggers rest"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_40c7fd012c34",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "drug"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f39656a4751c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "cricket",
+    "melbourne",
+    "warned"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_130cb969f532",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "renegades"
+   ],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a0d8facc7e0e",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_647a42e478e0",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "charge"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "westfield coomera"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6edaf288de1e",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "breakneck",
+    "hurtling",
+    "speed"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_36423d8122b5",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "sentence"
+   ],
+   "distinctObjects": [
+    "convicted",
+    "murderer",
+    "triple"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_794fcb566740",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "christmas",
+    "eastern",
+    "lunch"
+   ],
+   "distinctPlaces": [
+    "geelong"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_bb999d04b0b2",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [],
+   "distinctObjects": [
+    "dustin",
+    "legendary",
+    "poirier"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d1b78683489a",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "emerged",
+    "footage",
+    "moment"
+   ],
+   "distinctPlaces": [
+    "new south wales"
+   ],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_783fe50b337f",
+   "recordCount": 8,
+   "outlets": 8,
+   "distinctActions": [
+    "announcement",
+    "closure",
+    "transfer"
+   ],
+   "distinctObjects": [
+    "crossover",
+    "fullback",
+    "landed",
+    "premiers",
+    "reigning",
+    "rober",
+    "roosters",
+    "successful",
+    "sydney"
+   ],
+   "distinctPlaces": [
+    "tv"
+   ],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_0b671bb3f54c",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "organised",
+    "retail",
+    "shoplifters"
+   ],
+   "distinctPlaces": [
+    "christmas"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_87cbb1aaca50",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement",
+    "assault_attack"
+   ],
+   "distinctObjects": [
+    "marco",
+    "secretary",
+    "state",
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-26"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_273c7949ef06",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "braved",
+    "sydneysiders",
+    "thousands"
+   ],
+   "distinctPlaces": [
+    "ashfield"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e36d9ac5b57c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "delays",
+    "drivers",
+    "minute"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a15ba0763f7f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "australia",
+    "christmas",
+    "windy"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2bf5bbe39de6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "enjoy",
+    "festivities",
+    "taste"
+   ],
+   "distinctPlaces": [
+    "christmas"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3d714d49f4ff",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "business_result"
+   ],
+   "distinctObjects": [
+    "christmas",
+    "sales"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c87c82bb7d11",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "cruise",
+    "itinerary",
+    "river"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c8e4debb75cd",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "living",
+    "outdoor",
+    "showers"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4f82d4d3e4b4",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "christmas stakes",
+    "sandown"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ea966a2188f2",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "annual",
+    "first",
+    "staff"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_72e49965a358",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "anger",
+    "anxiety",
+    "discontent"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0226c9516f40",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "dazzling",
+    "displays",
+    "visual"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_063caf4f59fa",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "masters",
+    "oliver",
+    "rordorf"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_76348cd430ba",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "loves",
+    "ollett",
+    "virginia"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3d684457032a",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "approval_licence"
+   ],
+   "distinctObjects": [
+    "approved",
+    "chiefs",
+    "emergency",
+    "funding",
+    "international"
+   ],
+   "distinctPlaces": [
+    "australia"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_59125446591c",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "assault_attack",
+    "closure"
+   ],
+   "distinctObjects": [
+    "disgraced",
+    "former",
+    "hospitality",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "bondi",
+    "bondi dior"
+   ],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_b92fa6b93fa5",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "charge"
+   ],
+   "distinctObjects": [
+    "car",
+    "data_breach"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_44dada6c7727",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "emerged",
+    "footage",
+    "moment"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1c8f9b916791",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "rescue"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_19040f60b39d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "archivists",
+    "industrious",
+    "uncovered"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0436fae18056",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "earlier",
+    "heatwave",
+    "sweating"
+   ],
+   "distinctPlaces": [
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_50d63767d7d8",
+   "recordCount": 3,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement",
+    "arrest"
+   ],
+   "distinctObjects": [
+    "attempt",
+    "awami",
+    "bangladesh",
+    "border",
+    "deployed",
+    "enter",
+    "hasina",
+    "leader",
+    "league"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_7a6c9347796c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "garage",
+    "scared",
+    "world"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_addca0ea2ded",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "changes",
+    "michael",
+    "phipps"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_eaf4fc976a86",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "outbreak"
+   ],
+   "distinctObjects": [
+    "attend",
+    "camilla",
+    "queen"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_544c73c4925f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7723bdeaae89",
+   "recordCount": 4,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "concussion",
+    "defeat",
+    "doumb",
+    "flattens",
+    "france",
+    "frenchman",
+    "knocked",
+    "knockout",
+    "protocol",
+    "second",
+    "stunning",
+    "suffered"
+   ],
+   "distinctPlaces": [
+    "dubai"
+   ],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_d705c9c95663",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "already",
+    "aussies",
+    "become",
+    "confirmed",
+    "first",
+    "locked",
+    "murphy",
+    "offspinner"
+   ],
+   "distinctPlaces": [
+    "australia"
+   ],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_b237afbe7f3c",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "arrest",
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "agency",
+    "guided",
+    "popovic",
+    "september",
+    "stopped",
+    "unannounced"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_6e6c7967069d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "analyse",
+    "brettig",
+    "collins"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a5ee5bc97b9c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "enjoy",
+    "exercise",
+    "going"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_bef8cddcc708",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "further",
+    "weather",
+    "wreak"
+   ],
+   "distinctPlaces": [
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_822337423a40",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "almost",
+    "craig",
+    "richards"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5a815ddabfb4",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "julie",
+    "pipped",
+    "talty"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d84048be63e9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "rescue"
+   ],
+   "distinctObjects": [
+    "across",
+    "families",
+    "gathered"
+   ],
+   "distinctPlaces": [
+    "santa paws"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_01cf87946607",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "melbourne",
+    "shehbaz",
+    "singh"
+   ],
+   "distinctPlaces": [
+    "gunnamatta beach"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_534c5f19d928",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "cyber_breach"
+   ],
+   "distinctObjects": [
+    "data_breach"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b359a8122148",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "biggest",
+    "movie",
+    "releases"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_20ee1b5af5ed",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "blowing",
+    "record",
+    "space"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8aaac1490eb1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "boat"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0ebd32fee42e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "data_breach"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ea7130977129",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "albanese",
+    "anthony",
+    "labor"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_70175f5b4684",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "employee",
+    "giant",
+    "modified"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9030c11dda5c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "boat"
+   ],
+   "distinctPlaces": [
+    "tasmania"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_dcb2d379fb76",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "cyber_breach"
+   ],
+   "distinctObjects": [
+    "data_breach"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_78b7893a5717",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "brace",
+    "optimists",
+    "right"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ab901e6e12ab",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "bodies",
+    "children",
+    "three"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c371bb457d46",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "confident",
+    "schofield",
+    "takes"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6f5dee083066",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "alarm",
+    "bells",
+    "financial"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5fd910a6570a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "charities",
+    "driven",
+    "sacred"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3345a896fe15",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "court_ruling"
+   ],
+   "distinctObjects": [
+    "british",
+    "emotional",
+    "explorer"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c88e7259056a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "christmas",
+    "fuelled",
+    "supermoon"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a090454927e5",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "perth"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d1532ea3d5cc",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "award",
+    "photos",
+    "winning"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a948cfd283cf",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "christmas",
+    "tucked",
+    "victorians"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_714527b4f310",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "getting",
+    "swimming",
+    "trouble"
+   ],
+   "distinctPlaces": [
+    "phillip island"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_196cfa2d2753",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "ute"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_057ecb7c782c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "given",
+    "story",
+    "wizard"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a5051bc599b8",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "celebrates",
+    "christmas",
+    "country"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b2d97215eee6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "beaches",
+    "popular",
+    "sydney"
+   ],
+   "distinctPlaces": [
+    "christmas day",
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_41b49a92e640",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "impact",
+    "seismic",
+    "tightening"
+   ],
+   "distinctPlaces": [
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c55a605d2377",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "advised",
+    "doctors",
+    "prioritise"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ff145838c5c0",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [
+    "crash",
+    "injury"
+   ],
+   "distinctObjects": [
+    "confirmed",
+    "english",
+    "import",
+    "scans",
+    "sixers",
+    "sydney"
+   ],
+   "distinctPlaces": [
+    "scg"
+   ],
+   "distinctDays": [
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_c2cae34a7cf0",
+   "recordCount": 6,
+   "outlets": 5,
+   "distinctActions": [
+    "cyber_breach"
+   ],
+   "distinctObjects": [
+    "data_breach",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "electrolux"
+   ],
+   "distinctDays": [
+    "2026-12-25",
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_747b9d5b8ec1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "lake chad"
+   ],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_c7241508d336",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "clinton",
+    "drysdale",
+    "member"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c0b4d2f5980c",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "australia",
+    "australian",
+    "biggest",
+    "power",
+    "sporting"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_7d9911e9a2cb",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "smart_glasses"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3b28768be0f6",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "chain",
+    "events",
+    "queensland"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_532dbdc16c36",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "protest",
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "bicycle",
+    "bus",
+    "coach",
+    "contracted",
+    "until"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_e8bce24b4c20",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "car"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_61f49db059e9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "dilmi",
+    "nacim",
+    "trainer"
+   ],
+   "distinctPlaces": [
+    "gosford"
+   ],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1a0988da2c70",
+   "recordCount": 7,
+   "outlets": 6,
+   "distinctActions": [
+    "death",
+    "fire",
+    "injury"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "logan"
+   ],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_20b36719b1b2",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "arrest"
+   ],
+   "distinctObjects": [
+    "gun",
+    "knife",
+    "spear_gun"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_484bb848c5f1",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "riyadh"
+   ],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_daffede9560d",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "flight"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c711abeb617b",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "assault_attack"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_65fd372e44c1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "sentence"
+   ],
+   "distinctObjects": [
+    "bicycle"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_95c948d2790d",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "champion",
+    "nathan",
+    "penrith"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6e16b434d8df",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "hobart",
+    "sydney",
+    "turned"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_71a319c23f47",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "captain",
+    "car",
+    "chargers",
+    "chorus",
+    "community",
+    "football",
+    "oakleigh"
+   ],
+   "distinctPlaces": [
+    "south trayning"
+   ],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_63e0549fd403",
+   "recordCount": 8,
+   "outlets": 7,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "aussie",
+    "australia",
+    "australian",
+    "favourite",
+    "former",
+    "jelena",
+    "known",
+    "revealed",
+    "special",
+    "tennis"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_4804b7501033",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "albanese",
+    "chalmers",
+    "gallagher"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_ae74aef66e98",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "car",
+    "children",
+    "hospitalised",
+    "injuries"
+   ],
+   "distinctPlaces": [
+    "nsw south coast",
+    "snowy mountains highway",
+    "stony creek"
+   ],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_99192ba722ef",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "apart",
+    "australia",
+    "ripped"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8a13b661382e",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "inudated",
+    "lying",
+    "tides"
+   ],
+   "distinctPlaces": [
+    "budds beach",
+    "gold coast"
+   ],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6eb61128c423",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "boat"
+   ],
+   "distinctPlaces": [
+    "hervey bay",
+    "kgari"
+   ],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_059ac14b194b",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "claimed",
+    "hobart",
+    "sydney"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_bd720349df53",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "hobart",
+    "overall",
+    "sydney"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_664cb2894a44",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "online",
+    "popularised",
+    "trend"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_66aabc076f3b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "insists",
+    "kushner",
+    "witkoff"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9f7a0ccfb6c5",
+   "recordCount": 6,
+   "outlets": 5,
+   "distinctActions": [
+    "death",
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "father",
+    "missing",
+    "search",
+    "tragic",
+    "update",
+    "young"
+   ],
+   "distinctPlaces": [
+    "kangaroo lake",
+    "mystic park"
+   ],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_467f86005bb2",
+   "recordCount": 4,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "ceasefire",
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "kyiv",
+    "ukraine",
+    "ukrainians"
+   ],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_522accc32f30",
+   "recordCount": 8,
+   "outlets": 6,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "fire",
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "beirut",
+    "havana",
+    "israel",
+    "lebanon",
+    "nabi chit"
+   ],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_f13d82055510",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "election_vote"
+   ],
+   "distinctObjects": [
+    "anthony",
+    "minister",
+    "prime"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e7e598fbd224",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "dramatic",
+    "motorcyclist",
+    "vision"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b3a0cfb33b89",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "injury"
+   ],
+   "distinctObjects": [
+    "boat",
+    "boat_fire",
+    "fire"
+   ],
+   "distinctPlaces": [
+    "mulwala"
+   ],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_98dc1b5cc91e",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "famous",
+    "reclusive",
+    "world"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_233446b5f329",
+   "recordCount": 8,
+   "outlets": 7,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "bancroft",
+    "cameron",
+    "decision",
+    "gutsy",
+    "receiving",
+    "retire",
+    "retired"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_68a6b774ad34",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "captain",
+    "great",
+    "league",
+    "matildas",
+    "nathan",
+    "penrith",
+    "rugby",
+    "shares",
+    "wintry"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_0a7a3c2a051b",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "protest"
+   ],
+   "distinctObjects": [
+    "former",
+    "government",
+    "israeli",
+    "minister",
+    "opponents",
+    "prime",
+    "supporters",
+    "thousands"
+   ],
+   "distinctPlaces": [
+    "tel aviv"
+   ],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_7e6c995a9207",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "australian",
+    "cricket",
+    "raging"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e4ab20565608",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "crash"
+   ],
+   "distinctObjects": [
+    "bowler",
+    "sixers",
+    "sydney"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_40f1fd512d62",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "caregiver",
+    "charged",
+    "texas"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0a4ff135e83a",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "concert",
+    "stampede"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_47faf75ad574",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c2ccbb530461",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "cleary",
+    "engagement",
+    "nathan"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f574ebea1e69",
+   "recordCount": 6,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "bat",
+    "cummins",
+    "field",
+    "finally",
+    "melbourne",
+    "strike",
+    "wicket"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_131eb0e71859",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_17a5ed9928cb",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "bicycle",
+    "data_breach",
+    "remains"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8ac9c1f16e2e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "bleak",
+    "merciless",
+    "werwulf"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_600d367420a5",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "remains"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a14d1a3886a1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "federal",
+    "government",
+    "thought"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6e3271c3c82b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5cbeebdc6c1c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "car"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3dfb7cf24041",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "assault_attack"
+   ],
+   "distinctObjects": [
+    "gun",
+    "knife",
+    "spear_gun"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a26fb2863e64",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "become",
+    "collapses",
+    "natural"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_cf31a657adce",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3ea137c1b22f",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a9befb86ad7f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "australia",
+    "everything",
+    "great"
+   ],
+   "distinctPlaces": [
+    "australia"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e0aa02d284ef",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "appeal",
+    "australia",
+    "hazlewood"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c7a4cba00ddb",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6c3f75a4bd3f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "cancelled",
+    "christmas",
+    "dinner"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_00cb7ae0da48",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "decades",
+    "skulls",
+    "unearthed"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c06ae7d63907",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "approval_licence"
+   ],
+   "distinctObjects": [
+    "approval",
+    "author",
+    "normally"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a1516a498f47",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_60137ada8bf9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_55e2535d9177",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "adrian",
+    "andrew",
+    "slater"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a944b9c9a84b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "complex",
+    "likened",
+    "operation"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7b3c9ec29e6d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "ute"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b74bbf8fe06e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_476f9300922f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "assault_attack"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2ba59f9b80c8",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "light",
+    "slowed",
+    "winds"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f3b613358429",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_07d6bbbaf428",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "injury"
+   ],
+   "distinctObjects": [
+    "australian",
+    "murphy",
+    "spinner"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a4f9c2f4e97b",
+   "recordCount": 4,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "century",
+    "cummins",
+    "fighting",
+    "knock",
+    "reached"
+   ],
+   "distinctPlaces": [
+    "mcg"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_0de3b3dbacc3",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "election_vote"
+   ],
+   "distinctObjects": [
+    "commission",
+    "electoral",
+    "state"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a00c53f43577",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_cbef45086438",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "batting",
+    "having",
+    "often"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_763c91d0ab1a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "carey",
+    "comes",
+    "stumps"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7823e54b8038",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8a3444a9adad",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_05cc9646f959",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "hader",
+    "loved",
+    "playing"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_15ce28fc2c17",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "injured",
+    "killed",
+    "others"
+   ],
+   "distinctPlaces": [
+    "new south wales"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_83e5b2e3dbf3",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_30cd700bf380",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ee0ac8363b5e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "blaming",
+    "demerit",
+    "dodgers"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_754d01f4b4b4",
+   "recordCount": 4,
+   "outlets": 2,
+   "distinctActions": [
+    "ceasefire"
+   ],
+   "distinctObjects": [
+    "ceasefire",
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_18eeef4456ab",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "cleary",
+    "fowler",
+    "nathan"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d5bdb04b901c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5d273b4363f2",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "crackdown",
+    "fraud",
+    "major"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_860e7fb49021",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "death",
+    "returned",
+    "scene"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d96893f77af2",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_75c49474584f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7b72d3085d51",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "annual",
+    "delivered",
+    "yacht"
+   ],
+   "distinctPlaces": [
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_dbb2410958c1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "interactive",
+    "school",
+    "search"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_064de1c54c0f",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "car"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_719751e7cca6",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_44057e53b231",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "first",
+    "place",
+    "proper"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d43843f42423",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "business_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e1a705eb7c24",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "first",
+    "minds",
+    "popped"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_206a28482580",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "hardest",
+    "premierships",
+    "rugby"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d79b754a7deb",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "falling",
+    "series",
+    "short"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_192e560bd115",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "ballina",
+    "father",
+    "prolific"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d3252d89be62",
+   "recordCount": 4,
+   "outlets": 3,
+   "distinctActions": [
+    "assault_attack"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "neutral bay",
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_e0a1a2aadc1d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "australia",
+    "batters",
+    "generation",
+    "itself",
+    "shock"
+   ],
+   "distinctPlaces": [
+    "australia"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_2bfce3081e92",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "backpacker",
+    "exclusive",
+    "german"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5939947a1eee",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "artists",
+    "interpreted",
+    "talented"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4402f54df451",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "cameras",
+    "traffic",
+    "weeks"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b8817cbfbbac",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "boat"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2428db656341",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "award"
+   ],
+   "distinctObjects": [
+    "actress",
+    "corden",
+    "james"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_36cd394bd275",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "approval_licence"
+   ],
+   "distinctObjects": [
+    "moment",
+    "newly",
+    "released"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_12ef8c36b26c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "buffs",
+    "knowledge",
+    "trivia"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ed2fe70b984e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "beaches",
+    "bustling",
+    "japan"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d54bf3a8c10b",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2469ddb23415",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "department",
+    "giant",
+    "store"
+   ],
+   "distinctPlaces": [
+    "australia"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0933036fed88",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "claimed",
+    "loyal",
+    "tribeca"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c1fd47768552",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "cyber_breach"
+   ],
+   "distinctObjects": [
+    "data_breach",
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1923ca2ead41",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "bat"
+   ],
+   "distinctPlaces": [
+    "centurion"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_a542a2132af7",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "consulting",
+    "december",
+    "every"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7a1ca02c8c69",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "caulfield",
+    "grease",
+    "maxwell"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6339627e91a3",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "mitchell",
+    "starc",
+    "striking"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7980daaf87b7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "actress",
+    "hudson",
+    "raised"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e0ff57623a3d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "highlight",
+    "point",
+    "roadknight"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d90664778ffe",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "newgate",
+    "originally",
+    "published"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_53bdd5b5fc46",
+   "recordCount": 10,
+   "outlets": 6,
+   "distinctActions": [
+    "arrest",
+    "charge",
+    "death"
+   ],
+   "distinctObjects": [
+    "freezer",
+    "remains"
+   ],
+   "distinctPlaces": [
+    "cooma",
+    "nsw snowy mountains"
+   ],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_f75bb4ecfe4f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a119378a82b6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "business_result"
+   ],
+   "distinctObjects": [
+    "business",
+    "customers",
+    "undergoing"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8152d5802ce7",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "charge"
+   ],
+   "distinctObjects": [
+    "apprentice",
+    "champion",
+    "reigning"
+   ],
+   "distinctPlaces": [
+    "royal randwick"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ab8d1c6855e6",
+   "recordCount": 6,
+   "outlets": 6,
+   "distinctActions": [
+    "rescue"
+   ],
+   "distinctObjects": [
+    "jet_ski",
+    "jetski",
+    "plane"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_13e247676303",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "sentence"
+   ],
+   "distinctObjects": [
+    "coast",
+    "nursing",
+    "student"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0817d4c755c7",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "david",
+    "marks",
+    "monday"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7a0a73712d1c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "david",
+    "fears",
+    "mounting"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_dfff854335a7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "africa",
+    "atkinson",
+    "contribution",
+    "reach",
+    "south",
+    "swashbuckling"
+   ],
+   "distinctPlaces": [
+    "centurion"
+   ],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_ea9212e7f64d",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "injury"
+   ],
+   "distinctObjects": [
+    "jeep"
+   ],
+   "distinctPlaces": [
+    "riverland",
+    "south australia"
+   ],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ae26e64624c6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "affairs",
+    "former",
+    "pezzullo"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_851de570913e",
+   "recordCount": 28,
+   "outlets": 10,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "jet_ski",
+    "jetski",
+    "plane",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "altona",
+    "altona pier",
+    "melbourne",
+    "melbourne altona pier",
+    "victoria"
+   ],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_a2346d5b0599",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8ac8b205f997",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "labor",
+    "seeking",
+    "strengthen"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e2e06f34ab00",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "overhaul",
+    "roster",
+    "significant"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6c1bebb4fc80",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "election_vote"
+   ],
+   "distinctObjects": [
+    "anger",
+    "community",
+    "government"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_064fe3afa471",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "architect",
+    "designed",
+    "homes"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_fd063872133f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "election_vote"
+   ],
+   "distinctObjects": [
+    "counterstrike",
+    "launched",
+    "unions"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3a537b62d8a7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "celebrities",
+    "hearts",
+    "opened"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_dfa4ccddaf4e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "flight"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_74a2f7b282e3",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "introducing",
+    "summer",
+    "survival"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0387ae8c5c40",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "election_vote"
+   ],
+   "distinctObjects": [
+    "albanese",
+    "anthony",
+    "crucial"
+   ],
+   "distinctPlaces": [
+    "coalition"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_47387a85d20b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "heartbreaker",
+    "known",
+    "melbourne"
+   ],
+   "distinctPlaces": [
+    "heartbreaker"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_83af1399c7fe",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "exclusive",
+    "fashion",
+    "store"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_58c9d92015e5",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "canjun",
+    "china",
+    "factories"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c281dd40205e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "blood",
+    "controlling",
+    "glucose"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4553972948e7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "become",
+    "death",
+    "tragic"
+   ],
+   "distinctPlaces": [
+    "cottesloe"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_be4e6c5f22b7",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "rises",
+    "smashed",
+    "soaring"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c5b1e4049cbe",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "first",
+    "manchester",
+    "marcus",
+    "moved",
+    "rashford",
+    "united"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_0f56211d677b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "australia",
+    "exclusive",
+    "frontline"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_58f3cf801472",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "profiled",
+    "suburbs",
+    "widely"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_bb4415fafa69",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0cae1b251dc0",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "concert",
+    "stampede"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f4f18a67bf40",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_00f3bf90c94d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "along",
+    "follow",
+    "leave"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2e9126cfc8a4",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "bizarre",
+    "fined",
+    "stunt"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5b1f9702bfae",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "matty",
+    "media",
+    "personality"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_247115f5c6e8",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "annual",
+    "christmas",
+    "jenner"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_82a25ede42d1",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "crash"
+   ],
+   "distinctObjects": [
+    "car"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8270f64a79cb",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "players",
+    "union",
+    "warned"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_95551ed96ecf",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "bracing",
+    "brutal",
+    "queensland"
+   ],
+   "distinctPlaces": [
+    "queensland"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_431c45bfc370",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "cuba"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_98348c005e00",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "series",
+    "smith",
+    "taken"
+   ],
+   "distinctPlaces": [
+    "kayo sports"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_923d5df16c29",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result",
+    "transfer"
+   ],
+   "distinctObjects": [
+    "allow",
+    "donald",
+    "misguided",
+    "president",
+    "strike",
+    "trump"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_46ba3077e8f7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "drug"
+   ],
+   "distinctPlaces": [
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b44c7ebed1a6",
+   "recordCount": 9,
+   "outlets": 7,
+   "distinctActions": [
+    "announcement",
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "australia",
+    "chief",
+    "decision",
+    "departed",
+    "deputy",
+    "executive",
+    "football",
+    "great",
+    "having",
+    "popovic",
+    "socceroos",
+    "surprise"
+   ],
+   "distinctPlaces": [
+    "socceroos"
+   ],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_a375d7a3e936",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "editorial",
+    "ellis",
+    "fergus"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_fc0065ec5314",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike",
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "miami"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_143d99f5a2c0",
+   "recordCount": 22,
+   "outlets": 10,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile",
+    "remains",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "cuba",
+    "cuba two",
+    "cuba two months ago",
+    "trump"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_c82e592a1e7f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "donald trump"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_f028711ac68a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "cyber_breach"
+   ],
+   "distinctObjects": [
+    "data_breach",
+    "fire",
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_5b7f3d29eecf",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "biting",
+    "brisbane",
+    "composure"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1970b9ac6a60",
+   "recordCount": 29,
+   "outlets": 6,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "flight",
+    "missile",
+    "plane",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "cuba",
+    "havana",
+    "united states"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_3cadebd2d218",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "russia"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_f2a9873f87e9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "divide",
+    "growing",
+    "shows"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4f3be0ccf241",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "bring",
+    "revellers",
+    "staying"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c5228e236ec2",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "emotions",
+    "mixed",
+    "shoppers"
+   ],
+   "distinctPlaces": [
+    "warringah mall"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ae4218a59168",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "fixing",
+    "problems",
+    "report"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_57716cf8d5ea",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2983d8678fe9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "remains"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d14dfc310faa",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "compiled",
+    "herald",
+    "places"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b659d9a36042",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "entered",
+    "scarborough",
+    "water"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_21910205d8cf",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "jeep"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4a01b51860ba",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "chief",
+    "executive",
+    "village"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_dc65ff4d0f45",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_cb124551fe4d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2295b62fa805",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "coast",
+    "known",
+    "seawall"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_828bf14b3026",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_dd2b20d4f014",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "forward",
+    "matildas",
+    "penrith"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_daebc2d37094",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "donald",
+    "perceived",
+    "trump"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1058fcbf8466",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_869649006f56",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "designed",
+    "specially",
+    "tactile"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_bd3d5dd0c600",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f37da0d4816c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "berthed",
+    "severely",
+    "waverton"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b272101ff1ee",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "altman",
+    "billionaire",
+    "previously"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b8fb59f32eb6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "cyber_breach"
+   ],
+   "distinctObjects": [
+    "data_breach"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_459d35c12090",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "crowd",
+    "flocked",
+    "large"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8bac3e5a17de",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "claire",
+    "jones",
+    "simpson"
+   ],
+   "distinctPlaces": [
+    "japan"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_df4112d8a1d6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "create",
+    "hilarious",
+    "zealand"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f55e8219a1ee",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [],
+   "distinctObjects": [
+    "criminologist",
+    "hurley",
+    "vince"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b17f7110704e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "remains"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b5238fbbad13",
+   "recordCount": 20,
+   "outlets": 9,
+   "distinctActions": [
+    "death",
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "boat",
+    "boat_capsize",
+    "remains"
+   ],
+   "distinctPlaces": [
+    "torrumbarry"
+   ],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_4c19ba2eb695",
+   "recordCount": 4,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "attempts",
+    "bangladesh",
+    "deadly",
+    "former",
+    "hasina",
+    "india",
+    "killed",
+    "leader",
+    "least",
+    "ousted",
+    "prime",
+    "seven"
+   ],
+   "distinctPlaces": [
+    "bangladesh",
+    "bangladesh bangladesh",
+    "india"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_55aca4fc0ab6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "tree"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8f8d01d929bf",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "australia",
+    "blundell",
+    "hundred",
+    "wiped",
+    "zealand"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_c9ed9bb959bc",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3693b9f78d48",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "havana"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a4318864115b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "australia",
+    "brand",
+    "fashion"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_aa95013d93e1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "denis",
+    "director",
+    "villeneuve"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_338c6c62125f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_53ffe9ea0faa",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_059aab13d37b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8c33be5921b6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "car"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b5131b45ff79",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "around",
+    "couple",
+    "following"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_eb49fa16972d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "australia",
+    "mounting",
+    "speculation"
+   ],
+   "distinctPlaces": [
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_9abe36d4b03d",
+   "recordCount": 5,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "edition",
+    "event",
+    "favourite",
+    "holds",
+    "hours",
+    "loyal",
+    "sydney",
+    "tribeca",
+    "winning"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_e147e21f5c61",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "arrest"
+   ],
+   "distinctObjects": [
+    "increasingly",
+    "judge",
+    "warned"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_560657da36d8",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "aspiring",
+    "taylor",
+    "writer"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9411e5132705",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "car"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d6198c253010",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "catch",
+    "dropped",
+    "travis"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ed912e2a6ba5",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "bradman",
+    "reason",
+    "reveals"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8eef4d4d8684",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "australia",
+    "chance",
+    "saloon"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ca1453d4cae2",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "flowing",
+    "senior",
+    "tributes"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ad977e35d0a9",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "price_rate"
+   ],
+   "distinctObjects": [
+    "price",
+    "supply",
+    "surges"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9b71f7d6bb6a",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "bicycle"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_93f053e2a6bd",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "dodged",
+    "north",
+    "tropical"
+   ],
+   "distinctPlaces": [
+    "queensland"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_091492934125",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "cuba"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0dee8a956a11",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5b4c92d879ad",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "australia",
+    "hosted",
+    "season"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_893228bb34ef",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "early",
+    "melbourne",
+    "woman"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_44401e735db7",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [],
+   "distinctObjects": [
+    "backing",
+    "british",
+    "introduction"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_94a8e11896ac",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "flight"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9228a652412c",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [],
+   "distinctObjects": [
+    "doesn",
+    "power",
+    "rebuild"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1154e1124ecd",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "cleary",
+    "fowler",
+    "nathan"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_08386a997777",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "embarking",
+    "pivotal",
+    "titans"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_470ef30dec50",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "dietitian",
+    "originally",
+    "published"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_dd13f985b343",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "business_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_023f3150a19e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "artists",
+    "interpreted",
+    "talented"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_27138dbebe19",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "rescue"
+   ],
+   "distinctObjects": [
+    "ute"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_55e35df463f4",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "australia",
+    "journalists",
+    "mining"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3e76aa762ac1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2d224b584e19",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1ea301f91753",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "ahead",
+    "blazing",
+    "marmota"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4c22b702eb95",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a9337ae89eea",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "south australia"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_835db31c1c9d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "everyone",
+    "morning",
+    "welcome"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ed56de520d18",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "american",
+    "singer",
+    "songwriter"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2d6118fecd0c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "buffs",
+    "knowledge",
+    "trivia"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_18eac8f21efc",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "already",
+    "coasters",
+    "registered"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ace157b0feed",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "business_result"
+   ],
+   "distinctObjects": [
+    "alone",
+    "contract",
+    "worth"
+   ],
+   "distinctPlaces": [
+    "florida medicaid"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3c186c58370a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "boat",
+    "drug"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a3da3cd1a8c7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "australian",
+    "curriculum",
+    "forget"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f00ebf1c9bf9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "circle",
+    "dates",
+    "knowing"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_178ea09a2a29",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire",
+    "ute"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_cf981cd59785",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "rescue"
+   ],
+   "distinctObjects": [
+    "car",
+    "roof"
+   ],
+   "distinctPlaces": [
+    "townsville ross creek"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1af7581fe856",
+   "recordCount": 6,
+   "outlets": 3,
+   "distinctActions": [
+    "death",
+    "missing_person"
+   ],
+   "distinctObjects": [
+    "boat",
+    "eerie",
+    "footage",
+    "remains",
+    "speedboat"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_707bb9ce0e0b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "hawthorn",
+    "impey",
+    "jarman"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4604519b6e5f",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "business_result"
+   ],
+   "distinctObjects": [
+    "cinemas",
+    "covid",
+    "devastated"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_74a3792d85d7",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e4aa31e3b4fd",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [],
+   "distinctObjects": [
+    "allegedly",
+    "excuse",
+    "queensland"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9e1ae9085dff",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "impey",
+    "jarman",
+    "powerful"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_df79637dd60d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "remains"
+   ],
+   "distinctPlaces": [
+    "torrumbarry"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_845e73c77626",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "buyers",
+    "first",
+    "renters"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1b8be8de5620",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [],
+   "distinctObjects": [
+    "baker",
+    "edward",
+    "james"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_aa126f4c6085",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "shirtless",
+    "spotted",
+    "wahlberg"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_33f5e76809ee",
+   "recordCount": 5,
+   "outlets": 4,
+   "distinctActions": [
+    "injury"
+   ],
+   "distinctObjects": [
+    "car",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "bentley"
+   ],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_259503ffe0d0",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctObjects": [
+    "michelle",
+    "nader",
+    "terrible"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3adc9d08790e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "tree"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0014897b4834",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "aboriginal",
+    "torres",
+    "warning"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_0fcb9179c59a",
+   "recordCount": 5,
+   "outlets": 5,
+   "distinctActions": [
+    "injury"
+   ],
+   "distinctObjects": [
+    "built",
+    "queensland",
+    "slightly"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c7a457a6793e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "oaky creek"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_37f99fe0ba29",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "congress"
+   ],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_ac48e2032d36",
+   "recordCount": 7,
+   "outlets": 6,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [
+    "australian",
+    "great",
+    "hailed",
+    "known",
+    "maxwell",
+    "minister",
+    "prime",
+    "quite",
+    "voice"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_add9f8abafd0",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "across",
+    "country",
+    "temperatures"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_02618acbd481",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "business",
+    "chaitman",
+    "darren"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4a8ba7e49b29",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "price_rate"
+   ],
+   "distinctObjects": [
+    "factors",
+    "global",
+    "three"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_413fc9333524",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [
+    "expert",
+    "nutritional",
+    "psychiatry"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3f5da7d65eee",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "aboriginal",
+    "torres",
+    "warning"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_239d9513e4b4",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "assault_attack"
+   ],
+   "distinctObjects": [
+    "lacerations",
+    "person",
+    "slashed"
+   ],
+   "distinctPlaces": [
+    "orange"
+   ],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8cd57d7838d4",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "protest"
+   ],
+   "distinctObjects": [
+    "continues",
+    "fairly",
+    "unconvincing"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5ce4933afe68",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "initiation",
+    "portuguese",
+    "rough"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a5f30e5ba2e4",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "court_ruling"
+   ],
+   "distinctObjects": [
+    "melbourne",
+    "stoush",
+    "valuable"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_42c1e9c2db60",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "australians",
+    "heartbreak",
+    "triumph"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a2d4c0d6b612",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "endoscopy",
+    "patients",
+    "westmead"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c3534b96cacf",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "david",
+    "maintaining",
+    "standards"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7194258bcbbe",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "forced",
+    "patients",
+    "situation"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f675223f6c3a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "forget",
+    "packet",
+    "soggy"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_fa53ddf3cca3",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "approval_licence"
+   ],
+   "distinctObjects": [
+    "annual",
+    "little",
+    "planning"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1998bac4f922",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "australian",
+    "estate",
+    "halves"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ea97ad32aa99",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "approvals",
+    "cancelled",
+    "local"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_3d36a323d5b6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "competition",
+    "london",
+    "route"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2fb436c917b0",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "probably",
+    "protective",
+    "rated"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1f64351cc29e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "fighting",
+    "government",
+    "greenland"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_31ec065fcf33",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "contracts",
+    "lucrative",
+    "twenty"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7c26f4c3e8f5",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "believe",
+    "party",
+    "republicans"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_09c5d859c1ac",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "aboriginal",
+    "torres",
+    "warning"
+   ],
+   "distinctPlaces": [
+    "port adelaide"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6083cef9eb45",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_61da886d269e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "approved",
+    "despite",
+    "state"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_86efc1c0124f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_6f42cb3fc1d7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "flight"
+   ],
+   "distinctPlaces": [
+    "adelaide airport"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5f282b0f1f6b",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "nsw central coast"
+   ],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8ea5fec0455f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "following",
+    "maiden",
+    "resource"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f3ddd3ec4a75",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "noodles",
+    "steak",
+    "think"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7bf26ca6a4be",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "cuba"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_00b24be83d22",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile",
+    "plane",
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_1d2dc8746a7d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "tasmania"
+   ],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2f943a518af0",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "parts",
+    "state",
+    "warned"
+   ],
+   "distinctPlaces": [
+    "victoria"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_cddfe101cea1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9e29fd982295",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_aa01d3d5a530",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "beyond",
+    "festivalgoers",
+    "valley"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2f1bd7d423b2",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "victoria"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4b22de31528b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "business_result"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "united states"
+   ],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_91cb0173a11d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "australian",
+    "cricket",
+    "theory"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_58df5e9241c6",
+   "recordCount": 4,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "anytime",
+    "australia",
+    "batting",
+    "opening",
+    "running",
+    "series",
+    "understating"
+   ],
+   "distinctPlaces": [
+    "mcg"
+   ],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_5917488bf3fd",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "arrest"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2d9c9bdab23a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "analyse",
+    "brettig",
+    "collins"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c9e5af2d2bb4",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "flight"
+   ],
+   "distinctPlaces": [
+    "australia"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7d84784671ff",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "billion",
+    "pairs",
+    "power"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_438ae783b5c8",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "data_breach"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e7895fa1271c",
+   "recordCount": 12,
+   "outlets": 5,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile",
+    "strike"
+   ],
+   "distinctPlaces": [
+    "cuba",
+    "havana"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_bd927e869309",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "tree"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_90818c7686a6",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8507d463b66d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [
+    "dearly",
+    "leader",
+    "president"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e4fc23c566c2",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctObjects": [
+    "close",
+    "minister",
+    "prime"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_514f317fe5a4",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "crash"
+   ],
+   "distinctObjects": [
+    "boat"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1bfae4f14426",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "clements",
+    "kirstie",
+    "paris"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8809ea7fe760",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "crashing",
+    "lorikeets",
+    "parramatta"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_473e90804775",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "hayden",
+    "hugely",
+    "successful"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7480bcf2108a",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "boat",
+    "remains"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_dfd82027534e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_812fcc56c879",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "transfer"
+   ],
+   "distinctObjects": [
+    "chariot",
+    "closer",
+    "resources"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2f12126ce223",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "appease",
+    "jinping",
+    "whether"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_89fbbca74e5f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_52d78642ed75",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_690802755054",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "across",
+    "extremes",
+    "queensland"
+   ],
+   "distinctPlaces": [
+    "queensland"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_58f918b25f9d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "arrest"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ad4cc96f712f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "jamieson",
+    "prized",
+    "scalp"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4ebfd8c43667",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "disrespected",
+    "musician",
+    "single"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1d6e62f006de",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "charge"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9783efe3ace3",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "protest"
+   ],
+   "distinctObjects": [
+    "april",
+    "masthead",
+    "spoke"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ec0d48604691",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "raided",
+    "rivals",
+    "shares"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9311067744ff",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "charge"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "crown casino",
+    "perth",
+    "perth si paradiso"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_e38c395dbd93",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "charge"
+   ],
+   "distinctObjects": [
+    "jet_ski",
+    "jetski",
+    "plane"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f089b70befc8",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "entangle",
+    "hundreds",
+    "shark"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_41665db40803",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "coaches",
+    "socceroos",
+    "three"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_abee257490ca",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "donald",
+    "trump",
+    "twice"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1d46294f327e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "doomsday",
+    "fantasies",
+    "involved"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_57c15f35079b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "hands",
+    "suspicious",
+    "townsville"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1bd1829e8533",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "court_ruling"
+   ],
+   "distinctObjects": [
+    "strike"
+   ],
+   "distinctPlaces": [
+    "bondi"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_438801910ab4",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "around",
+    "expected",
+    "million"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7a38d50886c8",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "transfer"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d97010502649",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7b673c4dd0e7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d5f15243c6f0",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [
+    "australian",
+    "cricket",
+    "shane"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5706feb30970",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "cameron",
+    "fails",
+    "green"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_44d95730313b",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "football",
+    "impact",
+    "impey"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_23128d7f1f35",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_616ec9669791",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire",
+    "ute"
+   ],
+   "distinctPlaces": [
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_d2cd8323a383",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [
+    "extremely",
+    "issue",
+    "seriously"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  }
+ ],
+ "cardPrecision": 0.7342047930283224
+}

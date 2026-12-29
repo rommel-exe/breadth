@@ -1,35 +1,55 @@
 {
  "snapshot": {
-  "fixture": "fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz",
-  "updated": "2026-12-29T06:04:36Z",
-  "articles": 3033,
-  "legacyStories": 1823
+  "fixture": "fixtures/event_2b_combined_snapshot_2026-12-29T07_32_30Z.json.gz",
+  "updated": "2026-12-29T07:32:30Z",
+  "articles": 3115,
+  "legacyStories": 1884
  },
  "card": {
   "stories": 120,
   "verdicts": {
-   "split": 48,
-   "over-merged": 14,
-   "pure": 56,
-   "missing": 2
+   "split": 63,
+   "over-merged": 13,
+   "pure": 44
   },
   "faultTypes": {
-   "split": 48,
-   "stage": 9,
-   "different_event": 5,
-   "missing": 2
+   "split": 63,
+   "stage": 4,
+   "different_event": 9
   },
-  "pairPrecision": 0.9667,
-  "pairTrue": 2234,
-  "pairFalse": 77,
-  "pairTotal": 2311,
-  "groupRecall": 0.2791,
-  "recalledGroups": 24,
+  "pairPrecision": 0.9958,
+  "pairTrue": 470,
+  "pairFalse": 2,
+  "pairTotal": 472,
+  "groupRecall": 0.2093,
+  "recalledGroups": 18,
   "multiArticleGroups": 86,
-  "splitGroups": 62,
-  "articlePurity": 0.6079,
-  "pureArticles": 324,
-  "wrongArticles": 209
+  "splitGroups": 68,
+  "articlePurity": 0.773,
+  "pureArticles": 412,
+  "wrongArticles": 121,
+  "wrongPairs": [
+   {
+    "cardId": "ev_562e6053eb3d",
+    "linkA": "https://www.smh.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+    "titleA": "The eight countries where Trump has ordered military strikes this year",
+    "outletA": "smh",
+    "linkB": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
+    "titleB": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
+    "outletB": "guardian-au",
+    "reason": "pair links do not share an audit event group"
+   },
+   {
+    "cardId": "ev_562e6053eb3d",
+    "linkA": "https://www.theage.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+    "titleA": "The eight countries where Trump has ordered military strikes this year",
+    "outletA": "the-age",
+    "linkB": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
+    "titleB": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
+    "outletB": "guardian-au",
+    "reason": "pair links do not share an audit event group"
+   }
+  ]
  },
  "perStory": [
   {
@@ -65,7 +85,7 @@
   {
    "n": 4,
    "story": "s_2ac8421e55f5",
-   "engineCard": "ev_dd13f985b343",
+   "engineCard": "ev_0d0dca4ef086",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -75,7 +95,7 @@
   {
    "n": 5,
    "story": "s_550d54228427",
-   "engineCard": "ev_0fab8cf4dbf4",
+   "engineCard": "ev_3502b6ef95a2",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -88,7 +108,7 @@
   {
    "n": 6,
    "story": "s_2769fd26b7ce",
-   "engineCard": "ev_812fcc56c879",
+   "engineCard": "ev_d52bb0a90d29",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -98,9 +118,9 @@
   {
    "n": 7,
    "story": "s_f8dbd001b5df",
-   "engineCard": "ev_f671525b5a7b",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_248ac9e1bf6a",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -108,7 +128,7 @@
   {
    "n": 8,
    "story": "s_706473562a94",
-   "engineCard": "ev_a2dd9245a962",
+   "engineCard": "ev_1923ca2ead41",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -118,9 +138,9 @@
   {
    "n": 9,
    "story": "s_286b549b59f3",
-   "engineCard": "ev_2acd7af8fd24",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_310e303bdb3d",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -128,9 +148,9 @@
   {
    "n": 10,
    "story": "s_facd6953ea18",
-   "engineCard": "ev_e415338905d0",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_2a435bfb30ed",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -150,7 +170,7 @@
   {
    "n": 12,
    "story": "s_93fc2a8e5bed",
-   "engineCard": "ev_63844567c65d",
+   "engineCard": "ev_0a7a3c2a051b",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -160,9 +180,9 @@
   {
    "n": 13,
    "story": "s_1aae61323d75",
-   "engineCard": "ev_6f7bfd888d7b",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_89cfd8e0867b",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -183,9 +203,9 @@
   {
    "n": 15,
    "story": "s_06abdd73f551",
-   "engineCard": "ev_f75bb4ecfe4f",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_224583b19c27",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -193,9 +213,9 @@
   {
    "n": 16,
    "story": "s_7b1b5c9f92cb",
-   "engineCard": "ev_7d9911e9a2cb",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_c18a7b0a6ca6",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -203,9 +223,9 @@
   {
    "n": 17,
    "story": "s_765100dc1ab3",
-   "engineCard": "ev_3f39bc465f38",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_5c21c6a856fb",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -233,7 +253,7 @@
   {
    "n": 20,
    "story": "s_0d5c39a2b30a",
-   "engineCard": "ev_a119378a82b6",
+   "engineCard": "ev_dc39e77baf62",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -243,7 +263,7 @@
   {
    "n": 21,
    "story": "s_b6e6412fbc57",
-   "engineCard": "ev_255fa183d0e5",
+   "engineCard": "ev_2827819cfdaa",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -253,9 +273,9 @@
   {
    "n": 22,
    "story": "s_101228c0e481",
-   "engineCard": "ev_c5a4d5b297cf",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_50abc28f482c",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -263,7 +283,7 @@
   {
    "n": 23,
    "story": "s_a3e4716499ef",
-   "engineCard": "ev_6c85f7392093",
+   "engineCard": "ev_4dfb25c94c4d",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -273,7 +293,7 @@
   {
    "n": 24,
    "story": "s_61caa9fff815",
-   "engineCard": "ev_6c85f7392093",
+   "engineCard": "ev_33729e2978a3",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -283,7 +303,7 @@
   {
    "n": 25,
    "story": "s_c6d042620744",
-   "engineCard": "ev_1e2afe4c8d04",
+   "engineCard": "ev_60651a9d3f0e",
    "verdict": "over-merged",
    "faultType": "different_event",
    "auditKind": "multi",
@@ -293,9 +313,9 @@
   {
    "n": 26,
    "story": "s_6dffdc7b9bf8",
-   "engineCard": "ev_2e9126cfc8a4",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_633b934c0b2a",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -303,9 +323,9 @@
   {
    "n": 27,
    "story": "s_d433ff4b035e",
-   "engineCard": "ev_2920588a919a",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_7868698d8896",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -313,7 +333,7 @@
   {
    "n": 28,
    "story": "s_f4e37b9c005e",
-   "engineCard": "ev_e862c580b762",
+   "engineCard": "ev_04798ee2929c",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -333,7 +353,7 @@
   {
    "n": 30,
    "story": "s_62d618950c5e",
-   "engineCard": "ev_3adc9d08790e",
+   "engineCard": "ev_6ad4a8d85dff",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -353,9 +373,9 @@
   {
    "n": 32,
    "story": "s_3b3e4bd02115",
-   "engineCard": "ev_8d93615350ad",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_fce6563b1178",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -405,9 +425,9 @@
   {
    "n": 37,
    "story": "s_d3a9e4e1043c",
-   "engineCard": "ev_9311067744ff",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_5e31e100fa97",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -415,9 +435,9 @@
   {
    "n": 38,
    "story": "s_5320d972f4a0",
-   "engineCard": "ev_f5424c83078d",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_71a319c23f47",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -438,9 +458,9 @@
   {
    "n": 40,
    "story": "s_6de5cdaacd12",
-   "engineCard": "ev_bd9af984c849",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_9e3ab0928763",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -488,9 +508,9 @@
   {
    "n": 45,
    "story": "s_915d7e7b1a21",
-   "engineCard": "ev_d69650a1d0e6",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_302f9cfd600f",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -500,7 +520,7 @@
   {
    "n": 46,
    "story": "s_d1176784c2f5",
-   "engineCard": "ev_e1f347082f1f",
+   "engineCard": "ev_5c97da80c672",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -510,7 +530,7 @@
   {
    "n": 47,
    "story": "s_ec44630ac263",
-   "engineCard": "ev_e7e598fbd224",
+   "engineCard": "ev_590ccf2829c5",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -530,7 +550,7 @@
   {
    "n": 49,
    "story": "s_3887b87f64f3",
-   "engineCard": "ev_29274bcd455a",
+   "engineCard": "ev_b55a331a1ed1",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -550,9 +570,9 @@
   {
    "n": 51,
    "story": "s_b80f76399bdb",
-   "engineCard": "ev_1e2afe4c8d04",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_c9e5af2d2bb4",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -572,9 +592,9 @@
   {
    "n": 53,
    "story": "s_777f8c5773f4",
-   "engineCard": "ev_5561ef515da4",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_1d79777c20e9",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -582,7 +602,7 @@
   {
    "n": 54,
    "story": "s_46ebbfdc910b",
-   "engineCard": "ev_bf2973f6e33c",
+   "engineCard": "ev_5c67287dc290",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -595,9 +615,9 @@
   {
    "n": 55,
    "story": "s_20bfca2bd422",
-   "engineCard": "ev_5161bcaf64fd",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_783fe50b337f",
+   "verdict": "over-merged",
+   "faultType": "stage",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -605,7 +625,7 @@
   {
    "n": 56,
    "story": "s_f0536a87ff23",
-   "engineCard": "ev_992d9ba91752",
+   "engineCard": "ev_e9d69d04d95a",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -615,7 +635,7 @@
   {
    "n": 57,
    "story": "s_8d458bae0d8e",
-   "engineCard": "ev_a88a241d7441",
+   "engineCard": "ev_ea9212e7f64d",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -625,9 +645,9 @@
   {
    "n": 58,
    "story": "s_18a1fd4a1d9d",
-   "engineCard": "ev_497a6a6f6332",
+   "engineCard": "ev_f028711ac68a",
    "verdict": "over-merged",
-   "faultType": "stage",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -648,8 +668,8 @@
    "n": 60,
    "story": "s_64e8cbf9ab1f",
    "engineCard": "ev_4be75be27176",
-   "verdict": "pure",
-   "faultType": null,
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -657,9 +677,9 @@
   {
    "n": 61,
    "story": "s_d4d8db483bb8",
-   "engineCard": "ev_27a45fe4b502",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_fa1698e1d0a4",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -670,8 +690,8 @@
    "n": 62,
    "story": "s_a4d03225dc54",
    "engineCard": "ev_fbc62d3912d5",
-   "verdict": "pure",
-   "faultType": null,
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -689,7 +709,7 @@
   {
    "n": 64,
    "story": "s_c845418a238f",
-   "engineCard": "ev_319a9588f76d",
+   "engineCard": "ev_951fdf63fe84",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -699,9 +719,9 @@
   {
    "n": 65,
    "story": "s_6df7ce934969",
-   "engineCard": "ev_47f13f42bbf7",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_04e3a0feba43",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -709,7 +729,7 @@
   {
    "n": 66,
    "story": "s_9ad8e98f081b",
-   "engineCard": "ev_6c85f7392093",
+   "engineCard": "ev_600afde381b6",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -719,9 +739,9 @@
   {
    "n": 67,
    "story": "s_f8d8aa0c2a4e",
-   "engineCard": "ev_c1ad6ad7e906",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_3f3e24ec5a6f",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -729,9 +749,9 @@
   {
    "n": 68,
    "story": "s_6b4195ad75ca",
-   "engineCard": "ev_69c2f85d1ad0",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_33f5e76809ee",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -739,7 +759,7 @@
   {
    "n": 69,
    "story": "s_4f410798911a",
-   "engineCard": "ev_81ab7da4b16c",
+   "engineCard": "ev_c247fb230a3c",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -749,9 +769,9 @@
   {
    "n": 70,
    "story": "s_f1861099b532",
-   "engineCard": "ev_ce215e3cf553",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_4604519b6e5f",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -789,9 +809,9 @@
   {
    "n": 74,
    "story": "s_11487b9b7175",
-   "engineCard": "ev_1bd1829e8533",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_0ee749f4528e",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -811,9 +831,9 @@
   {
    "n": 76,
    "story": "s_3699eba6bffd",
-   "engineCard": "ev_9e71108480c2",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_4ad8921ce63b",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -831,7 +851,7 @@
   {
    "n": 78,
    "story": "s_3872db8bec68",
-   "engineCard": "ev_cf491b51d4a5",
+   "engineCard": "ev_7723bdeaae89",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -841,7 +861,7 @@
   {
    "n": 79,
    "story": "s_6ad4373bcadf",
-   "engineCard": "ev_92c2d5d91287",
+   "engineCard": "ev_a8fa42eee6c7",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -851,9 +871,9 @@
   {
    "n": 80,
    "story": "s_2357975317a9",
-   "engineCard": "ev_a15ba0763f7f",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_615317a5a35a",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -871,9 +891,9 @@
   {
    "n": 82,
    "story": "s_35d89e4f0596",
-   "engineCard": "ev_0f3ffdf98beb",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_d49f0b4f1850",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -891,9 +911,9 @@
   {
    "n": 84,
    "story": "s_1260ed503070",
-   "engineCard": null,
-   "verdict": "missing",
-   "faultType": "missing",
+   "engineCard": "ev_1260ed503070",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -921,9 +941,9 @@
   {
    "n": 87,
    "story": "s_6274830d357e",
-   "engineCard": "ev_6274830d357e",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_f574ebea1e69",
+   "verdict": "over-merged",
+   "faultType": "stage",
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -941,9 +961,9 @@
   {
    "n": 89,
    "story": "s_e44fd4e4a1b7",
-   "engineCard": null,
-   "verdict": "missing",
-   "faultType": "missing",
+   "engineCard": "ev_e44fd4e4a1b7",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -991,9 +1011,9 @@
   {
    "n": 94,
    "story": "s_212e9e184d30",
-   "engineCard": "ev_0f3ffdf98beb",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_212e9e184d30",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1041,9 +1061,9 @@
   {
    "n": 99,
    "story": "s_ee1e096ea952",
-   "engineCard": "ev_0f3ffdf98beb",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_ee1e096ea952",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1061,9 +1081,9 @@
   {
    "n": 101,
    "story": "s_2d306427a7f4",
-   "engineCard": "ev_0f3ffdf98beb",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_2d306427a7f4",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1101,9 +1121,9 @@
   {
    "n": 105,
    "story": "s_06197b953b3e",
-   "engineCard": "ev_06197b953b3e",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_fa1698e1d0a4",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []

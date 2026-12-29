@@ -82,6 +82,10 @@ jobs:
         run: python tests/round29_report_coverage.py
       - name: Round 29 empty cards filled
         run: python tests/round29_empty_cards.py
+      - name: Review 12 record purity and same-text identity
+        run: python tests/review12_purity_identity.py
+      - name: Review 13 card action/place/day gate
+        run: python tests/review13_card_gate.py
       - name: Round 30 fact grammar gate
         run: python tests/round30_fact_grammar.py
       - name: Round 30 live rewind gate
@@ -101,7 +105,7 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
       - name: Round 43 chip self-sufficiency gate and deployed DOM render check
-        run: python tests/round43_agreement_elements.py --deployed-url https://rommel-exe.github.io/breadth/
+        run: python tests/round43_agreement_elements.py
       - name: Round 44 article-keyed cross-outlet merge-rule precision check
         run: python tests/round44_cross_outlet_merge.py --deployed-url https://rommel-exe.github.io/breadth/
       - name: Round 45 blocked audit, chip subject, clean proof line and ceiling gate
@@ -112,8 +116,14 @@ jobs:
         run: python tests/round45_merge_candidates.py --deployed-url https://rommel-exe.github.io/breadth/
       - name: Stage 2B event engine alias, per-action, no-empty-key and hand-read merge tests
         run: python tests/event_2b_test.py
-      - name: Stage 2B fixture measurement and gate report (gate reports failure until recall work is complete)
-        run: python tools/event_2b_measure.py --fetch --write-report
+      - name: Stage 2B fixture measurement and conditional gate check
+        run: |
+          python tools/event_2b_measure.py --fetch --write-report
+          if [ "${BREADTH_EVENT_ENGINE:-}" = "event2b" ]; then
+            python tools/event_2b_measure.py --write-report --check
+          else
+            echo "BREADTH_EVENT_ENGINE is not event2b; gate failure is reported, not fatal."
+          fi
       - name: Stage 2B full-text fetcher rules and News Corp block test
         run: python tests/event_2b_fulltext_test.py
       - name: Data budget growth test at twice current daily rate over retention

@@ -1,0 +1,626 @@
+{
+ "snapshot": "2026-12-29T07:32:30Z",
+ "labels": [
+  {
+   "headline": "Why has the US attacked Cuba, and what might happen next?",
+   "outlet": "guardian-au",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    30,
+    50
+   ],
+   "correct": true
+  },
+  {
+   "headline": "\u2018We\u2019re not finished\u2019: Trump warns Cuba against retaliating after US attack",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [
+    30,
+    44
+   ],
+   "correct": true
+  },
+  {
+   "headline": "US strikes on Cuba are yet another test for Australia\u2019s relations with an apparently indispensable ally | Donald Rothwell",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [
+    31
+   ],
+   "correct": true
+  },
+  {
+   "headline": "New video shows moment of US strikes",
+   "outlet": "the-age",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [
+    34,
+    99
+   ],
+   "correct": true
+  },
+  {
+   "headline": "What we know about the US strikes on Cuba",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    34,
+    45,
+    48,
+    59,
+    63
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Australian gas buyers face surprise geopolitical risk after Cuba strikes by Trump",
+   "outlet": "the-australian",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    66,
+    71
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Trump claiming drones could reach US \u2018in a matter of minutes\u2019",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [
+    55,
+    65
+   ],
+   "correct": true
+  },
+  {
+   "headline": "\u2018Sad truth\u2019: US strike brings four centuries of Spanish rule in Cuba back into focus",
+   "outlet": "the-australian",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    46,
+    61,
+    97
+   ],
+   "correct": true
+  },
+  {
+   "headline": "'We're not finished': Trump says after strike on Cuba",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [
+    43,
+    44,
+    58
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Seen and heard in wake of US strikes on Cuba",
+   "outlet": "the-australian",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    47,
+    74
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Timing of US attack \u2018very questionable\u2019",
+   "outlet": "the-age",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    54,
+    56,
+    64,
+    81
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Trump targets fall of Cuban communist regime",
+   "outlet": "the-australian",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    62,
+    73,
+    84,
+    85
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Hegseth Compares Cuba Strike to Iran",
+   "outlet": "the-australian",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    67,
+    86,
+    93
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Trump gives shifting justifications for Cuba strikes",
+   "outlet": "the-australian",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [
+    68,
+    75,
+    76,
+    94,
+    95
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Australians in Cuba deliver message of condemnation",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [
+    37
+   ],
+   "correct": true
+  },
+  {
+   "headline": "WSJ Opinion: Calling It \u2018Phase One,\u2019 Donald Trump Orders a Military Strike on Cuba",
+   "outlet": "the-australian",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [
+    79,
+    90
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Explosions heard in Havana after US strike",
+   "outlet": "the-age",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [
+    52,
+    57,
+    72,
+    82,
+    89,
+    103
+   ],
+   "correct": true
+  },
+  {
+   "headline": "China condemns US action against Cuba",
+   "outlet": "the-west-australian",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [
+    38
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Cuba rules out surrender amid US invasion threat",
+   "outlet": "the-west-australian",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [
+    106,
+    107,
+    108,
+    109
+   ],
+   "correct": true
+  },
+  {
+   "headline": "Trump\u2019s latest blunder an affront to the whole world",
+   "outlet": "smh",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Trump\u2019s war on Cuba is impulsive, ill-conceived and disastrous | Moira Donegan",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "The Guardian view on Trump and Cuba: this president is normalising rogue state behaviour | Editorial",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Now Trump\u2019s gangsters have come for Cuba. But this new shakedown is far riskier than he thinks | Simon Tisdall",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Jetskis, like motor vehicles, can be deadly. Australia\u2019s beaches must be free and safe for all | Paul Daley",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "This festive season, log off the \u2018pre-loved\u2019 apps. It\u2019ll be good for charity shops \u2013 and your sanity | Frances Ryan",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Was 2026 the year that bitcoin ran out of hype? | Nils Pratley",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Farewell 2026 \u2013 a year in which nothing was what it seemed, and everyone was trying to deceive us | Brigid Delaney",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "How to survive the limbo between Christmas and new year? Never, ever try to change a \u2018festive tradition\u2019 | Emma Brockes",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Europe\u2019s left is down but not out \u2013 and in defeat there are clues for revival | Cas Mudde",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Dowman may prove answer to Arteta\u2019s problems but Carragher\u2019s canteen warning rings true | Ed Aarons",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Most people thought Clint Eastwood was a Republican. The truth was complicated | David Smith",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "How to have an existential crisis and (kind of) enjoy it | Nadine Levy",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Opinion: If multiculturalism is not dead, it\u2019s at least on life support",
+   "outlet": "smh",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Editorial: Road toll a crisis and strategy needs total rethink",
+   "outlet": "smh",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "The Guardian view on 50 years of punk: never mind the bollocks \u2013 its influence still plays out | Editorial",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "As I turn 80, I despair of my generation. But I have real hope for the next | Polly Toynbee",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "In the US, the 2026 World Cup already feels like little more than a moment in time | Alexander Abnos",
+   "outlet": "guardian-au",
+   "label": "opinion",
+   "predicted": "opinion",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "How the US \u2018precision\u2019 attack on Cuba unfolded",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Havana warns of war after US air strikes destroy naval base: US-Cuba conflict explained",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "\u2018Just a flying grenade\u2019: Visual analysis undermines Trump\u2019s claim that Cuban drones were a threat to US",
+   "outlet": "the-age",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "US launches \u2018unprovoked\u2019 attack on Cuba: what happens next? \u2013 Full Story podcast",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Australian gas buyers face new geopolitical risk after Cuba strikes",
+   "outlet": "the-australian",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Newspoll: women, youth and part-timers abandon Anthony Albanese in new quarterly analysis of polls",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Support for Labor plunges nationwide as Australians abandon Anthony Albanese",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": false
+  },
+  {
+   "headline": "A-League Men: Perth Glory attacker Henry Hore reflects on time at Brisbane Roar ahead of return",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Taylor Momsen reflects on \u2018dark time\u2019 battling depression and substance abuse",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "'Never forget': Ravindra reflects on famous NZ Test win",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "\u2018Drained of all colour and magic\u2019: why do modern films and TV shows look so washed out?",
+   "outlet": "smh",
+   "label": "analysis",
+   "predicted": "analysis",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "One dead, six injured in horror three-vehicle crash",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "ASX 200 climbs 51 points as banks and tech drive post-Christmas rally",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Australia name four changes for Boxing Day Test; Renshaw out",
+   "outlet": "the-west-australian",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Sydney Roosters sign Herbie Farnworth from 2028",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "KPMG International approves bailout of Australian branch",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "David Jones closes nine stores after voluntary administration",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Teen driver airlifted after ute rolls on Forrest Highway at Myalup",
+   "outlet": "the-west-australian",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Man charged with murder after 92-year-old body found in freezer at Cooma",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Queensland police officer dies chasing man from station",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Jelena Dokic announces engagement to Yane Veselinov",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Bunnings warns customers of possible data breach",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  },
+  {
+   "headline": "Russia-Ukraine Christmas ceasefire largely holds",
+   "outlet": "smh",
+   "label": "straight_news",
+   "predicted": "straight_news",
+   "pairRows": [],
+   "correct": true
+  }
+ ],
+ "summary": {
+  "total": 60,
+  "labels": {
+   "analysis": 20,
+   "straight_news": 20,
+   "opinion": 20
+  },
+  "predicted": {
+   "analysis": 19,
+   "straight_news": 21,
+   "opinion": 20
+  },
+  "correct": 59,
+  "accuracy": 0.9833,
+  "pairRowsCovered": [
+   30,
+   31,
+   34,
+   37,
+   38,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   50,
+   52,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   79,
+   81,
+   82,
+   84,
+   85,
+   86,
+   89,
+   90,
+   93,
+   94,
+   95,
+   97,
+   99,
+   103,
+   106,
+   107,
+   108,
+   109
+  ]
+ }
+}

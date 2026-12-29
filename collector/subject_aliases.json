@@ -1748,5 +1748,15 @@
    "canonical": "israel",
    "type": "country"
   }
+ ],
+ "placeRegions": [
+  {
+   "region": "western_australia_midwest_coast",
+   "surfaces": [
+    "Myalup",
+    "Jurien Bay",
+    "Hill River"
+   ]
+  }
  ]
 }

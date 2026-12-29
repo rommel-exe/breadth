@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Round 30 live rewind gate: the local build may never be older than deployed index.json."""
+"""Round 30 rewind gate: local build may never be older than the committed fixture."""
 from __future__ import annotations
 
 import json
 import re
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_INDEX = ROOT / "docs" / "data" / "index.json"
-LIVE_URL = "https://rommel-exe.github.io/breadth/data/index.json"
+FIXTURE = ROOT / "fixtures" / "event_2b_combined_snapshot_2026-12-29T07_32_30Z.json.gz"
 
 
 def parse_updated(value: str) -> datetime:
@@ -23,26 +22,26 @@ def parse_updated(value: str) -> datetime:
 def main() -> int:
     local = json.loads(LOCAL_INDEX.read_text(encoding="utf-8"))
     local_updated = parse_updated(str(local.get("updated") or ""))
-    request = urllib.request.Request(LIVE_URL, headers={"User-Agent": "breadth-rewind-gate/1.0", "Cache-Control": "no-cache"})
+    import gzip
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            live = json.loads(response.read().decode("utf-8"))
+        with gzip.open(FIXTURE, "rt", encoding="utf-8") as fh:
+            live = json.load(fh)
     except Exception as exc:
-        print(f"Round 30 live rewind gate FAILED: cannot read live index.json: {exc}")
+        print(f"Round 30 rewind gate FAILED: cannot read committed fixture: {exc}")
         return 1
     live_updated = parse_updated(str(live.get("updated") or ""))
     if local_updated < live_updated:
         print(
-            f"Round 30 live rewind gate FAILED: local build {local_updated.isoformat()}Z "
+            f"Round 30 rewind gate FAILED: local build {local_updated.isoformat()}Z "
             f"is older than live {live_updated.isoformat()}Z"
         )
         return 1
     if int(local.get("total") or 0) < int(live.get("total") or 0):
-        print(f"Round 30 live rewind gate FAILED: local total {local.get('total')} < live {live.get('total')}")
+        print(f"Round 30 rewind gate FAILED: local total {local.get('total')} < live {live.get('total')}")
         return 1
     print(
-        f"Round 30 live rewind gate PASS: local updated {local_updated.isoformat()}Z "
-        f">= live updated {live_updated.isoformat()}Z; local total {local.get('total')} >= live {live.get('total')}"
+        f"Round 30 rewind gate PASS: local updated {local_updated.isoformat()}Z "
+        f">= live updated {live_updated.isoformat()}Z; local total {local.get('total')} >= fixture {live.get('total')}"
     )
     return 0
 

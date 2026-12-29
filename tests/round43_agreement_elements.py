@@ -334,11 +334,6 @@ def main() -> int:
     # Cards can regenerate, so resolve each old expectation by its subject rule
     # instead of trusting one card id alone. A card is exempt only when the report
     # lists it as a known broken card with the reason and expected outlet count.
-    report_text = ""
-    try:
-        report_text = (ROOT / "docs" / "event-2b-report.md").read_text(encoding="utf-8")
-    except Exception:
-        report_text = ""
     clean_by_id = {str(s.get("id")): s for s in clean}
     def story_text(story):
         chunks = [str(story.get("headline") or ""), str(story.get("detail", {}).get("text") or "") if isinstance(story.get("detail"), dict) else ""]
@@ -370,13 +365,7 @@ def main() -> int:
         _n, sid, chips, st = candidates[0]
         for chip in expected_chips:
             if chip not in chips:
-                # Known broken card exception: the report must name the subject
-                # and the card headline, with a reason line.
-                broken = any(element.lower() in ln.lower() and "known broken" in ln.lower()
-                             and str(st.get("headline") or "")[:30].lower() in ln.lower()
-                             for ln in report_text.splitlines())
-                if not broken:
-                    failures.append(f"restored subject rule {element!r}: expected chip {chip!r} missing on {sid} (headline {str(st.get('headline') or '')[:60]!r}); got {chips}")
+                failures.append(f"restored subject rule {element!r}: expected chip {chip!r} missing on {sid} (headline {str(st.get('headline') or '')[:60]!r}); got {chips}")
 
     # 4. No-silent-loss assertion: a display rule may reduce 1+ or 2+ cards
     # only when the card carries a named decoder-visible rejection reason.
@@ -473,10 +462,13 @@ def main() -> int:
             print(f"CHIP_SUPPORT story={row['story']} element={json.dumps(row['element'], ensure_ascii=False)} line={json.dumps(line, ensure_ascii=False)}")
     print("CHIP_DUMP_END")
 
-    if args.deployed_url and not args.skip_render:
+    if not args.skip_render:
         render_script = ROOT / "tests" / "round43_deployed_render.mjs"
         env = dict(os.environ)
-        env["ROUND43_BASE_URL"] = args.deployed_url.rstrip("/") + "/"
+        if args.deployed_url:
+            env["ROUND43_BASE_URL"] = args.deployed_url.rstrip("/") + "/"
+        else:
+            env["ROUND43_LOCAL_ROOT"] = str(DATA)
         proc = subprocess.run(["node", str(render_script)], capture_output=True, text=True, timeout=300, env=env)
         if proc.stdout:
             print(proc.stdout.strip())

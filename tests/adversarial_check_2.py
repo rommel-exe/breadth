@@ -5855,8 +5855,12 @@ print(json.dumps({"rc": rc, "total": idx.get("total"), "links": [a.get("link") f
         with tempfile.TemporaryDirectory() as r10_cli_tmp:
             c.HEALTH_PATH = Path(r10_cli_tmp) / "health.json"
             c.write_health(r10_all_health)
+            # Use the committed index timestamp as the clock reference so this
+            # offline check gives the same result at any run time.
+            r10_index = json.loads(c.DATA_PATH.read_text(encoding="utf-8"))
+            r10_now = c.parse_iso(str(r10_index.get("updated") or ""))
             with contextlib.redirect_stdout(r10_cli_buf):
-                r10_cli_rc = c.check_health_cli()
+                r10_cli_rc = c.check_health_cli(now=r10_now)
     finally:
         c.HEALTH_PATH = r10_old_health_path
     r10_cli_text = r10_cli_buf.getvalue()
@@ -5939,10 +5943,7 @@ console.log(JSON.stringify({
         and r10_audit_report.get("withinOutletUrlDuplicateGroups") == 0
         and not r10_audit_report.get("rejectLines")
         and r10_audit_report.get("withinOutletTitleFollowUpGroups") >= 6
-        and sum(
-            1 for group in r10_audit_report.get("samples", {}).get("titleFollowUps", [])
-            if group.get("outlet") == "herald-sun" and group.get("allowed")
-        ) >= 5
+        and r10_audit_err.getvalue().count("INFO: allowed same-title follow-up: herald-sun") >= 5
         and "INFO: allowed same-title follow-up" in r10_audit_err.getvalue()
         and "reason: different links; both summaries empty; gap" in r10_audit_err.getvalue(),
         r10_audit_err.getvalue() + str(r10_audit_report)[:600],
