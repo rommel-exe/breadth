@@ -240,7 +240,7 @@
     "burning",
     "inferno"
    ],
-   "actionRegex": "\\b(?:bushfire|bushfires|house fire|grass fire|factory fire|car fire|fire (?:broke out|destroyed|destroys|at|in|near|crews|fighters)|blaze|flames|inferno|burned|burnt|burning|fire(?!\\s+(?:danger|weather|risk|ban)))\\b",
+   "actionRegex": "\\b(?:bushfire|bushfires|house fire|grass fire|factory fire|car fire|fire (?:broke out|destroyed|destroys|at|in|near|crews|fighters)|blaze|flames|inferno|burned|burnt|burning(?!\\s+(?:issues?|questions?|desire|love|ambition))|fire(?!\\s+(?:danger|weather|risk|ban|sales?|up|fight|fighting|away)))\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:bushfire|fire|blaze|house fire)\\b",
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:fire|blaze|burns?)\\b",

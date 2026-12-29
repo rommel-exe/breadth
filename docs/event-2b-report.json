@@ -7,60 +7,93 @@
  "liveArticleCount": 3068,
  "summary": {
   "articles": 3068,
-  "fullRecords": 1279,
-  "fullRecordRate": 0.4169,
-  "groupableRecords": 351,
+  "fullRecords": 1402,
+  "fullRecordRate": 0.457,
+  "groupableRecords": 1150,
+  "proofMissingRecords": 921,
   "recordReasonCounts": {
-   "proof_sentence_missing": 700,
-   "ok": 351,
-   "no_action_pattern": 1193,
-   "action_cue_but_no_typed_subject": 510,
-   "match_opponent_missing": 152,
-   "subject_type_rejected": 66,
+   "ok": 1150,
+   "no_action_pattern": 1199,
+   "action_cue_but_no_typed_subject": 389,
+   "match_opponent_missing": 151,
+   "subject_type_rejected": 61,
    "strike_target_missing": 3,
-   "election_person_ambiguous": 27,
-   "broad_place_single": 46,
-   "generic_subject_rejected": 20
+   "election_person_ambiguous": 28,
+   "broad_place_single": 51,
+   "generic_subject_rejected": 17,
+   "role_subject_needs_place": 19
   },
-  "cards": 190,
-  "cardsWithTwoOutlets": 60,
-  "cardsWithChip": 190,
-  "cardsWithOneFact": 16,
-  "cardsWithTwoFacts": 11,
+  "cards": 658,
+  "cardsWithTwoOutlets": 145,
+  "cardsWithTwoOwnerGroups": 60,
+  "cardsWithChip": 627,
+  "cardsWithOneFact": 60,
+  "cardsWithTwoFacts": 47,
+  "cardsWithProofMissing": 492,
+  "articlesOnTwoOutletCards": 596,
   "cardReasonCounts": {
-   "single_outlet_no_group": 174,
-   "ok": 16
+   "single_outlet_no_group": 598,
+   "ok": 59,
+   "subject_not_in_headline_or_lead": 1
   }
  },
  "coverage": {
-  "fullRecords": 1279,
-  "fullRecordRate": 0.4169,
-  "fullRecordRateWithoutBroadSingle": 0.4019,
-  "groupableRecords": 351,
-  "groupableRecordRate": 0.1144,
+  "fullRecords": 1402,
+  "fullRecordRate": 0.457,
+  "fullRecordRateWithoutBroadSingle": 0.4404,
+  "groupableRecords": 1150,
+  "groupableRecordRate": 0.3748,
   "recordReasonCounts": {
-   "proof_sentence_missing": 700,
-   "ok": 351,
-   "no_action_pattern": 1193,
-   "action_cue_but_no_typed_subject": 510,
-   "match_opponent_missing": 152,
-   "subject_type_rejected": 66,
+   "ok": 1150,
+   "no_action_pattern": 1199,
+   "action_cue_but_no_typed_subject": 389,
+   "match_opponent_missing": 151,
+   "subject_type_rejected": 61,
    "strike_target_missing": 3,
-   "election_person_ambiguous": 27,
-   "broad_place_single": 46,
-   "generic_subject_rejected": 20
+   "election_person_ambiguous": 28,
+   "broad_place_single": 51,
+   "generic_subject_rejected": 17,
+   "role_subject_needs_place": 19
   },
   "cardReasonCounts": {
-   "single_outlet_no_group": 174,
-   "ok": 16
+   "single_outlet_no_group": 598,
+   "ok": 59,
+   "subject_not_in_headline_or_lead": 1
   }
  },
  "cards": {
-  "total": 190,
-  "multiOutlet": 60,
-  "withChip": 190,
-  "withOneAgreedFact": 16,
-  "withTwoAgreedFacts": 11
+  "total": 658,
+  "multiOutlet": 145,
+  "multiOwnerGroup": 60,
+  "withChip": 627,
+  "withOneAgreedFact": 60,
+  "withTwoAgreedFacts": 47,
+  "withProofMissing": 492,
+  "articlesOnTwoOutletCards": 596
+ },
+ "cardTable": {
+  "legacy": {
+   "cards": 1836,
+   "cardsWithTwoOutlets": 437,
+   "cardsWithOneAgreedFact": 66,
+   "cardsWithTwoAgreedFacts": 29,
+   "articlesOnTwoOutletCards": 1604,
+   "cleanMultiOutletCards": 120,
+   "cleanMultiOutletStories": 120
+  },
+  "event2b": {
+   "cards": 658,
+   "cardsWithTwoOutlets": 145,
+   "cardsWithOneAgreedFact": 60,
+   "cardsWithTwoAgreedFacts": 47,
+   "articlesOnTwoOutletCards": 596
+  }
+ },
+ "event2bWorseThanLegacy": {
+  "cardsWithOneAgreedFact": true,
+  "cardsWithTwoAgreedFacts": false,
+  "cardsWithTwoOutlets": true,
+  "articlesOnTwoOutletCards": true
  },
  "mergeHandRead": {
   "source": "tests/event_2b_merge_sample.json",
@@ -76,82 +109,80 @@
   "ceasefire": {
    "cueArticles": 22,
    "fullRecords": 21,
-   "groupableRecords": 12,
-   "singleOutletCards": 3,
-   "multiOutletCards": 3,
+   "groupableRecords": 21,
+   "singleOutletCards": 4,
+   "multiOutletCards": 2,
    "agreedFactCards": 1,
-   "twoFactCards": 0,
+   "twoFactCards": 1,
    "handReadPairs": 5,
    "handReadCorrect": 5,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 1,
    "labelledArticlePairs": 35,
-   "labelledRecalledPairs": 3,
-   "labelledRecall": 0.0857,
+   "labelledRecalledPairs": 35,
+   "labelledRecall": 1.0,
    "labelledRecoveredGroups": 1,
    "recordReasonCounts": {
-    "ok": 12,
-    "proof_sentence_missing": 9,
+    "ok": 21,
     "action_cue_but_no_typed_subject": 1
    }
   },
   "military_strike": {
    "cueArticles": 163,
    "fullRecords": 145,
-   "groupableRecords": 59,
-   "singleOutletCards": 11,
-   "multiOutletCards": 7,
-   "agreedFactCards": 2,
-   "twoFactCards": 2,
+   "groupableRecords": 142,
+   "singleOutletCards": 27,
+   "multiOutletCards": 9,
+   "agreedFactCards": 3,
+   "twoFactCards": 3,
    "handReadPairs": 12,
    "handReadCorrect": 12,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 5,
    "labelledArticlePairs": 4775,
-   "labelledRecalledPairs": 165,
-   "labelledRecall": 0.0346,
-   "labelledRecoveredGroups": 3,
+   "labelledRecalledPairs": 1399,
+   "labelledRecall": 0.293,
+   "labelledRecoveredGroups": 5,
    "recordReasonCounts": {
-    "proof_sentence_missing": 83,
-    "ok": 59,
+    "ok": 142,
     "strike_target_missing": 3,
     "action_cue_but_no_typed_subject": 18
    }
   },
   "death": {
    "cueArticles": 248,
-   "fullRecords": 162,
-   "groupableRecords": 56,
-   "singleOutletCards": 19,
-   "multiOutletCards": 13,
-   "agreedFactCards": 3,
-   "twoFactCards": 3,
+   "fullRecords": 177,
+   "groupableRecords": 171,
+   "singleOutletCards": 70,
+   "multiOutletCards": 27,
+   "agreedFactCards": 9,
+   "twoFactCards": 8,
    "handReadPairs": 19,
    "handReadCorrect": 19,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 10,
    "labelledArticlePairs": 1624,
-   "labelledRecalledPairs": 65,
-   "labelledRecall": 0.04,
-   "labelledRecoveredGroups": 3,
+   "labelledRecalledPairs": 311,
+   "labelledRecall": 0.1915,
+   "labelledRecoveredGroups": 6,
    "recordReasonCounts": {
-    "ok": 56,
-    "action_cue_but_no_typed_subject": 75,
-    "proof_sentence_missing": 106,
-    "subject_type_rejected": 11
+    "ok": 171,
+    "action_cue_but_no_typed_subject": 55,
+    "subject_type_rejected": 16,
+    "role_subject_needs_place": 6
    }
   },
   "missing_person": {
    "cueArticles": 54,
-   "fullRecords": 40,
-   "groupableRecords": 22,
-   "singleOutletCards": 1,
-   "multiOutletCards": 4,
-   "agreedFactCards": 2,
-   "twoFactCards": 1,
+   "fullRecords": 45,
+   "groupableRecords": 45,
+   "singleOutletCards": 9,
+   "multiOutletCards": 6,
+   "agreedFactCards": 3,
+   "twoFactCards": 2,
    "handReadPairs": 7,
    "handReadCorrect": 7,
    "handReadPrecision": 1.0,
@@ -162,17 +193,16 @@
    "labelledRecall": null,
    "labelledRecoveredGroups": 0,
    "recordReasonCounts": {
-    "ok": 22,
-    "proof_sentence_missing": 18,
-    "action_cue_but_no_typed_subject": 13,
-    "subject_type_rejected": 1
+    "ok": 45,
+    "action_cue_but_no_typed_subject": 7,
+    "subject_type_rejected": 2
    }
   },
   "accident_at_work": {
    "cueArticles": 8,
-   "fullRecords": 5,
-   "groupableRecords": 1,
-   "singleOutletCards": 1,
+   "fullRecords": 7,
+   "groupableRecords": 4,
+   "singleOutletCards": 4,
    "multiOutletCards": 0,
    "agreedFactCards": 0,
    "twoFactCards": 0,
@@ -186,42 +216,41 @@
    "labelledRecall": null,
    "labelledRecoveredGroups": 0,
    "recordReasonCounts": {
-    "proof_sentence_missing": 2,
-    "broad_place_single": 2,
-    "ok": 1,
-    "action_cue_but_no_typed_subject": 3
+    "ok": 4,
+    "broad_place_single": 3,
+    "action_cue_but_no_typed_subject": 1
    }
   },
   "injury": {
    "cueArticles": 65,
-   "fullRecords": 45,
-   "groupableRecords": 13,
-   "singleOutletCards": 9,
-   "multiOutletCards": 2,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
+   "fullRecords": 56,
+   "groupableRecords": 50,
+   "singleOutletCards": 28,
+   "multiOutletCards": 8,
+   "agreedFactCards": 5,
+   "twoFactCards": 5,
    "handReadPairs": 2,
    "handReadCorrect": 2,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 5,
    "labelledArticlePairs": 78,
-   "labelledRecalledPairs": 8,
-   "labelledRecall": 0.1026,
-   "labelledRecoveredGroups": 2,
+   "labelledRecalledPairs": 25,
+   "labelledRecall": 0.3205,
+   "labelledRecoveredGroups": 4,
    "recordReasonCounts": {
-    "proof_sentence_missing": 32,
-    "action_cue_but_no_typed_subject": 15,
+    "ok": 50,
+    "role_subject_needs_place": 6,
     "generic_subject_rejected": 2,
-    "subject_type_rejected": 3,
-    "ok": 13
+    "action_cue_but_no_typed_subject": 6,
+    "subject_type_rejected": 1
    }
   },
   "crash": {
    "cueArticles": 20,
-   "fullRecords": 13,
-   "groupableRecords": 6,
-   "singleOutletCards": 4,
+   "fullRecords": 14,
+   "groupableRecords": 12,
+   "singleOutletCards": 9,
    "multiOutletCards": 1,
    "agreedFactCards": 0,
    "twoFactCards": 0,
@@ -236,57 +265,54 @@
    "labelledRecoveredGroups": 1,
    "recordReasonCounts": {
     "broad_place_single": 2,
-    "action_cue_but_no_typed_subject": 7,
-    "ok": 6,
-    "proof_sentence_missing": 5
+    "action_cue_but_no_typed_subject": 6,
+    "ok": 12
    }
   },
   "fire": {
-   "cueArticles": 76,
-   "fullRecords": 43,
-   "groupableRecords": 12,
-   "singleOutletCards": 8,
-   "multiOutletCards": 1,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
+   "cueArticles": 68,
+   "fullRecords": 47,
+   "groupableRecords": 23,
+   "singleOutletCards": 13,
+   "multiOutletCards": 2,
+   "agreedFactCards": 1,
+   "twoFactCards": 1,
    "handReadPairs": 3,
    "handReadCorrect": 3,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 5,
    "labelledArticlePairs": 88,
-   "labelledRecalledPairs": 7,
-   "labelledRecall": 0.0795,
-   "labelledRecoveredGroups": 2,
+   "labelledRecalledPairs": 23,
+   "labelledRecall": 0.2614,
+   "labelledRecoveredGroups": 3,
    "recordReasonCounts": {
-    "proof_sentence_missing": 11,
-    "action_cue_but_no_typed_subject": 30,
-    "ok": 12,
-    "broad_place_single": 20,
-    "subject_type_rejected": 3
+    "ok": 23,
+    "action_cue_but_no_typed_subject": 20,
+    "broad_place_single": 24,
+    "subject_type_rejected": 1
    }
   },
   "weather_event": {
    "cueArticles": 191,
    "fullRecords": 171,
-   "groupableRecords": 16,
-   "singleOutletCards": 3,
-   "multiOutletCards": 3,
-   "agreedFactCards": 2,
-   "twoFactCards": 1,
+   "groupableRecords": 149,
+   "singleOutletCards": 91,
+   "multiOutletCards": 6,
+   "agreedFactCards": 4,
+   "twoFactCards": 3,
    "handReadPairs": 6,
    "handReadCorrect": 6,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 5,
    "labelledArticlePairs": 152,
-   "labelledRecalledPairs": 6,
-   "labelledRecall": 0.0395,
-   "labelledRecoveredGroups": 1,
+   "labelledRecalledPairs": 20,
+   "labelledRecall": 0.1316,
+   "labelledRecoveredGroups": 2,
    "recordReasonCounts": {
-    "proof_sentence_missing": 133,
+    "ok": 149,
     "action_cue_but_no_typed_subject": 18,
-    "ok": 16,
     "broad_place_single": 22,
     "subject_type_rejected": 2
    }
@@ -294,8 +320,8 @@
   "election_vote": {
    "cueArticles": 34,
    "fullRecords": 30,
-   "groupableRecords": 1,
-   "singleOutletCards": 1,
+   "groupableRecords": 2,
+   "singleOutletCards": 2,
    "multiOutletCards": 0,
    "agreedFactCards": 0,
    "twoFactCards": 0,
@@ -309,68 +335,65 @@
    "labelledRecall": 0.0,
    "labelledRecoveredGroups": 0,
    "recordReasonCounts": {
-    "election_person_ambiguous": 27,
+    "election_person_ambiguous": 28,
     "subject_type_rejected": 1,
-    "proof_sentence_missing": 2,
     "action_cue_but_no_typed_subject": 3,
-    "ok": 1
+    "ok": 2
    }
   },
   "resignation_appointment": {
-   "cueArticles": 61,
+   "cueArticles": 62,
    "fullRecords": 50,
-   "groupableRecords": 17,
-   "singleOutletCards": 5,
-   "multiOutletCards": 4,
-   "agreedFactCards": 1,
-   "twoFactCards": 0,
+   "groupableRecords": 50,
+   "singleOutletCards": 14,
+   "multiOutletCards": 8,
+   "agreedFactCards": 4,
+   "twoFactCards": 3,
    "handReadPairs": 6,
    "handReadCorrect": 6,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 3,
    "labelledArticlePairs": 251,
-   "labelledRecalledPairs": 3,
-   "labelledRecall": 0.012,
-   "labelledRecoveredGroups": 1,
+   "labelledRecalledPairs": 73,
+   "labelledRecall": 0.2908,
+   "labelledRecoveredGroups": 3,
    "recordReasonCounts": {
-    "proof_sentence_missing": 33,
-    "ok": 17,
-    "action_cue_but_no_typed_subject": 11
+    "ok": 50,
+    "action_cue_but_no_typed_subject": 12
    }
   },
   "match_result": {
    "cueArticles": 273,
-   "fullRecords": 198,
-   "groupableRecords": 15,
-   "singleOutletCards": 8,
-   "multiOutletCards": 2,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
+   "fullRecords": 207,
+   "groupableRecords": 56,
+   "singleOutletCards": 20,
+   "multiOutletCards": 8,
+   "agreedFactCards": 5,
+   "twoFactCards": 4,
    "handReadPairs": 2,
    "handReadCorrect": 2,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 8,
    "labelledArticlePairs": 978,
-   "labelledRecalledPairs": 11,
-   "labelledRecall": 0.0112,
-   "labelledRecoveredGroups": 2,
+   "labelledRecalledPairs": 59,
+   "labelledRecall": 0.0603,
+   "labelledRecoveredGroups": 4,
    "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 72,
-    "match_opponent_missing": 152,
-    "proof_sentence_missing": 31,
-    "subject_type_rejected": 3,
-    "ok": 15
+    "action_cue_but_no_typed_subject": 63,
+    "match_opponent_missing": 151,
+    "ok": 56,
+    "subject_type_rejected": 3
    }
   },
   "transfer": {
    "cueArticles": 21,
-   "fullRecords": 17,
-   "groupableRecords": 10,
-   "singleOutletCards": 2,
-   "multiOutletCards": 2,
-   "agreedFactCards": 1,
+   "fullRecords": 18,
+   "groupableRecords": 18,
+   "singleOutletCards": 5,
+   "multiOutletCards": 4,
+   "agreedFactCards": 3,
    "twoFactCards": 1,
    "handReadPairs": 4,
    "handReadCorrect": 4,
@@ -382,14 +405,80 @@
    "labelledRecall": null,
    "labelledRecoveredGroups": 0,
    "recordReasonCounts": {
-    "proof_sentence_missing": 7,
-    "action_cue_but_no_typed_subject": 4,
-    "ok": 10
+    "ok": 18,
+    "action_cue_but_no_typed_subject": 3
    }
   },
   "award": {
    "cueArticles": 12,
    "fullRecords": 8,
+   "groupableRecords": 8,
+   "singleOutletCards": 6,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "action_cue_but_no_typed_subject": 4,
+    "ok": 8
+   }
+  },
+  "cyber_breach": {
+   "cueArticles": 60,
+   "fullRecords": 39,
+   "groupableRecords": 39,
+   "singleOutletCards": 12,
+   "multiOutletCards": 9,
+   "agreedFactCards": 4,
+   "twoFactCards": 3,
+   "handReadPairs": 7,
+   "handReadCorrect": 7,
+   "handReadPrecision": 1.0,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 2,
+   "labelledArticlePairs": 29,
+   "labelledRecalledPairs": 12,
+   "labelledRecall": 0.4138,
+   "labelledRecoveredGroups": 2,
+   "recordReasonCounts": {
+    "ok": 39,
+    "subject_type_rejected": 1,
+    "action_cue_but_no_typed_subject": 20
+   }
+  },
+  "outbreak": {
+   "cueArticles": 8,
+   "fullRecords": 6,
+   "groupableRecords": 6,
+   "singleOutletCards": 2,
+   "multiOutletCards": 1,
+   "agreedFactCards": 0,
+   "twoFactCards": 0,
+   "handReadPairs": 0,
+   "handReadCorrect": 0,
+   "handReadPrecision": null,
+   "handReadWrongPairIds": [],
+   "labelledGroups": 0,
+   "labelledArticlePairs": 0,
+   "labelledRecalledPairs": 0,
+   "labelledRecall": null,
+   "labelledRecoveredGroups": 0,
+   "recordReasonCounts": {
+    "ok": 6,
+    "subject_type_rejected": 2
+   }
+  },
+  "recall": {
+   "cueArticles": 3,
+   "fullRecords": 2,
    "groupableRecords": 2,
    "singleOutletCards": 2,
    "multiOutletCards": 0,
@@ -405,86 +494,16 @@
    "labelledRecall": null,
    "labelledRecoveredGroups": 0,
    "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 4,
-    "proof_sentence_missing": 6,
-    "ok": 2
-   }
-  },
-  "cyber_breach": {
-   "cueArticles": 59,
-   "fullRecords": 30,
-   "groupableRecords": 17,
-   "singleOutletCards": 6,
-   "multiOutletCards": 3,
-   "agreedFactCards": 1,
-   "twoFactCards": 0,
-   "handReadPairs": 7,
-   "handReadCorrect": 7,
-   "handReadPrecision": 1.0,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 2,
-   "labelledArticlePairs": 29,
-   "labelledRecalledPairs": 6,
-   "labelledRecall": 0.2069,
-   "labelledRecoveredGroups": 1,
-   "recordReasonCounts": {
-    "proof_sentence_missing": 13,
-    "action_cue_but_no_typed_subject": 28,
-    "ok": 17,
-    "subject_type_rejected": 1
-   }
-  },
-  "outbreak": {
-   "cueArticles": 8,
-   "fullRecords": 5,
-   "groupableRecords": 4,
-   "singleOutletCards": 0,
-   "multiOutletCards": 1,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "proof_sentence_missing": 1,
-    "subject_type_rejected": 2,
-    "ok": 4,
+    "ok": 2,
     "action_cue_but_no_typed_subject": 1
-   }
-  },
-  "recall": {
-   "cueArticles": 3,
-   "fullRecords": 0,
-   "groupableRecords": 0,
-   "singleOutletCards": 0,
-   "multiOutletCards": 0,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
-   "handReadPairs": 0,
-   "handReadCorrect": 0,
-   "handReadPrecision": null,
-   "handReadWrongPairIds": [],
-   "labelledGroups": 0,
-   "labelledArticlePairs": 0,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": null,
-   "labelledRecoveredGroups": 0,
-   "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 3
    }
   },
   "charge": {
    "cueArticles": 50,
    "fullRecords": 29,
-   "groupableRecords": 10,
-   "singleOutletCards": 6,
-   "multiOutletCards": 1,
+   "groupableRecords": 29,
+   "singleOutletCards": 20,
+   "multiOutletCards": 3,
    "agreedFactCards": 0,
    "twoFactCards": 0,
    "handReadPairs": 3,
@@ -493,23 +512,22 @@
    "handReadWrongPairIds": [],
    "labelledGroups": 7,
    "labelledArticlePairs": 61,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": 0.0,
-   "labelledRecoveredGroups": 0,
+   "labelledRecalledPairs": 2,
+   "labelledRecall": 0.0328,
+   "labelledRecoveredGroups": 2,
    "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 15,
-    "ok": 10,
-    "proof_sentence_missing": 19,
-    "subject_type_rejected": 4,
+    "action_cue_but_no_typed_subject": 14,
+    "ok": 29,
+    "subject_type_rejected": 5,
     "generic_subject_rejected": 2
    }
   },
   "arrest": {
    "cueArticles": 23,
-   "fullRecords": 14,
-   "groupableRecords": 4,
-   "singleOutletCards": 1,
-   "multiOutletCards": 1,
+   "fullRecords": 15,
+   "groupableRecords": 15,
+   "singleOutletCards": 10,
+   "multiOutletCards": 2,
    "agreedFactCards": 0,
    "twoFactCards": 0,
    "handReadPairs": 3,
@@ -522,19 +540,18 @@
    "labelledRecall": 0.05,
    "labelledRecoveredGroups": 1,
    "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 5,
+    "action_cue_but_no_typed_subject": 4,
     "generic_subject_rejected": 4,
-    "proof_sentence_missing": 10,
-    "ok": 4
+    "ok": 15
    }
   },
   "sentence": {
    "cueArticles": 26,
-   "fullRecords": 13,
-   "groupableRecords": 5,
-   "singleOutletCards": 0,
-   "multiOutletCards": 2,
-   "agreedFactCards": 1,
+   "fullRecords": 15,
+   "groupableRecords": 14,
+   "singleOutletCards": 5,
+   "multiOutletCards": 4,
+   "agreedFactCards": 2,
    "twoFactCards": 1,
    "handReadPairs": 3,
    "handReadCorrect": 3,
@@ -542,92 +559,90 @@
    "handReadWrongPairIds": [],
    "labelledGroups": 1,
    "labelledArticlePairs": 14,
-   "labelledRecalledPairs": 1,
-   "labelledRecall": 0.0714,
+   "labelledRecalledPairs": 2,
+   "labelledRecall": 0.1429,
    "labelledRecoveredGroups": 1,
    "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 10,
-    "ok": 5,
+    "action_cue_but_no_typed_subject": 8,
+    "ok": 14,
     "subject_type_rejected": 3,
-    "proof_sentence_missing": 8
+    "role_subject_needs_place": 1
    }
   },
   "court_ruling": {
    "cueArticles": 48,
-   "fullRecords": 34,
-   "groupableRecords": 5,
-   "singleOutletCards": 5,
-   "multiOutletCards": 0,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
+   "fullRecords": 41,
+   "groupableRecords": 37,
+   "singleOutletCards": 25,
+   "multiOutletCards": 4,
+   "agreedFactCards": 1,
+   "twoFactCards": 1,
    "handReadPairs": 0,
    "handReadCorrect": 0,
    "handReadPrecision": null,
    "handReadWrongPairIds": [],
    "labelledGroups": 2,
    "labelledArticlePairs": 97,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": 0.0,
-   "labelledRecoveredGroups": 0,
+   "labelledRecalledPairs": 3,
+   "labelledRecall": 0.0309,
+   "labelledRecoveredGroups": 1,
    "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 11,
-    "proof_sentence_missing": 29,
-    "ok": 5,
-    "subject_type_rejected": 3
+    "action_cue_but_no_typed_subject": 5,
+    "ok": 37,
+    "role_subject_needs_place": 4,
+    "subject_type_rejected": 2
    }
   },
   "assault_attack": {
    "cueArticles": 46,
-   "fullRecords": 30,
-   "groupableRecords": 11,
-   "singleOutletCards": 10,
-   "multiOutletCards": 0,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
+   "fullRecords": 31,
+   "groupableRecords": 31,
+   "singleOutletCards": 17,
+   "multiOutletCards": 4,
+   "agreedFactCards": 1,
+   "twoFactCards": 1,
    "handReadPairs": 0,
    "handReadCorrect": 0,
    "handReadPrecision": null,
    "handReadWrongPairIds": [],
    "labelledGroups": 1,
    "labelledArticlePairs": 6,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": 0.0,
-   "labelledRecoveredGroups": 0,
+   "labelledRecalledPairs": 6,
+   "labelledRecall": 1.0,
+   "labelledRecoveredGroups": 1,
    "recordReasonCounts": {
-    "proof_sentence_missing": 19,
-    "ok": 11,
-    "action_cue_but_no_typed_subject": 16
+    "ok": 31,
+    "action_cue_but_no_typed_subject": 15
    }
   },
   "protest": {
    "cueArticles": 27,
    "fullRecords": 24,
-   "groupableRecords": 9,
-   "singleOutletCards": 7,
-   "multiOutletCards": 1,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
+   "groupableRecords": 24,
+   "singleOutletCards": 12,
+   "multiOutletCards": 6,
+   "agreedFactCards": 3,
+   "twoFactCards": 3,
    "handReadPairs": 1,
    "handReadCorrect": 1,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 1,
    "labelledArticlePairs": 9,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": 0.0,
-   "labelledRecoveredGroups": 0,
+   "labelledRecalledPairs": 2,
+   "labelledRecall": 0.2222,
+   "labelledRecoveredGroups": 1,
    "recordReasonCounts": {
-    "ok": 9,
-    "proof_sentence_missing": 15,
+    "ok": 24,
     "action_cue_but_no_typed_subject": 3
    }
   },
   "closure": {
    "cueArticles": 60,
-   "fullRecords": 33,
-   "groupableRecords": 14,
-   "singleOutletCards": 2,
-   "multiOutletCards": 4,
+   "fullRecords": 41,
+   "groupableRecords": 41,
+   "singleOutletCards": 22,
+   "multiOutletCards": 6,
    "agreedFactCards": 1,
    "twoFactCards": 1,
    "handReadPairs": 8,
@@ -636,24 +651,23 @@
    "handReadWrongPairIds": [],
    "labelledGroups": 3,
    "labelledArticlePairs": 127,
-   "labelledRecalledPairs": 10,
-   "labelledRecall": 0.0787,
+   "labelledRecalledPairs": 18,
+   "labelledRecall": 0.1417,
    "labelledRecoveredGroups": 2,
    "recordReasonCounts": {
-    "ok": 14,
-    "action_cue_but_no_typed_subject": 24,
-    "subject_type_rejected": 3,
-    "proof_sentence_missing": 19
+    "ok": 41,
+    "action_cue_but_no_typed_subject": 17,
+    "subject_type_rejected": 2
    }
   },
   "rescue": {
    "cueArticles": 35,
-   "fullRecords": 18,
-   "groupableRecords": 3,
-   "singleOutletCards": 1,
-   "multiOutletCards": 1,
-   "agreedFactCards": 0,
-   "twoFactCards": 0,
+   "fullRecords": 20,
+   "groupableRecords": 18,
+   "singleOutletCards": 6,
+   "multiOutletCards": 4,
+   "agreedFactCards": 1,
+   "twoFactCards": 1,
    "handReadPairs": 1,
    "handReadCorrect": 1,
    "handReadPrecision": 1.0,
@@ -664,19 +678,19 @@
    "labelledRecall": 0.0,
    "labelledRecoveredGroups": 0,
    "recordReasonCounts": {
-    "proof_sentence_missing": 15,
-    "ok": 3,
-    "generic_subject_rejected": 4,
+    "ok": 18,
+    "role_subject_needs_place": 2,
     "subject_type_rejected": 6,
+    "generic_subject_rejected": 2,
     "action_cue_but_no_typed_subject": 7
    }
   },
   "approval_licence": {
    "cueArticles": 31,
-   "fullRecords": 14,
-   "groupableRecords": 2,
-   "singleOutletCards": 2,
-   "multiOutletCards": 0,
+   "fullRecords": 21,
+   "groupableRecords": 21,
+   "singleOutletCards": 17,
+   "multiOutletCards": 2,
    "agreedFactCards": 0,
    "twoFactCards": 0,
    "handReadPairs": 0,
@@ -689,20 +703,19 @@
    "labelledRecall": 0.5,
    "labelledRecoveredGroups": 1,
    "recordReasonCounts": {
-    "ok": 2,
-    "action_cue_but_no_typed_subject": 11,
-    "proof_sentence_missing": 12,
-    "subject_type_rejected": 5,
+    "ok": 21,
+    "action_cue_but_no_typed_subject": 5,
+    "subject_type_rejected": 4,
     "generic_subject_rejected": 1
    }
   },
   "business_result": {
    "cueArticles": 33,
-   "fullRecords": 12,
-   "groupableRecords": 3,
-   "singleOutletCards": 3,
-   "multiOutletCards": 0,
-   "agreedFactCards": 0,
+   "fullRecords": 14,
+   "groupableRecords": 14,
+   "singleOutletCards": 9,
+   "multiOutletCards": 2,
+   "agreedFactCards": 2,
    "twoFactCards": 0,
    "handReadPairs": 0,
    "handReadCorrect": 0,
@@ -710,22 +723,21 @@
    "handReadWrongPairIds": [],
    "labelledGroups": 6,
    "labelledArticlePairs": 21,
-   "labelledRecalledPairs": 0,
-   "labelledRecall": 0.0,
-   "labelledRecoveredGroups": 0,
+   "labelledRecalledPairs": 3,
+   "labelledRecall": 0.1429,
+   "labelledRecoveredGroups": 3,
    "recordReasonCounts": {
-    "proof_sentence_missing": 9,
+    "ok": 14,
     "subject_type_rejected": 3,
-    "generic_subject_rejected": 7,
-    "action_cue_but_no_typed_subject": 11,
-    "ok": 3
+    "generic_subject_rejected": 6,
+    "action_cue_but_no_typed_subject": 10
    }
   },
   "price_rate": {
    "cueArticles": 21,
-   "fullRecords": 3,
-   "groupableRecords": 1,
-   "singleOutletCards": 1,
+   "fullRecords": 6,
+   "groupableRecords": 6,
+   "singleOutletCards": 6,
    "multiOutletCards": 0,
    "agreedFactCards": 0,
    "twoFactCards": 0,
@@ -739,16 +751,15 @@
    "labelledRecall": null,
    "labelledRecoveredGroups": 0,
    "recordReasonCounts": {
-    "action_cue_but_no_typed_subject": 17,
-    "subject_type_rejected": 1,
-    "proof_sentence_missing": 2,
-    "ok": 1
+    "action_cue_but_no_typed_subject": 14,
+    "ok": 6,
+    "subject_type_rejected": 1
    }
   },
   "strike_dispute": {
    "cueArticles": 8,
    "fullRecords": 6,
-   "groupableRecords": 5,
+   "groupableRecords": 6,
    "singleOutletCards": 0,
    "multiOutletCards": 2,
    "agreedFactCards": 0,
@@ -764,71 +775,49 @@
    "labelledRecoveredGroups": 0,
    "recordReasonCounts": {
     "action_cue_but_no_typed_subject": 2,
-    "ok": 5,
-    "proof_sentence_missing": 1
+    "ok": 6
    }
   },
   "announcement": {
    "cueArticles": 149,
-   "fullRecords": 66,
-   "groupableRecords": 16,
-   "singleOutletCards": 9,
-   "multiOutletCards": 2,
-   "agreedFactCards": 1,
-   "twoFactCards": 1,
+   "fullRecords": 96,
+   "groupableRecords": 96,
+   "singleOutletCards": 46,
+   "multiOutletCards": 14,
+   "agreedFactCards": 7,
+   "twoFactCards": 5,
    "handReadPairs": 4,
    "handReadCorrect": 4,
    "handReadPrecision": 1.0,
    "handReadWrongPairIds": [],
    "labelledGroups": 19,
    "labelledArticlePairs": 397,
-   "labelledRecalledPairs": 18,
-   "labelledRecall": 0.0453,
-   "labelledRecoveredGroups": 5,
+   "labelledRecalledPairs": 59,
+   "labelledRecall": 0.1486,
+   "labelledRecoveredGroups": 13,
    "recordReasonCounts": {
-    "subject_type_rejected": 11,
-    "proof_sentence_missing": 50,
-    "action_cue_but_no_typed_subject": 72,
-    "ok": 16
+    "subject_type_rejected": 6,
+    "ok": 96,
+    "action_cue_but_no_typed_subject": 47
    }
   }
  },
  "actionsCannotCarry": [
   {
    "action": "accident_at_work",
-   "why": "no multi-outlet merge; 5 full records, main reason action_cue_but_no_typed_subject"
+   "why": "no multi-outlet merge; 7 full records, main reason ok"
   },
   {
    "action": "election_vote",
    "why": "no multi-outlet merge; 30 full records, main reason election_person_ambiguous"
   },
   {
-   "action": "award",
-   "why": "no multi-outlet merge; 8 full records, main reason proof_sentence_missing"
-  },
-  {
    "action": "recall",
-   "why": "no full record; main reason action_cue_but_no_typed_subject"
-  },
-  {
-   "action": "court_ruling",
-   "why": "no multi-outlet merge; 34 full records, main reason proof_sentence_missing"
-  },
-  {
-   "action": "assault_attack",
-   "why": "no multi-outlet merge; 30 full records, main reason proof_sentence_missing"
-  },
-  {
-   "action": "approval_licence",
-   "why": "no multi-outlet merge; 14 full records, main reason proof_sentence_missing"
-  },
-  {
-   "action": "business_result",
-   "why": "no multi-outlet merge; 12 full records, main reason action_cue_but_no_typed_subject"
+   "why": "no multi-outlet merge; 2 full records, main reason ok"
   },
   {
    "action": "price_rate",
-   "why": "no multi-outlet merge; 3 full records, main reason action_cue_but_no_typed_subject"
+   "why": "no multi-outlet merge; 6 full records, main reason action_cue_but_no_typed_subject"
   }
  ],
  "twoA": {
@@ -923,9 +912,9 @@
   },
   "audit": {
    "path": "docs/event-2a-audit.md",
-   "present": false,
-   "status": "blocked_missing",
-   "detail": "docs/event-2a-audit.md was not on origin/main (HTTP 404) at measurement time; the independent 120-story audit sheet could not be read or reconciled in this run"
+   "present": true,
+   "status": "present",
+   "detail": "read-only audit sheet present; reconciled per story in docs/event-2a-reconciliation.md; 9 disagreements, corrected pair precision 0.9633, group recall 0.8684, article purity 0.9675 on 120 stories"
   }
  }
 }

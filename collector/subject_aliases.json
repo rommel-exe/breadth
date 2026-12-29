@@ -10,7 +10,8 @@
     "U.S.",
     "USA",
     "U.S.A.",
-    "American"
+    "American",
+    "America"
    ]
   },
   "australia": {
@@ -749,42 +750,49 @@
   "victoria": {
    "type": "place",
    "surfaces": [
-    "Victoria"
+    "Victoria",
+    "Victorian"
    ]
   },
   "queensland": {
    "type": "place",
    "surfaces": [
     "Queensland",
-    "Qld"
+    "Qld",
+    "Queenslander",
+    "Queenslanders"
    ]
   },
   "western_australia": {
    "type": "place",
    "surfaces": [
     "Western Australia",
-    "WA"
+    "WA",
+    "Western Australian"
    ]
   },
   "south_australia": {
    "type": "place",
    "surfaces": [
     "South Australia",
-    "SA"
+    "SA",
+    "South Australian"
    ]
   },
   "northern_territory": {
    "type": "place",
    "surfaces": [
     "Northern Territory",
-    "NT"
+    "NT",
+    "Northern Territorian"
    ]
   },
   "tasmania": {
    "type": "place",
    "surfaces": [
     "Tasmania",
-    "Tas"
+    "Tas",
+    "Tasmanian"
    ]
   },
   "murray_river": {
@@ -1603,6 +1611,28 @@
    "surfaces": [
     "Australian box office",
     "Australian Box Office"
+   ]
+  },
+  "australian_capital_territory": {
+   "type": "place",
+   "surfaces": [
+    "Australian Capital Territory",
+    "ACT"
+   ]
+  },
+  "prime_minister": {
+   "type": "role",
+   "surfaces": [
+    "Prime Minister",
+    "prime minister",
+    "PM"
+   ]
+  },
+  "beetaloo_energy": {
+   "type": "organisation",
+   "surfaces": [
+    "Beetaloo Energy",
+    "Beetaloo Energy Australia"
    ]
   }
  },

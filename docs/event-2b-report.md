@@ -2,32 +2,52 @@
 
 Status: new engine built beside the old engine. `BREADTH_EVENT_ENGINE` defaults to `legacy`, so the live site still uses the old engine. No flag was flipped, no new card was deployed and no old rule was deleted. Stage 2 is not done.
 
-Live snapshot: `2026-12-29T06:34:35Z`, 1836 stories, 3068 articles.
+**WARNING (top line): event2b is worse than legacy on cards with an agreed fact on this snapshot: event2b 60 vs legacy 66.**
 
-## Coverage of full records (subject and action)
+Live snapshot: `2026-12-29T06:34:35Z`, 1836 legacy stories, 3068 articles.
 
-- Full records: 1279 / 3068 = 41.69% (target 40%).
-- Without the 46 broad-place single records: 40.19%.
-- Groupable records for merging: 351 / 3068 = 11.44% (conservative; requires a verbatim proof sentence and a non-ambiguous key).
-- Cards: 190 total, 60 multi-outlet, 190 with chip, 16 with one agreed fact, 11 with two agreed facts.
+## Card-level output: legacy live vs event2b (same snapshot)
+
+| Metric | Legacy live (old engine) | Event2b (new engine) | Event2b minus legacy |
+|---|---:|---:|---:|
+| Cards | 1836 | 658 | -1178 |
+| Cards with 2+ outlets | 437 | 145 | -292 |
+| Cards with 1+ agreed fact | 66 | 60 | -6 |
+| Cards with 2+ agreed facts | 29 | 47 | +18 |
+| Articles on a 2+ outlet card | 1604 | 596 | -1008 |
+
+Legacy quality counters for reference: cleanMultiOutletCards=120, genuineMultiOutletStories=120. Legacy cards with 1+ agreed fact use `agreements`; event2b uses agreed facts from slots shared by 2+ owner groups. This snapshot is live data, not edited by this run.
+
+## Supporting record-level counts (not the floor)
+
+- Full records (subject and action): 1402 / 3068 = 45.70%; without broad-place singles: 44.04%.
+- Groupable records: 1150 / 3068 = 37.48% (merge on record equality; proof is display only).
+- Records with no verbatim proof sentence (kept and marked proof_missing): 921.
+- Cards: 658 total, 145 multi-outlet, 60 across 2+ owner groups, 627 with chip, 60 with one agreed fact, 47 with two, 492 with at least one proof_missing outlet.
 
 Reason codes on records:
 
-- `no_action_pattern`: 1193
-- `proof_sentence_missing`: 700
-- `action_cue_but_no_typed_subject`: 510
-- `ok`: 351
-- `match_opponent_missing`: 152
-- `subject_type_rejected`: 66
-- `broad_place_single`: 46
-- `election_person_ambiguous`: 27
-- `generic_subject_rejected`: 20
+- `no_action_pattern`: 1199
+- `ok`: 1150
+- `action_cue_but_no_typed_subject`: 389
+- `match_opponent_missing`: 151
+- `subject_type_rejected`: 61
+- `broad_place_single`: 51
+- `election_person_ambiguous`: 28
+- `role_subject_needs_place`: 19
+- `generic_subject_rejected`: 17
 - `strike_target_missing`: 3
 
 Reason codes on cards:
 
-- `single_outlet_no_group`: 174
-- `ok`: 16
+- `single_outlet_no_group`: 598
+- `ok`: 59
+- `subject_not_in_headline_or_lead`: 1
+
+## Full-text fetch (five allowed outlets only)
+
+- Fetcher: `collector/full_text.py`; allowlist Guardian Australia, Canberra Times, The West Australian, The Age, SMH; six News Corp domains hard-blocked and never requested; robots.txt checked; >=1 request/second; browser User-Agent; Retry-After honoured; stop on 403/429; no paywall bypass; extracted number/day fields only, never body/HTML; request and wall caps.
+- Latest measurement: `docs/event-2b-fulltext-measure.md` (40 articles, 8 per allowed outlet, all fetched ok). Report there gives before/after number/day coverage. Card grouping does not change because full text supplies only extracted number/day fields, not a subject or action.
 
 ## Hand-read proposed merges (100 pairs)
 
@@ -38,55 +58,51 @@ Reason codes on cards:
 | Action | Hand-read pairs | Correct | Precision | 2A labelled pairs | Recalled | Recall |
 |---|---:|---:|---:|---:|---:|---:|
 | accident_at_work | 0 | 0 | — | 0 | 0 | — |
-| announcement | 4 | 4 | 100.0% | 397 | 18 | 4.5% |
+| announcement | 4 | 4 | 100.0% | 397 | 59 | 14.9% |
 | approval_licence | 0 | 0 | — | 6 | 3 | 50.0% |
 | arrest | 3 | 3 | 100.0% | 60 | 3 | 5.0% |
-| assault_attack | 0 | 0 | — | 6 | 0 | 0.0% |
+| assault_attack | 0 | 0 | — | 6 | 6 | 100.0% |
 | award | 0 | 0 | — | 0 | 0 | — |
-| business_result | 0 | 0 | — | 21 | 0 | 0.0% |
-| ceasefire | 5 | 5 | 100.0% | 35 | 3 | 8.6% |
-| charge | 3 | 3 | 100.0% | 61 | 0 | 0.0% |
-| closure | 8 | 8 | 100.0% | 127 | 10 | 7.9% |
-| court_ruling | 0 | 0 | — | 97 | 0 | 0.0% |
+| business_result | 0 | 0 | — | 21 | 3 | 14.3% |
+| ceasefire | 5 | 5 | 100.0% | 35 | 35 | 100.0% |
+| charge | 3 | 3 | 100.0% | 61 | 2 | 3.3% |
+| closure | 8 | 8 | 100.0% | 127 | 18 | 14.2% |
+| court_ruling | 0 | 0 | — | 97 | 3 | 3.1% |
 | crash | 1 | 1 | 100.0% | 3 | 3 | 100.0% |
-| cyber_breach | 7 | 7 | 100.0% | 29 | 6 | 20.7% |
-| death | 19 | 19 | 100.0% | 1624 | 65 | 4.0% |
+| cyber_breach | 7 | 7 | 100.0% | 29 | 12 | 41.4% |
+| death | 19 | 19 | 100.0% | 1624 | 311 | 19.1% |
 | election_vote | 0 | 0 | — | 22 | 0 | 0.0% |
-| fire | 3 | 3 | 100.0% | 88 | 7 | 8.0% |
-| injury | 2 | 2 | 100.0% | 78 | 8 | 10.3% |
-| match_result | 2 | 2 | 100.0% | 978 | 11 | 1.1% |
-| military_strike | 12 | 12 | 100.0% | 4775 | 165 | 3.5% |
+| fire | 3 | 3 | 100.0% | 88 | 23 | 26.1% |
+| injury | 2 | 2 | 100.0% | 78 | 25 | 32.0% |
+| match_result | 2 | 2 | 100.0% | 978 | 59 | 6.0% |
+| military_strike | 12 | 12 | 100.0% | 4775 | 1399 | 29.3% |
 | missing_person | 7 | 7 | 100.0% | 0 | 0 | — |
 | outbreak | 0 | 0 | — | 0 | 0 | — |
 | price_rate | 0 | 0 | — | 0 | 0 | — |
-| protest | 1 | 1 | 100.0% | 9 | 0 | 0.0% |
+| protest | 1 | 1 | 100.0% | 9 | 2 | 22.2% |
+| recall | 0 | 0 | — | 0 | 0 | — |
 | rescue | 1 | 1 | 100.0% | 20 | 0 | 0.0% |
-| resignation_appointment | 6 | 6 | 100.0% | 251 | 3 | 1.2% |
-| sentence | 3 | 3 | 100.0% | 14 | 1 | 7.1% |
+| resignation_appointment | 6 | 6 | 100.0% | 251 | 73 | 29.1% |
+| sentence | 3 | 3 | 100.0% | 14 | 2 | 14.3% |
 | strike_dispute | 3 | 3 | 100.0% | 0 | 0 | — |
 | transfer | 4 | 4 | 100.0% | 0 | 0 | — |
-| weather_event | 6 | 6 | 100.0% | 152 | 6 | 4.0% |
+| weather_event | 6 | 6 | 100.0% | 152 | 20 | 13.2% |
 
 ## Actions the patterns cannot carry (no multi-outlet merge or no full record)
 
-- `accident_at_work`: no multi-outlet merge; 5 full records, main reason action_cue_but_no_typed_subject
+- `accident_at_work`: no multi-outlet merge; 7 full records, main reason ok
 - `election_vote`: no multi-outlet merge; 30 full records, main reason election_person_ambiguous
-- `award`: no multi-outlet merge; 8 full records, main reason proof_sentence_missing
-- `recall`: no full record; main reason action_cue_but_no_typed_subject
-- `court_ruling`: no multi-outlet merge; 34 full records, main reason proof_sentence_missing
-- `assault_attack`: no multi-outlet merge; 30 full records, main reason proof_sentence_missing
-- `approval_licence`: no multi-outlet merge; 14 full records, main reason proof_sentence_missing
-- `business_result`: no multi-outlet merge; 12 full records, main reason action_cue_but_no_typed_subject
-- `price_rate`: no multi-outlet merge; 3 full records, main reason action_cue_but_no_typed_subject
+- `recall`: no multi-outlet merge; 2 full records, main reason ok
+- `price_rate`: no multi-outlet merge; 6 full records, main reason action_cue_but_no_typed_subject
 
 ## 2A label sets side by side
 
 - Own 2A labels (`tests/event_2a_labelled.json`): live 2026-12-29T06:04:36Z; group recall 0.9247; pair precision 0.9546.
-- Independent audit (`docs/event-2a-audit.md`): BLOCKED: file not present on origin/main (HTTP 404) when this run was measured, so its 120-story sheet could not be read or reconciled. The audit figures reported by the user (11/80 multi-outlet cards with a wrong-event article; 14/120 stories with a same-event counterpart in another card) are noted but cannot be turned into per-story disagreements without the sheet.
+- Independent audit (`docs/event-2a-audit.md`): present; reconciled in `docs/event-2a-reconciliation.md`. 9 disagreements (7 purity, 2 split-list omissions). Corrected on the 120 audit stories: pair precision 0.9633, group recall 0.8684, article purity 0.9675.
 
 ## Still blocking 2C
 
 - Flag not flipped; live cards still come from the old engine.
-- Groupable full-record rate is conservative (proof sentence + unambiguous key needed).
+- Card-level recall is still below legacy on cards with an agreed fact and on multi-outlet cards; report does not hide it.
 - Actions with weak pattern reach are listed above.
-- Audit reconciliation is blocked until `docs/event-2a-audit.md` is in the repo.
+- Full-text day from article metadata mostly matches the feed published day; it does not add a new event day on the sample.

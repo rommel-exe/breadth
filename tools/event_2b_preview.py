@@ -83,6 +83,8 @@ details{margin-top:auto;font-size:12.5px;color:var(--muted)}summary{cursor:point
             if out not in by_outlet or (not by_outlet[out].get('sentence') and proof.get('sentence')):
                 by_outlet[out] = {
                     'sentence': proof.get('sentence'),
+                    'proofMissing': bool(r.get('proofMissing') or proof.get('proofMissing')),
+                    'headline': r.get('title'),
                     'ownerGroup': r.get('ownerGroup'),
                     'articleLink': r.get('articleLink'),
                     'reasonCode': r.get('reasonCode'),
@@ -93,7 +95,7 @@ details{margin-top:auto;font-size:12.5px;color:var(--muted)}summary{cursor:point
             if info.get('sentence'):
                 proof_html.append(f'<div class="proof"><span class="outlet">proof line — {esc(out)} ({esc(info.get("ownerGroup"))})</span>{esc(info["sentence"])}</div>')
             else:
-                proof_html.append(f'<div class="proof"><span class="outlet">proof line — {esc(out)} ({esc(info.get("ownerGroup"))})</span><span class="missing">No verbatim proof sentence; record reason: {esc(info.get("reasonCode") or "proof_sentence_missing")}</span></div>')
+                proof_html.append(f'<div class="proof"><span class="outlet">proof_missing — {esc(out)} ({esc(info.get("ownerGroup"))})</span><span class="missing">No verbatim proof sentence; outlet kept in merge with headline: {esc(info.get("headline") or "(no headline)")}</span></div>')
         records_html = ''.join(
             f'<li>{esc(r.get("outlet"))} · {esc(r.get("title"))} — <a href="{esc(r.get("articleLink"))}">{esc(r.get("articleLink"))}</a> [record reason: {esc(r.get("reasonCode") or "ok")}]</li>'
             for r in sorted(c.get('records') or [], key=lambda x: (x.get('outlet') or '', x.get('articleLink') or ''))

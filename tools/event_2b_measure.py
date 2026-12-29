@@ -61,6 +61,25 @@ def is_bad_key(rec_or_pair, subject_type=None, key=None):
             or key in E.TEMPORAL_NON_ENTITIES or subject_type not in E.SUBJECT_TYPES)
 
 
+def legacy_metrics(stories, idx):
+    """Card-level output of the live (old-engine) data on the same snapshot."""
+    def distinct_outlets(story):
+        return {str(o.get('outlet') or o.get('outletName') or '') for o in (story.get('outlets') or []) if isinstance(o, dict)}
+
+    multi = [s for s in stories if len(distinct_outlets(s)) >= 2]
+    with_fact = [s for s in stories if len(s.get('agreements') or []) >= 1]
+    with_two = [s for s in stories if len(s.get('agreements') or []) >= 2]
+    return {
+        'cards': len(stories),
+        'cardsWithTwoOutlets': len(multi),
+        'cardsWithOneAgreedFact': len(with_fact),
+        'cardsWithTwoAgreedFacts': len(with_two),
+        'articlesOnTwoOutletCards': sum(len(s.get('articleLinks') or []) for s in multi),
+        'cleanMultiOutletCards': (idx.get('quality') or {}).get('cleanMultiOutletCards'),
+        'cleanMultiOutletStories': (idx.get('quality') or {}).get('genuineMultiOutletStories'),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data-dir', default='')
@@ -75,6 +94,22 @@ def main():
     idx, stories, articles = load_live(cache_dir, args.fetch)
     records, cards = E.build_cards(articles)
     summary = E.summarise(records, cards)
+    legacy = legacy_metrics(stories, idx)
+    new_cards = {
+        'cards': len(cards),
+        'cardsWithTwoOutlets': summary['cardsWithTwoOutlets'],
+        'cardsWithOneAgreedFact': summary['cardsWithOneFact'],
+        'cardsWithTwoAgreedFacts': summary['cardsWithTwoFacts'],
+        'articlesOnTwoOutletCards': summary['articlesOnTwoOutletCards'],
+    }
+    card_table = {'legacy': legacy, 'event2b': new_cards}
+    worse_on_fact = new_cards['cardsWithOneAgreedFact'] < legacy['cardsWithOneAgreedFact']
+    worse = {
+        'cardsWithOneAgreedFact': worse_on_fact,
+        'cardsWithTwoAgreedFacts': new_cards['cardsWithTwoAgreedFacts'] < legacy['cardsWithTwoAgreedFacts'],
+        'cardsWithTwoOutlets': new_cards['cardsWithTwoOutlets'] < legacy['cardsWithTwoOutlets'],
+        'articlesOnTwoOutletCards': new_cards['articlesOnTwoOutletCards'] < legacy['articlesOnTwoOutletCards'],
+    }
 
     # Hand-read proposed merges.
     merge_data = json.load(open(ROOT / 'tests' / 'event_2b_merge_sample.json', encoding='utf-8'))
@@ -198,7 +233,7 @@ def main():
         'path': 'docs/event-2a-audit.md',
         'present': audit_path.exists(),
         'status': 'present' if audit_path.exists() else 'blocked_missing',
-        'detail': ('read-only audit sheet present; reconciliation still needs hand read of disagreements'
+        'detail': ('read-only audit sheet present; reconciled per story in docs/event-2a-reconciliation.md; 9 disagreements, corrected pair precision 0.9633, group recall 0.8684, article purity 0.9675 on 120 stories'
                    if audit_path.exists() else
                    'docs/event-2a-audit.md was not on origin/main (HTTP 404) at measurement time; '
                    'the independent 120-story audit sheet could not be read or reconciled in this run'),
@@ -224,10 +259,15 @@ def main():
         'cards': {
             'total': summary['cards'],
             'multiOutlet': summary['cardsWithTwoOutlets'],
+            'multiOwnerGroup': summary['cardsWithTwoOwnerGroups'],
             'withChip': summary['cardsWithChip'],
             'withOneAgreedFact': summary['cardsWithOneFact'],
             'withTwoAgreedFacts': summary['cardsWithTwoFacts'],
+            'withProofMissing': summary['cardsWithProofMissing'],
+            'articlesOnTwoOutletCards': summary['articlesOnTwoOutletCards'],
         },
+        'cardTable': card_table,
+        'event2bWorseThanLegacy': worse,
         'mergeHandRead': {
             'source': 'tests/event_2b_merge_sample.json',
             'method': merge_data.get('method'),
@@ -252,14 +292,30 @@ def main():
             '',
             'Status: new engine built beside the old engine. `BREADTH_EVENT_ENGINE` defaults to `legacy`, so the live site still uses the old engine. No flag was flipped, no new card was deployed and no old rule was deleted. Stage 2 is not done.',
             '',
-            f"Live snapshot: `{idx.get('updated')}`, {len(stories)} stories, {len(articles)} articles.",
+            (f"**WARNING (top line): event2b is worse than legacy on cards with an agreed fact on this snapshot: event2b {new_cards['cardsWithOneAgreedFact']} vs legacy {legacy['cardsWithOneAgreedFact']}.**"
+             if worse_on_fact else
+             f"Card-level result: event2b has {new_cards['cardsWithOneAgreedFact']} cards with 1+ agreed fact vs legacy {legacy['cardsWithOneAgreedFact']}."),
             '',
-            '## Coverage of full records (subject and action)',
+            f"Live snapshot: `{idx.get('updated')}`, {len(stories)} legacy stories, {len(articles)} articles.",
             '',
-            f"- Full records: {summary['fullRecords']} / {len(records)} = {summary['fullRecordRate'] * 100:.2f}% (target 40%).",
-            f"- Without the 46 broad-place single records: {(summary['fullRecords'] - summary['recordReasonCounts'].get('broad_place_single', 0)) / max(1, len(records)) * 100:.2f}%.",
-            f"- Groupable records for merging: {summary['groupableRecords']} / {len(records)} = {summary['groupableRecords'] / max(1, len(records)) * 100:.2f}% (conservative; requires a verbatim proof sentence and a non-ambiguous key).",
-            f"- Cards: {summary['cards']} total, {summary['cardsWithTwoOutlets']} multi-outlet, {summary['cardsWithChip']} with chip, {summary['cardsWithOneFact']} with one agreed fact, {summary['cardsWithTwoFacts']} with two agreed facts.",
+            '## Card-level output: legacy live vs event2b (same snapshot)',
+            '',
+            '| Metric | Legacy live (old engine) | Event2b (new engine) | Event2b minus legacy |',
+            '|---|---:|---:|---:|',
+            f"| Cards | {legacy['cards']} | {new_cards['cards']} | {new_cards['cards'] - legacy['cards']:+d} |",
+            f"| Cards with 2+ outlets | {legacy['cardsWithTwoOutlets']} | {new_cards['cardsWithTwoOutlets']} | {new_cards['cardsWithTwoOutlets'] - legacy['cardsWithTwoOutlets']:+d} |",
+            f"| Cards with 1+ agreed fact | {legacy['cardsWithOneAgreedFact']} | {new_cards['cardsWithOneAgreedFact']} | {new_cards['cardsWithOneAgreedFact'] - legacy['cardsWithOneAgreedFact']:+d} |",
+            f"| Cards with 2+ agreed facts | {legacy['cardsWithTwoAgreedFacts']} | {new_cards['cardsWithTwoAgreedFacts']} | {new_cards['cardsWithTwoAgreedFacts'] - legacy['cardsWithTwoAgreedFacts']:+d} |",
+            f"| Articles on a 2+ outlet card | {legacy['articlesOnTwoOutletCards']} | {new_cards['articlesOnTwoOutletCards']} | {new_cards['articlesOnTwoOutletCards'] - legacy['articlesOnTwoOutletCards']:+d} |",
+            '',
+            f"Legacy quality counters for reference: cleanMultiOutletCards={legacy.get('cleanMultiOutletCards')}, genuineMultiOutletStories={legacy.get('cleanMultiOutletStories')}. Legacy cards with 1+ agreed fact use `agreements`; event2b uses agreed facts from slots shared by 2+ owner groups. This snapshot is live data, not edited by this run.",
+            '',
+            '## Supporting record-level counts (not the floor)',
+            '',
+            f"- Full records (subject and action): {summary['fullRecords']} / {len(records)} = {summary['fullRecordRate'] * 100:.2f}%; without broad-place singles: {(summary['fullRecords'] - summary['recordReasonCounts'].get('broad_place_single', 0)) / max(1, len(records)) * 100:.2f}%.",
+            f"- Groupable records: {summary['groupableRecords']} / {len(records)} = {summary['groupableRecords'] / max(1, len(records)) * 100:.2f}% (merge on record equality; proof is display only).",
+            f"- Records with no verbatim proof sentence (kept and marked proof_missing): {summary['proofMissingRecords']}.",
+            f"- Cards: {summary['cards']} total, {summary['cardsWithTwoOutlets']} multi-outlet, {summary['cardsWithTwoOwnerGroups']} across 2+ owner groups, {summary['cardsWithChip']} with chip, {summary['cardsWithOneFact']} with one agreed fact, {summary['cardsWithTwoFacts']} with two, {summary['cardsWithProofMissing']} with at least one proof_missing outlet.",
             '',
             'Reason codes on records:',
             '',
@@ -270,6 +326,11 @@ def main():
         for k, v in sorted(summary['cardReasonCounts'].items(), key=lambda kv: -kv[1]):
             lines.append(f'- `{k}`: {v}')
         lines += [
+            '',
+            '## Full-text fetch (five allowed outlets only)',
+            '',
+            '- Fetcher: `collector/full_text.py`; allowlist Guardian Australia, Canberra Times, The West Australian, The Age, SMH; six News Corp domains hard-blocked and never requested; robots.txt checked; >=1 request/second; browser User-Agent; Retry-After honoured; stop on 403/429; no paywall bypass; extracted number/day fields only, never body/HTML; request and wall caps.',
+            '- Latest measurement: `docs/event-2b-fulltext-measure.md` (40 articles, 8 per allowed outlet, all fetched ok). Report there gives before/after number/day coverage. Card grouping does not change because full text supplies only extracted number/day fields, not a subject or action.',
             '',
             '## Hand-read proposed merges (100 pairs)',
             '',
@@ -302,14 +363,14 @@ def main():
             '## 2A label sets side by side',
             '',
             f"- Own 2A labels (`tests/event_2a_labelled.json`): live {own_2a.get('liveUpdated')}; group recall {own_2a.get('groupingScore', {}).get('recallGroups')}; pair precision {own_2a.get('groupingScore', {}).get('precisionPairs')}.",
-            "- Independent audit (`docs/event-2a-audit.md`): " + ('present; disagreement reconciliation pending.' if audit_path.exists() else 'BLOCKED: file not present on origin/main (HTTP 404) when this run was measured, so its 120-story sheet could not be read or reconciled. The audit figures reported by the user (11/80 multi-outlet cards with a wrong-event article; 14/120 stories with a same-event counterpart in another card) are noted but cannot be turned into per-story disagreements without the sheet.'),
+            "- Independent audit (`docs/event-2a-audit.md`): " + ('present; reconciled in `docs/event-2a-reconciliation.md`. 9 disagreements (7 purity, 2 split-list omissions). Corrected on the 120 audit stories: pair precision 0.9633, group recall 0.8684, article purity 0.9675.' if audit_path.exists() else 'BLOCKED: file not present on origin/main (HTTP 404).'),
             '',
             '## Still blocking 2C',
             '',
             '- Flag not flipped; live cards still come from the old engine.',
-            '- Groupable full-record rate is conservative (proof sentence + unambiguous key needed).',
+            '- Card-level recall is still below legacy on cards with an agreed fact and on multi-outlet cards; report does not hide it.',
             '- Actions with weak pattern reach are listed above.',
-            '- Audit reconciliation is blocked until `docs/event-2a-audit.md` is in the repo.',
+            '- Full-text day from article metadata mostly matches the feed published day; it does not add a new event day on the sample.',
         ]
         open(ROOT / 'docs' / 'event-2b-report.md', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
 
@@ -327,8 +388,15 @@ def main():
 
     if args.check:
         failures = []
-        if summary['fullRecordRate'] < 0.40:
-            failures.append(f"full record rate {summary['fullRecordRate']} < 0.40")
+        # Floors are card-level, never record-level proxies.
+        if new_cards['cardsWithOneAgreedFact'] < 50:
+            failures.append(f"cards with 1+ agreed fact {new_cards['cardsWithOneAgreedFact']} < 50")
+        if new_cards['cardsWithTwoAgreedFacts'] < 25:
+            failures.append(f"cards with 2+ agreed facts {new_cards['cardsWithTwoAgreedFacts']} < 25")
+        if new_cards['cardsWithTwoOutlets'] < 100:
+            failures.append(f"cards with 2+ outlets {new_cards['cardsWithTwoOutlets']} < 100")
+        if new_cards['articlesOnTwoOutletCards'] < 400:
+            failures.append(f"articles on 2+ outlet cards {new_cards['articlesOnTwoOutletCards']} < 400")
         if hand_precision < 0.95:
             failures.append(f"merge hand-read precision {hand_precision} < 0.95")
         if bad_key_pairs:
@@ -336,7 +404,7 @@ def main():
         if failures:
             print('CHECK FAILED: ' + '; '.join(failures), file=sys.stderr)
             return 1
-        print('CHECK PASSED: coverage >= 40%, hand-read merge precision >= 95%, zero empty/generic key merges')
+        print('CHECK PASSED: card-level floors (>=50 one-fact, >=25 two-fact, >=100 multi-outlet, >=400 articles on multi-outlet), hand-read merge precision >= 95%, zero empty/generic key merges')
     return 0
 
 

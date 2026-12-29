@@ -1,0 +1,544 @@
+{
+ "auditFile": "docs/event-2a-audit.md",
+ "ourLabelsFile": "tests/event_2a_labelled.json",
+ "snapshot": {
+  "updated": "2026-12-29T06:04:36Z",
+  "stories": 1823,
+  "articles": 3033
+ },
+ "sample": {
+  "auditStories": 120,
+  "auditMulti": 80,
+  "auditSingle": 40,
+  "ourLabelledStories": 200,
+  "overlapWithOurLabels": 89,
+  "auditOnly": 31
+ },
+ "disagreements": [
+  {
+   "audit_n": 11,
+   "story_id": "s_ac0bd25be41c",
+   "audit_label": "no; wrong courier-mail",
+   "our_original_label": "impure: G_M037 / HILLRIVER / HERVEY_FOUND / IRUKANDJI",
+   "verdict": "ours_more_complete",
+   "reason": "Both labels call the card impure. The audit lists the wholly wrong Courier-Mail row. The West Australian row also holds a wrong sub-article (Hill River quad bike incident, a different event). Article-level truth is ours; the audit row-level list is right for wholly wrong rows."
+  },
+  {
+   "audit_n": 14,
+   "story_id": "s_c5d6b14a9792",
+   "audit_label": "no; wrong advertiser, mercury",
+   "our_original_label": "pure: G_M006 (all 7 links)",
+   "verdict": "audit",
+   "reason": "The advertiser and mercury links are the Adelaide beach traffic story (aldinga beach queue, 34C heat), not the Sydney Happy Water seizure. Audit is right; our original label over-merged."
+  },
+  {
+   "audit_n": 33,
+   "story_id": "s_827d3facdd46",
+   "audit_label": "no; wrong the-australian",
+   "our_original_label": "pure: G_M048 (all 3 links)",
+   "verdict": "audit",
+   "reason": "The Australian link is a video about the Serbian presidential frontrunner commenting on an explosives-factory blast, a different what from the election win. Audit is right; our label over-merged on the person name."
+  },
+  {
+   "audit_n": 39,
+   "story_id": "s_a34dd973d86a",
+   "audit_label": "no; wrong the-australian, herald-sun",
+   "our_original_label": "pure: DJONES (all 15 links)",
+   "verdict": "audit",
+   "reason": "The Australian and Herald Sun rows are rescue-deal/survival updates (Hilco debt recovery, hopes fade for rescue deal), not the nine-store closure and voluntary administration event. Audit is right."
+  },
+  {
+   "audit_n": 54,
+   "story_id": "s_46ebbfdc910b",
+   "audit_label": "no; wrong advertiser, courier-mail",
+   "our_original_label": "impure: ALTONA / G_M026_UTEFALL / TREE",
+   "verdict": "ours_more_complete",
+   "reason": "Both labels call the card impure. The audit lists the wrong advertiser and Courier-Mail ute-fall leads. The Herald Sun row also holds a wrong sub-article (tree fall near Daylesford), which is the same event as card s_62d618950c5e. Article-level truth is ours; the audit row list missed that mixed-row sub-article."
+  },
+  {
+   "audit_n": 58,
+   "story_id": "s_18a1fd4a1d9d",
+   "audit_label": "no; wrong the-west-australian",
+   "our_original_label": "pure: G_M017 (both links)",
+   "verdict": "audit",
+   "reason": "The West Australian link is about halting facial recognition, a different announcement from grocery fire sales and $1.1bn cyber-attack losses. Audit is right; our label over-merged."
+  },
+  {
+   "audit_n": 74,
+   "story_id": "s_11487b9b7175",
+   "audit_label": "no; wrong the-west-australian",
+   "our_original_label": "pure: G_M007 (all 3 links)",
+   "verdict": "audit",
+   "reason": "The West Australian link is a Bondi royal commission warning by a WA Jewish leader, not the tribunal ruling on child victim payments. Audit is right; our label over-merged."
+  },
+  {
+   "audit_n": 30,
+   "story_id": "s_62d618950c5e",
+   "audit_label": "split list does not name the Daylesford tree-fall cluster",
+   "our_original_label": "TREE group with s_46ebbfdc910b",
+   "verdict": "ours",
+   "reason": "The Herald Sun sub-article inside the Altona card (Lovely person tributes for young mum killed in tree fall) is the same event as the Daylesford tree-fall card. Our labels put them in one group; the audit split list is explicitly conservative and missed this cluster."
+  },
+  {
+   "audit_n": 76,
+   "story_id": "s_3699eba6bffd",
+   "audit_label": "split list does not name the Boxing Day Test cluster",
+   "our_original_label": "TEST group with s_6274830d357e and s_f8d8aa0c2a4e",
+   "verdict": "ours",
+   "reason": "This is analysis of the MCG third Test batting collapse (same match as the day-two story). The audit conservative split count missed the cross-card Test cluster; the retirement-rumour card s_f8d8aa0c2a4e is a weaker follow-up but sits in the same Test-series coverage."
+  }
+ ],
+ "purityDisagreements": 7,
+ "splitOmissions": 2,
+ "auditOnlyHandRead": [
+  {
+   "n": 1,
+   "story_id": "s_b6faba34045a",
+   "kind": "multi",
+   "audit_label": "yes / rescue",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 3,
+   "story_id": "s_e2b8cc875b2d",
+   "kind": "multi",
+   "audit_label": "yes / speak",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 13,
+   "story_id": "s_1aae61323d75",
+   "kind": "multi",
+   "audit_label": "yes / rule",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 18,
+   "story_id": "s_27011636a132",
+   "kind": "multi",
+   "audit_label": "yes / speak",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 19,
+   "story_id": "s_972a7072576c",
+   "kind": "multi",
+   "audit_label": "yes / rule",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 25,
+   "story_id": "s_c6d042620744",
+   "kind": "multi",
+   "audit_label": "yes / launch",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 29,
+   "story_id": "s_cd043eb9f5a2",
+   "kind": "multi",
+   "audit_label": "yes / report",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 35,
+   "story_id": "s_147cf39941c7",
+   "kind": "multi",
+   "audit_label": "yes / other",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 55,
+   "story_id": "s_20bfca2bd422",
+   "kind": "multi",
+   "audit_label": "yes / sign",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 59,
+   "story_id": "s_1b436cd0771b",
+   "kind": "multi",
+   "audit_label": "yes / other",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 62,
+   "story_id": "s_a4d03225dc54",
+   "kind": "multi",
+   "audit_label": "yes / other",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 64,
+   "story_id": "s_c845418a238f",
+   "kind": "multi",
+   "audit_label": "yes / sign",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 75,
+   "story_id": "s_34ed595d863a",
+   "kind": "multi",
+   "audit_label": "yes / deal",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 80,
+   "story_id": "s_2357975317a9",
+   "kind": "multi",
+   "audit_label": "yes / forecast",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 102,
+   "story_id": "s_c7a31382c621",
+   "kind": "single",
+   "audit_label": "yes / none",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 103,
+   "story_id": "s_350f4a6b8c50",
+   "kind": "single",
+   "audit_label": "yes / crash",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 104,
+   "story_id": "s_f73db6792473",
+   "kind": "single",
+   "audit_label": "yes / other",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 105,
+   "story_id": "s_06197b953b3e",
+   "kind": "single",
+   "audit_label": "yes / fire",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 106,
+   "story_id": "s_b2a5769a13cb",
+   "kind": "single",
+   "audit_label": "yes / none",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 107,
+   "story_id": "s_51927e1bdec0",
+   "kind": "single",
+   "audit_label": "yes / none",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 108,
+   "story_id": "s_58c1648ca185",
+   "kind": "single",
+   "audit_label": "yes / ceasefire",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 109,
+   "story_id": "s_f0891fff4089",
+   "kind": "single",
+   "audit_label": "yes / close",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 110,
+   "story_id": "s_734b63228bb2",
+   "kind": "single",
+   "audit_label": "yes / crash",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 111,
+   "story_id": "s_4e3060731b6e",
+   "kind": "single",
+   "audit_label": "yes / none",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 112,
+   "story_id": "s_09a304ff8f00",
+   "kind": "single",
+   "audit_label": "yes / fire",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 114,
+   "story_id": "s_215fc1d54161",
+   "kind": "single",
+   "audit_label": "yes / none",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 115,
+   "story_id": "s_276d97f6f437",
+   "kind": "single",
+   "audit_label": "yes / other",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 116,
+   "story_id": "s_fd588dfe87f9",
+   "kind": "single",
+   "audit_label": "yes / play",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 118,
+   "story_id": "s_634fc70faa84",
+   "kind": "single",
+   "audit_label": "yes / none",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 119,
+   "story_id": "s_2fe0b2aea8b4",
+   "kind": "single",
+   "audit_label": "yes / none",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  },
+  {
+   "n": 120,
+   "story_id": "s_45ca08fbcf46",
+   "kind": "single",
+   "audit_label": "yes / report",
+   "verdict": "agree_after_hand_read",
+   "reason": "Audit label checked against stored headline and snippets; no contradiction found."
+  }
+ ],
+ "originalScores": {
+  "ours200": {
+   "pairPrecision": 0.9546,
+   "groupRecall": 0.9247,
+   "impureCards": 10,
+   "storyCards": 200,
+   "articlePurityFromCeiling": 0.9737,
+   "wrongArticles": 22,
+   "articles": 835
+  },
+  "audit120": {
+   "wrongMultiOutletCards": 11,
+   "multiOutletCards": 80,
+   "wrongCardRate": 0.1375,
+   "wrongOutletRows": 15,
+   "outletRows": 350,
+   "outletRowPurity": 0.9571,
+   "splitStories": 14,
+   "splitStoryRate": 0.1167,
+   "splitClusters": 8
+  }
+ },
+ "corrected": {
+  "definition": "Live grouping scored against reconciled labels on the audit 120 stories (labels from our groups plus hand-read audit corrections; audit-only stories hand-read and accepted). Pair precision = same-event article pairs inside live cards / all article pairs inside live cards. Article purity = articles in the main event of their card / all articles in the 120 stories. Group recall = multi-article true event groups kept in one card / all multi-article true event groups; includes known external counterparts for the 8 audit split clusters and our 2 extra clusters.",
+  "articles": 554,
+  "articlePairs": 3568,
+  "sameEventPairs": 3437,
+  "pairPrecision": 0.9633,
+  "pureArticles": 536,
+  "wrongArticles": 18,
+  "articlePurity": 0.9675,
+  "impureCards": 11,
+  "impureMultiOutletCards": 11,
+  "multiOutletCards": 80,
+  "wrongOutletRowsAudit": 15,
+  "outletRowsAudit": 350,
+  "outletRowPurityAudit": 0.9571,
+  "wrongArticleLinksByCard": {
+   "s_550d54228427": 2,
+   "s_ac0bd25be41c": 3,
+   "s_c5d6b14a9792": 2,
+   "s_827d3facdd46": 1,
+   "s_a34dd973d86a": 2,
+   "s_915d7e7b1a21": 1,
+   "s_b80f76399bdb": 1,
+   "s_46ebbfdc910b": 3,
+   "s_18a1fd4a1d9d": 1,
+   "s_d4d8db483bb8": 1,
+   "s_11487b9b7175": 1
+  },
+  "multiArticleGroups": 76,
+  "splitGroups": 10,
+  "recalledGroups": 66,
+  "groupRecall": 0.8684,
+  "splitGroupDetails": [
+   {
+    "group": "CUBA",
+    "cards": [
+     "s_61caa9fff815",
+     "s_67c32353f593",
+     "s_9ad8e98f081b",
+     "s_a3e4716499ef",
+     "s_d1176784c2f5"
+    ],
+    "articles": 99
+   },
+   {
+    "group": "DJONES",
+    "cards": [
+     "s_a34dd973d86a",
+     "s_af19cd22b3b0"
+    ],
+    "articles": 15
+   },
+   {
+    "group": "TEST",
+    "cards": [
+     "s_3699eba6bffd",
+     "s_6274830d357e",
+     "s_f8d8aa0c2a4e"
+    ],
+    "articles": 9
+   },
+   {
+    "group": "TREE",
+    "cards": [
+     "s_46ebbfdc910b",
+     "s_62d618950c5e"
+    ],
+    "articles": 6
+   },
+   {
+    "group": "UKRAINE_TRUCE",
+    "cards": [
+     "s_003542e5f19c",
+     "s_58c1648ca185"
+    ],
+    "articles": 10
+   },
+   {
+    "group": "VIETJET",
+    "cards": [
+     "s_b80f76399bdb",
+     "s_c6d042620744"
+    ],
+    "articles": 4
+   },
+   {
+    "group": "ALTONA",
+    "cards": [
+     "s_173697e7bc5f",
+     "s_46ebbfdc910b",
+     "s_84ce1d65c222",
+     "s_9739fcd833e4",
+     "s_e9e26c72b8b9",
+     "s_ff20d186cabc"
+    ],
+    "articles": 20
+   },
+   {
+    "group": "IMPEY",
+    "cards": [
+     "s_cd10b37f5124",
+     "s_f4e37b9c005e"
+    ],
+    "articles": 40
+   },
+   {
+    "group": "G_M056",
+    "cards": [
+     "s_0076fbef9b40",
+     "s_777f8c5773f4",
+     "s_c29af9678bc5"
+    ],
+    "articles": 3
+   },
+   {
+    "group": "G_M017",
+    "cards": [
+     "s_18a1fd4a1d9d",
+     "s_864a5e3314ac"
+    ],
+    "articles": 2
+   }
+  ]
+ },
+ "splitClusters": {
+  "auditNamed": {
+   "CUBA": [
+    "s_9ad8e98f081b",
+    "s_d1176784c2f5",
+    "s_67c32353f593",
+    "s_a3e4716499ef",
+    "s_61caa9fff815"
+   ],
+   "ALTONA": [
+    "s_46ebbfdc910b",
+    "s_173697e7bc5f",
+    "s_ff20d186cabc",
+    "s_84ce1d65c222",
+    "s_9739fcd833e4",
+    "s_e9e26c72b8b9"
+   ],
+   "DJONES": [
+    "s_af19cd22b3b0",
+    "s_a34dd973d86a"
+   ],
+   "IMPEY": [
+    "s_f4e37b9c005e",
+    "s_cd10b37f5124"
+   ],
+   "VIETJET": [
+    "s_c6d042620744",
+    "s_b80f76399bdb"
+   ],
+   "UKRAINE_TRUCE": [
+    "s_003542e5f19c",
+    "s_58c1648ca185"
+   ],
+   "BUNNINGS": [
+    "s_777f8c5773f4",
+    "s_c29af9678bc5",
+    "s_0076fbef9b40"
+   ],
+   "WOOLWORTHS": [
+    "s_18a1fd4a1d9d",
+    "s_864a5e3314ac"
+   ]
+  },
+  "ourExtra": {
+   "TREE": [
+    "s_62d618950c5e",
+    "s_46ebbfdc910b"
+   ],
+   "TEST": [
+    "s_3699eba6bffd",
+    "s_6274830d357e",
+    "s_f8d8aa0c2a4e"
+   ]
+  }
+ }
+}

@@ -101,6 +101,80 @@ ROLE_WORDS = {
     'police', 'councillor', 'senator', 'governor', 'judge', 'magistrate',
 }
 
+# General role titles. A role is a typed subject only when no named person/org/place
+# is found; for person events it needs a place slot before it can group.
+ROLE_TITLES = sorted({
+    'police officer', 'truck driver', 'bus driver', 'train driver', 'ambulance officer',
+    'paramedic', 'firefighter', 'nurse', 'teacher', 'doctor', 'pilot', 'sailor', 'soldier',
+    'driver', 'worker', 'coach', 'captain', 'minister', 'premier', 'mayor', 'senator',
+    'judge', 'magistrate', 'commissioner', 'officer', 'ceo', 'boss', 'spokesperson',
+    'spokesman', 'spokeswoman', 'volunteer', 'cyclist', 'passenger', 'resident',
+    'student', 'apprentice', 'trainee', 'security guard', 'prison officer',
+}, key=len, reverse=True)
+
+ROLE_ABBREV = {
+    'pm': ('PM', 'prime_minister', 'role'),
+    'ceo': ('CEO', 'ceo', 'role'),
+    'cfo': ('CFO', 'cfo', 'role'),
+    'nsw': ('NSW', 'new_south_wales', 'place'),
+    'wa': ('WA', 'western_australia', 'place'),
+    'sa': ('SA', 'south_australia', 'place'),
+    'nt': ('NT', 'northern_territory', 'place'),
+    'act': ('ACT', 'australian_capital_territory', 'place'),
+    'qld': ('Qld', 'queensland', 'place'),
+    'vic': ('Vic', 'victoria', 'place'),
+    'tas': ('Tas', 'tasmania', 'place'),
+}
+
+# Adjectival/demonym place surfaces map to the same canonical place key.
+ADJECTIVAL_PLACES = {
+    'victorian': ('Victoria', 'victoria'),
+    'tasmanian': ('Tasmanian', 'tasmania'),
+    'western australian': ('Western Australian', 'western_australia'),
+    'south australian': ('South Australian', 'south_australia'),
+    'queenslander': ('Queenslander', 'queensland'),
+    'queenslanders': ('Queenslanders', 'queensland'),
+    'northern territorian': ('Northern Territorian', 'northern_territory'),
+    'new south welsh': ('New South Welsh', 'new_south_wales'),
+}
+
+AGENCY_LEAD_RE = re.compile(
+    r'^\s*(?:Police|Cops|Officers|Detectives|Investigators|Authorities|Federal Police|'
+    r'NSW Police|Victoria Police|Queensland Police)\s+'
+    r'(?:allege[sd]?|say[s]?|said|claim[s]?|claimed|charge[sd]?|arrest(?:s|ed)?|'
+    r'investigate[s]?|investigating|hunt(?:s|ing)?|probe[s]?|probing|issue[sd]?|warn(?:s|ed)?)\s+',
+    re.I,
+)
+
+
+def _agency_stripped_title(title: str) -> str:
+    """Remove a reporting-agency lead such as 'Police allege' before subject scanning."""
+    return AGENCY_LEAD_RE.sub('', str(title or '')).strip()
+
+
+def _load_common_words():
+    path = ROOT / 'collector' / 'common_words.txt'
+    try:
+        return {w.strip().lower() for w in path.read_text(encoding='utf-8').splitlines() if w.strip()}
+    except OSError:
+        return set()
+
+
+COMMON_WORDS = _load_common_words()
+
+
+def _is_stop_single(surface: str) -> bool:
+    low = surface.lower().strip(".,'’")
+    if len(surface) < 3:
+        return True
+    if low in COMMON_WORDS or low in COMMON_SENTENCE_START or low in NON_NAME_WORDS:
+        return True
+    if low in GENERIC_SUBJECTS or low in TEMPORAL_NON_ENTITIES or low in MONTHS:
+        return True
+    if low in {'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'}:
+        return True
+    return False
+
 BROAD_PLACES = {
     'australia', 'new_south_wales', 'victoria', 'queensland', 'western_australia',
     'south_australia', 'northern_territory', 'tasmania', 'australian_capital_territory',
@@ -189,6 +263,17 @@ DESCRIPTOR_LEAD = {
     'police', 'officer', 'officers', 'senior', 'deputy', 'assistant', 'chief', 'executive',
     'mr', 'mrs', 'ms', 'dr', 'sir', 'professor', 'saint', 'st', 'australian', 'federal',
     'state', 'local', 'teen', 'teenage', 'boy', 'girl', 'man', 'woman',
+    'billionaire', 'millionaire', 'councillor', 'senator', 'minister', 'premier', 'mayor',
+    'actress', 'actor', 'singer', 'mp', 'ex', 'late', 'slain', 'disgraced', 'convicted',
+    'jockey', 'trainer', 'boss', 'economist', 'expert', 'spokesman', 'spokesperson',
+    'free', 'happy', 'baby', 'queensland', 'victorian', 'tasmanian', 'western', 'south', 'north',
+}
+
+NUMBER_WORDS = {
+    'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+    'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen',
+    'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred',
+    'hundreds', 'thousand', 'thousands', 'million', 'millions', 'billion', 'billions',
 }
 
 NON_NAME_WORDS = {
@@ -207,6 +292,7 @@ NON_NAME_WORDS = {
     'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
     'october', 'november', 'december', 'function', 'service', 'group', 'party', 'club',
     'league', 'bank', 'court', 'council', 'government', 'police', 'workers', 'union',
+    'all', 'more', 'most', 'many', 'some', 'any', 'each', 'every',
 }
 
 MONTHS = {m: i for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july',
@@ -413,7 +499,14 @@ def classify_phrase(phrase: str, action: str, aliases: AliasBook):
         return 'role'
     if action in TEAM_ACTIONS and (' vs ' in low or ' v ' in low or ' versus ' in low):
         return 'team'
-    if action in PERSON_ACTIONS and 2 <= len(toks) <= 4 and all(t[:1].isupper() or t.isupper() for t in toks):
+    # A proper 2-4 token name is a person even when the action usually takes an
+    # organisation; only name/role/team/place suffixes change that type.
+    proper_name = (2 <= len(toks) <= 4 and all(t[:1].isupper() or t.isupper() for t in toks)
+                   and not any(tl in ORG_SUFFIX or tl in PLACE_SUFFIX or tl in NON_NAME_WORDS for tl in
+                               [t.lower().strip(".,'’") for t in toks]))
+    if proper_name and 'person' in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
+        if any(t.lower().strip(".,'’") in ROLE_WORDS for t in toks):
+            return 'role'
         return 'person'
     if action in ORG_ACTIONS:
         return 'other'
@@ -431,7 +524,7 @@ def _proper_phrases(text: str):
     pat = re.compile(r'(?<![A-Za-z0-9])(?:[A-Z][a-zA-Z\'’.-]*|[A-Z]{2,})(?:\s+(?:[A-Z][a-zA-Z\'’.-]*|[A-Z]{2,})){0,4}')
     out = []
     for m in pat.finditer(text or ''):
-        phrase = m.group(0).strip(" ,.;:'’")
+        phrase = re.sub(r"['’]s$", '', m.group(0).strip(" ,.;:'’"))
         toks = phrase.split()
         # Drop leading sentence-starter words such as The/A/Police/Two.
         while toks and toks[0].lower().strip(".,'’") in COMMON_SENTENCE_START and len(toks) > 1:
@@ -458,25 +551,32 @@ def _choose_alias_entity(title: str, summary: str, action: str, aliases: AliasBo
         preferred = ['place', 'organisation']
     else:
         preferred = ['organisation', 'person', 'team', 'country', 'place']
-    for scope in (title, (summary or '')[:180]):
-        found = aliases.scan(scope)
-        found = [e for e in found if _allowed_subject(e['type'], action, e['surface'], e['canonical'])]
-        if not found:
-            continue
-        for typ in preferred:
-            cands = [e for e in found if e['type'] == typ]
-            if cands:
-                # For places, the longest surface is the more specific place (Altona Pier over Melbourne).
-                if typ == 'place':
-                    cands = sorted(cands, key=lambda e: (-(e['end'] - e['start']), e['start']))
-                for e in cands:
-                    clean = _clean_and_validate_subject(e['surface'], e['type'], action, aliases)
-                    if clean:
-                        return {'surface': clean, 'type': e['type'], 'canonical': e['canonical']}
-        for e in found:
-            clean = _clean_and_validate_subject(e['surface'], e['type'], action, aliases)
-            if clean:
-                return {'surface': clean, 'type': e['type'], 'canonical': e['canonical']}
+    found_all = []
+    for scope_order, scope in enumerate((title, (summary or '')[:220])):
+        for e in aliases.scan(scope):
+            e = dict(e)
+            e['scopeOrder'] = scope_order
+            found_all.append(e)
+    found_all = [e for e in found_all if _allowed_subject(e['type'], action, e['surface'], e['canonical'])]
+    if not found_all:
+        return None
+    # Prefer the right type across title and summary together: a person named in
+    # the summary wins over an organisation word in the title for a person event.
+    for typ in preferred:
+        cands = [e for e in found_all if e['type'] == typ]
+        if cands:
+            if typ == 'place':
+                cands = sorted(cands, key=lambda e: (-(e['end'] - e['start']), e['scopeOrder'], e['start']))
+            else:
+                cands = sorted(cands, key=lambda e: (e['scopeOrder'], e['start']))
+            for e in cands:
+                clean = _clean_and_validate_subject(e['surface'], e['type'], action, aliases)
+                if clean:
+                    return {'surface': clean, 'type': e['type'], 'canonical': e['canonical']}
+    for e in sorted(found_all, key=lambda e: (e['scopeOrder'], e['start'])):
+        clean = _clean_and_validate_subject(e['surface'], e['type'], action, aliases)
+        if clean:
+            return {'surface': clean, 'type': e['type'], 'canonical': e['canonical']}
     return None
 
 
@@ -537,6 +637,9 @@ def _clean_and_validate_subject(surface: str, typ: str, action: str, aliases: Al
     toks = raw.split()
     lows = [t.lower().strip(".,'’") for t in toks]
     if typ == 'person':
+        raw = re.sub(r"['’]s$", '', raw).strip()
+        toks = raw.split()
+        lows = [t.lower().strip(".,'’") for t in toks]
         while len(toks) > 1 and lows and lows[0] in DESCRIPTOR_LEAD:
             toks = toks[1:]
             lows = lows[1:]
@@ -547,13 +650,20 @@ def _clean_and_validate_subject(surface: str, typ: str, action: str, aliases: Al
             return None
         if any(tl in NON_NAME_WORDS or tl in COMMON_SENTENCE_START or tl in PLACE_SUFFIX or tl in ORG_SUFFIX or tl in TEAM_NICKNAMES or tl in ROLE_WORDS for tl in lows):
             return None
+        if any(tl in NUMBER_WORDS or tl in TEMPORAL_NON_ENTITIES or tl in GENERIC_SUBJECTS for tl in lows):
+            return None
+        if any(part in NON_NAME_WORDS or part in NUMBER_WORDS for t in toks for part in t.lower().split('-') if len(part) > 2):
+            return None
         return raw
     if typ == 'organisation':
         if len(toks) == 1:
             if raw.isupper() and len(raw) >= 2 and lows[0] not in NON_NAME_WORDS:
                 return raw
             return None
-        if not all(t[:1].isupper() or t.isupper() for t in toks):
+        lower_suffix_ok = (lows[-1] in ORG_SUFFIX and toks[0][:1].isupper()
+                           and all(t[:1].isupper() or t.isupper() or t.lower() in ORG_SUFFIX
+                                   or t.lower() in {'of', 'and', 'the', 'for', 'on'} for t in toks))
+        if not lower_suffix_ok and not all(t[:1].isupper() or t.isupper() for t in toks):
             return None
         if any(tl in NON_NAME_WORDS and tl not in ORG_SUFFIX for tl in lows):
             return None
@@ -564,6 +674,9 @@ def _clean_and_validate_subject(surface: str, typ: str, action: str, aliases: Al
         if lows[-1] in TEAM_NICKNAMES or lows[-1] in {'fc', 'united', 'utd'}:
             return raw
         if len(toks) == 2 and all(t[:1].isupper() for t in toks) and not any(tl in NON_NAME_WORDS for tl in lows):
+            return raw
+        if len(toks) == 1 and raw[:1].isupper() and not _is_stop_single(raw):
+            # Headline-only club name such as 'Renegades win'.
             return raw
         return None
     if typ in ('place', 'country'):
@@ -581,9 +694,182 @@ def _clean_and_validate_subject(surface: str, typ: str, action: str, aliases: Al
             return raw
         return None
     if typ == 'role':
-        if len(toks) >= 2 and not any(tl in NON_NAME_WORDS for tl in lows):
+        if low in ROLE_TITLES or any(low == rt or low.endswith(' ' + rt) for rt in ROLE_TITLES):
+            if any(ch in raw for ch in ("'", '’')):
+                return None
+            if not any(tl in {'the', 'a', 'an', 'this', 'that'} for tl in lows):
+                return raw
+        if len(toks) >= 2 and not any(tl in NON_NAME_WORDS for tl in lows) and any(tl in ROLE_WORDS for tl in lows):
             return raw
         return None
+    return None
+
+
+def _choose_role_entity(title: str, summary: str, action: str, aliases: AliasBook):
+    allowed = ACTION_ALLOWED.get(action) or SUBJECT_TYPES
+    if 'role' not in allowed:
+        return None
+    for scope in (title, (summary or '')[:220]):
+        low = (scope or '').lower()
+        for role in ROLE_TITLES:
+            if role in low:
+                m = re.search(r'(?<![a-z])' + re.escape(role) + r'(?![a-z])', scope, re.I)
+                if not m:
+                    continue
+                start = m.start()
+                prefix = scope[max(0, start - 30):start]
+                mod = re.search(r"([A-Z][A-Za-z'’-]+)\s+$", prefix)
+                surface = (mod.group(1) + ' ' + m.group(0)).strip() if mod and mod.group(1).lower() not in COMMON_SENTENCE_START else m.group(0)
+                clean = _clean_and_validate_subject(surface, 'role', action, aliases)
+                if clean:
+                    return {'surface': clean, 'type': 'role'}
+    return None
+
+
+def _choose_possessive_entity(title: str, summary: str, action: str, aliases: AliasBook):
+    allowed = ACTION_ALLOWED.get(action) or SUBJECT_TYPES
+    for scope in (title, (summary or '')[:220]):
+        for m in re.finditer(r"(?P<subject>[A-Z][A-Za-z0-9'’.-]*(?:\s+[A-Z][A-Za-z0-9'’.-]*){0,2})(?:'s|’s)\s+", scope or ''):
+            raw = m.group('subject').strip(" ,.;:'’")
+            if not raw or _is_generic_surface(raw):
+                continue
+            low = raw.lower()
+            if low in ROLE_ABBREV and ROLE_ABBREV[low][2] in allowed:
+                _, canon, typ = ROLE_ABBREV[low]
+                if _allowed_subject(typ, action, raw, canon):
+                    return {'surface': raw, 'type': typ, 'canonical': canon}
+            if low in aliases.surface_map:
+                canon = aliases.surface_map[low]
+                typ = aliases.surface_type[low]
+                if typ in allowed and _allowed_subject(typ, action, raw, canon):
+                    clean = _clean_and_validate_subject(raw, typ, action, aliases)
+                    if clean:
+                        return {'surface': clean, 'type': typ, 'canonical': canon}
+            for typ in ('organisation', 'role', 'person', 'team', 'place', 'country'):
+                if typ not in allowed:
+                    continue
+                if typ == 'organisation' and not (raw.isupper() or low.split()[-1] in ORG_SUFFIX):
+                    continue
+                if typ == 'role' and not any(w in low for w in ROLE_WORDS):
+                    continue
+                if typ == 'person' and not (2 <= len(raw.split()) <= 4):
+                    continue
+                if typ == 'team' and not (low in TEAM_NICKNAMES or low in aliases.surface_map):
+                    continue
+                if typ in ('place', 'country') and not (low.split()[-1] in PLACE_SUFFIX or raw in BROAD_PLACES):
+                    continue
+                clean = _clean_and_validate_subject(raw, typ, action, aliases)
+                if clean and _allowed_subject(typ, action, clean):
+                    return {'surface': clean, 'type': typ}
+    return None
+
+
+def _choose_org_entity(title: str, summary: str, action: str, aliases: AliasBook):
+    """Org phrase with an explicit suffix, including lowercase 'court'/'police'."""
+    if 'organisation' not in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
+        return None
+    rx = r"(?<![A-Za-z0-9])(?P<subject>[A-Z][A-Za-z0-9'’.-]*(?:\s+(?:[A-Z][A-Za-z0-9'’.-]*|of|and|the)){0,3}\s+(?:court|Court|tribunal|Tribunal|police|Police|commission|Commission|council|Council|government|Government|parliament|Parliament))(?![A-Za-z0-9])"
+    for scope in (title, (summary or '')[:220]):
+        for m in re.finditer(rx, scope or ''):
+            raw = m.group('subject').strip(" ,.;:'’")
+            clean = _clean_and_validate_subject(raw, 'organisation', action, aliases)
+            if clean and _allowed_subject('organisation', action, clean):
+                return {'surface': clean, 'type': 'organisation'}
+    return None
+
+
+def _choose_team_result_entity(title: str, action: str, aliases: AliasBook):
+    if 'team' not in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
+        return None
+    m = re.search(r"(?P<subject>[A-Z][A-Za-z0-9'’.-]+(?:\s+[A-Z][A-Za-z0-9'’.-]+){0,2})\s+(?:win|wins|victory|beat|beats|defeat|defeats|loss|lose|loses|draw|clash|triumph|claim|claims|clinch|clinches)\b", title or '')
+    if not m:
+        return None
+    raw = m.group('subject').strip(" ,.;:'’")
+    toks = raw.split()
+    while toks and toks[0].lower() in COMMON_SENTENCE_START and len(toks) > 1:
+        toks = toks[1:]
+    raw = ' '.join(toks)
+    clean = _clean_and_validate_subject(raw, 'team', action, aliases)
+    if clean:
+        canon, typ = aliases.normalize(clean, 'team', action, title or '')
+        return {'surface': clean, 'type': typ if typ in SUBJECT_TYPES else 'team', 'canonical': canon}
+    return None
+
+
+def _choose_adjectival_place(title: str, summary: str, action: str, aliases: AliasBook):
+    if 'place' not in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
+        return None
+    text = ((title or '') + '. ' + (summary or '')[:220])
+    low = text.lower()
+    for adj, (surface, canon) in sorted(ADJECTIVAL_PLACES.items(), key=lambda kv: len(kv[0]), reverse=True):
+        m = re.search(r'(?<![a-z])' + re.escape(adj) + r'(?![a-z])', low)
+        if not m:
+            continue
+        if not _allowed_subject('place', action, surface, canon):
+            continue
+        return {'surface': surface, 'type': 'place', 'canonical': canon}
+    return None
+
+
+def _choose_place_entity(title: str, summary: str, action: str, aliases: AliasBook, place_regex: str = ''):
+    """Fallback typed place from a locative phrase in the title or summary."""
+    if 'place' not in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
+        return None
+    rx = place_regex or r'\b(?:in|at|near|outside|off|on|across|after|over)\s+(?P<place>[A-Z][A-Za-z\'’-]*(?:\s+[A-Z][A-Za-z\'’-]*){0,3})'
+    for scope in (title, (summary or '')[:260]):
+        for m in re.finditer(rx, scope or ''):
+            p = (m.groupdict().get('place') or '').strip(" ,.;:'’")
+            if not p:
+                continue
+            toks = p.split()
+            if not toks or toks[0].lower() in {'the', 'a', 'an', 'this', 'that', 'his', 'her', 'their', 'new'}:
+                continue
+            # Drop a trailing sentence word if the regex caught one.
+            while len(toks) > 1 and (toks[-1].lower() in COMMON_SENTENCE_START or toks[-1].lower() in NON_NAME_WORDS):
+                toks = toks[:-1]
+            p = ' '.join(toks).strip(" ,.;:'’")
+            if not p or _is_generic_surface(p) or p.lower() in TEMPORAL_NON_ENTITIES:
+                continue
+            canon, typ = aliases.normalize(p, 'place', action, (title or '') + ' ' + (summary or ''))
+            if typ not in ('place', 'country'):
+                typ = 'place'
+            if not canon:
+                continue
+            # A lone unknown place name is accepted only from an explicit locative phrase.
+            if len(toks) == 1 and canon not in aliases.surface_map.values():
+                if _is_stop_single(p) or not p[:1].isupper() or len(p) < 4:
+                    continue
+            if not _allowed_subject(typ, action, p, canon):
+                continue
+            return {'surface': p, 'type': typ, 'canonical': canon}
+    return None
+
+
+def _choose_headline_single(title: str, action: str, aliases: AliasBook):
+    """Single-token headline subject for team/organisation when no longer name exists."""
+    allowed = ACTION_ALLOWED.get(action) or SUBJECT_TYPES
+    for m in re.finditer(r"(?<![A-Za-z0-9])([A-Z][A-Za-z0-9'’.-]{2,})(?![A-Za-z0-9])", title or ''):
+        raw = m.group(1).strip(" ,.;:'’")
+        low = raw.lower()
+        if low in aliases.surface_map:
+            canon = aliases.surface_map[low]
+            typ = aliases.surface_type[low]
+            if typ in allowed and _allowed_subject(typ, action, raw, canon):
+                clean = _clean_and_validate_subject(raw, typ, action, aliases)
+                if clean:
+                    return {'surface': clean, 'type': typ, 'canonical': canon}
+        if _is_stop_single(raw):
+            continue
+        for typ in ('team', 'organisation', 'person', 'place', 'country'):
+            if typ not in allowed:
+                continue
+            if typ == 'team' and low not in TEAM_NICKNAMES:
+                continue
+            if typ == 'organisation' and not raw.isupper():
+                continue
+            clean = _clean_and_validate_subject(raw, typ, action, aliases)
+            if clean and _allowed_subject(typ, action, clean):
+                return {'surface': clean, 'type': typ}
     return None
 
 
@@ -701,6 +987,7 @@ def extract_record(article: dict, actions=None, aliases=None):
     subj_match = None
     rejected_generic = False
     rejected_type = False
+    scan_title = _agency_stripped_title(title)
     if action_id == 'military_strike':
         ent = _military_actor(title, summary, aliases)
         if ent:
@@ -708,7 +995,9 @@ def extract_record(article: dict, actions=None, aliases=None):
             pattern_source = 'military_strike.actor'
     else:
         for idx, srx in enumerate(action.get('subjectRegexes') or []):
-            m = re.search(srx, text)
+            m = re.search(srx, scan_title + '. ' + summary)
+            if not m:
+                m = re.search(srx, text)
             if not m:
                 continue
             cand = (m.groupdict().get('subject') or '').strip(" ,.;:'’")
@@ -742,27 +1031,34 @@ def extract_record(article: dict, actions=None, aliases=None):
             subj_match = m
             break
         if subject is None:
-            ent = _choose_alias_entity(title, summary, action_id, aliases)
+            ent = _choose_alias_entity(scan_title, summary, action_id, aliases)
             if ent:
                 subject = {'surface': ent['surface'], 'type': ent['type']}
                 pattern_source = f'{action_id}.alias_entity'
-            else:
-                ent = _choose_generic_entity(title, summary, action_id, aliases)
+        if subject is None:
+            ent = _choose_generic_entity(scan_title, summary, action_id, aliases)
+            if ent:
+                subject = {'surface': ent['surface'], 'type': ent['type']}
+                pattern_source = f'{action_id}.name_phrase'
+        # Root-cause subject classes, tried only after an explicit name/alias failed.
+        fallbacks = (
+            (_choose_org_entity, 'org_phrase', (scan_title, summary, action_id, aliases)),
+            (_choose_team_result_entity, 'team_result', (scan_title, action_id, aliases)),
+            (_choose_adjectival_place, 'adjectival_place', (scan_title, summary, action_id, aliases)),
+            (_choose_possessive_entity, 'possessive', (scan_title, summary, action_id, aliases)),
+            (_choose_role_entity, 'role_title', (scan_title, summary, action_id, aliases)),
+            (_choose_place_entity, 'locative_place', (scan_title, summary, action_id, aliases, action.get('placeRegex') or '')),
+            (_choose_headline_single, 'headline_single', (scan_title, action_id, aliases)),
+        )
+        if subject is None:
+            for fn, label, args in fallbacks:
+                ent = fn(*args)
                 if ent:
                     subject = {'surface': ent['surface'], 'type': ent['type']}
-                    pattern_source = f'{action_id}.name_phrase'
-        if subject is None and action_id in PLACE_ACTIONS:
-            pm = re.search(action.get('placeRegex') or r'(?!x)x', title)
-            if pm:
-                p = (pm.groupdict().get('place') or '').strip(" ,.;:'’")
-                if p:
-                    pc, ptype = aliases.normalize(p, 'place', action_id, text)
-                    clean = _clean_and_validate_subject(p, 'place', action_id, aliases)
-                    if not clean and len(p.split()) == 1 and p[:1].isupper() and len(p) >= 4 and p.lower() not in NON_NAME_WORDS and p.lower() not in TEMPORAL_NON_ENTITIES:
-                        clean = p
-                    if clean:
-                        subject = {'surface': clean, 'type': 'place'}
-                        pattern_source = f'{action_id}.place_match'
+                    if ent.get('canonical'):
+                        subject['canonical'] = ent['canonical']
+                    pattern_source = f'{action_id}.{label}'
+                    break
     if subject is None:
         if rejected_generic:
             base['reasonCode'] = 'generic_subject_rejected'
@@ -774,6 +1070,10 @@ def extract_record(article: dict, actions=None, aliases=None):
     canonical, canon_type = aliases.normalize(subject['surface'], subject['type'], action_id, text)
     if canon_type in SUBJECT_TYPES:
         subject['type'] = canon_type
+    if (action_id == 'ceasefire' and canonical in ('russia', 'ukraine')
+            and re.search(r'\brussia\b', text, re.I) and re.search(r'\bukrain', text, re.I)):
+        # The Russia-Ukraine ceasefire is one event even when an outlet names one side.
+        canonical, subject['type'] = 'russia_ukraine', 'organisation'
     if not canonical:
         base['reasonCode'] = 'empty_subject_key'
         return base
@@ -809,6 +1109,19 @@ def extract_record(article: dict, actions=None, aliases=None):
             base['place'] = {'text': p, 'key': pc, 'type': ptype}
     day, day_src = parse_day(text, article.get('published'))
     base['day'] = {'iso': day, 'source': day_src} if day else None
+    # Full-text article-page fields are optional inputs. Only extracted fields
+    # (number with unit and day) are used; no article body is stored here.
+    ft = article.get('fullText') or {}
+    if ft.get('status') in (None, 'ok'):
+        if not base.get('number') and ft.get('number'):
+            n = ft['number']
+            base['number'] = {'value': n.get('value'), 'unit': n.get('unit'),
+                              'raw': n.get('raw'), 'source': 'fulltext'}
+        base_day = base.get('day') or {}
+        if ft.get('day') and base_day.get('source') != 'text' and ft['day'] != base_day.get('iso'):
+            # Only a different day from the article-page text adds information
+            # beyond the feed's published day (usually the same date).
+            base['day'] = {'iso': ft['day'], 'source': 'fulltext'}
     # Opponent/competition slot for sport, so two different matches by the same team do not merge.
     if action_id == 'match_result':
         opp = None
@@ -845,8 +1158,14 @@ def extract_record(article: dict, actions=None, aliases=None):
             'sentence': proof_sent, 'articleLink': article.get('link'), 'outlet': article.get('outlet'),
             'ownerGroup': base['ownerGroup'], 'start': start, 'end': start + len(proof_sent) if start >= 0 else None,
         }
-    base['groupable'] = proof_sent is not None
-    base['reasonCode'] = None if proof_sent else 'proof_sentence_missing'
+    # Merge decision is record equality (subject type + canonical subject + action + time +
+    # place). Proof is a display detail looked up afterwards and never blocks a merge.
+    base['proofMissing'] = proof_sent is None
+    base['groupable'] = True
+    base['reasonCode'] = None
+    if subject['type'] == 'role' and action_id in PERSON_ACTIONS and not base.get('place'):
+        base['groupable'] = False
+        base['reasonCode'] = 'role_subject_needs_place'
     if broad_single:
         base['groupable'] = False
         base['reasonCode'] = 'broad_place_single'
@@ -877,6 +1196,11 @@ def compatible(a: dict, b: dict) -> bool:
         return False
     if a['subject']['key'] in GENERIC_SUBJECTS:
         return False
+    if a['subject']['type'] == 'role' and a['action'] in PERSON_ACTIONS:
+        ak = (a.get('place') or {}).get('key')
+        bk = (b.get('place') or {}).get('key')
+        if not (ak and bk and ak == bk):
+            return False
     if a['place'] and b['place'] and a['place'].get('key') and b['place'].get('key'):
         if a['place']['key'] != b['place']['key']:
             return False
@@ -999,32 +1323,47 @@ def _shared_slot_values(records: list[dict]):
 
 
 def pick_proof_sentence(records: list[dict], field_text: str | None = None):
-    """Pick one verbatim proof sentence per outlet that holds the shared field and action cue."""
+    """Look up one verbatim display line per outlet after grouping.
+
+    Every outlet in the card gets an entry. An outlet with no verbatim sentence is
+    kept in the merge and marked proof_missing with its headline.
+    """
     proofs = {}
     for r in records:
-        proof = r.get('proof')
-        if not proof or not proof.get('sentence'):
-            continue
-        sentence = proof['sentence']
         outlet = r.get('outlet') or 'unknown'
-        if field_text:
-            # The sentence must hold the shared field (exact surface or its alias form for the outlet).
+        proof = r.get('proof') or {}
+        sentence = proof.get('sentence')
+        if sentence and field_text is not None:
             subj = r.get('subject') or {}
             candidates = {str(field_text).lower()}
             if subj.get('surface'):
                 candidates.add(str(subj['surface']).lower())
             if not any(c and c in sentence.lower() for c in candidates):
-                continue
-        if outlet not in proofs:
+                sentence = None
+        existing = proofs.get(outlet)
+        if existing and existing.get('sentence'):
+            continue
+        if sentence:
             proofs[outlet] = {
                 'outlet': outlet, 'ownerGroup': r.get('ownerGroup'), 'sentence': sentence,
-                'articleLink': proof.get('articleLink'), 'action': r.get('action'),
+                'articleLink': proof.get('articleLink') or r.get('articleLink'), 'action': r.get('action'),
+                'proofMissing': False, 'headline': r.get('title'),
+            }
+        elif not existing:
+            proofs[outlet] = {
+                'outlet': outlet, 'ownerGroup': r.get('ownerGroup'), 'sentence': None,
+                'articleLink': r.get('articleLink'), 'action': r.get('action'),
+                'proofMissing': True, 'reasonCode': 'proof_missing', 'headline': r.get('title'),
             }
     return proofs
 
 
 def pick_agreed_facts(card: dict, actions_by_id: dict):
-    """Pick agreed facts from slots shared by two or more different owner groups."""
+    """Pick agreed facts from slots shared by two or more different owner groups.
+
+    Shared record fields decide facts. Proof lines are display details only and do
+    not block a fact or a merge.
+    """
     recs = card['records']
     action_entry = actions_by_id.get(card['action']) or {}
     slot_map = _shared_slot_values(recs)
@@ -1033,12 +1372,8 @@ def pick_agreed_facts(card: dict, actions_by_id: dict):
     facts = []
     # Fact 1: subject + action rendered through the action's subject template.
     if subject_shared:
-        # Prefer the surface shared by most owner groups.
         best = sorted(subject_shared, key=lambda x: (-len(x['owners']), -len(x['records'])))[0]
-        proof_records = [r for r in recs if r.get('proof')]
-        proof_outlets = pick_proof_sentence(proof_records, best['value'])
-        owner_with_proof = {p['ownerGroup'] for p in proof_outlets.values()}
-        if len(best['owners']) >= 2 and len(owner_with_proof) >= 2:
+        if len(best['owners']) >= 2:
             rendered = render_fact(action_entry, 'subject', {'subject': best['value'], 'action': card['action']})
             if rendered:
                 facts.append({
@@ -1050,16 +1385,12 @@ def pick_agreed_facts(card: dict, actions_by_id: dict):
         for entry in (slot_map.get(slot) or {}).values():
             if len(entry['owners']) < 2:
                 continue
-            proof_outlets = pick_proof_sentence(recs, entry['value'])
-            owner_with_proof = {p['ownerGroup'] for p in proof_outlets.values()}
-            if len(owner_with_proof) < 2:
-                continue
             rendered = render_fact(action_entry, slot, {slot: entry['value'], 'action': card['action']})
             if not rendered:
                 continue
             facts.append({
                 'slot': slot, 'value': entry['value'], 'template': (action_entry.get('factTemplates') or {}).get(slot),
-                'rendered': rendered, 'ownerGroups': sorted(entry['owners']), 'proofs': proof_outlets,
+                'rendered': rendered, 'ownerGroups': sorted(entry['owners']), 'proofs': proofs_by_outlet,
             })
             break
         if len(facts) >= 2:
@@ -1076,13 +1407,8 @@ def reason_code_for_card(card: dict, chip, facts):
         # Subject exists, but chip cannot be taken from headline/first detail line.
         return 'subject_not_in_headline_or_lead'
     if not facts:
-        # Shared subject failed proof or slot sharing.
-        if not any(r.get('proof') for r in card['records']):
-            return 'group_proof_not_shared'
         return 'group_fact_not_shared'
-    if len(facts) < 2:
-        return 'ok'  # one agreed fact is a valid card; two is a bonus
-    return 'ok'
+    return 'ok'  # one agreed fact is a valid card; two is a bonus
 
 
 def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None):
@@ -1114,6 +1440,7 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         cards.append({
             'id': g['id'], 'action': g['action'], 'subjectKey': g['subjectKey'], 'subjectType': g['subjectType'],
             'headline': headline, 'chip': chip, 'agreedFacts': facts, 'proofsByOutlet': proofs_by_outlet,
+            'proofMissingOutlets': sorted(o for o, p in proofs_by_outlet.items() if p.get('proofMissing')),
             'reasonCode': reason, 'records': g['records'],
             'outlets': sorted({r.get('outlet') for r in g['records'] if r.get('outlet')}),
             'ownerGroups': sorted({r.get('ownerGroup') for r in g['records'] if r.get('ownerGroup')}),
@@ -1135,12 +1462,16 @@ def summarise(records: list[dict], cards: list[dict]):
         'fullRecords': full,
         'fullRecordRate': round(full / max(1, total_articles), 4),
         'groupableRecords': groupable,
+        'proofMissingRecords': sum(1 for r in records if r.get('proofMissing')),
         'recordReasonCounts': dict(reason_counts),
         'cards': len(cards),
         'cardsWithTwoOutlets': sum(1 for c in cards if len(c.get('outlets') or []) >= 2),
+        'cardsWithTwoOwnerGroups': sum(1 for c in cards if len(c.get('ownerGroups') or []) >= 2),
         'cardsWithChip': sum(1 for c in cards if c.get('chip')),
         'cardsWithOneFact': sum(1 for c in cards if len(c.get('agreedFacts') or []) >= 1),
         'cardsWithTwoFacts': sum(1 for c in cards if len(c.get('agreedFacts') or []) >= 2),
+        'cardsWithProofMissing': sum(1 for c in cards if c.get('proofMissingOutlets')),
+        'articlesOnTwoOutletCards': sum(c.get('articleCount') or 0 for c in cards if len(c.get('outlets') or []) >= 2),
         'cardReasonCounts': dict(card_reasons),
     }
 

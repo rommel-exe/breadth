@@ -26,19 +26,19 @@ Context aliases map `Donald Trump`/`Trump` to `united_states` only for military-
 
 ## Grouping rule
 
-Records group on `action` + canonical subject key (`subject.key`) + compatible place/opponent/target key + day within one calendar day. A record only groups when it has a non-empty typed subject key and a real action; `none`, `other`, generic nouns, temporal words and empty keys are never emitted as groupable records. Merging is conservative: a record must also have a verbatim proof sentence, and a country-level sport or election subject needs an opponent/competition slot or stays single.
+Records group on `action` + canonical subject key (`subject.key`) + compatible place/opponent/target key + day within one calendar day. A record only groups when it has a non-empty typed subject key and a real action; `none`, `other`, generic nouns, temporal words and empty keys are never emitted as groupable records. Merging is on record equality only: a verbatim proof sentence is not a merge condition. A country-level sport or election subject needs an opponent/competition slot or stays single.
 
 ## Agreed facts and proof
 
-An agreed fact is a shared slot held by two or more distinct owner groups. Fact 1 is the canonical subject shared across alias surfaces (the shortest shared surface is used so it is a verbatim substring of longer forms) rendered through the action's subject template. Fact 2 is a shared number, place or day rendered through that slot's template. Every fact requires a verbatim sentence from each supporting outlet that holds the field and action cue. A card with no shared proof gets a reason code instead of a fact.
+An agreed fact is a shared slot held by two or more distinct owner groups. Fact 1 is the canonical subject shared across alias surfaces (the shortest shared surface is used so it is a verbatim substring of longer forms) rendered through the action's subject template. Fact 2 is a shared number, place or day rendered through that slot's template. Proof is a display detail looked up after grouping: each outlet gets one verbatim sentence when one exists; if none exists in the stored text, the outlet stays in the card and shows its headline marked `proof_missing` (`proofMissing` on the record, `proofMissingOutlets` on the card).
 
 `tests/event_2b_merge_sample.json` is the hand-read set of 100 proposed cross-outlet merges: 100/100 correct, zero merges on an empty or generic key.
 
 ## Reason codes
 
-Records: `ok`, `no_action_pattern`, `action_cue_but_no_typed_subject`, `generic_subject_rejected`, `subject_type_rejected`, `proof_sentence_missing`, `broad_place_single`, `match_opponent_missing`, `election_person_ambiguous`, `strike_target_missing`.
+Records: `ok`, `no_action_pattern`, `action_cue_but_no_typed_subject`, `generic_subject_rejected`, `subject_type_rejected`, `broad_place_single`, `match_opponent_missing`, `election_person_ambiguous`, `strike_target_missing`, `role_subject_needs_place`. Proof absence is not a record reason code; it is the boolean `proofMissing` with display marker `proof_missing`.
 
-Cards: `ok`, `single_outlet_no_group`, `group_fact_not_shared`, `group_proof_not_shared`, `subject_not_in_headline_or_lead`.
+Cards: `ok`, `single_outlet_no_group`, `group_fact_not_shared`, `subject_not_in_headline_or_lead`.
 
 ## Flag
 
@@ -51,7 +51,7 @@ Cards: `ok`, `single_outlet_no_group`, `group_fact_not_shared`, `group_proof_not
 
 ## Known limits and 2C blockers
 
-- Grouping recall is deliberately low: full records include many single-outlet or proof-missing records, and mergeable records need a proof sentence.
+- Card-level recall is still below legacy on cards with an agreed fact and on multi-outlet cards; see `docs/event-2b-report.md` top table and warning.
 - Actions with weak pattern reach are reported in `docs/event-2b-report.md` (`actionsCannotCarry`).
-- The independent audit sheet `docs/event-2a-audit.md` was absent from `origin/main` (HTTP 404) during this work, so its per-story disagreements with `tests/event_2a_labelled.json` could not be reconciled.
+- The independent audit is reconciled per story in `docs/event-2a-reconciliation.md`: 9 disagreements, corrected pair precision 0.9633, group recall 0.8684, article purity 0.9675 on 120 stories.
 - Flag default stays `legacy`; no live cards were deployed; old rules remain.

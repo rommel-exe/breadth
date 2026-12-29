@@ -1,0 +1,527 @@
+{
+ "snapshot": "2026-12-29T07:32:30Z",
+ "source": "/tmp/live3_before.json vs current event2b on /tmp/live3",
+ "count": 20,
+ "rows": [
+  {
+   "sentence": "Nurse sues hospital for $900k over patient ‘bear hug’",
+   "outlet": "advertiser",
+   "action": "injury",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "role",
+   "expectedCanonical": "nurse",
+   "class": "subject_typed_role",
+   "patternClass": "role vs person",
+   "patternNote": "Pronoun/role: \"Nurse sues ... over patient\" → injury with role subject anchored by role noun; \"she\" in summary anchors same role.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "injury",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": "role_subject_needs_place",
+    "action": "injury",
+    "subject": {
+     "surface": "Nurse",
+     "type": "role",
+     "canonical": "nurse",
+     "key": "nurse"
+    }
+   }
+  },
+  {
+   "sentence": "Fraser-McGurk unleashes another six-hitting blitz in Renegades win",
+   "outlet": "herald-sun",
+   "action": "match_result",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "team",
+   "expectedCanonical": "renegades",
+   "class": "subject_typed_team",
+   "patternClass": "team nickname vs club",
+   "patternNote": "Headline-only team subject: title has team nickname as headline-only subject; side carries team type.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "match_result",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "match_result",
+    "subject": {
+     "surface": "Renegades",
+     "type": "team",
+     "canonical": "renegades",
+     "key": "renegades"
+    }
+   }
+  },
+  {
+   "sentence": "Bodies of three children found as search continues for missing brothers off Bicheno",
+   "outlet": "courier-mail",
+   "action": "missing_person",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "place",
+   "expectedCanonical": "bicheno",
+   "class": "subject_typed_place",
+   "patternClass": "place vs country",
+   "patternNote": "Locative place: \"off Bicheno\" gives place subject at end of headline.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "missing_person",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "missing_person",
+    "subject": {
+     "surface": "Bicheno",
+     "type": "place",
+     "canonical": "bicheno",
+     "key": "bicheno"
+    }
+   }
+  },
+  {
+   "sentence": "‘Lost one of our own’: Police officer dies chasing man from station",
+   "outlet": "the-australian",
+   "action": "death",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "role",
+   "expectedCanonical": "police_officer",
+   "class": "subject_typed_role",
+   "patternClass": "role vs person",
+   "patternNote": "Role vs person: \"Police officer\" is a role title, not a named person; typed as role.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "death",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": "role_subject_needs_place",
+    "action": "death",
+    "subject": {
+     "surface": "Police officer",
+     "type": "role",
+     "canonical": "police_officer",
+     "key": "police_officer"
+    }
+   }
+  },
+  {
+   "sentence": "Cyber attacks live: PM’s shutdown of online services slammed as GPs warned over cyber attacks",
+   "outlet": "daily-telegraph",
+   "action": "cyber_breach",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "role",
+   "expectedCanonical": "prime_minister",
+   "class": "subject_typed_role",
+   "patternClass": "possessive",
+   "patternNote": "Possessive: \"PM’s shutdown\" is a possessive role surface; mapped to prime_minister role alias.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "cyber_breach",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "cyber_breach",
+    "subject": {
+     "surface": "PM",
+     "type": "role",
+     "canonical": "prime_minister",
+     "key": "prime_minister"
+    }
+   }
+  },
+  {
+   "sentence": "Brett Lee urges Cameron Green to shorten run-up to unlock extra bowling pace",
+   "outlet": "the-west-australian",
+   "action": "announcement",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "person",
+   "expectedCanonical": "brett_lee",
+   "class": "subject_typed_person",
+   "patternClass": "role vs person",
+   "patternNote": "Named person with common-word surname: validation no longer rejects a person just because a token is a common word.",
+   "before": {
+    "reasonCode": "subject_type_rejected",
+    "action": "announcement",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "announcement",
+    "subject": {
+     "surface": "Brett Lee",
+     "type": "person",
+     "canonical": "brett_lee",
+     "key": "brett_lee"
+    }
+   }
+  },
+  {
+   "sentence": "Man charged with murder over rural shooting, police investigate second death",
+   "outlet": "smh",
+   "action": "death",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "place",
+   "expectedCanonical": "townsville",
+   "class": "subject_typed_place",
+   "patternClass": "passive voice / agency phrasing",
+   "patternNote": "Passive/agency: \"police investigate second death\" (agency lead) gives death with place Townsville.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "death",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "death",
+    "subject": {
+     "surface": "Townsville",
+     "type": "place",
+     "canonical": "townsville",
+     "key": "townsville"
+    }
+   }
+  },
+  {
+   "sentence": "Victorian heat live updates: Trains cancelled, parks closed ahead of catastrophic fire danger",
+   "outlet": "smh",
+   "action": "fire",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "place",
+   "expectedCanonical": "victoria",
+   "class": "subject_typed_place",
+   "patternClass": "place vs country",
+   "patternNote": "Adjectival place: \"Victorian\" maps to place Victoria (broad place single, no merge).",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "fire",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": "broad_place_single",
+    "action": "fire",
+    "subject": {
+     "surface": "Victorian",
+     "type": "place",
+     "canonical": "victoria",
+     "key": "victoria"
+    }
+   }
+  },
+  {
+   "sentence": "North Queensland truck driver given three months to live saved by brother’s stem cells",
+   "outlet": "courier-mail",
+   "action": "rescue",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "role",
+   "expectedCanonical": "queensland_truck_driver",
+   "class": "subject_typed_role",
+   "patternClass": "role vs person",
+   "patternNote": "Role title with place modifier: \"North Queensland truck driver\" is a role surface, not a name.",
+   "before": {
+    "reasonCode": "generic_subject_rejected",
+    "action": "rescue",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": "role_subject_needs_place",
+    "action": "rescue",
+    "subject": {
+     "surface": "Queensland truck driver",
+     "type": "role",
+     "canonical": "queensland_truck_driver",
+     "key": "queensland_truck_driver"
+    }
+   }
+  },
+  {
+   "sentence": "Open AI’s boss is adding prepper amenities to his house. Should we be worried?",
+   "outlet": "smh",
+   "action": "announcement",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "person",
+   "expectedCanonical": "sam_altman",
+   "class": "subject_typed_person",
+   "patternClass": "possessive / agency phrasing",
+   "patternNote": "Possessive agency: \"Open AI’s boss\" resolves to named person Sam Altman from summary.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "announcement",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "announcement",
+    "subject": {
+     "surface": "Sam Altman",
+     "type": "person",
+     "canonical": "sam_altman",
+     "key": "sam_altman"
+    }
+   }
+  },
+  {
+   "sentence": "Kids suffer burns from boat fire in the Murray River near Mulwala",
+   "outlet": "daily-telegraph",
+   "action": "injury",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "place",
+   "expectedCanonical": "mulwala",
+   "class": "subject_typed_place",
+   "patternClass": "place vs country",
+   "patternNote": "Locative place: \"near Mulwala\" gives place subject.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "injury",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "injury",
+    "subject": {
+     "surface": "Mulwala",
+     "type": "place",
+     "canonical": "mulwala",
+     "key": "mulwala"
+    }
+   }
+  },
+  {
+   "sentence": "Crossbow near-miss for police officer during arrests",
+   "outlet": "the-west-australian",
+   "action": "arrest",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "role",
+   "expectedCanonical": "police_officer",
+   "class": "subject_typed_role",
+   "patternClass": "role vs person",
+   "patternNote": "Role title: \"police officer\" is typed as role, not a person name.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "arrest",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": "role_subject_needs_place",
+    "action": "arrest",
+    "subject": {
+     "surface": "police officer",
+     "type": "role",
+     "canonical": "police_officer",
+     "key": "police_officer"
+    }
+   }
+  },
+  {
+   "sentence": "Townsville police launch investigation after man found dead with neck wound",
+   "outlet": "herald-sun",
+   "action": "death",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "organisation",
+   "expectedCanonical": "townsville_police",
+   "class": "subject_typed_organisation",
+   "patternClass": "agency phrasing",
+   "patternNote": "Agency phrasing: \"Townsville police launch investigation\" gives organisation subject.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "death",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "death",
+    "subject": {
+     "surface": "Townsville police",
+     "type": "organisation",
+     "canonical": "townsville_police",
+     "key": "townsville_police"
+    }
+   }
+  },
+  {
+   "sentence": "Gaza death toll from Israel-Hamas war reaches 75,000",
+   "outlet": "the-west-australian",
+   "action": "death",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "place",
+   "expectedCanonical": "gaza",
+   "class": "subject_typed_place",
+   "patternClass": "place vs country",
+   "patternNote": "Place subject from death-toll phrasing; place Gaza.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "death",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "death",
+    "subject": {
+     "surface": "Gaza",
+     "type": "place",
+     "canonical": "gaza",
+     "key": "gaza"
+    }
+   }
+  },
+  {
+   "sentence": "Extreme snowfall kills at least nine in Kashmir region",
+   "outlet": "guardian-au",
+   "action": "death",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "place",
+   "expectedCanonical": "kashmir",
+   "class": "subject_typed_place",
+   "patternClass": "passive voice / agency phrasing",
+   "patternNote": "Kills-with-number phrasing: \"kills at least nine in Kashmir region\" gives death with place Kashmir.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "death",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "death",
+    "subject": {
+     "surface": "Kashmir",
+     "type": "place",
+     "canonical": "kashmir",
+     "key": "kashmir"
+    }
+   }
+  },
+  {
+   "sentence": "Dutch court orders Meta to halt sales of smart glasses",
+   "outlet": "the-west-australian",
+   "action": "court_ruling",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "organisation",
+   "expectedCanonical": "dutch_court",
+   "class": "subject_typed_organisation",
+   "patternClass": "organisation name",
+   "patternNote": "Lowercase org suffix: \"Dutch court\" is an organisation phrase, not a person.",
+   "before": {
+    "reasonCode": "subject_type_rejected",
+    "action": "court_ruling",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "court_ruling",
+    "subject": {
+     "surface": "Dutch court",
+     "type": "organisation",
+     "canonical": "dutch_court",
+     "key": "dutch_court"
+    }
+   }
+  },
+  {
+   "sentence": "Family 'incredibly proud' of officer who died on duty",
+   "outlet": "the-west-australian",
+   "action": "death",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "role",
+   "expectedCanonical": "officer",
+   "class": "subject_typed_role",
+   "patternClass": "role vs person",
+   "patternNote": "Role noun \"officer\" after relative clause phrase; typed as role.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "death",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "death",
+    "subject": {
+     "surface": "officer",
+     "type": "role",
+     "canonical": "officer",
+     "key": "officer"
+    }
+   }
+  },
+  {
+   "sentence": "Nine suspects aged between 13 and 19 were arrested after alleged incidents in Berrimah and Yarrawonga",
+   "outlet": "herald-sun",
+   "action": "arrest",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "role",
+   "expectedCanonical": "officer",
+   "class": "subject_typed_role",
+   "patternClass": "pronoun / role vs person",
+   "patternNote": "Role noun \"officer\" from police phrasing in summary; typed as role.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "arrest",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "arrest",
+    "subject": {
+     "surface": "officer",
+     "type": "role",
+     "canonical": "officer",
+     "key": "officer"
+    }
+   }
+  },
+  {
+   "sentence": "Men arrested after alleged altercation with group of youth at Glenelg",
+   "outlet": "advertiser",
+   "action": "arrest",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "place",
+   "expectedCanonical": "glenelg",
+   "class": "subject_typed_place",
+   "patternClass": "passive voice",
+   "patternNote": "Passive headline: \"Men arrested ... at Glenelg\" gives arrest with place Glenelg.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "arrest",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "arrest",
+    "subject": {
+     "surface": "Glenelg",
+     "type": "place",
+     "canonical": "glenelg",
+     "key": "glenelg"
+    }
+   }
+  },
+  {
+   "sentence": "Teen fined after illegal midnight ride in Geelong",
+   "outlet": "courier-mail",
+   "action": "sentence",
+   "expectedField": "subject.type + subject.canonical + action",
+   "expectedType": "place",
+   "expectedCanonical": "geelong",
+   "class": "subject_typed_place",
+   "patternClass": "passive voice",
+   "patternNote": "Passive headline: \"Teen fined ... in Geelong\" gives sentence with place Geelong.",
+   "before": {
+    "reasonCode": "action_cue_but_no_typed_subject",
+    "action": "sentence",
+    "subject": null
+   },
+   "after": {
+    "reasonCode": null,
+    "action": "sentence",
+    "subject": {
+     "surface": "Geelong",
+     "type": "place",
+     "canonical": "geelong",
+     "key": "geelong"
+    }
+   }
+  }
+ ]
+}
