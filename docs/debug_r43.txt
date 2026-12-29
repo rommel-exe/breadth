@@ -1,0 +1,323 @@
+R44_NO_SILENT_LOSS audited=1937 silent_losses=0
+COUNTS_BEFORE_USER_SNAPSHOT_2302 clean=106 cardsOne=39 cardsTwo=11 blocked=67
+COUNTS_AFTER updated=2026-12-29T12:05:42Z clean=139 cardsOne=69 cardsTwo=31 names=94 numbers=6 scores=0 dates=0 blocked=70 brokenLines=0 holdoutClean=69 holdoutWithAgreement=38 holdoutRatio=0.551 holdoutFloor=0.60 holdoutFloorMet=False
+REJECTED_REASONS {'age_without_person': 5, 'agreement_candidate_rejected_by_overlap_or_cap': 11, 'blocked_or_too_common_element': 38, 'chip_not_in_headline_or_first_detail': 29, 'chip_not_subject_or_object': 22, 'chip_under_two_tokens': 1, 'copy_guard_joined_text_identical': 1, 'date_without_event': 1, 'display_name_unusable': 3, 'no_element_in_two_owner_groups': 23, 'person_not_full_name': 39, 'proof_line_not_clean': 12, 'score_without_teams_or_event': 2, 'title_follow_up_never_counts': 7, 'umbrella_topic_chip': 5}
+BLOCKED_REASONS {'age_without_person': 3, 'agreement_candidate_rejected_by_overlap_or_cap': 7, 'blocked_or_too_common_element': 16, 'copy_guard_joined_text_identical': 1, 'date_without_event': 1, 'display_name_unusable': 1, 'line_gate_no_valid_clause_in_joined_text': 6, 'no_element_in_two_owner_groups': 23, 'person_not_full_name': 3, 'title_follow_up_never_counts': 7, 'umbrella_topic_chip': 2}
+HOLDOUT_LOST_FROM_ROUND42 count=5
+HOLDOUT_LOST story=s_003542e5f19c reason=agreement_candidate_rejected_by_overlap_or_cap rejected=["chip_not_in_headline_or_first_detail", "blocked_or_too_common_element", "chip_not_subject_or_object"] headline="Fragile ceasefire between Russia and Ukraine appears to hold"
+HOLDOUT_LOST story=s_286b549b59f3 reason=agreement_candidate_rejected_by_overlap_or_cap rejected=["chip_not_in_headline_or_first_detail", "chip_not_in_headline_or_first_detail", "person_not_full_name"] headline="The theatre was bombed, but Ukraine’s Christmas show will go on"
+HOLDOUT_LOST story=s_779e1e48402d reason=date_without_event rejected=["date_without_event"] headline="Bridge closes until January 18 as council begins 24-hour maintenance blitz"
+HOLDOUT_LOST story=s_93fc2a8e5bed reason=agreement_candidate_rejected_by_overlap_or_cap rejected=["chip_not_subject_or_object", "blocked_or_too_common_element", "person_not_full_name", "proof_line_not_clean"] headline="Protest against new Israeli government turns violent"
+HOLDOUT_LOST story=s_a4d03225dc54 reason=person_not_full_name rejected=["person_not_full_name"] headline="First trailer for The Legend of Zelda movie released"
+ROUND42_HOLDOUT user snapshot was 28/48=0.583; refreshed base was 28/50=0.560; ROUND43_HOLDOUT is 38/69=0.551; floor=0.60 not lowered
+CHIP_DUMP_BEGIN
+CHIP_DUMP story=s_9ad8e98f081b element="Donald Trump" kind=name tokens=2 groups=["Nine", "News Corp"]
+CHIP_SUPPORT story=s_9ad8e98f081b element="Donald Trump" line="US warplanes bombed military facilities in Havana to destroy drones and other weapons, President Donald Trump said, asserting that Cuba represented a \"direct threat\" to the United States."
+CHIP_SUPPORT story=s_9ad8e98f081b element="Donald Trump" line="President Donald Trump has announced the United States has launched a “precision attack” against Cuba, targeting a military facility and naval shipyard in the Port of Havana."
+CHIP_DUMP story=s_9ad8e98f081b element="Havana" kind=name tokens=1 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_9ad8e98f081b element="Havana" line="Havana warns of war after US air strikes destroy naval base: US-Cuba conflict explained"
+CHIP_SUPPORT story=s_9ad8e98f081b element="Havana" line="US warplanes bombed military facilities in Havana to destroy drones and other weapons, President Donald Trump said, asserting that Cuba represented a \"direct threat\" to the United States."
+CHIP_DUMP story=s_f464fce0229a element="Vladimir Putin" kind=name tokens=2 groups=["Guardian", "Seven West Media"]
+CHIP_SUPPORT story=s_f464fce0229a element="Vladimir Putin" line="Russian leader blamed malfunction for missile entering Finnish airspace but there are other possible explanations Vladimir Putin did something on Monday that was incredibly rare."
+CHIP_SUPPORT story=s_f464fce0229a element="Vladimir Putin" line="Vladimir Putin has admitted to a Russian incursion into Finnish airspace and says the matter is being investigated."
+CHIP_DUMP story=s_f464fce0229a element="Finland" kind=name tokens=1 groups=["Guardian", "Nine"]
+CHIP_SUPPORT story=s_f464fce0229a element="Finland" line="Russian president says missile crossed Finland due to ‘technical malfunction’; Ukraine strikes Russian anti-aircraft facility and drone port."
+CHIP_SUPPORT story=s_f464fce0229a element="Finland" line="Russian President Vladimir Putin has confirmed a Russian missile crossed into Finland last week."
+CHIP_DUMP story=s_ba94a6d83f42 element="Murray River" kind=name tokens=2 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_ba94a6d83f42 element="Murray River" line="Jarman Impey’s distraught wife stood with her hands on her head as the AFL star’s body was pulled from the Murray River, a day after the boat he was on capsized."
+CHIP_SUPPORT story=s_ba94a6d83f42 element="Murray River" line="AFL star Jarman Impey is feared missing after a boat capsized on the Murray River, plunging four men into the water in a horrific incident on the Victoria-NSW border."
+CHIP_DUMP story=s_297c36e2912b element="Donald Trump" kind=name tokens=2 groups=["Nine", "News Corp"]
+CHIP_SUPPORT story=s_297c36e2912b element="Donald Trump" line="With just days remaining before the Democrats take control of Congress, US President Donald Trump has taken revenge on Cuba."
+CHIP_SUPPORT story=s_297c36e2912b element="Donald Trump" line="Donald Trump’s audacious pre-emptive strike to take out Cuba’s strike weapons is more than a “warning shot” to Havana."
+CHIP_DUMP story=s_297c36e2912b element="Havana" kind=name tokens=1 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_297c36e2912b element="Havana" line="Donald Trump’s audacious pre-emptive strike to take out Cuba’s strike weapons is more than a “warning shot” to Havana."
+CHIP_SUPPORT story=s_297c36e2912b element="Havana" line="Celebrations have erupted in the Miami suburb of Little Havana over Donald Trump’s strikes on Cuba."
+CHIP_DUMP story=s_071db4a76aec element="Goodman" kind=name tokens=1 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_071db4a76aec element="Goodman" line="NextDC rejects Goodman, Digital Realty control push; Albanese urges de-escalation on Cuba; Trump’s Havana attack is all about his legacy"
+CHIP_SUPPORT story=s_071db4a76aec element="Goodman" line="Data centre giant NEXTDC rejects Goodman Group and Digital Realty proposal, tells them to make a proper bid"
+CHIP_DUMP story=s_133769fba25d element="Steve Smith" kind=name tokens=2 groups=["Guardian", "Seven West Media"]
+CHIP_SUPPORT story=s_133769fba25d element="Steve Smith" line="Steve Smith hit a battling unbeaten 64 to spearhead an Australian fightback in the third Test against New Zealand, propelling them into an 87-run lead ahead of a pivotal final day."
+CHIP_SUPPORT story=s_133769fba25d element="Steve Smith" line="There is mounting speculation that Australia’s Test series against New Zealand could be superstar Steve Smith’s last."
+CHIP_DUMP story=s_5794177514bd element="Hawthorn" kind=name tokens=1 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_5794177514bd element="Hawthorn" line="Hawthorn has paid tribute to Jarman Impey with the club ‘heartbroken’ over the passing of the All-Australian defender following a tragic boating accident."
+CHIP_SUPPORT story=s_5794177514bd element="Hawthorn" line="Remembering Hawthorn star Jarman Impey after tragic passing"
+CHIP_DUMP story=s_5794177514bd element="Impey" kind=name tokens=1 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_5794177514bd element="Impey" line="Devastated Hawthorn coach Sam Mitchell has fought back tears as he reflected on the loss of Jarman Impey in a tragic boating accident, saying the club will do everything it can to support his family."
+CHIP_SUPPORT story=s_5794177514bd element="Impey" line="Inside Jarman Impey’s last South Australian trip and the lasting impact he had at Port Adelaide"
+CHIP_DUMP story=s_7e11896b5951 element="David Jones" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_7e11896b5951 element="David Jones" line="David Jones has closed its doors for the final time after 63 years at Warringah Mall, just one of three in NSW axed in the first wave of closures for the embattled department store."
+CHIP_SUPPORT story=s_7e11896b5951 element="David Jones" line="Time is running out to find a buyer for collapsed David Jones, casting doubts over remaining stores and leaving thousands of jobs exposed."
+CHIP_DUMP story=s_b256d317a7f2 element="Jim Maxwell" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_b256d317a7f2 element="Jim Maxwell" line="Veteran Test commentator Jim Maxwell has announced his retirement after 53 years at ABC."
+CHIP_SUPPORT story=s_b256d317a7f2 element="Jim Maxwell" line="Tributes flow as much-loved cricket presenter Jim Maxwell makes retirement announcement"
+CHIP_DUMP story=s_39dc6eb0a2d1 element="Wall Street" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_39dc6eb0a2d1 element="Wall Street" line="The ASX roared back from its Christmas break, with banks, tech and retailers driving the market higher, as local investors shrugged off falls on Wall Street and fresh geopolitical tensions."
+CHIP_SUPPORT story=s_39dc6eb0a2d1 element="Wall Street" line="Australian shares have shrugged off US strikes on Cuba and a weak lead in from Wall Street with the ASX 200 extending its Santa rally to seven positive sessions."
+CHIP_DUMP story=s_bd2b98f24a94 element="Brett Lee" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_bd2b98f24a94 element="Brett Lee" line="Former Australian tearaway Brett Lee believes Cameron Green could get through more overs and push the speed gun with a shorter run-up."
+CHIP_SUPPORT story=s_bd2b98f24a94 element="Brett Lee" line="Brett Lee urges Cameron Green to shorten run-up to unlock extra bowling pace"
+CHIP_DUMP story=s_bd2b98f24a94 element="Cameron Green" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_bd2b98f24a94 element="Cameron Green" line="Former Australian tearaway Brett Lee believes Cameron Green could get through more overs and push the speed gun with a shorter run-up."
+CHIP_SUPPORT story=s_bd2b98f24a94 element="Cameron Green" line="Brett Lee urges Cameron Green to shorten run-up to unlock extra bowling pace"
+CHIP_DUMP story=s_c5d6b14a9792 element="MDMA" kind=name tokens=1 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_c5d6b14a9792 element="MDMA" line="Drug 8 times stronger than MDMA hits streets"
+CHIP_SUPPORT story=s_c5d6b14a9792 element="MDMA" line="Authorities have issued an urgent warning after the first seizure of a drug cocktail called 'Happy Water' containing up to eight times the usual dose of MDMA."
+CHIP_DUMP story=s_e600a8ceb7d0 element="Tasmania" kind=name tokens=1 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_e600a8ceb7d0 element="Tasmania" line="Man charged after allegedly lighting six bushfires in Tasmania during total fire ban"
+CHIP_SUPPORT story=s_e600a8ceb7d0 element="Tasmania" line="Man charged after allegedly lighting six bushfires in Tasmania during total fire ban"
+CHIP_DUMP story=s_6c2cb0e54f84 element="Tony Popovic" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_6c2cb0e54f84 element="Tony Popovic" line="Tony Popovic departs as Socceroos head coach role after two years in charge"
+CHIP_SUPPORT story=s_6c2cb0e54f84 element="Tony Popovic" line="Football Australia insists Kevin Muscat remains on its radar despite being off limits for now, while John Aloisi is also in the frame to replace Tony Popovic."
+CHIP_DUMP story=s_6c2cb0e54f84 element="Socceroos" kind=name tokens=1 groups=["Guardian", "News Corp"]
+CHIP_SUPPORT story=s_6c2cb0e54f84 element="Socceroos" line="Socceroos lose their man as timing of Tony Popovic’s exit heralds uncertain times for FA | Joey Lynch"
+CHIP_SUPPORT story=s_6c2cb0e54f84 element="Socceroos" line="The Socceroos are on the hunt for a new coach with Tony Popovic set to depart the role."
+CHIP_DUMP story=s_bbb1d98a5e64 element="Cameron Bancroft" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_bbb1d98a5e64 element="Cameron Bancroft" line="Cameron Bancroft may not have loved the decision to be retired out on Sunday night, but the Thunder batter says the game is bigger than just one player as the gutsy call worked wonders for his team."
+CHIP_SUPPORT story=s_bbb1d98a5e64 element="Cameron Bancroft" line="Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades."
+CHIP_DUMP story=s_bbb1d98a5e64 element="Sydney Thunder" kind=name tokens=2 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_bbb1d98a5e64 element="Sydney Thunder" line="Chris Green has played a key role with bat and ball after Cameron Bancroft was sacrificed as Sydney Thunder posted a 35-run win over the Melbourne Renegades."
+CHIP_SUPPORT story=s_bbb1d98a5e64 element="Sydney Thunder" line="Cameron Bancroft was retired out by the Sydney Thunder in a dominant win over the Melbourne Renegades."
+CHIP_DUMP story=s_a3f14de2b07d element="$1 billion" kind=number tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_a3f14de2b07d element="$1 billion" line="Australian box office passes $1bn for first time since 2019 after blockbuster year"
+CHIP_SUPPORT story=s_a3f14de2b07d element="$1 billion" line="Australian box office passes $1bn for first time since 2019 after blockbuster year"
+CHIP_DUMP story=s_e7a48a27d35c element="Master Builders" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_e7a48a27d35c element="Master Builders" line="Master Builders warns of deepening housing crisis amid massive shortfall"
+CHIP_SUPPORT story=s_e7a48a27d35c element="Master Builders" line="Master Builders warns of deepening housing crisis amid massive shortfall"
+CHIP_DUMP story=s_2769fd26b7ce element="Chariot Resources" kind=name tokens=2 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_2769fd26b7ce element="Chariot Resources" line="Chariot Resources is one step closer to joining an exclusive club of ASX-listed companies with African lithium mining rights after Nigeria approved three mining lease transfers at Fonlo and Saki."
+CHIP_SUPPORT story=s_2769fd26b7ce element="Chariot Resources" line="Chariot Resources has cleared a major regulatory hurdle in Nigeria, winning ministerial approval to transfer three mining leases across its Fonlo and Saki lithium projects to its local joint venture."
+CHIP_DUMP story=s_2769fd26b7ce element="Nigeria" kind=name tokens=1 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_2769fd26b7ce element="Nigeria" line="Chariot Resources is one step closer to joining an exclusive club of ASX-listed companies with African lithium mining rights after Nigeria approved three mining lease transfers at Fonlo and Saki."
+CHIP_SUPPORT story=s_2769fd26b7ce element="Nigeria" line="Chariot Resources is eyeing entry to an exclusive African lithium club after Nigeria approved three mining lease transfers, paving the way for drilling at Fonlo."
+CHIP_DUMP story=s_e7b3b5d2f12b element="Cubans" kind=name tokens=1 groups=["Nine", "News Corp"]
+CHIP_SUPPORT story=s_e7b3b5d2f12b element="Cubans" line="On Havana’s decaying streets, Cubans pray this is just the start"
+CHIP_SUPPORT story=s_e7b3b5d2f12b element="Cubans" line="Thousands of Cubans march in Havana to oppose US attack"
+CHIP_DUMP story=s_e7b3b5d2f12b element="Havana" kind=name tokens=1 groups=["Nine", "News Corp"]
+CHIP_SUPPORT story=s_e7b3b5d2f12b element="Havana" line="On Havana’s decaying streets, Cubans pray this is just the start"
+CHIP_SUPPORT story=s_e7b3b5d2f12b element="Havana" line="Thousands of Cubans march in Havana to oppose US attack"
+CHIP_DUMP story=s_fbeb5cbbeea0 element="Steven Miles" kind=name tokens=2 groups=["News Corp", "Guardian"]
+CHIP_SUPPORT story=s_fbeb5cbbeea0 element="Steven Miles" line="Queensland union boss Alex Scott planned a failed coup against Steven Miles"
+CHIP_SUPPORT story=s_fbeb5cbbeea0 element="Steven Miles" line="Queensland union boss calls for fresh Labor team, adding to pressure on Steven Miles"
+CHIP_DUMP story=s_a3e4716499ef element="Donald Trump" kind=name tokens=2 groups=["News Corp", "Guardian"]
+CHIP_SUPPORT story=s_a3e4716499ef element="Donald Trump" line="In the early hours of Monday morning, Donald Trump had gathered some of the most senior figures in his administration at Mar-a-Lago."
+CHIP_SUPPORT story=s_a3e4716499ef element="Donald Trump" line="In a press conference on Monday, Donald Trump defended his administration’s decision to launch a “precision strike” on a military facility and naval shipyard in the port of Havana."
+CHIP_DUMP story=s_f6364e305d86 element="$1.1 billion" kind=number tokens=2 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_f6364e305d86 element="$1.1 billion" line="The NT’s $1.1 billion power plan pairs solar and batteries with gas as Beetaloo Energy sets itself apart from rival gas developers with plans for a vertically integrated AI data centre hub."
+CHIP_SUPPORT story=s_f6364e305d86 element="$1.1 billion" line="The NT’s $1.1 billion power plan pairs solar and batteries with gas as Beetaloo Energy Australia stands out among its peers with plans for an AI data centre hub."
+CHIP_DUMP story=s_f6364e305d86 element="Beetaloo Energy" kind=name tokens=2 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_f6364e305d86 element="Beetaloo Energy" line="The NT’s $1.1 billion power plan pairs solar and batteries with gas as Beetaloo Energy sets itself apart from rival gas developers with plans for a vertically integrated AI data centre hub."
+CHIP_SUPPORT story=s_f6364e305d86 element="Beetaloo Energy" line="The NT’s $1.1 billion power plan pairs solar and batteries with gas as Beetaloo Energy Australia stands out among its peers with plans for an AI data centre hub."
+CHIP_DUMP story=s_2f4b56229a6d element="Glenn Phillips" kind=name tokens=2 groups=["Seven West Media", "Guardian"]
+CHIP_SUPPORT story=s_2f4b56229a6d element="Glenn Phillips" line="New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test."
+CHIP_SUPPORT story=s_2f4b56229a6d element="Glenn Phillips" line="Glenn Phillips’ stunning catch sparked another good day for New Zealand, who finished 119 behind with seven wickets remaining Deja vu!"
+CHIP_DUMP story=s_2f4b56229a6d element="Boxing Day Test" kind=name tokens=3 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_2f4b56229a6d element="Boxing Day Test" line="Australia face a huge task to win the Boxing Day Test after NZ took their lead to 118 runs at stumps on day three as more than 56,000 fans watched on."
+CHIP_SUPPORT story=s_2f4b56229a6d element="Boxing Day Test" line="New Zealand’s Glenn Phillips has pulled off the catch of the summer to dismiss Steve Smith and trigger Australia’s collapse on the second day of the Boxing Day Test."
+CHIP_DUMP story=s_5b8c73f4c58f element="Far North Queensland" kind=name tokens=3 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_5b8c73f4c58f element="Far North Queensland" line="Remote communities in Far North Queensland are on high alert for flash flooding, heavy rain and destructive gale-force winds, as a severe weather system tracks across the coast."
+CHIP_SUPPORT story=s_5b8c73f4c58f element="Far North Queensland" line="Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast"
+CHIP_DUMP story=s_5b8c73f4c58f element="Port Douglas" kind=name tokens=2 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_5b8c73f4c58f element="Port Douglas" line="A tropical low targeting Cairns and Port Douglas could intensify into a Category 2 cyclone by Monday, the Bureau of Meteorology has warned."
+CHIP_SUPPORT story=s_5b8c73f4c58f element="Port Douglas" line="The tropical north has dodged a cyclone, but the danger is far from over with communities from Cooktown to Port Douglas bracing for torrential rain and flash flooding."
+CHIP_DUMP story=s_f03ed5fa41ff element="Frank Ocean" kind=name tokens=2 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_f03ed5fa41ff element="Frank Ocean" line="Rapper Frank Ocean releases first new music since 2021"
+CHIP_SUPPORT story=s_f03ed5fa41ff element="Frank Ocean" line="Frank Ocean posts cryptic message as rumours explode"
+CHIP_DUMP story=s_827d3facdd46 element="Serbia" kind=name tokens=1 groups=["Seven West Media", "Guardian"]
+CHIP_SUPPORT story=s_827d3facdd46 element="Serbia" line="Serbia's Radomir Saicic has won a presidential race boycotted by the main opposition party and overshadowed by a deadly munitions plant explosion."
+CHIP_SUPPORT story=s_827d3facdd46 element="Serbia" line="Serbia’s student movement faces ideological reckoning after presidential election"
+CHIP_DUMP story=s_031f6d16f2b3 element="Mary Fowler" kind=name tokens=2 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_031f6d16f2b3 element="Mary Fowler" line="The engagement of Nathan Cleary and Mary Fowler is a star power union not seen in Australia since Lleyton and Bec Hewitt or Jesinta and Buddy Franklin."
+CHIP_SUPPORT story=s_031f6d16f2b3 element="Mary Fowler" line="Rugby league great Nathan Cleary and soccer star Mary Fowler have announced their engagement with a series of snowy photos posted to her social media."
+CHIP_DUMP story=s_031f6d16f2b3 element="Nathan Cleary" kind=name tokens=2 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_031f6d16f2b3 element="Nathan Cleary" line="Mary Fowler and Nathan Cleary are set to cash in as their engagement made them Australia’s answer to Taylor Swift and NFL star Travis Kelce."
+CHIP_SUPPORT story=s_031f6d16f2b3 element="Nathan Cleary" line="Penrith captain Nathan Cleary has popped the question to Manchester City star Mary Fowler after more than three years of dating."
+CHIP_DUMP story=s_0f492d6218fe element="Anthony Albanese" kind=name tokens=2 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_0f492d6218fe element="Anthony Albanese" line="Newspoll: Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM"
+CHIP_SUPPORT story=s_0f492d6218fe element="Anthony Albanese" line="Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide"
+CHIP_DUMP story=s_0f492d6218fe element="Newspoll" kind=name tokens=1 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_0f492d6218fe element="Newspoll" line="Newspoll reveals Labor’s support among women has plunged 10 points to just 25 per cent since May"
+CHIP_SUPPORT story=s_0f492d6218fe element="Newspoll" line="Newspoll: Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM"
+CHIP_DUMP story=s_6dffdc7b9bf8 element="Boxing Day Test" kind=name tokens=3 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_6dffdc7b9bf8 element="Boxing Day Test" line="A man has been fined over a bizarre stunt at the MCG, where he entered the field of play in a disguise during the Boxing Day Test."
+CHIP_SUPPORT story=s_6dffdc7b9bf8 element="Boxing Day Test" line="Man fined, evicted from MCG after entering field dressed as ICC official during Boxing Day Test"
+CHIP_DUMP story=s_6dffdc7b9bf8 element="MCG" kind=name tokens=1 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_6dffdc7b9bf8 element="MCG" line="A man has been fined over a bizarre stunt at the MCG, where he entered the field of play in a disguise during the Boxing Day Test."
+CHIP_SUPPORT story=s_6dffdc7b9bf8 element="MCG" line="Man fined, evicted from MCG after entering field dressed as ICC official during Boxing Day Test"
+CHIP_DUMP story=s_05f4c9819910 element="MCG" kind=name tokens=1 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_05f4c9819910 element="MCG" line="After a couple of years following him around the world to sporadic Test matches, Todd Murphy’s family have described watching him take a wicket for Australia at the MCG as “surreal”."
+CHIP_SUPPORT story=s_05f4c9819910 element="MCG" line="Alex Carey's work behind the stumps with a fractured finger is keeping Australia in the fight against New Zealand in the third Test at the MCG."
+CHIP_DUMP story=s_777f8c5773f4 element="Bunnings" kind=name tokens=1 groups=["News Corp", "Guardian"]
+CHIP_SUPPORT story=s_777f8c5773f4 element="Bunnings" line="Bunnings Warehouse cannot confirm the extent of data breaches weeks after the retail giant first reported hackers had compromised customer information on its online systems and e-commerce platforms."
+CHIP_SUPPORT story=s_777f8c5773f4 element="Bunnings" line="Bunnings warns all online customers they may have been affected in cyber-attack"
+CHIP_DUMP story=s_28e9483dc321 element="Cricket Australia" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_28e9483dc321 element="Cricket Australia" line="The players’ union has warned Cricket Australia to remain flexible with its contracts or risk the stars walking away from international cricket entirely."
+CHIP_SUPPORT story=s_28e9483dc321 element="Cricket Australia" line="The players’ union has warned Cricket Australia to remain flexible with its contracts or risk losing star players to franchise cricket entirely."
+CHIP_DUMP story=s_f8dbd001b5df element="New Zealand Breakers" kind=name tokens=3 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_f8dbd001b5df element="New Zealand Breakers" line="Hawks beat 'pathetic' Breakers, sweat on star's injury"
+CHIP_SUPPORT story=s_f8dbd001b5df element="New Zealand Breakers" line="New Zealand Breakers coach Gordon Herbert has launched a scathing assessment of his side's performance against the Illawarra Hawks."
+CHIP_DUMP story=s_4f2824670eff element="Kyiv" kind=name tokens=1 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_4f2824670eff element="Kyiv" line="Russian missile and drone strikes on Kyiv killed one person and injured 13 others shortly after a 48-hour Christmas ceasefire expired Friday, Ukrainian authorities said."
+CHIP_SUPPORT story=s_4f2824670eff element="Kyiv" line="Russian missile strikes on Kyiv have killed at least two civilians and wounded more than a dozen soon after a Christmas ceasefire ended."
+CHIP_DUMP story=s_7a8078df5141 element="Joel Davies" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_7a8078df5141 element="Joel Davies" line="Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc"
+CHIP_SUPPORT story=s_7a8078df5141 element="Joel Davies" line="Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc"
+CHIP_DUMP story=s_7a8078df5141 element="Mitchell Starc" kind=name tokens=2 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_7a8078df5141 element="Mitchell Starc" line="Mitchell Starc is the king of striking in the opening over."
+CHIP_SUPPORT story=s_7a8078df5141 element="Mitchell Starc" line="Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc"
+CHIP_DUMP story=s_4d5d5bdb3f4d element="Jelena Dokic" kind=name tokens=2 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_4d5d5bdb3f4d element="Jelena Dokic" line="Australian tennis star Jelena Dokic has ended the year with the happiest news of all, announcing her engagement to Melbourne hospitality manager Yane Veselinov."
+CHIP_SUPPORT story=s_4d5d5bdb3f4d element="Jelena Dokic" line="Aussie tennis favourite Jelena Dokic has announced her engagement to partner Yane Veselinov."
+CHIP_DUMP story=s_4d5d5bdb3f4d element="Yane Veselinov" kind=name tokens=2 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_4d5d5bdb3f4d element="Yane Veselinov" line="Jelena Dokic has announced her engagement to partner Yane Veselinov, sharing the news in an Instagram post on Sunday."
+CHIP_SUPPORT story=s_4d5d5bdb3f4d element="Yane Veselinov" line="Aussie tennis favourite Jelena Dokic has announced her engagement to partner Yane Veselinov."
+CHIP_DUMP story=s_af19cd22b3b0 element="David Jones" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_af19cd22b3b0 element="David Jones" line="David Jones is set to close nine retail locations on Monday, as part of its broad closure program, which will see 23 of its 28 stores closed by the end of January."
+CHIP_SUPPORT story=s_af19cd22b3b0 element="David Jones" line="Department store giant David Jones has entered its largest single closure event in 188 years, with nine stores shutting their doors during the busy Boxing Day sales."
+CHIP_DUMP story=s_4c167472bed4 element="Hezbollah" kind=name tokens=1 groups=["Guardian", "Seven West Media"]
+CHIP_SUPPORT story=s_4c167472bed4 element="Hezbollah" line="Hezbollah says top commander killed in Israeli strike near Beirut"
+CHIP_SUPPORT story=s_4c167472bed4 element="Hezbollah" line="The Israeli military says it has killed a senior member of the Iran-backed Hezbollah militia in Lebanon as conflict escalates under Israel's new leader."
+CHIP_DUMP story=s_6ad4373bcadf element="Cameroon" kind=name tokens=1 groups=["Seven West Media", "Guardian"]
+CHIP_SUPPORT story=s_6ad4373bcadf element="Cameroon" line="At least 21 people heading to a rap concert in Cameroon's capital Yaoundé have been killed in a crowd crush."
+CHIP_SUPPORT story=s_6ad4373bcadf element="Cameroon" line="At least 21 die in Cameroon stadium crush before show by French rapper Tiakola"
+CHIP_DUMP story=s_706473562a94 element="Aiden Markram" kind=name tokens=2 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_706473562a94 element="Aiden Markram" line="A bat thrown by dismissed opener Aiden Markram has struck an England fan in the stands during the second Test, prompting an apology from South Africa."
+CHIP_SUPPORT story=s_706473562a94 element="Aiden Markram" line="South African opener Aiden Markram is likely to come under scrutiny by match officials after throwing his bat and inadvertently endangering a crowd member."
+CHIP_DUMP story=s_5320d972f4a0 element="Boyden George" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_5320d972f4a0 element="Boyden George" line="Oakleigh Chargers captain and Caulfield Grammar footballer Boyden George dies at age 18"
+CHIP_SUPPORT story=s_5320d972f4a0 element="Boyden George" line="Boyden George: Tributes flow for 18yo who died in devastating crash in South Trayning that also killed 14yo"
+CHIP_DUMP story=s_8a5e55ced23e element="Brisbane Bullets" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_8a5e55ced23e element="Brisbane Bullets" line="Injury concern to Hawk star sours win, Bullets down top-four Taipans"
+CHIP_SUPPORT story=s_8a5e55ced23e element="Brisbane Bullets" line="Brisbane bigs star as Bullets ride out Taipans wave"
+CHIP_DUMP story=s_8a5e55ced23e element="Cairns Taipans" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_8a5e55ced23e element="Cairns Taipans" line="Injury concern to Hawk star sours win, Bullets down top-four Taipans"
+CHIP_SUPPORT story=s_8a5e55ced23e element="Cairns Taipans" line="Brisbane bigs star as Bullets ride out Taipans wave"
+CHIP_DUMP story=s_765100dc1ab3 element="Logan" kind=name tokens=1 groups=["Nine", "News Corp"]
+CHIP_SUPPORT story=s_765100dc1ab3 element="Logan" line="A Logan mother has died in a devastating house fire that left her son fighting for life in hospital."
+CHIP_SUPPORT story=s_765100dc1ab3 element="Logan" line="Elderly woman fighting for life after pair pulled from house fire in Logan"
+CHIP_DUMP story=s_29de3bf7ef14 element="Bega" kind=name tokens=1 groups=["Nine", "ACM"]
+CHIP_SUPPORT story=s_29de3bf7ef14 element="Bega" line="A man has been killed and five others injured in a head-on crash in the Bega Valley."
+CHIP_SUPPORT story=s_29de3bf7ef14 element="Bega" line="Two children were hospitalised with injuries after fatal crash near Bega."
+CHIP_DUMP story=s_78c241171726 element="Scott Yung" kind=name tokens=2 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_78c241171726 element="Scott Yung" line="Former Liberal Party candidate Scott Yung has been charged with allegedly accepting unlawful indirect campaign contributions related to his 2019 NSW state election bid."
+CHIP_SUPPORT story=s_78c241171726 element="Scott Yung" line="Former NSW Liberal candidate Scott Yung charged over unlawful election donations"
+CHIP_DUMP story=s_d433ff4b035e element="14 people" kind=number tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_d433ff4b035e element="14 people" line="A fire at a retirement home killed at least 14 people on Christmas Day (December 25) in Porto Belo, a coastal city in southern Brazil's Santa Catarina state, local authorities said."
+CHIP_SUPPORT story=s_d433ff4b035e element="14 people" line="A Christmas Day fire at a retirement home in Porto Belo, a coastal city in southern Brazil, has left at least 14 people dead."
+CHIP_DUMP story=s_d433ff4b035e element="Porto Belo" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_d433ff4b035e element="Porto Belo" line="A fire at a retirement home killed at least 14 people on Christmas Day (December 25) in Porto Belo, a coastal city in southern Brazil's Santa Catarina state, local authorities said."
+CHIP_SUPPORT story=s_d433ff4b035e element="Porto Belo" line="A Christmas Day fire at a retirement home in Porto Belo, a coastal city in southern Brazil, has left at least 14 people dead."
+CHIP_DUMP story=s_6d0d22a4fc96 element="Jafer Chohan" kind=name tokens=2 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_6d0d22a4fc96 element="Jafer Chohan" line="Scans have confirmed English legspinner Jafer Chohan suffered a facial fracture after a sickening collision that left blood on the SCG turf on Saturday night."
+CHIP_SUPPORT story=s_6d0d22a4fc96 element="Jafer Chohan" line="Sydney Sixers import Jafer Chohan has been taken to hospital after a sickening collision rocked the side’s clash with Brisbane Heat on Sunday."
+CHIP_DUMP story=s_6d0d22a4fc96 element="Sydney Sixers" kind=name tokens=2 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_6d0d22a4fc96 element="Sydney Sixers" line="The Sydney Sixers have confirmed English legspinner Jafer Chohan suffered a facial fracture in a sickening collision in the BBL."
+CHIP_SUPPORT story=s_6d0d22a4fc96 element="Sydney Sixers" line="Sydney Sixers bowler Jafer Chohan has been taken off field in an ambulance after a collision with teammate Lachlan Shaw."
+CHIP_DUMP story=s_784d616d4cd2 element="Hull" kind=name tokens=1 groups=["Guardian", "News Corp"]
+CHIP_SUPPORT story=s_784d616d4cd2 element="Hull" line="Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal"
+CHIP_SUPPORT story=s_784d616d4cd2 element="Hull" line="Liverpool held by Hull as Villa beat Leeds"
+CHIP_DUMP story=s_801083bad381 element="Leeds" kind=name tokens=1 groups=["Guardian", "News Corp"]
+CHIP_SUPPORT story=s_801083bad381 element="Leeds" line="Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run"
+CHIP_SUPPORT story=s_801083bad381 element="Leeds" line="HORROR Gruev own goal costs Leeds dear"
+CHIP_DUMP story=s_b49e7a01c1e5 element="Melbourne Stars" kind=name tokens=2 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_b49e7a01c1e5 element="Melbourne Stars" line="Melbourne Stars have snapped their eight-game losing streak to Perth Scorchers and delivered boom recruit Finn Allen the last laugh over his former side in a 31-run win at Optus Stadium."
+CHIP_SUPPORT story=s_b49e7a01c1e5 element="Melbourne Stars" line="Perth Scorchers v Melbourne Stars highlights"
+CHIP_DUMP story=s_b49e7a01c1e5 element="Perth Scorchers" kind=name tokens=2 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_b49e7a01c1e5 element="Perth Scorchers" line="Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers"
+CHIP_SUPPORT story=s_b49e7a01c1e5 element="Perth Scorchers" line="Perth Scorchers v Melbourne Stars highlights"
+CHIP_DUMP story=s_2f05eef6f55b element="56 soldiers" kind=number tokens=2 groups=["Seven West Media", "Guardian"]
+CHIP_SUPPORT story=s_2f05eef6f55b element="56 soldiers" line="Chad's president insists his forces will track down Boko Haram militants who have fled the African nation after an attack that killed 56 soldiers."
+CHIP_SUPPORT story=s_2f05eef6f55b element="56 soldiers" line="Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence"
+CHIP_DUMP story=s_2f05eef6f55b element="Boko Haram" kind=name tokens=2 groups=["Guardian", "Seven West Media"]
+CHIP_SUPPORT story=s_2f05eef6f55b element="Boko Haram" line="Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence"
+CHIP_SUPPORT story=s_2f05eef6f55b element="Boko Haram" line="Chad's president insists his forces will track down Boko Haram militants who have fled the African nation after an attack that killed 56 soldiers."
+CHIP_DUMP story=s_3872db8bec68 element="Jake Paul" kind=name tokens=2 groups=["Seven West Media", "Guardian"]
+CHIP_SUPPORT story=s_3872db8bec68 element="Jake Paul" line="Jake Paul has suffered a stunning knockout loss to Cedric Doumbe in their cruiserweight contest in Dubai."
+CHIP_SUPPORT story=s_3872db8bec68 element="Jake Paul" line="Jake Paul vows to fight on after ‘embarrassing’ knockout loss to Doumbé"
+CHIP_DUMP story=s_7336298cd650 element="Queen Camilla" kind=name tokens=2 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_7336298cd650 element="Queen Camilla" line="Queen Camilla will not attend the royal family’s Christmas church service on Friday after falling ill with the flu."
+CHIP_SUPPORT story=s_7336298cd650 element="Queen Camilla" line="Advised by doctors to prioritise rest, Queen Camilla is skipping the Sandringham service."
+CHIP_DUMP story=s_6df7ce934969 element="KPMG" kind=name tokens=1 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_6df7ce934969 element="KPMG" line="KPMG International approves financial lifeline to stem partner exodus at Australian branch"
+CHIP_SUPPORT story=s_6df7ce934969 element="KPMG" line="KPMG global bosses approve bailout of scandal-hit Australia business"
+CHIP_DUMP story=s_aec576ae9607 element="$500,000" kind=number tokens=1 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_aec576ae9607 element="$500,000" line="Man charged over $500,000 Christmas Eve house fire in Perth’s south"
+CHIP_SUPPORT story=s_aec576ae9607 element="$500,000" line="Man, 37, charged over Christmas Eve house fire which left property with $500,000 damage bill"
+CHIP_DUMP story=s_330bcdb419a2 element="Pope Leo" kind=name tokens=2 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_330bcdb419a2 element="Pope Leo" line="Pope Leo has spoken about the risks posed by AI in his Christmas Day sermon in St Peter's Basilica."
+CHIP_SUPPORT story=s_330bcdb419a2 element="Pope Leo" line="Pope Leo prays for ‘peace of Christmas’ as Ukraine-Russia truce mostly holds"
+CHIP_DUMP story=s_a7e4be438ebe element="32,000 customers" kind=number tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_a7e4be438ebe element="32,000 customers" line="More than 32,000 customers of popular Cotton On Group brand Supré have had their credit card details stolen in a major Christmas cyber attack."
+CHIP_SUPPORT story=s_a7e4be438ebe element="32,000 customers" line="A loved fashion label has apologised to more than 32,000 customers who potentially had credit card details stolen when placing online orders."
+CHIP_DUMP story=s_a7e4be438ebe element="Supré" kind=name tokens=1 groups=["Nine", "News Corp"]
+CHIP_SUPPORT story=s_a7e4be438ebe element="Supré" line="Supré has discovered an external website analytics service had allowed hackers to capture the personal information of customers who placed orders."
+CHIP_SUPPORT story=s_a7e4be438ebe element="Supré" line="Fashion retailer Supré has apologised to its customers after they detected “unauthorised activity” on their website on Thursday."
+CHIP_DUMP story=s_f0536a87ff23 element="Boxing Day Test" kind=name tokens=3 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_f0536a87ff23 element="Boxing Day Test" line="The Aussies have already confirmed four changes to their team for the Boxing Day Test, including the inclusion of Victorian spinner Todd Murphy at the expense of Mitchell Swepson."
+CHIP_SUPPORT story=s_f0536a87ff23 element="Boxing Day Test" line="Australia have made four changes for the Boxing Day Test, with captain Pat Cummins back in the team."
+CHIP_DUMP story=s_f0536a87ff23 element="Matt Renshaw" kind=name tokens=2 groups=["Seven West Media", "Guardian"]
+CHIP_SUPPORT story=s_f0536a87ff23 element="Matt Renshaw" line="Jake Weatherald has received an early Christmas gift with confirmation he will make his Test return on Boxing Day after Matt Renshaw was ruled out due to injury."
+CHIP_SUPPORT story=s_f0536a87ff23 element="Matt Renshaw" line="Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return"
+CHIP_DUMP story=s_c6d042620744 element="VietJet Australia" kind=name tokens=2 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_c6d042620744 element="VietJet Australia" line="VietJet Australia’s first plane arrives to take on Qantas and Virgin"
+CHIP_SUPPORT story=s_c6d042620744 element="VietJet Australia" line="Vietjet Australia to chase Qantas and Virgin’s corporate customers with plans for at least 10 jets"
+CHIP_DUMP story=s_c6d042620744 element="Virgin" kind=name tokens=1 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_c6d042620744 element="Virgin" line="Vietjet Australia to chase Qantas and Virgin’s corporate customers with plans for at least 10 jets"
+CHIP_SUPPORT story=s_c6d042620744 element="Virgin" line="VietJet Australia’s first plane arrives to take on Qantas and Virgin"
+CHIP_DUMP story=s_20bfca2bd422 element="Herbie Farnworth" kind=name tokens=2 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_20bfca2bd422 element="Herbie Farnworth" line="The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028."
+CHIP_SUPPORT story=s_20bfca2bd422 element="Herbie Farnworth" line="Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal"
+CHIP_DUMP story=s_20bfca2bd422 element="Sydney Roosters" kind=name tokens=2 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_20bfca2bd422 element="Sydney Roosters" line="The Sydney Roosters have landed another major blow in the player market and delivered fans the ultimate Christmas gift after Dolphins superstar Herbie Farnworth agreed to join the club from 2028."
+CHIP_SUPPORT story=s_20bfca2bd422 element="Sydney Roosters" line="Roosters land Herbie Farnworth as Tedesco’s successor on $1.2m-a-year deal"
+CHIP_DUMP story=s_f3e9db0b5437 element="Tasmania" kind=name tokens=1 groups=["News Corp", "Nine"]
+CHIP_SUPPORT story=s_f3e9db0b5437 element="Tasmania" line="Two more bodies have been located following the discovery of three children in waters off Tasmania’s east coast, in what is the worst recreational boating accident in the state since the 1990s."
+CHIP_SUPPORT story=s_f3e9db0b5437 element="Tasmania" line="A day after the bodies of three children were recovered off Tasmania’s east coast, searchers have located the bodies of two missing men."
+CHIP_DUMP story=s_20cf914f0254 element="North West Shelf" kind=name tokens=3 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_20cf914f0254 element="North West Shelf" line="The purchase of the 10.67 per cent stake comes just six weeks after the Abu Dhabi investor agreed a $2 billion entry into the North West Shelf."
+CHIP_SUPPORT story=s_20cf914f0254 element="North West Shelf" line="The $400 million deal comes less than two weeks after ADNOC’s investment arm took a major stake in the North West Shelf LNG facility."
+CHIP_DUMP story=s_20cf914f0254 element="Abu Dhabi" kind=name tokens=2 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_20cf914f0254 element="Abu Dhabi" line="Abu Dhabi’s XRG adds Woodside’s $30b Browse to Australian gas plans"
+CHIP_SUPPORT story=s_20cf914f0254 element="Abu Dhabi" line="The purchase of the 10.67 per cent stake comes just six weeks after the Abu Dhabi investor agreed a $2 billion entry into the North West Shelf."
+CHIP_DUMP story=s_1b436cd0771b element="One Nation" kind=name tokens=2 groups=["Guardian", "News Corp"]
+CHIP_SUPPORT story=s_1b436cd0771b element="One Nation" line="Victorian Coalition fury as One Nation joins with Greens and Labor to thwart bid to rush new bail laws"
+CHIP_SUPPORT story=s_1b436cd0771b element="One Nation" line="‘Got into bed with Labor’: One Nation sinks Jess Wilson’s bail bill on Christmas Eve"
+CHIP_DUMP story=s_6ba08a87c029 element="Fortescue" kind=name tokens=1 groups=["Seven West Media", "News Corp"]
+CHIP_SUPPORT story=s_6ba08a87c029 element="Fortescue" line="Andrew Forrest’s Fortescue has finalised a brutal negotiation with China’s iron ore buying cartel that has sent shares soaring more than 6 per cent."
+CHIP_SUPPORT story=s_6ba08a87c029 element="Fortescue" line="Fortescue irons out China ore deal but sales take a hit"
+CHIP_DUMP story=s_e2b8cc875b2d element="Eve Markoski-Wood" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_e2b8cc875b2d element="Eve Markoski-Wood" line="Eve Markoski-Wood has finally broken her social media silence after her stepfather, ex-Bachelor star Sam Wood, was arrested on domestic violence charges."
+CHIP_SUPPORT story=s_e2b8cc875b2d element="Eve Markoski-Wood" line="Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana"
+CHIP_DUMP story=s_e2b8cc875b2d element="Sam Wood" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_e2b8cc875b2d element="Sam Wood" line="Sam Wood’s stepdaughter breaks social media silence, sharing family update"
+CHIP_SUPPORT story=s_e2b8cc875b2d element="Sam Wood" line="The stepdaughter of disgraced Bachelor star Sam Wood has broken her social media silence as he awaits sentencing for domestic violence offences."
+CHIP_DUMP story=s_231c37a377d3 element="Adelaide 36ers" kind=name tokens=2 groups=["Seven West Media", "Nine"]
+CHIP_SUPPORT story=s_231c37a377d3 element="Adelaide 36ers" line="The Adelaide 36ers had four players score at least 20 points in their 103-96 victory over Perth."
+CHIP_SUPPORT story=s_231c37a377d3 element="Adelaide 36ers" line="Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats."
+CHIP_DUMP story=s_231c37a377d3 element="Perth Wildcats" kind=name tokens=2 groups=["Nine", "Seven West Media"]
+CHIP_SUPPORT story=s_231c37a377d3 element="Perth Wildcats" line="Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash"
+CHIP_SUPPORT story=s_231c37a377d3 element="Perth Wildcats" line="Composed Cotton leads revived 36ers past Wildcats"
+CHIP_DUMP story=s_972a7072576c element="Erin Patterson" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_972a7072576c element="Erin Patterson" line="Convicted mushroom killer Erin Patterson is set to see out her third Christmas in a maximum-security prison as she nervously awaits the first hurdle in her latest court bid."
+CHIP_SUPPORT story=s_972a7072576c element="Erin Patterson" line="Convicted triple murderer Erin Patterson is set to see out her third Christmas in a prison where she has something in common with two other notorious inmates."
+CHIP_DUMP story=s_972a7072576c element="High Court" kind=name tokens=2 groups=["News Corp", "Seven West Media"]
+CHIP_SUPPORT story=s_972a7072576c element="High Court" line="Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal"
+CHIP_SUPPORT story=s_972a7072576c element="High Court" line="Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal"
+CHIP_DUMP story=s_0c9bf0523cde element="Jack Draper" kind=name tokens=2 groups=["Guardian", "Seven West Media"]
+CHIP_SUPPORT story=s_0c9bf0523cde element="Jack Draper" line="Jack Draper to miss Australian Open as he continues recovery from arm injury"
+CHIP_SUPPORT story=s_0c9bf0523cde element="Jack Draper" line="Former British No.1 Jack Draper, who shot to No.4 in the world before being bedevilled by injuries, has withdrawn from Australian Open qualifying."
+CHIP_DUMP story=s_0c9bf0523cde element="Australian Open" kind=name tokens=2 groups=["Guardian", "Seven West Media"]
+CHIP_SUPPORT story=s_0c9bf0523cde element="Australian Open" line="Jack Draper to miss Australian Open as he continues recovery from arm injury"
+CHIP_SUPPORT story=s_0c9bf0523cde element="Australian Open" line="British ace to skip Australian Open to protect comeback"
+CHIP_DUMP story=s_1aae61323d75 element="Meta" kind=name tokens=1 groups=["Seven West Media", "Guardian"]
+CHIP_SUPPORT story=s_1aae61323d75 element="Meta" line="Dutch court orders Meta to halt sales of smart glasses"
+CHIP_SUPPORT story=s_1aae61323d75 element="Meta" line="Dutch court bans sale of Meta smart glasses over personal privacy concerns"
+CHIP_DUMP_END
+RENDER_DATA updated=2026-12-29T12:05:42Z clean=139
+RENDER_ALL_CLEAN_CHIPS cards=139 chips=100 junk=0
+RENDER_KNOWN_BROKEN element="Altona Pier" reason="current 11:04Z snapshot predates collector subject-rule fix; expected 10 outlets"
+RENDER_NAMED_JUNK cardsChecked=139 knownBroken=1 violations=0
+RENDER_KIND_PASS name story=s_031f6d16f2b3 element="Mary Fowler" chip="Mary Fowler 4 owner groups"
+RENDER_KIND_PASS number story=s_2f05eef6f55b element="56 soldiers" chip="56 soldiers"
+Round 43 deployed DOM render check FAILED (1):
+- s_5794177514bd: rendered chip "Impey" failed: fewer than 2 tokens
+FAIL deployed DOM render check exited 1
