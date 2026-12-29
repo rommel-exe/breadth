@@ -3,10 +3,10 @@
  "review": 11,
  "checker": "tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)",
  "handPass": "existing named hand rows from docs/event-2b-pair-truth.json",
- "totalMergedPairs": 2122,
- "labelledMergedPairs": 2122,
+ "totalMergedPairs": 2101,
+ "labelledMergedPairs": 2101,
  "coverage": 1.0,
- "handRows": 469,
+ "handRows": 448,
  "handWrongPairs": 0,
  "independentRows": 778,
  "independentWrongPairs": 68,
@@ -15,28 +15,27 @@
  "unlabelledMergedPairs": 671,
  "pairPrecisionHand": 1.0,
  "pairPrecisionIndependent": 0.050128534704370176,
- "cards": 450,
+ "cards": 451,
  "cardsSingleEvent": 371,
- "cardPrecision": 0.8244444444444444,
+ "cardPrecision": 0.8226164079822617,
  "sameHeadlinePairs": 875,
- "confirmedPairs": 1451,
+ "confirmedPairs": 1430,
  "confirmedWrong": 68,
- "confirmedPrecision": 0.9531357684355617,
+ "confirmedPrecision": 0.9524475524475524,
  "cardPrecisionConfirmed": 0.8318385650224215,
  "cardsAllSameHeadline": 388,
  "recallReal84": 19,
  "realGroups": 81,
  "diagnosisCounts": {
-  "no_candidate:no_shared_identity": 7,
-  "place_missing": 21,
-  "no_candidate:time_window": 3,
+  "no_candidate:no_shared_identity": 8,
+  "place_missing": 20,
+  "no_candidate:time_window": 4,
   "action_mismatch": 10,
-  "vetoed:victim_count": 1,
+  "vetoed:victim_count": 3,
   "no_record": 2,
   "vetoed:piece_live_blog": 7,
-  "vetoed:piece_opinion": 5,
   "vetoed:locality": 2,
-  "vetoed:victim_type": 2,
+  "vetoed:piece_opinion": 4,
   "vetoed:event_kind": 2
  },
  "pairs": [
@@ -53943,7 +53942,7 @@
    "outletA": "the-australian",
    "titleB": "Donald Trump\u2019s Cuba rumble as US jets strike Havana shipyard",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -53982,7 +53981,7 @@
    "outletA": "the-australian",
    "titleB": "United States destroys Cuban military facility in \u2018precision strike\u2019, US President Donald Trump announces",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54021,7 +54020,7 @@
    "outletA": "the-australian",
    "titleB": "Trump hails long-threatened attack on Cuban military targets a success",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54062,7 +54061,7 @@
    "outletA": "the-australian",
    "titleB": "Trump: U.S. Knew About Weapons in Cuba Two Months Ago",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54104,7 +54103,7 @@
    "outletA": "the-australian",
    "titleB": "Rubio Praises Trump for Strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54145,7 +54144,7 @@
    "outletA": "the-australian",
    "titleB": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54184,7 +54183,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "courier-mail",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54225,7 +54224,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "herald-sun",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54266,7 +54265,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54300,47 +54299,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a')",
-   "linkA": "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "Donald Trump says US has launched a \u2018precision strike against Cuba\u2019",
-   "outletA": "the-australian",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q', 'https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a')",
    "linkA": "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a",
    "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
@@ -54348,7 +54306,7 @@
    "outletA": "the-australian",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54388,7 +54346,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54429,7 +54387,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54470,7 +54428,7 @@
    "outletA": "the-australian",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54509,7 +54467,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54550,7 +54508,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54591,7 +54549,7 @@
    "outletA": "the-australian",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54632,7 +54590,7 @@
    "outletA": "the-australian",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54673,7 +54631,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54714,7 +54672,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54755,7 +54713,7 @@
    "outletA": "the-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54796,7 +54754,7 @@
    "outletA": "the-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54837,7 +54795,7 @@
    "outletA": "the-australian",
    "titleB": "United States destroys Cuban military facility in \u2018precision strike\u2019, US President Donald Trump announces",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54876,7 +54834,7 @@
    "outletA": "the-australian",
    "titleB": "Trump hails long-threatened attack on Cuban military targets a success",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54917,7 +54875,7 @@
    "outletA": "the-australian",
    "titleB": "Trump: U.S. Knew About Weapons in Cuba Two Months Ago",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -54959,7 +54917,7 @@
    "outletA": "the-australian",
    "titleB": "Rubio Praises Trump for Strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55000,7 +54958,7 @@
    "outletA": "the-australian",
    "titleB": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55039,7 +54997,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "courier-mail",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55080,7 +55038,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "herald-sun",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55121,7 +55079,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55155,47 +55113,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theaustralian.com.au/world/donald-trumps-cuba-rumble-as-us-jets-strike-havana-shipyard/news-story/0bc4ce256ee4bdaf94bdc0e988fb4658')",
-   "linkA": "https://www.theaustralian.com.au/world/donald-trumps-cuba-rumble-as-us-jets-strike-havana-shipyard/news-story/0bc4ce256ee4bdaf94bdc0e988fb4658",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "Donald Trump\u2019s Cuba rumble as US jets strike Havana shipyard",
-   "outletA": "the-australian",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q', 'https://www.theaustralian.com.au/world/donald-trumps-cuba-rumble-as-us-jets-strike-havana-shipyard/news-story/0bc4ce256ee4bdaf94bdc0e988fb4658')",
    "linkA": "https://www.theaustralian.com.au/world/donald-trumps-cuba-rumble-as-us-jets-strike-havana-shipyard/news-story/0bc4ce256ee4bdaf94bdc0e988fb4658",
    "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
@@ -55203,7 +55120,7 @@
    "outletA": "the-australian",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55243,7 +55160,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55284,7 +55201,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55325,7 +55242,7 @@
    "outletA": "the-australian",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55364,7 +55281,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55405,7 +55322,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55446,7 +55363,7 @@
    "outletA": "the-australian",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55487,7 +55404,7 @@
    "outletA": "the-australian",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55528,7 +55445,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55569,7 +55486,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55610,7 +55527,7 @@
    "outletA": "the-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55651,7 +55568,7 @@
    "outletA": "the-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55692,7 +55609,7 @@
    "outletA": "the-west-australian",
    "titleB": "Trump hails long-threatened attack on Cuban military targets a success",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55733,7 +55650,7 @@
    "outletA": "the-west-australian",
    "titleB": "Trump: U.S. Knew About Weapons in Cuba Two Months Ago",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55775,7 +55692,7 @@
    "outletA": "the-west-australian",
    "titleB": "Rubio Praises Trump for Strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55816,7 +55733,7 @@
    "outletA": "the-west-australian",
    "titleB": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55855,7 +55772,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "courier-mail",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55896,7 +55813,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "herald-sun",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55937,7 +55854,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -55971,47 +55888,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://thewest.com.au/news/world/united-states-destroys-cuban-military-facility-in-precision-strike-us-president-donald-trump-announces-c-23347001', 'https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0')",
-   "linkA": "https://thewest.com.au/news/world/united-states-destroys-cuban-military-facility-in-precision-strike-us-president-donald-trump-announces-c-23347001",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "United States destroys Cuban military facility in \u2018precision strike\u2019, US President Donald Trump announces",
-   "outletA": "the-west-australian",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://thewest.com.au/news/world/united-states-destroys-cuban-military-facility-in-precision-strike-us-president-donald-trump-announces-c-23347001', 'https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q')",
    "linkA": "https://thewest.com.au/news/world/united-states-destroys-cuban-military-facility-in-precision-strike-us-president-donald-trump-announces-c-23347001",
    "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
@@ -56019,7 +55895,7 @@
    "outletA": "the-west-australian",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56059,7 +55935,7 @@
    "outletA": "the-west-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56100,7 +55976,7 @@
    "outletA": "the-west-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56141,7 +56017,7 @@
    "outletA": "the-west-australian",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56180,7 +56056,7 @@
    "outletA": "the-west-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56221,7 +56097,7 @@
    "outletA": "the-west-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56262,7 +56138,7 @@
    "outletA": "the-west-australian",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56303,7 +56179,7 @@
    "outletA": "the-west-australian",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56344,7 +56220,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56385,7 +56261,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56426,7 +56302,7 @@
    "outletA": "the-west-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56467,7 +56343,7 @@
    "outletA": "the-west-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56508,7 +56384,7 @@
    "outletA": "the-australian",
    "titleB": "Trump: U.S. Knew About Weapons in Cuba Two Months Ago",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56552,7 +56428,7 @@
    "outletA": "the-australian",
    "titleB": "Rubio Praises Trump for Strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56595,7 +56471,7 @@
    "outletA": "the-australian",
    "titleB": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56636,7 +56512,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "courier-mail",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56679,7 +56555,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "herald-sun",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56722,7 +56598,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56758,49 +56634,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815')",
-   "linkA": "https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "Trump hails long-threatened attack on Cuban military targets a success",
-   "outletA": "the-australian",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "missile"
-    ],
-    "place": [
-     "cuban"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q', 'https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815')",
    "linkA": "https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815",
    "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
@@ -56808,7 +56641,7 @@
    "outletA": "the-australian",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56850,7 +56683,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56893,7 +56726,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56936,7 +56769,7 @@
    "outletA": "the-australian",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -56977,7 +56810,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57020,7 +56853,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57063,7 +56896,7 @@
    "outletA": "the-australian",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57106,7 +56939,7 @@
    "outletA": "the-australian",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57149,7 +56982,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57192,7 +57025,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57235,7 +57068,7 @@
    "outletA": "the-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57278,7 +57111,7 @@
    "outletA": "the-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57321,7 +57154,7 @@
    "outletA": "the-australian",
    "titleB": "Rubio Praises Trump for Strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57365,7 +57198,7 @@
    "outletA": "the-australian",
    "titleB": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57407,7 +57240,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "courier-mail",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57451,7 +57284,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "herald-sun",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57495,7 +57328,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57532,50 +57365,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theaustralian.com.au/news/trump-us-knew-about-weapons-in-cuba-two-months-ago/video/0bc2386f802de18e9778555da1b85484')",
-   "linkA": "https://www.theaustralian.com.au/news/trump-us-knew-about-weapons-in-cuba-two-months-ago/video/0bc2386f802de18e9778555da1b85484",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "Trump: U.S. Knew About Weapons in Cuba Two Months Ago",
-   "outletA": "the-australian",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "military_strike"
-    ],
-    "object": [
-     "missile"
-    ],
-    "place": [
-     "cuba two",
-     "cuba two months ago"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q', 'https://www.theaustralian.com.au/news/trump-us-knew-about-weapons-in-cuba-two-months-ago/video/0bc2386f802de18e9778555da1b85484')",
    "linkA": "https://www.theaustralian.com.au/news/trump-us-knew-about-weapons-in-cuba-two-months-ago/video/0bc2386f802de18e9778555da1b85484",
    "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
@@ -57583,7 +57372,7 @@
    "outletA": "the-australian",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57626,7 +57415,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57670,7 +57459,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57714,7 +57503,7 @@
    "outletA": "the-australian",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57756,7 +57545,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57800,7 +57589,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57844,7 +57633,7 @@
    "outletA": "the-australian",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57888,7 +57677,7 @@
    "outletA": "the-australian",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57932,7 +57721,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -57976,7 +57765,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58020,7 +57809,7 @@
    "outletA": "the-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58064,7 +57853,7 @@
    "outletA": "the-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58108,7 +57897,7 @@
    "outletA": "the-australian",
    "titleB": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58149,7 +57938,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "courier-mail",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58192,7 +57981,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "herald-sun",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58235,7 +58024,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58261,49 +58050,6 @@
     ],
     "place": [
      "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theaustralian.com.au/news/rubio-praises-trump-for-strike-on-cuba/video/124312853584a7b99feb62869bfe5c4c')",
-   "linkA": "https://www.theaustralian.com.au/news/rubio-praises-trump-for-strike-on-cuba/video/124312853584a7b99feb62869bfe5c4c",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "Rubio Praises Trump for Strike on Cuba",
-   "outletA": "the-australian",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -58321,7 +58067,7 @@
    "outletA": "the-australian",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58363,7 +58109,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58406,7 +58152,7 @@
    "outletA": "the-australian",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58449,7 +58195,7 @@
    "outletA": "the-australian",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58490,7 +58236,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58533,7 +58279,7 @@
    "outletA": "the-australian",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58576,7 +58322,7 @@
    "outletA": "the-australian",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58619,7 +58365,7 @@
    "outletA": "the-australian",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58662,7 +58408,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58705,7 +58451,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58748,7 +58494,7 @@
    "outletA": "the-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58791,7 +58537,7 @@
    "outletA": "the-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58834,7 +58580,7 @@
    "outletA": "guardian-au",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "courier-mail",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58875,7 +58621,7 @@
    "outletA": "guardian-au",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "herald-sun",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58916,7 +58662,7 @@
    "outletA": "guardian-au",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -58950,47 +58696,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond')",
-   "linkA": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
-   "outletA": "guardian-au",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q', 'https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond')",
    "linkA": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
    "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
@@ -58998,7 +58703,7 @@
    "outletA": "guardian-au",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59038,7 +58743,7 @@
    "outletA": "guardian-au",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59079,7 +58784,7 @@
    "outletA": "guardian-au",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59120,7 +58825,7 @@
    "outletA": "guardian-au",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59159,7 +58864,7 @@
    "outletA": "guardian-au",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59200,7 +58905,7 @@
    "outletA": "guardian-au",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59241,7 +58946,7 @@
    "outletA": "guardian-au",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59282,7 +58987,7 @@
    "outletA": "guardian-au",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59323,7 +59028,7 @@
    "outletA": "guardian-au",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59364,7 +59069,7 @@
    "outletA": "guardian-au",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59405,7 +59110,7 @@
    "outletA": "guardian-au",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59446,7 +59151,7 @@
    "outletA": "guardian-au",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59487,7 +59192,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "herald-sun",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59530,7 +59235,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59566,49 +59271,6 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
-   "pairId": "('https://www.couriermail.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6', 'https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0')",
-   "linkA": "https://www.couriermail.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
-   "outletA": "courier-mail",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q', 'https://www.couriermail.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6')",
    "linkA": "https://www.couriermail.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
    "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
@@ -59616,7 +59278,7 @@
    "outletA": "courier-mail",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59658,7 +59320,7 @@
    "outletA": "courier-mail",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59701,7 +59363,7 @@
    "outletA": "courier-mail",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59744,7 +59406,7 @@
    "outletA": "courier-mail",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59785,7 +59447,7 @@
    "outletA": "courier-mail",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59828,7 +59490,7 @@
    "outletA": "courier-mail",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59871,7 +59533,7 @@
    "outletA": "courier-mail",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59914,7 +59576,7 @@
    "outletA": "courier-mail",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -59957,7 +59619,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60000,7 +59662,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60043,7 +59705,7 @@
    "outletA": "courier-mail",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60086,7 +59748,7 @@
    "outletA": "courier-mail",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60129,7 +59791,7 @@
    "outletA": "herald-sun",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "mercury",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60165,49 +59827,6 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.heraldsun.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6')",
-   "linkA": "https://www.heraldsun.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
-   "outletA": "herald-sun",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q', 'https://www.heraldsun.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6')",
    "linkA": "https://www.heraldsun.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
    "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
@@ -60215,7 +59834,7 @@
    "outletA": "herald-sun",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60257,7 +59876,7 @@
    "outletA": "herald-sun",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60300,7 +59919,7 @@
    "outletA": "herald-sun",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60343,7 +59962,7 @@
    "outletA": "herald-sun",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60384,7 +60003,7 @@
    "outletA": "herald-sun",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60427,7 +60046,7 @@
    "outletA": "herald-sun",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60470,7 +60089,7 @@
    "outletA": "herald-sun",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60513,7 +60132,7 @@
    "outletA": "herald-sun",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60556,7 +60175,7 @@
    "outletA": "herald-sun",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60599,7 +60218,7 @@
    "outletA": "herald-sun",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60642,7 +60261,7 @@
    "outletA": "herald-sun",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60685,7 +60304,7 @@
    "outletA": "herald-sun",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60711,49 +60330,6 @@
     ],
     "place": [
      "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.themercury.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6')",
-   "linkA": "https://www.themercury.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
-   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "titleA": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
-   "outletA": "mercury",
-   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -60771,7 +60347,7 @@
    "outletA": "mercury",
    "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
    "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60813,7 +60389,7 @@
    "outletA": "mercury",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60856,7 +60432,7 @@
    "outletA": "mercury",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60899,7 +60475,7 @@
    "outletA": "mercury",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60940,7 +60516,7 @@
    "outletA": "mercury",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60983,7 +60559,7 @@
    "outletA": "mercury",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61026,7 +60602,7 @@
    "outletA": "mercury",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61069,7 +60645,7 @@
    "outletA": "mercury",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61112,7 +60688,7 @@
    "outletA": "mercury",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61155,7 +60731,7 @@
    "outletA": "mercury",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61198,7 +60774,7 @@
    "outletA": "mercury",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61241,7 +60817,7 @@
    "outletA": "mercury",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61253,519 +60829,6 @@
     ],
     "place": [
      "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q', 'https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "Trump hails \u2018flawless strikes, says he\u2019s pushing for \u2018free Cuba\u2019",
-   "outletB": "afr",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "rescue",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.smh.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.smh.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
-   "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theage.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.theage.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
-   "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.dailytelegraph.com.au/news/world/trump-threatens-mores-strikes-against-cuba/video/7da822b38f6a5fe557b221571207e080')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.dailytelegraph.com.au/news/world/trump-threatens-mores-strikes-against-cuba/video/7da822b38f6a5fe557b221571207e080",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "Trump threatens mores strikes against Cuba",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "'We're not finished': Trump says after strike on Cuba",
-   "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "'We're not finished': Trump says after strike on Cuba",
-   "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/conflict/trump-defiant-as-protests-against-cuba-strike-grow-c-23348197', 'https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://thewest.com.au/news/conflict/trump-defiant-as-protests-against-cuba-strike-grow-c-23348197",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "Trump defiant as protests against Cuba strike grow",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://thewest.com.au/politics/democrats-to-seek-limits-on-trumps-war-powers-c-23348223', 'https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://thewest.com.au/politics/democrats-to-seek-limits-on-trumps-war-powers-c-23348223",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "Democrats to seek limits on Trump's war powers",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/we-do-not-want-to-see-another-war-anthony-albanese-breaks-with-donald-trump-on-cuba-strikes-c-23348259', 'https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://thewest.com.au/news/we-do-not-want-to-see-another-war-anthony-albanese-breaks-with-donald-trump-on-cuba-strikes-c-23348259",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
-   "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theaustralian.com.au/world/us-allies-and-adversaries-unite-in-condemnation-of-donald-trumps-strike-on-cuba/news-story/1907c8da9aa4e3a5b123daf24641a005')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.theaustralian.com.au/world/us-allies-and-adversaries-unite-in-condemnation-of-donald-trumps-strike-on-cuba/news-story/1907c8da9aa4e3a5b123daf24641a005",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
-   "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "cuba"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theaustralian.com.au/nation/politics/anthony-albanese-breaks-with-trump-on-cuba-in-biggest-foreign-policy-split-in-years/news-story/74b376a7236f5cc481f8b177d50f157c')",
-   "linkA": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
-   "linkB": "https://www.theaustralian.com.au/nation/politics/anthony-albanese-breaks-with-trump-on-cuba-in-biggest-foreign-policy-split-in-years/news-story/74b376a7236f5cc481f8b177d50f157c",
-   "titleA": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
-   "outletA": "daily-telegraph",
-   "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
-   "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "donald trump"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -61797,7 +60860,7 @@
    "outletA": "afr",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61839,7 +60902,7 @@
    "outletA": "afr",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61881,7 +60944,7 @@
    "outletA": "afr",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61921,7 +60984,7 @@
    "outletA": "afr",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61963,7 +61026,7 @@
    "outletA": "afr",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62005,7 +61068,7 @@
    "outletA": "afr",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62047,7 +61110,7 @@
    "outletA": "afr",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62089,7 +61152,7 @@
    "outletA": "afr",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62131,7 +61194,7 @@
    "outletA": "afr",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62173,7 +61236,7 @@
    "outletA": "afr",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62215,7 +61278,7 @@
    "outletA": "afr",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62257,7 +61320,7 @@
    "outletA": "smh",
    "titleB": "Trump claims Cuba was a \u2018direct threat\u2019",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62300,7 +61363,7 @@
    "outletA": "smh",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62341,7 +61404,7 @@
    "outletA": "smh",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62384,7 +61447,7 @@
    "outletA": "smh",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62427,7 +61490,7 @@
    "outletA": "smh",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62470,7 +61533,7 @@
    "outletA": "smh",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62513,7 +61576,7 @@
    "outletA": "smh",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62556,7 +61619,7 @@
    "outletA": "smh",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62599,7 +61662,7 @@
    "outletA": "smh",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62642,7 +61705,7 @@
    "outletA": "smh",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62685,7 +61748,7 @@
    "outletA": "the-age",
    "titleB": "Trump threatens mores strikes against Cuba",
    "outletB": "daily-telegraph",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62726,7 +61789,7 @@
    "outletA": "the-age",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62769,7 +61832,7 @@
    "outletA": "the-age",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62812,7 +61875,7 @@
    "outletA": "the-age",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62855,7 +61918,7 @@
    "outletA": "the-age",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62898,7 +61961,7 @@
    "outletA": "the-age",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62941,7 +62004,7 @@
    "outletA": "the-age",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62984,7 +62047,7 @@
    "outletA": "the-age",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63027,7 +62090,7 @@
    "outletA": "the-age",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63070,7 +62133,7 @@
    "outletA": "daily-telegraph",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "smh",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63111,7 +62174,7 @@
    "outletA": "daily-telegraph",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63152,7 +62215,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63193,7 +62256,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63234,7 +62297,7 @@
    "outletA": "daily-telegraph",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63275,7 +62338,7 @@
    "outletA": "daily-telegraph",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63316,7 +62379,7 @@
    "outletA": "daily-telegraph",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63357,7 +62420,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63398,7 +62461,7 @@
    "outletA": "smh",
    "titleB": "'We're not finished': Trump says after strike on Cuba",
    "outletB": "the-age",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63441,7 +62504,7 @@
    "outletA": "smh",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63484,7 +62547,7 @@
    "outletA": "smh",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63527,7 +62590,7 @@
    "outletA": "smh",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63570,7 +62633,7 @@
    "outletA": "smh",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63613,7 +62676,7 @@
    "outletA": "smh",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63656,7 +62719,7 @@
    "outletA": "smh",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63699,7 +62762,7 @@
    "outletA": "the-age",
    "titleB": "Trump defiant as protests against Cuba strike grow",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63742,7 +62805,7 @@
    "outletA": "the-age",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63785,7 +62848,7 @@
    "outletA": "the-age",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63828,7 +62891,7 @@
    "outletA": "the-age",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63871,7 +62934,7 @@
    "outletA": "the-age",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63914,7 +62977,7 @@
    "outletA": "the-age",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63957,7 +63020,7 @@
    "outletA": "the-west-australian",
    "titleB": "Democrats to seek limits on Trump's war powers",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64000,7 +63063,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64043,7 +63106,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64086,7 +63149,7 @@
    "outletA": "the-west-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64129,7 +63192,7 @@
    "outletA": "the-west-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64172,7 +63235,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Anthony Albanese breaks with Donald Trump on Cuba strikes",
    "outletB": "the-west-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64215,7 +63278,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64258,7 +63321,7 @@
    "outletA": "the-west-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64301,7 +63364,7 @@
    "outletA": "the-west-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64344,7 +63407,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
    "outletB": "guardian-au",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64387,7 +63450,7 @@
    "outletA": "the-west-australian",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64430,7 +63493,7 @@
    "outletA": "the-west-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64473,7 +63536,7 @@
    "outletA": "guardian-au",
    "titleB": "US allies and adversaries unite in condemnation of Donald Trump\u2019s strike on Cuba",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64516,7 +63579,7 @@
    "outletA": "guardian-au",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64559,7 +63622,7 @@
    "outletA": "the-australian",
    "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
    "outletB": "the-australian",
-   "cardId": "ev_1b896c1a8430",
+   "cardId": "ev_143d99f5a2c0",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64593,6 +63656,47 @@
    "verdict": "correct",
    "verdictSource": "independent",
    "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0', 'https://www.theaustralian.com.au/nation/defence/us-missiles-deficit-likely-to-affect-australia-say-experts/news-story/f6539120e5ad8bda6438302cd69f8dcd')",
+   "linkA": "https://www.theaustralian.com.au/nation/defence/us-missiles-deficit-likely-to-affect-australia-say-experts/news-story/f6539120e5ad8bda6438302cd69f8dcd",
+   "linkB": "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
+   "titleA": "US missiles deficit likely to affect Australia, say experts",
+   "outletA": "the-australian",
+   "titleB": "\u2018Deeply concerned\u2019: PM Anthony Albanese calls on Donald Trump to explain Cuba missile attack",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_c82e592a1e7f",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "military_strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "donald trump"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/business/retail/dan-murphys-bws-face-sales-hit-from-cyberattack-expert-c-23346038', 'https://www.theaustralian.com.au/nation/woolworths-unleashes-grocery-fire-sales-as-cyber-attack-losses-climb-to-11bn/news-story/13771a6c3aab789d415e337a63a5da0c')",

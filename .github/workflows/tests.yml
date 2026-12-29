@@ -82,6 +82,10 @@ jobs:
         run: python tests/round29_report_coverage.py
       - name: Round 29 empty cards filled
         run: python tests/round29_empty_cards.py
+      - name: Review 12 record purity and same-text identity
+        run: python tests/review12_purity_identity.py
+      - name: Review 13 card action/place/day gate
+        run: python tests/review13_card_gate.py
       - name: Round 30 fact grammar gate
         run: python tests/round30_fact_grammar.py
       - name: Round 30 live rewind gate

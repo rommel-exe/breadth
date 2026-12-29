@@ -1295,9 +1295,30 @@ def extract_event_fields(title: str, summary: str, published: str = ''):
         ('missing', r'\b(?:missing|failed to resurface|not resurfaced|feared)\b'),
     ]
     states = [name for name, pat in state_rules if re.search(pat, low, re.I)]
+    GAZ = {'altona':'victoria','cooma':'new_south_wales','torrumbarry':'victoria','mulwala':'new_south_wales','logan':'queensland','wallsend':'new_south_wales','melbourne':'victoria','sydney':'new_south_wales','brisbane':'queensland','perth':'western_australia','adelaide':'south_australia','hobart':'tasmania','darwin':'northern_territory','canberra':'australian_capital_territory','myalup':'western_australia','jurien bay':'western_australia','hill river':'western_australia','bendigo':'victoria','geelong':'victoria','newcastle':'new_south_wales','wollongong':'new_south_wales','gold coast':'queensland','cairns':'queensland','toowoomba':'queensland','launceston':'tasmania','alice springs':'northern_territory','wollongong':'new_south_wales','london':'united_kingdom','paris':'france','washington':'united_states','new york':'united_states','beijing':'china','tokyo':'japan','delhi':'india','auckland':'new_zealand'}
+    place_loc=''; place_reg=''
+    raw_place=''
+    m=re.match(r'^\s*([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,3}),\s*(?:[A-Z]{2,3})\s*:', str(title))
+    if m: raw_place=m.group(1)
+    if not raw_place:
+        m=re.search(r'\b(?:at|near|in|off|outside)\s+(?:Melbourne\'s\s+)?([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,3})', str(title)+'. '+str(summary))
+        if m: raw_place=m.group(1)
+    rp=re.sub(r'\s+(?:Pier|Beach|River|Street|Road|Highway|Park|Bay|Lake|Station|Airport)$','',str(raw_place).strip(),flags=re.I).lower().strip()
+    if rp in GAZ:
+        place_loc=rp; place_reg=GAZ[rp]
+    else:
+        for g in sorted(GAZ, key=len, reverse=True):
+            if re.search(r'\b'+re.escape(g)+r'\b', low, re.I):
+                if g in ('melbourne','sydney','brisbane','perth','adelaide','hobart','darwin','canberra'):
+                    place_reg=GAZ[g]
+                else:
+                    place_loc=g; place_reg=GAZ[g]
+                break
     return {
         'objects': objects,
         'object': objects[0] if objects else None,
+        'placeLocality': place_loc,
+        'placeRegion': place_reg,
         'objectStates': states,
         'outcomes': outcomes,
         'venues': venues,
@@ -2272,6 +2293,13 @@ def signature_tokens(rec: dict):
     return toks
 
 
+ACTION_CANON = {'death':'death','killed':'death','fatal':'death','dies':'death','died':'death','dead':'death',
+                'injury':'injury','injured':'injury','injuries':'injury','charge':'charge','charged':'charge',
+                'missing_person':'missing_person','missing':'missing_person','found':'found','rescue':'rescue','rescued':'rescue',
+                'announcement':'announcement','announces':'announcement','closure':'closure','closed':'closure',
+                'approval_licence':'approval_licence','approval':'approval_licence','approves':'approval_licence'}
+def _canon_action(x): return ACTION_CANON.get(str(x or ''), str(x or ''))
+
 def event_signature_match(a: dict, b: dict):
     """Identity from richer event fields: same action/family plus object, outcome, venue, age or place."""
     if not a or not b:
@@ -2287,6 +2315,24 @@ def event_signature_match(a: dict, b: dict):
         return False
     fa, fb = event_fields(a), event_fields(b)
     oa, ob = set(fa.get('objects') or []), set(fb.get('objects') or [])
+    # Place is its own field: same action + object + locality + day.
+    shared_obj0 = oa & ob
+    la0, lb0 = str(fa.get('placeLocality') or ''), str(fb.get('placeLocality') or '')
+    ra0, rb0 = str(fa.get('placeRegion') or ''), str(fb.get('placeRegion') or '')
+    da0, db0 = str(a.get('published') or '')[:10], str(b.get('published') or '')[:10]
+    if _canon_action(aa) == _canon_action(bb) and shared_obj0 and da0 and da0 == db0:
+        if la0 and lb0 and la0 == lb0:
+            return True
+        if la0 == lb0 and ra0 and ra0 == rb0:
+            na = str(a.get('number') or '') + str(a.get('_ftNumber') or '')
+            nb = str(b.get('number') or '') + str(b.get('_ftNumber') or '')
+            if na and na == nb:
+                return True
+        if (not la0 or not lb0) and ra0 and ra0 == rb0:
+            na = str(a.get('number') or '') + str(a.get('_ftNumber') or '')
+            nb = str(b.get('number') or '') + str(b.get('_ftNumber') or '')
+            if na and na == nb:
+                return True
     outa, outb = set(fa.get('outcomes') or []), set(fb.get('outcomes') or [])
     st_a, st_b = set(fa.get('objectStates') or []), set(fb.get('objectStates') or [])
     if st_a and st_b and not (st_a & st_b):
@@ -2302,7 +2348,7 @@ def event_signature_match(a: dict, b: dict):
     shared_place = la & lb
     ra, rb = record_region_keys(a), record_region_keys(b)
     shared_region = ra & rb
-    same_action = aa == bb
+    same_action = _canon_action(aa) == _canon_action(bb)
     emergency_justice = {'death', 'charge', 'arrest', 'court_ruling', 'missing_person', 'injury', 'assault_attack', 'fire'}
     related = (same_action or EVENT_FAMILY.get(aa) == EVENT_FAMILY.get(bb)
                or ({aa, bb} <= emergency_justice))
@@ -2935,7 +2981,7 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
             by_td.setdefault((nt, day), []).append(rec)
     shared_keys = ('subject', 'action', 'patternId', 'number', 'place', 'day', 'proof', 'groupable',
                    'reasonCode', 'objects', 'object', 'objectStates', 'outcomes', 'venues', 'victimAges',
-                   'textHours', 'publishedHour', 'documentTypes', 'fullText', 'pieceType')
+                   'textHours', 'publishedHour', 'documentTypes', 'fullText', 'pieceType', 'placeLocality', 'placeRegion')
     for key, bucket in by_td.items():
         if len(bucket) < 2:
             continue

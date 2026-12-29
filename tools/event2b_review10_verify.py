@@ -26,7 +26,7 @@ def diagnosis(records):
             if not E.within_event_window(records[i],records[j]): return 'no_candidate:time_window'
     acts = uniq(r.get('action') for r in records)
     if len(acts)>1: return 'action_mismatch'
-    if not any(r.get('place') or (r.get('subject') or {}).get('type')=='place' for r in records): return 'place_missing'
+    if not any(r.get('place') or E.event_fields(r).get('placeLocality') or E.event_fields(r).get('placeRegion') or (r.get('subject') or {}).get('type')=='place' for r in records): return 'place_missing'
     return 'no_candidate:no_shared_identity'
 
 def main():

@@ -3684,8 +3684,8 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_1b896c1a8430",
-   "recordCount": 23,
+   "cardId": "ev_143d99f5a2c0",
+   "recordCount": 22,
    "outlets": 10,
    "distinctActions": [
     "military_strike"
@@ -3695,8 +3695,23 @@
     "cuba two",
     "cuba two months ago",
     "cuban",
-    "donald trump",
     "trump"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_c82e592a1e7f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctPlaces": [
+    "donald trump"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -6285,5 +6300,5 @@
    "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.8244444444444444
+ "cardPrecision": 0.8226164079822617
 }
