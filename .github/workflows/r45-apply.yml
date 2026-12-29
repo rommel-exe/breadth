@@ -1,0 +1,23 @@
+name: r45-apply
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply Round 45 tar and push
+        run: |
+          curl -fsSL https://pomf2.lain.la/f/cbhdkkru.tar -o /tmp/r45.tar
+          tar -xf /tmp/r45.tar -C .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collector/collect.py tools/round30_apply_live.py tests/round43_agreement_elements.py tests/round43_deployed_render.mjs tests/round45_agreement_fixes.py tests/round45_holdout_independent.py tests/round45_merge_candidates.py tests/round45_merge_hand_read.json tests/round45_blocked_base.json docs/round45-blocked-audit.md docs/round45-ceiling.md docs/round45-holdout-independent.md docs/round45-holdout-independent.json docs/round45-merge-rules.md docs/data/index.json docs/data/health.json docs/data/runs.json docs/data/stories
+          git diff --cached --stat
+          git commit -m "Round 45: blocked audit, clean proof lines, holdout independent rebuild, key-a merge and data"
+          git push origin HEAD:main
