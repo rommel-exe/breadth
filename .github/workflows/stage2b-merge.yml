@@ -1,0 +1,25 @@
+name: review3 merge main
+
+on:
+  push:
+    paths:
+      - ".github/stage2b_url.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge main
+        run: |
+          set -euo pipefail
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          git fetch origin main
+          git merge origin/main --no-edit -m "Merge main into review3/event2b for fresh collected data"
+          git push origin HEAD:review3/event2b
