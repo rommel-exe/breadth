@@ -31,7 +31,8 @@ const JUNK_BY_CARD = {
 const SINGLE_TOKEN_OK = new Set([
   "$500,000", "bega", "bunnings", "cameroon", "fortescue", "havana", "hezbollah",
   "hull", "kpmg", "kyiv", "leeds", "logan", "mcg", "meta", "newspoll", "serbia",
-  "socceroos", "supré", "tasmania", "virgin",
+  "socceroos", "supré", "tasmania", "virgin", "hawthorn", "mdma", "finland",
+  "goodman", "nigeria", "cubans",
 ]);
 const TARGET_CHIPS = [
   { id: "s_8a5e55ced23e", element: "Brisbane Bullets" },
