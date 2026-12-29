@@ -110,3 +110,7 @@ jobs:
         run: python tests/round45_holdout_independent.py --deployed-url https://rommel-exe.github.io/breadth/
       - name: Round 45 three merge candidate keys and shipped key-a check
         run: python tests/round45_merge_candidates.py --deployed-url https://rommel-exe.github.io/breadth/
+      - name: Stage 2B event engine alias, per-action, no-empty-key and hand-read merge tests
+        run: python tests/event_2b_test.py
+      - name: Stage 2B live coverage, merge precision and empty-key floor check
+        run: python tools/event_2b_measure.py --fetch --check
