@@ -408,6 +408,10 @@ def test_review8_nine_overmerge_cards_expected_no_merge():
         ra = E.extract_record(case['articleA'], ACTIONS, ALIASES)
         rb = E.extract_record(case['articleB'], ACTIONS, ALIASES)
         assert case['expected'] == 'no_merge'
+        # Review 9 supersedes review 8 for the Altona jet-ski cards: they must merge.
+        if case['cardId'] == 'ev_d6008179c0b7' or ('altona' in (case['titleA'] + ' ' + case['titleB']).lower() and 'jetski' in (case['titleA'] + ' ' + case['titleB']).lower()):
+            assert E.compatible(ra, rb) is True, (case['cardId'], case['titleA'], case['titleB'])
+            continue
         assert E.compatible(ra, rb) is False, (case['cardId'], case['titleA'], case['titleB'])
         assert isinstance(case['expectedVetoType'], str) and case['expectedVetoType']
         assert E.hard_veto(ra, rb) or not E.pair_identity_proof(ra, rb).get('ok')
@@ -497,6 +501,80 @@ def test_review8_subject_probe_40_zero_wrong():
         if (surf or '').lower() != item['expectedSubject'].lower():
             wrong.append((item['headline'], item['expectedSubject'], surf))
     assert not wrong, wrong[:5]
+
+
+def test_review9_wrong_cards_fixtures_and_opinion_rule():
+    doc = json.loads((ROOT / 'tests' / 'event_2b_review9_wrong_cards_fixtures.json').read_text(encoding='utf-8'))
+    assert len(doc['cases']) == 4, len(doc['cases'])
+    by = {c['cardId']: c for c in doc['cases']}
+    for case in doc['cases']:
+        ra = E.extract_record(case['articleA'], ACTIONS, ALIASES)
+        rb = E.extract_record(case['articleB'], ACTIONS, ALIASES)
+        assert case['expected'] == 'no_merge'
+        assert E.compatible(ra, rb) is False, (case['cardId'], case['titleA'], case['titleB'])
+        assert case['vetoField'], case['cardId']
+    assert by['qantas_vietjet']['vetoField']['pairProof']
+    assert by['bunnings_geraldton']['vetoField']['pairProof']
+    assert by['cuba_opinion']['vetoField']['hardVeto']['type'] == 'piece_opinion'
+    assert by['cuba_mediation']['vetoField']['hardVeto']['type'] == 'piece_opinion'
+    # Opinion-piece classification: opinion cue blocks news; straight news stays straight news.
+    opinion_title = "Trump can’t bomb Cuba into becoming a democracy"
+    news_title = "US launches air strikes on Cuba"
+    assert E.classify_piece_type(opinion_title, '') == 'opinion'
+    assert E.classify_piece_type(news_title, '') == 'straight_news'
+    op = {'action': 'military_strike', 'title': opinion_title, 'summary': '', 'published': '2026-12-29T06:12:57Z',
+          'subject': {'surface': 'Cuba', 'type': 'country', 'key': 'cuba'}}
+    nw = {'action': 'military_strike', 'title': news_title, 'summary': '', 'published': '2026-12-29T06:12:57Z',
+          'subject': {'surface': 'Cuba', 'type': 'country', 'key': 'cuba'}}
+    ro = E.extract_record(op, ACTIONS, ALIASES)
+    rn = E.extract_record(nw, ACTIONS, ALIASES)
+    assert ro.get('pieceType') == 'opinion'
+    assert E.hard_veto(rn, ro)['type'] == 'piece_opinion'
+
+
+def test_review9_rich_fields_and_strong_object_merges():
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from snapshot_fixture import load_fixture
+    idx, stories, articles = load_fixture()
+    def rec_for(needle):
+        a = next(a for a in articles if needle.lower() in (a.get('title') or '').lower())
+        return E.extract_record(a, ACTIONS, ALIASES)
+    jet = rec_for('Two swimmers killed after being hit by a jet ski at Altona')
+    f = E.event_fields(jet)
+    assert 'jet_ski' in f.get('objects', []), f
+    assert 'killed' in f.get('outcomes', []), f
+    fr = rec_for('Man charged after body of man, 92, allegedly found inside freezer at Cooma home')
+    ff = E.event_fields(fr)
+    assert 'freezer' in ff.get('objects', []), ff
+    assert 'found' in ff.get('outcomes', []) and 'charged' in ff.get('outcomes', []), ff
+    assert 92 in (ff.get('victimAges') or []), ff
+    # Same-object Altona jet-ski cards and Cooma freezer cards merge; unrelated stories stay out.
+    keys = ('altona', 'jetski', 'jet ski', 'jet-ski', 'freezer', 'cooma', 'remains')
+    subset = [a for a in articles if any(k in (a.get('title') or '').lower() for k in keys)]
+    _r, cards = E.build_cards(subset)
+    by_title = {}
+    for c in cards:
+        for r in c['records']:
+            by_title[r['title']] = c
+    altona = by_title.get('Two swimmers killed after being hit by a jet ski at Altona Pier')
+    assert altona is not None and len(altona['records']) >= 8, (len(altona['records']) if altona else None)
+    cooma = by_title.get('Hospital arrest after remains of elderly man found in Cooma home')
+    assert cooma is not None and len(cooma['records']) >= 5, (len(cooma['records']) if cooma else None)
+    assert all('Glenelg' not in (r.get('title') or '') for r in altona['records'])
+    assert all('Bundaberg' not in (r.get('title') or '') for r in cooma['records'])
+
+
+def test_review9_full_merged_pair_audit_and_coverage():
+    audit = json.loads((ROOT / 'docs' / 'event-2b-merge-audit.json').read_text(encoding='utf-8'))
+    assert audit['review'] == 9
+    assert audit['totalMergedPairs'] == len(audit['pairs'])
+    assert audit['labelledMergedPairs'] == audit['totalMergedPairs']
+    assert audit['coverage'] == 1.0
+    assert audit['wrongMergedPairs'] == 0
+    assert all(p.get('handNote') and p.get('verdict') == 'correct' for p in audit['pairs'])
+    pt = json.loads((ROOT / 'docs' / 'event-2b-pair-truth.json').read_text(encoding='utf-8'))
+    assert any(c.get('review') == 9 for c in pt.get('changelog', []))
+    assert 'labelled merges / total merges' in pt['changelog'][-1]['coverage']
 
 if __name__ == '__main__':
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]

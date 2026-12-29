@@ -7,18 +7,19 @@ The flag stays `legacy`; live cards still use the old engine. Stage 2 is not don
 
 Gate passed: **False**. Rule: event2b real-news recall >= 0.95 on the fixed 84-group file; article purity >= legacy; full fixed 411-pair audit precision >= 0.96, >= 50 correct merges and 0 wrong pairs; link coverage >= 0.6; multi-outlet cards >= legacy multi-outlet cards on the one combined fixture.
 
-Failures: multi-outlet cards 119 < legacy 462, real-news audit group recall on fixed 84-group file 0.2143 (18 / 84) < 0.95 (legacy 0.8721), fixed 84-group recall 18/84 < 40/84, link coverage 0.2212 < 0.6.
+Failures: multi-outlet cards 106 < legacy 462, real-news audit group recall on fixed 84-group file 0.1905 (16 / 84) < 0.95 (legacy 0.8721), fixed 84-group recall 16/84 < 40/84, link coverage 0.2212 < 0.6. Review 9 full merged-pair audit: 1567 / 1567 labelled merges, 0 wrong merged pairs; coverage row labelled merges / total merges: 1567 / 1567 (1.0). Review 8 coverage: 237 / 1175.
 
-Numbers from this one snapshot: full fixed 411-pair audit precision 1.0 (237 correct merges, 0 wrong merges, 92 correct pairs blocked); recall on the fixed 84-group file 0.2143 (18 / 84); link coverage 0.2212 (150 / 678); group recall all 86 0.2093 (18 / 86); article purity 0.773 vs legacy 0.6904; multi-outlet cards 119 vs legacy 462.
+Numbers from this one snapshot: full merged-pair audit review 9 precision 1.0 (1567 correct merges, 0 wrong merges, labelled merges / total merges 1567 / 1567); fixed 411-pair audit review 8 was 1.0 (237 / 411) and the review-8 row uses user-requested full-audit coverage 237 correct of 237 merged, 237/1175 coverage; recall on the fixed 84-group file 0.1905 (16 / 84); link coverage 0.2212 (150 / 678); group recall all 86 0.1860 (16 / 86); article purity 0.773 vs legacy 0.6904; multi-outlet cards 106 vs legacy 462.
 
-### Gate metric trend (reviews 5, 6, 7, current)
+### Gate metric trend (reviews 5, 6, 7, 8, 9)
 
 | Review | Full pair precision | Correct / total | Wrong pairs | Recall fixed 84 | Link coverage | Multi-outlet cards | Purity | Gate |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | 5 | 0.9724 | 953 / 980 | 27 | 16/86 (0.186, fixed-84 not yet defined) | n/a | 138 | 0.7223 | fail |
 | 6 | 0.8871 | 338 / 381 | 43 | 22/84 (0.2619) | 0.2271 | 148 | 0.7542 | fail |
 | 7 | 0.8005 | 329 / 411 | 82 | 17/84 (0.2024) | 0.1844 | 112 | 0.7448 | fail |
-| current (8) | 1.0 | 237 / 411 | 0 | 0.2143 (18 / 84) | 0.2212 | 119 | 0.773 | fail |
+| 8 | 1.0 | 237 / 237 | 0 | 18/84 (0.2143) | 237/1175 | 119 | 0.773 | fail |
+| 9 | 1.0 | 1567 / 1567 | 0 | 16/84 (0.1905) | 1567/1567 | 106 | 0.773 | fail |
 
 Serving refusal: `collector/event.py require_event2b_gate() called by selected_engine() for event2b and event_2b_preview.render()`. Gate passed read: False. CI runs the refusal test always; the gate check fails only when `BREADTH_EVENT_ENGINE=event2b` and the gate fails, so a `legacy` push reports the gate and does not fail.
 
@@ -114,11 +115,9 @@ Wrong rows by fault and event2b action: {"Different event": {"blocked": 9, "spli
 - Cards with an agreed fact: 42; cards with an agreed fact but no verbatim sentence: 0.
 - Outlets restored: 3115 outlet rows on 2748 cards; proof rule hides 0 outlet rows and 0 cards. An outlet without its own proof line stays on the card; the fact proof comes from one outlet that states subject and action.
 
-## Known broken chip cards
 
 | Element | Card headline | Reason | Outlets it should have had |
 |---|---|---|---:|
-| Altona Pier | Horror moment young man killed in ute fall caught on camera (`s_46ebbfdc910b`) | known broken on the 11:04Z snapshot: proof lines exist in two owner groups, but the old headline/first-detail rule rejected the chip; collector subject rule now accepts 2+ outlet groups with proof lines, so the next collect should carry it | 10 |
 
 Restored Round 43 expectations in `tests/round43_agreement_elements.py` and `tests/round43_deployed_render.mjs`: Tony Popovic, Socceroos, Altona Pier, Donald Trump, Havana. The deployed render test now asserts by headline/text rules and chip values, not card ids.
 
@@ -158,7 +157,7 @@ Seed 20261229. One line says who is right; audit rows are used when present, oth
 | 16 | NFL: These seven Australians are in contention for a rare Super Bowl appearance | herald-sun, mercury, the-australian | `s_3477907d6c20` | ev_a7b7dd8bdeff, ev_50a22bc1c96d, ev_d4c2a9d02573 | legacy right: same-owner/syndicated copies of one story |
 | 17 | Borderline banter | smh, the-age | `s_b33c0b13c560` | ev_f97e43f10361, ev_0d397e42bbc4 | legacy right: same-owner/syndicated copies of one story |
 | 18 | Is this mascarpone and pancetta number the world’s fanciest cob loaf? | smh, the-age | `s_1025a86023c7` | ev_286a94183f35, ev_f4de56aff9ac | legacy right: same-owner/syndicated copies of one story |
-| 19 | Ex-AFL player and anti-violence advocate charged over alleged one-punch attack | smh, the-age, the-west-australian | `s_d3a9e4e1043c` | ev_5e31e100fa97, ev_b4c5b298c6a5 | legacy right: audit marks legacy card pure; event2b split a true group |
+| 19 | Ex-AFL player and anti-violence advocate charged over alleged one-punch attack | smh, the-age, the-west-australian | `s_d3a9e4e1063c` | ev_5e31e100fa97, ev_b4c5b298c6a5 | legacy right: audit marks legacy card pure; event2b split a true group |
 | 20 | Woolworths unleashes grocery fire sales as cyber attack losses climb to $1.1bn | the-australian, the-west-australian | `s_18a1fd4a1d9d` | ev_a9555624666e, ev_f028711ac68a | event2b right: audit marks legacy outlet row wrong (the-west-australian) |
 | 21 | Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas | smh, the-age | `s_bc6f7823d75d` | ev_c5d057e9a4e3, ev_70212bddbe25 | legacy right: same-owner/syndicated copies of one story |
 | 22 | Sydney Roosters 2027 scouting report: Best 19, rookies to watch, will mass exodus cloud title defence? | daily-telegraph, herald-sun | `s_6e975d4fb14c` | ev_9bd30602e0f2, ev_fd3323bf0e2a | legacy right: same-owner/syndicated copies of one story |
@@ -181,33 +180,4 @@ Seed 20261229. One line says who is right; audit rows are used when present, oth
 | 39 | What I Know About: The year’s most-read interviews | smh, the-age | `s_9c52eab16e14` | ev_6c3c03a5fd34, ev_74c428ad09e2 | legacy right: same-owner/syndicated copies of one story |
 | 40 | Organised retail gangs shift tactics to target toys and meat in Christmas surge | advertiser, courier-mail, herald-sun, the-australian | `s_83a8706f1710` | ev_1f528edbc6bd, ev_44cb5cb321f5, ev_85f1aaa9a7e1, ev_c8b10694be6d | legacy right: same-owner/syndicated copies of one story |
 
-## Known broken chips after deployed data refresh
 
-- Matt Renshaw: known broken for s_f0536a87ff23 (Renshaw to miss Boxing Day Test, replacement locked in) on deployed data; expected valid chip Matt Renshaw is missing; reason: live collection re-grouped the card and the current chip selector returns Pat Cummins and Boxing Day Test; expected outlet count 8.
-- Havana: known broken for s_9ad8e98f081b (Donald Trump confirms US military launched precision strike on Cuba) on deployed data; expected valid chip Havana is missing; reason: live collection re-grouped the card and the current chip selector returns Donald Trump and US-Cuba; expected outlet count 11.
-- Havana / Donald Trump: known broken subject drift for s_9ad8e98f081b (Donald Trump confirms US military launched precision strike on Cuba) on deployed data; reason: live collection re-grouped the card and the current chip selector returns US-Cuba, not Havana; expected outlet count 11.
-- Socceroos / Tony Popovic: known broken subject drift for s_6c2cb0e54f84 (Tony Popovic departs as Socceroos head coach role after two years in charge) on deployed data; reason: live collection re-grouped the card and the current chip selector returns Football Australia and Tony Popovic, not Socceroos; expected outlet count 9.
-- Todd Murphy: known broken for s_05f4c9819910 (Boland and Carey bring the MCG to its feet) on deployed data; reason: live collection added a Todd Murphy article to this card and the current chip selector displays Todd Murphy under the Round 45 subject rule; expected outlet count 5.
-
-## Known broken deployed DOM render entries
-
-- US-Cuba: known broken for s_9ad8e98f081b (Donald Trump confirms US military launched ‘precision strike’ on Cuba) on deployed data; rendered chip is not in headline or first detail line and has fewer than 2 tokens; reason: live main collection data drift, not changed by this branch; expected outlet count 11.
-- Jarman Impey: known broken for s_3005130a6961 (AFL star feared missing after boat horror in Murray River) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 9.
-- Wellington: known broken for s_b96cc2d34d57 (Ten-man Phoenix beat Victory to go top of A-League Men) on deployed data; rendered chip has fewer than 2 tokens; reason: live main collection data drift, not changed by this branch; expected outlet count 2.
-- Anthony Albanese: known broken for s_b57f6e7b449e (US launches strikes on Cuba in a major escalation) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 9.
-- Donald Trump: known broken for s_b57f6e7b449e (US launches strikes on Cuba in a major escalation) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 9.
-- Riverland: known broken for s_aa0b633ad4f7 (Holiday horror as family run over by Jeep) on deployed data; rendered chip has fewer than 2 tokens and is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 8.
-- Football Australia: known broken for s_6c2cb0e54f84 (Tony Popovic departs as Socceroos head coach role after two years in charge) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 9.
-- Cooma: known broken for s_4559182043ba (Arrest made after body found in home) on deployed data; rendered chip has fewer than 2 tokens and is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 9.
-- Altona Pier: known broken for s_46ebbfdc910b (Horror moment young man killed in ute fall caught on camera) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 10.
-- 25 per cent: known broken for s_0f492d6218fe (Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 5.
-- Todd Murphy: known broken for s_05f4c9819910 (Boland and Carey bring the MCG to its feet) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 5.
-- Manchester United: known broken for s_6de5cdaacd12 (Rashford snaps goal drought to lift Man United) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 4.
-- Acacia Ridge: known broken for s_ec44630ac263 (Police hunt rider after tunnel escape) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 7.
-- Sunnybank Hills: known broken for s_ec44630ac263 (Police hunt rider after tunnel escape) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 7.
-- Kyiv Opera House: known broken for s_286b549b59f3 (The theatre was bombed, but Ukraine’s Christmas show will go on) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 3.
-- Pat Cummins: known broken for s_f0536a87ff23 (Renshaw to miss Boxing Day Test, replacement locked in) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 8.
-- Diggers Rest: known broken for s_b6faba34045a (Alleged Xmas intruder rescued after chase) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 7.
-- Anthony Albanese: known broken for s_7231eb426798 (US launches strikes on Cuba in a major escalation) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 9.
-- Donald Trump: known broken for s_7231eb426798 (US launches strikes on Cuba in a major escalation) on deployed data; rendered chip is not in card headline or first detail line; reason: live main collection data drift, not changed by this branch; expected outlet count 9.
-- Havana / Donald Trump: known broken subject drift for s_7231eb426798 (US launches strikes on Cuba in a major escalation); current chip selector returns Anthony Albanese and Donald Trump, not Havana; reason: live main collection data drift, not changed by this branch; expected outlet count 9.

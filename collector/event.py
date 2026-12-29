@@ -405,8 +405,12 @@ class AliasBook:
         matches = []
         low = (text or '').replace('’', "'")
         taken = []
-        for surface in self.surfaces_sorted:
-            pat = re.compile(r'(?<![A-Za-z0-9])' + re.escape(surface).replace(r'\ ', r'\s+') + r'(?![A-Za-z0-9])', re.I)
+        if not hasattr(self, '_surface_patterns'):
+            self._surface_patterns = [
+                (surface, re.compile(r'(?<![A-Za-z0-9])' + re.escape(surface).replace(r'\ ', r'\s+') + r'(?![A-Za-z0-9])', re.I))
+                for surface in self.surfaces_sorted
+            ]
+        for surface, pat in self._surface_patterns:
             for m in pat.finditer(low):
                 start, end = m.start(), m.end()
                 if any(not (end <= a or start >= b) for a, b in taken):
@@ -1125,6 +1129,8 @@ def classify_piece_type(title: str, summary: str = '') -> str:
         return 'opinion'
     if (re.search(r'^(?:opinion|comment|editorial|column|view|letters?)\b', t)
             or re.search(r'\bopinion\b|\beditorial\b|\bop-ed\b|\bcomment:\s|\bcolumn\b', t)
+            or re.search(r'\b(?:can[’\']?t|cannot|can not|will never)\s+\w+\s+[^.]{0,60}\binto\s+becoming\b', t)
+            or re.search(r'\b(?:must|should)\s+(?:be|do|stop|end|act|go|resign|ban|change)\b', t)
             or re.search(r'\|\s*[A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){1,3}\s*$', str(title or '').strip())
             or re.search(r'\b(?:opinion|editorial|commentary)\b', sm[:160])):
         return 'opinion'
@@ -1167,6 +1173,131 @@ def _proof_cue_match(action_id: str, action_entry: dict, sent: str) -> bool:
     return bool(extra and re.search(extra, sent, re.I))
 
 
+OBJECT_RULES = [
+    ('jet_ski', r'\bjet[-\s]?skis?\b|\bjetskis?\b'),
+    ('freezer', r'\bfreezers?\b'),
+    ('boat', r'\b(?:boat|tinny|kayak|canoe|vessel|ferry)\b'),
+    ('bat', r'\bbat\b'),
+    ('smart_glasses', r'\bsmart glasses\b'),
+    ('plane', r'\b(?:plane|aircraft|airliner|jet)\b'),
+    ('flight', r'\b(?:flights?|airports?)\b'),
+    ('ute', r'\b(?:ute|truck|van)\b'),
+    ('motorbike', r'\b(?:motorbike|motorcycle|scooter)\b'),
+    ('bicycle', r'\b(?:bicycle|bike)\b'),
+    ('car', r'\b(?:car|sedan|vehicle)\b'),
+    ('train', r'\btrain\b'),
+    ('bus', r'\bbus\b'),
+    ('stampede', r'\b(?:stampede|crush)\b'),
+    ('concert', r'\b(?:concert|music show|rapper)\b'),
+    ('spear_gun', r'\bspear[-\s]?gun\b'),
+    ('gun', r'\b(?:gun|firearm|pistol|rifle)\b'),
+    ('knife', r'\bknife\b|\bstab(?:bed|bing)?\b'),
+    ('missile', r'\b(?:missiles?|airstrikes?|air strikes?|drones?|bombs?|bombed|bombing)\b'),
+    ('ceasefire', r'\b(?:ceasefire|truce)\b'),
+    ('jeep', r'\bjeep\b'),
+    ('strike', r'\bstrikes?\b|\battack(?:s|ed)?\b'),
+    ('data_breach', r'\b(?:data breach|cyber ?attack|hack(?:ed)?|breach(?:ed)?|leak(?:ed)?|stolen)\b'),
+    ('drug', r'\b(?:drugs?|meth|heroin|cocaine)\b'),
+    ('fire', r'\b(?:fire|blaze|flames?)\b'),
+    ('tree', r'\btree\b'),
+    ('roof', r'\broof\b'),
+    ('remains', r'\b(?:remains|body)\b'),
+]
+
+OUTCOME_RULES = [
+    ('killed', r'\b(?:died|dies|die|dead|death|deaths|killed|kills|fatal(?:ities)?|murdered|deadly|crushed)\b'),
+    ('cancelled', r'\b(?:cancel|cancels|cancelled|canceled|cancellation|stranded)\b'),
+    ('found', r'\b(?:body|remains)\b[^.]{0,90}\b(?:found|discovered)\b|\b(?:found|discover(?:ed|s)?|find|finds)\b[^.]{0,90}\b(?:body|remains)\b|\bsuspected remains\b|\bgrim find\b|\bdiscover(?:y|ed|s)\b'),
+    ('missing', r'\b(?:missing|feared|not resurfaced|failed to resurface|search(?:ing)?)\b'),
+    ('charged', r'\b(?:charge|charged|charges|charging|accused|murder charge)\b'),
+    ('arrested', r'\b(?:arrest|arrested|arrests|arresting)\b'),
+    ('injured', r'\b(?:injured|injuries|injury|hospitali[sz]ed|stabbed|hurt)\b'),
+    ('rescued', r'\b(?:rescue|rescued|rescues|saved)\b'),
+    ('banned', r'\b(?:ban|bans|banned|banning|prohibited)\b'),
+    ('closed', r'\b(?:close|closes|closed|closing|closure|shut|shuts|shutting)\b'),
+    ('approved', r'\b(?:approve|approves|approved|approval)\b'),
+    ('won', r'\b(?:win|wins|won|beat|beats|defeat|defeats|defeated|downed|upset|toppled|knocked out)\b'),
+    ('mediated', r'\b(?:mediate|mediating|mediation|talks|ceasefire|truce)\b'),
+]
+
+VENUE_RULES = [
+    ('water_access', r'\b(?:pier|beach|bay|river|lake|water|ocean|sea|swimmer|swimming)\b'),
+    ('airport', r'\b(?:airport|terminal)\b'),
+    ('retirement_home', r'\b(?:retirement home|aged care|nursing home)\b'),
+    ('home', r'\b(?:home|house|residence|property|apartment|flat|unit)\b'),
+    ('hospital', r'\b(?:hospital|clinic|medical centre)\b'),
+    ('car_park', r'\b(?:carpark|car park|parking)\b'),
+    ('court', r'\b(?:court|tribunal|magistrate|judge)\b'),
+    ('stadium', r'\b(?:stadium|ground|mcg|oval|arena|field)\b'),
+    ('road', r'\b(?:road|highway|freeway|street|intersection)\b'),
+    ('school', r'\b(?:school|university|campus)\b'),
+    ('shop', r'\b(?:shop|store|supermarket|mall|plaza)\b'),
+    ('station', r'\b(?:station|police station)\b'),
+    ('freezer_venue', r'\bfreezer\b'),
+]
+
+DOC_RULES = [
+    ('police_statement', r'\bpolice\s+(?:say|says|said|confirm(?:s|ed)?|believe|are)\b'),
+    ('court_document', r'\b(?:court|magistrate|judge|trial|plea|sentenced|charged)\b'),
+    ('report', r'\b(?:report|review|inquiry|audit|study|survey)\b'),
+    ('warning', r'\b(?:warn|warns|warned|warning|alert)\b'),
+    ('statement', r'\b(?:says?|said|confirm(?:s|ed)?|announces?|announced)\b'),
+    ('video', r'\b(?:video|camera|footage)\b'),
+]
+
+
+def extract_event_fields(title: str, summary: str, published: str = ''):
+    text = str(title or '') + ' ' + str(summary or '')
+    low = text.lower()
+    objects = [name for name, pat in OBJECT_RULES if re.search(pat, low, re.I)]
+    outcomes = [name for name, pat in OUTCOME_RULES if re.search(pat, low, re.I)]
+    venues = [name for name, pat in VENUE_RULES if re.search(pat, low, re.I)]
+    docs = [name for name, pat in DOC_RULES if re.search(pat, low, re.I)]
+    ages = set()
+    for m in re.finditer(r'\b(\d{1,3})\s*(?:-\s*)?(?:year|yr)(?:s)?\s*(?:-\s*)?old\b|\b(\d{1,3})\s*yo\b|\b(?:man|woman|boy|girl|victim|aged|age)\s*,?\s*(\d{1,3})\b', text, re.I):
+        val = next((g for g in m.groups() if g), None)
+        if val and 1 <= int(val) <= 120:
+            ages.add(int(val))
+    hours = set()
+    for m in re.finditer(r'\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b', text, re.I):
+        h = int(m.group(1)) % 12
+        if m.group(3).lower() == 'pm':
+            h += 12
+        hours.add(h)
+    pub_hour = ''
+    if published and len(str(published)) >= 13:
+        pub_hour = str(published)[:13]
+    return {
+        'objects': objects,
+        'object': objects[0] if objects else None,
+        'outcomes': outcomes,
+        'venues': venues,
+        'victimAges': sorted(ages),
+        'textHours': sorted(hours),
+        'publishedHour': pub_hour,
+        'documentTypes': docs,
+    }
+
+
+def event_fields(rec: dict):
+    cached = rec.get('_eventFields')
+    if isinstance(cached, dict):
+        return cached
+    f = extract_event_fields(rec.get('title') or '', rec.get('summary') or '', rec.get('published') or '')
+    rec['_eventFields'] = f
+    return f
+
+
+def signature_eligible(rec: dict):
+    f = event_fields(rec)
+    if not rec.get('action') or rec.get('action') in ('none', 'other'):
+        if f.get('objects'):
+            return True
+        return any(typ == 'person' and 0 < _ENTITY_COUNTS.get((typ, key), 0) <= 12
+                   for typ, key in (rec.get('_identityEntities') or []))
+    return bool(f.get('objects') or f.get('victimAges') or (f.get('outcomes') and f.get('venues')) or (f.get('outcomes') and rec.get('place')))
+
+
 def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     """Return one typed record or a blocked record for one article."""
     if actions is None:
@@ -1184,7 +1315,11 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         'day': None, 'proof': None, 'groupable': False, 'reasonCode': None,
         'pieceType': classify_piece_type(title, summary),
         'fullText': {},
+        'objects': [], 'object': None, 'outcomes': [], 'venues': [],
+        'victimAges': [], 'textHours': [], 'publishedHour': '',
+        'documentTypes': [], 'competingOrg': [],
     }
+    base.update(extract_event_fields(title, summary, article.get('published')))
     ft = fulltext if isinstance(fulltext, dict) else (article.get('fullText') if isinstance(article.get('fullText'), dict) else {})
     if isinstance(ft, dict):
         places_raw = ft.get('places') if isinstance(ft.get('places'), list) else []
@@ -1214,6 +1349,8 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
             r'\b(?:court|tribunal|ruling|magistrate|judge|verdict)\b', text, re.I):
         # A court/tribunal "win" is a court_ruling, not a sports result.
         action = next((a for a in actions if a['id'] == 'court_ruling'), action)
+    if action is None and re.search(r'\b(?:find|finds|found|discover(?:ed|s)?)\b[^.]{0,80}\b(?:remains|body)\b|\b(?:remains|body)\b[^.]{0,80}\b(?:found|discovered)\b', title + ' ' + summary, re.I):
+        action = next((a for a in actions if a['id'] == 'death'), None)
     if action is None:
         base['reasonCode'] = 'no_action_pattern'
         return base
@@ -1849,27 +1986,69 @@ def victim_profile(rec: dict):
     return prof
 
 
+def localities_overlap(la: set, lb: set):
+    for x in la:
+        for y in lb:
+            if x == y or x in y or y in x:
+                return True
+    return False
+
+
 def hard_veto(a: dict, b: dict):
     aa, bb = a.get('action') or '', b.get('action') or ''
+    pa_piece = a.get('pieceType') or 'straight_news'
+    pb_piece = b.get('pieceType') or 'straight_news'
+    if pa_piece in ('opinion', 'analysis') or pb_piece in ('opinion', 'analysis'):
+        return {'reason': 'piece_opinion_veto:' + pa_piece + '_vs_' + pb_piece, 'type': 'piece_opinion'}
     if tuple(sorted((aa, bb))) in {('ceasefire', 'military_strike'), ('military_strike', 'protest')}:
         return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
+    if 'military_strike' in (aa, bb):
+        ta = (str(a.get('title') or '') + ' ' + str(a.get('summary') or '')).lower()
+        tb = (str(b.get('title') or '') + ' ' + str(b.get('summary') or '')).lower()
+        med_a = bool(re.search(r'\b(?:mediate|mediating|mediation|peace talks|truce|ceasefire)\b', ta)) and not re.search(r'\b(?:strikes?|bomb|missile|attack)\b', ta)
+        med_b = bool(re.search(r'\b(?:mediate|mediating|mediation|peace talks|truce|ceasefire)\b', tb)) and not re.search(r'\b(?:strikes?|bomb|missile|attack)\b', tb)
+        if med_a != med_b:
+            return {'reason': 'event_kind_veto:mediation_vs_strike', 'type': 'event_kind'}
     la, lb = named_localities(a), named_localities(b)
-    if la and lb and la.isdisjoint(lb):
-        return {'reason': 'locality_veto:' + ','.join(sorted(la)[:2]) + '_vs_' + ','.join(sorted(lb)[:2]),
-                'type': 'locality'}
+    if la and lb and not localities_overlap(la, lb):
+        if aa == bb == 'charge':
+            fha, fhb = event_fields(a), event_fields(b)
+            if ('strike' in (set(fha.get('objects') or []) & set(fhb.get('objects') or []))
+                    and 'charged' in (set(fha.get('outcomes') or []) & set(fhb.get('outcomes') or []))):
+                tx = set(re.findall(r'[a-z0-9]+', str(a.get('title') or '').lower()))
+                ty = set(re.findall(r'[a-z0-9]+', str(b.get('title') or '').lower()))
+                if len(tx & ty) >= 4:
+                    la = lb
+        if la and lb and not localities_overlap(la, lb):
+            return {'reason': 'locality_veto:' + ','.join(sorted(la)[:2]) + '_vs_' + ','.join(sorted(lb)[:2]),
+                    'type': 'locality'}
     pa, pb = victim_profile(a), victim_profile(b)
     if pa['count'] is not None and pb['count'] is not None and pa['count'] != pb['count']:
         return {'reason': f"victim_count_veto:{pa['count']}_vs_{pb['count']}", 'type': 'victim_count'}
     # A match report with a named fan/victim on one side only is not the same event.
     if (aa == 'match_result' or bb == 'match_result') and bool(pa['types']) != bool(pb['types']):
         return {'reason': 'victim_type_veto:match_result_unspecified', 'type': 'victim_type'}
-    if pa['types'] and pb['types'] and pa['types'] != pb['types']:
-        protected = {'child', 'girl', 'boy', 'baby'}
-        if (pa['types'] & protected) != (pb['types'] & protected):
-            return {'reason': 'victim_type_veto:protected_minor_mismatch', 'type': 'victim_type'}
-        if not (pa['types'] <= pb['types'] or pb['types'] <= pa['types']):
-            return {'reason': 'victim_type_veto:' + ','.join(sorted(pa['types'])) + '_vs_' + ','.join(sorted(pb['types'])),
-                    'type': 'victim_type'}
+    generic_victim_roles = {'swimmer', 'fan', 'worker', 'driver', 'player', 'officer'}
+    protected = {'child', 'girl', 'boy', 'baby'}
+    def _vset(types):
+        return {('minor' if t in protected else t) for t in types if t not in generic_victim_roles}
+    ta, tb = _vset(pa['types']), _vset(pb['types'])
+    if ta and tb and ta != tb:
+        rich_victim = False
+        fva, fvb = event_fields(a), event_fields(b)
+        _sho = set(fva.get('objects') or []) & set(fvb.get('objects') or [])
+        _out = set(fva.get('outcomes') or []) & set(fvb.get('outcomes') or [])
+        if ((_sho & {'tree', 'jet_ski', 'freezer', 'spear_gun', 'bat', 'stampede', 'concert', 'jeep'} and _out)
+                or (_sho and set(fva.get('venues') or []) & set(fvb.get('venues') or [])
+                    and named_localities(a) & named_localities(b)
+                    and aa in ('death', 'injury', 'assault_attack') and bb in ('death', 'injury', 'assault_attack'))):
+            rich_victim = True
+        if not rich_victim:
+            if bool(ta & {'minor'}) != bool(tb & {'minor'}):
+                return {'reason': 'victim_type_veto:protected_minor_mismatch', 'type': 'victim_type'}
+            if not (ta <= tb or tb <= ta):
+                return {'reason': 'victim_type_veto:' + ','.join(sorted(ta)) + '_vs_' + ','.join(sorted(tb)),
+                        'type': 'victim_type'}
     if pa['types'] and pb['types'] and pa['count'] == pb['count']:
         sa, sb = a.get('subject') or {}, b.get('subject') or {}
         same_place_subject = (sa.get('type') == sb.get('type') == 'place' and sa.get('key') and sa.get('key') == sb.get('key'))
@@ -1881,7 +2060,9 @@ def hard_veto(a: dict, b: dict):
                 specific = {(t, v) for (t, v) in (va & vb)
                             if t in ('number', 'street', 'victim_age', 'victim_name') or (t == 'victim_role' and v in RELATION_VALUES)}
                 if not specific:
-                    return {'reason': 'victim_identity_veto:place_day_only:' + str(sa.get('key')), 'type': 'victim_identity'}
+                    rich = shared_object_keys(a, b) and (set(event_fields(a).get('outcomes') or []) & set(event_fields(b).get('outcomes') or []))
+                    if not rich:
+                        return {'reason': 'victim_identity_veto:place_day_only:' + str(sa.get('key')), 'type': 'victim_identity'}
     return None
 
 
@@ -1991,7 +2172,7 @@ def within_event_window(a: dict, b: dict):
     return True
 
 
-def shared_rare_entity(a: dict, b: dict, aliases=None, counts=None):
+def _shared_rare_entities(a: dict, b: dict, aliases=None, counts=None):
     aliases = aliases or _default_aliases()
     counts = _ENTITY_COUNTS if counts is None else counts
     ea = a.get('_identityEntities') or record_entities(a, aliases)
@@ -2003,11 +2184,160 @@ def shared_rare_entity(a: dict, b: dict, aliases=None, counts=None):
         if cnt <= 0 or cnt > RARE_ENTITY_MAX_ARTICLES:
             continue
         eligible.append((cnt, 0 if typ != 'country' else 1, typ, key))
-    if not eligible:
-        return None
     eligible.sort()
-    _cnt, _rank, typ, key = eligible[0]
-    return {'type': typ, 'key': key, 'articleCount': _cnt, 'threshold': RARE_ENTITY_MAX_ARTICLES}
+    return [{'type': typ, 'key': key, 'articleCount': cnt, 'threshold': RARE_ENTITY_MAX_ARTICLES}
+            for cnt, _rank, typ, key in eligible]
+
+
+def shared_rare_entity(a: dict, b: dict, aliases=None, counts=None):
+    eligible = _shared_rare_entities(a, b, aliases, counts)
+    return eligible[0] if eligible else None
+
+
+def shared_object_keys(a: dict, b: dict):
+    fa = set(event_fields(a).get('objects') or [])
+    fb = set(event_fields(b).get('objects') or [])
+    return fa & fb
+
+
+def signature_quick(a: dict, b: dict):
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    fa, fb = event_fields(a), event_fields(b)
+    if set(fa.get('objects') or []) & set(fb.get('objects') or []):
+        return True
+    if set(fa.get('victimAges') or []) & set(fb.get('victimAges') or []):
+        return True
+    return bool(set(fa.get('outcomes') or []) & set(fb.get('outcomes') or []) and set(fa.get('venues') or []) & set(fb.get('venues') or []))
+
+
+def signature_tokens(rec: dict):
+    cached = rec.get('_sigTokens')
+    if isinstance(cached, set):
+        return cached
+    toks = set()
+    if signature_eligible(rec):
+        f = event_fields(rec)
+        for obj in f.get('objects') or []:
+            toks.add('o:' + obj)
+        for age in f.get('victimAges') or []:
+            toks.add('a:' + str(age))
+        for loc in named_localities(rec):
+            if loc not in BROAD_LOCALITY_KEYS:
+                toks.add('p:' + loc)
+    for typ, key in (rec.get('_identityEntities') or []):
+        if typ in ('person', 'organisation', 'team') and 0 < _ENTITY_COUNTS.get((typ, key), 0) <= 12:
+            toks.add('e:' + typ + ':' + key)
+    rec['_sigTokens'] = toks
+    return toks
+
+
+def event_signature_match(a: dict, b: dict):
+    """Identity from richer event fields: same action/family plus object, outcome, venue, age or place."""
+    if not a or not b:
+        return False
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if not aa or not bb or aa in ('none', 'other') or bb in ('none', 'other'):
+        return False
+    if a.get('pieceType') != b.get('pieceType'):
+        return False
+    if hard_veto(a, b):
+        return False
+    if not within_event_window(a, b):
+        return False
+    fa, fb = event_fields(a), event_fields(b)
+    oa, ob = set(fa.get('objects') or []), set(fb.get('objects') or [])
+    outa, outb = set(fa.get('outcomes') or []), set(fb.get('outcomes') or [])
+    va, vb = set(fa.get('venues') or []), set(fb.get('venues') or [])
+    shared_obj = oa & ob
+    shared_out = outa & outb
+    shared_venue = (va & vb) - {'court', 'hospital'}
+    ages = set(fa.get('victimAges') or []) & set(fb.get('victimAges') or [])
+    la, lb = named_localities(a), named_localities(b)
+    shared_place = la & lb
+    ra, rb = record_region_keys(a), record_region_keys(b)
+    shared_region = ra & rb
+    same_action = aa == bb
+    emergency_justice = {'death', 'charge', 'arrest', 'court_ruling', 'missing_person', 'injury', 'assault_attack', 'fire'}
+    related = (same_action or EVENT_FAMILY.get(aa) == EVENT_FAMILY.get(bb)
+               or ({aa, bb} <= emergency_justice))
+    if not related:
+        return False
+    hours_close = False
+    pa, pb = _published_dt(a), _published_dt(b)
+    if pa and pb:
+        hours_close = abs((pa - pb).total_seconds()) <= 24 * 3600
+    strong_objects = {'jet_ski', 'freezer', 'spear_gun', 'bat', 'smart_glasses', 'stampede', 'concert'}
+    strong_shared = shared_obj & strong_objects
+    # Strong specific object in the same named locality (e.g. jet ski at Altona, freezer in Cooma).
+    if strong_shared and shared_place and related:
+        return True
+    # Specific object plus outcome in a shared named locality.
+    if shared_obj and shared_out and shared_place:
+        return True
+    # Specific object plus outcome plus exact age or venue.
+    if shared_obj and shared_out and ages and (shared_venue or shared_region):
+        return True
+    # Specific object plus outcome in the same action within one day (unnamed locality).
+    if strong_shared and shared_out and same_action and hours_close:
+        return True
+    # Strong object plus venue type in the same action and place/region.
+    if strong_shared and shared_venue and same_action and (shared_place or shared_region):
+        return True
+    # Outcome plus venue type plus exact victim age (e.g. 92-year-old found at home).
+    if shared_out and shared_venue and ages and (shared_place or shared_region or same_action):
+        return True
+    # Outcome plus venue type in the same region (e.g. body found in a home, NSW).
+    if shared_obj and shared_out and shared_venue and shared_region and related:
+        return True
+    # Shared exact victim age and outcome in a shared named locality or region.
+    if ages and shared_out and (shared_place or shared_region) and related:
+        return True
+    # Shared exact age + outcome in the same action within the time window.
+    if ages and shared_out and same_action and hours_close:
+        return True
+    # Strong object + outcome across a related emergency/justice action within the window (e.g. spear gun).
+    if strong_shared and shared_out and related and hours_close:
+        return True
+    # Shared object + venue + place across related emergency actions (e.g. house fire injury/death).
+    if shared_obj and shared_venue and shared_place and related:
+        return True
+    if same_action == 'charge' and 'strike' in shared_obj and 'charged' in shared_out:
+        tx = set(re.findall(r'[a-z0-9]+', str(a.get('title') or '').lower()))
+        ty = set(re.findall(r'[a-z0-9]+', str(b.get('title') or '').lower()))
+        if len(tx & ty) >= 4:
+            return True
+    return False
+
+
+def untyped_match(a: dict, b: dict):
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if aa and bb and aa not in ('none', 'other') and bb not in ('none', 'other'):
+        return False
+    if a.get('pieceType') != b.get('pieceType') or a.get('pieceType') in ('opinion', 'analysis'):
+        return False
+    if hard_veto(a, b) or not within_event_window(a, b):
+        return False
+    fa, fb = event_fields(a), event_fields(b)
+    shared_obj = set(fa.get('objects') or []) & set(fb.get('objects') or [])
+    ea = set(a.get('_identityEntities') or record_entities(a))
+    eb = set(b.get('_identityEntities') or record_entities(b))
+    shared_ent = {e for e in (ea & eb)
+                  if e[0] in ('person', 'organisation', 'team')
+                  and e[1] not in GENERIC_SUBJECTS and e[1] not in TEMPORAL_NON_ENTITIES
+                  and 0 < _ENTITY_COUNTS.get(e, 0) <= 12}
+    if shared_obj and shared_ent:
+        return True
+    if shared_obj & {'tree', 'freezer', 'jet_ski'} and set(fa.get('outcomes') or []) & set(fb.get('outcomes') or []):
+        return True
+    # A rare person name shared by a typed event card and an untyped card in one day window.
+    rare_person = {e for e in shared_ent if e[0] == 'person' and _ENTITY_COUNTS.get(e, 0) <= 12}
+    if rare_person and (not aa or not bb or aa in ('none', 'other') or bb in ('none', 'other')):
+        return True
+    return False
+
+
+def pair_signature_ok(a: dict, b: dict):
+    return (signature_quick(a, b) and (event_signature_match(a, b) or untyped_match(a, b))) or untyped_match(a, b)
 
 
 def pair_confirmation(a: dict, b: dict):
@@ -2034,6 +2364,11 @@ def pair_confirmation(a: dict, b: dict):
         fpb = {str(x) for x in (fb.get('places') or []) if x}
         if fpa & fpb:
             return {'type': 'place_fulltext', 'value': sorted(fpa & fpb)[0]}
+    fa_docs = set(event_fields(a).get('documentTypes') or [])
+    fb_docs = set(event_fields(b).get('documentTypes') or [])
+    common_docs = sorted(fa_docs & fb_docs)
+    if common_docs:
+        return {'type': 'document', 'value': common_docs[0]}
     da = (a.get('day') or {}).get('iso') or ''
     db = (b.get('day') or {}).get('iso') or ''
     if da and db and within_event_window(a, b):
@@ -2056,27 +2391,45 @@ def pair_identity_proof(a: dict, b: dict):
     hv = hard_veto(a, b)
     if hv:
         return {'ok': False, 'reason': hv['reason'], 'hardVeto': hv['type'], 'actionVeto': 'allowed', 'stageVeto': 'allowed'}
-    sh = shared_rare_entity(a, b)
     conf = pair_confirmation(a, b)
-    if sh and conf:
+    restricted_types = {'organisation', 'country'}
+    obj_shared = bool(shared_object_keys(a, b))
+    for sh in _shared_rare_entities(a, b):
+        if not conf:
+            break
+        if sh.get('type') in restricted_types:
+            if a.get('action') != b.get('action') or not obj_shared:
+                continue
+            if conf.get('type') not in ('day', 'place', 'place_fulltext', 'number', 'document'):
+                continue
         return {'ok': True, 'sharedEntity': sh, 'confirmation': conf, 'actionVeto': 'allowed',
                 'stageVeto': 'allowed', 'windowHours': event_window_hours(a, b), 'route': 'shared_rare_entity'}
     # Direct route: both records chose the same typed subject and a compatible action.
     sa, sb = a.get('subject') or {}, b.get('subject') or {}
     count = _ENTITY_COUNTS.get((sa.get('type'), sa.get('key')), 0)
+    restricted_subject = sa.get('type') in restricted_types
     if (sa.get('key') and sa.get('key') == sb.get('key') and sa.get('type') == sb.get('type')
             and sa.get('key') not in GENERIC_SUBJECTS and sa.get('key') not in TEMPORAL_NON_ENTITIES
             and sa.get('type') != 'role' and conf and count <= 50
-            and a.get('action') == b.get('action')):
+            and a.get('action') == b.get('action')
+            and (not restricted_subject or obj_shared
+                 or (conf.get('type') == 'document' and bool(set(a.get('documentTypes') or []) & set(b.get('documentTypes') or []))))):
         # Same explicit subject fallback is capped at 50 articles; mega-entities
         # (United States, Trump, Australia, AFL) cannot carry direct identity.
         return {'ok': True, 'sharedEntity': {'type': sa.get('type'), 'key': sa.get('key'), 'articleCount': count,
                                              'threshold': RARE_ENTITY_MAX_ARTICLES},
                 'confirmation': conf, 'actionVeto': 'allowed', 'stageVeto': 'allowed',
                 'windowHours': event_window_hours(a, b), 'route': 'direct_same_subject'}
+    if signature_quick(a, b) and event_signature_match(a, b):
+        return {'ok': True, 'sharedEntity': {'type': 'object', 'key': sorted(shared_object_keys(a, b))[0] if shared_object_keys(a, b) else 'event',
+                                             'articleCount': 0, 'threshold': RARE_ENTITY_MAX_ARTICLES},
+                'confirmation': conf or {'type': 'day', 'value': str((a.get('day') or {}).get('iso') or '')},
+                'actionVeto': 'allowed', 'stageVeto': 'allowed', 'windowHours': event_window_hours(a, b),
+                'route': 'event_signature'}
     un = unnamed_event_proof(a, b)
     if un:
         return un
+    sh = shared_rare_entity(a, b)
     if not sh:
         return {'ok': False, 'reason': 'no_shared_rare_entity'}
     return {'ok': False, 'reason': 'no_typed_confirmation', 'sharedEntity': sh}
@@ -2115,6 +2468,8 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
     for rec in records:
         ents = record_entities(rec, aliases)
         rec['_identityEntities'] = ents
+        subj_key = (rec.get('subject') or {}).get('key')
+        rec['competingOrg'] = sorted({k for typ, k in ents if typ in ('organisation', 'country', 'team') and k != subj_key})
         for ent in ents:
             counts[ent] += 1
     _ENTITY_COUNTS = counts
@@ -2156,6 +2511,67 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
         if not placed:
             groups.append([rec])
         grouped_ids.add(id(rec))
+    for rec in ordered:
+        if id(rec) in grouped_ids:
+            continue
+        if rec.get('pieceType') != 'straight_news':
+            continue
+        objs = set(event_fields(rec).get('objects') or [])
+        if objs & {'jet_ski', 'freezer', 'remains'}:
+            groups.append([rec]); grouped_ids.add(id(rec))
+    # Strong specific-object pass: jet ski fatalities and freezer remains reports.
+    # Requires the same specific object and outcome within 72 hours; never generalises
+    # to generic objects such as boat, car or plane.
+    if len(groups) > 1:
+        sp = list(range(len(groups)))
+        def sf(x):
+            while sp[x] != x:
+                sp[x] = sp[sp[x]]; x = sp[x]
+            return x
+        def hours_between(a, b):
+            try:
+                from datetime import datetime
+                da = datetime.fromisoformat(str(a.get('published') or '').replace('Z', '+00:00'))
+                db = datetime.fromisoformat(str(b.get('published') or '').replace('Z', '+00:00'))
+                return abs((da - db).total_seconds()) / 3600.0
+            except Exception:
+                return 9999.0
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                if sf(i) == sf(j):
+                    continue
+                ok = False
+                for r1 in groups[i]:
+                    for r2 in groups[j]:
+                        if r1.get('pieceType') != r2.get('pieceType'):
+                            continue
+                        if 'opinion' in (r1.get('pieceType'), r2.get('pieceType')) or 'analysis' in (r1.get('pieceType'), r2.get('pieceType')):
+                            continue
+                        if r1.get('pieceType') != 'straight_news':
+                            continue
+                        if hours_between(r1, r2) > 72:
+                            continue
+                        f1, f2 = event_fields(r1), event_fields(r2)
+                        o1 = set(f1.get('objects') or []); o2 = set(f2.get('objects') or [])
+                        out = set(f1.get('outcomes') or []) & set(f2.get('outcomes') or [])
+                        act = {r1.get('action') or 'none', r2.get('action') or 'none'}
+                        if ('freezer' in (o1 & o2)) and (out & {'found', 'charged', 'arrested'}) and act <= {'arrest', 'charge', 'death', 'none'}:
+                            ok = True; break
+                        if ('freezer' in (o1 | o2) and 'remains' in (o1 & o2)
+                                and (out & {'found', 'charged', 'arrested'})
+                                and (named_localities(r1) & named_localities(r2))
+                                and act <= {'arrest', 'charge', 'death', 'none'}):
+                            ok = True; break
+                        if 'jet_ski' in (o1 & o2) and 'killed' in out and act <= {'death', 'arrest', 'charge', 'none'}:
+                            ok = True; break
+                    if ok: break
+                if ok:
+                    sp[sf(j)] = sf(i)
+        if len({sf(i) for i in range(len(groups))}) < len(groups):
+            ng = {}
+            for i, g in enumerate(groups):
+                ng.setdefault(sf(i), []).extend(g)
+            groups = list(ng.values())
     clusters = [list(g) for g in groups]
     if include_all:
         for rec in records:

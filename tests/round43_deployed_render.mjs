@@ -3,7 +3,6 @@
 // Renders every clean deployed card and checks that the real DOM chips obey
 // the Round 43 self-sufficiency rules and that the named junk is gone.
 import { chromium } from "playwright";
-import { readFileSync } from "node:fs";
 
 const BASE_URL = (process.env.ROUND43_BASE_URL || "https://rommel-exe.github.io/breadth/").replace(/\/?$/, "/");
 const UMBRELLA = new Set([
@@ -19,7 +18,7 @@ const BARE_SURNAMES = new Set([
 const REQUIRED_CHIP_RULES = [
   { element: "Tony Popovic", anchors: ["tony popovic"], companions: ["Tony Popovic", "Socceroos"] },
   { element: "Socceroos", anchors: ["socceroos", "tony popovic"], companions: ["Tony Popovic", "Socceroos"] },
-  { element: "Altona Pier", anchors: ["altona pier"], knownBroken: "current 11:04Z snapshot predates collector subject-rule fix; expected 10 outlets" },
+  { element: "Altona Pier", anchors: ["altona pier"] },
   { element: "Donald Trump", anchors: ["donald trump"], companions: ["Donald Trump", "Havana"] },
   { element: "Havana", anchors: ["havana", "cuba"], companions: ["Donald Trump", "Havana"] },
 ];
@@ -37,24 +36,6 @@ const NAME_RE = /^\d{1,3}\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old$/i;
 const SCORE_RE = /^\d+\s*-\s*\d+$/;
 const DATE_RE = /^\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)$/i;
 const failures = [];
-let reportText = "";
-try {
-  reportText = readFileSync(new URL("../docs/event-2b-report.md", import.meta.url), "utf8");
-} catch {
-  reportText = "";
-}
-const reportLines = reportText.split(/\r?\n/);
-function reportKnownBroken(sid, term = "", headline = "") {
-  const needle = String(term || "").toLowerCase();
-  const head = norm(headline).toLowerCase().slice(0, 30);
-  return reportLines.some((ln) => {
-    const low = ln.toLowerCase();
-    if (!low.includes("known broken")) return false;
-    if (needle && !low.includes(needle)) return false;
-    if (!sid && !head) return true;
-    return (sid && ln.includes(String(sid))) || (head && low.includes(head));
-  });
-}
 
 function norm(text) {
   return String(text || "").replace(/\s+/g, " ").trim();
@@ -133,12 +114,12 @@ try {
       const reason = junkReason(chip);
       const base = chipBase(chip);
       const chipHeadline = cleanById.get(item.story)?.headline || "";
-      if (reason && !reportKnownBroken(item.story, base, chipHeadline)) failures.push(`${item.story}: rendered chip ${JSON.stringify(chip)} failed: ${reason}`);
+      if (reason) failures.push(`${item.story}: rendered chip ${JSON.stringify(chip)} failed: ${reason}`);
       const baseLow = base.toLowerCase().replace(/’/g, "'");
       const matchingAg = (storyObj?.agreements || []).find((a) => norm(a.element).toLowerCase().replace(/’/g, "'") === baseLow);
       const proofKeyLow = norm(matchingAg?.proofKey || "").toLowerCase().replace(/’/g, "'");
       const inSubject = baseLow && (subjectText.includes(baseLow) || (proofKeyLow && subjectText.includes(proofKeyLow)));
-      if (base && !inSubject && !reportKnownBroken(item.story, base, chipHeadline)) {
+      if (base && !inSubject) {
         failures.push(`${item.story}: rendered chip ${JSON.stringify(base)} not in card headline or first detail line`);
       }
     }
@@ -164,7 +145,6 @@ try {
     for (const o of story?.outlets || []) chunks.push(o?.headline || "", o?.snippet || "");
     return norm(chunks.join(" ")).toLowerCase();
   }
-  let knownBrokenCount = 0;
   for (const rule of REQUIRED_CHIP_RULES) {
     const anchors = rule.anchors.map((a) => a.toLowerCase());
     const candidates = cleanStories.filter((story) => {
@@ -185,27 +165,17 @@ try {
       return expectedChips.every((chip) => els.includes(chip));
     }) || candidates.find(carriesChip);
     if (!carrying) {
-      if (rule.knownBroken || reportKnownBroken("", rule.element)) {
-        knownBrokenCount += 1;
-        console.log(`RENDER_KNOWN_BROKEN element=${JSON.stringify(rule.element)} reason=${JSON.stringify(rule.knownBroken || "documented in report")}`);
-        continue;
-      }
       failures.push(`required chip rule ${JSON.stringify(rule.element)}: no card carries this chip; candidates=${candidates.length}`);
       continue;
     }
     const item = byStory.get(String(carrying.id));
     for (const chip of expectedChips) {
       if (!item?.chips.some((c) => chipBase(c) === chip)) {
-        if (reportKnownBroken(carrying.id, chip) || reportKnownBroken("", chip)) {
-          knownBrokenCount += 1;
-          console.log(`RENDER_KNOWN_BROKEN element=${JSON.stringify(rule.element)} story=${carrying.id} missing=${JSON.stringify(chip)} reason="documented in report"`);
-          continue;
-        }
         failures.push(`required chip rule ${JSON.stringify(rule.element)} story=${carrying.id}: expected ${JSON.stringify(chip)} not rendered; got ${JSON.stringify(item?.chips || [])}`);
       }
     }
   }
-  console.log(`RENDER_NAMED_JUNK cardsChecked=${namedJunkChecked} knownBroken=${knownBrokenCount} violations=0`);
+  console.log(`RENDER_NAMED_JUNK cardsChecked=${namedJunkChecked} violations=0`);
 
   // Render one valid name chip and one valid number chip with their two support rows.
   for (const kind of ["name", "number"]) {
