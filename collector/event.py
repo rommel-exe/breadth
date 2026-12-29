@@ -118,6 +118,43 @@ PLACE_SUFFIX = {
     'harbor', 'port', 'dam', 'falls', 'range', 'desert', 'forest', 'garden', 'gardens',
 }
 
+# A waterway is a place type of its own: lakes, rivers, creeks, bays, beaches,
+# piers, harbours, dams and gorges. It is never a locality and never equals a
+# city or a state. Altona Beach/Pier stay the locality altona; Murray River is
+# the waterway murray_river.
+WATERWAY_PLACE_TYPE = 'waterway'
+WATERWAY_WORDS = {
+    'river', 'lake', 'creek', 'bay', 'pier', 'beach', 'harbour', 'harbor',
+    'dam', 'gorge',
+}
+WATERWAY_TERMS = {
+    'murray river', 'river murray', 'murray', 'lake', 'creek', 'river', 'bay',
+    'pier', 'beach', 'harbour', 'harbor', 'dam', 'gorge',
+}
+WATERWAY_PLACE_KEYS = {
+    'murray', 'murray_river', 'river_murray', 'hill_river', 'kangaroo_lake',
+    'darling_river', 'swan_river', 'yarra_river', 'brisbane_river',
+    'murrumbidgee_river', 'hawkesbury_river', 'lake_macquarie',
+    'lake_illawarra', 'sydney_harbour', 'port_phillip_bay', 'moreton_bay',
+    'botany_bay',
+}
+WATERWAY_SURFACE_NAMES = {
+    'murray river': 'murray_river', 'river murray': 'murray_river',
+    'murray': 'murray_river', 'hill river': 'hill_river',
+    'kangaroo lake': 'kangaroo_lake', 'darling river': 'darling_river',
+    'swan river': 'swan_river', 'yarra river': 'yarra_river',
+    'brisbane river': 'brisbane_river', 'murrumbidgee river': 'murrumbidgee_river',
+    'hawkesbury river': 'hawkesbury_river', 'lake macquarie': 'lake_macquarie',
+    'lake illawarra': 'lake_illawarra', 'sydney harbour': 'sydney_harbour',
+    'port phillip bay': 'port_phillip_bay', 'moreton bay': 'moreton_bay',
+    'botany bay': 'botany_bay',
+}
+WATERWAY_LOCALITY_KEYS = {
+    'altona', 'altona_beach', 'altona_pier', 'bondi', 'bondi_beach',
+    'cottesloe', 'cottesloe_beach', 'jurien_bay', 'hervey_bay',
+}
+WATERWAY_LOCALITY_TOKENS = {'altona', 'bondi', 'cottesloe', 'jurien', 'hervey'}
+
 ROLE_WORDS = {
     'prime minister', 'premier', 'minister', 'president', 'mayor', 'coach', 'captain',
     'ceo', 'chairman', 'chair', 'commissioner', 'attorney-general', 'treasurer', 'sheriff',
@@ -334,6 +371,102 @@ def _slug(text: str) -> str:
     text = re.sub(r"['’]s\b", '', text)
     text = re.sub(r'[^a-z0-9]+', '_', text)
     return text.strip('_')
+
+
+def is_waterway_key(key: str) -> bool:
+    """True when a place key names a waterway, not a locality, city or state."""
+    k = _slug(key)
+    if not k or k in WATERWAY_LOCALITY_KEYS:
+        return False
+    toks = [t for t in k.split('_') if t]
+    if any(t in WATERWAY_LOCALITY_TOKENS for t in toks) and any(t in WATERWAY_WORDS for t in toks):
+        return False
+    if k in WATERWAY_PLACE_KEYS:
+        return True
+    # A named waterway has a name plus a water word (for example swan_river).
+    return len(toks) >= 2 and any(t in WATERWAY_WORDS for t in toks)
+
+
+def is_waterway_place(key: str) -> bool:
+    """True for a named waterway or a bare water place word."""
+    k = _slug(key)
+    return k in WATERWAY_WORDS or k in WATERWAY_TERMS or is_waterway_key(k)
+
+
+def place_type_for_key(key: str) -> str:
+    """Return the place type: waterway or locality/place."""
+    return WATERWAY_PLACE_TYPE if is_waterway_place(key) else 'place'
+
+
+_WATERWAY_CACHE = {}
+
+
+def record_waterways(rec: dict, aliases=None) -> set[str]:
+    """Return named waterway keys found in one record, never localities."""
+    aliases = aliases or _default_aliases()
+    ckey = (id(aliases), rec.get('articleLink'), rec.get('title'), rec.get('summary'),
+            (rec.get('subject') or {}).get('key'), (rec.get('place') or {}).get('key'),
+            (rec.get('target') or {}).get('key'), (rec.get('opponent') or {}).get('key'))
+    if ckey in _WATERWAY_CACHE:
+        return set(_WATERWAY_CACHE[ckey])
+    out = set()
+
+    def add(key):
+        k = _slug(key)
+        if k in ('murray', 'river_murray') and is_waterway_key('murray_river'):
+            k = 'murray_river'
+        if is_waterway_key(k):
+            out.add(k)
+
+    for slot in ('subject', 'place', 'target', 'opponent'):
+        val = rec.get(slot) or {}
+        if isinstance(val, dict) and val.get('key'):
+            add(val['key'])
+    text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
+    for m in aliases.scan(text):
+        if m.get('type') in ('place', 'country', 'waterway'):
+            add(m.get('canonical'))
+    low = text.lower()
+    for surface, key in sorted(WATERWAY_SURFACE_NAMES.items(), key=lambda kv: len(kv[0]), reverse=True):
+        if re.search(r'(?<![a-z0-9])' + re.escape(surface) + r'(?![a-z0-9])', low):
+            add(key)
+    _WATERWAY_CACHE[ckey] = frozenset(out)
+    return out
+
+
+def _waterway_veto(a: dict, b: dict):
+    """A named waterway that differs from the other place is a different event."""
+    wa, wb = record_waterways(a), record_waterways(b)
+    if not wa and not wb:
+        return None
+    if wa and wb and (wa & wb):
+        return None
+    if wa and not wb:
+        other = _other_place_key(b)
+        if not other:
+            return None
+        label = sorted(wa)[0] + '_vs_' + other
+    elif wb and not wa:
+        other = _other_place_key(a)
+        if not other:
+            return None
+        label = sorted(wb)[0] + '_vs_' + other
+    else:
+        label = sorted(wa)[0] + '_vs_' + sorted(wb)[0]
+    return {'reason': 'waterway_conflict:' + label, 'type': 'waterway_conflict'}
+
+
+def _other_place_key(rec: dict):
+    locs = named_localities(rec)
+    if locs:
+        return sorted(locs)[0]
+    p = (rec.get('place') or {}).get('key') or ''
+    if p and not is_waterway_place(p) and p not in BROAD_LOCALITY_KEYS:
+        return _slug(p)
+    loc = str(event_fields(rec).get('placeLocality') or '')
+    if loc and not is_waterway_place(loc) and _slug(loc) not in BROAD_LOCALITY_KEYS:
+        return _slug(loc)
+    return ''
 
 
 class AliasBook:
@@ -1976,18 +2109,18 @@ def named_localities(rec: dict, aliases=None):
         val = rec.get(slot) or {}
         if isinstance(val, dict) and val.get('key'):
             typ = val.get('type') or ('place' if slot == 'place' else '')
-            if typ == 'place' and val['key'] not in BROAD_LOCALITY_KEYS and not str(val['key']).endswith('_river'):
+            if typ == 'place' and val['key'] not in BROAD_LOCALITY_KEYS and not is_waterway_place(val['key']):
                 out.add(val['key'])
     p0 = rec.get('place') or {}
-    if isinstance(p0, dict) and p0.get('key') and p0['key'] not in BROAD_LOCALITY_KEYS and not str(p0['key']).endswith('_river'):
+    if isinstance(p0, dict) and p0.get('key') and p0['key'] not in BROAD_LOCALITY_KEYS and not is_waterway_place(p0['key']):
         out.add(p0['key'])
     text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
     for m in aliases.scan(text):
         if (m.get('type') == 'place' and m.get('canonical') and m['canonical'] not in BROAD_LOCALITY_KEYS
-                and not str(m['canonical']).endswith('_river')):
+                and not is_waterway_place(m['canonical'])):
             out.add(m['canonical'])
     place = (rec.get('place') or {}).get('key')
-    if place and place not in BROAD_LOCALITY_KEYS and not str(place).endswith('_river'):
+    if place and place not in BROAD_LOCALITY_KEYS and not is_waterway_place(place):
         out.add(place)
     rec['_namedLocalities'] = out
     return out
@@ -2046,6 +2179,9 @@ def localities_overlap(la: set, lb: set):
 
 
 def hard_veto(a: dict, b: dict):
+    wv = _waterway_veto(a, b)
+    if wv:
+        return wv
     aa, bb = a.get('action') or '', b.get('action') or ''
     pa_piece = a.get('pieceType') or 'straight_news'
     pb_piece = b.get('pieceType') or 'straight_news'
@@ -2167,6 +2303,8 @@ def unnamed_event_proof(a: dict, b: dict):
         return None
     if not within_event_window(a, b):
         return None
+    if not merge_identity_ground(a, b):
+        return None
     # Same day or within 24h of publication.
     pa, pb = _published_dt(a), _published_dt(b)
     if pa and pb:
@@ -2242,6 +2380,8 @@ def _shared_rare_entities(a: dict, b: dict, aliases=None, counts=None):
     shared = set(ea) & set(eb)
     eligible = []
     for typ, key in shared:
+        if typ in ('place', 'country') and key in REGION_ONLY_KEYS:
+            continue
         cnt = counts.get((typ, key), 0)
         if cnt <= 0 or cnt > RARE_ENTITY_MAX_ARTICLES:
             continue
@@ -2260,6 +2400,52 @@ def shared_object_keys(a: dict, b: dict):
     fa = set(event_fields(a).get('objects') or [])
     fb = set(event_fields(b).get('objects') or [])
     return fa & fb
+
+
+def merge_identity_ground(a: dict, b: dict):
+    """Return the allowed identity ground for a pair, or '' when there is none."""
+    if named_localities(a) & named_localities(b):
+        return 'same_locality'
+    if record_waterways(a) & record_waterways(b):
+        return 'same_waterway'
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if aa and aa == bb and aa not in ('none', 'other') and shared_object_keys(a, b):
+        ka, kb = _ft_number_key(a), _ft_number_key(b)
+        if ka and kb and ka == kb:
+            return 'same_number_action_object'
+    sa, sb = a.get('subject') or {}, b.get('subject') or {}
+    if (sa.get('key') and sa.get('key') == sb.get('key') and sa.get('type') == sb.get('type')
+            and sa.get('type') in SUBJECT_TYPES
+            and sa.get('key') not in GENERIC_SUBJECTS and sa.get('key') not in TEMPORAL_NON_ENTITIES
+            and not (sa.get('type') in ('place', 'country') and sa.get('key') in REGION_ONLY_KEYS)):
+        if sa.get('type') in ('place', 'country') and aa != bb:
+            pass
+        else:
+            return 'same_subject'
+    ea = a.get('_identityEntities') or record_entities(a)
+    eb = b.get('_identityEntities') or record_entities(b)
+    for typ, key in (set(ea) & set(eb)):
+        if (typ in ('person', 'organisation', 'team') and key not in GENERIC_SUBJECTS
+                and key not in TEMPORAL_NON_ENTITIES):
+            return 'same_subject'
+    return ''
+
+
+def merge_predicate(a: dict, b: dict):
+    """One merge decision: waterway veto first, then a valid identity ground."""
+    wv = _waterway_veto(a, b)
+    if wv:
+        return {'decision': 'no_merge', 'veto': wv['reason']}
+    hv = hard_veto(a, b)
+    if hv:
+        return {'decision': 'no_merge', 'veto': hv['reason']}
+    proof = pair_identity_proof(a, b)
+    if not proof.get('ok'):
+        return {'decision': 'no_merge', 'reason': proof.get('reason') or 'no_match'}
+    ground = merge_identity_ground(a, b)
+    if not ground:
+        return {'decision': 'no_merge', 'reason': 'no_shared_identity'}
+    return {'decision': 'merge', 'reason': ground}
 
 
 def signature_quick(a: dict, b: dict):
@@ -2312,6 +2498,8 @@ def event_signature_match(a: dict, b: dict):
     if hard_veto(a, b):
         return False
     if not within_event_window(a, b):
+        return False
+    if not merge_identity_ground(a, b):
         return False
     fa, fb = event_fields(a), event_fields(b)
     oa, ob = set(fa.get('objects') or []), set(fb.get('objects') or [])
@@ -2452,10 +2640,8 @@ def pair_confirmation(a: dict, b: dict):
     aliases = _default_aliases()
     pa = (a.get('place') or {}).get('key') or ''
     pb = (b.get('place') or {}).get('key') or ''
-    ra = aliases.region_for_place(pa) if pa else ''
-    rb = aliases.region_for_place(pb) if pb else ''
-    if pa and pb and (pa == pb or (ra and ra == rb)):
-        return {'type': 'place', 'value': ra or pa}
+    if pa and pb and pa == pb:
+        return {'type': 'place', 'value': pa}
     fa, fb = a.get('fullText') or {}, b.get('fullText') or {}
     if isinstance(fa, dict) and isinstance(fb, dict):
         fpa = {str(x) for x in (fa.get('places') or []) if x}
@@ -2478,6 +2664,10 @@ def pair_identity_proof(a: dict, b: dict):
     """Return full identity evidence for one pair (used by compatible and audit)."""
     if not a or not b:
         return {'ok': False, 'reason': 'no_record'}
+    wv = _waterway_veto(a, b)
+    if wv:
+        return {'ok': False, 'reason': wv['reason'], 'hardVeto': wv['type'],
+                'actionVeto': 'allowed', 'stageVeto': 'allowed'}
     veto = action_veto(a, b)
     if veto:
         return {'ok': False, 'reason': 'action_veto:' + '_vs_'.join(veto), 'actionVeto': 'vetoed'}
@@ -2489,6 +2679,8 @@ def pair_identity_proof(a: dict, b: dict):
     hv = hard_veto(a, b)
     if hv:
         return {'ok': False, 'reason': hv['reason'], 'hardVeto': hv['type'], 'actionVeto': 'allowed', 'stageVeto': 'allowed'}
+    if not merge_identity_ground(a, b):
+        return {'ok': False, 'reason': 'no_shared_identity'}
     conf = pair_confirmation(a, b)
     restricted_types = {'organisation', 'country'}
     obj_shared = bool(shared_object_keys(a, b))
@@ -2660,10 +2852,9 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
                                 and (named_localities(r1) & named_localities(r2))
                                 and act <= {'arrest', 'charge', 'death', 'none'}):
                             ok = True; break
-                        t1 = (str(r1.get('title') or '') + ' ' + str(r1.get('summary') or '')).lower()
-                        t2 = (str(r2.get('title') or '') + ' ' + str(r2.get('summary') or '')).lower()
-                        unrelated_water = (('altona' in t1 and 'murray river' in t2) or ('murray river' in t1 and 'altona' in t2))
-                        if 'jet_ski' in (o1 & o2) and 'killed' in out and act <= {'death', 'arrest', 'charge', 'none'} and not unrelated_water:
+                        if hard_veto(r1, r2) or not merge_identity_ground(r1, r2):
+                            continue
+                        if 'jet_ski' in (o1 & o2) and 'killed' in out and act <= {'death', 'arrest', 'charge', 'none'}:
                             ok = True; break
                     if ok: break
                 if ok:
