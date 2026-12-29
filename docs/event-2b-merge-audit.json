@@ -29,13 +29,12 @@
  "diagnosisCounts": {
   "field_missing_one_side": 8,
   "field_absent_both": 18,
-  "no_candidate:time_window": 5,
+  "no_candidate:time_window": 6,
   "field_conflict:action": 8,
   "vetoed:victim_count": 1,
   "vetoed:piece_live_blog": 7,
-  "vetoed:object_state": 2,
   "vetoed:locality": 2,
-  "vetoed:piece_opinion": 3,
+  "vetoed:piece_opinion": 4,
   "no_record": 1,
   "vetoed:event_kind": 2
  },

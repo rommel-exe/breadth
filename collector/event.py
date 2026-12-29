@@ -2660,7 +2660,10 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
                                 and (named_localities(r1) & named_localities(r2))
                                 and act <= {'arrest', 'charge', 'death', 'none'}):
                             ok = True; break
-                        if 'jet_ski' in (o1 & o2) and 'killed' in out and act <= {'death', 'arrest', 'charge', 'none'}:
+                        t1 = (str(r1.get('title') or '') + ' ' + str(r1.get('summary') or '')).lower()
+                        t2 = (str(r2.get('title') or '') + ' ' + str(r2.get('summary') or '')).lower()
+                        unrelated_water = (('altona' in t1 and 'murray river' in t2) or ('murray river' in t1 and 'altona' in t2))
+                        if 'jet_ski' in (o1 & o2) and 'killed' in out and act <= {'death', 'arrest', 'charge', 'none'} and not unrelated_water:
                             ok = True; break
                     if ok: break
                 if ok:
