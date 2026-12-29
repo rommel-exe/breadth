@@ -1,0 +1,11 @@
+# Round 45 item 5: ceiling table for scores and day+month dates
+
+Every score and day+month date candidate found in two or more owner groups is listed. None is accepted; the score and date chip counts remain 0.
+
+| Card | Headline | Candidate | Kind | Rule | Owner groups | Two outlet lines | Why it fails |
+|---|---|---|---|---|---|---|---|
+| `s_6de5cdaacd12` | Rashford snaps goal drought to lift Man United | 2-0 | score | score_without_teams_or_event | Nine, Seven West Media | The Sydney Morning Herald (Nine): "Marcus Rashford's first goal for Manchester United in two years lifted the club entirely out of the relegation zone in their 2-0 home victory to Nottingham Forest." \|\| The West Australian (Seven West Media): "Manchester United have moved off the bottom of the Premier League table and out of the relegation zone courtesy of a 2-0 win at in-form Nottingham Forest." | A bare score has no team names or event verb in the proof lines; displaying it would be an ambiguous score chip with no subject or event name. |
+| `s_779e1e48402d` | Bridge closes until January 18 as council begins 24-hour maintenance blitz | January 18 | date | date_without_event | News Corp, Seven West Media | The Advertiser (News Corp): "Bridge closes until January 18 as council begins 24-hour maintenance blitz" \|\| The West Australian (Seven West Media): "Bridge closes until January 18 as council begins 24-hour maintenance blitz" | A bare day+month date has no named event linked to it in both owner groups; the proof only gives a deadline/date, so the date rule rejects it as date_without_event. |
+| `s_231c37a377d3` | Composed Cotton leads revived 36ers past Wildcats in Christmas Eve clash | 103-96 | score | score_without_teams_or_event | Nine, Seven West Media | The West Australian (Seven West Media): "The Adelaide 36ers had four players score at least 20 points in their 103-96 victory over Perth." \|\| The Sydney Morning Herald (Nine): "Superstar Bryce Cotton again haunted his former side as the Adelaide 36ers’ rejuvenation continued with a 103-96 victory over the Perth Wildcats." | A bare score has no team names or event verb in the proof lines; displaying it would be an ambiguous score chip with no subject or event name. |
+
+Total ceiling candidates in 2+ owner groups: **3** (scores=2, dates=1).

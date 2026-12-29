@@ -10190,7 +10190,7 @@ _ROUND41_NICKNAME_CONTEXT = {
     "Hawks": ("illawarra", "nbl"),
 }
 _ROUND41_SPECIAL_EXTRACT = tuple(sorted(
-    _ROUND41_NAMED_ENTITY_ALLOW | _ROUND41_FULL_TEAM_ALLOW | {"Roosters"},
+    _ROUND41_NAMED_ENTITY_ALLOW | _ROUND41_FULL_TEAM_ALLOW | {"Roosters", "Supré"},
     key=len, reverse=True,
 ))
 
@@ -10427,7 +10427,17 @@ def _round42_display_name(element: str, kind: str, outlets: list[dict]) -> dict 
 
 
 def _round42_proof_ok(proof_key: str, qualifier: str | None, text: str) -> bool:
-    if not _round39_contains_key(proof_key, text):
+    found = _round39_contains_key(proof_key, text)
+    if not found:
+        m = re.match(r"^(\d[\d,.]*)\s+(.+)$", str(proof_key or ""))
+        if m:
+            num, rest = m.group(1), m.group(2)
+            canon = _round39_canon(text)
+            found = bool(re.search(
+                r"(?<![a-z0-9])" + re.escape(num) + r"(?:\s+[a-z][a-z’'-]*){0,2}\s+" + re.escape(rest) + r"(?![a-z0-9])",
+                canon,
+            ))
+    if not found:
         return False
     if qualifier and not _round39_contains_key(_round39_key(qualifier), text):
         return False
@@ -10636,14 +10646,23 @@ def _round43_chip_role_ok(line: str, proof_key: str, qualifier: str | None = Non
             k -= 1
             steps += 1
         immediate_role_prefix = start > 0 and bases[start - 1] in _ROUND44_ROLE_PREFIX_WORDS
+        if start > 0:
+            prev_base = bases[start - 1]
+            has_prior_verb = any(_round43_is_verb(tok) for tok in raw_tokens[:start])
+            if prev_base in _ROUND45_OPPONENT_PREPS and has_prior_verb:
+                return True
+            if prev_base in {"partner", "wife", "husband", "fiance", "fiancee", "girlfriend", "boyfriend"} and has_prior_verb:
+                return True
         if prep_found and not immediate_role_prefix:
-            continue
+            if not (start > 0 and bases[start - 1] in _ROUND45_OPPONENT_PREPS):
+                continue
         # A chip directly modifying a following noun (AFL player, Trump banners)
         # is a noun-phrase modifier, unless the possessive marks the whole NP as
         # the clause subject/object.
         if not possessive and end < len(bases):
             nxt = bases[end]
-            if not (_round43_is_verb(nxt) or nxt in _ROUND43_PREPS or nxt in _ROUND43_DETERMINERS
+            if nxt not in _ROUND45_NAME_CONTINUATION and not (
+                    _round43_is_verb(nxt) or nxt in _ROUND43_PREPS or nxt in _ROUND43_DETERMINERS
                     or nxt in {"and", "or", "but", "as", "while", "after", "before", "when", "that", "which", "who", "to"}):
                 continue
         verb_indices = [i for i, tok in enumerate(raw_tokens) if _round43_is_verb(tok) and not (start <= i < end)]
@@ -10711,8 +10730,11 @@ _ROUND44_PLACE_SUFFIXES = frozenset({
 _ROUND44_ROLE_PREFIX_WORDS = _ROUND43_PERSON_TITLES | frozenset({
     "captain", "coach", "president", "prime", "minister", "senator", "ceo", "chief",
     "boss", "spokesman", "spokeswoman", "player", "rapper", "artist", "singer",
-    "actor", "actress", "director", "author",
+    "actor", "actress", "director", "author", "partner", "wife", "husband",
+    "fiance", "fiancee", "girlfriend", "boyfriend", "son", "daughter", "father",
+    "mother", "brother", "sister", "former", "defending", "reigning", "champion",
 })
+_ROUND45_OPPONENT_PREPS = frozenset({"against", "over", "past", "versus", "vs", "v", "beat", "beats", "downed", "toppled"})
 _ROUND44_EVENT_NOUNS = frozenset({
     "test", "tests", "cup", "open", "final", "finals", "championship",
     "championships", "series", "match", "derby", "games", "olympics", "prix",
@@ -10863,12 +10885,212 @@ def _round44_person_chip_bad(element: str, support_lines: list[str]) -> bool:
     return True
 
 
+# ---- Round 45: audit trail, subject rule and clean one-article proof lines --
+_ROUND45_BROAD_NAME_BLOCK = frozenset({
+    "australia", "australian", "australians", "nsw", "new south wales", "victoria",
+    "queensland", "south australia", "western australia", "northern territory", "act",
+    "sydney", "melbourne", "brisbane", "perth", "adelaide", "canberra", "hobart",
+    "darwin", "china", "chinese", "cuba", "cuban", "russia", "russian", "ukraine",
+    "ukrainian", "israel", "israeli", "iran", "iranian", "lebanon", "lebanese",
+    "united states", "us", "usa", "america", "american", "uk", "britain", "british",
+    "england", "english", "india", "indian", "new zealand", "south africa", "brazil",
+    "france", "french", "germany", "german", "japan", "japanese", "canada", "canadian",
+    "palestine", "gaza", "hezbollah", "hamas", "afghanistan", "pakistan", "bangladesh",
+})
+_ROUND45_VENUE_ALLOW = frozenset({
+    "mcg", "scg", "marvel stadium", "optus stadium", "adelaide oval", "suncorp stadium",
+    "allianz stadium", "accor stadium", "rod laver arena", "qudos bank arena",
+    "north west shelf",
+})
+_ROUND45_LIVE_MARKER_RE = re.compile(
+    r"\blive\s+(?:updates?|blog|coverage|feed|stream)\b|\bfollow\s+live\b|\bwatch\s+live\b|\bread\s+more\b|"
+    r"\bget\s+our\s+breaking\s+news\b|\bfree\s+app\b|\bnewsletter\b|\bpodcast\b|"
+    r"\bclick\s+here\b|\bsign\s+up\b|\bsubscribe\b",
+    re.I,
+)
+_ROUND45_LINK_FRAGMENT_RE = re.compile(
+    r"https?://|www\.|\.(?:com|au|org|net|co\.uk)(?:/|\b)|\?[a-z0-9_]+=|#(?:[a-z]|[0-9])|"
+    r"%[0-9a-f]{2}|utm_|&amp;|\.\.\.|\u2026",
+    re.I,
+)
+_ROUND45_CONTEXT_SINGLE_ALLOW = frozenset({
+    "tasmania", "leeds", "hull", "havana", "logan", "nepal", "mexico", "cameroon",
+    "serbia", "kyiv", "moscow", "bega", "porto", "belo", "bicheno", "dubai",
+    "auckland", "wellington", "canberra", "adelaide", "perth", "darwin", "hobart",
+    "lithuania", "venezuela", "colombia", "brazil", "chile", "argentina", "spain",
+    "france", "germany", "italy", "japan", "china", "india", "canada", "scotland",
+    "england", "wales", "ireland", "norway", "sweden", "finland", "poland",
+})
+_ROUND45_EVIDENCE_ALLOW = frozenset({"kpmg", "kpmg international", "deloitte", "pwc", "ey"})
+_ROUND45_VERB_EXTRA = re.compile(
+    r"\b(?:expose[sd]?|desert[s]?|sinks?|sank|earns?|earned|lands?|landed|brings?|brought|keeps?|kept|throws?|threw|steps?|stepped|firms?|firmed|bolsters?|bolstered|sparks?|sparked|triggers?|triggered|defends?|defended|denies?|denied|admits?|admitted|expects?|expected|warns?|warned)\b", re.I,
+)
+_ROUND45_BRAND_ALLOW = frozenset({"supre", "supré", "cotton on", "electrolux", "bunnings", "kpmg", "woodside", "fortescue", "virgin", "newspoll", "meta"})
+_ROUND45_INSTITUTION_ALLOW = frozenset({"high court", "supreme court", "federal court", "district court", "magistrates court", "united nations", "european union", "world health organization", "australian open"})
+
+
+_ROUND45_NAME_CONTINUATION = frozenset({
+    "international", "group", "australia", "australian", "global", "energy", "metals",
+    "warehouse", "foundation", "airlines", "airways", "bank", "university", "club",
+    "city", "council", "government", "commission", "party", "court", "police",
+    "company", "corporation", "trust", "institute", "association", "union", "network",
+    "media", "news", "press", "times", "post", "herald", "guardian", "afl", "nrl",
+    "fc", "racing", "cricket", "football", "rugby", "league", "opera", "symphony",
+    "theatre", "theater", "hotel", "museum", "park", "stadium", "ground", "oval",
+})
+
+_ROUND45_SLUG_JOIN_RE = re.compile(r"(?<![A-Za-z0-9])[a-z0-9]{2,}(?:-[a-z0-9]{2,}){2,}(?![A-Za-z0-9])")
+_ROUND45_SENTENCE_END_RE = re.compile(r"[.!?][\"\u201d\u2019']?$")
+_ROUND45_GLUED_HEADLINE_RE = re.compile(r"\s+[-\u2013\u2014]\s+")
+
+
+def _round45_norm(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "").replace("\u2019", "'")).strip().lower()
+
+
+def _round45_contains(hay: str, phrase: str) -> bool:
+    needle = _round45_norm(phrase)
+    if not needle:
+        return False
+    return bool(re.search(r"(?<![a-z0-9])" + re.escape(needle) + r"(?![a-z0-9])", hay))
+
+
+def _round45_has_verb(text: str) -> bool:
+    if _round36_has_finite_verb(text) or _ROUND39_EXTRA_VERB.search(str(text or "")) or _ROUND45_VERB_EXTRA.search(str(text or "")):
+        return True
+    return any(_round43_is_verb(tok) for tok in _round43_tokens(str(text or "")))
+
+
+def _round45_one_component(line: str, outlet: dict) -> bool:
+    needle = re.sub(r"\s+", " ", str(line or "")).strip()
+    if not needle:
+        return False
+    for comp in _round40_active_components(outlet):
+        if needle in re.sub(r"\s+", " ", comp).strip():
+            return True
+    return False
+
+
+def _round45_line_clean(line: str, outlet: dict, key: str | None = None) -> bool:
+    raw = re.sub(r"\s+", " ", str(line or "")).strip()
+    if not raw or len(raw.split()) < 3 or len(raw.split()) > 40:
+        return False
+    start_text = raw.lstrip("\"'\u201c\u2018([ \u2014-\u2013")
+    if not start_text or not (start_text[:1].isupper() or start_text[:1].isdigit() or start_text[:1] == "$"):
+        return False
+    if key and not _round42_proof_ok(key, None, raw):
+        return False
+    if _ROUND45_LIVE_MARKER_RE.search(raw) or _ROUND45_LINK_FRAGMENT_RE.search(raw):
+        return False
+    if _ROUND45_SLUG_JOIN_RE.search(raw) or _ROUND45_GLUED_HEADLINE_RE.search(raw):
+        return False
+    if re.search(r"[.!?]\s+[A-Z0-9$]", raw):
+        return False
+    if _round39_dangle(raw) or _ROUND37_BAD_START.search(raw):
+        return False
+    if re.search(r"\s[a-z]$", raw):
+        return False
+    if not _round45_one_component(raw, outlet):
+        return False
+    if _ROUND45_SENTENCE_END_RE.search(raw):
+        return True
+    # A complete title/headline component with a finite verb is a title boundary
+    # only when the whole component is the proof line and it is not truncated.
+    for comp in _round40_active_components(outlet):
+        c = re.sub(r"\s+", " ", comp).strip()
+        if raw == c and len(raw.split()) <= 30 and not raw.endswith(("...", "\u2026")):
+            if _round45_has_verb(raw):
+                return True
+    return False
+
+
+def _round45_proof_lines(outlet: dict) -> list[str]:
+    """Return clean one-sentence proof candidates from active article text."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for comp in _round40_active_components(outlet):
+        text = re.sub(r"\s+", " ", comp).strip()
+        if not text:
+            continue
+        sentences = [
+            s.strip() for s in re.split(r"(?<=[.!?])(?=\s+[A-Z0-9$\u201c\u2018\"'(])", text)
+            if s.strip()
+        ]
+        if sentences:
+            for sent in sentences:
+                if _round45_line_clean(sent, outlet):
+                    key = _round38_norm(sent)
+                    if key not in seen:
+                        seen.add(key)
+                        out.append(sent)
+        if not sentences:
+            if _round45_line_clean(text, outlet):
+                key = _round38_norm(text)
+                if key not in seen:
+                    seen.add(key)
+                    out.append(text)
+    return out
+
+
+def _round45_first_detail_text(story: dict) -> str:
+    detail = story.get("detail")
+    if isinstance(detail, dict) and str(detail.get("text") or "").strip():
+        return str(detail.get("text") or "")
+    for item in story.get("details") or []:
+        if isinstance(item, dict) and str(item.get("text") or "").strip():
+            return str(item.get("text") or "")
+    return ""
+
+
+def _round45_subject_ok(story: dict, element: str, proof_key: str) -> bool:
+    hay = _round45_norm(str(story.get("headline") or "") + " || " + _round45_first_detail_text(story))
+    return _round45_contains(hay, element) or (_round45_contains(hay, proof_key) if proof_key else False)
+
+
+def _round45_context_candidate(element: str, kind: str, state: dict | None = None) -> bool:
+    if kind != "name":
+        return False
+    key = _round39_key(element)
+    if not key or _round43_is_umbrella(element) or key in _ROUND45_BROAD_NAME_BLOCK:
+        return False
+    if key in _ROUND45_VENUE_ALLOW or _round44_place_like(element) or _round44_place_like(key):
+        return True
+    if key == "qantas":
+        return False
+    if key in _ROUND43_SINGLE_TOKEN_NONPERSON:
+        return True
+    if key in _ROUND45_BRAND_ALLOW or key in _ROUND45_INSTITUTION_ALLOW:
+        return True
+    return False
+
+
+def _round45_context_name_allowed(element: str, proof_key: str, support_lines: list[str], state: dict | None = None) -> bool:
+    if not support_lines or not any(_round45_has_verb(str(ln)) for ln in support_lines):
+        return False
+    if not _round45_context_candidate(element, "name", state):
+        return False
+    key = _round39_key(element)
+    if state:
+        total = int(state.get("total") or 0)
+        df = _round39_document_frequency(state, key)
+        if total and df / total > 0.015:
+            return False
+    return True
+
+
 def _round43_chip_reject_reason(element: str, kind: str, proof_key: str, qualifier: str | None,
                                support_lines: list[str], key: str | None = None) -> str | None:
     key = key or _round39_key(element)
+    if key in {"afl", "nrl", "ufc", "ndis"}:
+        return "umbrella_topic_chip"
     role_ok = any(_round43_chip_role_ok(ln, proof_key, qualifier, element) for ln in support_lines)
     if (_round43_is_umbrella(element) or _round43_is_umbrella(proof_key)) and not role_ok:
         return "umbrella_topic_chip"
+    context_name = kind == "name" and _round45_context_name_allowed(element, proof_key, support_lines)
+    if context_name:
+        return None
+    if kind == "name" and (key in _ROUND45_INSTITUTION_ALLOW or proof_key in _ROUND45_INSTITUTION_ALLOW):
+        return None
     if kind == "name" and _round44_is_work_title(element, proof_key, support_lines):
         return None
     if kind == "name" and _round44_person_chip_bad(element, support_lines):
@@ -11443,19 +11665,19 @@ def _round39_extract_elements(text: str) -> list[tuple[str, str]]:
                 continue
             prev_adj = idx > 0 and matches[idx - 1].end() <= pos0 and text[matches[idx - 1].end():pos0].strip() == ""
             next_adj = idx + 1 < len(matches) and matches[idx + 1].start() >= pos1 and text[pos1:matches[idx + 1].start()].strip() == ""
-            low = tok.lower().replace("\u2019", "'")
+            low = tok.lower().replace("\u2019", "'").strip("'")
             if low.endswith("'s"):
                 low = low[:-2]
-            if not low or low in _ROUND39_NAME_SKIP_FIRST or low in _ROUND39_COMMON_SINGLE or low in _ROUND39_ACRONYMS_BLOCK:
+            if not low or low in _ROUND39_NAME_SKIP_FIRST or (low in _ROUND39_COMMON_SINGLE and low not in _ROUND45_CONTEXT_SINGLE_ALLOW) or low in _ROUND39_ACRONYMS_BLOCK:
                 continue
             if low in _ROUND39_GENERIC_WORDS:
                 continue
             if low in _ROUND39_HOLIDAYS or low in _ROUND39_WEEKDAYS or low in _ROUND39_MONTHS:
                 continue
             is_acronym = tok.isupper() and len(tok) >= 3
-            if not is_acronym and (prev_adj or next_adj):
+            if not is_acronym and (prev_adj or next_adj) and low not in _ROUND45_CONTEXT_SINGLE_ALLOW:
                 continue
-            val = re.sub(r"[\u2019']s$", "", tok)
+            val = re.sub(r"[\u2019']s$", "", tok).strip("\u2019'")
             if len(val) < 2 or overlap(pos0, pos1):
                 continue
             found.append((pos0, pos1, val, "name"))
@@ -11611,8 +11833,9 @@ def _round39_build_agreements(story: dict, state: dict) -> list[dict]:
             rows_by_group.setdefault(group, []).append((outlet, line))
         group_best: list[tuple[tuple, str, dict, str]] = []
         for group, items in rows_by_group.items():
-            outlet, line = sorted(items, key=lambda it: (_round39_line_score(it[1]), _round37_outlet_id(it[0])))[0]
-            group_best.append((_round39_line_score(line), group, outlet, line))
+            outlet, line = sorted(items, key=lambda it: (_round43_line_rank(it[1], rec["proofKey"], rec["qualifier"]), _round37_outlet_id(it[0])))[0]
+            rank = _round43_line_rank(line, rec["proofKey"], rec["qualifier"])
+            group_best.append((rank, group, outlet, line))
         group_best.sort(key=lambda row: (row[0], row[1], _round37_outlet_id(row[2])))
         chosen = group_best[:2]
         if len(chosen) < 2:
@@ -11678,7 +11901,7 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
         if not oid or not group:
             continue
         components = _round40_active_components(outlet)
-        clauses = _round40_active_clauses(outlet)
+        proof_lines = _round45_proof_lines(outlet)
         seen_in_outlet: set[str] = set()
         for text in components:
             for display, kind in _round39_extract_elements(text):
@@ -11687,7 +11910,10 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
                     continue
                 if kind == "name":
                     if not _round40_name_evidence_ok(display, eligible):
-                        continue
+                        if not (_round45_context_candidate(display, kind, state)
+                                or _round45_context_candidate(_round39_key(display), kind, state)
+                                or _round39_key(display) in _ROUND45_EVIDENCE_ALLOW):
+                            continue
                     info = _round42_display_name(display, kind, eligible)
                     if info is None:
                         continue
@@ -11696,7 +11922,9 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
                     qualifier = info["qualifier"]
                     team_nickname = info["teamNickname"]
                     if _round40_blocked(display, kind, state) or _round40_blocked(norm_display, kind, state):
-                        continue
+                        if not (_round45_context_candidate(norm_display, kind, state)
+                                or _round45_context_candidate(display, kind, state)):
+                            continue
                     key = _round39_key(norm_display)
                     if not key:
                         continue
@@ -11737,8 +11965,9 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
                     rec["teamNickname"] = team_nickname
                 rec["carry_groups"].setdefault(group, set()).add(oid)
                 good = [
-                    ln for ln in clauses
-                    if _round39_line_ok(ln, rec["proofKey"], outlet)
+                    ln for ln in proof_lines
+                    if _round45_line_clean(ln, outlet, rec["proofKey"])
+                    and _round45_has_verb(ln)
                     and _round42_proof_ok(rec["proofKey"], rec["qualifier"], ln)
                 ]
                 if good:
@@ -11762,8 +11991,9 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
             if oid in rec["outlet_rows"]:
                 continue
             good = [
-                ln for ln in _round40_active_clauses(outlet)
-                if _round39_line_ok(ln, rec["proofKey"], outlet)
+                ln for ln in _round45_proof_lines(outlet)
+                if _round45_line_clean(ln, outlet, rec["proofKey"])
+                and _round45_has_verb(ln)
                 and _round42_proof_ok(rec["proofKey"], rec["qualifier"], ln)
             ]
             if good:
@@ -11779,7 +12009,9 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
             continue
         display = rec["display"]
         kind = rec["kind"]
-        if not _round40_element_rare(state, rec["proofKey"], kind):
+        support_now = [str(ln) for _o, ln in rec["outlet_rows"].values()]
+        context_now = kind == "name" and _round45_context_name_allowed(display, rec["proofKey"], support_now, state)
+        if not context_now and not _round40_element_rare(state, rec["proofKey"], kind):
             continue
         df = _round39_document_frequency(state, rec["proofKey"])
         candidates.append((display, kind, df, rec))
@@ -11813,8 +12045,9 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
             rows_by_group.setdefault(group, []).append((outlet, line))
         group_best: list[tuple[tuple, str, dict, str]] = []
         for group, items in rows_by_group.items():
-            outlet, line = sorted(items, key=lambda it: (_round39_line_score(it[1]), _round37_outlet_id(it[0])))[0]
-            group_best.append((_round39_line_score(line), group, outlet, line))
+            outlet, line = sorted(items, key=lambda it: (_round43_line_rank(it[1], rec["proofKey"], rec["qualifier"]), _round37_outlet_id(it[0])))[0]
+            rank = _round43_line_rank(line, rec["proofKey"], rec["qualifier"])
+            group_best.append((rank, group, outlet, line))
         group_best.sort(key=lambda row: (row[0], row[1], _round37_outlet_id(row[2])))
         chosen = group_best[:2]
         if len(chosen) < 2:
@@ -11845,12 +12078,15 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
             "outlets": outlet_rows,
             "proofKey": rec["proofKey"],
         }
+        proof_texts = [str(row.get("line") or "") for row in outlet_rows]
         reject = _round43_chip_reject_reason(
-            display, kind, rec["proofKey"], rec.get("qualifier"),
-            [str(row.get("line") or "") for row in outlet_rows], key=rec["key"],
+            display, kind, rec["proofKey"], rec.get("qualifier"), proof_texts, key=rec["key"],
         )
         if reject:
             story.setdefault("agreementRejectedReasons", []).append(reject)
+            continue
+        if not _round45_subject_ok(story, display, rec["proofKey"]):
+            story.setdefault("agreementRejectedReasons", []).append("chip_not_in_headline_or_first_detail")
             continue
         if rec.get("qualifier"):
             agreement["qualifier"] = rec["qualifier"]
@@ -11860,6 +12096,164 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
         used.append(key)
         used_dedupe.add(dedupe_key)
     return agreements
+
+
+def _round45_rejected_candidate_audit(story: dict, state: dict) -> list[dict]:
+    """Round 45: every rejected candidate with its rule and two outlet lines."""
+    outlets = [o for o in story.get("outlets") or [] if isinstance(o, dict)]
+    eligible = [o for o in outlets if _round40_active_components(o)]
+    accepted = {_round39_key(a.get("element") or "") for a in story.get("agreements") or [] if isinstance(a, dict)}
+    occurrences: dict[str, dict] = {}
+    for outlet in eligible:
+        oid = _round37_outlet_id(outlet)
+        group = _round37_outlet_group(outlet)
+        if not oid or not group:
+            continue
+        proof_lines = _round45_proof_lines(outlet)
+        clauses = _round40_active_clauses(outlet)
+        seen_here: set[str] = set()
+        for text in _round40_active_components(outlet):
+            for display, kind in _round39_extract_elements(text):
+                key = _round39_key(display)
+                if not key or key in seen_here:
+                    continue
+                seen_here.add(key)
+                rec = occurrences.setdefault(key, {
+                    "key": key, "display": display, "kind": kind,
+                    "groups": set(), "rows": {}, "outlets": set(),
+                })
+                if len(display) > len(rec["display"]):
+                    rec["display"] = display
+                rec["groups"].add(group)
+                rec["outlets"].add(oid)
+                if oid in rec["rows"]:
+                    continue
+                line = None
+                for ln in proof_lines:
+                    if _round39_contains_key(key, ln):
+                        line = ln
+                        break
+                if line is None:
+                    for ln in clauses:
+                        if _round39_contains_key(key, ln):
+                            line = ln
+                            break
+                if line is None:
+                    for ln in proof_lines:
+                        if _round39_contains_key(key, ln):
+                            line = ln
+                            break
+                if line is None:
+                    # Use the shortest active sentence/component that holds it.
+                    candidates = [ln for ln in re.split(r"(?<=[.!?])\s+", " ".join(_round40_active_components(outlet))) if _round39_contains_key(key, ln)]
+                    line = candidates[0].strip() if candidates else ""
+                if line:
+                    rec["rows"][oid] = (outlet, line)
+    entries: list[dict] = []
+    for key, rec in sorted(occurrences.items()):
+        if key in accepted or len(rec["groups"]) < 2:
+            continue
+        rows = list(rec["rows"].values())
+        chosen: list[tuple[dict, str]] = []
+        used_groups: set[str] = set()
+        for outlet, line in rows:
+            g = _round37_outlet_group(outlet)
+            if g in used_groups:
+                continue
+            used_groups.add(g)
+            chosen.append((outlet, line))
+            if len(chosen) >= 2:
+                break
+        if len(chosen) < 2:
+            continue
+        display = rec["display"]
+        kind = rec["kind"]
+        lines = [str(ln) for _o, ln in chosen]
+        proof_key = _round39_key(display)
+        qualifier = None
+        team_nickname = None
+        rule = None
+        if story.get("followUpGroup"):
+            rule = "title_follow_up_never_counts"
+        elif not _round40_copy_ok(story):
+            rule = "copy_guard_joined_text_identical"
+        if rule is None:
+            if kind == "name":
+                info = _round42_display_name(display, kind, eligible)
+                if info is None:
+                    rule = "display_name_unusable"
+                else:
+                    display = info["element"]
+                    proof_key = info["proofKey"]
+                    qualifier = info["qualifier"]
+                    team_nickname = info["teamNickname"]
+            if rule is None:
+                context_now = kind == "name" and _round45_context_name_allowed(display, proof_key, lines, state)
+                blocked_now = _round40_blocked(display, kind, state) or _round40_blocked(proof_key, kind, state)
+                if blocked_now and not context_now:
+                    rule = "blocked_or_too_common_element"
+                elif (not context_now
+                      and not _round40_element_rare(state, proof_key, kind)):
+                    rule = "blocked_or_too_common_element"
+            if rule is None:
+                rule = _round43_chip_reject_reason(display, kind, proof_key, qualifier, lines, key=key)
+            if rule is None and not _round45_subject_ok(story, display, proof_key):
+                rule = "chip_not_in_headline_or_first_detail"
+            if rule is None:
+                clean_good = []
+                for outlet, line in chosen:
+                    if any(
+                        _round45_line_clean(ln, outlet, proof_key)
+                        and _round45_has_verb(ln)
+                        and _round42_proof_ok(proof_key, qualifier, ln)
+                        for ln in _round45_proof_lines(outlet)
+                    ):
+                        clean_good.append(outlet)
+                if len({_round37_outlet_group(o) for o in clean_good}) < 2:
+                    rule = "proof_line_not_clean"
+            if rule is None:
+                rule = "agreement_candidate_rejected_by_overlap_or_cap"
+        outlet_rows = []
+        for outlet, line in chosen:
+            name = str(outlet.get("outletName") or outlet.get("outlet") or "").strip()
+            outlet_rows.append({
+                "outlet": str(outlet.get("outlet") or name),
+                "outletName": name,
+                "group": _round37_outlet_group(outlet),
+                "line": line,
+            })
+        entries.append({
+            "element": display, "key": key, "kind": kind, "rule": rule,
+            "outlets": outlet_rows,
+        })
+    if not entries and not accepted and eligible:
+        reason = _round40_blocked_reason(story, state)
+        outlet_rows = []
+        seen_outlets = set()
+        for outlet in eligible:
+            oid = str(outlet.get("outlet") or outlet.get("outletName") or "").strip()
+            if not oid or oid in seen_outlets:
+                continue
+            seen_outlets.add(oid)
+            lines = _round45_proof_lines(outlet) or _round40_active_components(outlet)
+            line = str(lines[0]).strip() if lines else ""
+            if not line:
+                continue
+            outlet_rows.append({
+                "outlet": oid,
+                "outletName": str(outlet.get("outletName") or oid).strip(),
+                "group": _round37_outlet_group(outlet),
+                "line": line,
+            })
+            if len(outlet_rows) >= 2:
+                break
+        if outlet_rows:
+            entries.append({
+                "element": "(no shared candidate in two owner groups)",
+                "key": "", "kind": "card", "rule": reason,
+                "outlets": outlet_rows,
+            })
+    return entries
 
 
 def _round40_blocked_reason(story: dict, state: dict) -> str:
@@ -12008,6 +12402,172 @@ def _round36_event_merge_key(story: dict) -> tuple:
         return ("cuba-us-strike",)
     return ("id", str(story.get("id") or ""))
 
+_ROUND45_MERGE_VERB_STOP = frozenset({
+    "is", "are", "was", "were", "be", "been", "being", "has", "have", "had",
+    "do", "does", "did", "will", "would", "can", "could", "may", "might",
+    "must", "shall", "should", "test", "cup", "say", "says", "said", "tell",
+    "tells", "told", "call", "calls", "called", "make", "makes", "made",
+    "take", "takes", "took", "get", "gets", "got", "new", "set", "sets",
+    "use", "uses", "used",
+})
+
+
+def _round45_merge_tokens(headline: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+(?:[-'][a-z0-9]+)*", str(headline or "").lower().replace("\u2019", "'")))
+
+
+def _round45_merge_allowlist(stories: list[dict]) -> list[str]:
+    allow: set[str] = set()
+    for value in (
+        set(getattr(_round41_placeholder := None, "", []) or []) if False else set(_ROUND41_PLACE_NAMES)
+    ) | set(_ROUND41_NAMED_ENTITY_ALLOW) | set(_ROUND41_FULL_TEAM_ALLOW) | set(_ROUND42_TEAM_TABLE.values()) | set(_ROUND43_UMBRELLA_TOPICS):
+        if isinstance(value, str) and len(value.strip()) >= 2:
+            allow.add(value.strip())
+    for story in stories:
+        headline = str(story.get("headline") or "")
+        for display, kind in _round39_extract_elements(headline):
+            if (
+                kind == "name"
+                and len(display) >= 3
+                and display not in {"Christmas", "Boxing", "New Year"}
+                and not _round41_is_place_name(display)
+                and not _round41_is_holiday_name(display)
+                and not _round40_place_phrase_blocks(display)
+                and _round40_name_ok(display, 5)
+            ):
+                allow.add(display)
+    return sorted({x for x in allow if len(x) >= 3}, key=lambda x: (-len(x), x))
+
+
+def _round45_merge_headline_entities(headline: str, allow: list[str]) -> set[str]:
+    low = str(headline or "").lower().replace("\u2019", "'")
+    found: set[str] = set()
+    for entity in allow:
+        needle = entity.lower().replace("\u2019", "'")
+        if len(needle) < 4 and " " not in needle:
+            continue
+        if needle in low and re.search(r"(?<![a-z0-9])" + re.escape(needle) + r"(?![a-z0-9])", low):
+            found.add(entity)
+    return found
+
+
+def _round45_merge_parse_dt(value) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat(str(value or "").replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def _round45_merge_key_a_pairs(stories: list[dict]) -> list[tuple[str, str]]:
+    allow = _round45_merge_allowlist(stories)
+    entities: dict[str, set[str]] = {}
+    df: dict[str, int] = {}
+    for story in stories:
+        found = _round45_merge_headline_entities(str(story.get("headline") or ""), allow)
+        sid = str(story.get("id") or "")
+        entities[sid] = found
+        for entity in found:
+            low = entity.lower()
+            df[low] = df.get(low, 0) + 1
+    rare_limit = max(1, int(len(stories) * 0.03))
+    items = []
+    for story in stories:
+        if story.get("sameOwnerCopy") or story.get("syndicated") or story.get("nonNews") or story.get("followUpGroup"):
+            continue
+        groups = {
+            str(o.get("group") or "") for o in story.get("outlets") or []
+            if isinstance(o, dict) and o.get("group")
+        }
+        dt = _round45_merge_parse_dt(story.get("published"))
+        sid = str(story.get("id") or "")
+        headline = str(story.get("headline") or "")
+        tokens = _round45_merge_tokens(headline)
+        verbs = {tok for tok in tokens if _round43_is_verb(tok) and tok not in _ROUND45_MERGE_VERB_STOP}
+        if not groups or dt is None or not entities.get(sid) or not verbs:
+            continue
+        rare = {entity for entity in entities[sid] if df.get(entity.lower(), 0) <= rare_limit}
+        if not rare:
+            continue
+        items.append({"id": sid, "groups": groups, "dt": dt, "ents": entities[sid], "rare": rare, "verbs": verbs})
+    pairs: set[tuple[str, str]] = set()
+    for i, left in enumerate(items):
+        for right in items[i + 1:]:
+            if left["groups"] & right["groups"]:
+                continue
+            if not ((left["rare"] & right["ents"]) & right["rare"]):
+                continue
+            if not (left["verbs"] & right["verbs"]):
+                continue
+            if abs((left["dt"] - right["dt"]).total_seconds()) / 3600.0 > 12.0:
+                continue
+            a, b = left["id"], right["id"]
+            if a > b:
+                a, b = b, a
+            pairs.add((a, b))
+    return sorted(pairs)
+
+
+def _round45_merge_key_a(stories: list[dict]) -> list[dict]:
+    pairs = _round45_merge_key_a_pairs(stories)
+    if not pairs:
+        return stories
+    parent = {str(s.get("id") or ""): str(s.get("id") or "") for s in stories}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a, b in pairs:
+        if a not in parent or b not in parent:
+            continue
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+    groups: dict[str, list[dict]] = {}
+    order: list[str] = []
+    for story in stories:
+        root = find(str(story.get("id") or ""))
+        if root not in groups:
+            order.append(root)
+        groups.setdefault(root, []).append(story)
+    out: list[dict] = []
+    for root in order:
+        items = groups[root]
+        if len(items) == 1:
+            out.append(items[0])
+            continue
+        items = sorted(items, key=lambda s: (str(s.get("published") or ""), str(s.get("id") or "")))
+        keeper = items[-1]
+        have = {str(o.get("outlet") or "") for o in keeper.get("outlets") or [] if isinstance(o, dict)}
+        extra_outlets: list[dict] = []
+        for older in items[:-1]:
+            for outlet in older.get("outlets") or []:
+                if not isinstance(outlet, dict):
+                    continue
+                oid = str(outlet.get("outlet") or "")
+                if oid in have:
+                    continue
+                cp = dict(outlet)
+                cp["headline"] = "Earlier: " + str(cp.get("headline") or "")
+                extra_outlets.append(cp)
+                have.add(oid)
+        keeper["outlets"] = list(keeper.get("outlets") or []) + extra_outlets
+        keeper["outletCount"] = len(keeper["outlets"])
+        keeper["ownerGroups"] = sorted({str(o.get("group") or "") for o in keeper["outlets"] if isinstance(o, dict) and o.get("group")})
+        keeper["ownerGroupCount"] = len(keeper["ownerGroups"])
+        links = list(keeper.get("articleLinks") or [])
+        for older in items[:-1]:
+            for link in older.get("articleLinks") or []:
+                if link not in links:
+                    links.append(link)
+        keeper["articleLinks"] = links
+        out.append(keeper)
+    return out
+
+
 def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:
     groups: dict[tuple, list[dict]] = {}
     order: list[tuple] = []
@@ -12049,7 +12609,7 @@ def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:
                     links.append(link)
         keeper["articleLinks"] = links
         out.append(keeper)
-    return out
+    return _round45_merge_key_a(out)
 
 def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None = None, corpus_state: dict | None = None) -> list[dict]:
     stories = _round36_merge_event_dupes(stories)
@@ -12081,6 +12641,14 @@ def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None =
         story["details"] = details
         story["detail"] = details[0] if details else None
         story["agreements"] = _round40_build_agreements(story, state)
+        story["agreementRejectedCandidates"] = _round45_rejected_candidate_audit(story, state)
+        if story["agreementRejectedCandidates"]:
+            merged_reasons = list(story.get("agreementRejectedReasons") or [])
+            for entry in story["agreementRejectedCandidates"]:
+                rule = str(entry.get("rule") or "")
+                if rule and rule not in merged_reasons:
+                    merged_reasons.append(rule)
+            story["agreementRejectedReasons"] = merged_reasons
         story.pop("agreementBlockedReason", None)
         if not details and not story["agreements"] and int(story.get("outletCount") or 0) > 1 and not story.get("sameOwnerCopy") and not story.get("syndicated") and not story.get("nonNews"):
             for outlet in story.get("outlets") or []:

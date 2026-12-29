@@ -1,0 +1,288 @@
+{
+ "round": 45,
+ "seed": 4242,
+ "sample_size": 100,
+ "precision_floor": 0.95,
+ "best_key": "a",
+ "keys": {
+  "a": {
+   "name": "headline rare entity + shared headline event verb + published within 12 hours",
+   "definition": "Headline named entity from allowlist with document frequency <= 3% of stories (<=50/1668), shared headline event verb (Round 43 verb recognizer minus auxiliaries/copulas/generic non-event stoplist), published within 12 hours, disjoint owner groups, eligible stories only.",
+   "decision": "ship",
+   "allow_retired_after_ship": true,
+   "rows": [
+    {
+     "a": "s_057d28da75b5",
+     "b": "s_8c68cfeefc24",
+     "a_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+     "b_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+     "verdict": "merge",
+     "class": "exact_same_headline_same_event",
+     "reason": "Same Sydney to Hobart leading story: identical headline, same Tribeca LOYAL lead and two retirements; Seven West Media vs News Corp, 11.31 hours apart.",
+     "shared_entity": [
+      "LOYAL",
+      "Tribeca LOYAL",
+      "Tribeca Loyal",
+      "hobart"
+     ],
+     "shared_verb": [
+      "retire"
+     ],
+     "document_frequency": {
+      "LOYAL": 5,
+      "Tribeca LOYAL": 10,
+      "Tribeca Loyal": 10,
+      "hobart": 28
+     },
+     "hours_apart": 11.31,
+     "a_published": "2026-12-27T04:14:54Z",
+     "b_published": "2026-12-26T16:56:00Z"
+    },
+    {
+     "a": "s_057d28da75b5",
+     "b": "s_cdb01ded04f6",
+     "a_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+     "b_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+     "verdict": "merge",
+     "class": "exact_same_headline_same_event",
+     "reason": "Same Sydney to Hobart leading story: identical headline, same Tribeca LOYAL lead and retirements; Seven West Media vs News Corp, 8.38 hours apart.",
+     "shared_entity": [
+      "LOYAL",
+      "Tribeca LOYAL",
+      "Tribeca Loyal",
+      "hobart"
+     ],
+     "shared_verb": [
+      "retire"
+     ],
+     "document_frequency": {
+      "LOYAL": 5,
+      "Tribeca LOYAL": 10,
+      "Tribeca Loyal": 10,
+      "hobart": 28
+     },
+     "hours_apart": 8.38,
+     "a_published": "2026-12-27T04:14:54Z",
+     "b_published": "2026-12-26T19:52:00Z"
+    },
+    {
+     "a": "s_72134453db0c",
+     "b": "s_90caf8277ef8",
+     "a_headline": "Australia joins condemnation of US attack on Cuba",
+     "b_headline": "How the US ‘precision’ attack on Cuba unfolded",
+     "verdict": "merge",
+     "class": "same_event_different_angle",
+     "reason": "Both cover the same US attack on Cuba event on 28 December: Australian reaction story and US attack explainer; Seven West Media vs Guardian/News Corp, 5.5 hours apart.",
+     "shared_entity": [
+      "cuba"
+     ],
+     "shared_verb": [
+      "attack"
+     ],
+     "document_frequency": {
+      "cuba": 16
+     },
+     "hours_apart": 5.5,
+     "a_published": "2026-12-28T22:28:41Z",
+     "b_published": "2026-12-28T16:58:45Z"
+    },
+    {
+     "a": "s_af19cd22b3b0",
+     "b": "s_b78b166ebec1",
+     "a_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+     "b_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+     "verdict": "merge",
+     "class": "exact_same_headline_same_event",
+     "reason": "Same David Jones voluntary administration and nine-store closure story: identical headline, same event; Seven West Media vs News Corp, 8.58 hours apart.",
+     "shared_entity": [
+      "David Jones"
+     ],
+     "shared_verb": [
+      "shuts"
+     ],
+     "document_frequency": {
+      "David Jones": 5
+     },
+     "hours_apart": 8.58,
+     "a_published": "2026-12-27T22:14:33Z",
+     "b_published": "2026-12-27T13:40:00Z"
+    }
+   ]
+  },
+  "b": {
+   "name": "article URL tail after the last dash (slug tail) matched + same day",
+   "definition": "Article URL text after the last dash (query/fragment stripped, length >=4, contains a digit), matched across stories published on the same day with disjoint owner groups, eligible stories only.",
+   "decision": "no_ship",
+   "allow_retired_after_ship": false,
+   "rows": [
+    {
+     "a": "s_1f1b6bff2ecb",
+     "b": "s_9a4d2a444f8a",
+     "a_headline": "The year of the Luna: when did our pet names stop being fun?",
+     "b_headline": "From sugar swaps to patient parenting: 13 wellness hacks that changed our lives in 2026",
+     "verdict": "no_merge",
+     "class": "url_tail_year_collision",
+     "reason": "Shared URL tail is only the year 2026; pet names story vs wellness hacks story, different events.",
+     "same_day": "2026-12-26",
+     "shared_slug_tail": [
+      "2026"
+     ],
+     "a_published": "2026-12-26T18:30:00Z",
+     "b_published": "2026-12-26T12:00:23Z"
+    },
+    {
+     "a": "s_1f1b6bff2ecb",
+     "b": "s_ae98061ca730",
+     "a_headline": "The year of the Luna: when did our pet names stop being fun?",
+     "b_headline": "The big books quiz of 2026",
+     "verdict": "no_merge",
+     "class": "url_tail_year_collision",
+     "reason": "Shared URL tail is only the year 2026; pet names story vs books quiz, different events.",
+     "same_day": "2026-12-26",
+     "shared_slug_tail": [
+      "2026"
+     ],
+     "a_published": "2026-12-26T18:30:00Z",
+     "b_published": "2026-12-26T09:00:18Z"
+    },
+    {
+     "a": "s_1f1b6bff2ecb",
+     "b": "s_c446837eb399",
+     "a_headline": "The year of the Luna: when did our pet names stop being fun?",
+     "b_headline": "The 21 best theatre, musicals, dance and opera shows in Australia in 2026",
+     "verdict": "no_merge",
+     "class": "url_tail_year_collision",
+     "reason": "Shared URL tail is only the year 2026; theatre shows list vs pet names story, different events.",
+     "same_day": "2026-12-26",
+     "shared_slug_tail": [
+      "2026"
+     ],
+     "a_published": "2026-12-26T18:30:00Z",
+     "b_published": "2026-12-26T19:00:31Z"
+    },
+    {
+     "a": "s_1fefefc8fd97",
+     "b": "s_d4c389527caa",
+     "a_headline": "Deadlock, denial and disowning war: how international law was undermined in 2026",
+     "b_headline": "We refused to break: 30 stories of loss, hope and resilience",
+     "verdict": "no_merge",
+     "class": "url_tail_year_collision",
+     "reason": "Shared URL tail is only the year 2026; Canberra year-in-review vs international law review, different events.",
+     "same_day": "2026-12-27",
+     "shared_slug_tail": [
+      "2026"
+     ],
+     "a_published": "2026-12-27T06:00:43Z",
+     "b_published": "2026-12-27T18:30:00Z"
+    },
+    {
+     "a": "s_3eac626711b7",
+     "b": "s_d4c389527caa",
+     "a_headline": "‘The ick to end all icks!’ It’s the TV letdowns of the year",
+     "b_headline": "We refused to break: 30 stories of loss, hope and resilience",
+     "verdict": "no_merge",
+     "class": "url_tail_year_collision",
+     "reason": "Shared URL tail is only the year 2026; Canberra year-in-review vs TV letdowns list, different events.",
+     "same_day": "2026-12-27",
+     "shared_slug_tail": [
+      "2026"
+     ],
+     "a_published": "2026-12-27T07:00:44Z",
+     "b_published": "2026-12-27T18:30:00Z"
+    },
+    {
+     "a": "s_cd77d8842a64",
+     "b": "s_d4c389527caa",
+     "a_headline": "The best of: First Dog on the Moon cartoons 2026 | First Dog on the Moon",
+     "b_headline": "We refused to break: 30 stories of loss, hope and resilience",
+     "verdict": "no_merge",
+     "class": "url_tail_year_collision",
+     "reason": "Shared URL tail is only the year 2026; First Dog cartoons gallery vs Canberra year-in-review, different events.",
+     "same_day": "2026-12-27",
+     "shared_slug_tail": [
+      "2026"
+     ],
+     "a_published": "2026-12-27T23:01:03Z",
+     "b_published": "2026-12-27T18:30:00Z"
+    },
+    {
+     "a": "s_d4c389527caa",
+     "b": "s_f34d8b960169",
+     "a_headline": "We refused to break: 30 stories of loss, hope and resilience",
+     "b_headline": "Truth and accountability: 15 Guardian Australia stories that made a difference in 2026",
+     "verdict": "no_merge",
+     "class": "url_tail_year_collision",
+     "reason": "Shared URL tail is only the year 2026; Canberra year-in-review vs Guardian Australia stories list, different events.",
+     "same_day": "2026-12-27",
+     "shared_slug_tail": [
+      "2026"
+     ],
+     "a_published": "2026-12-27T18:30:00Z",
+     "b_published": "2026-12-27T14:00:56Z"
+    }
+   ]
+  },
+  "c": {
+   "name": "stemmed headline token overlap (Jaccard) >= 0.60 + same headline named entity",
+   "definition": "Stemmed headline tokens after stopword removal; Jaccard overlap |A intersection B| / |A union B| >= 0.60; at least one shared allowlisted named entity in both headlines; disjoint owner groups, eligible stories only.",
+   "decision": "subset_of_better_ship",
+   "allow_retired_after_ship": true,
+   "rows": [
+    {
+     "a": "s_057d28da75b5",
+     "b": "s_8c68cfeefc24",
+     "a_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+     "b_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+     "verdict": "merge",
+     "class": "exact_same_headline_same_event",
+     "reason": "Same Sydney to Hobart leading story: identical headline, same Tribeca LOYAL lead and two retirements; Seven West Media vs News Corp, 11.31 hours apart.",
+     "shared_entity": [
+      "LOYAL",
+      "Tribeca LOYAL",
+      "Tribeca Loyal",
+      "hobart",
+      "sydney"
+     ],
+     "jaccard": 1.0,
+     "a_published": "2026-12-27T04:14:54Z",
+     "b_published": "2026-12-26T16:56:00Z"
+    },
+    {
+     "a": "s_057d28da75b5",
+     "b": "s_cdb01ded04f6",
+     "a_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+     "b_headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
+     "verdict": "merge",
+     "class": "exact_same_headline_same_event",
+     "reason": "Same Sydney to Hobart leading story: identical headline, same Tribeca LOYAL lead and retirements; Seven West Media vs News Corp, 8.38 hours apart.",
+     "shared_entity": [
+      "LOYAL",
+      "Tribeca LOYAL",
+      "Tribeca Loyal",
+      "hobart",
+      "sydney"
+     ],
+     "jaccard": 1.0,
+     "a_published": "2026-12-27T04:14:54Z",
+     "b_published": "2026-12-26T19:52:00Z"
+    },
+    {
+     "a": "s_af19cd22b3b0",
+     "b": "s_b78b166ebec1",
+     "a_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+     "b_headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
+     "verdict": "merge",
+     "class": "exact_same_headline_same_event",
+     "reason": "Same David Jones voluntary administration and nine-store closure story: identical headline, same event; Seven West Media vs News Corp, 8.58 hours apart.",
+     "shared_entity": [
+      "David Jones",
+      "australia"
+     ],
+     "jaccard": 1.0,
+     "a_published": "2026-12-27T22:14:33Z",
+     "b_published": "2026-12-27T13:40:00Z"
+    }
+   ]
+  }
+ }
+}

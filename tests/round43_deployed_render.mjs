@@ -29,25 +29,36 @@ const JUNK_BY_CARD = {
   s_27011636a132: ["UFC"],
 };
 const SINGLE_TOKEN_OK = new Set([
-  "kpmg", "bunnings", "fortescue", "woodside", "meta", "tiakola", "hawthorn", "35-run", "$500,000", "$11m",
+  "$500,000", "bega", "bunnings", "cameroon", "fortescue", "havana", "hezbollah",
+  "hull", "kpmg", "kyiv", "leeds", "logan", "mcg", "meta", "newspoll", "serbia",
+  "socceroos", "supré", "tasmania", "virgin",
 ]);
 const TARGET_CHIPS = [
   { id: "s_c6e229c1ad72", element: "Tony Popovic" },
+  { id: "s_c6e229c1ad72", element: "Socceroos" },
   { id: "s_8a5e55ced23e", element: "Brisbane Bullets" },
   { id: "s_8a5e55ced23e", element: "Cairns Taipans" },
   { id: "s_20bfca2bd422", element: "Sydney Roosters" },
-  { id: "s_286b549b59f3", element: "Kyiv Opera House" },
+  { id: "s_20bfca2bd422", element: "Herbie Farnworth" },
   { id: "s_6df7ce934969", element: "KPMG" },
   { id: "s_6ba08a87c029", element: "Fortescue" },
   { id: "s_777f8c5773f4", element: "Bunnings" },
   { id: "s_28e9483dc321", element: "Cricket Australia" },
   { id: "s_aec576ae9607", element: "$500,000" },
-  { id: "s_0d5c39a2b30a", element: "$11m" },
   { id: "s_8d535a29500b", element: "Altona Pier" },
-  { id: "s_6ad4373bcadf", element: "Tiakola" },
-  { id: "s_a4d03225dc54", element: "Legend Of Zelda" },
   { id: "s_f0536a87ff23", element: "Boxing Day Test" },
-  { id: "s_f0536a87ff23", element: "Pat Cummins" },
+  { id: "s_f0536a87ff23", element: "Matt Renshaw" },
+  { id: "s_05f4c9819910", element: "MCG" },
+  { id: "s_6dffdc7b9bf8", element: "MCG" },
+  { id: "s_9ad8e98f081b", element: "Donald Trump" },
+  { id: "s_9ad8e98f081b", element: "Havana" },
+  { id: "s_4d5d5bdb3f4d", element: "Yane Veselinov" },
+  { id: "s_2f05eef6f55b", element: "56 soldiers" },
+  { id: "s_a7e4be438ebe", element: "Supré" },
+  { id: "s_972a7072576c", element: "High Court" },
+  { id: "s_20cf914f0254", element: "North West Shelf" },
+  { id: "s_231c37a377d3", element: "Perth Wildcats" },
+  { id: "s_b49e7a01c1e5", element: "Perth Scorchers" },
 ];
 const NAME_RE = /^\d{1,3}\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old$/i;
 const SCORE_RE = /^\d+\s*-\s*\d+$/;
@@ -124,10 +135,16 @@ try {
     if (JSON.stringify(gotBases) !== JSON.stringify(expected)) {
       failures.push(`${item.story}: rendered chips ${JSON.stringify(item.chips)} do not match deployed chips ${JSON.stringify(expected)}`);
     }
+    const storyObj = cleanById.get(item.story);
+    const subjectText = norm(`${storyObj?.headline || ""} ${storyObj?.detail?.text || ""}`).toLowerCase();
     for (const chip of item.chips) {
       allChipCount += 1;
       const reason = junkReason(chip);
       if (reason) failures.push(`${item.story}: rendered chip ${JSON.stringify(chip)} failed: ${reason}`);
+      const base = chipBase(chip);
+      if (base && !subjectText.includes(base.toLowerCase().replace(/’/g, "'"))) {
+        failures.push(`${item.story}: rendered chip ${JSON.stringify(base)} not in card headline or first detail line`);
+      }
     }
   }
   if (rendered.length !== cleanStories.length) failures.push(`rendered ${rendered.length} clean cards, expected ${cleanStories.length}`);

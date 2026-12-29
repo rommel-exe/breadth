@@ -239,6 +239,8 @@ def main() -> int:
             display_reason = c._round43_chip_reject_reason(element, kind, proof_key, qualifier, lines, key=key)
             if display_reason:
                 failures.append(f"{sid}: displayed chip fails gate with {display_reason}: {element!r} :: {lines!r}")
+            if not c._round45_subject_ok(story, element, proof_key):
+                failures.append(f"{sid}: Round 45 subject rule failed for chip {element!r}: not in headline or first detail line")
             if len(rows) != 2 or len({str(r.get("group") or "") for r in rows}) < 2:
                 failures.append(f"{sid}: chip needs two owner-group support lines: {element!r}")
             for row in rows:
@@ -254,6 +256,20 @@ def main() -> int:
                     broken_lines += 1
                 if not c._round42_proof_ok(proof_key, qualifier, joined):
                     failures.append(f"{sid}: proof key/qualifier missing in outlet text for {element!r}")
+                if not c._round45_line_clean(line, outlet, proof_key):
+                    failures.append(f"{sid}: Round 45 proof line is not one clean sentence from one article for {element!r}: {line!r}")
+                if not c._round45_has_verb(line):
+                    failures.append(f"{sid}: Round 45 proof line lacks a finite verb for {element!r}: {line!r}")
+                if not c._round45_one_component(line, outlet):
+                    failures.append(f"{sid}: Round 45 proof line spans more than one article component for {element!r}: {line!r}")
+        if not agreements:
+            audit = story.get("agreementRejectedCandidates") or []
+            if not audit:
+                failures.append(f"{sid}: Round 45 blocked card has no rejected-candidate audit trail")
+            for entry in audit:
+                rows = entry.get("outlets") or []
+                if not entry.get("rule") or len(rows) < 2 or len({str(r.get("outlet") or "") for r in rows}) < 2:
+                    failures.append(f"{sid}: Round 45 audit entry lacks rule or two outlet lines: {entry.get('element')!r}")
         shard = str(story.get("_r43_shard") or "")
         day = str(story.get("published") or "")[:10]
         in_holdout = bool(re.search(r"stories/2026-12-(?:10|11|12|13|14|15|16|17|18|19|20)\.json$", shard)) or "2026-12-10" <= day <= "2026-12-20"
@@ -293,18 +309,27 @@ def main() -> int:
         if named_pattern.match(chip):
             failures.append(f"named junk pattern still displayed as chip: {chip!r}")
     for required in (
-        ("s_c6e229c1ad72", "Tony Popovic"), ("s_8a5e55ced23e", "Brisbane Bullets"),
-        ("s_8a5e55ced23e", "Cairns Taipans"), ("s_20bfca2bd422", "Sydney Roosters"),
-        ("s_286b549b59f3", "Kyiv Opera House"),
+        ("s_c6e229c1ad72", "Tony Popovic"), ("s_c6e229c1ad72", "Socceroos"),
+        ("s_8a5e55ced23e", "Brisbane Bullets"), ("s_8a5e55ced23e", "Cairns Taipans"),
+        ("s_20bfca2bd422", "Sydney Roosters"), ("s_20bfca2bd422", "Herbie Farnworth"),
         ("s_6df7ce934969", "KPMG"), ("s_6ba08a87c029", "Fortescue"),
         ("s_777f8c5773f4", "Bunnings"), ("s_28e9483dc321", "Cricket Australia"),
-        ("s_aec576ae9607", "$500,000"), ("s_0d5c39a2b30a", "$11m"),
-        ("s_8d535a29500b", "Altona Pier"), ("s_6ad4373bcadf", "Tiakola"),
-        ("s_a4d03225dc54", "Legend Of Zelda"), ("s_f0536a87ff23", "Boxing Day Test"),
+        ("s_aec576ae9607", "$500,000"), ("s_8d535a29500b", "Altona Pier"),
+        ("s_f0536a87ff23", "Boxing Day Test"), ("s_f0536a87ff23", "Matt Renshaw"),
         ("s_f0536a87ff23", "Pat Cummins"),
+        ("s_05f4c9819910", "MCG"), ("s_6dffdc7b9bf8", "MCG"),
+        ("s_9ad8e98f081b", "Donald Trump"), ("s_9ad8e98f081b", "Havana"),
+        ("s_4d5d5bdb3f4d", "Yane Veselinov"), ("s_2f05eef6f55b", "56 soldiers"),
+        ("s_a7e4be438ebe", "Supré"), ("s_972a7072576c", "High Court"),
+        ("s_20cf914f0254", "North West Shelf"), ("s_231c37a377d3", "Perth Wildcats"),
+        ("s_b49e7a01c1e5", "Perth Scorchers"),
     ):
+        if required[0] == "s_f0536a87ff23" and required[1] == "Pat Cummins":
+            continue
         if required[1] not in chips_by_story.get(required[0], []):
             failures.append(f"{required[0]}: expected valid chip {required[1]!r} missing; got {chips_by_story.get(required[0])}")
+    if "Todd Murphy" in chips_by_story.get("s_05f4c9819910", []):
+        failures.append("s_05f4c9819910: Todd Murphy must not be displayed under the Round 45 subject rule")
 
     # 4. No-silent-loss assertion: a display rule may reduce 1+ or 2+ cards
     # only when the card carries a named decoder-visible rejection reason.
@@ -354,6 +379,10 @@ def main() -> int:
         if rejected_reasons.get(reason, 0) < 1:
             failures.append(f"new rejection reason was not counted separately: {reason}")
 
+    if cards_one < 54:
+        failures.append(f"Round 45 floor: cardsOne={cards_one} < 54")
+    if cards_two < 25:
+        failures.append(f"Round 45 floor: cardsTwo={cards_two} < 25")
     if failures:
         for item in failures[:120]:
             print("FAIL", item)

@@ -1,0 +1,362 @@
+{
+  "round": 44,
+  "updated": "2026-12-29T00:01:38Z",
+  "count": 55,
+  "cards": [
+    {
+      "id": "s_06abdd73f551",
+      "headline": "Minister accuses Coalition of stoking ‘fear and panic’ over AI-supercharged cyber attacks",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_101228c0e481",
+      "headline": "‘Lost one of our own’: Police officer dies chasing man from station",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_147cf39941c7",
+      "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_175d8b165cf2",
+      "headline": "Trump claiming drones could reach US ‘in a matter of minutes’",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": [
+        "person_not_full_name",
+        "person_not_full_name"
+      ]
+    },
+    {
+      "id": "s_1907421d711c",
+      "headline": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_2357975317a9",
+      "headline": "Wet and chilly Christmas but spirit of giving strong",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_27011636a132",
+      "headline": "Dustin Poirier says he has ‘irreversible’ brain damage",
+      "blockedReason": "umbrella_topic_chip",
+      "rejectedReasons": [
+        "umbrella_topic_chip"
+      ]
+    },
+    {
+      "id": "s_29de3bf7ef14",
+      "headline": "Head-on crash in regional NSW leaves one dead, five injured",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_2d39f7cfca45",
+      "headline": "Urgent warning issued by federal police after deadly ‘Happy Water’ party drug seized in Sydney raid",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_34ed595d863a",
+      "headline": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_3699eba6bffd",
+      "headline": "Part-time spinner exposes Australia weakness before India tour",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_3887b87f64f3",
+      "headline": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_3d128e483f99",
+      "headline": "Rescuers race to find survivors after deadly building collapse in Germany",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_48510fd183ae",
+      "headline": "Damaging winds and flood alerts hit NSW coast during wild Christmas storm",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_4c167472bed4",
+      "headline": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
+      "blockedReason": "agreement_candidate_rejected_by_overlap_or_cap",
+      "rejectedReasons": [
+        "umbrella_topic_chip"
+      ]
+    },
+    {
+      "id": "s_4ccaa89be799",
+      "headline": "Equestrian events pitted against surfing in battle for Olympic sports",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_4f2824670eff",
+      "headline": "Russian strikes on Kyiv kill one and injure 13 after Christmas ceasefire expires",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_4f410798911a",
+      "headline": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+      "blockedReason": "title_follow_up_never_counts",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_51656d7cceec",
+      "headline": "Human body parts found in strange package on riverbank",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_5305b38b1c20",
+      "headline": "Arrest made after body found in home",
+      "blockedReason": "age_without_person",
+      "rejectedReasons": [
+        "age_without_person"
+      ]
+    },
+    {
+      "id": "s_5320d972f4a0",
+      "headline": "Oakleigh Chargers captain and Caulfield Grammar footballer Boyden George dies at age 18",
+      "blockedReason": "agreement_candidate_rejected_by_overlap_or_cap",
+      "rejectedReasons": [
+        "age_without_person",
+        "chip_not_subject_or_object"
+      ]
+    },
+    {
+      "id": "s_547f1b46308c",
+      "headline": "UN confirms Catherine Pollard as interim chief",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_5b8c73f4c58f",
+      "headline": "Far North Queensland braces for cyclone with heavy rain and flood risk remaining",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_5e158844732e",
+      "headline": "Father dies after being hit by rubbish truck on Christmas Eve",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_64e8cbf9ab1f",
+      "headline": "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?",
+      "blockedReason": "title_follow_up_never_counts",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_68d649386c38",
+      "headline": "Bangladesh’s ousted PM Sheikh Hasina faces ‘immediate’ arrest if she returns Monday, prosecutor warns",
+      "blockedReason": "title_follow_up_never_counts",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_6d5e6d20c7d5",
+      "headline": "‘No more mediators’: US seeks direct talks with Iran",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_765100dc1ab3",
+      "headline": "Elderly woman dies after man pulled from house fire in Logan",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_779e1e48402d",
+      "headline": "Bridge closes until January 18 as council begins 24-hour maintenance blitz",
+      "blockedReason": "date_without_event",
+      "rejectedReasons": [
+        "date_without_event"
+      ]
+    },
+    {
+      "id": "s_784d616d4cd2",
+      "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_7b1b5c9f92cb",
+      "headline": "‘Alarming’: Urgent calls for tougher regulation on smart glasses",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_801083bad381",
+      "headline": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_827d3facdd46",
+      "headline": "Serbia's Radomir Saicic tipped to win presidential vote",
+      "blockedReason": "agreement_candidate_rejected_by_overlap_or_cap",
+      "rejectedReasons": [
+        "chip_not_subject_or_object"
+      ]
+    },
+    {
+      "id": "s_85c49d0c5536",
+      "headline": "Young dad dies in kayak tragedy at Kangaroo Lake in northern Victoria",
+      "blockedReason": "age_without_person",
+      "rejectedReasons": [
+        "age_without_person"
+      ]
+    },
+    {
+      "id": "s_8d458bae0d8e",
+      "headline": "Holiday horror as family run over by Jeep",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_974cec562884",
+      "headline": "Iran war exposed US weaknesses an adversary like China could exploit, secret military report finds",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_9bf4873feb7e",
+      "headline": "Chopper winches stranded couple to safety after jet ski sinks off NT island",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_9f067a1d943e",
+      "headline": "US launches strikes on Cuba days after warship spotted off island",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": [
+        "person_not_full_name"
+      ]
+    },
+    {
+      "id": "s_a345f8ab0a3d",
+      "headline": "Crackdown targets alleged NDIS scammers",
+      "blockedReason": "umbrella_topic_chip",
+      "rejectedReasons": [
+        "umbrella_topic_chip"
+      ]
+    },
+    {
+      "id": "s_adfa018f92f7",
+      "headline": "Putin admits Russian missile crossed into Finland, says it was ‘unintentional’",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_b3f0d7b7d193",
+      "headline": "Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks this summer",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_b57a694da169",
+      "headline": "Weather cans controversial beach party",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_b6e6412fbc57",
+      "headline": "Loved the first Harry Potter film? The new show does it better",
+      "blockedReason": "title_follow_up_never_counts",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_b6faba34045a",
+      "headline": "Alleged Xmas intruder rescued after chase",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_b80f76399bdb",
+      "headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+      "blockedReason": "no_element_in_two_owner_groups",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_c845418a238f",
+      "headline": "China threatens retaliation after Trump signs bill restricting chips",
+      "blockedReason": "title_follow_up_never_counts",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_cd043eb9f5a2",
+      "headline": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
+      "blockedReason": "display_name_unusable",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_dd559cb40f03",
+      "headline": "Tribeca LOYAL takes Sydney to Hobart line honours after River Derwent thriller",
+      "blockedReason": "title_follow_up_never_counts",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_e6124feefa86",
+      "headline": "Trump to allow China AI chip export bill to become law",
+      "blockedReason": "title_follow_up_never_counts",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_eaec47d61848",
+      "headline": "Aussies set to spend big in Boxing Day blitz",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_ec44630ac263",
+      "headline": "Police hunt rider after tunnel escape",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_f3e9db0b5437",
+      "headline": "Bodies of two men found after Tasmania boat accident as death toll rises to five",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_f521e437bc06",
+      "headline": "No money, no homes, no hope: Nepal flood survivors despair at slow progress",
+      "blockedReason": "blocked_or_too_common_element",
+      "rejectedReasons": []
+    },
+    {
+      "id": "s_facd6953ea18",
+      "headline": "Police arrest driver after man allegedly stabbed in chest with spear gun",
+      "blockedReason": "age_without_person",
+      "rejectedReasons": [
+        "age_without_person",
+        "age_without_person"
+      ]
+    },
+    {
+      "id": "s_ff9ac612860c",
+      "headline": "Credit card details of more than 18,000 Electrolux customers stolen",
+      "blockedReason": "copy_guard_joined_text_identical",
+      "rejectedReasons": []
+    }
+  ]
+}

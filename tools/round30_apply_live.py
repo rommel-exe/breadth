@@ -81,6 +81,9 @@ def main() -> int:
         key = c._round36_event_merge_key(old)
         keeper = next((s for s in merged if c._round36_event_merge_key(s) == key), None)
         if keeper is None:
+            old_links = set(old.get("articleLinks") or [])
+            keeper = next((s for s in merged if old_links & set(s.get("articleLinks") or [])), None)
+        if keeper is None:
             continue
         old_path, old_doc = id_loc[id(old)]
         keep_path, keep_doc = id_loc[id(keeper)]
