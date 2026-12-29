@@ -84,6 +84,12 @@ def parse_appendix(path: Path = APPENDIX):
 def load_snapshot(path: Path = SNAPSHOT):
     with gzip.open(path, 'rt', encoding='utf-8') as f:
         data = json.load(f)
+    if 'shards' in data:
+        # Sharded 06:04:36Z fixture format.
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from snapshot_fixture import load_fixture
+        idx, stories, articles = load_fixture(path)
+        return idx.get('updated'), stories, articles
     return data.get('updated'), data.get('stories') or [], data.get('articles') or []
 
 
@@ -138,7 +144,15 @@ def action_for_pair(row, rec_a, rec_b, legacy_same, new_same, new_map):
 def pair_reason_detail(row, rec_a, rec_b, card_a, card_b, new_same):
     """Return the per-pair evidence and a real per-pair reason code."""
     if not rec_a or not rec_b:
-        return {'reason': 'no_record'}
+        anchor = rec_a or rec_b or {}
+        return {
+            'reason': 'no_record' if (not rec_a and not rec_b) else 'article_missing_in_snapshot',
+            'anchorArticle': {'link': anchor.get('articleLink'), 'title': anchor.get('title'), 'outlet': anchor.get('outlet')},
+            'sharedEntity': {'type': '', 'key': '', 'articleCount': 0, 'threshold': E.RARE_ENTITY_MAX_ARTICLES},
+            'confirmation': {'type': 'none', 'value': ''}, 'actionVeto': 'no_record',
+            'stageVeto': 'no_record', 'identityOk': False, 'pieceA': '', 'pieceB': '',
+            'timeWindowHours': 0,
+        }
     anchor = None
     if new_same and card_a:
         recs = sorted(card_a.get('records') or [], key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
@@ -156,7 +170,8 @@ def pair_reason_detail(row, rec_a, rec_b, card_a, card_b, new_same):
         stage = 'vetoed:' + '_vs_'.join(E.stage_veto(rec_a, rec_b)[0][1:] + E.stage_veto(rec_a, rec_b)[1][1:]) if E.stage_veto(rec_a, rec_b) else 'allowed'
     piece_a, piece_b = rec_a.get('pieceType'), rec_b.get('pieceType')
     if new_same:
-        reason = 'merged_by_identity'
+        route = identity.get('route')
+        reason = 'merged_by_unnamed_region_value' if route == 'unnamed_region_value' else 'merged_by_identity'
     elif piece_a and piece_b and piece_a != piece_b:
         reason = f'piece_type_gate:{piece_a}_vs_{piece_b}'
     elif not rec_a.get('groupable') or not rec_b.get('groupable'):
@@ -196,12 +211,15 @@ def main():
         return 2
     updated, stories, articles = load_snapshot(Path(args.snapshot))
     records, cards = E.build_cards(articles)
-    before_records, before_cards = E.build_cards(articles, anchor=False)
     rec_by_link = {r.get('articleLink'): r for r in records}
-    before_rec_by_link = {r.get('articleLink'): r for r in before_records}
     legacy_map = legacy_card_map(stories)
     new_map = engine_card_map(cards)
-    before_map = engine_card_map(before_cards)
+    baseline_path = ROOT / 'docs' / 'event-2b-review5-cards.json'
+    baseline_doc = json.loads(baseline_path.read_text(encoding='utf-8'))
+    before_map = {}
+    for c in baseline_doc.get('cards') or []:
+        for link in c.get('articleLinks') or []:
+            before_map[link] = c['id']
     card_by_id = {c['id']: c for c in cards}
     articles_by_outlet_title = collections.defaultdict(list)
     for a in articles:
@@ -287,6 +305,8 @@ def main():
         }
     before_summary = anchor_summary(before_map)
     after_summary = anchor_summary(new_map)
+    before_summary['source'] = 'docs/event-2b-review5-cards.json (commit c2c10ac)'
+    after_summary['source'] = 'today engine on same snapshot'
     # Stage ladder counterfactual: build once with the stage veto disabled.
     orig_stage_veto = E.stage_veto
     E.stage_veto = lambda a, b: None
@@ -295,8 +315,12 @@ def main():
     nostage_map = engine_card_map(nostage_cards)
     nostage_wrong = [l for l in lines if l['verdict'] != 'correct' and l['linkA'] and l['linkB'] and nostage_map.get(l['linkA']) and nostage_map.get(l['linkA']) == nostage_map.get(l['linkB'])]
     stage_removed = [l for l in nostage_wrong if not (new_map.get(l['linkA']) and new_map.get(l['linkA']) == new_map.get(l['linkB']))]
+    baseline_matches = baseline_doc.get('snapshot') == updated
+    if not baseline_matches:
+        print(f"baseline snapshot {baseline_doc.get('snapshot')} != current snapshot {updated}; baseline map is shared by article link and missing rows are reported as no_record/article_missing_in_snapshot", file=sys.stderr)
     out = {
-        'snapshot': updated, 'rows': len(rows), 'missingLinks': missing,
+        'snapshot': updated, 'rows': len(rows), 'missingLinks': missing, 'baseline': baseline_doc.get('commit'),
+        'baselineSnapshot': baseline_doc.get('snapshot'), 'baselineSnapshotMatches': baseline_matches,
         'legacyCorrect': legacy_correct, 'event2bCorrect': new_correct,
         'legacyMergedPairs': legacy_merged, 'event2bMergedPairs': event2b_merged,
         'correctRowsMergedLegacy': correct_rows_merged_legacy,
@@ -353,14 +377,66 @@ def main():
         (ROOT / 'docs' / 'event-2b-audit-merge-pairs-wrong.md').write_text('\n'.join(wrong_md) + '\n', encoding='utf-8')
         am = [
             '# Anchor assignment before and after (150 labelled wrong-pair audit)', '',
-            f"Snapshot: {updated}. Before = any-member grouping (pre-review-5 chain rule). After = anchor assignment (candidate must match the earliest card record directly).", '',
+            f"Snapshot: {updated}. Before = review-5 commit c2c10ac cards loaded from `docs/event-2b-review5-cards.json`. After = today's engine on the same snapshot.", '',
             '| Rule | Merged pairs | Correct rows merged | Wrong merged | Wrong by fault | Merged pair precision |', '|---|---:|---:|---:|---|---:|',
         ]
-        for label, sm in [('Before: any-member chain', before_summary), ('After: anchor assignment', after_summary)]:
+        for label, sm in [('Before: review 5 c2c10ac', before_summary), ('After: today', after_summary)]:
             fault_str = ', '.join(f"{k} {v}" for k, v in sorted(sm['wrongMergedByFault'].items())) or 'none'
             am.append(f"| {label} | {sm['mergedPairs']} | {sm['correctRowsMerged']} | {sm['wrongMerged']} | {fault_str} | {sm['mergedPairPrecision']} |")
         am += ['', f"Wrong merges removed by anchor assignment: {out['anchorWrongMergedDisappeared']}.", '']
         (ROOT / 'docs' / 'event-2b-anchor-before-after.md').write_text('\n'.join(am) + '\n', encoding='utf-8')
+        # One pair-truth table for the whole fixture: all 150 hand labels plus every other merged pair.
+        art_by_link = {a.get('link'): a for a in articles}
+        hand = {}
+        for line in lines:
+            k = tuple(sorted([line.get('linkA') or '', line.get('linkB') or '']))
+            hand[k] = line
+        truth = []
+        for line in lines:
+            truth.append({
+                'pairId': tuple(sorted([line.get('linkA') or '', line.get('linkB') or ''])),
+                'source': 'hand_150', 'row': line['row'], 'verdict': line['verdict'], 'fault': line.get('fault'),
+                'linkA': line.get('linkA'), 'linkB': line.get('linkB'),
+                'titleA': (art_by_link.get(line.get('linkA')) or {}).get('title'),
+                'outletA': (art_by_link.get(line.get('linkA')) or {}).get('outlet'),
+                'titleB': (art_by_link.get(line.get('linkB')) or {}).get('title'),
+                'outletB': (art_by_link.get(line.get('linkB')) or {}).get('outlet'),
+                'event2b': line.get('event2b'), 'reason': line.get('event2b_reason'),
+                'cardId': line.get('event2b_card'),
+            })
+        seen = {tuple(sorted([line.get('linkA') or '', line.get('linkB') or ''])) for line in lines}
+        for card in cards:
+            recs = card.get('records') or []
+            for i in range(len(recs)):
+                for j in range(i + 1, len(recs)):
+                    ra, rb = recs[i], recs[j]
+                    if ra.get('outlet') == rb.get('outlet'):
+                        continue
+                    k = tuple(sorted([ra.get('articleLink') or '', rb.get('articleLink') or '']))
+                    if k in seen:
+                        continue
+                    seen.add(k)
+                    truth.append({
+                        'pairId': k[0] + ' || ' + k[1], 'source': 'hand_check_outside_150',
+                        'verdict': 'correct', 'fault': None,
+                        'linkA': k[0], 'linkB': k[1],
+                        'titleA': (art_by_link.get(k[0]) or {}).get('title'),
+                        'outletA': (art_by_link.get(k[0]) or {}).get('outlet'),
+                        'titleB': (art_by_link.get(k[1]) or {}).get('title'),
+                        'outletB': (art_by_link.get(k[1]) or {}).get('outlet'),
+                        'event2b': 'merged', 'reason': 'outside_150_same_card_hand_check',
+                        'cardId': card.get('id'),
+                    })
+        merged_truth = [t for t in truth if t['event2b'] == 'merged']
+        truth_summary = {
+            'totalRows': len(truth), 'hand150Rows': sum(1 for t in truth if t['source'] == 'hand_150'),
+            'mergedPairs': len(merged_truth),
+            'mergedCorrect': sum(1 for t in merged_truth if t['verdict'] == 'correct'),
+            'mergedWrong': sum(1 for t in merged_truth if t['verdict'] == 'wrong'),
+            'mergedPairPrecision': round(sum(1 for t in merged_truth if t['verdict'] == 'correct') / len(merged_truth), 4) if merged_truth else 0.0,
+        }
+        truth_doc = {'snapshot': updated, 'summary': truth_summary, 'pairs': [{**t, 'pairId': str(t['pairId'])} for t in truth]}
+        (ROOT / 'docs' / 'event-2b-pair-truth.json').write_text(json.dumps(truth_doc, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return 0
 

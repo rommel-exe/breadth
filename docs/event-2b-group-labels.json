@@ -1,0 +1,1183 @@
+{
+ "snapshot": "2026-12-29T06:04:36Z",
+ "denominator": 86,
+ "source": "docs/event-2b-audit-landing-table.json groups (fixed for all later rounds)",
+ "evidenceNews82": {
+  "n": 82,
+  "storyIds": [
+   "s_af19cd22b3b0",
+   "s_a34dd973d86a"
+  ],
+  "links": 15,
+  "outlets": [
+   "advertiser",
+   "courier-mail",
+   "daily-telegraph",
+   "mercury",
+   "smh",
+   "the-age",
+   "the-west-australian"
+  ],
+  "why": "David Jones closes nine stores after voluntary administration; audit cluster DJONES has two legacy stories and 15 links across 7 outlets."
+ },
+ "groups": [
+  {
+   "n": 1,
+   "auditRow": 1,
+   "event": "Alleged Christmas Eve intruder rescued after roof chase in Diggers Rest",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Alleged Christmas Eve intruder rescued after roof chase in Diggers Rest\" covering 7 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 2,
+   "auditRow": 2,
+   "event": "David Jones closes nine stores after voluntary administration",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"David Jones closes nine stores after voluntary administration\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "mercury",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 3,
+   "auditRow": 3,
+   "event": "Sam Wood's stepdaughter Eve Markoski-Wood breaks social media silence",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Sam Wood's stepdaughter Eve Markoski-Wood breaks social media silence\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "courier-mail",
+    "herald-sun",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 4,
+   "auditRow": 4,
+   "event": "Retailers report flat 3.6pc Boxing Day sales growth",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Retailers report flat 3.6pc Boxing Day sales growth\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "daily-telegraph",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 5,
+   "auditRow": 5,
+   "event": "Man charged with murder after 92-year-old body found in freezer at Cooma",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Man charged with murder after 92-year-old body found in freezer at Cooma\" covering 6 outlet(s).",
+   "expectedOutlets": [
+    "canberra-times",
+    "daily-telegraph",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 6,
+   "auditRow": 6,
+   "event": "Nigeria approves three mining lease transfers to Chariot Resources",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Nigeria approves three mining lease transfers to Chariot Resources\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 7,
+   "auditRow": 7,
+   "event": "Illawarra Hawks beat New Zealand Breakers in NBL",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Illawarra Hawks beat New Zealand Breakers in NBL\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 8,
+   "auditRow": 8,
+   "event": "Aiden Markram's thrown bat hits England fan at Centurion",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Aiden Markram's thrown bat hits England fan at Centurion\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 9,
+   "auditRow": 9,
+   "event": "Kyiv ballet performs Christmas show weeks after opera house drone damage",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Kyiv ballet performs Christmas show weeks after opera house drone damage\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 10,
+   "auditRow": 10,
+   "event": "Man arrested after 65-year-old stabbed with spear gun at Wallsend",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Man arrested after 65-year-old stabbed with spear gun at Wallsend\" covering 7 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 11,
+   "auditRow": 11,
+   "event": "Teen driver airlifted after ute rolls on Forrest Highway at Myalup",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Teen driver airlifted after ute rolls on Forrest Highway at Myalup\" covering 1 outlet(s).",
+   "expectedOutlets": [
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 12,
+   "auditRow": 12,
+   "event": "Tel Aviv protest against new Israeli government clashes with police",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Tel Aviv protest against new Israeli government clashes with police\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 13,
+   "auditRow": 13,
+   "event": "Dutch court bans sale of Meta smart glasses over privacy",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Dutch court bans sale of Meta smart glasses over privacy\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 14,
+   "auditRow": 14,
+   "event": "Federal police seize Happy Water drug and warn public",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Federal police seize Happy Water drug and warn public\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 15,
+   "auditRow": 15,
+   "event": "Minister accuses Coalition over AI-powered cyber attacks",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Minister accuses Coalition over AI-powered cyber attacks\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "mercury",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 16,
+   "auditRow": 16,
+   "event": "Calls for tougher regulation of smart glasses",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Calls for tougher regulation of smart glasses\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 17,
+   "auditRow": 17,
+   "event": "Logan house fire kills elderly woman and injures man",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Logan house fire kills elderly woman and injures man\" covering 8 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 18,
+   "auditRow": 18,
+   "event": "Dustin Poirier says he has irreversible brain damage",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Dustin Poirier says he has irreversible brain damage\" covering 6 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 19,
+   "auditRow": 19,
+   "event": "Erin Patterson awaits High Court appeal decision in prison",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Erin Patterson awaits High Court appeal decision in prison\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 20,
+   "auditRow": 20,
+   "event": "Investor group offers lifeline to customers of liquidated camper trailer business",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Investor group offers lifeline to customers of liquidated camper trailer business\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 21,
+   "auditRow": 21,
+   "event": "Review of the new Harry Potter TV series",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Review of the new Harry Potter TV series\" covering 5 outlet(s).",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 22,
+   "auditRow": 22,
+   "event": "Queensland police officer dies chasing man from station",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Queensland police officer dies chasing man from station\" covering 5 outlet(s).",
+   "expectedOutlets": [
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 23,
+   "auditRow": 23,
+   "event": "How the US precision strike on Cuba unfolded",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"How the US precision strike on Cuba unfolded\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 24,
+   "auditRow": 24,
+   "event": "Australian councillor says US strikes on Cuba are justified",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Australian councillor says US strikes on Cuba are justified\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 25,
+   "auditRow": 25,
+   "event": "VietJet Australia's first plane arrives in Brisbane",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"VietJet Australia's first plane arrives in Brisbane\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 26,
+   "auditRow": 26,
+   "event": "Man fined and evicted from MCG after field stunt as ICC official",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Man fined and evicted from MCG after field stunt as ICC official\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 27,
+   "auditRow": 27,
+   "event": "Christmas Day retirement home fire kills 14 in Brazil",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Christmas Day retirement home fire kills 14 in Brazil\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 28,
+   "auditRow": 28,
+   "event": "AFL player Jarman Impey missing then found dead after Murray River boat capsize",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"AFL player Jarman Impey missing then found dead after Murray River boat capsize\" covering 10 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 29,
+   "auditRow": 29,
+   "event": "Covid cases surge in Australia and Tasmania before Christmas",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Covid cases surge in Australia and Tasmania before Christmas\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "mercury"
+   ]
+  },
+  {
+   "n": 30,
+   "auditRow": 30,
+   "event": "Mother killed when tree falls on holiday home near Daylesford",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Mother killed when tree falls on holiday home near Daylesford\" covering 5 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 31,
+   "auditRow": 31,
+   "event": "Tony Popovic quits as Socceroos head coach",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Tony Popovic quits as Socceroos head coach\" covering 9 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 32,
+   "auditRow": 32,
+   "event": "Jim Maxwell announces retirement from ABC cricket commentary",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Jim Maxwell announces retirement from ABC cricket commentary\" covering 6 outlet(s).",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 33,
+   "auditRow": 33,
+   "event": "Radomir Saicic wins Serbia's presidential election",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Radomir Saicic wins Serbia's presidential election\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 34,
+   "auditRow": 34,
+   "event": "Thousands of Cubans march in Havana against US strike",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Thousands of Cubans march in Havana against US strike\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 35,
+   "auditRow": 35,
+   "event": "Storms knock out power across NSW and Victoria at Christmas",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Storms knock out power across NSW and Victoria at Christmas\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 36,
+   "auditRow": 36,
+   "event": "Dog slashed with machete during brawl in Orange, NSW",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Dog slashed with machete during brawl in Orange, NSW\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 37,
+   "auditRow": 37,
+   "event": "Ex-AFL player Kevin Caton charged over alleged one-punch attack",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Ex-AFL player Kevin Caton charged over alleged one-punch attack\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 38,
+   "auditRow": 38,
+   "event": "Footy player Boyden George dies in crash at South Trayning aged 18",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Footy player Boyden George dies in crash at South Trayning aged 18\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 39,
+   "auditRow": 39,
+   "event": "David Jones closes nine stores as mass closures begin",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"David Jones closes nine stores as mass closures begin\" covering 6 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 40,
+   "auditRow": 40,
+   "event": "Manchester United beat Nottingham Forest 2-0",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Manchester United beat Nottingham Forest 2-0\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 41,
+   "auditRow": 41,
+   "event": "Trump claims Cuban drones threatened the US after strike",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Trump claims Cuban drones threatened the US after strike\" covering 6 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 42,
+   "auditRow": 42,
+   "event": "Feature on cricketer Joel Davies and first-over wickets",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Feature on cricketer Joel Davies and first-over wickets\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "herald-sun",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 43,
+   "auditRow": 43,
+   "event": "US seeks direct talks with Iran; Iran dismisses proposal",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"US seeks direct talks with Iran; Iran dismisses proposal\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 44,
+   "auditRow": 44,
+   "event": "Newspoll shows Labor support falling",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Newspoll shows Labor support falling\" covering 5 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 45,
+   "auditRow": 46,
+   "event": "US launches strikes on Cuba and world reacts",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"US launches strikes on Cuba and world reacts\" covering 10 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 46,
+   "auditRow": 47,
+   "event": "Police hunt motorcyclist after tunnel escape in Brisbane",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Police hunt motorcyclist after tunnel escape in Brisbane\" covering 7 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 47,
+   "auditRow": 48,
+   "event": "Players' union warns Cricket Australia over contracts",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Players' union warns Cricket Australia over contracts\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 48,
+   "auditRow": 49,
+   "event": "South Africa build 385-run lead over England on day three",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"South Africa build 385-run lead over England on day three\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 49,
+   "auditRow": 50,
+   "event": "Victoria Police crackdown shuts 211 black market tobacco stores",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Victoria Police crackdown shuts 211 black market tobacco stores\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 50,
+   "auditRow": 51,
+   "event": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Qantas launches first non-stop Las Vegas flight from Australia\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "smh",
+    "the-age"
+   ]
+  },
+  {
+   "n": 51,
+   "auditRow": 52,
+   "event": "Supr\u00e9 cyber attack exposes card details of 32,000 shoppers",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Supr\u00e9 cyber attack exposes card details of 32,000 shoppers\" covering 7 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 52,
+   "auditRow": 53,
+   "event": "Bunnings warns customers of possible data breach",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Bunnings warns customers of possible data breach\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 53,
+   "auditRow": 54,
+   "event": "Man and girl killed by jet ski at Altona Pier",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Man and girl killed by jet ski at Altona Pier\" covering 8 outlet(s).",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 54,
+   "auditRow": 55,
+   "event": "Sydney Roosters sign Herbie Farnworth from 2028",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Sydney Roosters sign Herbie Farnworth from 2028\" covering 7 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 55,
+   "auditRow": 56,
+   "event": "Australia name four changes for Boxing Day Test; Renshaw out",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Australia name four changes for Boxing Day Test; Renshaw out\" covering 8 outlet(s).",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 56,
+   "auditRow": 57,
+   "event": "Family of three injured when Jeep drives over tent in Riverland",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Family of three injured when Jeep drives over tent in Riverland\" covering 7 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 57,
+   "auditRow": 59,
+   "event": "Victorian bail bill blocked by One Nation with Labor and Greens",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Victorian bail bill blocked by One Nation with Labor and Greens\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 58,
+   "auditRow": 60,
+   "event": "JK Rowling backs Snape casting in new Harry Potter series",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"JK Rowling backs Snape casting in new Harry Potter series\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 59,
+   "auditRow": 62,
+   "event": "First trailer released for The Legend of Zelda movie",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"First trailer released for The Legend of Zelda movie\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 60,
+   "auditRow": 63,
+   "event": "Jelena Dokic announces engagement to Yane Veselinov",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Jelena Dokic announces engagement to Yane Veselinov\" covering 7 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 61,
+   "auditRow": 64,
+   "event": "Trump signs bill restricting China's access to AI chips",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Trump signs bill restricting China's access to AI chips\" covering 5 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 62,
+   "auditRow": 65,
+   "event": "KPMG International approves bailout of Australian branch",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"KPMG International approves bailout of Australian branch\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 63,
+   "auditRow": 66,
+   "event": "Trump confirms US military precision strike on Cuba",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Trump confirms US military precision strike on Cuba\" covering 11 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 64,
+   "auditRow": 67,
+   "event": "Speculation grows that Steve Smith may retire after Sydney Test",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Speculation grows that Steve Smith may retire after Sydney Test\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 65,
+   "auditRow": 68,
+   "event": "Teen hospitalised after rock thrown through car window in Bentley, Perth",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Teen hospitalised after rock thrown through car window in Bentley, Perth\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 66,
+   "auditRow": 69,
+   "event": "Beyond the Valley festival cancels first two days over extreme weather",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Beyond the Valley festival cancels first two days over extreme weather\" covering 6 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 67,
+   "auditRow": 70,
+   "event": "Australian box office passes $1bn for first time since 2019",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Australian box office passes $1bn for first time since 2019\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 68,
+   "auditRow": 71,
+   "event": "German apartment building collapses after explosion; rescuers search",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"German apartment building collapses after explosion; rescuers search\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 69,
+   "auditRow": 72,
+   "event": "Battery fire grounds Janus Electric truck fleet; shares fall $28m",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Battery fire grounds Janus Electric truck fleet; shares fall $28m\" covering 6 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ]
+  },
+  {
+   "n": 70,
+   "auditRow": 73,
+   "event": "Russia-Ukraine Christmas ceasefire largely holds",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Russia-Ukraine Christmas ceasefire largely holds\" covering 8 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 71,
+   "auditRow": 74,
+   "event": "Bondi terror attack tribunal ruling prompts NSW victim payment reform",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Bondi terror attack tribunal ruling prompts NSW victim payment reform\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ]
+  },
+  {
+   "n": 72,
+   "auditRow": 75,
+   "event": "US trade panel recommends lamb tariffs on Australia",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"US trade panel recommends lamb tariffs on Australia\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 73,
+   "auditRow": 76,
+   "event": "Australia batting collapse exposes spin weakness before India tour",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Australia batting collapse exposes spin weakness before India tour\" covering 5 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 74,
+   "auditRow": 77,
+   "event": "Boko Haram attack kills 56 Chadian soldiers at Lake Chad",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Boko Haram attack kills 56 Chadian soldiers at Lake Chad\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 75,
+   "auditRow": 78,
+   "event": "Jake Paul knocked out by C\u00e9dric Doumb\u00e9 in Dubai",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Jake Paul knocked out by C\u00e9dric Doumb\u00e9 in Dubai\" covering 3 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "guardian-au",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 76,
+   "auditRow": 79,
+   "event": "Stampede before Tiakola concert in Cameroon kills at least 21",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Stampede before Tiakola concert in Cameroon kills at least 21\" covering 5 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 77,
+   "auditRow": 80,
+   "event": "Wet and chilly Christmas weather across south-east Australia",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"Wet and chilly Christmas weather across south-east Australia\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 78,
+   "auditRow": 82,
+   "event": "Weather report for Macedon Ranges",
+   "label": "listing/weather",
+   "reason": "Weather report for Macedon Ranges is a routine forecast listing, not a news event.",
+   "expectedOutlets": [
+    "herald-sun"
+   ]
+  },
+  {
+   "n": 79,
+   "auditRow": 86,
+   "event": "Perth heatwave warning with 41C forecast for 2 January",
+   "label": "listing/weather",
+   "reason": "Perth heatwave warning with a 41C forecast is a weather bulletin, not a news event.",
+   "expectedOutlets": [
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 80,
+   "auditRow": null,
+   "event": "split cluster",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"split cluster\" covering 11 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 81,
+   "auditRow": null,
+   "event": "split cluster",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"split cluster\" covering 8 outlet(s).",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 82,
+   "auditRow": null,
+   "event": "split cluster",
+   "label": "news",
+   "reason": "Split cluster s_af19cd22b3b0 + s_a34dd973d86a is the David Jones store-closure news event across seven outlets, not weather.",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 83,
+   "auditRow": null,
+   "event": "split cluster",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"split cluster\" covering 10 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 84,
+   "auditRow": null,
+   "event": "split cluster",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"split cluster\" covering 4 outlet(s).",
+   "expectedOutlets": [
+    "afr",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 85,
+   "auditRow": null,
+   "event": "split cluster",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"split cluster\" covering 8 outlet(s).",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ]
+  },
+  {
+   "n": 86,
+   "auditRow": null,
+   "event": "split cluster",
+   "label": "news",
+   "reason": "Multi-outlet news group for \"split cluster\" covering 2 outlet(s).",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ]
+  }
+ ]
+}

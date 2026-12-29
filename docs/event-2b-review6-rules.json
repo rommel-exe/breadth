@@ -93,13 +93,13 @@
  "doubleScore": {
   "all86": {
    "groups": 86,
-   "recalled": 22,
-   "recall": 0.2558
+   "recalled": 17,
+   "recall": 0.1977
   },
   "realNews": {
    "groups": 84,
-   "recalled": 22,
-   "recall": 0.2619
+   "recalled": 17,
+   "recall": 0.2024
   },
   "excludedNonNews": [
    {
@@ -133,13 +133,33 @@
     "isNonNews": false
    }
   ],
-  "note": "Only two of the 86 groups are non-news listing/weather pages (#78 weather report, #79 heatwave warning). No court-list group is in the 86; court-list pages are single-outlet cards. #82 is the David Jones split cluster, real news, so real-news count is 84, not 81."
+  "fixedGroupLabelsFile": "docs/event-2b-group-labels.json",
+  "denominatorFileCount": 86,
+  "evidenceNews82": {
+   "n": 82,
+   "storyIds": [
+    "s_af19cd22b3b0",
+    "s_a34dd973d86a"
+   ],
+   "links": 15,
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "why": "David Jones closes nine stores after voluntary administration; audit cluster DJONES has two legacy stories and 15 links across 7 outlets."
+  },
+  "note": "Fixed denominator file docs/event-2b-group-labels.json has 86 groups: 84 news, 2 listing/weather (#78 weather report, #79 heatwave warning). #82 is the David Jones split cluster, real news, so real-news count is 84, not 81."
  },
  "linkCoverage": {
   "event2b": {
    "expectedLinks": 678,
-   "linksOnBiggestCorrectCard": 154,
-   "linkCoverage": 0.2271
+   "linksOnBiggestCorrectCard": 125,
+   "linkCoverage": 0.1844
   },
   "legacy": {
    "expectedLinks": 678,

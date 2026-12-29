@@ -2,27 +2,28 @@
  "snapshot": "2026-12-29T07:32:30Z",
  "rows": 150,
  "missingLinks": 0,
+ "baseline": "c2c10ac",
  "legacyCorrect": 126,
- "event2bCorrect": 97,
+ "event2bCorrect": 102,
  "legacyMergedPairs": 63,
- "event2bMergedPairs": 30,
+ "event2bMergedPairs": 35,
  "correctRowsMergedLegacy": 61,
- "correctRowsMergedEvent2b": 30,
+ "correctRowsMergedEvent2b": 35,
  "labelledCorrectRows": 83,
  "verdictTotals": {
   "correct_rows": 83,
   "correct_legacy_ok": 61,
-  "correct_event2b_ok": 30,
+  "correct_event2b_ok": 35,
   "wrong_rows": 67,
-  "wrong_event2b_blocked": 42,
+  "wrong_event2b_blocked": 45,
   "wrong_legacy_ok": 65,
   "wrong_event2b_ok": 67,
-  "wrong_event2b_split": 25
+  "wrong_event2b_split": 22
  },
  "faultTotals": {
   "Different event": {
-   "blocked": 7,
-   "split": 6
+   "blocked": 8,
+   "split": 5
   },
   "Live blog": {
    "blocked": 5
@@ -32,27 +33,33 @@
    "split": 3
   },
   "Stage/update": {
-   "split": 16,
-   "blocked": 11
+   "split": 14,
+   "blocked": 13
   }
  },
  "anchorBefore": {
-  "mergedPairs": 30,
-  "correctRowsMerged": 30,
-  "wrongMerged": 0,
-  "wrongMergedByFault": {},
-  "verdictAgreement": 97,
-  "mergedPairPrecision": 1.0
+  "mergedPairs": 92,
+  "correctRowsMerged": 62,
+  "wrongMerged": 30,
+  "wrongMergedByFault": {
+   "Opinion/analysis": 10,
+   "Stage/update": 16,
+   "Different event": 4
+  },
+  "verdictAgreement": 99,
+  "mergedPairPrecision": 0.6739,
+  "source": "docs/event-2b-review5-cards.json (commit c2c10ac)"
  },
  "anchorAfter": {
-  "mergedPairs": 30,
-  "correctRowsMerged": 30,
+  "mergedPairs": 35,
+  "correctRowsMerged": 35,
   "wrongMerged": 0,
   "wrongMergedByFault": {},
-  "verdictAgreement": 97,
-  "mergedPairPrecision": 1.0
+  "verdictAgreement": 102,
+  "mergedPairPrecision": 1.0,
+  "source": "today engine on same snapshot"
  },
- "anchorWrongMergedDisappeared": 0,
+ "anchorWrongMergedDisappeared": 30,
  "stageLadderRemovedWrongMerged": 0,
  "stageLadderRemovedRows": [],
  "stageLadderWrongStillMerged": [],
@@ -284,9 +291,9 @@
    "event2b_action": "merged",
    "event2b_reason": "merged_by_identity",
    "anchorArticle": {
-    "link": "https://www.afr.com/politics/federal/australia-news-live-updates-china-weighs-broader-rare-earth-export-curbs-after-us-chip-bill-20261224-p61oky",
-    "title": "Burke accuses Taylor of creating a Christmas Eve cyber panic",
-    "outlet": "afr"
+    "link": "https://www.adelaidenow.com.au/news/world/europe/ukraine-and-russia-hold-delicate-christmas-ceasefire-as-both-sides-exchange-war-dead/news-story/634c887ba149d34bc256bb9e7f0ab896",
+    "title": "Ukraine and Russia hold delicate Christmas ceasefire as both sides exchange war dead",
+    "outlet": "advertiser"
    },
    "sharedEntity": {
     "type": "person",
@@ -304,7 +311,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 72,
-   "event2b_card": "ev_d5a670cc64a1",
+   "event2b_card": "ev_bcd4943edf29",
    "event2b_correct": true,
    "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/europe/pope-leo-prays-for-peace-of-christmas-as-ukraine-russia-truce-mostly-holds-20261225-p61os6.html",
@@ -354,7 +361,7 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "blocked",
-   "event2b_reason": "not_groupable:region_only_subject",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
     "link": "https://www.adelaidenow.com.au/motoring/on-the-road/bridge-closes-until-january-18-as-council-begins-24hour-maintenance-blitz/news-story/dfc07ce02e67cb25674bb33b782d8da2",
     "title": "Bridge closes until January 18 as council begins 24-hour maintenance blitz",
@@ -367,12 +374,12 @@
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-01-18"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": true,
+   "identityOk": false,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 72,
@@ -450,7 +457,7 @@
    "timeWindowHours": 72,
    "event2b_card": "ev_06cd06433dd3",
    "event2b_correct": true,
-   "before_anchor": "merged",
+   "before_anchor": "separate",
    "linkA": "https://www.theage.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html",
    "linkB": "https://www.adelaidenow.com.au/news/south-australia/david-jones-shuts-marion-and-west-lakes-stores-as-shoppers-hunt-final-bargains/news-story/4a9bf52efb505437ac6f1cd79e165ce0"
   },
@@ -500,9 +507,9 @@
    "event2b_action": "merged",
    "event2b_reason": "merged_by_identity",
    "anchorArticle": {
-    "link": "https://www.dailytelegraph.com.au/business/work/leaders-companies/finance-cybersecurity-live-smarttraveller-warns-travellers-may-lose-access-to-money/live-coverage/8798c3a9c97d3b42770b03db3720011d",
-    "title": "Finance, cybersecurity live: Iran fury as France accuses Tehran of massive hack",
-    "outlet": "daily-telegraph"
+    "link": "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "title": "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "outlet": "mercury"
    },
    "sharedEntity": {
     "type": "person",
@@ -520,7 +527,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 72,
-   "event2b_card": "ev_50c2d4510899",
+   "event2b_card": "ev_3535b0ed6592",
    "event2b_correct": true,
    "before_anchor": "merged",
    "linkA": "https://www.couriermail.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
@@ -532,13 +539,13 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "merged",
-   "event2b_action": "merged",
-   "event2b_reason": "merged_by_identity",
+   "event2b": "separate",
+   "event2b_action": "blocked",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
-    "link": "https://www.heraldsun.com.au/news/victoria/supr-cyber-attack-exposes-credit-card-details-of-more-than-32000-shoppers/news-story/32a4ada034963a00bb3065dd576c5ec5",
-    "title": "Supré cyber attack exposes credit card details of more than 32,000 shoppers",
-    "outlet": "herald-sun"
+    "link": "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+    "title": "Customer card details exposed in cyberattack on popular fashion label",
+    "outlet": "smh"
    },
    "sharedEntity": {
     "type": "organisation",
@@ -547,17 +554,17 @@
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-25"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": true,
+   "identityOk": false,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 72,
-   "event2b_card": "ev_8b72842b6053",
-   "event2b_correct": true,
+   "event2b_card": "ev_20a72c364560",
+   "event2b_correct": false,
    "before_anchor": "merged",
    "linkA": "https://www.afr.com/technology/card-details-stolen-in-major-hack-on-popular-label-20261225-p61os7",
    "linkB": "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html"
@@ -568,23 +575,23 @@
    "fault": "",
    "legacy": "separate",
    "legacy_correct": false,
-   "event2b": "merged",
-   "event2b_action": "merged",
-   "event2b_reason": "merged_by_identity",
+   "event2b": "separate",
+   "event2b_action": "blocked",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
-    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
-    "title": "Two swimmers killed after being hit by a jet ski at Altona Pier",
-    "outlet": "herald-sun"
+    "link": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
+    "title": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
+    "outlet": "advertiser"
    },
    "sharedEntity": {
-    "type": "place",
+    "type": "region",
     "key": "altona",
-    "articleCount": 17,
+    "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "place",
-    "value": "altona"
+    "type": "victim_role",
+    "value": "man"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
@@ -592,8 +599,8 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_31b239a3a187",
-   "event2b_correct": true,
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": false,
    "before_anchor": "merged",
    "linkA": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
    "linkB": "https://www.smh.com.au/national/two-killed-in-jetski-crash-20261229-p61p40.html"
@@ -604,23 +611,23 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "merged",
-   "event2b_action": "merged",
-   "event2b_reason": "merged_by_identity",
+   "event2b": "separate",
+   "event2b_action": "blocked",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
     "link": "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
     "title": "Mother killed as tree falls on holiday home",
     "outlet": "smh"
    },
    "sharedEntity": {
-    "type": "place",
+    "type": "region",
     "key": "daylesford",
-    "articleCount": 2,
+    "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "place",
-    "value": "daylesford"
+    "type": "victim_role",
+    "value": "family"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
@@ -628,8 +635,8 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_55aca4fc0ab6",
-   "event2b_correct": true,
+   "event2b_card": "ev_6dcabf84ffff",
+   "event2b_correct": false,
    "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
    "linkB": "https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html"
@@ -641,8 +648,8 @@
    "legacy": "separate",
    "legacy_correct": false,
    "event2b": "separate",
-   "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_action": "blocked",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
     "link": "https://www.dailytelegraph.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
     "title": "Tributes flow across Australian football after body of Jarman Impey found near Torrumbarry",
@@ -655,8 +662,8 @@
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
@@ -664,9 +671,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_9daec1874828",
+   "event2b_card": "ev_6393b5e1061c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.dailytelegraph.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
    "linkB": "https://thewest.com.au/news/disaster-and-emergency/man-missing-after-murray-river-boat-capsize-c-23347807"
   },
@@ -700,9 +707,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_9daec1874828",
+   "event2b_card": "ev_6393b5e1061c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.dailytelegraph.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
    "linkB": "https://thewest.com.au/sport/afl/hawthorn-defender-jarman-impey-was-at-the-peak-of-his-footy-powers-when-he-passed-away-in-boating-accident-c-23348866"
   },
@@ -736,9 +743,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_9daec1874828",
+   "event2b_card": "ev_6393b5e1061c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.dailytelegraph.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
    "linkB": "https://thewest.com.au/sport/afl/our-hearts-are-broken-hawks-mourn-jarman-impey-c-23350241"
   },
@@ -772,9 +779,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_9daec1874828",
+   "event2b_card": "ev_6393b5e1061c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.dailytelegraph.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
    "linkB": "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590"
   },
@@ -808,9 +815,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_9daec1874828",
+   "event2b_card": "ev_6393b5e1061c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.dailytelegraph.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
    "linkB": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739"
   },
@@ -844,9 +851,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_9daec1874828",
+   "event2b_card": "ev_6393b5e1061c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.heraldsun.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
    "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953"
   },
@@ -856,32 +863,32 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "merged",
-   "event2b_action": "merged",
-   "event2b_reason": "merged_by_identity",
+   "event2b": "separate",
+   "event2b_action": "blocked",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
     "link": "https://www.smh.com.au/national/calls-for-transparency-over-south-australia-death-in-custody-20261227-p61oxm.html",
     "title": "Calls for transparency over South Australia death in custody",
     "outlet": "smh"
    },
    "sharedEntity": {
-    "type": "person",
-    "key": "mile_end",
-    "articleCount": 2,
+    "type": "",
+    "key": "",
+    "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "place",
-    "value": "mile_end"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": true,
+   "identityOk": false,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 24,
-   "event2b_card": "ev_860e7fb49021",
-   "event2b_correct": true,
+   "event2b_card": "ev_f12536da7573",
+   "event2b_correct": false,
    "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/national/calls-for-transparency-over-south-australia-death-in-custody-20261227-p61oxm.html",
    "linkB": "https://www.theage.com.au/national/calls-for-transparency-over-south-australia-death-in-custody-20261227-p61oxm.html"
@@ -930,7 +937,7 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "blocked",
-   "event2b_reason": "not_groupable:region_only_subject",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
     "link": "https://www.couriermail.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
     "title": "Battery blaze grounds EV truck fleet, $28m wiped off shares",
@@ -943,8 +950,8 @@
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
@@ -988,7 +995,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_93fe84d44331",
+   "event2b_card": "ev_a42a5295ca7e",
    "event2b_correct": true,
    "before_anchor": "merged",
    "linkA": "https://www.couriermail.com.au/news/world/middle-east/two-dead-and-24-injured-in-riyadh-as-intercepted-houthi-missile-debris-falls/news-story/5d13f21e7a6b56d141df51e52fad9e44",
@@ -1024,7 +1031,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_93fe84d44331",
+   "event2b_card": "ev_a42a5295ca7e",
    "event2b_correct": true,
    "before_anchor": "merged",
    "linkA": "https://www.heraldsun.com.au/news/world/middle-east/two-dead-and-24-injured-in-riyadh-as-intercepted-houthi-missile-debris-falls/news-story/5d13f21e7a6b56d141df51e52fad9e44",
@@ -1060,7 +1067,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_93fe84d44331",
+   "event2b_card": "ev_a42a5295ca7e",
    "event2b_correct": true,
    "before_anchor": "merged",
    "linkA": "https://www.heraldsun.com.au/news/world/middle-east/two-dead-and-24-injured-in-riyadh-as-intercepted-houthi-missile-debris-falls/news-story/5d13f21e7a6b56d141df51e52fad9e44",
@@ -1170,7 +1177,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_33e68d32a0b9",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theguardian.com/commentisfree/2026/dec/29/trump-cuba-attack-test-australia-united-states-relations",
    "linkB": "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -1314,7 +1321,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_75d03b045e71",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html",
    "linkB": "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -1350,7 +1357,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_bfb77411cee1",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html",
    "linkB": "https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html"
   },
@@ -1422,7 +1429,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_c88d4fe12c6d",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html",
    "linkB": "https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html"
   },
@@ -1494,7 +1501,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_4fa538558e15",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html",
    "linkB": "https://www.theage.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html"
   },
@@ -1530,7 +1537,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_2f861770c25b",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html",
    "linkB": "https://www.theage.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html"
   },
@@ -1638,7 +1645,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_0f895c1017ca",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
    "linkB": "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html"
   },
@@ -1710,7 +1717,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_0148c8eb0000",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
    "linkB": "https://www.theaustralian.com.au/news/sad-truth-us-strike-brings-four-centuries-of-spanish-rule-in-cuba-back-into-focus/video/6d758aea80307d399eeedb055e9c0cad"
   },
@@ -1746,7 +1753,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_0f895c1017ca",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
    "linkB": "https://www.theaustralian.com.au/news/latest-news/seen-and-heard-in-havana-after-us-strikes-on-cuba/news-story/22c1c5ad80b6b26bbb340f808c3ebd2e"
   },
@@ -1771,8 +1778,8 @@
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28..2026-12-29"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
@@ -1962,7 +1969,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_aabce3263bca",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html",
    "linkB": "https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html"
   },
@@ -1998,7 +2005,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_56245ac7b39c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html",
    "linkB": "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -2034,7 +2041,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_cb028a0459ea",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
    "linkB": "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -2070,7 +2077,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_cb028a0459ea",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
    "linkB": "https://www.smh.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html"
   },
@@ -2214,7 +2221,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_56245ac7b39c",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html",
    "linkB": "https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e"
   },
@@ -2250,7 +2257,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_56245ac7b39c",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html",
    "linkB": "https://www.theaustralian.com.au/news/sad-truth-us-strike-brings-four-centuries-of-spanish-rule-in-cuba-back-into-focus/video/6d758aea80307d399eeedb055e9c0cad"
   },
@@ -2286,7 +2293,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_39a47b2b2f55",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
    "linkB": "https://www.theaustralian.com.au/nation/trump-targets-fall-of-cuban-communist-regime/news-story/7468749a2cef35094862bcfe01a96f6f"
   },
@@ -2358,7 +2365,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_56245ac7b39c",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html",
    "linkB": "https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522"
   },
@@ -2394,7 +2401,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_cb028a0459ea",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
    "linkB": "https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522"
   },
@@ -2430,7 +2437,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_3b60880c6bef",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/business/australian-gas-buyers-face-surprise-geopolitical-risk-after-cuba-strikes-by-trump/news-story/4981eece426963b683eebbe6cc6473cb",
    "linkB": "https://www.theguardian.com/commentisfree/2026/dec/29/trump-cuba-attack-test-australia-united-states-relations"
   },
@@ -2466,7 +2473,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_6cdb3f797511",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/hegseth-compares-cuba-strike-to-iran/video/b896017d6bedb4bbd906a9de7c630c30",
    "linkB": "https://www.theguardian.com/commentisfree/2026/dec/29/trump-cuba-attack-test-australia-united-states-relations"
   },
@@ -2502,7 +2509,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_3fe70b3d4077",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/latest-news/trump-gives-shifting-justifications-for-cuba-strikes/news-story/b7d78c4fd819e96709f5ca2ecab5c952",
    "linkB": "https://www.theguardian.com/commentisfree/2026/dec/29/trump-cuba-attack-test-australia-united-states-relations"
   },
@@ -2610,7 +2617,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_3b60880c6bef",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/business/australian-gas-buyers-face-surprise-geopolitical-risk-after-cuba-strikes-by-trump/news-story/4981eece426963b683eebbe6cc6473cb",
    "linkB": "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html"
   },
@@ -2621,7 +2628,7 @@
    "legacy": "separate",
    "legacy_correct": true,
    "event2b": "separate",
-   "event2b_action": "split",
+   "event2b_action": "blocked",
    "event2b_reason": "no_shared_rare_entity",
    "anchorArticle": {
     "link": "https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html",
@@ -2754,7 +2761,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_3fe70b3d4077",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/latest-news/trump-gives-shifting-justifications-for-cuba-strikes/news-story/b7d78c4fd819e96709f5ca2ecab5c952",
    "linkB": "https://www.smh.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html"
   },
@@ -2790,7 +2797,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_3fe70b3d4077",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/latest-news/trump-gives-shifting-justifications-for-cuba-strikes/news-story/b7d78c4fd819e96709f5ca2ecab5c952",
    "linkB": "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html"
   },
@@ -2826,7 +2833,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_eb9bfce21010",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26",
    "linkB": "https://www.smh.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html"
   },
@@ -2934,7 +2941,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_97263bf2c25b",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a",
    "linkB": "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html"
   },
@@ -2970,7 +2977,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_fa00eb6fbac4",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
    "linkB": "https://www.theage.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html"
   },
@@ -2981,7 +2988,7 @@
    "legacy": "separate",
    "legacy_correct": true,
    "event2b": "separate",
-   "event2b_action": "split",
+   "event2b_action": "blocked",
    "event2b_reason": "no_shared_rare_entity",
    "anchorArticle": {
     "link": "https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html",
@@ -3017,7 +3024,7 @@
    "legacy": "separate",
    "legacy_correct": true,
    "event2b": "separate",
-   "event2b_action": "split",
+   "event2b_action": "blocked",
    "event2b_reason": "no_shared_rare_entity",
    "anchorArticle": {
     "link": "https://www.theaustralian.com.au/nation/politics/anthony-albanese-breaks-with-trump-on-cuba-in-biggest-foreign-policy-split-in-years/news-story/74b376a7236f5cc481f8b177d50f157c",
@@ -3150,7 +3157,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_6cdb3f797511",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/hegseth-compares-cuba-strike-to-iran/video/b896017d6bedb4bbd906a9de7c630c30",
    "linkB": "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -3186,7 +3193,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_eb9bfce21010",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26",
    "linkB": "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -3222,7 +3229,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_eb9bfce21010",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26",
    "linkB": "https://www.theage.com.au/world/timing-of-us-attack-very-questionable-20261229-p61p3y.html"
   },
@@ -3258,7 +3265,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_4c0ba71373cf",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5",
    "linkB": "https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html"
   },
@@ -3330,7 +3337,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_97263bf2c25b",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a",
    "linkB": "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -3366,7 +3373,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_ccb38f007e83",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e",
    "linkB": "https://thewest.com.au/news/conflict/china-condemns-us-action-against-cuba-c-23350080"
   },
@@ -3402,7 +3409,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_6cdb3f797511",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/hegseth-compares-cuba-strike-to-iran/video/b896017d6bedb4bbd906a9de7c630c30",
    "linkB": "https://thewest.com.au/news/conflict/china-condemns-us-action-against-cuba-c-23350080"
   },
@@ -3438,7 +3445,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_3fe70b3d4077",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/latest-news/trump-gives-shifting-justifications-for-cuba-strikes/news-story/b7d78c4fd819e96709f5ca2ecab5c952",
    "linkB": "https://thewest.com.au/news/conflict/china-condemns-us-action-against-cuba-c-23350080"
   },
@@ -3474,7 +3481,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_3fe70b3d4077",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/latest-news/trump-gives-shifting-justifications-for-cuba-strikes/news-story/b7d78c4fd819e96709f5ca2ecab5c952",
    "linkB": "https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522"
   },
@@ -3510,7 +3517,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_eb9bfce21010",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26",
    "linkB": "https://thewest.com.au/news/conflict/china-condemns-us-action-against-cuba-c-23350080"
   },
@@ -3546,7 +3553,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_e72ff0fef970",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/news/sad-truth-us-strike-brings-four-centuries-of-spanish-rule-in-cuba-back-into-focus/video/6d758aea80307d399eeedb055e9c0cad",
    "linkB": "https://thewest.com.au/news/conflict/china-condemns-us-action-against-cuba-c-23350080"
   },
@@ -3557,8 +3564,8 @@
    "legacy": "separate",
    "legacy_correct": true,
    "event2b": "separate",
-   "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_action": "blocked",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
     "link": "https://www.theaustralian.com.au/world/us-allies-and-adversaries-unite-in-condemnation-of-donald-trumps-strike-on-cuba/news-story/1907c8da9aa4e3a5b123daf24641a005",
     "title": "US allies and adversaries unite in condemnation of Donald Trump’s strike on Cuba",
@@ -3571,8 +3578,8 @@
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28..2026-12-29"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
@@ -3582,7 +3589,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_3b73f1e9b3e0",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/world/us-allies-and-adversaries-unite-in-condemnation-of-donald-trumps-strike-on-cuba/news-story/1907c8da9aa4e3a5b123daf24641a005",
    "linkB": "https://thewest.com.au/business/asx-200-climbs-51-points-as-banks-and-tech-drive-post-christmas-rally-c-23350339"
   },
@@ -3618,7 +3625,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_c0dd8b08c3a7",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://thewest.com.au/news/conflict/china-condemns-us-action-against-cuba-c-23350080",
    "linkB": "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -3654,7 +3661,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_f2a49179bb71",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522",
    "linkB": "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -3690,7 +3697,7 @@
    "timeWindowHours": 48,
    "event2b_card": "ev_c0dd8b08c3a7",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://thewest.com.au/news/conflict/china-condemns-us-action-against-cuba-c-23350080",
    "linkB": "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html"
   },
@@ -4012,9 +4019,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_8af4c27f51bc",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-career-best-year-ends-in-tragedy-as-hawthorn-and-afl-world-lose-inspiring-leader-c-23348417"
   },
@@ -4024,32 +4031,32 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "blocked",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "title": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outlet": "courier-mail"
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
+    "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
     "type": "number",
-    "value": "four men"
+    "value": "four"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_a41bf06b28c0",
-   "event2b_correct": false,
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
    "before_anchor": "separate",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77"
@@ -4062,31 +4069,31 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
     "title": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
     "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl player"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_8ff3e916e326",
+   "event2b_card": "ev_4b4b6cda7c8c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5"
   },
@@ -4098,31 +4105,31 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
     "title": "Three in hospital and man believed to be AFL star missing after boat capsizes",
     "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl star"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_8ff3e916e326",
+   "event2b_card": "ev_4b4b6cda7c8c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa"
   },
@@ -4133,30 +4140,30 @@
    "legacy": "merged",
    "legacy_correct": true,
    "event2b": "separate",
-   "event2b_action": "blocked",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_action": "split",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
     "title": "AFL star feared missing after boat horror in Murray River",
     "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
     "type": "number",
-    "value": "four men"
+    "value": "four"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_a41bf06b28c0",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": false,
    "before_anchor": "separate",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -4168,32 +4175,32 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "blocked",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "title": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outlet": "mercury"
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
+    "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "man"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_a41bf06b28c0",
-   "event2b_correct": false,
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
    "before_anchor": "separate",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5"
@@ -4204,32 +4211,32 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "blocked",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "title": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outlet": "mercury"
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
+    "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
     "type": "number",
-    "value": "four men"
+    "value": "four"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_a41bf06b28c0",
-   "event2b_correct": false,
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
    "before_anchor": "separate",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77"
@@ -4242,31 +4249,31 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
     "title": "Three in hospital and man believed to be AFL star missing after boat capsizes",
     "outlet": "the-australian"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl star"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_8ff3e916e326",
+   "event2b_card": "ev_4b4b6cda7c8c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa"
   },
@@ -4276,32 +4283,32 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "blocked",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-    "title": "Three in hospital and man believed to be AFL star missing after boat capsizes",
-    "outlet": "the-australian"
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
+    "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl star"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_a41bf06b28c0",
-   "event2b_correct": false,
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
    "before_anchor": "separate",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa"
@@ -4313,7 +4320,7 @@
    "legacy": "separate",
    "legacy_correct": false,
    "event2b": "separate",
-   "event2b_action": "blocked",
+   "event2b_action": "split",
    "event2b_reason": "no_shared_rare_entity",
    "anchorArticle": {
     "link": "https://www.theaustralian.com.au/news/afl-star-missing-after-a-boating-incident/video/66f499f0e6775e4e200e821e9f79fbac",
@@ -4336,7 +4343,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_a41bf06b28c0",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": false,
    "before_anchor": "separate",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -4349,30 +4356,30 @@
    "legacy": "merged",
    "legacy_correct": true,
    "event2b": "separate",
-   "event2b_action": "blocked",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_action": "split",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
     "title": "AFL star feared missing after boat horror in Murray River",
     "outlet": "the-australian"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
     "type": "number",
-    "value": "four men"
+    "value": "four"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_a41bf06b28c0",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": false,
    "before_anchor": "separate",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -4385,7 +4392,7 @@
    "legacy": "separate",
    "legacy_correct": true,
    "event2b": "separate",
-   "event2b_action": "blocked",
+   "event2b_action": "split",
    "event2b_reason": "no_shared_rare_entity",
    "anchorArticle": {
     "link": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -4408,7 +4415,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_a41bf06b28c0",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": true,
    "before_anchor": "separate",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -4422,31 +4429,31 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
     "title": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
     "outlet": "mercury"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl player"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_471b3ebed5da",
+   "event2b_card": "ev_4b4b6cda7c8c",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5"
   },
@@ -4456,33 +4463,33 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "title": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outlet": "mercury"
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
+    "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "man"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_4067a98f895f",
-   "event2b_correct": false,
-   "before_anchor": "separate",
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
+   "before_anchor": "merged",
    "linkA": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5"
   },
@@ -4492,33 +4499,33 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "title": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outlet": "mercury"
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
+    "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl star"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_4067a98f895f",
-   "event2b_correct": false,
-   "before_anchor": "separate",
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
+   "before_anchor": "merged",
    "linkA": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77"
   },
@@ -4530,31 +4537,31 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
     "title": "AFL star feared missing after boat horror in Murray River",
     "outlet": "the-australian"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl star"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_4067a98f895f",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77"
   },
@@ -4564,33 +4571,33 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "title": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
     "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl player"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_5f46db39a098",
-   "event2b_correct": false,
-   "before_anchor": "separate",
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
+   "before_anchor": "merged",
    "linkA": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5"
   },
@@ -4602,31 +4609,31 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
     "title": "AFL star feared missing after boat horror in Murray River",
     "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
     "type": "number",
-    "value": "four men"
+    "value": "four"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_5f46db39a098",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77"
   },
@@ -4660,9 +4667,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_5f46db39a098",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.theaustralian.com.au/news/afl-star-missing-after-a-boating-incident/video/66f499f0e6775e4e200e821e9f79fbac"
   },
@@ -4696,9 +4703,9 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_5f46db39a098",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": true,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-career-best-year-ends-in-tragedy-as-hawthorn-and-afl-world-lose-inspiring-leader-c-23348417"
   },
@@ -4710,31 +4717,31 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b_reason": "split_by_anchor_or_order",
    "anchorArticle": {
     "link": "https://www.couriermail.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
     "title": "AFL star feared missing after boat horror in Murray River",
     "outlet": "courier-mail"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl star"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_4067a98f895f",
+   "event2b_card": "ev_d6008179c0b7",
    "event2b_correct": false,
-   "before_anchor": "separate",
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.couriermail.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77"
   },
@@ -4744,33 +4751,33 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
-    "title": "AFL star feared missing after man ‘failed to resurface’ in boat horror on Murray River",
-    "outlet": "courier-mail"
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
+    "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "afl star"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_4067a98f895f",
-   "event2b_correct": false,
-   "before_anchor": "separate",
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77"
   },
@@ -4780,33 +4787,33 @@
    "fault": "",
    "legacy": "merged",
    "legacy_correct": true,
-   "event2b": "separate",
-   "event2b_action": "split",
-   "event2b_reason": "no_shared_rare_entity",
+   "event2b": "merged",
+   "event2b_action": "merged",
+   "event2b_reason": "merged_by_unnamed_region_value",
    "anchorArticle": {
-    "link": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
-    "title": "Desperate search on the Murray River for missing man, believed to be well-known AFL player",
-    "outlet": "mercury"
+    "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3",
+    "title": "‘Heartbreak of losing you’: Tributes flow for Melbourne man Adrian Blanksby after fatal Murray River jet ski crash",
+    "outlet": "herald-sun"
    },
    "sharedEntity": {
-    "type": "",
-    "key": "",
+    "type": "region",
+    "key": "murray_river",
     "articleCount": 0,
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-28"
+    "type": "victim_role",
+    "value": "man"
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
-   "identityOk": false,
+   "identityOk": true,
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_4067a98f895f",
-   "event2b_correct": false,
-   "before_anchor": "separate",
+   "event2b_card": "ev_d6008179c0b7",
+   "event2b_correct": true,
+   "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5"
   },
@@ -4876,7 +4883,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 48,
-   "event2b_card": "ev_021234c9ed0a",
+   "event2b_card": "ev_1373e5a9a68e",
    "event2b_correct": true,
    "before_anchor": "merged",
    "linkA": "https://www.theaustralian.com.au/breaking-news/police-continue-search-for-missing-kayaker-at-kangaroo-lake-near-mystic-park-in-northern-victoria/news-story/878ac327236116682a6b750fed8bd39d",
@@ -5005,8 +5012,8 @@
     "outlet": "smh"
    },
    "sharedEntity": {
-    "type": "person",
-    "key": "julie_talty",
+    "type": "organisation",
+    "key": "redland_council",
     "articleCount": 2,
     "threshold": 20
    },
@@ -5128,7 +5135,7 @@
    "pieceA": "straight_news",
    "pieceB": "straight_news",
    "timeWindowHours": 72,
-   "event2b_card": "ev_d3e3ad499f04",
+   "event2b_card": "ev_783fe50b337f",
    "event2b_correct": true,
    "before_anchor": "merged",
    "linkA": "https://www.heraldsun.com.au/sport/nrl/sydney-roosters-sign-herbie-farnworth-on-major-deal-from-2028-as-dolphins-exodus-continues/news-story/a82494adc429f1d6fadaf6b0949e2719",
@@ -5299,8 +5306,8 @@
     "threshold": 20
    },
    "confirmation": {
-    "type": "day",
-    "value": "2026-12-24..2026-12-25"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",
@@ -5394,7 +5401,7 @@
    "legacy_correct": true,
    "event2b": "separate",
    "event2b_action": "blocked",
-   "event2b_reason": "not_groupable:region_only_subject",
+   "event2b_reason": "not_groupable:subject_not_in_headline",
    "anchorArticle": {
     "link": "https://www.theaustralian.com.au/nation/wild-scenes-as-beachgoers-lashed-by-massive-wave-at-popular-sydney-beach/news-story/2a66c9ef59c2a08ece94e3e92d6a1ac9",
     "title": "Wild scenes as beachgoers lashed by massive wave at popular Sydney beach",
@@ -5407,8 +5414,8 @@
     "threshold": 20
    },
    "confirmation": {
-    "type": "place",
-    "value": "sydney"
+    "type": "none",
+    "value": ""
    },
    "actionVeto": "allowed",
    "stageVeto": "allowed",

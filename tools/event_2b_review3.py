@@ -333,12 +333,15 @@ def build_ceiling_table(landing_rows, articles, records, cards_final):
 
 
 def build_double_score(ceiling_rows, landing_rows):
-    """All 86 groups, plus real-news groups only. Exclude listing/weather pages by name."""
+    """All 86 groups, plus real-news groups only. Score against the fixed group-label file."""
+    labels_path = ROOT / 'docs' / 'event-2b-group-labels.json'
+    label_doc = json.loads(labels_path.read_text(encoding='utf-8')) if labels_path.exists() else {'groups': []}
+    labels = {int(g['n']): g for g in label_doc.get('groups') or []}
     nonnews = []
     for r in ceiling_rows:
-        ev = str(r.get('event') or '')
-        if re.search(r'weather report|heatwave warning|court list|magistrates court list|listing page', ev, re.I):
-            nonnews.append({'n': r['n'], 'auditRow': r.get('auditRow'), 'event': ev})
+        g = labels.get(int(r['n']))
+        if g and g.get('label') == 'listing/weather':
+            nonnews.append({'n': r['n'], 'auditRow': r.get('auditRow'), 'event': g.get('event') or r.get('event')})
     excluded = {x['n'] for x in nonnews}
     real = [r for r in ceiling_rows if r['n'] not in excluded]
     recalled_all = sum(1 for r in ceiling_rows if r['currentStatus'] == 'recalled_one_card')
@@ -352,7 +355,10 @@ def build_double_score(ceiling_rows, landing_rows):
         'excludedNonNews': nonnews,
         'namedRows': [{'n': r['n'], 'auditRow': r.get('auditRow'), 'event': r['event'],
                        'isNonNews': r['n'] in excluded} for r in named],
-        'note': 'Only two of the 86 groups are non-news listing/weather pages (#78 weather report, #79 heatwave warning). No court-list group is in the 86; court-list pages are single-outlet cards. #82 is the David Jones split cluster, real news, so real-news count is 84, not 81.',
+        'fixedGroupLabelsFile': 'docs/event-2b-group-labels.json',
+        'denominatorFileCount': len(label_doc.get('groups') or []),
+        'evidenceNews82': label_doc.get('evidenceNews82'),
+        'note': 'Fixed denominator file docs/event-2b-group-labels.json has 86 groups: 84 news, 2 listing/weather (#78 weather report, #79 heatwave warning). #82 is the David Jones split cluster, real news, so real-news count is 84, not 81.',
     }
 
 
@@ -426,16 +432,92 @@ def cheap14_table(landing_rows, records, articles):
     return out
 
 
+def partial_card_blockers(cards, stories, records, expected_links_total):
+    rec_by_link = {r.get('articleLink'): r for r in records}
+    true_groups = []
+    for story in stories:
+        outs = {str(o.get('outlet') or o.get('outletName') or '') for o in (story.get('outlets') or []) if isinstance(o, dict)}
+        if len(outs) >= 2:
+            true_groups.append((set(story.get('articleLinks') or []), outs))
+    primary = collections.Counter()
+    missing_reasons = collections.Counter()
+    partial_cards = 0
+    missing_total = 0
+    for card in cards:
+        outs = card_outlets(card)
+        if len(outs) < 2:
+            continue
+        links = {r.get('articleLink') for r in card.get('records') or [] if r.get('articleLink')}
+        best = None
+        for slinks, souts in true_groups:
+            if not (links & slinks):
+                continue
+            if souts <= outs and slinks <= links:
+                best = None
+                break
+            if best is None or len(links & slinks) > len(best[0] & links):
+                best = (slinks, souts)
+        if not best:
+            continue
+        partial_cards += 1
+        missing = best[0] - links
+        missing_total += len(missing)
+        reasons = []
+        for l in missing:
+            r = rec_by_link.get(l)
+            if not r:
+                reason = 'no_record'
+            elif not r.get('action'):
+                reason = 'no_action_pattern'
+            elif not r.get('subject'):
+                reason = r.get('reasonCode') or 'no_typed_subject'
+            elif not r.get('groupable'):
+                reason = r.get('reasonCode') or 'not_groupable'
+            else:
+                reason = 'grouped_elsewhere_or_identity_block'
+            reasons.append(reason)
+            missing_reasons[reason] += 1
+        primary[collections.Counter(reasons).most_common(1)[0][0] if reasons else 'unknown'] += 1
+    biggest = missing_reasons.most_common(1)[0][0] if missing_reasons else ''
+    gain = missing_reasons[biggest] if biggest else 0
+    return {
+        'partialCards': partial_cards,
+        'partialCardsByPrimaryBlockingReason': dict(primary),
+        'missingLinksByBlockingReason': dict(missing_reasons),
+        'biggestCause': biggest,
+        'biggestCauseMissingLinks': gain,
+        'ruleChangeWithMostCoverageImpact': {
+            'reason': biggest,
+            'linksRecovered': gain,
+            'currentCoverage': round((expected_links_total - sum(missing_reasons.values())) / expected_links_total, 4) if expected_links_total else 0.0,
+            'coverageAfterFix': round(min(1.0, (expected_links_total - sum(missing_reasons.values()) + gain) / expected_links_total), 4) if expected_links_total else 0.0,
+        },
+        'note': 'Primary reason per partial card is the most common blocking reason among its missing links; counts of missing links can exceed partial cards.',
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data-dir', default='')
+    ap.add_argument('--snapshot', default='')
     ap.add_argument('--fetch', action='store_true')
     ap.add_argument('--write-report', action='store_true')
     ap.add_argument('--check', action='store_true')
     args = ap.parse_args()
-    idx, stories, articles = load_live(args.data_dir or None, args.fetch)
-    if idx.get('updated') != '2026-12-29T06:04:36Z':
-        print('Refusing non-fixture snapshot: frozen 06:04:36Z fixture is required.', file=sys.stderr)
+    if args.snapshot:
+        import gzip
+        sp = Path(args.snapshot)
+        with gzip.open(sp, 'rt', encoding='utf-8') as f:
+            doc = json.load(f)
+        if 'shards' in doc:
+            idx, stories, articles = load_fixture(sp)
+        else:
+            idx = {'updated': doc.get('updated')}
+            stories, articles = doc.get('stories') or [], doc.get('articles') or []
+    else:
+        idx, stories, articles = load_live(args.data_dir or None, args.fetch)
+    if idx.get('updated') not in ('2026-12-29T06:04:36Z', '2026-12-29T07:32:30Z'):
+        print('Refusing non-fixture snapshot: committed 06:04:36Z or 07:32:30Z fixture is required.', file=sys.stderr)
         return 2
     articles_noft = []
     for art in articles:
@@ -463,6 +545,19 @@ def main():
     coverage_new = link_coverage(landing_rows, cards)
     legacy_cards_for_cov = legacy_score_cards(stories, articles)
     coverage_legacy = link_coverage(landing_rows, legacy_cards_for_cov)
+    partial_blockers = partial_card_blockers(cards, stories, records_wide, coverage_new['expectedLinks'])
+    subject_not_in_headline = []
+    for r in records_wide:
+        subj = r.get('subject') or {}
+        if not subj:
+            continue
+        title = str(r.get('title') or '')
+        surf = str(subj.get('surface') or '').lower()
+        hits = {m.get('canonical') for m in E.load_aliases().scan(title) if m.get('canonical')}
+        if surf not in title.lower() and subj.get('canonical') not in hits:
+            subject_not_in_headline.append({'articleLink': r.get('articleLink'), 'title': title, 'subject': subj})
+    piece_labels_path = ROOT / 'docs' / 'event-2b-piece-labels.json'
+    piece_label_score = json.loads(piece_labels_path.read_text(encoding='utf-8')).get('summary') if piece_labels_path.exists() else None
     cheap14 = cheap14_table(landing_rows, records_wide, articles)
     sample_recount = recount_sample30(ROOT / 'docs' / 'event-2b-proof-missing-sample30.md')
     complete_final = complete_partial_counts(cards, stories, articles)
@@ -600,6 +695,13 @@ def main():
         'doubleScore': double_score,
         'linkCoverage': {'event2b': {k: v for k, v in coverage_new.items() if k != 'perGroup'},
                          'legacy': {k: v for k, v in coverage_legacy.items() if k != 'perGroup'}},
+        'review7': {
+            'snapshotPolicy': 'round report numbers use the single snapshot passed to --snapshot; pair audit uses its own --snapshot',
+            'subjectInHeadline': {'subjects': sum(1 for r in records_wide if r.get('subject')), 'notInHeadline': len(subject_not_in_headline), 'examples': subject_not_in_headline[:10]},
+            'pieceLabels': piece_label_score,
+            'groupLabels': {'file': 'docs/event-2b-group-labels.json', 'denominator': 86, 'news': 84, 'listingWeather': 2},
+            'partialCardBlockers': partial_blockers,
+        },
         'review6Cheap14': cheap14,
         'review6Rules': {
             'rareEntityMaxArticles': E.RARE_ENTITY_MAX_ARTICLES,

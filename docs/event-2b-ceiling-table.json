@@ -7,14 +7,14 @@
  },
  "summary": {
   "auditGroups": 86,
-  "fullyTypedGroups": 50,
-  "reachableGroups": 41,
-  "recalledToday": 22,
-  "maxRecallIfAllTypedGroupedPerfectly": 0.5814,
-  "maxRecallIfAllReachableGroupedPerfectly": 0.4767,
+  "fullyTypedGroups": 32,
+  "reachableGroups": 26,
+  "recalledToday": 17,
+  "maxRecallIfAllTypedGroupedPerfectly": 0.3721,
+  "maxRecallIfAllReachableGroupedPerfectly": 0.3023,
   "unreachableReasons": {
-   "untyped": 36,
-   "not_groupable": 9
+   "untyped": 54,
+   "not_groupable": 6
   }
  },
  "groups": [
@@ -100,9 +100,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (subject_not_in_headline 4)"
   },
   {
    "n": 7,
@@ -112,9 +112,9 @@
     "the-age",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different action: announcement, injury"
+   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 2)"
   },
   {
    "n": 8,
@@ -126,9 +126,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
   },
   {
    "n": 9,
@@ -158,7 +158,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 3, generic_subject_rejected 1)"
+   "reason": "unreachable: no typed record on 7 link(s) (subject_not_in_headline 3, action_cue_but_no_typed_subject 3, generic_subject_rejected 1)"
   },
   {
    "n": 11,
@@ -181,9 +181,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different subject: person:benjamin_netanyahu, person:gadi_eisenkot"
+   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 2)"
   },
   {
    "n": 13,
@@ -209,7 +209,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 2 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1)"
+   "reason": "unreachable: no typed record on 3 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_not_in_headline 1)"
   },
   {
    "n": 15,
@@ -219,9 +219,9 @@
     "mercury",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 2)"
   },
   {
    "n": 16,
@@ -251,9 +251,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different action: death, fire, injury"
+   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 2)"
   },
   {
    "n": 18,
@@ -326,7 +326,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 4 link(s) (role_subject_needs_place 4)"
+   "reason": "unreachable: no typed record on 5 link(s) (role_subject_rejected 4, subject_not_in_headline 1)"
   },
   {
    "n": 23,
@@ -336,9 +336,9 @@
     "guardian-au",
     "the-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different action: assault_attack, military_strike"
+   "reason": "unreachable: no typed record on 1 link(s) (subject_not_in_headline 1)"
   },
   {
    "n": 24,
@@ -388,9 +388,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 2)"
   },
   {
    "n": 28,
@@ -410,7 +410,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 2 link(s) (region_only_subject 2)"
+   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 2)"
   },
   {
    "n": 29,
@@ -437,7 +437,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 3 link(s) (no_action_pattern 2, subject_type_rejected 1)"
+   "reason": "unreachable: no typed record on 5 link(s) (no_action_pattern 2, subject_not_in_headline 2, subject_type_rejected 1)"
   },
   {
    "n": 31,
@@ -484,7 +484,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 2 link(s) (election_person_ambiguous 2)"
+   "reason": "unreachable: typed but never groupable on 1 link(s) (election_person_ambiguous 1)"
   },
   {
    "n": 34,
@@ -494,9 +494,9 @@
     "afr",
     "the-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: same typed key but grouped apart (split_across_cards)"
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
   },
   {
    "n": 35,
@@ -567,7 +567,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 3 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_type_rejected 1)"
+   "reason": "unreachable: no typed record on 6 link(s) (subject_not_in_headline 3, action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_type_rejected 1)"
   },
   {
    "n": 40,
@@ -597,7 +597,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 3 link(s) (no_action_pattern 3)"
+   "reason": "unreachable: no typed record on 4 link(s) (no_action_pattern 4)"
   },
   {
    "n": 42,
@@ -620,9 +620,9 @@
     "guardian-au",
     "the-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different action: announcement, military_strike"
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
   },
   {
    "n": 44,
@@ -657,7 +657,7 @@
    ],
    "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different subject: country:china, country:u_s, country:united_states"
+   "reason": "reachable, not recalled today: different subject: country:china, country:cuba, country:u_s, country:united_states"
   },
   {
    "n": 46,
@@ -739,7 +739,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 2 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1)"
+   "reason": "unreachable: no typed record on 6 link(s) (subject_not_in_headline 3, no_action_pattern 2, action_cue_but_no_typed_subject 1)"
   },
   {
    "n": 52,
@@ -769,7 +769,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 4)"
+   "reason": "unreachable: no typed record on 6 link(s) (action_cue_but_no_typed_subject 4, role_subject_rejected 1, subject_not_in_headline 1)"
   },
   {
    "n": 54,
@@ -846,9 +846,9 @@
     "the-age",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
   },
   {
    "n": 59,
@@ -858,9 +858,9 @@
     "guardian-au",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different subject: person:sam_neill, person:uli_latukefu"
+   "reason": "unreachable: no typed record on 1 link(s) (subject_not_in_headline 1)"
   },
   {
    "n": 60,
@@ -890,9 +890,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different action: announcement, approval_licence, ceasefire, match_result, transfer"
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
   },
   {
    "n": 62,
@@ -1009,7 +1009,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+   "reason": "unreachable: no typed record on 6 link(s) (subject_not_in_headline 5, action_cue_but_no_typed_subject 1)"
   },
   {
    "n": 70,
@@ -1049,9 +1049,9 @@
     "afr",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different subject: person:anthony_albanese, person:donald_trump"
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
   },
   {
    "n": 73,
@@ -1066,7 +1066,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 3, no_action_pattern 1)"
+   "reason": "unreachable: no typed record on 5 link(s) (action_cue_but_no_typed_subject 3, subject_not_in_headline 1, no_action_pattern 1)"
   },
   {
    "n": 74,
@@ -1089,9 +1089,9 @@
     "guardian-au",
     "the-west-australian"
    ],
-   "ceiling": "reachable",
+   "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different subject: country:united_states, person:dubai_cameron, person:jake_paul"
+   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 1, no_action_pattern 1)"
   },
   {
    "n": 76,
@@ -1106,7 +1106,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 3 link(s) (action_cue_but_no_typed_subject 3)"
+   "reason": "unreachable: no typed record on 5 link(s) (action_cue_but_no_typed_subject 3, subject_not_in_headline 2)"
   },
   {
    "n": 77,
@@ -1161,7 +1161,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 5 link(s) (no_action_pattern 5)"
+   "reason": "unreachable: no typed record on 7 link(s) (no_action_pattern 6, subject_not_in_headline 1)"
   },
   {
    "n": 81,
@@ -1179,7 +1179,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 4)"
+   "reason": "unreachable: no typed record on 6 link(s) (action_cue_but_no_typed_subject 4, role_subject_rejected 1, subject_not_in_headline 1)"
   },
   {
    "n": 82,
@@ -1196,7 +1196,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 3 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_type_rejected 1)"
+   "reason": "unreachable: no typed record on 6 link(s) (subject_not_in_headline 3, action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_type_rejected 1)"
   },
   {
    "n": 83,
@@ -1216,7 +1216,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 2 link(s) (region_only_subject 2)"
+   "reason": "unreachable: no typed record on 2 link(s) (subject_not_in_headline 2)"
   },
   {
    "n": 84,

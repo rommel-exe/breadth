@@ -376,6 +376,8 @@ class AliasBook:
         for rule in self.context:
             rule_surfaces = {s.lower().strip() for s in rule.get('surfaces') or []}
             if low in rule_surfaces:
+                if subject_type == 'person' and (rule.get('type') or '') in ('country', 'place'):
+                    continue
                 actions = rule.get('actions') or []
                 text_any = [t.lower() for t in rule.get('textAny') or []]
                 action_ok = not actions or action in actions
@@ -1068,6 +1070,9 @@ def classify_piece_type(title: str, summary: str = '') -> str:
     if (re.match(r'^(?:live|live blog|live updates|live coverage|rolling coverage)\b', t)
             or re.search(r'\blive (?:blog|updates|coverage|rolling)\b|\brolling coverage\b|\bas it happened\b', head)):
         return 'live_blog'
+    # Verbless possessive comment headline, e.g. "X's latest blunder an affront to the whole world".
+    if ("'s" in t or '’s' in t) and re.search(r'\b(?:to|for|of|against)\s+the\b', t) and not re.search(r'\b(?:is|are|was|were|has|have|had|will|would|can|could|says|said|warns|claims|wins|hits|dies|died|closes|signs|announces|plunges|climbs|approves|blocks|holds|faces|beats|kills|injured|charged|missing|found|launches|strikes)\b', t):
+        return 'opinion'
     if (re.search(r'^(?:opinion|comment|editorial|column|view|letters?)\b', t)
             or re.search(r'\bopinion\b|\beditorial\b|\bop-ed\b|\bcomment:\s|\bcolumn\b', t)
             or re.search(r'\|\s*[A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){1,3}\s*$', str(title or '').strip())
@@ -1158,18 +1163,6 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
             r'\b(?:court|tribunal|ruling|magistrate|judge|verdict)\b', text, re.I):
         # A court/tribunal "win" is a court_ruling, not a sports result.
         action = next((a for a in actions if a['id'] == 'court_ruling'), action)
-    if action is None:
-        # Structural fallback for finite review-6 rows: verbs of saying/seeking/backing
-        # and sports highlight titles. It never uses title similarity to group.
-        fb_id = None
-        if re.search(r'\b(?:apologis(?:e|es|ed)|apologiz(?:e|es|ed)|seeks?|pleads?|backs?|vows?|promis(?:e|es|ed)|rejects?|dismisses?)\b', text, re.I):
-            fb_id = 'announcement'
-        elif re.search(r'\b(?:out cold|highlights)\b', title, re.I) or re.search(r'\b[A-Z][a-z]+\s+v\s+[A-Z][a-z]+\b', title):
-            fb_id = 'match_result'
-        elif re.search(r'\b(?:american intervention|us attack|us strike|strikes on cuba)\b', text, re.I) and re.search(r'\b(?:cuba|havana|cubans?)\b', text, re.I):
-            fb_id = 'military_strike'
-        if fb_id:
-            action = next((a for a in actions if a['id'] == fb_id), None)
     if action is None:
         base['reasonCode'] = 'no_action_pattern'
         return base
@@ -1284,6 +1277,44 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     if action_id in ('none', 'other', '') or action_id not in {a['id'] for a in actions}:
         base['reasonCode'] = 'empty_action_key'
         return base
+    # Review 7 subject rules: a role with no name is never a subject; a person's
+    # name is never canonicalised to a country; the subject must appear in the headline.
+    if subject.get('type') == 'role':
+        base['reasonCode'] = 'role_subject_rejected'
+        return base
+    if subject.get('type') == 'person' and canon_type in ('country', 'place'):
+        canon_type = 'person'
+        subject['type'] = 'person'
+    title_hits = {m.get('canonical') for m in aliases.scan(title) if m.get('canonical')}
+    surface_low = str(subject.get('surface') or '').lower()
+    if surface_low not in title.lower() and canonical not in title_hits:
+        ent = None
+        for fn, label, args in (
+            (_choose_alias_entity, 'headline_alias', (scan_title, '', action_id, aliases)),
+            (_choose_generic_entity, 'headline_name', (scan_title, '', action_id, aliases)),
+            (_choose_org_entity, 'headline_org', (scan_title, '', action_id, aliases)),
+            (_choose_team_result_entity, 'headline_team', (scan_title, action_id, aliases)),
+        ):
+            ent = fn(*args)
+            if ent:
+                break
+        if not ent:
+            base['reasonCode'] = 'subject_not_in_headline'
+            return base
+        subject = {'surface': ent['surface'], 'type': ent['type']}
+        if ent.get('canonical'):
+            subject['canonical'] = ent['canonical']
+        canonical, canon_type = aliases.normalize(subject['surface'], subject['type'], action_id, text)
+        if canon_type in SUBJECT_TYPES:
+            subject['type'] = canon_type
+        if not canonical or subject['type'] == 'role':
+            base['reasonCode'] = 'subject_not_in_headline'
+            return base
+        surface_low = str(subject.get('surface') or '').lower()
+        title_hits = {m.get('canonical') for m in aliases.scan(title) if m.get('canonical')}
+        if surface_low not in title.lower() and canonical not in title_hits:
+            base['reasonCode'] = 'subject_not_in_headline'
+            return base
     subject['canonical'] = canonical
     subject['key'] = canonical
     broad_single = bool(subject['type'] in ('place', 'country') and canonical in BROAD_PLACES
@@ -1575,11 +1606,139 @@ def record_stage(rec: dict):
     return (ladder, rung)
 
 
-def stage_veto(a: dict, b: dict):
+def named_person_keys(rec: dict, aliases=None):
+    """Named person keys in title/summary. Role words with no name are ignored."""
+    aliases = aliases or _default_aliases()
+    text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
+    out = set()
+    for m in aliases.scan(text):
+        if m.get('type') == 'person':
+            out.add(m.get('canonical'))
+    for m in re.finditer(r'\b([A-Z][a-z]+\s+[A-Z][a-z]+)\b', text):
+        surf = m.group(1)
+        if surf.lower() in aliases.surface_map and aliases.surface_map[surf.lower()] not in out:
+            typ = aliases.surface_type.get(surf.lower())
+            if typ != 'person':
+                continue
+        out.add(_slug(surf))
+    return out
+
+
+def stage_person_veto(a: dict, b: dict):
     sa, sb = record_stage(a), record_stage(b)
-    if sa and sb and sa[0] == sb[0] and sa[1] != sb[1]:
-        return (sa, sb)
+    if not sa or not sb or sa[0] != sb[0] or sa[1] == sb[1]:
+        return None
+    ka, kb = named_person_keys(a), named_person_keys(b)
+    if ka and kb and (ka & kb):
+        return (sa, sb, sorted(ka & kb)[0])
+    # Different victims or unnamed victim descriptors are one event: no veto.
     return None
+
+
+def stage_veto(a: dict, b: dict):
+    return None if not stage_person_veto(a, b) else stage_person_veto(a, b)
+
+
+EVENT_FAMILY = {
+    'death': 'emergency', 'injury': 'emergency', 'crash': 'emergency', 'fire': 'emergency',
+    'rescue': 'emergency', 'missing_person': 'emergency', 'assault_attack': 'emergency',
+    'accident_at_work': 'emergency',
+    'arrest': 'justice', 'charge': 'justice', 'sentence': 'justice', 'court_ruling': 'justice',
+    'match_result': 'sport', 'transfer': 'sport', 'award': 'sport',
+    'business_result': 'business', 'closure': 'business', 'approval_licence': 'business',
+    'price_rate': 'business', 'cyber_breach': 'business', 'recall': 'business',
+    'strike_dispute': 'business',
+    'announcement': 'public', 'election_vote': 'public', 'resignation_appointment': 'public',
+    'protest': 'public', 'military_strike': 'conflict', 'ceasefire': 'conflict',
+    'outbreak': 'health', 'weather_event': 'weather',
+}
+UNNAMED_FAMILIES = {'emergency', 'justice', 'sport', 'business', 'conflict'}
+STREET_RE = re.compile(r"\b(?:[A-Z][A-Za-z'’.-]+\s+){0,3}(?:Street|St|Road|Rd|Highway|Hwy|Drive|Dr|Avenue|Ave|Parade|Pde|Court|Ct|Place|Pl|Way|Lane|Ln|Boulevard|Blvd|Terrace|Tce)\b")
+AGE_RE = re.compile(r"\b(\d{1,3})\s*(?:-|\s)?(?:yo|year[- ]old)\b", re.I)
+VICTIM_RE = re.compile(r"\b(elderly woman|elderly man|woman|man|boy|girl|teen|teenager|child|driver|son|daughter|mum|mother|dad|father|victim|worker|player|afl star|afl player|footballer|footy star|young gun|pair|couple|family)\b", re.I)
+
+
+def record_region_keys(rec: dict, aliases=None):
+    if '_regionKeys' in rec:
+        return rec['_regionKeys']
+    aliases = aliases or _default_aliases()
+    out = set()
+    for typ, key in (rec.get('_identityEntities') or record_entities(rec, aliases)):
+        if typ == 'place':
+            out.add('place:' + key)
+            reg = aliases.region_for_place(key)
+            if reg:
+                out.add('region:' + reg)
+        elif typ == 'region':
+            out.add('region:' + key)
+        elif typ == 'country':
+            out.add('region:country:' + key)
+    for m in aliases.scan(str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')):
+        if m.get('type') == 'country' and m.get('canonical'):
+            out.add('region:country:' + m['canonical'])
+    rec['_regionKeys'] = out
+    return out
+
+
+def record_unnamed_values(rec: dict):
+    if '_unnamedValues' in rec:
+        return rec['_unnamedValues']
+    text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
+    out = set()
+    n = rec.get('number')
+    if isinstance(n, dict) and n.get('value') is not None:
+        out.add(('number', str(n['value'])))
+    ft = rec.get('fullText') or {}
+    fn = ft.get('number') if isinstance(ft, dict) else None
+    if isinstance(fn, dict) and fn.get('value') is not None:
+        out.add(('number', str(fn['value'])))
+    for m in STREET_RE.finditer(text):
+        out.add(('street', re.sub(r'\s+', ' ', m.group(0).lower()).strip()))
+    for m in AGE_RE.finditer(text):
+        out.add(('victim_age', f'{m.group(1)}yo'))
+    for m in VICTIM_RE.finditer(text):
+        out.add(('victim_role', m.group(1).lower()))
+    subj = rec.get('subject') or {}
+    if subj.get('type') == 'person' and subj.get('key'):
+        out.add(('victim_name', str(subj['key'])))
+    rec['_unnamedValues'] = out
+    return out
+
+
+def unnamed_event_proof(a: dict, b: dict):
+    fa = EVENT_FAMILY.get(a.get('action') or '', '')
+    fb = EVENT_FAMILY.get(b.get('action') or '', '')
+    if not fa or fa != fb or fa not in UNNAMED_FAMILIES:
+        return None
+    if action_veto(a, b) or stage_person_veto(a, b):
+        return None
+    if not within_event_window(a, b):
+        return None
+    # Same day or within 24h of publication.
+    pa, pb = _published_dt(a), _published_dt(b)
+    if pa and pb:
+        if abs((pa - pb).total_seconds()) > 24 * 3600:
+            return None
+    else:
+        da = (a.get('day') or {}).get('iso'); db = (b.get('day') or {}).get('iso')
+        if not da or not db or da != db:
+            return None
+    ra, rb = record_region_keys(a), record_region_keys(b)
+    shared_regions = ra & rb
+    if not shared_regions:
+        return None
+    va, vb = record_unnamed_values(a), record_unnamed_values(b)
+    shared_values = va & vb
+    # Number or street/address values are exact; victim age/role need the same region/day/family.
+    if not shared_values:
+        return None
+    typ, val = sorted(shared_values)[0]
+    return {'ok': True, 'route': 'unnamed_region_value',
+            'sharedEntity': {'type': 'region', 'key': sorted(shared_regions)[0].split(':', 1)[1],
+                             'articleCount': 0, 'threshold': RARE_ENTITY_MAX_ARTICLES},
+            'confirmation': {'type': typ, 'value': val},
+            'actionVeto': 'allowed', 'stageVeto': 'allowed',
+            'windowHours': event_window_hours(a, b)}
 
 
 def action_veto(a: dict, b: dict):
@@ -1695,6 +1854,9 @@ def pair_identity_proof(a: dict, b: dict):
                                              'threshold': RARE_ENTITY_MAX_ARTICLES},
                 'confirmation': conf, 'actionVeto': 'allowed', 'stageVeto': 'allowed',
                 'windowHours': event_window_hours(a, b), 'route': 'direct_same_subject'}
+    un = unnamed_event_proof(a, b)
+    if un:
+        return un
     if not sh:
         return {'ok': False, 'reason': 'no_shared_rare_entity'}
     return {'ok': False, 'reason': 'no_typed_confirmation', 'sharedEntity': sh}

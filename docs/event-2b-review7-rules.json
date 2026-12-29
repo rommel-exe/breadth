@@ -1,0 +1,84 @@
+{
+ "snapshot": {
+  "fixture": "fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz",
+  "updated": "2026-12-29T06:04:36Z",
+  "articles": 3033,
+  "legacyStories": 1823
+ },
+ "rareEntityMaxArticles": 20,
+ "actionVetoPairs": [
+  "announcement_vs_death",
+  "approval_licence_vs_death",
+  "approval_licence_vs_injury",
+  "approval_licence_vs_weather_event",
+  "arrest_vs_business_result",
+  "arrest_vs_transfer",
+  "arrest_vs_weather_event",
+  "award_vs_death",
+  "award_vs_injury",
+  "award_vs_weather_event",
+  "business_result_vs_death",
+  "business_result_vs_injury",
+  "business_result_vs_match_result",
+  "business_result_vs_weather_event",
+  "ceasefire_vs_death",
+  "charge_vs_transfer",
+  "charge_vs_weather_event",
+  "closure_vs_death",
+  "closure_vs_match_result",
+  "closure_vs_weather_event",
+  "cyber_breach_vs_death",
+  "cyber_breach_vs_fire",
+  "cyber_breach_vs_injury",
+  "cyber_breach_vs_match_result",
+  "cyber_breach_vs_weather_event",
+  "death_vs_election_vote",
+  "death_vs_match_result",
+  "death_vs_price_rate",
+  "death_vs_transfer",
+  "death_vs_weather_event",
+  "fire_vs_transfer",
+  "injury_vs_transfer",
+  "match_result_vs_weather_event",
+  "sentence_vs_transfer",
+  "sentence_vs_weather_event",
+  "transfer_vs_weather_event"
+ ],
+ "stageKey": "person",
+ "stageLadders": {
+  "justice": [
+   "arrested",
+   "charged",
+   "appeared_in_court",
+   "convicted",
+   "sentenced"
+  ],
+  "injury": [
+   "injured",
+   "hospitalised",
+   "died"
+  ],
+  "official": [
+   "announced",
+   "confirmed",
+   "denied"
+  ]
+ },
+ "unnamedEventPath": "same region + same event kind + same day/24h + shared typed number/street/victim value",
+ "keywordFallbacksRemoved": [
+  "apologise",
+  "seeks",
+  "backs",
+  "vows",
+  "plead",
+  "OUT COLD/highlights",
+  "American intervention"
+ ],
+ "subjectRules": [
+  "named entity in headline",
+  "role with no name never subject",
+  "person name never canonicalised to country"
+ ],
+ "pieceLabelAccuracy": 0.9833,
+ "fixedGroupLabelsFile": "docs/event-2b-group-labels.json"
+}

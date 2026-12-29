@@ -271,8 +271,8 @@ def test_review6_identity_stage_piece_and_region_rules():
     assert E.action_veto(a, b) == ('death', 'transfer')
     assert E.action_veto({'action': 'fire'}, {'action': 'injury'}) is None
     # Stage ladder: arrested and charged cannot share a card.
-    arrest = {'action': 'arrest', 'title': 'Man arrested after fight', 'summary': ''}
-    charged = {'action': 'charge', 'title': 'Man charged with murder after fight', 'summary': ''}
+    arrest = {'action': 'arrest', 'title': 'John Smith arrested after fight', 'summary': ''}
+    charged = {'action': 'charge', 'title': 'John Smith charged with murder after fight', 'summary': ''}
     assert E.stage_veto(arrest, charged) is not None
     assert E.stage_veto({'action': 'fire', 'title': 'House fire', 'summary': ''}, {'action': 'injury', 'title': 'Man injured', 'summary': ''}) is None
     # Rare entity threshold and near-place region alias.
@@ -282,6 +282,110 @@ def test_review6_identity_stage_piece_and_region_rules():
     assert E.classify_piece_type('US strikes on Cuba are yet another test | Donald Rothwell') == 'opinion'
     assert E.classify_piece_type('‘Sad truth’: US strike brings four centuries of Spanish rule into focus') == 'analysis'
     assert E.classify_piece_type('New video shows moment of US strikes') == 'straight_news'
+
+
+
+def test_review7_review5_baseline_file_and_pair_audit():
+    doc = json.loads((ROOT / 'docs' / 'event-2b-review5-cards.json').read_text(encoding='utf-8'))
+    assert doc['commit'] == 'c2c10ac'
+    assert doc['cards'] and len(doc['cards']) > 100
+    scored_path = ROOT / 'docs' / 'event-2b-audit-merge-pairs-scored.json'
+    if scored_path.exists():
+        scored = json.loads(scored_path.read_text(encoding='utf-8'))
+        assert scored['anchorBefore']['source'].startswith('docs/event-2b-review5-cards.json')
+        assert scored['anchorBefore']['mergedPairs'] != scored['anchorAfter']['mergedPairs']
+    # pair_reason_detail emits the full evidence schema even when a fixture lacks an article.
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import event_2b_pair_audit as PA
+    keys = {'reason', 'anchorArticle', 'sharedEntity', 'confirmation', 'actionVeto',
+            'stageVeto', 'identityOk', 'pieceA', 'pieceB', 'timeWindowHours'}
+    detail = PA.pair_reason_detail({'articleLink': 'x'}, {'articleLink': 'x', 'title': 'T', 'outlet': 'o'}, None, {}, {}, False)
+    assert keys <= set(detail)
+
+
+def test_review7_unnamed_event_path():
+    a = {'action': 'death', 'title': 'Woman dies in crash on Great Western Highway at Bathurst', 'summary': '',
+         'subject': {'surface': 'Bathurst', 'type': 'place', 'key': 'bathurst'}, 'groupable': True,
+         'published': '2026-12-29T01:00:00Z', 'day': {'iso': '2026-12-29'},
+         'place': {'key': 'bathurst', 'text': 'Bathurst'}, 'fullText': {}}
+    b = dict(a, subject={'surface': 'NSW Police', 'type': 'organisation', 'key': 'nsw_police'},
+             title='Second death confirmed after Great Western Highway crash', published='2026-12-29T06:00:00Z')
+    proof = E.unnamed_event_proof(a, b)
+    assert proof and proof['route'] == 'unnamed_region_value'
+    assert proof['confirmation']['type'] == 'street'
+    # Same region and day but no shared typed value must not merge.
+    c = {k: v for k, v in dict(b, title='Second death confirmed after crash near Bathurst').items() if not k.startswith('_')}
+    assert E.unnamed_event_proof(a, c) is None
+
+
+def test_review7_stage_ladder_is_person_keyed():
+    # Same named person, different rung -> veto.
+    arrest = {'action': 'arrest', 'title': 'John Smith arrested after fight', 'summary': ''}
+    charged = {'action': 'charge', 'title': 'John Smith charged with murder after fight', 'summary': ''}
+    veto = E.stage_veto(arrest, charged)
+    assert veto is not None and veto[2] == 'john_smith'
+    # Different named victims: one death and one injury in the same fire -> no veto.
+    death = {'action': 'death', 'title': 'Alice Jones died in Logan house fire', 'summary': ''}
+    injury = {'action': 'injury', 'title': 'Bob Brown injured in Logan house fire', 'summary': ''}
+    assert E.stage_veto(death, injury) is None
+    # Unnamed victim descriptors are not a person key; death and injury stay one event.
+    d2 = {'action': 'death', 'title': 'Elderly woman dies after Logan house fire', 'summary': ''}
+    i2 = {'action': 'injury', 'title': 'Man injured in Logan house fire', 'summary': ''}
+    assert E.stage_veto(d2, i2) is None
+
+
+def test_review7_keyword_action_fallbacks_removed():
+    cases = {
+        'South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’': 'announcement',
+        '‘No more mediators’: US seeks direct talks with Iran': 'announcement',
+        "JK Rowling backs Harry Potter show's Snape casting": 'announcement',
+        '‘I’m going to sign it’: Trump vows to sign controversial bill amid trade war fears': 'announcement',
+        'Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs': 'announcement',
+        'OUT COLD! Jake Paul v Cedric Doumbe: Highlights': 'match_result',
+    }
+    for title, banned_action in cases.items():
+        rec = E.extract_record(article(title, summary=title + ', according to a statement.'), ACTIONS, ALIASES)
+        assert rec['action'] != banned_action, f'keyword fallback still typed {title!r} as {banned_action}'
+
+
+def test_review7_subject_rules():
+    # A role with no name is never a subject.
+    role_rec = E.extract_record(article('Deputy mayor elected to Redland council’s big chair'), ACTIONS, ALIASES)
+    assert not role_rec.get('subject') or role_rec['subject'].get('type') != 'role'
+    # A person's name is never canonicalised to a country.
+    key, typ = ALIASES.normalize('Donald Trump', 'person', 'military_strike', 'Donald Trump says US strikes Cuba')
+    assert key != 'united_states' and typ != 'country'
+    # Subject surface or alias must appear in headline, and the report counter must be 0.
+    rec = E.extract_record(article('Trump’s latest blunder an affront to the whole world'), ACTIONS, ALIASES)
+    if rec.get('subject'):
+        surf = (rec['subject'].get('surface') or '').lower()
+        hits = {m.get('canonical') for m in ALIASES.scan(rec['title']) if m.get('canonical')}
+        assert surf in rec['title'].lower() or rec['subject'].get('canonical') in hits
+    report = json.loads((ROOT / 'docs' / 'event-2b-report.json').read_text(encoding='utf-8'))
+    assert report['review7']['subjectInHeadline']['notInHeadline'] == 0
+
+
+def test_review7_piece_labels_and_classifier_accuracy():
+    doc = json.loads((ROOT / 'docs' / 'event-2b-piece-labels.json').read_text(encoding='utf-8'))
+    assert doc['summary']['total'] == 60
+    assert doc['summary']['labels'] == {'straight_news': 20, 'analysis': 20, 'opinion': 20}
+    assert doc['summary']['accuracy'] >= 0.95, doc['summary']
+    rows = {r['row'] for r in json.loads((ROOT / 'docs' / 'event-2b-audit-merge-pairs-scored.json').read_text(encoding='utf-8'))['rowsDetail'] if r.get('fault') == 'Opinion/analysis'}
+    assert rows <= set(doc['summary']['pairRowsCovered'])
+    assert E.classify_piece_type('Trump’s latest blunder an affront to the whole world') == 'opinion'
+    mis = [r for r in doc['labels'] if E.classify_piece_type(r['headline']) != r['label']]
+    assert len(mis) <= 3, mis
+
+
+def test_review7_group_labels_fixed_denominator():
+    doc = json.loads((ROOT / 'docs' / 'event-2b-group-labels.json').read_text(encoding='utf-8'))
+    assert len(doc['groups']) == 86
+    by = {g['n']: g for g in doc['groups']}
+    assert by[78]['label'] == 'listing/weather' and by[79]['label'] == 'listing/weather'
+    assert by[82]['label'] == 'news'
+    assert all(g['reason'] for g in doc['groups'])
+    assert sum(1 for g in doc['groups'] if g['label'] == 'news') == 84
+    assert doc['evidenceNews82']['storyIds'] == ['s_af19cd22b3b0', 's_a34dd973d86a']
 
 
 def test_preview_page_and_flag_default():
