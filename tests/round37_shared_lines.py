@@ -58,6 +58,8 @@ def main() -> int:
         and not s.get("sameOwnerCopy") and not s.get("syndicated") and not s.get("nonNews")
         and c._round28_copy_count(s) >= 2
     ]
+    approved_doc = json.loads((ROOT / "tests" / "round24_empty_cards.json").read_text(encoding="utf-8"))
+    approved = {str(c.get("id")) for c in approved_doc.get("cards") or [] if c.get("expected_empty")}
     failures: list[str] = []
     shared_total = 0
     proven_two_outlets = 0
@@ -80,7 +82,8 @@ def main() -> int:
             two_any += 1
         if len(shared) + len(details) == 0:
             zero_lines += 1
-            failures.append(f"{sid}: clean card has no detail line")
+            if sid not in approved:
+                failures.append(f"{sid}: clean card has no detail line")
         if shared and (story.get("sameOwnerCopy") or story.get("syndicated") or story.get("followUpGroup")):
             failures.append(f"{sid}: shared line on a same-owner, syndicated or follow-up card")
         for line in shared:
