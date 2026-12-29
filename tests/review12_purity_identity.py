@@ -29,10 +29,9 @@ def main():
     # b. Identity on text for same normalised title and same day.
     by_td = {}
     for a in articles:
-        day = str(a.get('published') or '')[:10]
         nt = norm(a.get('title'))
-        if len(nt) >= 20 and day:
-            by_td.setdefault((nt, day), []).append(a)
+        if len(nt) >= 20:
+            by_td.setdefault((nt, ''), []).append(a)
     pairs = [(k, v) for k, v in by_td.items() if len(v) >= 2]
     mismatch = []
     merged = 0; total_pairs = 0

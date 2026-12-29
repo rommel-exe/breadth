@@ -2333,6 +2333,12 @@ def event_signature_match(a: dict, b: dict):
             nb = str(b.get('number') or '') + str(b.get('_ftNumber') or '')
             if na and na == nb:
                 return True
+        # Placeless event: both records lack a locality. Match on subject + action + object + day.
+        if not la0 and not lb0 and not ra0 and not rb0:
+            sa = (a.get('subject') or {}).get('key') or ''
+            sb = (b.get('subject') or {}).get('key') or ''
+            if sa and sa == sb:
+                return True
     outa, outb = set(fa.get('outcomes') or []), set(fb.get('outcomes') or [])
     st_a, st_b = set(fa.get('objectStates') or []), set(fb.get('objectStates') or [])
     if st_a and st_b and not (st_a & st_b):
@@ -2977,8 +2983,8 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
     for rec in records:
         day = str(rec.get('published') or '')[:10]
         nt = _norm_title(rec.get('title'))
-        if len(nt) >= 20 and day:
-            by_td.setdefault((nt, day), []).append(rec)
+        if len(nt) >= 20:
+            by_td.setdefault((nt,), []).append(rec)
     shared_keys = ('subject', 'action', 'patternId', 'number', 'place', 'day', 'proof', 'groupable',
                    'reasonCode', 'objects', 'object', 'objectStates', 'outcomes', 'venues', 'victimAges',
                    'textHours', 'publishedHour', 'documentTypes', 'fullText', 'pieceType', 'placeLocality', 'placeRegion')
@@ -3003,9 +3009,9 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         for rec in g['records']:
             day = str(rec.get('published') or '')[:10]
             nt = _norm_title(rec.get('title'))
-            if len(nt) < 20 or not day:
+            if len(nt) < 20:
                 continue
-            key = (nt, day)
+            key = (nt,)
             if key in td_owner:
                 td_parent[_tdf(gi)] = _tdf(td_owner[key])
             else:
@@ -3030,6 +3036,28 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
                     'subjectType': (first.get('subject') or {}).get('type', '') if full else '',
                     'records': all_recs})
         groups = new_groups
+    # Same title across later days: ensure orphan records with same title join one group.
+    title_links = {}
+    for rec in records:
+        nt = _norm_title(rec.get('title'))
+        if len(nt) >= 20:
+            title_links.setdefault(nt, []).append(rec)
+    covered = {r.get('articleLink') for g in groups for r in g['records']}
+    for nt, bucket in title_links.items():
+        if len(bucket) < 2: continue
+        missing = [r for r in bucket if r.get('articleLink') not in covered]
+        if not missing: continue
+        existing = [g for g in groups if any(r.get('title') and _norm_title(r.get('title')) == nt for r in g['records'])]
+        if existing:
+            existing[0]['records'].extend(missing)
+            for r in missing: covered.add(r.get('articleLink'))
+        else:
+            recs = sorted(bucket, key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+            full = [r for r in recs if r.get('groupable') and r.get('action') and (r.get('subject') or {}).get('key')]
+            first = full[0] if full else recs[0]
+            raw = '|'.join(sorted(str(r.get('articleLink')) for r in recs))
+            groups.append({'id': 'ev_' + hashlib.sha1(raw.encode()).hexdigest()[:12], 'action': first.get('action'), 'subjectKey': (first.get('subject') or {}).get('key', ''), 'subjectType': (first.get('subject') or {}).get('type', ''), 'records': recs})
+            for r in recs: covered.add(r.get('articleLink'))
     cards = []
     for g in groups:
         # Recompute owner groups from current outlet map if supplied.

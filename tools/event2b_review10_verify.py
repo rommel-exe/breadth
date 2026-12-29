@@ -25,8 +25,10 @@ def diagnosis(records):
             if hv: return 'vetoed:' + str(hv.get('type'))
             if not E.within_event_window(records[i],records[j]): return 'no_candidate:time_window'
     acts = uniq(r.get('action') for r in records)
-    if len(acts)>1: return 'action_mismatch'
-    if not any(r.get('place') or E.event_fields(r).get('placeLocality') or E.event_fields(r).get('placeRegion') or (r.get('subject') or {}).get('type')=='place' for r in records): return 'place_missing'
+    if len(acts)>1: return 'field_conflict:action'
+    hasp=[bool(r.get('place') or E.event_fields(r).get('placeLocality') or E.event_fields(r).get('placeRegion') or (r.get('subject') or {}).get('type')=='place') for r in records]
+    if not any(hasp): return 'field_absent_both'
+    if not all(hasp): return 'field_missing_one_side'
     return 'no_candidate:no_shared_identity'
 
 def main():

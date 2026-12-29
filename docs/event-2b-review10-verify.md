@@ -32,3 +32,7 @@ Same-title-same-day hard merge added. Corrected group set removes groups 11, 14,
 
 ## Review 13
 Purity/identity test passes: purity checked=3115 changed=0; same-title-day groups=451 pairs=827 merged=827 field_mismatch=0. Checker adds same_headline evidence class. Object lexicon adds jetski, boat_fire, boat_capsize and one summary-noun fallback. Result: cards=450, pairs=2122, same_headline=875, cross-headline=1247 (0.5877), hand wrong=0, independent wrong=68, unlabelled=671, confirmed precision=0.9531, card precision all=0.8244, confirmed=0.8318, cards all same_headline=388, recall=19/81. REVIEW11_FAIL.
+
+
+## Review 15
+Placeless rule added (no locality both sides, same subject+action+object+day). Same-title hard merge now ignores day: same-title groups=510 pairs=1027 merged=1027. Recall=24/81. Labels split: field_absent_both=18, field_missing_one_side=8, field_conflict:action=8, no_record=1. Verify FAIL.
