@@ -1,0 +1,680 @@
+{
+ "snapshot": "2026-12-29T07:32:30Z",
+ "review": 10,
+ "groups": [
+  {
+   "group": 1,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 7
+  },
+  {
+   "group": 2,
+   "label": "news",
+   "cardId": "ev_2469ddb23415",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 2
+  },
+  {
+   "group": 3,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 3
+  },
+  {
+   "group": 4,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 4
+  },
+  {
+   "group": 5,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: arrest, charge, death",
+   "links": 9
+  },
+  {
+   "group": 6,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: match_result, transfer",
+   "links": 4
+  },
+  {
+   "group": 7,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, injury",
+   "links": 2
+  },
+  {
+   "group": 8,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 4
+  },
+  {
+   "group": 9,
+   "label": "news",
+   "cardId": "ev_310e303bdb3d",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 3
+  },
+  {
+   "group": 10,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: arrest, assault_attack",
+   "links": 8
+  },
+  {
+   "group": 11,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different named place",
+   "links": 2
+  },
+  {
+   "group": 12,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 5
+  },
+  {
+   "group": 13,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 2
+  },
+  {
+   "group": 14,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, death",
+   "links": 5
+  },
+  {
+   "group": 15,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 2
+  },
+  {
+   "group": 16,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, weather_event",
+   "links": 4
+  },
+  {
+   "group": 17,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: death, fire, injury",
+   "links": 9
+  },
+  {
+   "group": 18,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 6
+  },
+  {
+   "group": 19,
+   "label": "news",
+   "cardId": "ev_36423d8122b5",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 3
+  },
+  {
+   "group": 20,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 4
+  },
+  {
+   "group": 21,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 6
+  },
+  {
+   "group": 22,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 5
+  },
+  {
+   "group": 23,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "live blog or multi-match page does not merge",
+   "links": 3
+  },
+  {
+   "group": 24,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: match_result, military_strike",
+   "links": 7
+  },
+  {
+   "group": 25,
+   "label": "news",
+   "cardId": "ev_f482bbaa4a3a",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 3
+  },
+  {
+   "group": 26,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 4
+  },
+  {
+   "group": 27,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 2
+  },
+  {
+   "group": 28,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, crash, death",
+   "links": 40
+  },
+  {
+   "group": 29,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different named place",
+   "links": 2
+  },
+  {
+   "group": 30,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 5
+  },
+  {
+   "group": 31,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, resignation_appointment",
+   "links": 19
+  },
+  {
+   "group": 32,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 6
+  },
+  {
+   "group": 33,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 2
+  },
+  {
+   "group": 34,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 2
+  },
+  {
+   "group": 35,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: fire, weather_event",
+   "links": 4
+  },
+  {
+   "group": 36,
+   "label": "news",
+   "cardId": "ev_239d9513e4b4",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 4
+  },
+  {
+   "group": 37,
+   "label": "news",
+   "cardId": "ev_9311067744ff",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 3
+  },
+  {
+   "group": 38,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 4
+  },
+  {
+   "group": 39,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: closure, death, match_result",
+   "links": 13
+  },
+  {
+   "group": 40,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "live blog or multi-match page does not merge",
+   "links": 6
+  },
+  {
+   "group": 41,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "live blog or multi-match page does not merge",
+   "links": 15
+  },
+  {
+   "group": 42,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 3
+  },
+  {
+   "group": 43,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "live blog or multi-match page does not merge",
+   "links": 3
+  },
+  {
+   "group": 44,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 7
+  },
+  {
+   "group": 45,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: business_result, military_strike",
+   "links": 26
+  },
+  {
+   "group": 46,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 7
+  },
+  {
+   "group": 47,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 2
+  },
+  {
+   "group": 48,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 7
+  },
+  {
+   "group": 49,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 2
+  },
+  {
+   "group": 50,
+   "label": "news",
+   "cardId": "ev_c9e5af2d2bb4",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 2
+  },
+  {
+   "group": 51,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 8
+  },
+  {
+   "group": 52,
+   "label": "news",
+   "cardId": "ev_c2cae34a7cf0",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 3
+  },
+  {
+   "group": 53,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different named place",
+   "links": 16
+  },
+  {
+   "group": 54,
+   "label": "news",
+   "cardId": "ev_783fe50b337f",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 7
+  },
+  {
+   "group": 55,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, injury, match_result",
+   "links": 14
+  },
+  {
+   "group": 56,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 7
+  },
+  {
+   "group": 57,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 5
+  },
+  {
+   "group": 58,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 3
+  },
+  {
+   "group": 59,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 2
+  },
+  {
+   "group": 60,
+   "label": "news",
+   "cardId": "ev_63e0549fd403",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 8
+  },
+  {
+   "group": 61,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, approval_licence, ceasefire",
+   "links": 7
+  },
+  {
+   "group": 62,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: approval_licence, business_result",
+   "links": 4
+  },
+  {
+   "group": 63,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "live blog or multi-match page does not merge",
+   "links": 46
+  },
+  {
+   "group": 64,
+   "label": "news",
+   "cardId": "ev_3f3e24ec5a6f",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 3
+  },
+  {
+   "group": 65,
+   "label": "news",
+   "cardId": "ev_33f5e76809ee",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 4
+  },
+  {
+   "group": 66,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, weather_event",
+   "links": 8
+  },
+  {
+   "group": 67,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 2
+  },
+  {
+   "group": 68,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: closure, death",
+   "links": 2
+  },
+  {
+   "group": 69,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 6
+  },
+  {
+   "group": 70,
+   "label": "news",
+   "cardId": "ev_fff559603d84",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 9
+  },
+  {
+   "group": 71,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 2
+  },
+  {
+   "group": 72,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 2
+  },
+  {
+   "group": 73,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 5
+  },
+  {
+   "group": 74,
+   "label": "news",
+   "cardId": "ev_747b9d5b8ec1",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 2
+  },
+  {
+   "group": 75,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no shared typed identity field (subject, action, object, outcome, place, day)",
+   "links": 4
+  },
+  {
+   "group": 76,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "no typed subject and action on the group records",
+   "links": 5
+  },
+  {
+   "group": 77,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, weather_event",
+   "links": 2
+  },
+  {
+   "group": 80,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "live blog or multi-match page does not merge",
+   "links": 97
+  },
+  {
+   "group": 81,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different named place",
+   "links": 16
+  },
+  {
+   "group": 82,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: closure, death, match_result",
+   "links": 15
+  },
+  {
+   "group": 83,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different action: announcement, crash, death",
+   "links": 40
+  },
+  {
+   "group": 84,
+   "label": "news",
+   "cardId": "",
+   "merged": false,
+   "stoppedBy": "different named place",
+   "links": 5
+  },
+  {
+   "group": 85,
+   "label": "news",
+   "cardId": "ev_fff559603d84",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 10
+  },
+  {
+   "group": 86,
+   "label": "news",
+   "cardId": "ev_c2cae34a7cf0",
+   "merged": true,
+   "stoppedBy": "",
+   "links": 3
+  }
+ ],
+ "recallReal84": 16,
+ "realGroups": 84
+}

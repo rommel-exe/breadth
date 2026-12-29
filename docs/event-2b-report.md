@@ -47,6 +47,20 @@ Serving refusal: `collector/event.py require_event2b_gate() called by selected_e
 
 - Daily fuel pair admitted by the daily-series rule: same outlet `daily-telegraph`, same title `Where to find the cheapest fuel in Parramatta`, 2026-12-28T13:24:08Z and 2026-12-29T11:37:30Z (gap 22.22 hours), empty summaries, different links. It is one recurring daily fuel-price series, not two unrelated stories. It is also not one news event: two days are two time points, and the old story `s_aa642dc4b21f` also holds Hills Shire and Byron Bay links, a separate grouping bug.
 
+
+## Review 10: independent audit, card audit and live-blog rule
+
+| Review | Pair precision (hand) | Pair precision (independent) | Card precision | Recall fixed 84 | Coverage (labelled merges / total merges) | Distinct cards | Wrong pairs (card ids) | CI run id | Gate |
+|---|---:|---:|---:|---:|---:|---:|---|---|---|
+| 10 | 1.0 (737 hand rows) | 1.0 (791 independent rows) | 1.0 (108 / 108) | 16/84 (0.1905) | 1528 / 1528 (1.0) | 108 | 0 | PENDING_CI | fail |
+
+- Audit rows carry `verdictSource` `hand` or `independent` and plain-word notes. The independent checker (`tools/event2b_review10_checker.py`) reads only headlines and record fields, never engine routes.
+- Card `ev_b9af031d400f` split: Mulwala burning-boat injury card is `ev_b3a0cfb33b89` (2 records), Jarman Impey missing/found cards are separate (`ev_e59e1093432c` 22 records and follow-up cards). Object state `burning` vs `capsized/missing` and outcome `burned` vs `missing` veto the pair.
+- Card `ev_9e3ab0928763` split: live-blog and multi-match pages (`pieceType` `live_blog`) never merge with a single match report (`piece_live_blog` veto); Rashford match report is `ev_c5b1e4049cbe` (4 records).
+- Card section: `docs/event-2b-review10-cards.json` (108 cards, all `singleEvent: true`).
+- 84-group section: `docs/event-2b-review10-groups.json` (84 groups, 16 merged, 68 misses with the field that stopped each miss).
+- One-command offline verify: `python tools/event2b_review10_verify.py`; details in `docs/event-2b-review10-verify.md`. It reports `REVIEW10_FAIL` because recall is 16/84, below 40/84.
+
 ## Legacy vs event2b on the same fixture (final shown cards)
 
 | Metric | Legacy | event2b |

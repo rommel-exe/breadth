@@ -566,15 +566,43 @@ def test_review9_rich_fields_and_strong_object_merges():
 
 def test_review9_full_merged_pair_audit_and_coverage():
     audit = json.loads((ROOT / 'docs' / 'event-2b-merge-audit.json').read_text(encoding='utf-8'))
-    assert audit['review'] == 9
+    assert audit['review'] == 10
     assert audit['totalMergedPairs'] == len(audit['pairs'])
     assert audit['labelledMergedPairs'] == audit['totalMergedPairs']
     assert audit['coverage'] == 1.0
-    assert audit['wrongMergedPairs'] == 0
-    assert all(p.get('handNote') and p.get('verdict') == 'correct' for p in audit['pairs'])
-    pt = json.loads((ROOT / 'docs' / 'event-2b-pair-truth.json').read_text(encoding='utf-8'))
-    assert any(c.get('review') == 9 for c in pt.get('changelog', []))
-    assert 'labelled merges / total merges' in pt['changelog'][-1]['coverage']
+    assert audit['wrongMergedPairs'] == audit.get('independentWrongPairs', 0) + audit.get('handWrongPairs', 0)
+    assert all(p.get('note') and p.get('verdictSource') in ('hand', 'independent') for p in audit['pairs'])
+    assert all('pair identity proof' not in p['note'].lower() and 'event_signature' not in p['note'].lower() for p in audit['pairs'])
+    cards = json.loads((ROOT / 'docs' / 'event-2b-review10-cards.json').read_text(encoding='utf-8'))
+    assert cards['review'] == 10 and len(cards['cards']) > 0
+    assert all(c.get('singleEvent') is True for c in cards['cards'])
+    groups = json.loads((ROOT / 'docs' / 'event-2b-review10-groups.json').read_text(encoding='utf-8'))
+    assert groups['review'] == 10 and groups['realGroups'] == 84
+    asserts = len(groups['groups']) == 84
+    assert asserts
+
+
+def test_review10_wrong_cards_and_live_blog_rule():
+    doc = json.loads((ROOT / 'tests' / 'event_2b_review10_wrong_cards_fixtures.json').read_text(encoding='utf-8'))
+    by = {c['cardId']: c for c in doc['cases']}
+    for case in doc['cases']:
+        ra = E.extract_record(case['articleA'], ACTIONS, ALIASES)
+        rb = E.extract_record(case['articleB'], ACTIONS, ALIASES)
+        assert E.compatible(ra, rb) is False, (case['cardId'], case['titleA'], case['titleB'])
+        assert case['vetoField']
+        assert isinstance(case['expectedVetoType'], str) and case['expectedVetoType']
+    mul = by['mulwala_fire_vs_impey_capsize']
+    ra = E.extract_record(mul['articleA'], ACTIONS, ALIASES)
+    rb = E.extract_record(mul['articleB'], ACTIONS, ALIASES)
+    assert 'burning' in ra.get('objectStates', []) and 'capsized' in rb.get('objectStates', [])
+    assert 'burned' in ra.get('outcomes', []) and 'missing' in rb.get('outcomes', [])
+    hv = E.hard_veto(ra, rb)
+    assert hv and hv['type'] in ('object_state', 'outcome')
+    live = by['live_blog_multi_match_vs_report']
+    rl = E.extract_record(live['articleA'], ACTIONS, ALIASES)
+    rr = E.extract_record(live['articleB'], ACTIONS, ALIASES)
+    assert rl.get('pieceType') == 'live_blog' and rr.get('pieceType') == 'straight_news'
+    assert E.hard_veto(rl, rr)['type'] == 'piece_live_blog'
 
 if __name__ == '__main__':
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]

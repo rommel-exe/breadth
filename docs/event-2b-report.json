@@ -4946,6 +4946,25 @@
    "multiOutletCards": 106,
    "gatePassed": false,
    "auditFile": "docs/event-2b-merge-audit.json"
+  },
+  {
+   "review": 10,
+   "pairPrecisionHand": 1.0,
+   "pairPrecisionIndependent": 1.0,
+   "handRows": 737,
+   "independentRows": 791,
+   "pairTrue": 1528,
+   "pairTotal": 1528,
+   "wrongPairs": 0,
+   "singleEventCards": 108,
+   "totalCards": 108,
+   "realNewsRecall": "16/84 (0.1905)",
+   "coverage": "1528/1528 labelled merges / total merges",
+   "distinctCards": 108,
+   "wrongCardIds": [],
+   "ciRunId": "PENDING_CI",
+   "gatePassed": false,
+   "auditFile": "docs/event-2b-review10-audit.json"
   }
  ],
  "coverageRow": {
@@ -4965,5 +4984,29 @@
   "gatePassed": false,
   "auditFile": "docs/event-2b-merge-audit.json",
   "pairTruthChangelog": "docs/event-2b-pair-truth.json"
+ },
+ "review10": {
+  "snapshot": "2026-12-29T07:32:30Z",
+  "handRows": 737,
+  "handWrongPairs": 0,
+  "independentRows": 791,
+  "independentWrongPairs": 0,
+  "totalMergedPairs": 1528,
+  "labelledMergedPairs": 1528,
+  "wrongMergedPairs": 0,
+  "pairPrecisionHand": 1.0,
+  "pairPrecisionIndependent": 1.0,
+  "cards": 108,
+  "cardsSingleEvent": 108,
+  "cardPrecision": 1.0,
+  "realNewsRecallFixed84": 16,
+  "realNewsGroups": 84,
+  "coverage": "1528/1528 labelled merges / total merges",
+  "ciRunId": "PENDING_CI",
+  "gatePassed": false,
+  "auditFile": "docs/event-2b-review10-audit.json",
+  "cardsFile": "docs/event-2b-review10-cards.json",
+  "groupsFile": "docs/event-2b-review10-groups.json",
+  "verifyDoc": "docs/event-2b-review10-verify.md"
  }
 }

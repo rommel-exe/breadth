@@ -1122,7 +1122,13 @@ def classify_piece_type(title: str, summary: str = '') -> str:
     sm = str(summary or '').strip().lower()
     head = t + ' ' + sm
     if (re.match(r'^(?:live|live blog|live updates|live coverage|rolling coverage)\b', t)
-            or re.search(r'\blive (?:blog|updates|coverage|rolling)\b|\brolling coverage\b|\bas it happened\b', head)):
+            or re.search(r'\blive (?:blog|updates|coverage|rolling)\b|\brolling coverage\b|\bas it happened\b', head)
+            or re.search(r'\bmatchday live\b|\bpremier league\s*[\u2013-]\s*live\b|\blive\s*$', t)
+            or re.search(r'\b(?:buildup|build-up)\b.*\b(?:host|v|vs)\b', t)):
+        return 'live_blog'
+    # A page that lists two fixtures is a multi-match live page, not one match report.
+    fixture_pairs = len(re.findall(r'\b[A-Z][A-Za-z.]+(?:\s+(?:United|City|Town|Forest|Albion|Wanderers))?\s+(?:v|vs|host|face)\s+[A-Z][A-Za-z.]+', str(title or '')))
+    if fixture_pairs >= 2 or re.search(r'\bmult(?:i|-)?match\b', t):
         return 'live_blog'
     # Verbless possessive comment headline, e.g. "X's latest blunder an affront to the whole world".
     if ("'s" in t or '’s' in t) and re.search(r'\b(?:to|for|of|against)\s+the\b', t) and not re.search(r'\b(?:is|are|was|were|has|have|had|will|would|can|could|says|said|warns|claims|wins|hits|dies|died|closes|signs|announces|plunges|climbs|approves|blocks|holds|faces|beats|kills|injured|charged|missing|found|launches|strikes)\b', t):
@@ -1212,6 +1218,7 @@ OUTCOME_RULES = [
     ('charged', r'\b(?:charge|charged|charges|charging|accused|murder charge)\b'),
     ('arrested', r'\b(?:arrest|arrested|arrests|arresting)\b'),
     ('injured', r'\b(?:injured|injuries|injury|hospitali[sz]ed|stabbed|hurt)\b'),
+    ('burned', r'\b(?:burns?|burnt|burned|scalded)\b'),
     ('rescued', r'\b(?:rescue|rescued|rescues|saved)\b'),
     ('banned', r'\b(?:ban|bans|banned|banning|prohibited)\b'),
     ('closed', r'\b(?:close|closes|closed|closing|closure|shut|shuts|shutting)\b'),
@@ -1267,9 +1274,18 @@ def extract_event_fields(title: str, summary: str, published: str = ''):
     pub_hour = ''
     if published and len(str(published)) >= 13:
         pub_hour = str(published)[:13]
+    state_rules = [
+        ('burning', r'\b(?:burning|on fire|caught fire|boat fire|house fire|fire|blaze|flames?)\b'),
+        ('capsized', r'\b(?:capsiz(?:e|ed|es|ing)?|overturn(?:ed|s)?|flipped)\b'),
+        ('collided', r'\b(?:collid(?:e|ed|es)|crashed|crash|smashed|struck)\b'),
+        ('sank', r'\b(?:sank|sunk|sink(?:ing)?|submerged|went under)\b'),
+        ('missing', r'\b(?:missing|failed to resurface|not resurfaced|feared)\b'),
+    ]
+    states = [name for name, pat in state_rules if re.search(pat, low, re.I)]
     return {
         'objects': objects,
         'object': objects[0] if objects else None,
+        'objectStates': states,
         'outcomes': outcomes,
         'venues': venues,
         'victimAges': sorted(ages),
@@ -1315,7 +1331,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         'day': None, 'proof': None, 'groupable': False, 'reasonCode': None,
         'pieceType': classify_piece_type(title, summary),
         'fullText': {},
-        'objects': [], 'object': None, 'outcomes': [], 'venues': [],
+        'objects': [], 'object': None, 'objectStates': [], 'outcomes': [], 'venues': [],
         'victimAges': [], 'textHours': [], 'publishedHour': '',
         'documentTypes': [], 'competingOrg': [],
     }
@@ -1926,17 +1942,18 @@ def named_localities(rec: dict, aliases=None):
         val = rec.get(slot) or {}
         if isinstance(val, dict) and val.get('key'):
             typ = val.get('type') or ('place' if slot == 'place' else '')
-            if typ == 'place' and val['key'] not in BROAD_LOCALITY_KEYS:
+            if typ == 'place' and val['key'] not in BROAD_LOCALITY_KEYS and not str(val['key']).endswith('_river'):
                 out.add(val['key'])
     p0 = rec.get('place') or {}
-    if isinstance(p0, dict) and p0.get('key') and p0['key'] not in BROAD_LOCALITY_KEYS:
+    if isinstance(p0, dict) and p0.get('key') and p0['key'] not in BROAD_LOCALITY_KEYS and not str(p0['key']).endswith('_river'):
         out.add(p0['key'])
     text = str(rec.get('title') or '') + ' ' + str(rec.get('summary') or '')
     for m in aliases.scan(text):
-        if m.get('type') == 'place' and m.get('canonical') and m['canonical'] not in BROAD_LOCALITY_KEYS:
+        if (m.get('type') == 'place' and m.get('canonical') and m['canonical'] not in BROAD_LOCALITY_KEYS
+                and not str(m['canonical']).endswith('_river')):
             out.add(m['canonical'])
     place = (rec.get('place') or {}).get('key')
-    if place and place not in BROAD_LOCALITY_KEYS:
+    if place and place not in BROAD_LOCALITY_KEYS and not str(place).endswith('_river'):
         out.add(place)
     rec['_namedLocalities'] = out
     return out
@@ -2000,6 +2017,15 @@ def hard_veto(a: dict, b: dict):
     pb_piece = b.get('pieceType') or 'straight_news'
     if pa_piece in ('opinion', 'analysis') or pb_piece in ('opinion', 'analysis'):
         return {'reason': 'piece_opinion_veto:' + pa_piece + '_vs_' + pb_piece, 'type': 'piece_opinion'}
+    if pa_piece == 'live_blog' or pb_piece == 'live_blog':
+        return {'reason': 'piece_live_blog_veto:' + pa_piece + '_vs_' + pb_piece, 'type': 'piece_live_blog'}
+    fa0, fb0 = event_fields(a), event_fields(b)
+    sa0, sb0 = set(fa0.get('objectStates') or []), set(fb0.get('objectStates') or [])
+    if sa0 and sb0 and not (sa0 & sb0):
+        return {'reason': 'object_state_veto:' + ','.join(sorted(sa0)) + '_vs_' + ','.join(sorted(sb0)), 'type': 'object_state'}
+    oa0, ob0 = set(fa0.get('outcomes') or []), set(fb0.get('outcomes') or [])
+    if 'burned' in (oa0 | ob0) and (oa0 ^ ob0) & {'missing', 'found'}:
+        return {'reason': 'outcome_veto:burned_vs_' + ','.join(sorted((oa0 | ob0) & {'missing', 'found'})), 'type': 'outcome'}
     if tuple(sorted((aa, bb))) in {('ceasefire', 'military_strike'), ('military_strike', 'protest')}:
         return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
     if 'military_strike' in (aa, bb):
@@ -2247,6 +2273,11 @@ def event_signature_match(a: dict, b: dict):
     fa, fb = event_fields(a), event_fields(b)
     oa, ob = set(fa.get('objects') or []), set(fb.get('objects') or [])
     outa, outb = set(fa.get('outcomes') or []), set(fb.get('outcomes') or [])
+    st_a, st_b = set(fa.get('objectStates') or []), set(fb.get('objectStates') or [])
+    if st_a and st_b and not (st_a & st_b):
+        return False
+    if outa and outb and not (outa & outb):
+        return False
     va, vb = set(fa.get('venues') or []), set(fb.get('venues') or [])
     shared_obj = oa & ob
     shared_out = outa & outb

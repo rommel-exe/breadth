@@ -29944,6 +29944,19 @@
    "coverage": "labelled merges / total merges: 1567 / 1567",
    "handNote": "Review 9 audited all 1567 merged pairs. 1567 are correct and 0 are wrong.",
    "coverageMetric": "labelled merges / total merges"
+  },
+  {
+   "review": 10,
+   "snapshot": "2026-12-29T07:32:30Z",
+   "action": "Review 10 independent + named-hand audit replaced self-certifying audit notes",
+   "auditFile": "docs/event-2b-review10-audit.json",
+   "coverage": "labelled merges / total merges: 1528 / 1528",
+   "handRows": 737,
+   "independentRows": 791,
+   "handWrongPairs": 0,
+   "independentWrongPairs": 0,
+   "changedVerdicts": [],
+   "handNote": "No prior verdict changed; review 10 replaces generated route notes with independent plain-word notes and named hand rows."
   }
  ]
 }
