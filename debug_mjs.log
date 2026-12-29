@@ -1,0 +1,12 @@
+RENDER_DATA updated=2026-12-29T07:32:30Z clean=136
+RENDER_ALL_CLEAN_CHIPS cards=136 chips=99 junk=0
+RENDER_NAMED_JUNK cardsChecked=7 absentFromRefreshedBase=4 violations=0
+RENDER_KIND_PASS name story=s_031f6d16f2b3 element="Mary Fowler" chip="Mary Fowler 4 owner groups"
+RENDER_KIND_PASS number story=s_2f05eef6f55b element="56 soldiers" chip="56 soldiers"
+Round 43 deployed DOM render check FAILED (6):
+- s_59ec8819c279: rendered chip "Hawthorn" failed: fewer than 2 tokens
+- s_32ecece68b3b: rendered chip "MDMA 3 owner groups" failed: fewer than 2 tokens
+- s_83cb5bcedba0: rendered chip "Finland 3 owner groups" failed: fewer than 2 tokens
+- s_cf6ee6074e4a: rendered chip "Goodman 3 owner groups" failed: fewer than 2 tokens
+- s_2769fd26b7ce: rendered chip "Nigeria 3 owner groups" failed: fewer than 2 tokens
+- s_e7b3b5d2f12b: rendered chip "Cubans" failed: fewer than 2 tokens
