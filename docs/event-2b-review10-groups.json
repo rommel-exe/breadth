@@ -50,11 +50,15 @@
    ],
    "expectedSharedFields": [
     [
+     "markoski",
+     "finally",
+     "broken"
+    ],
+    [
      "stepdaughter",
      "disgraced",
      "bachelor"
-    ],
-    []
+    ]
    ],
    "links": 3
   },
@@ -70,14 +74,14 @@
    ],
    "expectedSharedFields": [
     [
-     "nation",
-     "economy",
-     "teetering"
-    ],
-    [
      "retailers",
      "increasingly",
      "forced"
+    ],
+    [
+     "nation",
+     "economy",
+     "teetering"
     ]
    ],
    "links": 4
@@ -99,11 +103,9 @@
    ],
    "expectedSharedFields": [
     [
-     "freezer",
      "remains"
     ],
     [
-     "freezer",
      "remains"
     ]
    ],
@@ -122,12 +124,12 @@
     [
      "chariot",
      "resources",
-     "eyeing"
+     "closer"
     ],
     [
      "chariot",
      "resources",
-     "closer"
+     "eyeing"
     ]
    ],
    "links": 4
@@ -143,14 +145,14 @@
    ],
    "expectedSharedFields": [
     [
-     "illawarra",
-     "guard",
-     "limped"
-    ],
-    [
      "zealand",
      "breakers",
      "coach"
+    ],
+    [
+     "illawarra",
+     "guard",
+     "limped"
     ]
    ],
    "links": 2
@@ -177,9 +179,9 @@
   },
   {
    "group": 9,
-   "cardId": "ev_310e303bdb3d",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
     "Ukraine's Christmas Eve ballet at theatre hit by drone"
@@ -235,14 +237,14 @@
    ],
    "expectedSharedFields": [
     [
-     "demonstrators",
-     "clashed",
-     "leader"
-    ],
-    [
      "israeli",
      "prime",
      "minister"
+    ],
+    [
+     "supporters",
+     "israeli",
+     "former"
     ]
    ],
    "links": 5
@@ -268,9 +270,9 @@
   },
   {
    "group": 15,
-   "cardId": "ev_f75bb4ecfe4f",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "no_record",
    "headlines": [
     "Minister accuses Coalition of stoking \u2018fear and panic\u2019 over AI-supercharged cyber attacks"
    ],
@@ -286,9 +288,9 @@
   },
   {
    "group": 16,
-   "cardId": "ev_7d9911e9a2cb",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "\u2018Alarming\u2019: Urgent calls for tougher regulation on smart glasses"
    ],
@@ -357,8 +359,8 @@
    "expectedSharedFields": [
     [
      "convicted",
-     "mushroom",
-     "killer"
+     "triple",
+     "murderer"
     ],
     [
      "convicted",
@@ -378,11 +380,7 @@
     "Customers thrown lifeline after $11m blunder"
    ],
    "expectedSharedFields": [
-    [
-     "customers",
-     "business",
-     "undergoing"
-    ],
+    [],
     [
      "customers",
      "camper",
@@ -404,20 +402,20 @@
     "Loved the first Harry Potter film? The new show does it better"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "story",
-     "wizard",
-     "given"
-    ],
-    []
+     "millions",
+     "spent",
+     "excitement"
+    ]
    ],
    "links": 6
   },
   {
    "group": 22,
-   "cardId": "ev_3b28768be0f6",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "\u2018Lost one of our own\u2019: Police officer dies chasing man from station"
    ],
@@ -457,9 +455,9 @@
   },
   {
    "group": 25,
-   "cardId": "ev_f482bbaa4a3a",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "VietJet Australia\u2019s first plane arrives to take on Qantas and Virgin",
     "Vietjet Australia to chase Qantas and Virgin\u2019s corporate customers with plans for at least 10 jets",
@@ -477,9 +475,9 @@
   },
   {
    "group": 26,
-   "cardId": "ev_2e9126cfc8a4",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "Man fined, evicted from MCG after entering field dressed as ICC official during Boxing Day Test"
    ],
@@ -520,7 +518,7 @@
    "group": 28,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:piece_opinion",
+   "diagnosis": "vetoed:object_state",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -550,10 +548,11 @@
    "expectedSharedFields": [
     [
      "boat",
-     "boat_capsize"
+     "remains"
     ],
     [
-     "boat"
+     "boat",
+     "remains"
     ]
    ],
    "links": 40
@@ -622,22 +621,20 @@
     "\u2018We\u2019re going to take our time\u2019: FA boss reveals Popovic replacement plan"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "three",
-     "socceroos",
-     "coaches"
-    ],
-    [
-     "remains"
+     "popovic",
+     "september",
+     "guided"
     ]
    ],
    "links": 19
   },
   {
    "group": 32,
-   "cardId": "ev_ac48e2032d36",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Australian broadcasting icon Jim Maxwell announces retirement after 53-year career",
     "Jim Maxwell to retire from commentary after Sydney Test",
@@ -646,9 +643,9 @@
    ],
    "expectedSharedFields": [
     [
-     "australian",
-     "prime",
-     "minister"
+     "maxwell",
+     "known",
+     "voice"
     ],
     [
      "hailed",
@@ -707,7 +704,7 @@
    "group": 35,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:locality",
+   "diagnosis": "no_candidate:time_window",
    "headlines": [
     "Christmas chaos: Wild weather and king tides swamp NSW",
     "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day",
@@ -716,9 +713,9 @@
    ],
    "expectedSharedFields": [
     [
-     "thousands",
-     "households",
-     "remain"
+     "destructive",
+     "winds",
+     "major"
     ],
     [
      "thousands",
@@ -730,27 +727,27 @@
   },
   {
    "group": 36,
-   "cardId": "ev_239d9513e4b4",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Dog slashed with machete during wild brawl in Orange, NSW"
    ],
    "expectedSharedFields": [
-    [],
     [
      "lacerations",
      "teenage",
      "allegedly"
-    ]
+    ],
+    []
    ],
    "links": 4
   },
   {
    "group": 37,
-   "cardId": "ev_9311067744ff",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Ex-AFL player and anti-violence advocate charged over alleged one-punch attack",
     "Kevin Caton: Ex-AFL star accused of one-punch attack outside Perth\u2019s Si Paradiso that left man in induced coma"
@@ -781,7 +778,9 @@
      "car"
     ],
     [
-     "car"
+     "oakleigh",
+     "chargers",
+     "captain"
     ]
    ],
    "links": 4
@@ -805,15 +804,11 @@
    ],
    "expectedSharedFields": [
     [
-     "monday",
-     "marks",
-     "david"
+     "retailer",
+     "entered",
+     "voluntary"
     ],
-    [
-     "monday",
-     "marks",
-     "david"
-    ]
+    []
    ],
    "links": 13
   },
@@ -831,14 +826,12 @@
    ],
    "expectedSharedFields": [
     [
-     "premier",
-     "league",
-     "updates"
+     "strike"
     ],
     [
-     "manchester",
-     "united",
-     "moved"
+     "marcus",
+     "rashford",
+     "first"
     ]
    ],
    "links": 6
@@ -863,6 +856,7 @@
    ],
    "expectedSharedFields": [
     [
+     "missile",
      "strike"
     ],
     [
@@ -885,9 +879,7 @@
      "gun"
     ],
     [
-     "mitchell",
-     "starc",
-     "striking"
+     "gun"
     ]
    ],
    "links": 3
@@ -904,9 +896,8 @@
    ],
    "expectedSharedFields": [
     [
-     "president",
-     "vance",
-     "treasury"
+     "strike",
+     "data_breach"
     ],
     [
      "dismissed",
@@ -930,14 +921,14 @@
    ],
    "expectedSharedFields": [
     [
-     "labor",
-     "popularity",
-     "bottom"
+     "prime",
+     "minister",
+     "anthony"
     ],
     [
-     "fresh",
-     "analysis",
-     "revealed"
+     "labor",
+     "haemorrhaging",
+     "support"
     ]
    ],
    "links": 7
@@ -970,7 +961,6 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
      "strike"
     ],
     [
@@ -990,19 +980,23 @@
    ],
    "expectedSharedFields": [
     [
+     "motorcyclist",
+     "dramatic",
+     "vision"
+    ],
+    [
      "underway",
      "sunday",
      "evening"
-    ],
-    []
+    ]
    ],
    "links": 7
   },
   {
    "group": 47,
-   "cardId": "ev_8270f64a79cb",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "Cricket Australia warned to adapt contracts or lose stars to mega franchise deals"
    ],
@@ -1036,9 +1030,9 @@
    ],
    "expectedSharedFields": [
     [
-     "south",
-     "africa",
-     "ended"
+     "updates",
+     "centurion",
+     "start"
     ],
     [
      "robinson",
@@ -1114,9 +1108,9 @@
   },
   {
    "group": 52,
-   "cardId": "ev_c2cae34a7cf0",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "Bunnings can\u2019t confirm full scale of hack weeks after 70,000 customer records were stolen",
     "Bunnings warns all online customers they may have been affected in cyber-attack",
@@ -1136,7 +1130,7 @@
    "group": 53,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_type",
+   "diagnosis": "no_candidate:time_window",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1158,7 +1152,6 @@
     ],
     [
      "jet_ski",
-     "plane",
      "jetski"
     ]
    ],
@@ -1166,18 +1159,18 @@
   },
   {
    "group": 54,
-   "cardId": "ev_783fe50b337f",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_conflict:action",
    "headlines": [
     "Roosters land Herbie Farnworth as Tedesco\u2019s successor on $1.2m-a-year deal",
     "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues"
    ],
    "expectedSharedFields": [
     [
-     "sydney",
-     "roosters",
-     "landed"
+     "reigning",
+     "premiers",
+     "fullback"
     ],
     [
      "sydney",
@@ -1206,12 +1199,12 @@
     "Renshaw to miss Boxing Day Test, replacement locked in"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "brettig",
-     "collins",
-     "analyse"
-    ],
-    []
+     "season",
+     "greetings",
+     "welcome"
+    ]
    ],
    "links": 14
   },
@@ -1247,10 +1240,12 @@
     "\u2018Got into bed with Labor\u2019: One Nation sinks Jess Wilson\u2019s bail bill on Christmas Eve"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "strike"
-    ],
-    []
+     "adult",
+     "crime",
+     "legislation"
+    ]
    ],
    "links": 5
   },
@@ -1288,23 +1283,23 @@
    ],
    "expectedSharedFields": [
     [
-     "initial",
-     "trailer",
-     "action"
-    ],
-    [
      "neill",
      "final",
      "rhoam"
+    ],
+    [
+     "initial",
+     "trailer",
+     "action"
     ]
    ],
    "links": 2
   },
   {
    "group": 60,
-   "cardId": "ev_63e0549fd403",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Aussie tennis icon Jelena Dokic announces engagement to Yane Veselinov: \u2018Yes forever\u2019",
     "Jelena Dokic announces engagement to partner Yane Veselinov",
@@ -1313,14 +1308,14 @@
    ],
    "expectedSharedFields": [
     [
+     "jelena",
+     "dokic",
+     "announced"
+    ],
+    [
      "australia",
      "known",
      "former"
-    ],
-    [
-     "australian",
-     "tennis",
-     "jelena"
     ]
    ],
    "links": 8
@@ -1342,13 +1337,13 @@
    "expectedSharedFields": [
     [
      "president",
-     "trump",
-     "plans"
+     "donald",
+     "trump"
     ],
     [
      "president",
-     "donald",
-     "trump"
+     "trump",
+     "plans"
     ]
    ],
    "links": 7
@@ -1369,7 +1364,11 @@
      "emergency",
      "funding"
     ],
-    []
+    [
+     "international",
+     "chiefs",
+     "approved"
+    ]
    ],
    "links": 4
   },
@@ -1415,14 +1414,11 @@
    ],
    "expectedSharedFields": [
     [
-     "president",
-     "pursuing",
-     "another"
+     "strike"
     ],
     [
-     "aggression",
-     "choice",
-     "justification"
+     "missile",
+     "strike"
     ]
    ],
    "links": 46
@@ -1438,9 +1434,9 @@
    ],
    "expectedSharedFields": [
     [
-     "mounting",
-     "speculation",
-     "australia"
+     "smith",
+     "taken",
+     "series"
     ],
     [
      "smith",
@@ -1452,9 +1448,9 @@
   },
   {
    "group": 65,
-   "cardId": "ev_33f5e76809ee",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Police investigate after teenage car passenger suffers serious head injuries during rock attack in Bentley",
     "Teen hospitalised with serious injuries after rock thrown through car window in Bentley, Perth"
@@ -1485,9 +1481,9 @@
    ],
    "expectedSharedFields": [
     [
-     "beyond",
-     "valley",
-     "festivalgoers"
+     "severe",
+     "weather",
+     "cancellation"
     ],
     [
      "festivalgoers",
@@ -1499,9 +1495,9 @@
   },
   {
    "group": 67,
-   "cardId": "ev_4604519b6e5f",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "Australian box office passes $1bn for first time since 2019 after blockbuster year"
    ],
@@ -1530,14 +1526,14 @@
    ],
    "expectedSharedFields": [
     [
-     "rescue",
-     "workers",
-     "attempting"
-    ],
-    [
      "three",
      "missing",
      "german"
+    ],
+    [
+     "rescue",
+     "workers",
+     "attempting"
     ]
    ],
    "links": 2
@@ -1566,9 +1562,9 @@
   },
   {
    "group": 70,
-   "cardId": "ev_fff559603d84",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "vetoed:locality",
    "headlines": [
     "Christmas truce takes hold in Ukraine, West calls for longer ceasefire",
     "Fragile ceasefire between Russia and Ukraine appears to hold",
@@ -1617,14 +1613,14 @@
    ],
    "expectedSharedFields": [
     [
-     "australian",
-     "sheep",
-     "producers"
-    ],
-    [
      "international",
      "trade",
      "commission"
+    ],
+    [
+     "australian",
+     "sheep",
+     "producers"
     ]
    ],
    "links": 2
@@ -1644,18 +1640,17 @@
      "doctor"
     ],
     [
-     "australia",
-     "ripped",
-     "apart"
+     "aussies",
+     "doctor"
     ]
    ],
    "links": 5
   },
   {
    "group": 74,
-   "cardId": "ev_747b9d5b8ec1",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
     "Chad vows to pursue Boko Haram militants who killed 56"
@@ -1720,22 +1715,22 @@
   },
   {
    "group": 77,
-   "cardId": "ev_a15ba0763f7f",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "Wet and chilly Christmas but spirit of giving strong"
    ],
    "expectedSharedFields": [
     [
-     "windy",
-     "christmas",
-     "australia"
-    ],
-    [
      "australians",
      "experiencing",
      "coldest"
+    ],
+    [
+     "windy",
+     "christmas",
+     "australia"
     ]
    ],
    "links": 2
@@ -1821,9 +1816,7 @@
    ],
    "expectedSharedFields": [
     [
-     "president",
-     "pursuing",
-     "another"
+     "strike"
     ],
     [
      "strike"
@@ -1835,7 +1828,7 @@
    "group": 81,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_type",
+   "diagnosis": "no_candidate:time_window",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1857,7 +1850,6 @@
     ],
     [
      "jet_ski",
-     "plane",
      "jetski"
     ]
    ],
@@ -1883,9 +1875,9 @@
    ],
    "expectedSharedFields": [
     [
-     "monday",
-     "marks",
-     "david"
+     "retailer",
+     "entered",
+     "voluntary"
     ],
     [
      "david",
@@ -1899,7 +1891,7 @@
    "group": 83,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:piece_opinion",
+   "diagnosis": "vetoed:object_state",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -1929,10 +1921,11 @@
    "expectedSharedFields": [
     [
      "boat",
-     "boat_capsize"
+     "remains"
     ],
     [
-     "boat"
+     "boat",
+     "remains"
     ]
    ],
    "links": 40
@@ -1953,16 +1946,16 @@
      "flight"
     ],
     [
-     "flight"
+     "plane"
     ]
    ],
    "links": 5
   },
   {
    "group": 85,
-   "cardId": "ev_fff559603d84",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "vetoed:locality",
    "headlines": [
     "Christmas truce takes hold in Ukraine, West calls for longer ceasefire",
     "Fragile ceasefire between Russia and Ukraine appears to hold",
@@ -1985,9 +1978,9 @@
   },
   {
    "group": 86,
-   "cardId": "ev_c2cae34a7cf0",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "Bunnings can\u2019t confirm full scale of hack weeks after 70,000 customer records were stolen",
     "Bunnings warns all online customers they may have been affected in cyber-attack",
@@ -2004,19 +1997,20 @@
    "links": 3
   }
  ],
- "recallReal84": 24,
+ "recallReal84": 4,
  "realGroups": 81,
  "diagnosisCounts": {
-  "field_missing_one_side": 8,
-  "field_absent_both": 18,
-  "no_candidate:time_window": 3,
-  "field_conflict:action": 8,
+  "field_missing_one_side": 12,
+  "field_absent_both": 27,
+  "no_candidate:time_window": 6,
+  "field_conflict:action": 9,
   "vetoed:victim_count": 1,
+  "no_record": 2,
   "vetoed:piece_live_blog": 7,
-  "vetoed:piece_opinion": 6,
-  "vetoed:locality": 1,
-  "no_record": 1,
-  "vetoed:victim_type": 2,
-  "vetoed:event_kind": 2
+  "vetoed:object_state": 2,
+  "vetoed:piece_opinion": 4,
+  "no_candidate:no_shared_identity": 3,
+  "vetoed:event_kind": 2,
+  "vetoed:locality": 2
  }
 }

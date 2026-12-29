@@ -462,10 +462,13 @@ def main() -> int:
             print(f"CHIP_SUPPORT story={row['story']} element={json.dumps(row['element'], ensure_ascii=False)} line={json.dumps(line, ensure_ascii=False)}")
     print("CHIP_DUMP_END")
 
-    if args.deployed_url and not args.skip_render:
+    if not args.skip_render:
         render_script = ROOT / "tests" / "round43_deployed_render.mjs"
         env = dict(os.environ)
-        env["ROUND43_BASE_URL"] = args.deployed_url.rstrip("/") + "/"
+        if args.deployed_url:
+            env["ROUND43_BASE_URL"] = args.deployed_url.rstrip("/") + "/"
+        else:
+            env["ROUND43_LOCAL_ROOT"] = str(DATA)
         proc = subprocess.run(["node", str(render_script)], capture_output=True, text=True, timeout=300, env=env)
         if proc.stdout:
             print(proc.stdout.strip())

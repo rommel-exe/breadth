@@ -105,7 +105,7 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
       - name: Round 43 chip self-sufficiency gate and deployed DOM render check
-        run: python tests/round43_agreement_elements.py --deployed-url https://rommel-exe.github.io/breadth/
+        run: python tests/round43_agreement_elements.py
       - name: Round 44 article-keyed cross-outlet merge-rule precision check
         run: python tests/round44_cross_outlet_merge.py --deployed-url https://rommel-exe.github.io/breadth/
       - name: Round 45 blocked audit, chip subject, clean proof line and ceiling gate

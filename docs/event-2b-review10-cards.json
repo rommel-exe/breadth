@@ -2,109 +2,58 @@
  "review": 11,
  "cards": [
   {
-   "cardId": "ev_6a38b6921c5d",
+   "cardId": "ev_296f7f0dfb9e",
    "recordCount": 2,
    "outlets": 2,
-   "distinctActions": [
-    "announcement"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-16",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_4002b4b3a533",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "charge"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-18",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_33cbd05a014b",
-   "recordCount": 6,
-   "outlets": 5,
    "distinctActions": [
     "strike_dispute"
    ],
-   "distinctPlaces": [
-    "melbourne"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-22",
-    "2026-12-24"
+    "2026-12-22"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_e1ea45c554e9",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_f46f25fb71b3",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "strike_dispute"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c739dfcf5636",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-22",
     "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_9e820bbc5b01",
+   "cardId": "ev_72f72ab78302",
    "recordCount": 2,
    "outlets": 2,
-   "distinctActions": [
-    "missing_person"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-23",
-    "2026-12-24"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_fea53bdf7e50",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "assault_attack"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-23",
-    "2026-12-24"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_310e303bdb3d",
-   "recordCount": 3,
-   "outlets": 3,
    "distinctActions": [
     "military_strike"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_992d9ba91752",
@@ -121,36 +70,28 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_f482bbaa4a3a",
-   "recordCount": 3,
-   "outlets": 2,
+   "cardId": "ev_9f1efdff4c2e",
+   "recordCount": 6,
+   "outlets": 5,
    "distinctActions": [
-    "announcement"
+    "ceasefire"
    ],
-   "distinctPlaces": [
-    "brisbane",
-    "qantas"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
    "singleEvent": false,
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_fff559603d84",
-   "recordCount": 12,
-   "outlets": 8,
+   "cardId": "ev_2e6b0075ed09",
+   "recordCount": 4,
+   "outlets": 2,
    "distinctActions": [
     "ceasefire"
    ],
-   "distinctPlaces": [
-    "ukraine",
-    "zaporizhzhia"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-24",
     "2026-12-25"
    ],
    "singleEvent": false,
@@ -185,16 +126,15 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_7073fb6e258b",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_04af68a8891e",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -242,28 +182,26 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_547dbc6c5249",
-   "recordCount": 3,
+   "cardId": "ev_f888df82a374",
+   "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "death"
    ],
    "distinctPlaces": [
-    "canley hotel",
     "jason buhach"
    ],
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_a3dfa2b6968a",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_2768517f8dbf",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
-    "match_result",
     "protest"
    ],
    "distinctPlaces": [
@@ -272,8 +210,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1b9a9eb18aa0",
@@ -314,24 +252,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_e81854d65bbd",
+   "cardId": "ev_fd09330ee081",
    "recordCount": 2,
    "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-26"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_9937ed4066a5",
-   "recordCount": 3,
-   "outlets": 3,
    "distinctActions": [
     "rescue"
    ],
@@ -371,9 +294,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_130cb969f532",
-   "recordCount": 5,
-   "outlets": 5,
+   "cardId": "ev_4233e3ada862",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "match_result"
    ],
@@ -381,23 +304,37 @@
     "renegades"
    ],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_a0d8facc7e0e",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_43b3a16532e9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctPlaces": [
+    "renegades"
+   ],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7af35a8d951f",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -417,9 +354,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_6edaf288de1e",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_23843d0dd406",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
@@ -469,9 +406,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_d1b78683489a",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_70e21ebba445",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "weather_event"
    ],
@@ -479,31 +416,38 @@
     "new south wales"
    ],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_783fe50b337f",
-   "recordCount": 8,
-   "outlets": 8,
+   "cardId": "ev_5161bcaf64fd",
+   "recordCount": 5,
+   "outlets": 5,
    "distinctActions": [
-    "announcement",
-    "closure",
     "transfer"
    ],
-   "distinctPlaces": [
-    "tv"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25",
-    "2026-12-26"
+    "2026-12-24"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_9c3659e62d0c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-25"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0b671bb3f54c",
@@ -518,22 +462,6 @@
    ],
    "singleEvent": true,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_87cbb1aaca50",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement",
-    "assault_attack"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-26"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_273c7949ef06",
@@ -561,21 +489,6 @@
     "2026-12-24"
    ],
    "singleEvent": true,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_a15ba0763f7f",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
-   ],
-   "singleEvent": false,
    "allSameHeadline": true
   },
   {
@@ -710,27 +623,24 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_3d684457032a",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_43388514f2f9",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "approval_licence"
    ],
-   "distinctPlaces": [
-    "australia"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
    "singleEvent": true,
-   "allSameHeadline": false
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_59125446591c",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_882ada8d18b9",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
-    "assault_attack",
     "closure"
    ],
    "distinctPlaces": [
@@ -738,11 +648,10 @@
     "bondi dior"
    ],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
    "singleEvent": false,
-   "allSameHeadline": false
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b92fa6b93fa5",
@@ -759,31 +668,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_44dada6c7727",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_1c8f9b916791",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_2a4a443a0a89",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "rescue"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -815,22 +710,6 @@
    ],
    "singleEvent": true,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_50d63767d7d8",
-   "recordCount": 3,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement",
-    "arrest"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_7a6c9347796c",
@@ -871,23 +750,8 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_544c73c4925f",
+   "cardId": "ev_89f867d0ffa5",
    "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_7723bdeaae89",
-   "recordCount": 4,
    "outlets": 2,
    "distinctActions": [
     "match_result"
@@ -896,45 +760,38 @@
     "dubai"
    ],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25",
-    "2026-12-26"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_d705c9c95663",
-   "recordCount": 4,
-   "outlets": 4,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [
-    "australia"
-   ],
-   "distinctDays": [
-    "2026-12-24",
     "2026-12-25"
    ],
    "singleEvent": false,
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_b237afbe7f3c",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_d77d44301e0c",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
-    "arrest",
+    "match_result"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_486168c75783",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
     "resignation_appointment"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-25",
     "2026-12-27"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6e6c7967069d",
@@ -1388,28 +1245,39 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_ff145838c5c0",
-   "recordCount": 5,
-   "outlets": 5,
+   "cardId": "ev_7af786e90d5b",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
-    "crash",
     "injury"
    ],
    "distinctPlaces": [
     "scg"
    ],
    "distinctDays": [
-    "2026-12-25",
-    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b0bd00efb4ab",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "cyber_breach"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
     "2026-12-27"
    ],
    "singleEvent": false,
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_c2cae34a7cf0",
-   "recordCount": 6,
-   "outlets": 5,
+   "cardId": "ev_dc750223a7c3",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "cyber_breach"
    ],
@@ -1417,28 +1285,10 @@
     "electrolux"
    ],
    "distinctDays": [
-    "2026-12-25",
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_747b9d5b8ec1",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctPlaces": [
-    "lake chad"
-   ],
-   "distinctDays": [
-    "2026-12-26"
+    "2026-12-27"
    ],
    "singleEvent": true,
-   "allSameHeadline": false
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c7241508d336",
@@ -1453,7 +1303,21 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_c0b4d2f5980c",
+   "cardId": "ev_3b368c80b37d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e42552cdf7f7",
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [
@@ -1461,71 +1325,37 @@
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_7d9911e9a2cb",
-   "recordCount": 4,
-   "outlets": 4,
-   "distinctActions": [
-    "announcement"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_3b28768be0f6",
-   "recordCount": 5,
-   "outlets": 5,
+   "cardId": "ev_a699ca395ca8",
+   "recordCount": 4,
+   "outlets": 4,
    "distinctActions": [
     "death"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_532dbdc16c36",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "protest",
-    "resignation_appointment"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_e8bce24b4c20",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_1a539f16aca0",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "closure"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -1545,37 +1375,49 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_1a0988da2c70",
-   "recordCount": 7,
-   "outlets": 6,
+   "cardId": "ev_ac17bb30a4f6",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
-    "death",
-    "fire",
     "injury"
    ],
    "distinctPlaces": [
     "logan"
    ],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_20b36719b1b2",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_47fcdb1b132b",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctPlaces": [
+    "logan"
+   ],
+   "distinctDays": [
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2f655cc087bb",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "arrest"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -1609,18 +1451,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_c711abeb617b",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_220e58caed5b",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "assault_attack"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -1650,100 +1491,87 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_6e16b434d8df",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_99b080593973",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "resignation_appointment"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_71a319c23f47",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_0bad8ceb70de",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "death"
    ],
-   "distinctPlaces": [
-    "south trayning"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
    "singleEvent": false,
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_63e0549fd403",
-   "recordCount": 8,
-   "outlets": 7,
+   "cardId": "ev_94fbf37426d5",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "announcement"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-26"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_4804b7501033",
-   "recordCount": 2,
-   "outlets": 2,
+   "cardId": "ev_0dd145326eab",
+   "recordCount": 4,
+   "outlets": 4,
    "distinctActions": [
-    "match_result"
+    "announcement"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_ae74aef66e98",
+   "cardId": "ev_04254812cef0",
    "recordCount": 2,
    "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctPlaces": [
-    "nsw south coast",
-    "snowy mountains highway",
-    "stony creek"
-   ],
-   "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_99192ba722ef",
-   "recordCount": 4,
-   "outlets": 4,
    "distinctActions": [
     "closure"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
+    "2026-12-26"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_2b2f14ab9032",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "closure"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -1762,23 +1590,6 @@
    ],
    "singleEvent": false,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_6eb61128c423",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctPlaces": [
-    "hervey bay",
-    "kgari"
-   ],
-   "distinctDays": [
-    "2026-12-26"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_059ac14b194b",
@@ -1833,11 +1644,10 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_9f7a0ccfb6c5",
-   "recordCount": 6,
-   "outlets": 5,
+   "cardId": "ev_6db2285413e5",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
-    "death",
     "missing_person"
    ],
    "distinctPlaces": [
@@ -1845,51 +1655,59 @@
     "mystic park"
    ],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
    "singleEvent": false,
-   "allSameHeadline": false
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_467f86005bb2",
-   "recordCount": 4,
-   "outlets": 3,
+   "cardId": "ev_224fde4e11ff",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
-    "military_strike"
+    "death"
    ],
    "distinctPlaces": [
-    "kyiv",
-    "ukraine",
-    "ukrainians"
+    "kangaroo lake"
    ],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_522accc32f30",
-   "recordCount": 8,
-   "outlets": 6,
+   "cardId": "ev_8d97a143b44c",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "military_strike"
    ],
    "distinctPlaces": [
     "beirut",
-    "havana",
-    "israel",
-    "lebanon",
-    "nabi chit"
+    "israel"
    ],
    "distinctDays": [
-    "2026-12-26",
     "2026-12-27"
    ],
    "singleEvent": false,
    "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_1b8c504a738e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctPlaces": [
+    "nabi chit"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f13d82055510",
@@ -1906,16 +1724,15 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_e7e598fbd224",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_7309404fcb0d",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -1947,20 +1764,32 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_233446b5f329",
-   "recordCount": 8,
-   "outlets": 7,
+   "cardId": "ev_6538a2c98a09",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "resignation_appointment"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27",
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a8ca58084221",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_68a6b774ad34",
@@ -1977,35 +1806,31 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_0a7a3c2a051b",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_b0206c447d9c",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "protest"
    ],
-   "distinctPlaces": [
-    "tel aviv"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_7e6c995a9207",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_ec7af1aa9fd6",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "match_result"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
+    "2026-12-26"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -2037,9 +1862,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_0a4ff135e83a",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_efb61c959cf0",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "death"
    ],
@@ -2075,15 +1900,14 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_f574ebea1e69",
-   "recordCount": 6,
-   "outlets": 3,
+   "cardId": "ev_3532ff9c6824",
+   "recordCount": 4,
+   "outlets": 2,
    "distinctActions": [
     "match_result"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
     "2026-12-28"
    ],
    "singleEvent": false,
@@ -2384,21 +2208,6 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_476f9300922f",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "assault_attack"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_2ba59f9b80c8",
    "recordCount": 2,
    "outlets": 2,
@@ -2603,19 +2412,32 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_754d01f4b4b4",
-   "recordCount": 4,
+   "cardId": "ev_c568be631b42",
+   "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "ceasefire"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_83d6117bcfc9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "ceasefire"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_18eeef4456ab",
@@ -2736,9 +2558,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_719751e7cca6",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_cc13f555f3b0",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
@@ -2824,37 +2646,20 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_d3252d89be62",
-   "recordCount": 4,
+   "cardId": "ev_1827306a7df4",
+   "recordCount": 3,
    "outlets": 3,
    "distinctActions": [
     "assault_attack"
    ],
    "distinctPlaces": [
-    "neutral bay",
-    "sydney"
+    "neutral bay"
    ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_e0a1a2aadc1d",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [
-    "australia"
-   ],
-   "distinctDays": [
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2bfce3081e92",
@@ -3021,9 +2826,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_1923ca2ead41",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_36e23d49d512",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "match_result"
    ],
@@ -3033,22 +2838,21 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_a542a2132af7",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_11361597ec22",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "closure"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -3064,21 +2868,6 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_6339627e91a3",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_7980daaf87b7",
    "recordCount": 2,
    "outlets": 2,
@@ -3088,19 +2877,6 @@
     "2026-12-27"
    ],
    "singleEvent": true,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_e0ff57623a3d",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
    "allSameHeadline": true
   },
   {
@@ -3118,53 +2894,48 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_53bdd5b5fc46",
-   "recordCount": 10,
-   "outlets": 6,
+   "cardId": "ev_0f3adaf94424",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
-    "arrest",
-    "charge",
     "death"
    ],
-   "distinctPlaces": [
-    "cooma",
-    "nsw snowy mountains"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
    "singleEvent": false,
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_f75bb4ecfe4f",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_a119378a82b6",
+   "cardId": "ev_065821742540",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
-    "business_result"
+    "death"
+   ],
+   "distinctPlaces": [
+    "cooma"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_7cfea6db1059",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "charge"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-29"
    ],
    "singleEvent": false,
-   "allSameHeadline": true
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_8152d5802ce7",
@@ -3183,18 +2954,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_ab8d1c6855e6",
-   "recordCount": 6,
-   "outlets": 6,
+   "cardId": "ev_59cdca9b7079",
+   "recordCount": 5,
+   "outlets": 5,
    "distinctActions": [
     "rescue"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -3212,9 +2982,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_0817d4c755c7",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_951c942410cc",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "match_result"
    ],
@@ -3238,26 +3008,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_dfff854335a7",
+   "cardId": "ev_8041b6840229",
    "recordCount": 2,
    "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [
-    "centurion"
-   ],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_ea9212e7f64d",
-   "recordCount": 3,
-   "outlets": 3,
    "distinctActions": [
     "injury"
    ],
@@ -3266,8 +3019,7 @@
     "south australia"
    ],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-27"
    ],
    "singleEvent": false,
    "allSameHeadline": true
@@ -3287,26 +3039,100 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_851de570913e",
-   "recordCount": 28,
-   "outlets": 10,
+   "cardId": "ev_2e78cf6ed128",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "death"
    ],
    "distinctPlaces": [
     "altona",
-    "altona pier",
     "melbourne",
-    "melbourne altona pier",
-    "victoria"
+    "melbourne altona pier"
    ],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
    "singleEvent": false,
    "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_f17f3f7c9913",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctPlaces": [
+    "altona",
+    "altona pier"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_ff94603d06c3",
+   "recordCount": 8,
+   "outlets": 5,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_f15880970cf7",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_917d6192098e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctPlaces": [
+    "altona"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_11f119ee7eff",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctPlaces": [
+    "altona",
+    "altona pier"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a2346d5b0599",
@@ -3505,18 +3331,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_be4e6c5f22b7",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_4287f45887ee",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "match_result"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-29"
+    "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -3586,19 +3411,18 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_f4f18a67bf40",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_bfe43a9faa7a",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "death"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_00f3bf90c94d",
@@ -3615,18 +3439,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_2e9126cfc8a4",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_7b076bb50dcf",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "match_result"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -3654,33 +3477,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_82a25ede42d1",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_e169ec76d3b5",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "crash"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_8270f64a79cb",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -3732,51 +3539,16 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_923d5df16c29",
-   "recordCount": 3,
-   "outlets": 3,
-   "distinctActions": [
-    "match_result",
-    "transfer"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_46ba3077e8f7",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement"
-   ],
-   "distinctPlaces": [
-    "sydney"
-   ],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_b44c7ebed1a6",
-   "recordCount": 9,
+   "cardId": "ev_e874154b1bd5",
+   "recordCount": 7,
    "outlets": 7,
    "distinctActions": [
-    "announcement",
     "resignation_appointment"
    ],
    "distinctPlaces": [
     "socceroos"
    ],
    "distinctDays": [
-    "2026-12-27",
     "2026-12-28"
    ],
    "singleEvent": false,
@@ -3797,16 +3569,13 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_fc0065ec5314",
-   "recordCount": 2,
-   "outlets": 2,
+   "cardId": "ev_48ef62cd603a",
+   "recordCount": 6,
+   "outlets": 5,
    "distinctActions": [
-    "military_strike",
-    "resignation_appointment"
+    "military_strike"
    ],
-   "distinctPlaces": [
-    "miami"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -3814,38 +3583,19 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_143d99f5a2c0",
-   "recordCount": 22,
-   "outlets": 10,
+   "cardId": "ev_1db79c9d20d2",
+   "recordCount": 13,
+   "outlets": 8,
    "distinctActions": [
     "military_strike"
    ],
    "distinctPlaces": [
-    "cuba",
-    "cuba two",
-    "cuba two months ago",
-    "trump"
+    "cuba"
    ],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_c82e592a1e7f",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctPlaces": [
-    "donald trump"
-   ],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": false
   },
   {
@@ -3877,16 +3627,44 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_1970b9ac6a60",
-   "recordCount": 29,
-   "outlets": 6,
+   "cardId": "ev_919ea8d5b86b",
+   "recordCount": 15,
+   "outlets": 4,
    "distinctActions": [
     "military_strike"
    ],
    "distinctPlaces": [
-    "cuba",
-    "havana",
-    "united states"
+    "cuba"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_dff3ffbc3db0",
+   "recordCount": 5,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_18e72a147e87",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctPlaces": [
+    "havana"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -3895,20 +3673,34 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_3cadebd2d218",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_a4adaa275a73",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "military_strike"
    ],
    "distinctPlaces": [
-    "russia"
+    "united states"
    ],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_dac0f414f34a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f2a9873f87e9",
@@ -4255,35 +4047,27 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_b5238fbbad13",
-   "recordCount": 20,
-   "outlets": 9,
+   "cardId": "ev_f44a772cdb14",
+   "recordCount": 11,
+   "outlets": 8,
    "distinctActions": [
-    "death",
     "missing_person"
    ],
-   "distinctPlaces": [
-    "torrumbarry"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
    "singleEvent": false,
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_4c19ba2eb695",
-   "recordCount": 4,
-   "outlets": 2,
+   "cardId": "ev_239f642ce80d",
+   "recordCount": 6,
+   "outlets": 4,
    "distinctActions": [
-    "death"
+    "missing_person"
    ],
-   "distinctPlaces": [
-    "bangladesh",
-    "bangladesh bangladesh",
-    "india"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -4437,22 +4221,6 @@
    ],
    "singleEvent": true,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_eb49fa16972d",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [
-    "sydney"
-   ],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_9abe36d4b03d",
@@ -4821,16 +4589,15 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_4c22b702eb95",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_321924b212ec",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -4958,18 +4725,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_178ea09a2a29",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_ac3a496465da",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "fire"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -4989,16 +4755,14 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_1af7581fe856",
-   "recordCount": 6,
-   "outlets": 3,
+   "cardId": "ev_095719386773",
+   "recordCount": 3,
+   "outlets": 2,
    "distinctActions": [
-    "death",
-    "missing_person"
+    "death"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
     "2026-12-29"
    ],
    "singleEvent": false,
@@ -5019,18 +4783,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_4604519b6e5f",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_b5925b2212e5",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "business_result"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -5046,16 +4809,27 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_e4aa31e3b4fd",
-   "recordCount": 5,
-   "outlets": 5,
+   "cardId": "ev_9497a9e7e5fe",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_be276c9f98e9",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [],
+   "distinctPlaces": [],
+   "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -5087,18 +4861,17 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_845e73c77626",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_68d104166fdf",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "announcement"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -5126,9 +4899,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_33f5e76809ee",
-   "recordCount": 5,
-   "outlets": 4,
+   "cardId": "ev_fdce2e836398",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "injury"
    ],
@@ -5136,23 +4909,21 @@
     "bentley"
    ],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_259503ffe0d0",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_4a7d3bd93147",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -5212,63 +4983,46 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_37f99fe0ba29",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_afd03b791102",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "military_strike"
    ],
-   "distinctPlaces": [
-    "congress"
-   ],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_ac48e2032d36",
-   "recordCount": 7,
-   "outlets": 6,
-   "distinctActions": [
-    "resignation_appointment"
-   ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_add9f8abafd0",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "weather_event"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_02618acbd481",
-   "recordCount": 2,
+   "cardId": "ev_b98aa0459cae",
+   "recordCount": 3,
    "outlets": 2,
-   "distinctActions": [],
+   "distinctActions": [
+    "resignation_appointment"
+   ],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
    "singleEvent": true,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b152ad5bac49",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_4a8ba7e49b29",
@@ -5285,22 +5039,21 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_413fc9333524",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_4f988674fca2",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_3f5da7d65eee",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_bf8c3df1261c",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "death"
    ],
@@ -5312,9 +5065,9 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_239d9513e4b4",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_87e1996cd5eb",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "assault_attack"
    ],
@@ -5322,10 +5075,9 @@
     "orange"
    ],
    "distinctDays": [
-    "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -5545,19 +5297,6 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_6083cef9eb45",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_61da886d269e",
    "recordCount": 2,
    "outlets": 2,
@@ -5569,21 +5308,6 @@
     "2026-12-28"
    ],
    "singleEvent": true,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_86efc1c0124f",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
    "allSameHeadline": true
   },
   {
@@ -5601,9 +5325,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_5f282b0f1f6b",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_307247098119",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "death"
    ],
@@ -5611,23 +5335,9 @@
     "nsw central coast"
    ],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_8ea5fec0455f",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -5656,38 +5366,6 @@
     "2026-12-28"
    ],
    "singleEvent": true,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_00b24be83d22",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_1d2dc8746a7d",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "fire"
-   ],
-   "distinctPlaces": [
-    "tasmania"
-   ],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
    "allSameHeadline": true
   },
   {
@@ -5763,53 +5441,18 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_4b22de31528b",
+   "cardId": "ev_1cd634624a26",
    "recordCount": 2,
    "outlets": 2,
-   "distinctActions": [
-    "business_result"
-   ],
-   "distinctPlaces": [
-    "united states"
-   ],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_91cb0173a11d",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_58df5e9241c6",
-   "recordCount": 4,
-   "outlets": 3,
    "distinctActions": [
     "match_result"
    ],
-   "distinctPlaces": [
-    "mcg"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5917488bf3fd",
@@ -5880,21 +5523,50 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_e7895fa1271c",
-   "recordCount": 12,
-   "outlets": 5,
+   "cardId": "ev_fca34e467462",
+   "recordCount": 8,
+   "outlets": 3,
    "distinctActions": [
     "military_strike"
    ],
    "distinctPlaces": [
-    "cuba",
-    "havana"
+    "cuba"
    ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_bd8920edfbc7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
    ],
    "singleEvent": false,
    "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_5c7d14a47308",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctPlaces": [
+    "havana"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_bd927e869309",
@@ -6171,22 +5843,20 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_9311067744ff",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_b4c5b298c6a5",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "charge"
    ],
    "distinctPlaces": [
-    "crown casino",
-    "perth",
-    "perth si paradiso"
+    "crown casino"
    ],
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e38c395dbd93",
@@ -6415,5 +6085,5 @@
    "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.7342047930283224
+ "cardPrecision": 0.9082774049217002
 }

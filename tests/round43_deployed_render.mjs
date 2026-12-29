@@ -3,8 +3,12 @@
 // Renders every clean deployed card and checks that the real DOM chips obey
 // the Round 43 self-sufficiency rules and that the named junk is gone.
 import { chromium } from "playwright";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
 
-const BASE_URL = (process.env.ROUND43_BASE_URL || "https://rommel-exe.github.io/breadth/").replace(/\/?$/, "/");
+const LOCAL_ROOT = process.env.ROUND43_LOCAL_ROOT || "";
+let BASE_URL = (process.env.ROUND43_BASE_URL || "https://rommel-exe.github.io/breadth/").replace(/\/?$/, "/");
 const UMBRELLA = new Set([
   "afl", "nrl", "ufc", "ndis", "medicare", "centrelink", "cricket australia",
   "football australia", "meta", "bunnings", "fortescue", "kpmg", "one nation",
@@ -56,6 +60,26 @@ function junkReason(chip) {
 }
 
 async function fetchDeployed() {
+  if (LOCAL_ROOT) {
+    const docRoot = path.resolve(LOCAL_ROOT, "..");
+    const index = JSON.parse(fs.readFileSync(path.join(docRoot, "data", "index.json"), "utf8"));
+    const stories = [];
+    for (const shard of index.shards || []) {
+      const doc = JSON.parse(fs.readFileSync(path.join(docRoot, "data", shard.file), "utf8"));
+      stories.push(...(doc.stories || []));
+    }
+    // Serve the branch's own build output locally, no network.
+    const server = http.createServer((req, res) => {
+      const rel = decodeURIComponent((req.url || "/").split("?")[0]).replace(/^\/+/, "") || "index.html";
+      const file = path.join(docRoot, rel);
+      if (!file.startsWith(docRoot) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.statusCode = 404; res.end("not found"); return; }
+      res.end(fs.readFileSync(file));
+    });
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    BASE_URL = `http://127.0.0.1:${server.address().port}/`;
+    globalThis.__r43LocalServer = server;
+    return { index, stories };
+  }
   const stamp = Date.now();
   const indexRes = await fetch(new URL(`data/index.json?r43=${stamp}`, BASE_URL));
   if (!indexRes.ok) throw new Error(`index HTTP ${indexRes.status}`);
@@ -224,6 +248,7 @@ try {
   }
 } finally {
   await browser.close();
+  if (globalThis.__r43LocalServer) globalThis.__r43LocalServer.close();
 }
 
 if (failures.length) {
