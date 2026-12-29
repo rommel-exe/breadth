@@ -114,3 +114,9 @@ jobs:
         run: python tests/event_2b_test.py
       - name: Stage 2B live coverage, merge precision and empty-key floor check
         run: python tools/event_2b_measure.py --fetch --check
+      - name: Stage 2B full-text fetcher rules and News Corp block test
+        run: python tests/event_2b_fulltext_test.py
+      - name: Data budget growth test at twice current daily rate over retention
+        run: python tests/data_budget_growth.py
+      - name: Event 2A audit per-story reconciliation test
+        run: python tests/event_2a_reconcile_test.py
