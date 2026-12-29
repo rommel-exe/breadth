@@ -945,7 +945,37 @@ def _military_actor(title: str, summary: str, aliases: AliasBook):
     return None
 
 
-def extract_record(article: dict, actions=None, aliases=None):
+PIECE_TYPES = ('straight_news', 'analysis', 'opinion', 'live_blog', 'follow_up')
+
+
+def classify_piece_type(title: str, summary: str = '') -> str:
+    """Type an article from its title and summary text only.
+
+    The five types are straight news, analysis, opinion, live blog and follow-up.
+    Rules are deliberately conservative: a mismatch blocks a merge; it never
+    forces a merge.
+    """
+    t = str(title or '').strip().lower()
+    sm = str(summary or '').strip().lower()
+    head = t + ' ' + sm
+    if (re.match(r'^(?:live|live blog|live updates|live coverage|rolling coverage)\b', t)
+            or re.search(r'\blive (?:blog|updates|coverage|rolling)\b|\brolling coverage\b|\bas it happened\b', head)):
+        return 'live_blog'
+    if (re.search(r'^(?:opinion|comment|editorial|column|view|letters?)\b', t)
+            or re.search(r'\bopinion\b|\beditorial\b|\bop-ed\b|\bcomment:\s|\bcolumn\b', t)
+            or re.search(r'\b(?:opinion|editorial|commentary)\b', sm[:160])):
+        return 'opinion'
+    if (re.search(r'^(?:analysis|explainer)\b', t)
+            or re.search(r'\banalysis\b|\bexplainer\b', t)
+            or re.search(r'\bwhat we know\b|\bhow .{1,45} unfolded\b|\bwhy .{1,45}\?', t)):
+        return 'analysis'
+    if (re.search(r'^(?:follow[- ]?up|update|recap)\b|\bfollow[- ]?up\b|\brecap\b|\bday (?:two|three|four|2|3|4)\b|\bwhat happened next\b', t)
+            or re.search(r'^(?:update|recap)\s*:', t)):
+        return 'follow_up'
+    return 'straight_news'
+
+
+def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     """Return one typed record or a blocked record for one article."""
     if actions is None:
         actions = load_actions()
@@ -960,7 +990,15 @@ def extract_record(article: dict, actions=None, aliases=None):
         'published': article.get('published'), 'title': title, 'summary': summary,
         'action': None, 'patternId': None, 'subject': None, 'number': None, 'place': None,
         'day': None, 'proof': None, 'groupable': False, 'reasonCode': None,
+        'pieceType': classify_piece_type(title, summary),
+        'fullText': {},
     }
+    ft = fulltext if isinstance(fulltext, dict) else (article.get('fullText') if isinstance(article.get('fullText'), dict) else {})
+    if isinstance(ft, dict):
+        base['fullText'] = {
+            'number': ft.get('number') if isinstance(ft.get('number'), dict) else None,
+            'day': ft.get('day') if isinstance(ft.get('day'), (str, dict)) else None,
+        }
     action = None
     # Disambiguate military strikes from labour strikes using surrounding military cues.
     if re.search(r'\bstrikes?\b', title + ' ' + summary, re.I) and re.search(
@@ -1181,9 +1219,27 @@ def extract_record(article: dict, actions=None, aliases=None):
     return base
 
 
-def compatible(a: dict, b: dict) -> bool:
+def compatible(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
     if not a.get('groupable') or not b.get('groupable'):
         return False
+    if enforce_piece_type:
+        pa, pb = a.get('pieceType'), b.get('pieceType')
+        if pa and pb and pa != pb:
+            return False
+    # Full text is confirm-only: a conflicting fetched number/day blocks a merge;
+    # it can never add a match or widen a merge.
+    fa, fb = a.get('fullText') or {}, b.get('fullText') or {}
+    if isinstance(fa, dict) and isinstance(fb, dict):
+        na, nb = fa.get('number'), fb.get('number')
+        va = (na.get('value') if isinstance(na, dict) else na) if na else None
+        vb = (nb.get('value') if isinstance(nb, dict) else nb) if nb else None
+        if va is not None and vb is not None and str(va) != str(vb):
+            return False
+        da = fa.get('day'); db = fb.get('day')
+        da = da.get('iso') if isinstance(da, dict) else da
+        db = db.get('iso') if isinstance(db, dict) else db
+        if da and db and str(da)[:10] != str(db)[:10]:
+            return False
     if a['action'] != b['action'] or a['action'] in ('none', 'other', None, ''):
         return False
     if not a['subject'] or not b['subject']:
@@ -1218,9 +1274,70 @@ def compatible(a: dict, b: dict) -> bool:
     return True
 
 
-def group_records(records: list[dict]):
-    """Group groupable records into event groups, preserving singletons."""
+def _piece_tokens(text: str) -> set[str]:
+    low = re.sub(r'^(?:live|breaking|exclusive|opinion|analysis|update|watch|read)[:\s-]+', '', str(text or '').lower().strip())
+    low = re.sub(r'[^a-z0-9 ]', ' ', low)
+    stop = {'the', 'a', 'an', 'and', 'of', 'to', 'in', 'on', 'for', 'at', 'by', 'with', 'from',
+            'is', 'are', 'was', 'were', 'as', 'after', 'over', 'up', 'new'}
+    return {w for w in low.split() if w and w not in stop}
+
+
+def _copy_key(text: str) -> str:
+    low = re.sub(r'^(?:live|breaking|exclusive|opinion|analysis|update|watch|read)[:\s-]+', '', str(text or '').lower().strip())
+    low = re.sub(r'[^a-z0-9 ]', ' ', low)
+    return ' '.join(low.split())
+
+
+def _copy_similar(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
+    """True when two records are copies of the same story.
+
+    Same-owner copies allow title variants within one day (Jaccard >= 0.35).
+    Cross-owner copies allow exact titles or close titles on the same day with
+    a shared rare token (Jaccard >= 0.45, or >= 0.30 with a shared number/name).
+    Piece type must match.
+    """
+    ta_raw, tb_raw = str(a.get('title') or ''), str(b.get('title') or '')
+    if not ta_raw or not tb_raw:
+        return False
+    if enforce_piece_type and a.get('pieceType') and b.get('pieceType') and a.get('pieceType') != b.get('pieceType'):
+        return False
+    da = str(a.get('day', {}).get('iso') if isinstance(a.get('day'), dict) else '') or str(a.get('published') or '')[:10]
+    db = str(b.get('day', {}).get('iso') if isinstance(b.get('day'), dict) else '') or str(b.get('published') or '')[:10]
+    if not da or not db:
+        return False
+    try:
+        day_gap = abs((dt.date.fromisoformat(da[:10]) - dt.date.fromisoformat(db[:10])).days)
+    except ValueError:
+        day_gap = 99
+    if day_gap > 1:
+        return False
+    ta = _piece_tokens(ta_raw.replace('Xmas', 'Christmas'))
+    tb = _piece_tokens(tb_raw.replace('Xmas', 'Christmas'))
+    if len(ta) < 3 or len(tb) < 3:
+        return False
+    j = len(ta & tb) / max(1, len(ta | tb))
+    same_owner = a.get('ownerGroup') and a.get('ownerGroup') == b.get('ownerGroup') and a.get('ownerGroup') != 'unknown'
+    if same_owner:
+        if day_gap <= 1 and j >= 0.35:
+            return True
+    else:
+        if day_gap == 0 and j >= 0.45:
+            return True
+        shared = ta & tb
+        # A shared number token or capitalised name from either original title.
+        raw_shared = {w.lower() for w in re.findall(r"[A-Z][A-Za-z\u2019'-]{2,}|\d[\d,.%]*", ta_raw + ' ' + tb_raw)}
+        rich = [w for w in shared if w in raw_shared or w.isdigit()]
+        if day_gap == 0 and j >= 0.30 and len(rich) >= 2:
+            return True
+    ka, kb = _copy_key(ta_raw), _copy_key(tb_raw)
+    if ka == kb and len(ka.split()) >= 5 and day_gap <= 1:
+        return True
+    return False
+
+def group_records(records: list[dict], enforce_piece_type: bool = True, include_all: bool = False):
+    """Group records into event groups, preserving singletons and copy cards."""
     groups = []
+    grouped_records: list[tuple[int, int]] = []
     for rec in sorted(records, key=lambda r: (str((r.get('day') or {}).get('iso') or ''), r.get('action') or '', str((r.get('subject') or {}).get('key') or ''))):
         if not rec.get('groupable'):
             continue
@@ -1232,23 +1349,99 @@ def group_records(records: list[dict]):
             continue
         placed = False
         for g in groups:
-            if any(compatible(rec, other) for other in g):
+            if any(compatible(rec, other, enforce_piece_type) for other in g):
                 g.append(rec)
                 placed = True
                 break
         if not placed:
             groups.append([rec])
-    # Stable deterministic id from member article links and key.
+    # Copy pass: same-owner near-identical titles and same-day exact syndicated copies.
+    clusters = [list(g) for g in groups]
+    # Include every article as a candidate record so copies that failed action typing
+    # still join their copy card; empty/generic keys are never used for record merges.
+    clustered_links = {id(r) for g in clusters for r in g}
+    if include_all:
+        for rec in records:
+            if id(rec) not in clustered_links:
+                clusters.append([rec])
+    parent = list(range(len(clusters)))
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+    # Fast copy pass: index by day bucket and compare cluster representative titles.
+    reps = [(cl[0].get('title') or '', cl[0].get('published') or '', cl[0].get('day') or {}, cl[0].get('ownerGroup') or '', cl[0].get('pieceType') or '', cl[0]) for cl in clusters]
+    by_day: dict[str, list[int]] = collections.defaultdict(list)
+    toks = []
+    keys = []
+    for i, (title, pub, day, owner, piece, rec) in enumerate(reps):
+        d = str(pub)[:10] or str((day.get('iso') if isinstance(day, dict) else '') or '')[:10]
+        ts = _piece_tokens(str(title).replace('Xmas', 'Christmas'))
+        toks.append(ts)
+        keys.append(_copy_key(str(title)))
+        if d and len(ts) >= 3:
+            by_day[d].append(i)
+    day_keys = sorted(by_day)
+    for di, d in enumerate(day_keys):
+        idxs = list(by_day[d])
+        # include previous day clusters for one-day copy variants
+        if di > 0:
+            prev = day_keys[di - 1]
+            try:
+                if (dt.date.fromisoformat(d[:10]) - dt.date.fromisoformat(prev[:10])).days <= 1:
+                    idxs = idxs + by_day[prev]
+            except ValueError:
+                pass
+        for x in range(len(idxs)):
+            i = idxs[x]
+            if find(i) != i:
+                continue
+            ti = toks[i]
+            if len(ti) < 3:
+                continue
+            for y in range(x + 1, len(idxs)):
+                j = idxs[y]
+                if find(i) == find(j):
+                    continue
+                tj = toks[j]
+                if len(tj) < 3:
+                    continue
+                # cheap prefilter: exact key or at least one shared token
+                if keys[i] != keys[j] and not (ti & tj):
+                    continue
+                if _copy_similar(clusters[i][0], clusters[j][0], enforce_piece_type):
+                    union(i, j)
+    merged: dict[int, list[dict]] = {}
+    order: list[int] = []
+    for i, cl in enumerate(clusters):
+        root = find(i)
+        if root not in merged:
+            order.append(root)
+        merged.setdefault(root, []).extend(cl)
     out = []
-    for g in groups:
-        first = g[0]
+    for root in order:
+        g = merged[root]
+        g.sort(key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+        full = [r for r in g if r.get('groupable') and r.get('subject') and r.get('action')]
+        if full:
+            first = full[0]
+            action = first['action']; subj_key = first['subject']['key']; subj_type = first['subject']['type']
+        else:
+            first = g[0]
+            action = first.get('action') or 'copy'
+            subj_key = 'copy:' + _copy_key(first.get('title') or '')[:80]
+            subj_type = 'copy'
         raw = '|'.join(sorted(str(r.get('articleLink')) for r in g))
         gid = 'ev_' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]
-        out.append({'id': gid, 'action': first['action'], 'subjectKey': first['subject']['key'],
-                    'subjectType': first['subject']['type'], 'records': g})
-    out.sort(key=lambda x: (str((x['records'][0].get('day') or {}).get('iso') or ''), x['action'], x['subjectKey']))
+        out.append({'id': gid, 'action': action, 'subjectKey': subj_key,
+                    'subjectType': subj_type, 'records': g})
+    out.sort(key=lambda x: (str((x['records'][0].get('published') or '')), x['action'], x['subjectKey']))
     return out
-
 
 def pick_chip(card: dict):
     """Pick one chip from the typed subject; it must appear in the headline or first detail line."""
@@ -1401,8 +1594,10 @@ def pick_agreed_facts(card: dict, actions_by_id: dict):
 def reason_code_for_card(card: dict, chip, facts):
     outlets = {r.get('outlet') for r in card['records'] if r.get('outlet')}
     owners = {r.get('ownerGroup') for r in card['records'] if r.get('ownerGroup')}
-    if len(outlets) < 2 or len(owners) < 2:
+    if len(outlets) < 2:
         return 'single_outlet_no_group'
+    if len(owners) < 2:
+        return 'same_owner_copy'
     if not chip:
         # Subject exists, but chip cannot be taken from headline/first detail line.
         return 'subject_not_in_headline_or_lead'
@@ -1411,18 +1606,19 @@ def reason_code_for_card(card: dict, chip, facts):
     return 'ok'  # one agreed fact is a valid card; two is a bonus
 
 
-def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None):
+def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None):
     """Full engine pipeline: extract records, group, chip, facts, proofs, reason codes."""
     actions = actions or load_actions()
     aliases = aliases or load_aliases()
     actions_by_id = {a['id']: a for a in actions}
     records = []
     for art in articles:
-        rec = extract_record(art, actions, aliases)
+        ft = fulltext.get(art.get('link')) if isinstance(fulltext, dict) else None
+        rec = extract_record(art, actions, aliases, ft)
         if outlet_groups and art.get('outlet') in outlet_groups:
             rec['ownerGroup'] = outlet_groups[art['outlet']]
         records.append(rec)
-    groups = group_records(records)
+    groups = group_records(records, enforce_piece_type, include_all=True)
     cards = []
     for g in groups:
         # Recompute owner groups from current outlet map if supplied.

@@ -120,3 +120,7 @@ jobs:
         run: python tests/data_budget_growth.py
       - name: Event 2A audit per-story reconciliation test
         run: python tests/event_2a_reconcile_test.py
+      - name: Round 46 health freshness test
+        run: python tests/round46_health_freshness.py
+      - name: Stage 2B frozen fixture stability, piece type and full-text veto test
+        run: python tests/event_2b_fixture_stability.py

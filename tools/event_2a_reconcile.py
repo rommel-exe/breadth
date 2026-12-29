@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import sys
 import re
 from pathlib import Path
 
@@ -141,10 +142,24 @@ def parse_audit(text: str):
 
 
 def load_snapshot(cache: Path):
+    cache = Path(cache)
+    if cache.is_file() or str(cache).endswith('.json.gz'):
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from snapshot_fixture import load_fixture
+        idx, stories, articles = load_fixture(cache)
+        return idx, {st['id']: st for st in stories}, {a['link']: a for a in articles}
+    if str(cache) == '/tmp/live_cache' or not (cache / 'index.json').exists():
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from snapshot_fixture import load_fixture
+        idx, stories, articles = load_fixture()
+        return idx, {st['id']: st for st in stories}, {a['link']: a for a in articles}
     idx = json.loads((cache / 'index.json').read_text())
     docs = []
     for shard in idx['shards']:
-        docs.append(json.loads((cache / 'shards' / shard['file'].replace('/', '__')).read_text()))
+        p = cache / 'shards' / shard['file'].replace('/', '__')
+        if not p.exists():
+            p = cache / shard['file']
+        docs.append(json.loads(p.read_text()))
     by_story = {st['id']: st for d in docs for st in d['stories']}
     by_link = {a['link']: a for d in docs for a in d.get('articles', [])}
     return idx, by_story, by_link
@@ -387,7 +402,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--audit', default=str(ROOT / 'docs' / 'event-2a-audit.md'))
     ap.add_argument('--labels', default=str(ROOT / 'tests' / 'event_2a_labelled.json'))
-    ap.add_argument('--cache', default='/tmp/live_cache')
+    ap.add_argument('--cache', default=str(ROOT / 'fixtures' / 'event_2b_snapshot_2026-12-29T06_04_36Z.json.gz'))
     ap.add_argument('--out-json', default=str(ROOT / 'docs' / 'event-2a-reconciliation.json'))
     ap.add_argument('--out-md', default=str(ROOT / 'docs' / 'event-2a-reconciliation.md'))
     args = ap.parse_args()

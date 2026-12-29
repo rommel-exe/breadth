@@ -115,7 +115,7 @@ def measure(articles, actions, aliases, cache_by_link, sample_links):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data-dir', default='/tmp/live2')
+    ap.add_argument('--data-dir', default='')
     ap.add_argument('--cache', default='/tmp/event_2b_fulltext_cache.json')
     ap.add_argument('--per-outlet', type=int, default=12)
     ap.add_argument('--max-seconds', type=float, default=480)
