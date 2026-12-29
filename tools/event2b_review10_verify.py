@@ -57,7 +57,7 @@ def main():
         acts=uniq(r.get('action') for r in recs); places=uniq(p for s in sig for p in s['places']); days=uniq(s['day'] for s in sig)
         conflict=len(acts)>1 or len(places)>1 or len(days)>1
         single=not bad and not conflict and not any(s['live'] for s in sig)
-        cards_rows.append({'cardId':card['id'],'recordCount':len(recs),'outlets':len(card.get('outlets') or []),'distinctActions':acts,'distinctPlaces':places,'distinctDays':days,'singleEvent':single,'allSameHeadline':all(r.get('verdictSource')=='same_headline' for r in rows if r['cardId']==card['id'])})
+        cards_rows.append({'cardId':card['id'],'recordCount':len(recs),'outlets':len(card.get('outlets') or []),'distinctActions':acts,'distinctObjects':uniq(o for r in recs for o in (r.get('objects') or [])), 'distinctPlaces':places,'distinctDays':days,'singleEvent':single,'allSameHeadline':all(r.get('verdictSource')=='same_headline' for r in rows if r['cardId']==card['id'])})
     hand=[r for r in rows if r['verdictSource']=='hand']; ind=[r for r in rows if r['verdictSource']=='independent']
     hw=sum(1 for r in hand if r['verdict']=='wrong'); iw=sum(1 for r in ind if r['verdict']=='wrong'); iu=sum(1 for r in ind if r['verdict']=='unlabelled')
     cp=sum(1 for c in cards_rows if c['singleEvent'])/max(1,len(cards_rows))

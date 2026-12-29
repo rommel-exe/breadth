@@ -3058,26 +3058,6 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
             raw = '|'.join(sorted(str(r.get('articleLink')) for r in recs))
             groups.append({'id': 'ev_' + hashlib.sha1(raw.encode()).hexdigest()[:12], 'action': first.get('action'), 'subjectKey': (first.get('subject') or {}).get('key', ''), 'subjectType': (first.get('subject') or {}).get('type', ''), 'records': recs})
             for r in recs: covered.add(r.get('articleLink'))
-    # Split any group whose records disagree on action, published day or place.
-    split_groups = []
-    for g in groups:
-        buckets = {}
-        for rec in g['records']:
-            f = event_fields(rec)
-            day = str(rec.get('published') or '')[:10]
-            places = (str(f.get('placeLocality') or ''), str(f.get('placeRegion') or ''), str((rec.get('place') or {}).get('key') or ''), str((rec.get('subject') or {}).get('key') or '') if (rec.get('subject') or {}).get('type')=='place' else '')
-            key = (rec.get('action') or '', day, places)
-            buckets.setdefault(key, []).append(rec)
-        if len(buckets) == 1:
-            split_groups.append(g)
-        else:
-            for key, recs in buckets.items():
-                first = recs[0]
-                raw = '|'.join(sorted(str(r.get('articleLink')) for r in recs))
-                split_groups.append({'id': 'ev_' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12],
-                    'action': first.get('action'), 'subjectKey': (first.get('subject') or {}).get('key', ''),
-                    'subjectType': (first.get('subject') or {}).get('type', ''), 'records': recs})
-    groups = split_groups
     cards = []
     for g in groups:
         # Recompute owner groups from current outlet map if supplied.
