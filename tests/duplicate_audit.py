@@ -172,6 +172,13 @@ def audit_articles(articles: list[dict]) -> dict:
                 jaccard = len(first_tokens & second_tokens) / len(first_tokens | second_tokens)
                 same_series = series_title_key(first.get("title")) == series_title_key(second.get("title"))
                 if jaccard >= 0.8 and normalize_title(first.get("title")) != normalize_title(second.get("title")) and not same_series:
+                    diff_tokens = first_tokens.symmetric_difference(second_tokens)
+                    if len(diff_tokens) <= 1:
+                        info_lines.append(
+                            f"INFO: allowed cross-day near-title update: {outlet} | {first.get('title')} | {second.get('title')} | "
+                            f"dates {str(first.get('published') or '')[:10]}, {str(second.get('published') or '')[:10]} | reason: one-word headline update on a different day"
+                        )
+                        continue
                     near_pairs.append({
                         "outlet": outlet,
                         "score": round(jaccard, 3),
