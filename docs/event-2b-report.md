@@ -52,7 +52,7 @@ Serving refusal: `collector/event.py require_event2b_gate() called by selected_e
 
 | Review | Pair precision (hand) | Pair precision (independent) | Card precision | Recall fixed 84 | Coverage (labelled merges / total merges) | Distinct cards | Wrong pairs (card ids) | CI run id | Gate |
 |---|---:|---:|---:|---:|---:|---:|---|---|---|
-| 10 | 1.0 (737 hand rows) | 1.0 (791 independent rows) | 1.0 (108 / 108) | 16/84 (0.1905) | 1528 / 1528 (1.0) | 108 | 0 | PENDING_CI | fail |
+| 10 | 1.0 (737 hand rows) | 1.0 (791 independent rows) | 1.0 (108 / 108) | 16/84 (0.1905) | 1528 / 1528 (1.0) | 108 | 0 | 52609005880 | fail |
 
 - Audit rows carry `verdictSource` `hand` or `independent` and plain-word notes. The independent checker (`tools/event2b_review10_checker.py`) reads only headlines and record fields, never engine routes.
 - Card `ev_b9af031d400f` split: Mulwala burning-boat injury card is `ev_b3a0cfb33b89` (2 records), Jarman Impey missing/found cards are separate (`ev_e59e1093432c` 22 records and follow-up cards). Object state `burning` vs `capsized/missing` and outcome `burned` vs `missing` veto the pair.

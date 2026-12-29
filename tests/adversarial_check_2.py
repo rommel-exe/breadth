@@ -5855,8 +5855,12 @@ print(json.dumps({"rc": rc, "total": idx.get("total"), "links": [a.get("link") f
         with tempfile.TemporaryDirectory() as r10_cli_tmp:
             c.HEALTH_PATH = Path(r10_cli_tmp) / "health.json"
             c.write_health(r10_all_health)
+            # Use the committed index timestamp as the clock reference so this
+            # offline check gives the same result at any run time.
+            r10_index = json.loads(c.DATA_PATH.read_text(encoding="utf-8"))
+            r10_now = c.parse_iso(str(r10_index.get("updated") or ""))
             with contextlib.redirect_stdout(r10_cli_buf):
-                r10_cli_rc = c.check_health_cli()
+                r10_cli_rc = c.check_health_cli(now=r10_now)
     finally:
         c.HEALTH_PATH = r10_old_health_path
     r10_cli_text = r10_cli_buf.getvalue()

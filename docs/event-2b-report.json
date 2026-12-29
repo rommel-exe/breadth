@@ -4962,7 +4962,7 @@
    "coverage": "1528/1528 labelled merges / total merges",
    "distinctCards": 108,
    "wrongCardIds": [],
-   "ciRunId": "PENDING_CI",
+   "ciRunId": "52609005880",
    "gatePassed": false,
    "auditFile": "docs/event-2b-review10-audit.json"
   }
@@ -5002,7 +5002,7 @@
   "realNewsRecallFixed84": 16,
   "realNewsGroups": 84,
   "coverage": "1528/1528 labelled merges / total merges",
-  "ciRunId": "PENDING_CI",
+  "ciRunId": "52609005880",
   "gatePassed": false,
   "auditFile": "docs/event-2b-review10-audit.json",
   "cardsFile": "docs/event-2b-review10-cards.json",
