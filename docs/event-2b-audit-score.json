@@ -8,26 +8,28 @@
  "card": {
   "stories": 120,
   "verdicts": {
-   "split": 54,
-   "over-merged": 12,
-   "pure": 54
+   "split": 48,
+   "over-merged": 14,
+   "pure": 56,
+   "missing": 2
   },
   "faultTypes": {
-   "split": 54,
+   "split": 48,
    "stage": 9,
-   "different_event": 3
+   "different_event": 5,
+   "missing": 2
   },
-  "pairPrecision": 0.9689,
-  "pairTrue": 1560,
-  "pairFalse": 50,
-  "pairTotal": 1610,
-  "groupRecall": 0.314,
-  "recalledGroups": 27,
+  "pairPrecision": 0.9667,
+  "pairTrue": 2234,
+  "pairFalse": 77,
+  "pairTotal": 2311,
+  "groupRecall": 0.2791,
+  "recalledGroups": 24,
   "multiArticleGroups": 86,
-  "splitGroups": 59,
-  "articlePurity": 0.6867,
-  "pureArticles": 366,
-  "wrongArticles": 167
+  "splitGroups": 62,
+  "articlePurity": 0.6079,
+  "pureArticles": 324,
+  "wrongArticles": 209
  },
  "perStory": [
   {
@@ -73,7 +75,7 @@
   {
    "n": 5,
    "story": "s_550d54228427",
-   "engineCard": "ev_9c103fc4464c",
+   "engineCard": "ev_0fab8cf4dbf4",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -96,9 +98,9 @@
   {
    "n": 7,
    "story": "s_f8dbd001b5df",
-   "engineCard": "ev_248ac9e1bf6a",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_f671525b5a7b",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -148,7 +150,7 @@
   {
    "n": 12,
    "story": "s_93fc2a8e5bed",
-   "engineCard": "ev_86c2dc1f8e03",
+   "engineCard": "ev_63844567c65d",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -241,7 +243,7 @@
   {
    "n": 21,
    "story": "s_b6e6412fbc57",
-   "engineCard": "ev_704048693b82",
+   "engineCard": "ev_255fa183d0e5",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -261,7 +263,7 @@
   {
    "n": 23,
    "story": "s_a3e4716499ef",
-   "engineCard": "ev_4dfb25c94c4d",
+   "engineCard": "ev_6c85f7392093",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -271,7 +273,7 @@
   {
    "n": 24,
    "story": "s_61caa9fff815",
-   "engineCard": "ev_8305d05a3c0b",
+   "engineCard": "ev_6c85f7392093",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -281,9 +283,9 @@
   {
    "n": 25,
    "story": "s_c6d042620744",
-   "engineCard": "ev_e816da920a32",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_1e2afe4c8d04",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -403,9 +405,9 @@
   {
    "n": 37,
    "story": "s_d3a9e4e1043c",
-   "engineCard": "ev_5e31e100fa97",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_9311067744ff",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -548,9 +550,9 @@
   {
    "n": 51,
    "story": "s_b80f76399bdb",
-   "engineCard": "ev_c9e5af2d2bb4",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_1e2afe4c8d04",
+   "verdict": "over-merged",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -580,7 +582,7 @@
   {
    "n": 54,
    "story": "s_46ebbfdc910b",
-   "engineCard": "ev_ac6686afa5bb",
+   "engineCard": "ev_bf2973f6e33c",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -613,7 +615,7 @@
   {
    "n": 57,
    "story": "s_8d458bae0d8e",
-   "engineCard": "ev_ea9212e7f64d",
+   "engineCard": "ev_a88a241d7441",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -646,8 +648,8 @@
    "n": 60,
    "story": "s_64e8cbf9ab1f",
    "engineCard": "ev_4be75be27176",
-   "verdict": "split",
-   "faultType": "split",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -668,8 +670,8 @@
    "n": 62,
    "story": "s_a4d03225dc54",
    "engineCard": "ev_fbc62d3912d5",
-   "verdict": "split",
-   "faultType": "split",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -707,7 +709,7 @@
   {
    "n": 66,
    "story": "s_9ad8e98f081b",
-   "engineCard": "ev_7e735c58f901",
+   "engineCard": "ev_6c85f7392093",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -737,7 +739,7 @@
   {
    "n": 69,
    "story": "s_4f410798911a",
-   "engineCard": "ev_d69650a1d0e6",
+   "engineCard": "ev_81ab7da4b16c",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -809,9 +811,9 @@
   {
    "n": 76,
    "story": "s_3699eba6bffd",
-   "engineCard": "ev_99192ba722ef",
-   "verdict": "split",
-   "faultType": "split",
+   "engineCard": "ev_9e71108480c2",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -889,9 +891,9 @@
   {
    "n": 84,
    "story": "s_1260ed503070",
-   "engineCard": "ev_1260ed503070",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": null,
+   "verdict": "missing",
+   "faultType": "missing",
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -939,9 +941,9 @@
   {
    "n": 89,
    "story": "s_e44fd4e4a1b7",
-   "engineCard": "ev_e44fd4e4a1b7",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": null,
+   "verdict": "missing",
+   "faultType": "missing",
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []

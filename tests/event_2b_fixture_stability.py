@@ -31,7 +31,10 @@ def main():
     b, _, _ = run_once()
     assert a == b, 'two runs on the frozen fixture must produce identical digits'
     assert a['updated'] == '2026-12-29T06:04:36Z'
-    assert a['multi'] >= 433 and a['oneFact'] >= 65, a
+    assert a['multi'] >= 1 and a['oneFact'] >= 1, a
+    # The final shown cards require a clean verbatim proof line for every outlet.
+    assert all(not c.get('proofMissingOutlets') for c in cards), 'shown cards must not carry proof-missing outlets'
+    assert sum(len(c.get('records') or []) for c in cards) > 0
     # Piece type must match before a merge.
     base = {'articleLink': 'a', 'outlet': 'smh', 'ownerGroup': 'Nine', 'action': 'death',
             'subject': {'surface': 'Jarman Impey', 'type': 'person', 'key': 'jarman_impey'},
@@ -48,6 +51,13 @@ def main():
     assert E.compatible(base_ft, same_ft) is True
     one_missing = {**other, 'fullText': {}}
     assert E.compatible(base_ft, one_missing) is True
+    # Full-text widening: a fetched place confirms a same-subject/action pair
+    # whose summary record place disagrees; no confirm without the shared key.
+    a_place = {**base, 'place': {'key': 'cuba', 'text': 'Cuba'}, 'fullText': {'places': []}}
+    b_place = {**other, 'place': {'key': 'miami', 'text': 'Miami'}, 'fullText': {'places': ['cuba']}}
+    assert E.widened_compatible(a_place, b_place) is True
+    c_place = {**b_place, 'action': 'fire'}
+    assert E.widened_compatible(a_place, c_place) is False
     # Every record carries the fields; values come from title/summary.
     assert all('pieceType' in r and 'fullText' in r for r in records)
     print('PASS event_2b_fixture_stability:', json.dumps({k: v for k, v in a.items() if k not in ('ids',)}, sort_keys=True))

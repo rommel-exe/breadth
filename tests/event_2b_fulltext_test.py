@@ -205,7 +205,8 @@ def test_no_body_or_html_is_stored_and_paywall_not_bypassed():
     assert parsed['day'] == '2026-12-28'
     assert parsed['daySource'] == 'jsonld'
     assert parsed['number']['kind'] == 'count'
-    assert set(parsed) == {'paywalled', 'fields', 'numbers', 'number', 'day', 'daySource'}
+    assert set(parsed) == {'paywalled', 'fields', 'numbers', 'number', 'day', 'daySource', 'places'}
+    assert isinstance(parsed['places'], list)
     assert not any(k in parsed for k in ('body', 'html', 'articleBody', 'text', 'content'))
     client = FakeClient({
         'robots.txt': FT.Response(404, {}, '', 'robots'),

@@ -401,7 +401,7 @@ def sentences_verbatim(article: dict):
                 continue
             if len(s) < 18:
                 continue
-            if not re.search(r'[.!?]["”’\']?$', s):
+            if not re.search(r'[.!?]["”’\']?$', s) and field_text != title:
                 continue
             if not re.match(r'^[A-Z0-9"“\'‘]', s):
                 continue
@@ -975,6 +975,31 @@ def classify_piece_type(title: str, summary: str = '') -> str:
     return 'straight_news'
 
 
+PROOF_EXTRA_CUES = {
+    'injury': r'ruled out|sidelined|withdrawn|withdraws|out for|miss(?:es|ed)? (?:the )?|hamstring|knee|ankle|groin|concussion|surgery',
+    'death': r'bod(?:y|ies) (?:of [^.]{0,80}?)?(?:located|found)|found (?:dead|deceased)|tributes?|mourn|death|dead|dies|died|killed|fatal|crash|tragedy|accident',
+    'announcement': r'says?|said|tells?|told|reveals?|backs?|slams?|fires?|hits?|cuts?|seeks?|eyes?|faces?|wants?|pledges?|orders?|signs?|deal|watchdog|urges?|confirms?|warns?|plans?|launches?|unveils?|calls? for|engagement|announce(?:s|d)?',
+    'crash': r'crash(?:es|ed)?|collision|collides?|halts?|smashes?|rollover|derail(?:s|ed)?',
+    'weather_event': r'storms?|wild|weather|rain|flood|heat|winds?|windy|swells?|cyclone|thunder|coldest|shivers|conditions|forecast|warning',
+    'match_result': r'\b(?:v|vs|versus|leads?|ahead|trail(?:s|ing)?|century|fifty|bowl(?:s|ed|ing)?|bat(?:s|ted|ting)?|innings|day \d|session|stumps|wickets?|runs?)\b',
+    'military_strike': r'attack(?:s|ed|ing)?|bomb(?:s|ed|ing)?|missiles?|explosions?|hits?|launched?|strikes?',
+    'closure': r'clos(?:e|es|ed|ing)|shuts?|shutdown|cancel(?:s|led)?|axed|ends?|final',
+    'business_result': r'profit|loss(?:es)?|shares?|stock|revenue|sales|earnings|administration|liquidation|collapse|sale|deal|billion|million|\$',
+    'cyber_breach': r'hack(?:ed|ing)?|breach(?:ed)?|stolen|exposed|leak(?:ed)?|cyber|data',
+    'rescue': r'rescu(?:e|ed|es|ers)|saved|winch(?:ed)?|pulled|found|trapped|stranded|survivors?',
+    'missing_person': r'missing|search|feared|disappeared|vanished|found',
+    'resignation_appointment': r'resign(?:s|ed|ing)?|quits?|departs?|depart(?:ed|ure)?|appoint(?:ed|s|ment)?|named|steps? down|sacked|fired|leaves?|exit',
+}
+
+
+def _proof_cue_match(action_id: str, action_entry: dict, sent: str) -> bool:
+    pat = action_entry.get('actionRegex') or r'(?!x)x'
+    if re.search(pat, sent, re.I):
+        return True
+    extra = PROOF_EXTRA_CUES.get(action_id)
+    return bool(extra and re.search(extra, sent, re.I))
+
+
 def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     """Return one typed record or a blocked record for one article."""
     if actions is None:
@@ -995,9 +1020,11 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     }
     ft = fulltext if isinstance(fulltext, dict) else (article.get('fullText') if isinstance(article.get('fullText'), dict) else {})
     if isinstance(ft, dict):
+        places_raw = ft.get('places') if isinstance(ft.get('places'), list) else []
         base['fullText'] = {
             'number': ft.get('number') if isinstance(ft.get('number'), dict) else None,
             'day': ft.get('day') if isinstance(ft.get('day'), (str, dict)) else None,
+            'places': [str(x) for x in places_raw if x],
         }
     action = None
     # Disambiguate military strikes from labour strikes using surrounding military cues.
@@ -1144,7 +1171,20 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         p_toks = p.split()
         if p and p_toks and p_toks[0].lower() not in {'the', 'a', 'an', 'this', 'that', 'his', 'her', 'their'} and len(p_toks) <= 4:
             pc, ptype = aliases.normalize(p, 'place', action_id, text)
-            base['place'] = {'text': p, 'key': pc, 'type': ptype}
+            if pc in TEMPORAL_NON_ENTITIES or pc in ('boxing_day',):
+                base['place'] = None
+            elif action_id in TEAM_ACTIONS:
+                # Sport place slots must be a real venue/place alias, not a date
+                # phrase or two adjacent capitalised words (e.g. 'MCG Cummins').
+                hits = [m for m in aliases.scan(p) if m.get('type') in ('place', 'country')]
+                if hits:
+                    base['place'] = {'text': hits[0]['surface'], 'key': hits[0]['canonical'], 'type': hits[0]['type']}
+                elif aliases.surface_type.get(p.lower()) in ('place', 'country'):
+                    base['place'] = {'text': p, 'key': pc, 'type': aliases.surface_type[p.lower()]}
+                else:
+                    base['place'] = None
+            else:
+                base['place'] = {'text': p, 'key': pc, 'type': ptype}
     day, day_src = parse_day(text, article.get('published'))
     base['day'] = {'iso': day, 'source': day_src} if day else None
     # Full-text article-page fields are optional inputs. Only extracted fields
@@ -1183,10 +1223,18 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     # Target slot for military strikes, so a state actor striking two places does not merge.
     if action_id == 'military_strike':
         base['target'] = _military_target(title, summary, subject, aliases)
-    # Proof sentence: one complete verbatim sentence holding the subject surface and action cue.
+    # Proof sentence: one complete verbatim sentence holding the subject and an action cue.
     proof_sent = None
     for s in sentences_verbatim(article):
-        if subject['surface'].lower() in s.lower() and re.search(action['actionRegex'], s, re.I):
+        if not _proof_cue_match(action_id, action, s):
+            continue
+        subject_ok = subject['surface'].lower() in s.lower()
+        if not subject_ok:
+            try:
+                subject_ok = any(m.get('canonical') == subject.get('key') for m in aliases.scan(s))
+            except Exception:
+                subject_ok = False
+        if subject_ok:
             proof_sent = s
             break
     if proof_sent is not None:
@@ -1219,6 +1267,109 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     return base
 
 
+def _same_typed_subject_action(a: dict, b: dict) -> bool:
+    """True when both records share a typed subject key and action."""
+    if not a.get('action') or a.get('action') in ('none', 'other', ''):
+        return False
+    if a.get('action') != b.get('action'):
+        return False
+    sa, sb = a.get('subject') or {}, b.get('subject') or {}
+    if not sa.get('key') or not sb.get('key'):
+        return False
+    if sa.get('type') != sb.get('type') or sa.get('type') not in SUBJECT_TYPES:
+        return False
+    if sa.get('key') != sb.get('key') or sa.get('key') in GENERIC_SUBJECTS:
+        return False
+    return True
+
+
+def _ft_day(rec: dict):
+    ft = rec.get('fullText') or {}
+    d = ft.get('day') if isinstance(ft, dict) else None
+    if isinstance(d, dict):
+        d = d.get('iso')
+    if d:
+        return str(d)[:10]
+    d = rec.get('day') or {}
+    if isinstance(d, dict):
+        return str(d.get('iso') or '')[:10] or None
+    return None
+
+
+def _ft_number_key(rec: dict):
+    ft = rec.get('fullText') or {}
+    n = ft.get('number') if isinstance(ft, dict) else None
+    if not n:
+        n = rec.get('number')
+    if isinstance(n, dict):
+        v = n.get('value')
+        u = n.get('unit') or ''
+        if v is not None:
+            return (str(v), str(u))
+    return None
+
+
+def fulltext_confirms(a: dict, b: dict) -> bool:
+    """Full-text widening confirm: a fetched number, day or place from the page
+    confirms a candidate pair that shares a typed subject and action even when
+    the summary-level record fields reject it."""
+    if not _same_typed_subject_action(a, b):
+        return False
+    fa = a.get('fullText') if isinstance(a.get('fullText'), dict) else {}
+    fb = b.get('fullText') if isinstance(b.get('fullText'), dict) else {}
+    if not fa and not fb:
+        return False
+    # Conflicting fetched numbers/days never confirm a merge.
+    na_ft = fa.get('number') if isinstance(fa.get('number'), dict) else None
+    nb_ft = fb.get('number') if isinstance(fb.get('number'), dict) else None
+    ka, kb = _ft_number_key(a), _ft_number_key(b)
+    if na_ft and nb_ft and str(na_ft.get('value')) != str(nb_ft.get('value')):
+        return False
+    if ka and kb and ka != kb and (na_ft or nb_ft):
+        return False
+    da_ft = fa.get('day'); db_ft = fb.get('day')
+    if isinstance(da_ft, dict): da_ft = da_ft.get('iso')
+    if isinstance(db_ft, dict): db_ft = db_ft.get('iso')
+    if da_ft and db_ft and str(da_ft)[:10] != str(db_ft)[:10]:
+        return False
+    da, db = _ft_day(a), _ft_day(b)
+    evidence = False
+    # 1. A number from the page that matches the other record's (or page's) number.
+    if ka and kb and ka == kb and (na_ft or nb_ft):
+        evidence = True
+    # 2. A day from the page that matches the other record's day (within one day).
+    if da and db and (da_ft or db_ft) and day_distance(da, db) <= 1:
+        evidence = True
+    # 3. A place from the page that matches the other record's place, target or opponent.
+    ft_places = set()
+    for ft in (fa, fb):
+        for key in ft.get('places') or []:
+            if key:
+                ft_places.add(str(key))
+    rec_places = set()
+    for rec in (a, b):
+        for slot in ('place', 'target', 'opponent'):
+            v = rec.get(slot) or {}
+            if isinstance(v, dict) and v.get('key'):
+                rec_places.add(str(v['key']))
+    if ft_places and (ft_places & rec_places):
+        evidence = True
+    if len(ft_places) >= 1 and fa.get('places') and fb.get('places') and (set(fa.get('places')) & set(fb.get('places'))):
+        evidence = True
+    return evidence
+
+
+def widened_compatible(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
+    """Ordinary compatibility first, then full-text widening confirm."""
+    if compatible(a, b, enforce_piece_type):
+        return True
+    if enforce_piece_type:
+        pa, pb = a.get('pieceType'), b.get('pieceType')
+        if pa and pb and pa != pb:
+            return False
+    return fulltext_confirms(a, b)
+
+
 def compatible(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
     if not a.get('groupable') or not b.get('groupable'):
         return False
@@ -1227,7 +1378,7 @@ def compatible(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
         if pa and pb and pa != pb:
             return False
     # Full text is confirm-only: a conflicting fetched number/day blocks a merge;
-    # it can never add a match or widen a merge.
+    # widening confirm is implemented separately in widened_compatible().
     fa, fb = a.get('fullText') or {}, b.get('fullText') or {}
     if isinstance(fa, dict) and isinstance(fb, dict):
         na, nb = fa.get('number'), fb.get('number')
@@ -1272,7 +1423,6 @@ def compatible(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
         if day_distance(a['day']['iso'], b['day']['iso']) > 1:
             return False
     return True
-
 
 def _piece_tokens(text: str) -> set[str]:
     low = re.sub(r'^(?:live|breaking|exclusive|opinion|analysis|update|watch|read)[:\s-]+', '', str(text or '').lower().strip())
@@ -1349,7 +1499,7 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
             continue
         placed = False
         for g in groups:
-            if any(compatible(rec, other, enforce_piece_type) for other in g):
+            if any(widened_compatible(rec, other, enforce_piece_type) for other in g):
                 g.append(rec)
                 placed = True
                 break
@@ -1606,7 +1756,61 @@ def reason_code_for_card(card: dict, chip, facts):
     return 'ok'  # one agreed fact is a valid card; two is a bonus
 
 
-def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None):
+def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
+    """Recover a clean verbatim proof line for copy-joined records using the
+    group's shared typed subject and action, without changing grouping."""
+    action_entry = actions_by_id.get(g.get('action')) or {}
+    if str(g.get('action')) == 'copy' or str(g.get('subjectKey') or '').startswith('copy:'):
+        # A copy card has no typed action/subject; its shared verbatim headline
+        # (or first clean summary sentence) is the proof line for each outlet.
+        for r in g['records']:
+            if r.get('proof'):
+                continue
+            sents = sentences_verbatim({'title': r.get('title') or '', 'summary': r.get('summary') or ''})
+            if not sents:
+                continue
+            sent = sents[0]
+            source = (r.get('title') or '') + ' ' + (r.get('summary') or '')
+            start = source.lower().find(sent.lower())
+            r['proof'] = {
+                'sentence': sent, 'articleLink': r.get('articleLink'), 'outlet': r.get('outlet'),
+                'ownerGroup': r.get('ownerGroup'), 'start': start,
+                'end': start + len(sent) if start >= 0 else None,
+            }
+            r['proofMissing'] = False
+        return
+    if not action_entry or not g.get('subjectKey') or str(g.get('subjectKey')).startswith('copy:'):
+        return
+    key = g['subjectKey']
+    subj = next((r.get('subject') for r in g['records'] if r.get('subject') and r['subject'].get('key') == key), None)
+    surface = (subj or {}).get('surface') or ''
+    for r in g['records']:
+        if r.get('proof'):
+            continue
+        article = {'title': r.get('title') or '', 'summary': r.get('summary') or ''}
+        for sent in sentences_verbatim(article):
+            if not _proof_cue_match(g.get('action'), action_entry, sent):
+                continue
+            subject_ok = bool(surface and surface.lower() in sent.lower())
+            if not subject_ok:
+                try:
+                    subject_ok = any(m.get('canonical') == key for m in aliases.scan(sent))
+                except Exception:
+                    subject_ok = False
+            if not subject_ok:
+                continue
+            source = article['title'] + ' ' + article['summary']
+            start = source.lower().find(sent.lower())
+            r['proof'] = {
+                'sentence': sent, 'articleLink': r.get('articleLink'), 'outlet': r.get('outlet'),
+                'ownerGroup': r.get('ownerGroup'), 'start': start,
+                'end': start + len(sent) if start >= 0 else None,
+            }
+            r['proofMissing'] = False
+            break
+
+
+def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None, require_proof: bool = True):
     """Full engine pipeline: extract records, group, chip, facts, proofs, reason codes."""
     actions = actions or load_actions()
     aliases = aliases or load_aliases()
@@ -1627,8 +1831,27 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
                 r['ownerGroup'] = outlet_groups.get(r.get('outlet'), r.get('ownerGroup') or 'unknown')
                 if r.get('proof'):
                     r['proof']['ownerGroup'] = r['ownerGroup']
+        _fill_group_proofs(g, actions_by_id, aliases)
         chip = pick_chip(g)
         facts, proofs_by_outlet = pick_agreed_facts(g, actions_by_id)
+        hidden = []
+        if require_proof:
+            # An outlet must not be shown on a card unless it has a clean verbatim
+            # proof line. Keep the record in the audit trail but not on the card.
+            kept = []
+            for r in g['records']:
+                pr = proofs_by_outlet.get(r.get('outlet')) or {}
+                if r.get('proof') and not pr.get('proofMissing'):
+                    kept.append(r)
+                else:
+                    hidden.append(r.get('articleLink'))
+            if not kept:
+                continue
+            if len(kept) != len(g['records']):
+                g = dict(g)
+                g['records'] = kept
+                chip = pick_chip(g)
+                facts, proofs_by_outlet = pick_agreed_facts(g, actions_by_id)
         reason = reason_code_for_card(g, chip, facts)
         # Choose a card headline from the earliest full sentence/title.
         titles = [r.get('title') for r in g['records'] if r.get('title')]
@@ -1637,6 +1860,7 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
             'id': g['id'], 'action': g['action'], 'subjectKey': g['subjectKey'], 'subjectType': g['subjectType'],
             'headline': headline, 'chip': chip, 'agreedFacts': facts, 'proofsByOutlet': proofs_by_outlet,
             'proofMissingOutlets': sorted(o for o, p in proofs_by_outlet.items() if p.get('proofMissing')),
+            'hiddenProofMissing': hidden,
             'reasonCode': reason, 'records': g['records'],
             'outlets': sorted({r.get('outlet') for r in g['records'] if r.get('outlet')}),
             'ownerGroups': sorted({r.get('ownerGroup') for r in g['records'] if r.get('ownerGroup')}),

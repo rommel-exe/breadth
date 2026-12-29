@@ -206,8 +206,9 @@ def score_engine(cards, articles, legacy_stories, audit_rows, audit_text_path):
     multi_groups = [g for g in event_groups.values() if len(g['links']) >= 2]
     recalled = 0; split_groups = 0
     for g in multi_groups:
+        missing_link = any(l not in link_to_card for l in g['links'])
         card_ids = {link_to_card[l]['id'] for l in g['links'] if l in link_to_card}
-        if len(card_ids) <= 1:
+        if not missing_link and len(card_ids) == 1:
             recalled += 1
         else:
             split_groups += 1

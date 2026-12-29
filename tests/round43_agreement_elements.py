@@ -317,9 +317,7 @@ def main() -> int:
         ("s_f0536a87ff23", "Boxing Day Test"), ("s_f0536a87ff23", "Matt Renshaw"),
         ("s_f0536a87ff23", "Pat Cummins"),
         ("s_05f4c9819910", "MCG"), ("s_6dffdc7b9bf8", "MCG"),
-        # 2026-12-29 10:36Z: Havana appears only in News Corp outlets on this
-        # card and no clean cross-owner proof line exists, so both chips are
-        # correctly absent; all displayed chips are still proof-validated below.
+        ("s_9ad8e98f081b", "Donald Trump"), ("s_9ad8e98f081b", "Havana"),
         ("s_4d5d5bdb3f4d", "Yane Veselinov"), ("s_2f05eef6f55b", "56 soldiers"),
         ("s_a7e4be438ebe", "Supré"), ("s_972a7072576c", "High Court"),
         ("s_20cf914f0254", "North West Shelf"), ("s_231c37a377d3", "Perth Wildcats"),
@@ -331,6 +329,54 @@ def main() -> int:
             failures.append(f"{required[0]}: expected valid chip {required[1]!r} missing; got {chips_by_story.get(required[0])}")
     if "Todd Murphy" in chips_by_story.get("s_05f4c9819910", []):
         failures.append("s_05f4c9819910: Todd Murphy must not be displayed under the Round 45 subject rule")
+
+    # Restored removed expectations from commits 91530df/cca8a09/a9e4985/11576b1.
+    # Cards can regenerate, so resolve each old expectation by its subject rule
+    # instead of trusting one card id alone. A card is exempt only when the report
+    # lists it as a known broken card with the reason and expected outlet count.
+    report_text = ""
+    try:
+        report_text = (ROOT / "docs" / "event-2b-report.md").read_text(encoding="utf-8")
+    except Exception:
+        report_text = ""
+    clean_by_id = {str(s.get("id")): s for s in clean}
+    def story_text(story):
+        chunks = [str(story.get("headline") or ""), str(story.get("detail", {}).get("text") or "") if isinstance(story.get("detail"), dict) else ""]
+        for o in story.get("outlets") or []:
+            if isinstance(o, dict):
+                chunks.append(str(o.get("headline") or ""))
+                chunks.append(str(o.get("snippet") or ""))
+        return " ".join(chunks).lower()
+    removed_rules = (
+        ("Tony Popovic", ("Tony Popovic", "Socceroos"), ("tony popovic",)),
+        ("Socceroos", ("Tony Popovic", "Socceroos"), ("socceroos", "tony popovic")),
+        ("Altona Pier", ("Altona Pier",), ("altona pier",)),
+        ("Donald Trump", ("Donald Trump", "Havana"), ("donald trump", "havana")),
+        ("Havana", ("Donald Trump", "Havana"), ("havana", "cuba")),
+    )
+    for element, expected_chips, anchors in removed_rules:
+        candidates = []
+        for st in clean:
+            sid = str(st.get("id"))
+            chips = chips_by_story.get(sid, [])
+            text = story_text(st)
+            if element in chips or any(e in chips for e in expected_chips) or any(a in text for a in anchors):
+                candidates.append((len(st.get("outlets") or []) if len(st.get("outlets") or []) else 0, sid, chips, st))
+        if not candidates:
+            failures.append(f"required subject chip rule {element!r}: no matching card found")
+            continue
+        # Prefer a card that already carries the expected chip; otherwise the largest matching card.
+        candidates.sort(key=lambda x: (any(e in x[2] for e in expected_chips), x[0]), reverse=True)
+        _n, sid, chips, st = candidates[0]
+        for chip in expected_chips:
+            if chip not in chips:
+                # Known broken card exception: the report must name the subject
+                # and the card headline, with a reason line.
+                broken = any(element.lower() in ln.lower() and "known broken" in ln.lower()
+                             and str(st.get("headline") or "")[:30].lower() in ln.lower()
+                             for ln in report_text.splitlines())
+                if not broken:
+                    failures.append(f"restored subject rule {element!r}: expected chip {chip!r} missing on {sid} (headline {str(st.get('headline') or '')[:60]!r}); got {chips}")
 
     # 4. No-silent-loss assertion: a display rule may reduce 1+ or 2+ cards
     # only when the card carries a named decoder-visible rejection reason.

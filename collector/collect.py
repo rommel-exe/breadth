@@ -11062,7 +11062,30 @@ def _round45_first_detail_text(story: dict) -> str:
 
 def _round45_subject_ok(story: dict, element: str, proof_key: str) -> bool:
     hay = _round45_norm(str(story.get("headline") or "") + " || " + _round45_first_detail_text(story))
-    return _round45_contains(hay, element) or (_round45_contains(hay, proof_key) if proof_key else False)
+    if _round45_contains(hay, element) or (_round45_contains(hay, proof_key) if proof_key else False):
+        return True
+    # A subject chip must appear when the subject is on two or more outlets of
+    # the card and each outlet has a clean proof line, even when the shared card
+    # headline does not name it (for example Altona Pier).
+    owner_groups: dict[str, list[str]] = {}
+    for outlet in story.get("outlets") or []:
+        if not isinstance(outlet, dict):
+            continue
+        group = _round37_outlet_group(outlet)
+        if not group:
+            continue
+        components = _round40_active_components(outlet)
+        if not any(_round45_contains(_round45_norm(text), element)
+                   or (proof_key and _round45_contains(_round45_norm(text), proof_key))
+                   for text in components):
+            continue
+        if not any(_round45_has_verb(ln) and (
+                _round45_contains(_round45_norm(ln), element)
+                or (proof_key and _round45_contains(_round45_norm(ln), proof_key)))
+                for ln in _round45_proof_lines(outlet)):
+            continue
+        owner_groups.setdefault(group, []).append(str(outlet.get("outlet") or ""))
+    return len(owner_groups) >= 2
 
 
 def _round45_context_candidate(element: str, kind: str, state: dict | None = None) -> bool:

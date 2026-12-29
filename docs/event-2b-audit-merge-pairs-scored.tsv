@@ -1,0 +1,151 @@
+row	verdict	fault	legacy	legacy_correct	event2b	event2b_action	event2b_correct
+1	correct		merged	True	merged	merged	True
+2	correct		merged	True	merged	merged	True
+3	correct		merged	True	merged	merged	True
+4	correct		merged	True	merged	merged	True
+5	correct		merged	True	merged	merged	True
+6	correct		merged	True	merged	merged	True
+7	correct		merged	True	merged	merged	True
+8	correct		merged	True	merged	merged	True
+9	correct		merged	True	merged	merged	True
+10	correct		merged	True	merged	merged	True
+11	correct		separate	False	merged	merged	True
+12	correct		separate	False	merged	merged	True
+13	correct		merged	True	merged	merged	True
+14	correct		merged	True	merged	merged	True
+15	correct		separate	False	merged	merged	True
+16	correct		merged	True	merged	merged	True
+17	correct		separate	False	merged	merged	True
+18	correct		separate	False	merged	merged	True
+19	correct		merged	True	merged	merged	True
+20	correct		separate	False	merged	merged	True
+21	correct		separate	False	merged	merged	True
+22	correct		separate	False	merged	merged	True
+23	correct		merged	True	merged	merged	True
+24	correct		merged	True	merged	merged	True
+25	correct		merged	True	merged	merged	True
+26	correct		merged	True	merged	merged	True
+27	correct		merged	True	merged	merged	True
+28	correct		merged	True	merged	merged	True
+29	correct		merged	True	merged	merged	True
+30	wrong	Opinion/analysis	separate	True	separate	blocked	True
+31	wrong	Opinion/analysis	separate	True	merged	merged	False
+32	wrong	Live blog	separate	True	separate	blocked	True
+33	wrong	Live blog	separate	True	separate	blocked	True
+34	wrong	Opinion/analysis	separate	True	separate	blocked	True
+35	correct		merged	True	merged	merged	True
+36	correct		merged	True	merged	merged	True
+37	wrong	Stage/update	separate	True	merged	merged	False
+38	correct		merged	True	merged	merged	True
+39	correct		separate	False	separate	blocked	False
+40	correct		merged	True	merged	merged	True
+41	correct		merged	True	merged	merged	True
+42	correct		separate	False	merged	merged	True
+43	correct		merged	True	merged	merged	True
+44	correct		merged	True	merged	merged	True
+45	wrong	Opinion/analysis	separate	True	separate	blocked	True
+46	wrong	Opinion/analysis	separate	True	merged	merged	False
+47	wrong	Opinion/analysis	merged	False	merged	merged	False
+48	wrong	Different event	separate	True	separate	blocked	True
+49	wrong	Stage/update	separate	True	separate	blocked	True
+50	wrong	Opinion/analysis	separate	True	separate	blocked	True
+51	wrong	Live blog	separate	True	separate	blocked	True
+52	wrong	Stage/update	separate	True	merged	merged	False
+53	correct		separate	False	merged	merged	True
+54	correct		separate	False	merged	merged	True
+55	correct		separate	False	merged	merged	True
+56	correct		separate	False	merged	merged	True
+57	correct		separate	False	merged	merged	True
+58	correct		merged	True	merged	merged	True
+59	wrong	Opinion/analysis	separate	True	separate	blocked	True
+60	wrong	Stage/update	separate	True	merged	merged	False
+61	wrong	Opinion/analysis	separate	True	merged	merged	False
+62	wrong	Opinion/analysis	separate	True	merged	merged	False
+63	wrong	Stage/update	separate	True	separate	blocked	True
+64	wrong	Stage/update	separate	True	merged	merged	False
+65	wrong	Stage/update	separate	True	merged	merged	False
+66	wrong	Opinion/analysis	separate	True	merged	merged	False
+67	wrong	Opinion/analysis	separate	True	merged	merged	False
+68	wrong	Opinion/analysis	separate	True	merged	merged	False
+69	wrong	Live blog	separate	True	separate	blocked	True
+70	wrong	Live blog	separate	True	separate	blocked	True
+71	wrong	Opinion/analysis	separate	True	merged	merged	False
+72	wrong	Stage/update	separate	True	merged	merged	False
+73	wrong	Opinion/analysis	separate	True	merged	merged	False
+74	wrong	Opinion/analysis	separate	True	merged	merged	False
+75	correct		separate	False	merged	merged	True
+76	correct		separate	False	merged	merged	True
+77	wrong	Stage/update	separate	True	merged	merged	False
+78	correct		separate	False	merged	merged	True
+79	wrong	Opinion/analysis	merged	False	separate	blocked	True
+80	correct		separate	False	merged	merged	True
+81	wrong	Stage/update	separate	True	merged	merged	False
+82	wrong	Stage/update	separate	True	merged	merged	False
+83	wrong	Stage/update	separate	True	merged	merged	False
+84	wrong	Opinion/analysis	separate	True	merged	merged	False
+85	wrong	Opinion/analysis	separate	True	merged	merged	False
+86	wrong	Stage/update	separate	True	merged	merged	False
+87	wrong	Stage/update	separate	True	merged	merged	False
+88	wrong	Stage/update	separate	True	merged	merged	False
+89	wrong	Stage/update	separate	True	merged	merged	False
+90	wrong	Opinion/analysis	separate	True	separate	blocked	True
+91	correct		separate	False	merged	merged	True
+92	wrong	Different event	separate	True	merged	merged	False
+93	wrong	Different event	separate	True	merged	merged	False
+94	wrong	Stage/update	separate	True	merged	merged	False
+95	wrong	Stage/update	separate	True	merged	merged	False
+96	wrong	Different event	separate	True	merged	merged	False
+97	wrong	Opinion/analysis	separate	True	merged	merged	False
+98	wrong	Different event	separate	True	merged	merged	False
+99	wrong	Stage/update	separate	True	merged	merged	False
+100	wrong	Stage/update	separate	True	merged	merged	False
+101	wrong	Stage/update	separate	True	merged	merged	False
+102	wrong	Stage/update	separate	True	merged	merged	False
+103	wrong	Stage/update	separate	True	merged	merged	False
+104	correct		merged	True	merged	merged	True
+105	wrong	Stage/update	separate	True	merged	merged	False
+106	wrong	Different event	separate	True	merged	merged	False
+107	wrong	Different event	separate	True	merged	merged	False
+108	wrong	Opinion/analysis	separate	True	merged	merged	False
+109	wrong	Different event	separate	True	merged	merged	False
+110	wrong	Stage/update	separate	True	merged	merged	False
+111	correct		merged	True	separate	blocked	False
+112	correct		merged	True	merged	merged	True
+113	correct		merged	True	merged	merged	True
+114	correct		merged	True	separate	blocked	False
+115	correct		merged	True	separate	blocked	False
+116	correct		merged	True	separate	blocked	False
+117	correct		merged	True	merged	merged	True
+118	correct		merged	True	separate	blocked	False
+119	correct		separate	False	separate	blocked	False
+120	correct		merged	True	separate	blocked	False
+121	wrong	Stage/update	separate	True	separate	blocked	True
+122	correct		merged	True	merged	merged	True
+123	correct		merged	True	merged	merged	True
+124	correct		merged	True	merged	merged	True
+125	correct		merged	True	merged	merged	True
+126	correct		merged	True	merged	merged	True
+127	correct		merged	True	merged	merged	True
+128	correct		separate	False	merged	merged	True
+129	wrong	Stage/update	separate	True	merged	merged	False
+130	correct		merged	True	merged	merged	True
+131	correct		merged	True	merged	merged	True
+132	correct		merged	True	merged	merged	True
+133	correct		merged	True	merged	merged	True
+134	correct		merged	True	merged	merged	True
+135	correct		merged	True	merged	merged	True
+136	correct		merged	True	merged	merged	True
+137	correct		merged	True	merged	merged	True
+138	correct		merged	True	merged	merged	True
+139	correct		merged	True	merged	merged	True
+140	correct		merged	True	merged	merged	True
+141	correct		merged	True	merged	merged	True
+142	correct		merged	True	merged	merged	True
+143	correct		merged	True	merged	merged	True
+144	correct		merged	True	merged	merged	True
+145	correct		merged	True	merged	merged	True
+146	wrong	Different event	separate	True	merged	merged	False
+147	wrong	Different event	separate	True	merged	merged	False
+148	wrong	Different event	separate	True	merged	merged	False
+149	wrong	Different event	separate	True	merged	merged	False
+150	wrong	Different event	separate	True	merged	merged	False

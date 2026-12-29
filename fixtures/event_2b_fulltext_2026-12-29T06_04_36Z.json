@@ -1,0 +1,5558 @@
+{
+ "generatedAt": "2026-12-29T11:27:59Z",
+ "outlets": [
+  "canberra-times",
+  "guardian-au",
+  "smh",
+  "the-age",
+  "the-west-australian"
+ ],
+ "blockedDomains": [
+  "theaustralian.com.au",
+  "heraldsun.com.au",
+  "dailytelegraph.com.au",
+  "couriermail.com.au",
+  "advertiser.com.au",
+  "themercury.com.au"
+ ],
+ "articles": {
+  "https://thewest.com.au/news/accused-christmas-eve-intruder-rescued-in-diggers-rest-c-23340171": {
+   "link": "https://thewest.com.au/news/accused-christmas-eve-intruder-rescued-in-diggers-rest-c-23340171",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:24:52Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140": {
+   "link": "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:24:54Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/crime/murder-charge-after-elderly-mans-body-found-in-freezer-c-23348113": {
+   "link": "https://thewest.com.au/news/crime/murder-charge-after-elderly-mans-body-found-in-freezer-c-23348113",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:24:57Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/man-charged-after-body-of-man-92-allegedly-found-inside-freezer-at-cooma-home-c-23348008": {
+   "link": "https://thewest.com.au/news/man-charged-after-body-of-man-92-allegedly-found-inside-freezer-at-cooma-home-c-23348008",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:24:58Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cooma",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/nsw/cooma-nsw-murder-charge-laid-after-elderly-mans-body-found-in-chest-freezer-c-23348106": {
+   "link": "https://thewest.com.au/news/nsw/cooma-nsw-murder-charge-laid-after-elderly-mans-body-found-in-chest-freezer-c-23348106",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:24:58Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cooma",
+    "new_south_wales",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "sydney",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://www.canberratimes.com.au/story/9414850/steven-rogers-irvine-faces-court-charged-with-cooma-murder?src=rss": {
+   "link": "https://www.canberratimes.com.au/story/9414850/steven-rogers-irvine-faces-court-charged-with-cooma-murder?src=rss",
+   "outlet": "canberra-times",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:00Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cooma",
+    "canberra",
+    "australian_capital_territory",
+    "new_south_wales",
+    "australia"
+   ]
+  },
+  "https://www.smh.com.au/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html": {
+   "link": "https://www.smh.com.au/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:02Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "new_south_wales",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html": {
+   "link": "https://www.theage.com.au/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:04Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "new_south_wales",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:04Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "new_south_wales",
+    "australia",
+    "ukraine",
+    "cooma",
+    "adelaide"
+   ]
+  },
+  "https://thewest.com.au/business/bulls-n-bears/chariot-eyes-african-lithium-big-league-with-nigerian-nod-c-23348810": {
+   "link": "https://thewest.com.au/business/bulls-n-bears/chariot-eyes-african-lithium-big-league-with-nigerian-nod-c-23348810",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:06Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "66.67",
+    "unit": "per_cent",
+    "raw": "66.67 per cent"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "66.67",
+     "unit": "per_cent",
+     "raw": "66.67 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "33.33",
+     "unit": "per_cent",
+     "raw": "33.33 per cent"
+    },
+    {
+     "kind": "distance",
+     "value": "10",
+     "unit": "m",
+     "raw": "10m"
+    },
+    {
+     "kind": "distance",
+     "value": "20",
+     "unit": "m",
+     "raw": "20m"
+    },
+    {
+     "kind": "percent",
+     "value": "4.04",
+     "unit": "per_cent",
+     "raw": "4.04 per cent"
+    },
+    {
+     "kind": "currency",
+     "value": "1500000",
+     "unit": "dollars",
+     "raw": "US$1.5 million"
+    },
+    {
+     "kind": "currency",
+     "value": "2300000",
+     "unit": "dollars",
+     "raw": "A$2.3M"
+    },
+    {
+     "kind": "distance",
+     "value": "42",
+     "unit": "m",
+     "raw": "42M"
+    },
+    {
+     "kind": "currency",
+     "value": "10000000",
+     "unit": "dollars",
+     "raw": "US$10M"
+    },
+    {
+     "kind": "currency",
+     "value": "15360000",
+     "unit": "dollars",
+     "raw": "A$15.36M"
+    },
+    {
+     "kind": "duration",
+     "value": "25",
+     "unit": "year",
+     "raw": "25 years"
+    },
+    {
+     "kind": "duration",
+     "value": "14",
+     "unit": "day",
+     "raw": "14 days"
+    }
+   ],
+   "day": "2027-05-05",
+   "daySource": "visible",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "nigeria",
+    "zimbabwe",
+    "ghana",
+    "china",
+    "perth",
+    "orange",
+    "cuba"
+   ]
+  },
+  "https://www.smh.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html": {
+   "link": "https://www.smh.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:09Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "66.67",
+    "unit": "per_cent",
+    "raw": "66.67 per cent"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "66.67",
+     "unit": "per_cent",
+     "raw": "66.67 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "33.33",
+     "unit": "per_cent",
+     "raw": "33.33 per cent"
+    },
+    {
+     "kind": "distance",
+     "value": "10",
+     "unit": "m",
+     "raw": "10m"
+    },
+    {
+     "kind": "distance",
+     "value": "20",
+     "unit": "m",
+     "raw": "20m"
+    },
+    {
+     "kind": "percent",
+     "value": "4.04",
+     "unit": "per_cent",
+     "raw": "4.04 per cent"
+    },
+    {
+     "kind": "currency",
+     "value": "1500000",
+     "unit": "dollars",
+     "raw": "US$1.5 million"
+    },
+    {
+     "kind": "currency",
+     "value": "2300000",
+     "unit": "dollars",
+     "raw": "A$2.3M"
+    },
+    {
+     "kind": "distance",
+     "value": "42",
+     "unit": "m",
+     "raw": "42M"
+    },
+    {
+     "kind": "currency",
+     "value": "10000000",
+     "unit": "dollars",
+     "raw": "US$10M"
+    },
+    {
+     "kind": "currency",
+     "value": "15360000",
+     "unit": "dollars",
+     "raw": "A$15.36M"
+    },
+    {
+     "kind": "duration",
+     "value": "25",
+     "unit": "year",
+     "raw": "25 years"
+    },
+    {
+     "kind": "duration",
+     "value": "14",
+     "unit": "day",
+     "raw": "14 days"
+    }
+   ],
+   "day": "2027-05-05",
+   "daySource": "visible",
+   "places": [
+    "nigeria",
+    "zimbabwe",
+    "ghana",
+    "china",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html": {
+   "link": "https://www.theage.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:10Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "66.67",
+    "unit": "per_cent",
+    "raw": "66.67 per cent"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "66.67",
+     "unit": "per_cent",
+     "raw": "66.67 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "33.33",
+     "unit": "per_cent",
+     "raw": "33.33 per cent"
+    },
+    {
+     "kind": "distance",
+     "value": "10",
+     "unit": "m",
+     "raw": "10m"
+    },
+    {
+     "kind": "distance",
+     "value": "20",
+     "unit": "m",
+     "raw": "20m"
+    },
+    {
+     "kind": "percent",
+     "value": "4.04",
+     "unit": "per_cent",
+     "raw": "4.04 per cent"
+    },
+    {
+     "kind": "currency",
+     "value": "1500000",
+     "unit": "dollars",
+     "raw": "US$1.5 million"
+    },
+    {
+     "kind": "currency",
+     "value": "2300000",
+     "unit": "dollars",
+     "raw": "A$2.3M"
+    },
+    {
+     "kind": "distance",
+     "value": "42",
+     "unit": "m",
+     "raw": "42M"
+    },
+    {
+     "kind": "currency",
+     "value": "10000000",
+     "unit": "dollars",
+     "raw": "US$10M"
+    },
+    {
+     "kind": "currency",
+     "value": "15360000",
+     "unit": "dollars",
+     "raw": "A$15.36M"
+    },
+    {
+     "kind": "duration",
+     "value": "25",
+     "unit": "year",
+     "raw": "25 years"
+    },
+    {
+     "kind": "duration",
+     "value": "14",
+     "unit": "day",
+     "raw": "14 days"
+    }
+   ],
+   "day": "2027-05-05",
+   "daySource": "visible",
+   "places": [
+    "nigeria",
+    "zimbabwe",
+    "ghana",
+    "china",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/sport/basketball/hawks-beat-pathetic-breakers-sweat-on-stars-injury-c-23344235": {
+   "link": "https://thewest.com.au/sport/basketball/hawks-beat-pathetic-breakers-sweat-on-stars-injury-c-23344235",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:11Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theage.com.au/sport/basketball/breakers-coach-unloads-on-pathetic-effort-20261228-p61p1d.html": {
+   "link": "https://www.theage.com.au/sport/basketball/breakers-coach-unloads-on-pathetic-effort-20261228-p61p1d.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:11Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "new_zealand",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794": {
+   "link": "https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:12Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "south_africa",
+    "england",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket": {
+   "link": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:13Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "100",
+    "unit": "per_cent",
+    "raw": "100%"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "100",
+     "unit": "per_cent",
+     "raw": "100%"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "south_africa",
+    "england",
+    "australia",
+    "ukraine",
+    "jordan"
+   ]
+  },
+  "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387": {
+   "link": "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:14Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "ukraine",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html": {
+   "link": "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:14Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "2",
+    "unit": "minute",
+    "raw": "2, minutes"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "2",
+     "unit": "minute",
+     "raw": "2, minutes"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "ukraine",
+    "russia",
+    "kyiv",
+    "england",
+    "finland",
+    "australian_capital_territory",
+    "united_states",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html": {
+   "link": "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:15Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "2",
+    "unit": "minute",
+    "raw": "2, minutes"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "2",
+     "unit": "minute",
+     "raw": "2, minutes"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "ukraine",
+    "russia",
+    "kyiv",
+    "england",
+    "finland",
+    "australian_capital_territory",
+    "united_states",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/news/disaster-and-emergency/forrest-highway-crash-teen-driver-airlifted-to-royal-perth-hospital-after-ute-rolls-in-myalup-man-injured-c-23345566": {
+   "link": "https://thewest.com.au/news/disaster-and-emergency/forrest-highway-crash-teen-driver-airlifted-to-royal-perth-hospital-after-ute-rolls-in-myalup-man-injured-c-23345566",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:15Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "perth",
+    "myalup",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/disaster-and-emergency/hill-river-quad-bike-incident-man-airlifted-to-royal-perth-hospital-several-injured-near-jurien-bay-c-23345904": {
+   "link": "https://thewest.com.au/news/disaster-and-emergency/hill-river-quad-bike-incident-man-airlifted-to-royal-perth-hospital-several-injured-near-jurien-bay-c-23345904",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:17Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "perth",
+    "jurien_bay",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473": {
+   "link": "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:18Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-26",
+   "daySource": "jsonld",
+   "places": [
+    "israel",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent": {
+   "link": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:19Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "count",
+    "value": "31",
+    "unit": "officer",
+    "raw": "31 officers"
+   },
+   "numbers": [
+    {
+     "kind": "count",
+     "value": "31",
+     "unit": "officer",
+     "raw": "31 officers"
+    },
+    {
+     "kind": "count",
+     "value": "100",
+     "unit": "people",
+     "raw": "100 people"
+    },
+    {
+     "kind": "count",
+     "value": "43",
+     "unit": "officer",
+     "raw": "43 officers"
+    },
+    {
+     "kind": "count",
+     "value": "45",
+     "unit": "people",
+     "raw": "45 people"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "israel",
+    "australia",
+    "ukraine",
+    "tel_aviv",
+    "australian_capital_territory"
+   ]
+  },
+  "https://thewest.com.au/lifestyle/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid-c-23347043": {
+   "link": "https://thewest.com.au/lifestyle/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid-c-23347043",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:20Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "sydney",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/crime/warnings-over-powerful-new-happy-water-drug-cocktail-c-23349964": {
+   "link": "https://thewest.com.au/news/crime/warnings-over-powerful-new-happy-water-drug-cocktail-c-23349964",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:20Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:21Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "30000",
+    "unit": "dollars",
+    "raw": "$30,000"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "30000",
+     "unit": "dollars",
+     "raw": "$30,000"
+    },
+    {
+     "kind": "count",
+     "value": "2026",
+     "unit": "death",
+     "raw": "2026\nDeath"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "sydney",
+    "new_south_wales"
+   ]
+  },
+  "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086": {
+   "link": "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:22Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-23",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/business/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group-c-23346239": {
+   "link": "https://thewest.com.au/business/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group-c-23346239",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:24Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "11000000",
+    "unit": "dollars",
+    "raw": "$11m"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "11000000",
+     "unit": "dollars",
+     "raw": "$11m"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292": {
+   "link": "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:24Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "17",
+    "unit": "week",
+    "raw": "17 weeks"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "17",
+     "unit": "week",
+     "raw": "17 weeks"
+    },
+    {
+     "kind": "duration",
+     "value": "30",
+     "unit": "year",
+     "raw": "30 years"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "united_kingdom",
+    "australian_capital_territory",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://thewest.com.au/entertainment/tv/hbo-delivers-a-christmas-miracle-with-two-perfect-episodes-of-the-new-harry-potter-tv-adaptation-c-23334532": {
+   "link": "https://thewest.com.au/entertainment/tv/hbo-delivers-a-christmas-miracle-with-two-perfect-episodes-of-the-new-harry-potter-tv-adaptation-c-23334532",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:25Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "17",
+    "unit": "week",
+    "raw": "17 weeks"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "17",
+     "unit": "week",
+     "raw": "17 weeks"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "united_kingdom",
+    "hobart",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html": {
+   "link": "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:26Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "40",
+    "unit": "minute",
+    "raw": "40 minutes"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "40",
+     "unit": "minute",
+     "raw": "40 minutes"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html": {
+   "link": "https://www.theage.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:27Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "40",
+    "unit": "minute",
+    "raw": "40 minutes"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "40",
+     "unit": "minute",
+     "raw": "40 minutes"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review": {
+   "link": "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:28Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "20",
+    "unit": "m",
+    "raw": "20m"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "20",
+     "unit": "m",
+     "raw": "20m"
+    },
+    {
+     "kind": "duration",
+     "value": "25",
+     "unit": "year",
+     "raw": "25 years"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "united_kingdom"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/audio/2026/dec/29/us-launches-unprovoked-attack-on-cuba-what-happens-next-full-story-podcast": {
+   "link": "https://www.theguardian.com/australia-news/audio/2026/dec/29/us-launches-unprovoked-attack-on-cuba-what-happens-next-full-story-podcast",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:29Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "havana"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next": {
+   "link": "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:29Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "11",
+    "unit": "m",
+    "raw": "11m"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "11",
+     "unit": "m",
+     "raw": "11m"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "havana",
+    "venezuela",
+    "iran",
+    "russia",
+    "china",
+    "mexico",
+    "brazil",
+    "united_states"
+   ]
+  },
+  "https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html": {
+   "link": "https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:30Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html": {
+   "link": "https://www.theage.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:31Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us": {
+   "link": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:32Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "2",
+    "unit": "m",
+    "raw": "2m"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "2",
+     "unit": "m",
+     "raw": "2m"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "havana",
+    "united_states",
+    "tel_aviv",
+    "venezuela",
+    "trinidad_and_tobago",
+    "brazil"
+   ]
+  },
+  "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675": {
+   "link": "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:32Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564": {
+   "link": "https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:33Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "brisbane",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312": {
+   "link": "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:35Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "1000",
+    "unit": "dollars",
+    "raw": "$1,000"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "1000",
+     "unit": "dollars",
+     "raw": "$1,000"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "murray_river",
+    "moama",
+    "perth",
+    "new_south_wales",
+    "adelaide",
+    "sydney",
+    "cuba"
+   ]
+  },
+  "https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378": {
+   "link": "https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:36Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "1000",
+    "unit": "dollars",
+    "raw": "$1,000"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "1000",
+     "unit": "dollars",
+     "raw": "$1,000"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "murray_river",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "moama",
+    "torrumbarry",
+    "melbourne",
+    "adelaide",
+    "new_south_wales",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739": {
+   "link": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:37Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "1000",
+    "unit": "dollars",
+    "raw": "$1,000"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "1000",
+     "unit": "dollars",
+     "raw": "$1,000"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "murray_river",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "torrumbarry",
+    "victoria",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635": {
+   "link": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:38Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "25",
+    "unit": "km",
+    "raw": "25km"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "25",
+     "unit": "km",
+     "raw": "25km"
+    },
+    {
+     "kind": "currency",
+     "value": "1000",
+     "unit": "dollars",
+     "raw": "$1,000"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "murray_river",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "new_south_wales",
+    "torrumbarry",
+    "moama",
+    "melbourne",
+    "adelaide",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://www.smh.com.au/national/body-found-in-search-for-jarman-impey-20261229-p61p6s.html": {
+   "link": "https://www.smh.com.au/national/body-found-in-search-for-jarman-impey-20261229-p61p6s.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:40Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "murray_river",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html": {
+   "link": "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:40Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "25",
+    "unit": "km",
+    "raw": "25 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "25",
+     "unit": "km",
+     "raw": "25 kilometres"
+    },
+    {
+     "kind": "speed",
+     "value": "120",
+     "unit": "km/h",
+     "raw": "120km/h"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "murray_river",
+    "torrumbarry",
+    "adelaide",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/national/videos-show-jarman-impey-enjoying-murray-river-before-boat-crash-20261229-p61p6k.html": {
+   "link": "https://www.smh.com.au/national/videos-show-jarman-impey-enjoying-murray-river-before-boat-crash-20261229-p61p6k.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:42Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "murray_river",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/body-found-in-search-for-jarman-impey-20261229-p61p6s.html": {
+   "link": "https://www.theage.com.au/national/body-found-in-search-for-jarman-impey-20261229-p61p6s.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:42Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "murray_river",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html": {
+   "link": "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:43Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "25",
+    "unit": "km",
+    "raw": "25 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "25",
+     "unit": "km",
+     "raw": "25 kilometres"
+    },
+    {
+     "kind": "speed",
+     "value": "120",
+     "unit": "km/h",
+     "raw": "120km/h"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "murray_river",
+    "torrumbarry",
+    "adelaide",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/videos-show-jarman-impey-enjoying-murray-river-before-boat-crash-20261229-p61p6k.html": {
+   "link": "https://www.theage.com.au/national/videos-show-jarman-impey-enjoying-murray-river-before-boat-crash-20261229-p61p6k.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:43Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "murray_river",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:44Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "20",
+    "unit": "km",
+    "raw": "20km"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "20",
+     "unit": "km",
+     "raw": "20km"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "murray_river",
+    "australia",
+    "ukraine",
+    "moama",
+    "new_south_wales",
+    "victoria",
+    "melbourne",
+    "torrumbarry",
+    "adelaide"
+   ]
+  },
+  "https://thewest.com.au/news/disaster-and-emergency/man-missing-after-murray-river-boat-capsize-c-23347807": {
+   "link": "https://thewest.com.au/news/disaster-and-emergency/man-missing-after-murray-river-boat-capsize-c-23347807",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:45Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098": {
+   "link": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:45Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "murray_river",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417": {
+   "link": "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:47Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "1000",
+    "unit": "dollars",
+    "raw": "$1,000"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "1000",
+     "unit": "dollars",
+     "raw": "$1,000"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "murray_river",
+    "torrumbarry",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "moama",
+    "new_south_wales",
+    "adelaide",
+    "sydney",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590": {
+   "link": "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:47Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "13",
+    "unit": "year",
+    "raw": "13 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "13",
+     "unit": "year",
+     "raw": "13 years"
+    },
+    {
+     "kind": "distance",
+     "value": "800",
+     "unit": "m",
+     "raw": "800 metres"
+    },
+    {
+     "kind": "duration",
+     "value": "10",
+     "unit": "second",
+     "raw": "10 seconds"
+    },
+    {
+     "kind": "currency",
+     "value": "1000",
+     "unit": "dollars",
+     "raw": "$1,000"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "murray_river",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "new_south_wales",
+    "adelaide",
+    "brisbane",
+    "mcg",
+    "torrumbarry",
+    "moama",
+    "victoria",
+    "melbourne",
+    "sydney",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:49Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "51",
+    "unit": "per_cent",
+    "raw": "51%"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "51",
+     "unit": "per_cent",
+     "raw": "51%"
+    },
+    {
+     "kind": "count",
+     "value": "19",
+     "unit": "case",
+     "raw": "19 cases"
+    },
+    {
+     "kind": "percent",
+     "value": "48.9",
+     "unit": "per_cent",
+     "raw": "48.9%"
+    },
+    {
+     "kind": "percent",
+     "value": "24",
+     "unit": "per_cent",
+     "raw": "24%"
+    },
+    {
+     "kind": "percent",
+     "value": "32",
+     "unit": "per_cent",
+     "raw": "32%"
+    },
+    {
+     "kind": "percent",
+     "value": "16",
+     "unit": "per_cent",
+     "raw": "16%"
+    },
+    {
+     "kind": "percent",
+     "value": "47",
+     "unit": "per_cent",
+     "raw": "47%"
+    },
+    {
+     "kind": "percent",
+     "value": "44.3",
+     "unit": "per_cent",
+     "raw": "44.3%"
+    },
+    {
+     "kind": "percent",
+     "value": "3.8",
+     "unit": "per_cent",
+     "raw": "3.8%"
+    },
+    {
+     "kind": "percent",
+     "value": "3.6",
+     "unit": "per_cent",
+     "raw": "3.6%"
+    },
+    {
+     "kind": "percent",
+     "value": "10.1",
+     "unit": "per_cent",
+     "raw": "10.1%"
+    },
+    {
+     "kind": "percent",
+     "value": "7.9",
+     "unit": "per_cent",
+     "raw": "7.9%"
+    }
+   ],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "england",
+    "new_south_wales",
+    "victoria",
+    "western_australia",
+    "queensland"
+   ]
+  },
+  "https://thewest.com.au/news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria-c-23348470": {
+   "link": "https://thewest.com.au/news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria-c-23348470",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:50Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "victoria",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html": {
+   "link": "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:51Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "daylesford",
+    "victoria",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html": {
+   "link": "https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:51Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "daylesford",
+    "victoria",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375": {
+   "link": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:53Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/sport/soccer/socceroos-greats-among-potential-popovic-successors-c-23345966": {
+   "link": "https://thewest.com.au/sport/soccer/socceroos-greats-among-potential-popovic-successors-c-23345966",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:53Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266": {
+   "link": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:56Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537": {
+   "link": "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:25:57Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "1000",
+    "unit": "dollars",
+    "raw": "$1,000"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "1000",
+     "unit": "dollars",
+     "raw": "$1,000"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "saudi",
+    "china",
+    "perth",
+    "cuba"
+   ]
+  },
+  "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html": {
+   "link": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:00Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "10",
+    "unit": "month",
+    "raw": "10 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "10",
+     "unit": "month",
+     "raw": "10 months"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "australia",
+    "saudi",
+    "china",
+    "south_korea",
+    "turkey",
+    "indonesia",
+    "brazil",
+    "egypt",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/sport/soccer/why-history-will-be-kinder-to-tony-popovic-than-socceroos-fans-have-been-20261229-p61ozs.html": {
+   "link": "https://www.smh.com.au/sport/soccer/why-history-will-be-kinder-to-tony-popovic-than-socceroos-fans-have-been-20261229-p61ozs.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:00Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "15",
+    "unit": "minute",
+    "raw": "15 minutes"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "15",
+     "unit": "minute",
+     "raw": "15 minutes"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "brazil",
+    "france",
+    "australia",
+    "egypt",
+    "paraguay",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html": {
+   "link": "https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:02Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "10",
+    "unit": "month",
+    "raw": "10 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "10",
+     "unit": "month",
+     "raw": "10 months"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "australia",
+    "saudi",
+    "china",
+    "south_korea",
+    "turkey",
+    "indonesia",
+    "brazil",
+    "egypt",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/sport/soccer/why-history-will-be-kinder-to-tony-popovic-than-socceroos-fans-have-been-20261229-p61ozs.html": {
+   "link": "https://www.theage.com.au/sport/soccer/why-history-will-be-kinder-to-tony-popovic-than-socceroos-fans-have-been-20261229-p61ozs.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:02Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "15",
+    "unit": "minute",
+    "raw": "15 minutes"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "15",
+     "unit": "minute",
+     "raw": "15 minutes"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "brazil",
+    "france",
+    "australia",
+    "egypt",
+    "paraguay",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football": {
+   "link": "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:04Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "saudi",
+    "china"
+   ]
+  },
+  "https://www.theguardian.com/football/blog/2026/dec/29/socceroos-tony-popovic-exit-football-australia-uncertainty": {
+   "link": "https://www.theguardian.com/football/blog/2026/dec/29/socceroos-tony-popovic-exit-football-australia-uncertainty",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:04Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "12",
+    "unit": "month",
+    "raw": "12 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "12",
+     "unit": "month",
+     "raw": "12 months"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "qatar",
+    "jordan",
+    "paraguay",
+    "south_korea",
+    "china",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/politics/election/serbias-saicic-tipped-to-win-presidential-vote-c-23345051": {
+   "link": "https://thewest.com.au/politics/election/serbias-saicic-tipped-to-win-presidential-vote-c-23345051",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:05Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "serbia",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/28/serbia-student-movement-president-radomir-saicic-election": {
+   "link": "https://www.theguardian.com/world/2026/dec/28/serbia-student-movement-president-radomir-saicic-election",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:06Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "68.9",
+    "unit": "per_cent",
+    "raw": "68.9%"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "68.9",
+     "unit": "per_cent",
+     "raw": "68.9%"
+    },
+    {
+     "kind": "percent",
+     "value": "33.2",
+     "unit": "per_cent",
+     "raw": "33.2%"
+    },
+    {
+     "kind": "duration",
+     "value": "14",
+     "unit": "year",
+     "raw": "14 years"
+    },
+    {
+     "kind": "count",
+     "value": "20",
+     "unit": "people",
+     "raw": "20 people"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "serbia",
+    "australia",
+    "ukraine",
+    "russia",
+    "china"
+   ]
+  },
+  "https://thewest.com.au/news/thousands-without-power-as-wild-weather-smashes-nsw-victoria-on-christmas-eve-c-23338367": {
+   "link": "https://thewest.com.au/news/thousands-without-power-as-wild-weather-smashes-nsw-victoria-on-christmas-eve-c-23338367",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:06Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/court-justice/kevin-caton-ex-afl-star-accused-of-one-punch-attack-outside-perths-si-paradiso-that-left-man-in-induced-coma-c-23348556": {
+   "link": "https://thewest.com.au/news/court-justice/kevin-caton-ex-afl-star-accused-of-one-punch-attack-outside-perths-si-paradiso-that-left-man-in-induced-coma-c-23348556",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:07Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "perth",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/national/western-australia/ex-afl-player-and-anti-violence-advocate-charged-over-alleged-one-punch-attack-20261229-p61p8c.html": {
+   "link": "https://www.smh.com.au/national/western-australia/ex-afl-player-and-anti-violence-advocate-charged-over-alleged-one-punch-attack-20261229-p61p8c.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:09Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "12",
+    "unit": "year",
+    "raw": "12 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "12",
+     "unit": "year",
+     "raw": "12 years"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "perth",
+    "australian_capital_territory",
+    "brisbane",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/western-australia/ex-afl-player-and-anti-violence-advocate-charged-over-alleged-one-punch-attack-20261229-p61p8c.html": {
+   "link": "https://www.theage.com.au/national/western-australia/ex-afl-player-and-anti-violence-advocate-charged-over-alleged-one-punch-attack-20261229-p61p8c.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:09Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "12",
+    "unit": "year",
+    "raw": "12 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "12",
+     "unit": "year",
+     "raw": "12 years"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "perth",
+    "australian_capital_territory",
+    "brisbane",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/business/david-jones-closures-nine-shops-including-hay-street-mall-perth-to-close-on-december-28-as-2000-lose-jobs-c-23345332": {
+   "link": "https://thewest.com.au/business/david-jones-closures-nine-shops-including-hay-street-mall-perth-to-close-on-december-28-as-2000-lose-jobs-c-23345332",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:10Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "459000000",
+    "unit": "dollars",
+    "raw": "$459m"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "459000000",
+     "unit": "dollars",
+     "raw": "$459m"
+    },
+    {
+     "kind": "currency",
+     "value": "228000000",
+     "unit": "dollars",
+     "raw": "a $228m"
+    },
+    {
+     "kind": "count",
+     "value": "2000",
+     "unit": "people",
+     "raw": "2000 people"
+    },
+    {
+     "kind": "currency",
+     "value": "230000000",
+     "unit": "dollars",
+     "raw": "a $230m"
+    },
+    {
+     "kind": "duration",
+     "value": "188",
+     "unit": "year",
+     "raw": "188 years"
+    },
+    {
+     "kind": "currency",
+     "value": "27200000000",
+     "unit": "dollars",
+     "raw": "$27.2bn"
+    },
+    {
+     "kind": "percent",
+     "value": "77",
+     "unit": "per_cent",
+     "raw": "77 per cent"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "perth",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "new_south_wales",
+    "queensland",
+    "victoria",
+    "south_australia",
+    "canberra",
+    "australian_capital_territory",
+    "new_zealand",
+    "orange",
+    "cuba"
+   ]
+  },
+  "https://thewest.com.au/business/economy/end-of-an-era-shoppers-mourn-david-jones-closures-c-23346367": {
+   "link": "https://thewest.com.au/business/economy/end-of-an-era-shoppers-mourn-david-jones-closures-c-23346367",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:14Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/business/retail/david-jones-collapse-time-running-out-to-find-buyer-for-failed-department-store-chain-c-23347109": {
+   "link": "https://thewest.com.au/business/retail/david-jones-collapse-time-running-out-to-find-buyer-for-failed-department-store-chain-c-23347109",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:15Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/business/retail/david-jones-ends-century-long-presence-of-department-stores-in-hay-street-mall-c-23335598": {
+   "link": "https://thewest.com.au/business/retail/david-jones-ends-century-long-presence-of-department-stores-in-hay-street-mall-c-23335598",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:16Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html": {
+   "link": "https://www.smh.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:17Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "australia",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html": {
+   "link": "https://www.theage.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:18Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "australia",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/news/conflict/experts-question-trumps-claim-of-cuban-deadly-threat-c-23348903": {
+   "link": "https://thewest.com.au/news/conflict/experts-question-trumps-claim-of-cuban-deadly-threat-c-23348903",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:18Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html": {
+   "link": "https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:20Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "havana",
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html": {
+   "link": "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:21Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/world/north-america/just-a-flying-grenade-visual-analysis-undermines-trump-s-claim-that-cuban-drones-were-a-threat-to-us-20261229-p61p49.html": {
+   "link": "https://www.smh.com.au/world/north-america/just-a-flying-grenade-visual-analysis-undermines-trump-s-claim-that-cuban-drones-were-a-threat-to-us-20261229-p61p49.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:22Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "100",
+    "unit": "km",
+    "raw": "100 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "100",
+     "unit": "km",
+     "raw": "100 kilometres"
+    },
+    {
+     "kind": "currency",
+     "value": "307",
+     "unit": "dollars",
+     "raw": "$307"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "havana",
+    "united_states",
+    "russia",
+    "china",
+    "iran",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html": {
+   "link": "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:22Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html": {
+   "link": "https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:23Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "havana",
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html": {
+   "link": "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:24Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/north-america/just-a-flying-grenade-visual-analysis-undermines-trump-s-claim-that-cuban-drones-were-a-threat-to-us-20261229-p61p49.html": {
+   "link": "https://www.theage.com.au/world/north-america/just-a-flying-grenade-visual-analysis-undermines-trump-s-claim-that-cuban-drones-were-a-threat-to-us-20261229-p61p49.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:24Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "100",
+    "unit": "km",
+    "raw": "100 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "100",
+     "unit": "km",
+     "raw": "100 kilometres"
+    },
+    {
+     "kind": "currency",
+     "value": "307",
+     "unit": "dollars",
+     "raw": "$307"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "havana",
+    "united_states",
+    "russia",
+    "china",
+    "iran",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html": {
+   "link": "https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:25Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction": {
+   "link": "https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:26Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "67",
+    "unit": "year",
+    "raw": "67 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "67",
+     "unit": "year",
+     "raw": "67 years"
+    },
+    {
+     "kind": "percent",
+     "value": "30",
+     "unit": "per_cent",
+     "raw": "30%"
+    },
+    {
+     "kind": "percent",
+     "value": "73",
+     "unit": "per_cent",
+     "raw": "73%"
+    },
+    {
+     "kind": "percent",
+     "value": "57",
+     "unit": "per_cent",
+     "raw": "57%"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "cuba",
+    "havana",
+    "united_states",
+    "spain",
+    "iran"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis": {
+   "link": "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:26Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "13",
+    "unit": "m",
+    "raw": "13m"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "13",
+     "unit": "m",
+     "raw": "13m"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "havana",
+    "russia",
+    "iran",
+    "venezuela",
+    "united_states",
+    "iraq",
+    "china",
+    "brazil"
+   ]
+  },
+  "https://thewest.com.au/news/rising-aussie-star-joel-davies-builds-first-over-wicket-reputation-to-rival-mitchell-starc-c-23345948": {
+   "link": "https://thewest.com.au/news/rising-aussie-star-joel-davies-builds-first-over-wicket-reputation-to-rival-mitchell-starc-c-23345948",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:27Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks": {
+   "link": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:28Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "iran",
+    "israel",
+    "australia",
+    "ukraine",
+    "cuba",
+    "pakistan",
+    "qatar",
+    "russia",
+    "united_states",
+    "australian_capital_territory",
+    "iraq",
+    "saudi"
+   ]
+  },
+  "https://thewest.com.au/news/support-for-labor-plunges-nationwide-as-australians-abandon-anthony-albanese-c-23345444": {
+   "link": "https://thewest.com.au/news/support-for-labor-plunges-nationwide-as-australians-abandon-anthony-albanese-c-23345444",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:29Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/politics/federal-politics/newspoll-labor-vote-hits-record-low-25-per-cent-as-anthony-albanese-trails-angus-taylor-as-preferred-pm-c-23344651": {
+   "link": "https://thewest.com.au/politics/federal-politics/newspoll-labor-vote-hits-record-low-25-per-cent-as-anthony-albanese-trails-angus-taylor-as-preferred-pm-c-23344651",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:30Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "25",
+    "unit": "per_cent",
+    "raw": "25 per cent"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "25",
+     "unit": "per_cent",
+     "raw": "25 per cent"
+    },
+    {
+     "kind": "currency",
+     "value": "1200000",
+     "unit": "dollars",
+     "raw": "$1.2m"
+    },
+    {
+     "kind": "percent",
+     "value": "52",
+     "unit": "per_cent",
+     "raw": "52 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "48",
+     "unit": "per_cent",
+     "raw": "48 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "56",
+     "unit": "per_cent",
+     "raw": "56 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "44",
+     "unit": "per_cent",
+     "raw": "44 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "39",
+     "unit": "per_cent",
+     "raw": "39 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "15",
+     "unit": "per_cent",
+     "raw": "15 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "33",
+     "unit": "per_cent",
+     "raw": "33 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "27",
+     "unit": "per_cent",
+     "raw": "27 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "24",
+     "unit": "per_cent",
+     "raw": "24 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "9",
+     "unit": "per_cent",
+     "raw": "9 per cent"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "victoria",
+    "queensland",
+    "new_south_wales",
+    "tasmania",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://thewest.com.au/business/markets/wall-st-drops-on-china-bill-jitters-cuba-strikes-c-23347795": {
+   "link": "https://thewest.com.au/business/markets/wall-st-drops-on-china-bill-jitters-cuba-strikes-c-23347795",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:31Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "0.11",
+    "unit": "per_cent",
+    "raw": "0.11 per cent"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "0.11",
+     "unit": "per_cent",
+     "raw": "0.11 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "0.16",
+     "unit": "per_cent",
+     "raw": "0.16 per cent"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/we-do-not-want-to-see-another-war-anthony-albanese-breaks-with-donald-trump-on-cuba-strikes-c-23348259": {
+   "link": "https://thewest.com.au/news/we-do-not-want-to-see-another-war-anthony-albanese-breaks-with-donald-trump-on-cuba-strikes-c-23348259",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:32Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522": {
+   "link": "https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:33Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289": {
+   "link": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:34Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html": {
+   "link": "https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:35Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "0.57",
+    "unit": "per_cent",
+    "raw": "0.57 per cent"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "0.57",
+     "unit": "per_cent",
+     "raw": "0.57 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "0.56",
+     "unit": "per_cent",
+     "raw": "0.56 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "3.6",
+     "unit": "per_cent",
+     "raw": "3.6 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "6.56",
+     "unit": "per_cent",
+     "raw": "6.56 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "3.33",
+     "unit": "per_cent",
+     "raw": "3.33 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "1.6",
+     "unit": "per_cent",
+     "raw": "1.6 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "17",
+     "unit": "per_cent",
+     "raw": "17 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "29",
+     "unit": "per_cent",
+     "raw": "29 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "1.19",
+     "unit": "per_cent",
+     "raw": "1.19 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "0.7",
+     "unit": "per_cent",
+     "raw": "0.7 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "1.63",
+     "unit": "per_cent",
+     "raw": "1.63 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "0.2",
+     "unit": "per_cent",
+     "raw": "0.2 per cent"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "china",
+    "iran",
+    "moorebank",
+    "australia",
+    "united_states",
+    "israel",
+    "havana",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html": {
+   "link": "https://www.smh.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:36Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html": {
+   "link": "https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:37Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "68",
+    "unit": "year",
+    "raw": "68 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "68",
+     "unit": "year",
+     "raw": "68 years"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "havana",
+    "united_states",
+    "iran",
+    "venezuela",
+    "russia",
+    "china",
+    "france",
+    "australian_capital_territory",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html": {
+   "link": "https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:37Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "havana",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html": {
+   "link": "https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:38Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "0.57",
+    "unit": "per_cent",
+    "raw": "0.57 per cent"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "0.57",
+     "unit": "per_cent",
+     "raw": "0.57 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "0.56",
+     "unit": "per_cent",
+     "raw": "0.56 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "3.6",
+     "unit": "per_cent",
+     "raw": "3.6 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "6.56",
+     "unit": "per_cent",
+     "raw": "6.56 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "3.33",
+     "unit": "per_cent",
+     "raw": "3.33 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "1.6",
+     "unit": "per_cent",
+     "raw": "1.6 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "17",
+     "unit": "per_cent",
+     "raw": "17 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "29",
+     "unit": "per_cent",
+     "raw": "29 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "1.19",
+     "unit": "per_cent",
+     "raw": "1.19 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "0.7",
+     "unit": "per_cent",
+     "raw": "0.7 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "1.63",
+     "unit": "per_cent",
+     "raw": "1.63 per cent"
+    },
+    {
+     "kind": "percent",
+     "value": "0.2",
+     "unit": "per_cent",
+     "raw": "0.2 per cent"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "china",
+    "iran",
+    "moorebank",
+    "australia",
+    "united_states",
+    "israel",
+    "havana",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html": {
+   "link": "https://www.theage.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:39Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html": {
+   "link": "https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:40Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "68",
+    "unit": "year",
+    "raw": "68 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "68",
+     "unit": "year",
+     "raw": "68 years"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "havana",
+    "united_states",
+    "iran",
+    "venezuela",
+    "russia",
+    "china",
+    "france",
+    "australian_capital_territory",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html": {
+   "link": "https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:40Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "havana",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:41Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "24",
+    "unit": "hour",
+    "raw": "24 hours"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "24",
+     "unit": "hour",
+     "raw": "24 hours"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "cuba",
+    "ukraine",
+    "havana",
+    "australian_capital_territory",
+    "united_states",
+    "iran",
+    "israel",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/commentisfree/2026/dec/29/trump-cuba-attack-test-australia-united-states-relations": {
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/29/trump-cuba-attack-test-australia-united-states-relations",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:41Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "brisbane",
+    "united_states",
+    "england",
+    "france",
+    "venezuela",
+    "havana",
+    "iran",
+    "canada",
+    "mexico",
+    "melbourne",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction": {
+   "link": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:42Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "percent",
+    "value": "100",
+    "unit": "per_cent",
+    "raw": "100%"
+   },
+   "numbers": [
+    {
+     "kind": "percent",
+     "value": "100",
+     "unit": "per_cent",
+     "raw": "100%"
+    },
+    {
+     "kind": "duration",
+     "value": "60",
+     "unit": "year",
+     "raw": "60 years"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "havana",
+    "united_states",
+    "venezuela",
+    "iran",
+    "iraq",
+    "australian_capital_territory"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond": {
+   "link": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:43Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "68",
+    "unit": "year",
+    "raw": "68 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "68",
+     "unit": "year",
+     "raw": "68 years"
+    },
+    {
+     "kind": "distance",
+     "value": "19",
+     "unit": "m",
+     "raw": "19m"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "havana",
+    "iran",
+    "united_states",
+    "venezuela",
+    "australian_capital_territory",
+    "brazil"
+   ]
+  },
+  "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543": {
+   "link": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:44Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/sport/cricket/england-face-record-chase-after-bedingham-brilliance-c-23347870": {
+   "link": "https://thewest.com.au/sport/cricket/england-face-record-chase-after-bedingham-brilliance-c-23347870",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:45Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "england",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket": {
+   "link": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:46Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "england",
+    "south_africa",
+    "australia",
+    "ukraine",
+    "centurion",
+    "jordan"
+   ]
+  },
+  "https://thewest.com.au/sport/cricket/bowlers-shine-to-put-england-on-top-in-south-africa-c-23343047": {
+   "link": "https://thewest.com.au/sport/cricket/bowlers-shine-to-put-england-on-top-in-south-africa-c-23343047",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:46Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-26",
+   "daySource": "jsonld",
+   "places": [
+    "england",
+    "south_africa",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/sport/2026/dec/26/england-seize-upper-hand-against-south-africa-in-second-test-despite-bavuma-defiance": {
+   "link": "https://www.theguardian.com/sport/2026/dec/26/england-seize-upper-hand-against-south-africa-in-second-test-despite-bavuma-defiance",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:47Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "72",
+    "unit": "hour",
+    "raw": "72 hours"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "72",
+     "unit": "hour",
+     "raw": "72 hours"
+    }
+   ],
+   "day": "2026-12-26",
+   "daySource": "jsonld",
+   "places": [
+    "england",
+    "south_africa",
+    "australia",
+    "ukraine",
+    "centurion"
+   ]
+  },
+  "https://www.theguardian.com/sport/2026/dec/27/south-africa-england-second-test-day-two-match-report-cricket": {
+   "link": "https://www.theguardian.com/sport/2026/dec/27/south-africa-england-second-test-day-two-match-report-cricket",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:48Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "england",
+    "south_africa",
+    "australia",
+    "ukraine"
+   ]
+  },
+  "https://www.theguardian.com/sport/live/2026/dec/27/south-africa-v-england-second-test-day-two-live": {
+   "link": "https://www.theguardian.com/sport/live/2026/dec/27/south-africa-v-england-second-test-day-two-live",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:48Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "speed",
+    "value": "90",
+    "unit": "mph",
+    "raw": "90mph"
+   },
+   "numbers": [
+    {
+     "kind": "speed",
+     "value": "90",
+     "unit": "mph",
+     "raw": "90mph"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "south_africa",
+    "england",
+    "australia",
+    "ukraine",
+    "centurion",
+    "sri_lanka"
+   ]
+  },
+  "https://www.theguardian.com/sport/live/2026/dec/28/south-africa-v-england-second-mens-cricket-test-day-three-live": {
+   "link": "https://www.theguardian.com/sport/live/2026/dec/28/south-africa-v-england-second-mens-cricket-test-day-three-live",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:49Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "25",
+    "unit": "minute",
+    "raw": "25 minutes"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "25",
+     "unit": "minute",
+     "raw": "25 minutes"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "south_africa",
+    "england",
+    "australia",
+    "ukraine",
+    "centurion",
+    "jordan",
+    "pakistan"
+   ]
+  },
+  "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585": {
+   "link": "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:50Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/business/card-details-stolen-in-major-hack-on-popular-label-c-23340441": {
+   "link": "https://thewest.com.au/business/card-details-stolen-in-major-hack-on-popular-label-c-23340441",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:52Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html": {
+   "link": "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:53Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "sydney",
+    "australia"
+   ]
+  },
+  "https://www.theage.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html": {
+   "link": "https://www.theage.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:53Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "sydney",
+    "australia"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:55Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "count",
+    "value": "30000",
+    "unit": "people",
+    "raw": "30,000 people"
+   },
+   "numbers": [
+    {
+     "kind": "count",
+     "value": "30000",
+     "unit": "people",
+     "raw": "30,000 people"
+    },
+    {
+     "kind": "percent",
+     "value": "70",
+     "unit": "per_cent",
+     "raw": "70%"
+    },
+    {
+     "kind": "count",
+     "value": "2026",
+     "unit": "home",
+     "raw": "2026\nHome"
+    }
+   ],
+   "day": "2026-12-24",
+   "daySource": "visible",
+   "places": [
+    "australia",
+    "ukraine",
+    "queensland"
+   ]
+  },
+  "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282": {
+   "link": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:55Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "melbourne",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html": {
+   "link": "https://www.smh.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:56Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "altona",
+    "melbourne",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html": {
+   "link": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:57Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "70",
+    "unit": "km",
+    "raw": "70 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "70",
+     "unit": "km",
+     "raw": "70 kilometres"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "altona",
+    "melbourne",
+    "lebanon",
+    "australia",
+    "new_south_wales",
+    "victoria",
+    "south_australia",
+    "murray_river",
+    "adelaide",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html": {
+   "link": "https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:57Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "altona",
+    "melbourne",
+    "victoria",
+    "new_south_wales",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html": {
+   "link": "https://www.theage.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:58Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "altona",
+    "melbourne",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html": {
+   "link": "https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:26:59Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "70",
+    "unit": "km",
+    "raw": "70 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "70",
+     "unit": "km",
+     "raw": "70 kilometres"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "altona",
+    "melbourne",
+    "lebanon",
+    "australia",
+    "new_south_wales",
+    "victoria",
+    "south_australia",
+    "murray_river",
+    "adelaide",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html": {
+   "link": "https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:00Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "altona",
+    "melbourne",
+    "victoria",
+    "new_south_wales",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:01Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "200",
+    "unit": "m",
+    "raw": "200m"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "200",
+     "unit": "m",
+     "raw": "200m"
+    },
+    {
+     "kind": "distance",
+     "value": "50",
+     "unit": "m",
+     "raw": "50m"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "melbourne",
+    "australia",
+    "ukraine",
+    "altona",
+    "victoria",
+    "new_south_wales"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:02Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "200",
+    "unit": "m",
+    "raw": "200 metres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "200",
+     "unit": "m",
+     "raw": "200 metres"
+    },
+    {
+     "kind": "distance",
+     "value": "50",
+     "unit": "m",
+     "raw": "50 metres"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "melbourne",
+    "australia",
+    "ukraine",
+    "altona",
+    "victoria",
+    "new_south_wales",
+    "south_australia"
+   ]
+  },
+  "https://www.smh.com.au/sport/nrl/roosters-land-herbie-farnworth-as-tedesco-s-successor-on-1-2m-a-year-deal-20261225-p61os2.html": {
+   "link": "https://www.smh.com.au/sport/nrl/roosters-land-herbie-farnworth-as-tedesco-s-successor-on-1-2m-a-year-deal-20261225-p61os2.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:02Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "1200000",
+    "unit": "dollars",
+    "raw": "$1.2m"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "1200000",
+     "unit": "dollars",
+     "raw": "$1.2m"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "england",
+    "melbourne",
+    "papua_new_guinea",
+    "newcastle",
+    "queensland",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/sport/nrl/roosters-land-herbie-farnworth-as-tedesco-s-successor-on-1-2m-a-year-deal-20261225-p61os2.html": {
+   "link": "https://www.theage.com.au/sport/nrl/roosters-land-herbie-farnworth-as-tedesco-s-successor-on-1-2m-a-year-deal-20261225-p61os2.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:02Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "1200000",
+    "unit": "dollars",
+    "raw": "$1.2m"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "1200000",
+     "unit": "dollars",
+     "raw": "$1.2m"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "england",
+    "melbourne",
+    "papua_new_guinea",
+    "newcastle",
+    "queensland",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256": {
+   "link": "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:03Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "adelaide",
+    "mcg",
+    "new_zealand",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925": {
+   "link": "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:05Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/sport/cricket/clues-dropped-as-pat-cummins-and-josh-hazlewood-firm-for-boxing-day-return-c-23339010": {
+   "link": "https://thewest.com.au/sport/cricket/clues-dropped-as-pat-cummins-and-josh-hazlewood-firm-for-boxing-day-return-c-23339010",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:05Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "33",
+    "unit": "year",
+    "raw": "33 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "33",
+     "unit": "year",
+     "raw": "33 years"
+    },
+    {
+     "kind": "duration",
+     "value": "24",
+     "unit": "hour",
+     "raw": "24 hours"
+    },
+    {
+     "kind": "currency",
+     "value": "1000",
+     "unit": "dollars",
+     "raw": "$1,000"
+    }
+   ],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "mcg",
+    "new_zealand",
+    "south_africa",
+    "melbourne",
+    "adelaide",
+    "victoria",
+    "india",
+    "perth",
+    "cuba"
+   ]
+  },
+  "https://www.smh.com.au/sport/cricket/four-changes-as-australia-try-to-prevent-40-year-first-20261225-p61orp.html": {
+   "link": "https://www.smh.com.au/sport/cricket/four-changes-as-australia-try-to-prevent-40-year-first-20261225-p61orp.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:06Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "australia",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html": {
+   "link": "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:06Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "20",
+    "unit": "year",
+    "raw": "20 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "20",
+     "unit": "year",
+     "raw": "20 years"
+    },
+    {
+     "kind": "duration",
+     "value": "41",
+     "unit": "year",
+     "raw": "41 years"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "visible",
+   "places": [
+    "australia",
+    "new_zealand",
+    "mcg",
+    "perth",
+    "adelaide",
+    "victoria",
+    "england",
+    "india",
+    "darwin",
+    "south_australia",
+    "melbourne",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/sport/cricket/four-changes-as-australia-try-to-prevent-40-year-first-20261225-p61orp.html": {
+   "link": "https://www.theage.com.au/sport/cricket/four-changes-as-australia-try-to-prevent-40-year-first-20261225-p61orp.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:08Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "australia",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html": {
+   "link": "https://www.theage.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:08Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "20",
+    "unit": "year",
+    "raw": "20 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "20",
+     "unit": "year",
+     "raw": "20 years"
+    },
+    {
+     "kind": "duration",
+     "value": "41",
+     "unit": "year",
+     "raw": "41 years"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "visible",
+   "places": [
+    "australia",
+    "new_zealand",
+    "mcg",
+    "perth",
+    "adelaide",
+    "victoria",
+    "england",
+    "india",
+    "darwin",
+    "south_australia",
+    "melbourne",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket": {
+   "link": "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:09Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "18",
+    "unit": "month",
+    "raw": "18 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "18",
+     "unit": "month",
+     "raw": "18 months"
+    }
+   ],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "new_zealand",
+    "mcg",
+    "sydney",
+    "adelaide",
+    "perth",
+    "queensland"
+   ]
+  },
+  "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain": {
+   "link": "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:10Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "12",
+    "unit": "month",
+    "raw": "12 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "12",
+     "unit": "month",
+     "raw": "12 months"
+    },
+    {
+     "kind": "duration",
+     "value": "33",
+     "unit": "year",
+     "raw": "33 years"
+    }
+   ],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "new_zealand",
+    "mcg",
+    "adelaide",
+    "south_africa",
+    "india",
+    "england",
+    "sri_lanka",
+    "victoria"
+   ]
+  },
+  "https://thewest.com.au/news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region-c-23346361": {
+   "link": "https://thewest.com.au/news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region-c-23346361",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:11Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "riverland",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:11Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "visible",
+   "places": [
+    "victoria",
+    "australia",
+    "ukraine"
+   ]
+  },
+  "https://thewest.com.au/entertainment/jk-rowling-backs-harry-potter-shows-snape-casting-c-23343139": {
+   "link": "https://thewest.com.au/entertainment/jk-rowling-backs-harry-potter-shows-snape-casting-c-23343139",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:12Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-26",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html": {
+   "link": "https://www.smh.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:14Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australian_capital_territory",
+    "united_states",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html": {
+   "link": "https://www.theage.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:14Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australian_capital_territory",
+    "united_states",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427": {
+   "link": "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:16Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released": {
+   "link": "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:19Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-22",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine"
+   ]
+  },
+  "https://thewest.com.au/business/us-and-china-announce-six-month-trade-truce-extension-c-23339853": {
+   "link": "https://thewest.com.au/business/us-and-china-announce-six-month-trade-truce-extension-c-23339853",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:19Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "china",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/politics/trump-to-sign-china-ai-chip-bill-despite-misgivings-c-23340064": {
+   "link": "https://thewest.com.au/politics/trump-to-sign-china-ai-chip-bill-despite-misgivings-c-23340064",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:20Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "china",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military": {
+   "link": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:21Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-23",
+   "daySource": "visible",
+   "places": [
+    "china",
+    "australia",
+    "ukraine",
+    "cuba",
+    "united_states",
+    "netherlands",
+    "japan",
+    "south_korea"
+   ]
+  },
+  "https://thewest.com.au/news/conflict/trump-defiant-as-protests-against-cuba-strike-grow-c-23348197": {
+   "link": "https://thewest.com.au/news/conflict/trump-defiant-as-protests-against-cuba-strike-grow-c-23348197",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:22Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/world/united-states-destroys-cuban-military-facility-in-precision-strike-us-president-donald-trump-announces-c-23347001": {
+   "link": "https://thewest.com.au/news/world/united-states-destroys-cuban-military-facility-in-precision-strike-us-president-donald-trump-announces-c-23347001",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:23Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "68",
+    "unit": "year",
+    "raw": "68 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "68",
+     "unit": "year",
+     "raw": "68 years"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "united_states",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "cuba",
+    "havana",
+    "venezuela",
+    "perth"
+   ]
+  },
+  "https://www.smh.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html": {
+   "link": "https://www.smh.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:24Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-02-28",
+   "daySource": "visible",
+   "places": [
+    "iraq",
+    "afghanistan",
+    "libya",
+    "pakistan",
+    "iran",
+    "united_states",
+    "cuba",
+    "havana",
+    "venezuela",
+    "israel",
+    "lebanon",
+    "jordan",
+    "saudi",
+    "ecuador",
+    "nigeria",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html": {
+   "link": "https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:24Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "60",
+    "unit": "year",
+    "raw": "60 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "60",
+     "unit": "year",
+     "raw": "60 years"
+    },
+    {
+     "kind": "count",
+     "value": "6000",
+     "unit": "people",
+     "raw": "6000 people"
+    },
+    {
+     "kind": "duration",
+     "value": "70",
+     "unit": "year",
+     "raw": "70 years"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "russia",
+    "china",
+    "united_states",
+    "australia",
+    "havana",
+    "brazil",
+    "south_africa",
+    "mexico",
+    "germany",
+    "france",
+    "united_kingdom",
+    "italy",
+    "india",
+    "norway",
+    "sweden",
+    "denmark",
+    "canberra",
+    "sydney",
+    "melbourne"
+   ]
+  },
+  "https://www.smh.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html": {
+   "link": "https://www.smh.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:25Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "145",
+    "unit": "km",
+    "raw": "145 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "145",
+     "unit": "km",
+     "raw": "145 kilometres"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "united_states",
+    "havana",
+    "russia",
+    "iran",
+    "australia",
+    "canberra",
+    "mexico",
+    "sydney"
+   ]
+  },
+  "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html": {
+   "link": "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:26Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "havana",
+    "united_states",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html": {
+   "link": "https://www.theage.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:26Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-02-28",
+   "daySource": "visible",
+   "places": [
+    "iraq",
+    "afghanistan",
+    "libya",
+    "pakistan",
+    "iran",
+    "united_states",
+    "cuba",
+    "havana",
+    "venezuela",
+    "israel",
+    "lebanon",
+    "jordan",
+    "saudi",
+    "ecuador",
+    "nigeria",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html": {
+   "link": "https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:27Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "60",
+    "unit": "year",
+    "raw": "60 years"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "60",
+     "unit": "year",
+     "raw": "60 years"
+    },
+    {
+     "kind": "count",
+     "value": "6000",
+     "unit": "people",
+     "raw": "6000 people"
+    },
+    {
+     "kind": "duration",
+     "value": "70",
+     "unit": "year",
+     "raw": "70 years"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "russia",
+    "china",
+    "united_states",
+    "australia",
+    "havana",
+    "brazil",
+    "south_africa",
+    "mexico",
+    "germany",
+    "france",
+    "united_kingdom",
+    "italy",
+    "india",
+    "norway",
+    "sweden",
+    "denmark",
+    "canberra",
+    "sydney",
+    "melbourne"
+   ]
+  },
+  "https://www.theage.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html": {
+   "link": "https://www.theage.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:28Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "145",
+    "unit": "km",
+    "raw": "145 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "145",
+     "unit": "km",
+     "raw": "145 kilometres"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "united_states",
+    "havana",
+    "russia",
+    "iran",
+    "australia",
+    "canberra",
+    "mexico",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html": {
+   "link": "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:29Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "cuba",
+    "havana",
+    "united_states",
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation": {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:29Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "cuba",
+    "ukraine",
+    "sydney",
+    "melbourne",
+    "brisbane",
+    "perth",
+    "havana",
+    "australian_capital_territory",
+    "iran",
+    "united_states",
+    "tasmania",
+    "lebanon"
+   ]
+  },
+  "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-trump-and-cuba-this-president-is-normalising-rogue-state-behaviour": {
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-trump-and-cuba-this-president-is-normalising-rogue-state-behaviour",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:30Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "12",
+    "unit": "month",
+    "raw": "12 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "12",
+     "unit": "month",
+     "raw": "12 months"
+    },
+    {
+     "kind": "duration",
+     "value": "10",
+     "unit": "month",
+     "raw": "10 months"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "havana",
+    "australian_capital_territory",
+    "venezuela",
+    "israel",
+    "iran",
+    "united_kingdom"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike": {
+   "link": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:31Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "10",
+    "unit": "month",
+    "raw": "10 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "10",
+     "unit": "month",
+     "raw": "10 months"
+    },
+    {
+     "kind": "percent",
+     "value": "94",
+     "unit": "per_cent",
+     "raw": "94%"
+    },
+    {
+     "kind": "percent",
+     "value": "60",
+     "unit": "per_cent",
+     "raw": "60%"
+    },
+    {
+     "kind": "duration",
+     "value": "24",
+     "unit": "hour",
+     "raw": "24 hours"
+    },
+    {
+     "kind": "currency",
+     "value": "110000000",
+     "unit": "dollars",
+     "raw": "$110m"
+    },
+    {
+     "kind": "distance",
+     "value": "85",
+     "unit": "m",
+     "raw": "85m"
+    },
+    {
+     "kind": "distance",
+     "value": "19",
+     "unit": "m",
+     "raw": "19m"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "israel",
+    "iran",
+    "venezuela",
+    "havana",
+    "united_states",
+    "france",
+    "russia",
+    "china",
+    "south_africa",
+    "australian_capital_territory",
+    "italy",
+    "united_kingdom",
+    "brazil"
+   ]
+  },
+  "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting": {
+   "link": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:32Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "4",
+    "unit": "m",
+    "raw": "4m"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "4",
+     "unit": "m",
+     "raw": "4m"
+    },
+    {
+     "kind": "distance",
+     "value": "22",
+     "unit": "m",
+     "raw": "22m"
+    },
+    {
+     "kind": "distance",
+     "value": "3",
+     "unit": "m",
+     "raw": "3m"
+    },
+    {
+     "kind": "distance",
+     "value": "45",
+     "unit": "m",
+     "raw": "45m"
+    },
+    {
+     "kind": "distance",
+     "value": "145",
+     "unit": "km",
+     "raw": "145km"
+    },
+    {
+     "kind": "duration",
+     "value": "24",
+     "unit": "hour",
+     "raw": "24 hours"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "united_kingdom",
+    "havana",
+    "france",
+    "japan",
+    "united_states",
+    "iran",
+    "russia",
+    "china",
+    "australian_capital_territory",
+    "brazil"
+   ]
+  },
+  "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates": {
+   "link": "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:32Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "150000",
+    "unit": "dollars",
+    "raw": "$150,000"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "150000",
+     "unit": "dollars",
+     "raw": "$150,000"
+    },
+    {
+     "kind": "duration",
+     "value": "24",
+     "unit": "hour",
+     "raw": "24 hours"
+    },
+    {
+     "kind": "percent",
+     "value": "0.8",
+     "unit": "per_cent",
+     "raw": "0.8%"
+    },
+    {
+     "kind": "percent",
+     "value": "1.1",
+     "unit": "per_cent",
+     "raw": "1.1%"
+    },
+    {
+     "kind": "percent",
+     "value": "0.2",
+     "unit": "per_cent",
+     "raw": "0.2%"
+    },
+    {
+     "kind": "percent",
+     "value": "2",
+     "unit": "per_cent",
+     "raw": "2%"
+    },
+    {
+     "kind": "percent",
+     "value": "4",
+     "unit": "per_cent",
+     "raw": "4%"
+    }
+   ],
+   "day": "2026-12-29",
+   "daySource": "jsonld",
+   "places": [
+    "havana",
+    "australia",
+    "ukraine",
+    "cuba",
+    "china",
+    "brazil",
+    "canada",
+    "mexico",
+    "france",
+    "united_states",
+    "argentina",
+    "russia",
+    "spain",
+    "japan",
+    "south_korea",
+    "venezuela"
+   ]
+  },
+  "https://www.theguardian.com/commentisfree/2026/dec/28/trump-cuba-war": {
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/28/trump-cuba-war",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:33Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "united_states",
+    "venezuela",
+    "havana",
+    "iran"
+   ]
+  },
+  "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers": {
+   "link": "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:34Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "12",
+    "unit": "month",
+    "raw": "12 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "12",
+     "unit": "month",
+     "raw": "12 months"
+    },
+    {
+     "kind": "duration",
+     "value": "10",
+     "unit": "month",
+     "raw": "10 months"
+    }
+   ],
+   "day": "2026-12-26",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "venezuela",
+    "iran",
+    "united_states"
+   ]
+  },
+  "https://thewest.com.au/news/crime/dominican-diesel-seizure-fuels-cuba-invasion-theories-c-23343853": {
+   "link": "https://thewest.com.au/news/crime/dominican-diesel-seizure-fuels-cuba-invasion-theories-c-23343853",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:34Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html": {
+   "link": "https://www.smh.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:35Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "1130",
+    "unit": "km",
+    "raw": "1130 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "1130",
+     "unit": "km",
+     "raw": "1130 kilometres"
+    },
+    {
+     "kind": "duration",
+     "value": "23",
+     "unit": "year",
+     "raw": "23 years"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "united_states",
+    "havana",
+    "iran",
+    "iraq",
+    "afghanistan",
+    "russia",
+    "ukraine",
+    "united_kingdom",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html": {
+   "link": "https://www.theage.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:35Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "distance",
+    "value": "1130",
+    "unit": "km",
+    "raw": "1130 kilometres"
+   },
+   "numbers": [
+    {
+     "kind": "distance",
+     "value": "1130",
+     "unit": "km",
+     "raw": "1130 kilometres"
+    },
+    {
+     "kind": "duration",
+     "value": "23",
+     "unit": "year",
+     "raw": "23 years"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "cuba",
+    "united_states",
+    "havana",
+    "iran",
+    "iraq",
+    "afghanistan",
+    "russia",
+    "ukraine",
+    "united_kingdom",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/commentisfree/2026/dec/28/donald-trump-cuba-us-president-venezuela-takeover": {
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/28/donald-trump-cuba-us-president-venezuela-takeover",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:37Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "10",
+    "unit": "month",
+    "raw": "10 months"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "10",
+     "unit": "month",
+     "raw": "10 months"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "cuba",
+    "australia",
+    "ukraine",
+    "havana",
+    "venezuela",
+    "united_states",
+    "iran",
+    "israel",
+    "russia",
+    "united_kingdom"
+   ]
+  },
+  "https://thewest.com.au/sport/australian-cricket-team/speculation-surround-australian-superstar-steve-smith-retiring-in-sydney-mounting-c-23347071": {
+   "link": "https://thewest.com.au/sport/australian-cricket-team/speculation-surround-australian-superstar-steve-smith-retiring-in-sydney-mounting-c-23347071",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:37Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "sydney",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818": {
+   "link": "https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:39Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "duration",
+    "value": "90",
+    "unit": "minute",
+    "raw": "90 minutes"
+   },
+   "numbers": [
+    {
+     "kind": "duration",
+     "value": "90",
+     "unit": "minute",
+     "raw": "90 minutes"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "perth",
+    "melbourne",
+    "australia",
+    "rockingham",
+    "western_australia",
+    "cuba"
+   ]
+  },
+  "https://thewest.com.au/news/australia/beyond-the-valley-music-festival-cancels-its-first-two-days-due-to-extreme-weather--c-23345063": {
+   "link": "https://thewest.com.au/news/australia/beyond-the-valley-music-festival-cancels-its-first-two-days-due-to-extreme-weather--c-23345063",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:40Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "116000000",
+    "unit": "dollars",
+    "raw": "$116m"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "116000000",
+     "unit": "dollars",
+     "raw": "$116m"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "queensland",
+    "victoria",
+    "cuba",
+    "perth"
+   ]
+  },
+  "https://thewest.com.au/news/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria-c-23345241": {
+   "link": "https://thewest.com.au/news/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria-c-23345241",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:42Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/national/beyond-the-valley-festivalgoers-stranded-as-severe-weather-cancels-day-2-20261229-p61p4w.html": {
+   "link": "https://www.smh.com.au/national/beyond-the-valley-festivalgoers-stranded-as-severe-weather-cancels-day-2-20261229-p61p4w.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:46Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/national/beyond-the-valley-festivalgoers-stranded-as-severe-weather-cancels-day-2-20261229-p61p4w.html": {
+   "link": "https://www.theage.com.au/national/beyond-the-valley-festivalgoers-stranded-as-severe-weather-cancels-day-2-20261229-p61p4w.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:46Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": null,
+   "daySource": null,
+   "places": [
+    "russia",
+    "sydney"
+   ]
+  },
+  "https://thewest.com.au/news/disaster-and-emergency/search-for-survivors-after-german-building-collapse-c-23347918": {
+   "link": "https://thewest.com.au/news/disaster-and-emergency/search-for-survivors-after-german-building-collapse-c-23347918",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:47Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "germany",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488": {
+   "link": "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:49Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/news/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse-c-23344243": {
+   "link": "https://thewest.com.au/news/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse-c-23344243",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:50Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "india",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395": {
+   "link": "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:52Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-25",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement": {
+   "link": "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:52Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-24",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "united_kingdom",
+    "united_states",
+    "uae",
+    "cameroon",
+    "jordan",
+    "france"
+   ]
+  },
+  "https://www.theguardian.com/sport/2026/dec/25/jake-paul-retirement-cedric-doumbe-knockout-ksi-boxing": {
+   "link": "https://www.theguardian.com/sport/2026/dec/25/jake-paul-retirement-cedric-doumbe-knockout-ksi-boxing",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:54Z",
+   "httpStatus": 200,
+   "number": null,
+   "numbers": [],
+   "day": "2026-12-26",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "ukraine",
+    "united_states",
+    "jordan"
+   ]
+  },
+  "https://thewest.com.au/news/disaster-and-emergency/several-die-in-stampede-before-rap-concert-in-cameroon-c-23344688": {
+   "link": "https://thewest.com.au/news/disaster-and-emergency/several-die-in-stampede-before-rap-concert-in-cameroon-c-23344688",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:54Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "count",
+    "value": "21",
+    "unit": "people",
+    "raw": "21 people"
+   },
+   "numbers": [
+    {
+     "kind": "count",
+     "value": "21",
+     "unit": "people",
+     "raw": "21 people"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "cameroon",
+    "australia",
+    "rockingham",
+    "western_australia"
+   ]
+  },
+  "https://www.smh.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html": {
+   "link": "https://www.smh.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html",
+   "outlet": "smh",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:55Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "count",
+    "value": "21",
+    "unit": "people",
+    "raw": "21 people"
+   },
+   "numbers": [
+    {
+     "kind": "count",
+     "value": "21",
+     "unit": "people",
+     "raw": "21 people"
+    },
+    {
+     "kind": "count",
+     "value": "21",
+     "unit": "death",
+     "raw": "21 deaths"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "cameroon",
+    "france",
+    "yaounde",
+    "sydney"
+   ]
+  },
+  "https://www.theage.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html": {
+   "link": "https://www.theage.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html",
+   "outlet": "the-age",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:56Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "count",
+    "value": "21",
+    "unit": "people",
+    "raw": "21 people"
+   },
+   "numbers": [
+    {
+     "kind": "count",
+     "value": "21",
+     "unit": "people",
+     "raw": "21 people"
+    },
+    {
+     "kind": "count",
+     "value": "21",
+     "unit": "death",
+     "raw": "21 deaths"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "visible",
+   "places": [
+    "cameroon",
+    "france",
+    "yaounde",
+    "sydney"
+   ]
+  },
+  "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon": {
+   "link": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+   "outlet": "guardian-au",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:57Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "count",
+    "value": "21",
+    "unit": "people",
+    "raw": "21 people"
+   },
+   "numbers": [
+    {
+     "kind": "count",
+     "value": "21",
+     "unit": "people",
+     "raw": "21 people"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "cameroon",
+    "france",
+    "australia",
+    "ukraine",
+    "yaounde"
+   ]
+  },
+  "https://thewest.com.au/news/weather/perth-weather-41c-forecast-for-january-2-as-heatwave-warning-issued-for-south-west-and-wheatbelt-c-23343933": {
+   "link": "https://thewest.com.au/news/weather/perth-weather-41c-forecast-for-january-2-as-heatwave-warning-issued-for-south-west-and-wheatbelt-c-23343933",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:57Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "currency",
+    "value": "2000000",
+    "unit": "dollars",
+    "raw": "$2m"
+   },
+   "numbers": [
+    {
+     "kind": "currency",
+     "value": "2000000",
+     "unit": "dollars",
+     "raw": "$2m"
+    }
+   ],
+   "day": "2026-12-27",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "perth",
+    "cuba"
+   ]
+  },
+  "https://thewest.com.au/news/weather/wa-weather-severe-wind-warning-for-eucla-and-goldfields-as-heatwave-bakes-north-perth-to-hit-41c-c-23346022": {
+   "link": "https://thewest.com.au/news/weather/wa-weather-severe-wind-warning-for-eucla-and-goldfields-as-heatwave-bakes-north-perth-to-hit-41c-c-23346022",
+   "outlet": "the-west-australian",
+   "status": "ok",
+   "fetchedAt": "2026-12-29T11:27:58Z",
+   "httpStatus": 200,
+   "number": {
+    "kind": "speed",
+    "value": "65",
+    "unit": "km/h",
+    "raw": "65km/h"
+   },
+   "numbers": [
+    {
+     "kind": "speed",
+     "value": "65",
+     "unit": "km/h",
+     "raw": "65km/h"
+    },
+    {
+     "kind": "speed",
+     "value": "90",
+     "unit": "km/h",
+     "raw": "90km/h"
+    }
+   ],
+   "day": "2026-12-28",
+   "daySource": "jsonld",
+   "places": [
+    "australia",
+    "rockingham",
+    "western_australia",
+    "australian_capital_territory",
+    "perth",
+    "cuba"
+   ]
+  }
+ }
+}
