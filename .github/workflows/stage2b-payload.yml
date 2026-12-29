@@ -1,0 +1,35 @@
+name: review3 payload
+
+on:
+  push:
+    paths:
+      - ".github/stage2b_url.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply review3 payload
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .github/stage2b_url.txt)
+          curl -fsSL "$URL" -o /tmp/r3_payload.tgz
+          tar xzf /tmp/r3_payload.tgz -C .
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          while IFS= read -r f; do
+            if [ -n "$f" ]; then
+              rm -f "$f"
+              git rm --cached --ignore-unmatch "$f" || true
+            fi
+          done < .stage2b_deletes
+          rm -f .stage2b_deletes
+          git add -A
+          git commit -m "Review 3: full-text widening, gate, pair audit, chips, proof matcher, housekeeping"
+          git push origin HEAD:review3/event2b
