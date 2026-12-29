@@ -12088,7 +12088,9 @@ def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None =
                     continue
                 comps = _round39_outlet_components(outlet)
                 head_txt = str(outlet.get("headline") or "").strip()
-                ordered = [t for t in comps if t != head_txt] + [t for t in comps if t == head_txt]
+                # Round 44: fallback detail must be verbatim in outlet snippet/article
+                # text, never copied from the card/outlet headline alone.
+                ordered = [t for t in comps if t != head_txt]
                 for text in ordered:
                     for sent in re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"\s+", " ", text).strip()):
                         part = sent.strip().strip('"“”').rstrip(".,;:!?").strip()
@@ -12097,6 +12099,8 @@ def _round30_apply_stories(stories: list[dict], corpus_texts: list[str] | None =
                         if not (_round36_has_finite_verb(part) or _ROUND39_EXTRA_VERB.search(part)):
                             continue
                         if _round39_dangle(part) or _ROUND37_BAD_START.search(part):
+                            continue
+                        if not _round34_detail_ok(part):
                             continue
                         if not (part[:1].isupper() or part[:1].isdigit() or part[:1] == "$"):
                             continue

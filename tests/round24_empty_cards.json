@@ -1,5 +1,11 @@
 {
-  "round": 29,
+  "round": 44,
   "rule": "Round 29: no clean card may remain empty; every audited empty card must carry a shared fact or an attributed outlet detail. Only listed exceptions (at most two) may remain empty.",
-  "cards": []
+  "cards": [
+    {
+      "id": "s_b80f76399bdb",
+      "expected_empty": true,
+      "reason": "Refreshed Qantas Las Vegas story: outlets share only the headline; snippets fail the Round 36 verbatim/detail gate, so the card stays honestly headline-only."
+    }
+  ]
 }
