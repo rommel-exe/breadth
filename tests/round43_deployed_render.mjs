@@ -48,8 +48,7 @@ const TARGET_CHIPS = [
   { id: "s_f0536a87ff23", element: "Matt Renshaw" },
   { id: "s_05f4c9819910", element: "MCG" },
   { id: "s_6dffdc7b9bf8", element: "MCG" },
-  { id: "s_9ad8e98f081b", element: "Donald Trump" },
-  { id: "s_9ad8e98f081b", element: "Havana" },
+  // 2026-12-29 10:36Z: Havana is News Corp only on s_9ad8e98f081b; no chip.
   { id: "s_4d5d5bdb3f4d", element: "Yane Veselinov" },
   { id: "s_2f05eef6f55b", element: "56 soldiers" },
   { id: "s_a7e4be438ebe", element: "Supré" },
