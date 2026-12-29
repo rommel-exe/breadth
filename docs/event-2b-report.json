@@ -5016,6 +5016,30 @@
    "recall": "17/81 (0.2099)",
    "correctedDenominator": 81,
    "gatePassed": false
+  },
+  {
+   "review": 13,
+   "handRows": 469,
+   "handWrongPairs": 0,
+   "pairPrecisionHand": 1.0,
+   "independentRows": 778,
+   "independentWrongPairs": 68,
+   "independentUnlabelled": 671,
+   "pairPrecisionIndependent": 0.0501,
+   "confirmedPairs": 1451,
+   "confirmedWrong": 68,
+   "confirmedPrecision": 0.9531,
+   "sameHeadlinePairs": 875,
+   "mergedPairsCrossHeadline": 1247,
+   "crossShare": 0.5877,
+   "cards": 450,
+   "cardsSingleEvent": 371,
+   "cardPrecision": 0.8244,
+   "cardPrecisionConfirmed": 0.8318,
+   "cardsAllSameHeadline": 388,
+   "recall": "19/81 (0.2346)",
+   "correctedDenominator": 81,
+   "gatePassed": false
   }
  ],
  "coverageRow": {
@@ -5113,6 +5137,30 @@
    14,
    24
   ],
+  "gatePassed": false
+ },
+ "review13": {
+  "review": 13,
+  "handRows": 469,
+  "handWrongPairs": 0,
+  "pairPrecisionHand": 1.0,
+  "independentRows": 778,
+  "independentWrongPairs": 68,
+  "independentUnlabelled": 671,
+  "pairPrecisionIndependent": 0.0501,
+  "confirmedPairs": 1451,
+  "confirmedWrong": 68,
+  "confirmedPrecision": 0.9531,
+  "sameHeadlinePairs": 875,
+  "mergedPairsCrossHeadline": 1247,
+  "crossShare": 0.5877,
+  "cards": 450,
+  "cardsSingleEvent": 371,
+  "cardPrecision": 0.8244,
+  "cardPrecisionConfirmed": 0.8318,
+  "cardsAllSameHeadline": 388,
+  "recall": "19/81 (0.2346)",
+  "correctedDenominator": 81,
   "gatePassed": false
  }
 }

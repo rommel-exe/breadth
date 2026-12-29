@@ -5,13 +5,17 @@
    "group": 1,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Accused Christmas Eve intruder rescued in Diggers Rest",
     "Alleged Xmas intruder rescued after chase"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "santa",
+     "wannabe",
+     "jumping"
+    ],
     []
    ],
    "links": 7
@@ -25,8 +29,16 @@
     "David Jones shuts nine stores across Australia after entering voluntary administration"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "department",
+     "store",
+     "giant"
+    ],
+    [
+     "david",
+     "jones",
+     "close"
+    ]
    ],
    "links": 2
   },
@@ -34,14 +46,18 @@
    "group": 3,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
     "Sam Wood\u2019s stepdaughter breaks social media silence, sharing family update",
     "Sam Wood\u2019s stepdaughter shares family update after ex-Bachelor star\u2019s domestic violence plea"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "markoski",
+     "finally",
+     "broken"
+    ],
     []
    ],
    "links": 3
@@ -50,7 +66,7 @@
    "group": 4,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Flat Boxing Day sales an ominous sign, says Gerry Harvey",
     "Flat Boxing Day sales mirror weak economy",
@@ -58,7 +74,11 @@
    ],
    "expectedSharedFields": [
     [],
-    []
+    [
+     "retailers",
+     "increasingly",
+     "forced"
+    ]
    ],
    "links": 4
   },
@@ -93,14 +113,22 @@
    "group": 6,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "action_mismatch",
    "headlines": [
     "Chariot eyes African lithium big league with Nigerian nod",
     "Ministerial approval has Chariot on the path to maiden lithium drilling"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "chariot",
+     "resources",
+     "cleared"
+    ],
+    [
+     "chariot",
+     "resources",
+     "eyeing"
+    ]
    ],
    "links": 4
   },
@@ -108,14 +136,22 @@
    "group": 7,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "action_mismatch",
    "headlines": [
     "Breakers coach unloads on 'pathetic' effort",
     "Hawks beat 'pathetic' Breakers, sweat on star's injury"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "illawarra",
+     "guard",
+     "limped"
+    ],
+    [
+     "zealand",
+     "breakers",
+     "coach"
+    ]
    ],
    "links": 2
   },
@@ -189,7 +225,7 @@
    "group": 12,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Eisenkot stands ground as Israel protests turn violent again",
     "Large protest against new government in Israel erupts into \u2018severe violence\u2019",
@@ -198,8 +234,16 @@
     "Water cannon is fired at pro-Netanyahu protesters amid clashes with police"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "israeli",
+     "prime",
+     "minister"
+    ],
+    [
+     "thousands",
+     "protests",
+     "clashes"
+    ]
    ],
    "links": 5
   },
@@ -283,14 +327,22 @@
    "group": 18,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Former UFC star says he has 'irreversible' brain damage",
     "UFC icon suffers \u2018irreversible\u2019 brain damage and reveals illegal act to blame for condition"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "legendary",
+     "dustin",
+     "poirier"
+    ],
+    [
+     "legendary",
+     "dustin",
+     "poirier"
+    ]
    ],
    "links": 6
   },
@@ -303,8 +355,16 @@
     "Erin Patterson: Convicted mushroom poisoner awaits decision on first step of High Court appeal"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "convicted",
+     "triple",
+     "murderer"
+    ],
+    [
+     "convicted",
+     "mushroom",
+     "killer"
+    ]
    ],
    "links": 3
   },
@@ -312,14 +372,22 @@
    "group": 20,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Customers of liquidated camper trailer business thrown major lifeline by investor group",
     "Customers thrown lifeline after $11m blunder"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "customers",
+     "business",
+     "undergoing"
+    ],
+    [
+     "customers",
+     "camper",
+     "trailer"
+    ]
    ],
    "links": 4
   },
@@ -327,7 +395,7 @@
    "group": 21,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "First impressions of the new Harry Potter show",
     "HBO delivers a Christmas miracle with two perfect episodes of the new Harry Potter TV adaptation",
@@ -336,8 +404,16 @@
     "Loved the first Harry Potter film? The new show does it better"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "christmas",
+     "miracle",
+     "harry"
+    ],
+    [
+     "millions",
+     "spent",
+     "excitement"
+    ]
    ],
    "links": 6
   },
@@ -345,13 +421,21 @@
    "group": 22,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "\u2018Lost one of our own\u2019: Police officer dies chasing man from station"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "officer",
+     "chasing",
+     "allegedly"
+    ],
+    [
+     "queensland",
+     "chain",
+     "events"
+    ]
    ],
    "links": 5
   },
@@ -399,13 +483,21 @@
    "group": 26,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Man fined, evicted from MCG after entering field dressed as ICC official during Boxing Day Test"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "photo",
+     "posted",
+     "linkedin"
+    ],
+    [
+     "photo",
+     "posted",
+     "linkedin"
+    ]
    ],
    "links": 4
   },
@@ -432,7 +524,7 @@
    "group": 28,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:object_state",
+   "diagnosis": "vetoed:piece_opinion",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -461,9 +553,13 @@
    ],
    "expectedSharedFields": [
     [
-     "boat"
+     "boat",
+     "boat_capsize"
     ],
-    []
+    [
+     "boat",
+     "boat_capsize"
+    ]
    ],
    "links": 40
   },
@@ -471,14 +567,22 @@
    "group": 29,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Covid cases double in Tasmania in three weeks as doctors issue health warning",
     "Covid cases surge in lead-up to Christmas as new variant spreads in Australia"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "tasmanian",
+     "warning",
+     "public"
+    ],
+    [
+     "covid",
+     "notifications",
+     "november"
+    ]
    ],
    "links": 2
   },
@@ -523,14 +627,22 @@
     "\u2018We\u2019re going to take our time\u2019: FA boss reveals Popovic replacement plan"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "popovic",
+     "september",
+     "guided"
+    ],
+    [
+     "great",
+     "surprise",
+     "socceroos"
+    ]
    ],
    "links": 19
   },
   {
    "group": 32,
-   "cardId": "ev_8d93615350ad",
+   "cardId": "ev_ac48e2032d36",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -540,8 +652,14 @@
     "Tributes flow as much-loved cricket presenter Jim Maxwell makes retirement announcement"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "australian",
+     "prime",
+     "minister"
+    ],
+    [
+     "quite"
+    ]
    ],
    "links": 6
   },
@@ -549,14 +667,22 @@
    "group": 33,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Serbia's Saicic tipped to win presidential vote",
     "Serbia\u2019s student movement faces ideological reckoning after presidential election"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "nationalist",
+     "views",
+     "president"
+    ],
+    [
+     "serbia",
+     "radomir",
+     "saicic"
+    ]
    ],
    "links": 2
   },
@@ -571,10 +697,14 @@
    ],
    "expectedSharedFields": [
     [
+     "certainly",
+     "scepticism",
+     "american"
+    ],
+    [
      "missile",
      "strike"
-    ],
-    []
+    ]
    ],
    "links": 2
   },
@@ -582,7 +712,7 @@
    "group": 35,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "vetoed:locality",
    "headlines": [
     "Christmas chaos: Wild weather and king tides swamp NSW",
     "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day",
@@ -590,8 +720,16 @@
     "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "thousands",
+     "households",
+     "remain"
+    ],
+    [
+     "destructive",
+     "winds",
+     "major"
+    ]
    ],
    "links": 4
   },
@@ -644,7 +782,9 @@
      "car"
     ],
     [
-     "car"
+     "football",
+     "community",
+     "chorus"
     ]
    ],
    "links": 4
@@ -653,7 +793,7 @@
    "group": 39,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "action_mismatch",
    "headlines": [
     "'End of an era': shoppers mourn David Jones closures",
     "D-Day for David Jones: Nine stores lost as mass closures begin",
@@ -667,8 +807,16 @@
     "Nine David Jones shops close for the last time"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "brand",
+     "australia",
+     "fashion"
+    ],
+    [
+     "brand",
+     "australia",
+     "fashion"
+    ]
    ],
    "links": 13
   },
@@ -686,9 +834,15 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
+     "marcus",
+     "rashford",
+     "first"
     ],
-    []
+    [
+     "marcus",
+     "rashford",
+     "first"
+    ]
    ],
    "links": 6
   },
@@ -750,10 +904,14 @@
     "\u2018No more mediators\u2019: US seeks direct talks with Iran"
    ],
    "expectedSharedFields": [
-    [],
     [
      "strike",
      "data_breach"
+    ],
+    [
+     "president",
+     "vance",
+     "treasury"
     ]
    ],
    "links": 3
@@ -762,7 +920,7 @@
    "group": 44,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "vetoed:piece_opinion",
    "headlines": [
     "Newspoll reveals Labor\u2019s support among women has plunged 10 points to just 25 per cent since May",
     "Newspoll: Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM",
@@ -771,8 +929,16 @@
     "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "fresh",
+     "analysis",
+     "revealed"
+    ],
+    [
+     "prime",
+     "minister",
+     "anthony"
+    ]
    ],
    "links": 7
   },
@@ -822,22 +988,38 @@
     "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "underway",
+     "sunday",
+     "evening"
+    ],
+    [
+     "motorcyclist",
+     "dramatic",
+     "vision"
+    ]
    ],
    "links": 7
   },
   {
    "group": 47,
-   "cardId": "",
-   "merged": false,
-   "diagnosis": "object_missing",
+   "cardId": "ev_8270f64a79cb",
+   "merged": true,
+   "diagnosis": "merged",
    "headlines": [
     "Cricket Australia warned to adapt contracts or lose stars to mega franchise deals"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "players",
+     "union",
+     "warned"
+    ],
+    [
+     "players",
+     "union",
+     "warned"
+    ]
    ],
    "links": 2
   },
@@ -857,9 +1039,15 @@
    ],
    "expectedSharedFields": [
     [
-     "bat"
+     "south",
+     "africa",
+     "ended"
     ],
-    []
+    [
+     "second",
+     "updates",
+     "email"
+    ]
    ],
    "links": 7
   },
@@ -867,14 +1055,22 @@
    "group": 49,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
     "Tobacco crackdown busts hundreds of black market stores"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "multi",
+     "agency",
+     "operation"
+    ],
+    [
+     "operation",
+     "dubbed",
+     "tiana"
+    ]
    ],
    "links": 2
   },
@@ -913,9 +1109,7 @@
     [
      "data_breach"
     ],
-    [
-     "data_breach"
-    ]
+    []
    ],
    "links": 8
   },
@@ -944,7 +1138,7 @@
    "group": 53,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_count",
+   "diagnosis": "vetoed:victim_type",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -961,11 +1155,11 @@
    ],
    "expectedSharedFields": [
     [
-     "jet_ski",
-     "plane"
+     "tree"
     ],
     [
-     "jet_ski"
+     "jet_ski",
+     "jetski"
     ]
    ],
    "links": 16
@@ -980,8 +1174,16 @@
     "Sydney Roosters sign Herbie Farnworth on major deal from 2028 as Dolphins exodus continues"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "sydney",
+     "roosters",
+     "landed"
+    ],
+    [
+     "reigning",
+     "premiers",
+     "fullback"
+    ]
    ],
    "links": 7
   },
@@ -1004,7 +1206,11 @@
     "Renshaw to miss Boxing Day Test, replacement locked in"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "offspinner",
+     "murphy",
+     "first"
+    ],
     []
    ],
    "links": 14
@@ -1042,7 +1248,9 @@
    ],
    "expectedSharedFields": [
     [],
-    []
+    [
+     "strike"
+    ]
    ],
    "links": 5
   },
@@ -1050,14 +1258,22 @@
    "group": 58,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "JK Rowling backs Harry Potter show's Snape casting",
     "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "normally",
+     "author",
+     "approval"
+    ],
+    [
+     "normally",
+     "author",
+     "approval"
+    ]
    ],
    "links": 3
   },
@@ -1065,14 +1281,22 @@
    "group": 59,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "First trailer for The Legend of Zelda movie released",
     "Trailer confirms Sam Neill's posthumous Zelda role"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "neill",
+     "final",
+     "rhoam"
+    ],
+    [
+     "initial",
+     "trailer",
+     "action"
+    ]
    ],
    "links": 2
   },
@@ -1088,8 +1312,16 @@
     "\u2018You had me at hello\u2019: Jelena Dokic, 43, announces engagement to Melbourne partner"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "aussie",
+     "tennis",
+     "favourite"
+    ],
+    [
+     "australia",
+     "known",
+     "former"
+    ]
    ],
    "links": 8
   },
@@ -1108,9 +1340,15 @@
     "\u2018I\u2019m going to sign it\u2019: Trump vows to sign controversial bill amid trade war fears"
    ],
    "expectedSharedFields": [
-    [],
     [
-     "ceasefire"
+     "president",
+     "donald",
+     "trump"
+    ],
+    [
+     "president",
+     "congress",
+     "approved"
     ]
    ],
    "links": 7
@@ -1119,14 +1357,18 @@
    "group": 62,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "action_mismatch",
    "headlines": [
     "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
     "KPMG global bosses approve bailout of scandal-hit Australia business",
     "KPMG global chiefs back bailout of scandal-hit Australian offshoot"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "international",
+     "chiefs",
+     "approved"
+    ],
     []
    ],
    "links": 4
@@ -1173,7 +1415,7 @@
    ],
    "expectedSharedFields": [
     [
-     "missile"
+     "strike"
     ],
     [
      "missile",
@@ -1186,14 +1428,22 @@
    "group": 64,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "vetoed:event_kind",
    "headlines": [
     "Speculation surround Australian superstar Steve Smith retiring in Sydney mounting",
     "Steve Smith retirement rumour swirls as struggling Aussies fuel \u2018end of an era\u2019 claim"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "smith",
+     "taken",
+     "series"
+    ],
+    [
+     "smith",
+     "taken",
+     "series"
+    ]
    ],
    "links": 3
   },
@@ -1231,22 +1481,38 @@
     "\u2018Insane\u2019: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "festivalgoers",
+     "outraged",
+     "pocket"
+    ],
+    [
+     "beyond",
+     "valley",
+     "festivalgoers"
+    ]
    ],
    "links": 8
   },
   {
    "group": 67,
-   "cardId": "",
-   "merged": false,
-   "diagnosis": "object_missing",
+   "cardId": "ev_4604519b6e5f",
+   "merged": true,
+   "diagnosis": "merged",
    "headlines": [
     "Australian box office passes $1bn for first time since 2019 after blockbuster year"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "covid",
+     "gutted",
+     "cinema"
+    ],
+    [
+     "covid",
+     "devastated",
+     "cinemas"
+    ]
    ],
    "links": 2
   },
@@ -1254,14 +1520,22 @@
    "group": 68,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "action_mismatch",
    "headlines": [
     "Rescuers race to find survivors after deadly building collapse in Germany",
     "Search for survivors after German building collapse"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "rescue",
+     "workers",
+     "attempting"
+    ],
+    [
+     "three",
+     "missing",
+     "german"
+    ]
    ],
    "links": 2
   },
@@ -1333,14 +1607,22 @@
    "group": 72,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
     "Trump trade watchdog urges new tariff hit to Australian lamb"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "australian",
+     "sheep",
+     "producers"
+    ],
+    [
+     "international",
+     "trade",
+     "commission"
+    ]
    ],
    "links": 2
   },
@@ -1348,14 +1630,21 @@
    "group": 73,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Australia faces spin crisis ahead of India tour after another batting collapse",
     "In a spin: Aussies\u2019 issue again exposed"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "aussies",
+     "doctor"
+    ],
+    [
+     "australia",
+     "ripped",
+     "apart"
+    ]
    ],
    "links": 5
   },
@@ -1382,7 +1671,7 @@
    "group": 75,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "place_missing",
    "headlines": [
     "Ex-social media star Paul suffers another brutal defeat",
     "Jake Paul vows to fight on after \u2018embarrassing\u2019 knockout loss to Doumb\u00e9",
@@ -1390,8 +1679,16 @@
     "OUT COLD! Jake Paul v Cedric Doumbe: Highlights"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "suffered",
+     "stunning",
+     "knockout"
+    ],
+    [
+     "concussion",
+     "protocol",
+     "defeat"
+    ]
    ],
    "links": 4
   },
@@ -1422,13 +1719,21 @@
    "group": 77,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "action_mismatch",
    "headlines": [
     "Wet and chilly Christmas but spirit of giving strong"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "windy",
+     "christmas",
+     "australia"
+    ],
+    [
+     "australians",
+     "experiencing",
+     "coldest"
+    ]
    ],
    "links": 2
   },
@@ -1513,7 +1818,7 @@
    ],
    "expectedSharedFields": [
     [
-     "missile"
+     "strike"
     ],
     [
      "missile",
@@ -1526,7 +1831,7 @@
    "group": 81,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_count",
+   "diagnosis": "vetoed:victim_type",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1543,11 +1848,11 @@
    ],
    "expectedSharedFields": [
     [
-     "jet_ski",
-     "plane"
+     "tree"
     ],
     [
-     "jet_ski"
+     "jet_ski",
+     "jetski"
     ]
    ],
    "links": 16
@@ -1556,7 +1861,7 @@
    "group": 82,
    "cardId": "",
    "merged": false,
-   "diagnosis": "object_missing",
+   "diagnosis": "action_mismatch",
    "headlines": [
     "'End of an era': shoppers mourn David Jones closures",
     "D-Day for David Jones: Nine stores lost as mass closures begin",
@@ -1571,8 +1876,16 @@
     "Nine David Jones shops close for the last time"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "brand",
+     "australia",
+     "fashion"
+    ],
+    [
+     "brand",
+     "australia",
+     "fashion"
+    ]
    ],
    "links": 15
   },
@@ -1580,7 +1893,7 @@
    "group": 83,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:object_state",
+   "diagnosis": "vetoed:piece_opinion",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -1609,9 +1922,13 @@
    ],
    "expectedSharedFields": [
     [
-     "boat"
+     "boat",
+     "boat_capsize"
     ],
-    []
+    [
+     "boat",
+     "boat_capsize"
+    ]
    ],
    "links": 40
   },
@@ -1631,7 +1948,7 @@
      "plane"
     ],
     [
-     "flight"
+     "plane"
     ]
    ],
    "links": 5
@@ -1683,20 +2000,19 @@
    "links": 3
   }
  ],
- "recallReal84": 17,
+ "recallReal84": 19,
  "realGroups": 81,
  "diagnosisCounts": {
-  "object_missing": 29,
+  "no_candidate:no_shared_identity": 7,
+  "place_missing": 21,
   "no_candidate:time_window": 3,
-  "no_candidate:no_shared_identity": 4,
-  "vetoed:victim_count": 3,
-  "place_missing": 7,
+  "action_mismatch": 10,
+  "vetoed:victim_count": 1,
   "no_record": 2,
-  "action_mismatch": 3,
   "vetoed:piece_live_blog": 7,
-  "vetoed:object_state": 2,
-  "vetoed:piece_opinion": 2,
-  "vetoed:locality": 1,
-  "vetoed:event_kind": 1
+  "vetoed:piece_opinion": 5,
+  "vetoed:locality": 2,
+  "vetoed:victim_type": 2,
+  "vetoed:event_kind": 2
  }
 }

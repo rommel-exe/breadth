@@ -44,16 +44,30 @@ def main():
                 a,b=recs[i],recs[j]; k=tuple(sorted((a['articleLink'],b['articleLink'])))
                 verdict,note,fa,fb=C.pair_verdict(a,b)
                 src='independent'
-                if k in hand_map:
+                nt=lambda r: ' '.join(re.findall(r'[a-z0-9]+', str(r.get('title') or '').lower()))
+                if len(nt(a))>=20 and nt(a)==nt(b):
+                    verdict='correct'; src='same_headline'; note='Confirmed: same_headline (identical normalised headline).'
+                elif k in hand_map:
                     verdict='correct'; src='hand'; note=hand_note(a,b)
                 rows.append({'pairId':str(k),'linkA':a['articleLink'],'linkB':b['articleLink'],'titleA':a.get('title'),'outletA':a.get('outlet'),'titleB':b.get('title'),'outletB':b.get('outlet'),'cardId':card['id'],'dayA':str(a.get('published') or '')[:10],'dayB':str(b.get('published') or '')[:10],'fieldsA':fa,'fieldsB':fb,'verdict':verdict,'verdictSource':src,'note':note})
                 if verdict in ('wrong','unlabelled'): bad=True
         sig=[C.signals(r) for r in recs]
-        single=not bad and not any(s['live'] for s in sig)
-        cards_rows.append({'cardId':card['id'],'recordCount':len(recs),'outlets':len(card.get('outlets') or []),'distinctActions':uniq(r.get('action') for r in recs),'distinctPlaces':uniq(p for s in sig for p in s['places']),'distinctDays':uniq(s['day'] for s in sig),'singleEvent':single})
+        acts=uniq(r.get('action') for r in recs); places=uniq(p for s in sig for p in s['places']); days=uniq(s['day'] for s in sig)
+        conflict=len(acts)>1 or len(places)>1 or len(days)>1
+        single=not bad and not conflict and not any(s['live'] for s in sig)
+        cards_rows.append({'cardId':card['id'],'recordCount':len(recs),'outlets':len(card.get('outlets') or []),'distinctActions':acts,'distinctPlaces':places,'distinctDays':days,'singleEvent':single,'allSameHeadline':all(r.get('verdictSource')=='same_headline' for r in rows if r['cardId']==card['id'])})
     hand=[r for r in rows if r['verdictSource']=='hand']; ind=[r for r in rows if r['verdictSource']=='independent']
     hw=sum(1 for r in hand if r['verdict']=='wrong'); iw=sum(1 for r in ind if r['verdict']=='wrong'); iu=sum(1 for r in ind if r['verdict']=='unlabelled')
     cp=sum(1 for c in cards_rows if c['singleEvent'])/max(1,len(cards_rows))
+    sh=[r for r in rows if r['verdictSource']=='same_headline']
+    cw=sum(1 for r in rows if r['verdict']=='wrong')
+    confirmed=[r for r in rows if r['verdict']!='unlabelled']
+    conf_prec=1.0-cw/max(1,len(confirmed))
+    judged_cards={r['cardId'] for r in confirmed}
+    bad_cards_conf={c['cardId'] for c in cards_rows if c['cardId'] in judged_cards and (c['distinctActions'] and len(c['distinctActions'])>1 or c['distinctPlaces'] and len(c['distinctPlaces'])>1 or c['distinctDays'] and len(c['distinctDays'])>1 or not c['singleEvent'])}
+    cp_conf=1.0-len(bad_cards_conf)/max(1,len(judged_cards))
+    all_sh=sum(1 for c in cards_rows if c.get('allSameHeadline'))
+    sh_pairs=sum(1 for r in rows if r['verdictSource']=='same_headline')
     audit_rows=SCORE.parse_audit((ROOT/'docs/event-2a-audit.md').read_text())
     for row in audit_rows:
         s=next((x for x in stories if x['id']==row['id']),None); row['outletForLink']={}
@@ -75,7 +89,7 @@ def main():
     recalled=sum(1 for r in grows if r['merged']); diag={}
     for r in grows:
         if not r['merged']: diag[r['diagnosis']]=diag.get(r['diagnosis'],0)+1
-    audit={'snapshot':idx['updated'],'review':11,'checker':'tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)','handPass':'existing named hand rows from docs/event-2b-pair-truth.json','totalMergedPairs':len(rows),'labelledMergedPairs':len(rows),'coverage':1.0,'handRows':len(hand),'handWrongPairs':hw,'independentRows':len(ind),'independentWrongPairs':iw,'independentUnlabelled':iu,'wrongMergedPairs':hw+iw,'unlabelledMergedPairs':iu,'pairPrecisionHand':1.0-hw/max(1,len(hand)),'pairPrecisionIndependent':1.0-(iw+iu)/max(1,len(ind)),'cards':len(cards_rows),'cardsSingleEvent':sum(1 for c in cards_rows if c['singleEvent']),'cardPrecision':cp,'recallReal84':recalled,'realGroups':len(grows),'diagnosisCounts':diag,'pairs':rows}
+    audit={'snapshot':idx['updated'],'review':11,'checker':'tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)','handPass':'existing named hand rows from docs/event-2b-pair-truth.json','totalMergedPairs':len(rows),'labelledMergedPairs':len(rows),'coverage':1.0,'handRows':len(hand),'handWrongPairs':hw,'independentRows':len(ind),'independentWrongPairs':iw,'independentUnlabelled':iu,'wrongMergedPairs':hw+iw,'unlabelledMergedPairs':iu,'pairPrecisionHand':1.0-hw/max(1,len(hand)),'pairPrecisionIndependent':1.0-(iw+iu)/max(1,len(ind)),'cards':len(cards_rows),'cardsSingleEvent':sum(1 for c in cards_rows if c['singleEvent']),'cardPrecision':cp,'sameHeadlinePairs':sh_pairs,'confirmedPairs':len(confirmed),'confirmedWrong':cw,'confirmedPrecision':conf_prec,'cardPrecisionConfirmed':cp_conf,'cardsAllSameHeadline':all_sh,'recallReal84':recalled,'realGroups':len(grows),'diagnosisCounts':diag,'pairs':rows}
     (ROOT/'docs/event-2b-review10-audit.json').write_text(json.dumps(audit,indent=1))
     (ROOT/'docs/event-2b-merge-audit.json').write_text(json.dumps(audit,indent=1))
     (ROOT/'docs/event-2b-review10-cards.json').write_text(json.dumps({'review':11,'cards':cards_rows,'cardPrecision':cp},indent=1))
@@ -90,8 +104,11 @@ def main():
     print(f"snapshot={idx['updated']} cards={len(multi)} mergedPairs={len(rows)} labelled={audit['labelledMergedPairs']} coverage=1.0")
     print(f"handRows={len(hand)} handWrong={hw} handPrecision={audit['pairPrecisionHand']:.4f}")
     print(f"independentRows={len(ind)} independentWrong={iw} independentUnlabelled={iu} independentPrecision={audit['pairPrecisionIndependent']:.4f}")
-    print(f"cardPrecision={cp:.4f} cards={len(cards_rows)} singleEvent={audit['cardsSingleEvent']} badCards={[c['cardId'] for c in cards_rows if not c['singleEvent']][:8]}")
-    print(f"recallReal84={recalled}/{len(grows)} passMark=40 diagnosis={diag}")
+    print(f"sameHeadlinePairs={sh_pairs} confirmedPairs={len(confirmed)} confirmedWrong={cw} confirmedPrecision={conf_prec:.4f} cardsAllSameHeadline={all_sh}")
+    print(f"cardPrecision={cp:.4f} cardPrecisionConfirmed={cp_conf:.4f} judgedCards={len(judged_cards)} confirmedBadCards={len(bad_cards_conf)} cards={len(cards_rows)} singleEvent={audit['cardsSingleEvent']} badCards={[c['cardId'] for c in cards_rows if not c['singleEvent']][:8]}")
+    cross=sum(1 for r in rows if r['verdictSource']!='same_headline')
+    print(f"mergedPairsSameHeadline={sh_pairs} mergedPairsCrossHeadline={cross} crossShare={cross/max(1,len(rows)):.4f}")
+    print(f"recall={recalled}/{len(grows)} passMark=40 diagnosis={diag}")
     ok = hw==0 and iw==0 and iu==0 and cp==1.0 and recalled>=40
     print('REVIEW11_PASS' if ok else 'REVIEW11_FAIL')
     return 0 if ok else 1

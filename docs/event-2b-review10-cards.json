@@ -15,7 +15,8 @@
     "2026-12-22",
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_310e303bdb3d",
@@ -29,7 +30,8 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_992d9ba91752",
@@ -42,7 +44,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_f482bbaa4a3a",
@@ -59,7 +62,8 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_fff559603d84",
@@ -76,7 +80,8 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_3535b0ed6592",
@@ -87,7 +92,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_daa4e539660e",
@@ -102,7 +108,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_04af68a8891e",
@@ -113,7 +120,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_238027bc2dc6",
@@ -126,7 +134,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_245263576ce6",
@@ -139,7 +148,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e15e60d9f80d",
@@ -154,7 +164,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_547dbc6c5249",
@@ -170,7 +181,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_a3dfa2b6968a",
@@ -186,7 +198,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_1b9a9eb18aa0",
@@ -197,7 +210,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1326c7aab1b2",
@@ -210,7 +224,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0b180c128f6c",
@@ -221,7 +236,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e81854d65bbd",
@@ -235,7 +251,8 @@
     "2026-12-24",
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_9937ed4066a5",
@@ -250,7 +267,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_40c7fd012c34",
@@ -261,7 +279,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f39656a4751c",
@@ -274,7 +293,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_130cb969f532",
@@ -290,7 +310,8 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c739dfcf5636",
@@ -301,7 +322,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7af35a8d951f",
@@ -312,7 +334,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_647a42e478e0",
@@ -327,7 +350,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6edaf288de1e",
@@ -338,7 +362,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_36423d8122b5",
@@ -351,7 +376,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_794fcb566740",
@@ -364,7 +390,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_bb999d04b0b2",
@@ -375,7 +402,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_70e21ebba445",
@@ -391,7 +419,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_783fe50b337f",
@@ -410,7 +439,8 @@
     "2026-12-25",
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_0b671bb3f54c",
@@ -423,7 +453,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_87cbb1aaca50",
@@ -438,7 +469,8 @@
     "2026-12-24",
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_273c7949ef06",
@@ -453,7 +485,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e36d9ac5b57c",
@@ -464,7 +497,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2bf5bbe39de6",
@@ -477,7 +511,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3d714d49f4ff",
@@ -490,7 +525,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c87c82bb7d11",
@@ -501,7 +537,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c8e4debb75cd",
@@ -514,7 +551,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4f82d4d3e4b4",
@@ -530,7 +568,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ea966a2188f2",
@@ -541,7 +580,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_72e49965a358",
@@ -552,7 +592,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0226c9516f40",
@@ -563,7 +604,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_063caf4f59fa",
@@ -574,7 +616,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_76348cd430ba",
@@ -585,22 +628,25 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_43388514f2f9",
-   "recordCount": 2,
-   "outlets": 2,
+   "cardId": "ev_3d684457032a",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "approval_licence"
    ],
    "distinctPlaces": [
+    "australia",
     "australian"
    ],
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_59125446591c",
@@ -618,7 +664,8 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_b92fa6b93fa5",
@@ -631,7 +678,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2a4a443a0a89",
@@ -644,7 +692,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_19040f60b39d",
@@ -657,7 +706,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0436fae18056",
@@ -672,7 +722,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_50d63767d7d8",
@@ -687,7 +738,8 @@
     "2026-12-24",
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_7a6c9347796c",
@@ -698,7 +750,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_addca0ea2ded",
@@ -709,7 +762,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_eaf4fc976a86",
@@ -722,7 +776,8 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_544c73c4925f",
@@ -736,7 +791,8 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7723bdeaae89",
@@ -753,7 +809,8 @@
     "2026-12-25",
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_d705c9c95663",
@@ -769,7 +826,8 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_b237afbe7f3c",
@@ -786,7 +844,8 @@
     "2026-12-25",
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_6e6c7967069d",
@@ -797,7 +856,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a5ee5bc97b9c",
@@ -808,7 +868,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_bef8cddcc708",
@@ -823,7 +884,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_822337423a40",
@@ -836,7 +898,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5a815ddabfb4",
@@ -851,7 +914,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d84048be63e9",
@@ -866,7 +930,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_01cf87946607",
@@ -881,7 +946,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_534c5f19d928",
@@ -894,7 +960,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b359a8122148",
@@ -907,7 +974,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_20ee1b5af5ed",
@@ -918,7 +986,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8aaac1490eb1",
@@ -931,7 +1000,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0ebd32fee42e",
@@ -942,7 +1012,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ea7130977129",
@@ -953,7 +1024,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_70175f5b4684",
@@ -964,7 +1036,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9030c11dda5c",
@@ -979,7 +1052,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dcb2d379fb76",
@@ -992,7 +1066,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_78b7893a5717",
@@ -1003,7 +1078,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ab901e6e12ab",
@@ -1016,7 +1092,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c371bb457d46",
@@ -1029,7 +1106,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6f5dee083066",
@@ -1040,7 +1118,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5fd910a6570a",
@@ -1051,7 +1130,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3345a896fe15",
@@ -1064,7 +1144,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c88e7259056a",
@@ -1077,7 +1158,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a090454927e5",
@@ -1092,7 +1174,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d1532ea3d5cc",
@@ -1105,7 +1188,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a948cfd283cf",
@@ -1116,7 +1200,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_714527b4f310",
@@ -1131,7 +1216,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_196cfa2d2753",
@@ -1144,7 +1230,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_057ecb7c782c",
@@ -1155,7 +1242,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a5051bc599b8",
@@ -1166,7 +1254,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b2d97215eee6",
@@ -1182,7 +1271,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_41b49a92e640",
@@ -1195,7 +1285,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c55a605d2377",
@@ -1206,7 +1297,8 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8b16aac3c354",
@@ -1223,7 +1315,8 @@
     "2026-12-25",
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_c2cae34a7cf0",
@@ -1240,7 +1333,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_747b9d5b8ec1",
@@ -1255,7 +1349,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_c7241508d336",
@@ -1266,7 +1361,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c0b4d2f5980c",
@@ -1280,7 +1376,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_e42552cdf7f7",
@@ -1293,7 +1390,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a699ca395ca8",
@@ -1306,7 +1404,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_532dbdc16c36",
@@ -1323,7 +1422,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_1a539f16aca0",
@@ -1336,7 +1436,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_61f49db059e9",
@@ -1351,11 +1452,12 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_5c21c6a856fb",
-   "recordCount": 6,
+   "cardId": "ev_1a0988da2c70",
+   "recordCount": 7,
    "outlets": 6,
    "distinctActions": [
     "death",
@@ -1369,7 +1471,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_2f655cc087bb",
@@ -1382,7 +1485,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_484bb848c5f1",
@@ -1397,7 +1501,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_daffede9560d",
@@ -1410,7 +1515,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_220e58caed5b",
@@ -1423,7 +1529,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_65fd372e44c1",
@@ -1436,7 +1543,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_95c948d2790d",
@@ -1447,7 +1555,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6e16b434d8df",
@@ -1461,7 +1570,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_71a319c23f47",
@@ -1477,7 +1587,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_63e0549fd403",
@@ -1492,7 +1603,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_4804b7501033",
@@ -1506,7 +1618,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_ae74aef66e98",
@@ -1524,7 +1637,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_04254812cef0",
@@ -1537,7 +1651,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8a13b661382e",
@@ -1553,7 +1668,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6eb61128c423",
@@ -1569,7 +1685,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_059ac14b194b",
@@ -1582,7 +1699,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_bd720349df53",
@@ -1593,7 +1711,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_664cb2894a44",
@@ -1606,7 +1725,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_66aabc076f3b",
@@ -1617,7 +1737,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9f7a0ccfb6c5",
@@ -1635,7 +1756,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_467f86005bb2",
@@ -1653,7 +1775,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_522accc32f30",
@@ -1674,7 +1797,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_f13d82055510",
@@ -1687,7 +1811,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b3a0cfb33b89",
@@ -1702,7 +1827,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_98dc1b5cc91e",
@@ -1713,7 +1839,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_233446b5f329",
@@ -1728,7 +1855,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_68a6b774ad34",
@@ -1741,7 +1869,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_0a7a3c2a051b",
@@ -1757,7 +1886,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_3c1281481118",
@@ -1773,7 +1903,8 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_ec7af1aa9fd6",
@@ -1786,7 +1917,8 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e4ab20565608",
@@ -1799,7 +1931,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_40f1fd512d62",
@@ -1812,7 +1945,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7309404fcb0d",
@@ -1823,7 +1957,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0a4ff135e83a",
@@ -1836,7 +1971,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_47faf75ad574",
@@ -1847,7 +1983,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c2ccbb530461",
@@ -1858,7 +1995,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f574ebea1e69",
@@ -1872,7 +2010,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_131eb0e71859",
@@ -1883,7 +2022,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_17a5ed9928cb",
@@ -1894,7 +2034,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8ac9c1f16e2e",
@@ -1905,7 +2046,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_600d367420a5",
@@ -1918,7 +2060,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a14d1a3886a1",
@@ -1929,7 +2072,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6e3271c3c82b",
@@ -1940,7 +2084,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5cbeebdc6c1c",
@@ -1951,7 +2096,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3dfb7cf24041",
@@ -1964,7 +2110,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a26fb2863e64",
@@ -1975,7 +2122,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_cf31a657adce",
@@ -1988,7 +2136,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3ea137c1b22f",
@@ -2001,7 +2150,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a9befb86ad7f",
@@ -2015,7 +2165,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e0aa02d284ef",
@@ -2026,7 +2177,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c7a4cba00ddb",
@@ -2037,7 +2189,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6c3f75a4bd3f",
@@ -2050,7 +2203,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_00cb7ae0da48",
@@ -2061,7 +2215,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c06ae7d63907",
@@ -2074,7 +2229,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a1516a498f47",
@@ -2085,7 +2241,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_60137ada8bf9",
@@ -2096,7 +2253,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_55e2535d9177",
@@ -2109,7 +2267,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a944b9c9a84b",
@@ -2120,7 +2279,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7b3c9ec29e6d",
@@ -2133,7 +2293,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b74bbf8fe06e",
@@ -2144,7 +2305,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2b2f14ab9032",
@@ -2157,7 +2319,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2ba59f9b80c8",
@@ -2170,7 +2333,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f3b613358429",
@@ -2181,7 +2345,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_07d6bbbaf428",
@@ -2194,11 +2359,12 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_cea97b01b3d0",
-   "recordCount": 2,
+   "cardId": "ev_a4f9c2f4e97b",
+   "recordCount": 4,
    "outlets": 2,
    "distinctActions": [
     "match_result"
@@ -2209,7 +2375,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_0de3b3dbacc3",
@@ -2222,7 +2389,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a00c53f43577",
@@ -2233,7 +2401,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_cbef45086438",
@@ -2246,7 +2415,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_763c91d0ab1a",
@@ -2257,7 +2427,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7823e54b8038",
@@ -2270,7 +2441,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8a3444a9adad",
@@ -2283,7 +2455,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_05cc9646f959",
@@ -2294,7 +2467,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_15ce28fc2c17",
@@ -2309,7 +2483,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_83e5b2e3dbf3",
@@ -2320,7 +2495,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_30cd700bf380",
@@ -2333,7 +2509,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ee0ac8363b5e",
@@ -2346,7 +2523,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_754d01f4b4b4",
@@ -2362,7 +2540,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_18eeef4456ab",
@@ -2375,7 +2554,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d5bdb04b901c",
@@ -2386,7 +2566,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5d273b4363f2",
@@ -2397,7 +2578,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_860e7fb49021",
@@ -2410,7 +2592,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d96893f77af2",
@@ -2421,7 +2604,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_75c49474584f",
@@ -2434,7 +2618,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7b72d3085d51",
@@ -2449,22 +2634,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
-  },
-  {
-   "cardId": "ev_13a1e73435e2",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [
-    "mcg"
-   ],
-   "distinctDays": [
-    "2026-12-27"
-   ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dbb2410958c1",
@@ -2475,7 +2646,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_064de1c54c0f",
@@ -2486,7 +2658,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_719751e7cca6",
@@ -2497,7 +2670,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_44057e53b231",
@@ -2508,7 +2682,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d43843f42423",
@@ -2521,7 +2696,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e1a705eb7c24",
@@ -2532,7 +2708,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_206a28482580",
@@ -2543,7 +2720,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d79b754a7deb",
@@ -2556,7 +2734,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_192e560bd115",
@@ -2567,7 +2746,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d3252d89be62",
@@ -2583,21 +2763,26 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
-   "cardId": "ev_d85a990852b1",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_ef6cdba25371",
+   "recordCount": 8,
+   "outlets": 4,
    "distinctActions": [
     "match_result"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "distinctDays": [
     "2026-12-27",
+    "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_2bfce3081e92",
@@ -2610,7 +2795,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5939947a1eee",
@@ -2621,7 +2807,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4402f54df451",
@@ -2632,7 +2819,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b8817cbfbbac",
@@ -2645,7 +2833,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2428db656341",
@@ -2658,7 +2847,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_36cd394bd275",
@@ -2671,7 +2861,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_12ef8c36b26c",
@@ -2684,7 +2875,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ed2fe70b984e",
@@ -2695,7 +2887,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d54bf3a8c10b",
@@ -2708,7 +2901,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2469ddb23415",
@@ -2723,7 +2917,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0933036fed88",
@@ -2736,7 +2931,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c1fd47768552",
@@ -2749,7 +2945,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1923ca2ead41",
@@ -2764,7 +2961,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_11361597ec22",
@@ -2777,7 +2975,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7a1ca02c8c69",
@@ -2788,7 +2987,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6339627e91a3",
@@ -2802,7 +3002,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7980daaf87b7",
@@ -2813,7 +3014,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d90664778ffe",
@@ -2826,7 +3028,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_53bdd5b5fc46",
@@ -2846,7 +3049,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_8152d5802ce7",
@@ -2861,7 +3065,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_59cdca9b7079",
@@ -2874,7 +3079,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_13e247676303",
@@ -2887,7 +3093,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0817d4c755c7",
@@ -2900,7 +3107,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7a0a73712d1c",
@@ -2911,7 +3119,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dfff854335a7",
@@ -2927,7 +3136,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_ea9212e7f64d",
@@ -2944,7 +3154,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ae26e64624c6",
@@ -2959,7 +3170,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_851de570913e",
@@ -2980,7 +3192,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_a2346d5b0599",
@@ -2991,7 +3204,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8ac8b205f997",
@@ -3002,7 +3216,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e2e06f34ab00",
@@ -3013,7 +3228,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6c1bebb4fc80",
@@ -3026,7 +3242,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_064fe3afa471",
@@ -3037,7 +3254,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_fd063872133f",
@@ -3050,7 +3268,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3a537b62d8a7",
@@ -3061,7 +3280,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dfa4ccddaf4e",
@@ -3074,7 +3294,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_74a2f7b282e3",
@@ -3085,7 +3306,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0387ae8c5c40",
@@ -3100,7 +3322,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_47387a85d20b",
@@ -3113,7 +3336,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_83af1399c7fe",
@@ -3124,7 +3348,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_58c9d92015e5",
@@ -3135,7 +3360,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c281dd40205e",
@@ -3146,7 +3372,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4553972948e7",
@@ -3161,7 +3388,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4287f45887ee",
@@ -3174,7 +3402,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c5b1e4049cbe",
@@ -3187,7 +3416,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_0f56211d677b",
@@ -3198,7 +3428,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_58f3cf801472",
@@ -3209,7 +3440,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_bb4415fafa69",
@@ -3222,7 +3454,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0cae1b251dc0",
@@ -3235,7 +3468,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f4f18a67bf40",
@@ -3249,7 +3483,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_00f3bf90c94d",
@@ -3262,7 +3497,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7b076bb50dcf",
@@ -3275,7 +3511,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5b1f9702bfae",
@@ -3286,7 +3523,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_247115f5c6e8",
@@ -3297,7 +3535,23 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_8270f64a79cb",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_95551ed96ecf",
@@ -3312,7 +3566,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_234fd1b122ed",
@@ -3327,7 +3582,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_98348c005e00",
@@ -3342,7 +3598,8 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_923d5df16c29",
@@ -3357,7 +3614,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_46ba3077e8f7",
@@ -3373,7 +3631,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b44c7ebed1a6",
@@ -3390,7 +3649,8 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_a375d7a3e936",
@@ -3403,7 +3663,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_fc0065ec5314",
@@ -3419,7 +3680,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_1b896c1a8430",
@@ -3439,7 +3701,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_f028711ac68a",
@@ -3452,7 +3715,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_5b7f3d29eecf",
@@ -3465,7 +3729,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f2a9873f87e9",
@@ -3476,7 +3741,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4f3be0ccf241",
@@ -3489,7 +3755,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c5228e236ec2",
@@ -3502,7 +3769,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ae4218a59168",
@@ -3513,7 +3781,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e169ec76d3b5",
@@ -3526,7 +3795,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_57716cf8d5ea",
@@ -3537,7 +3807,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2983d8678fe9",
@@ -3550,7 +3821,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d14dfc310faa",
@@ -3561,7 +3833,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b659d9a36042",
@@ -3572,7 +3845,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_21910205d8cf",
@@ -3583,7 +3857,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4a01b51860ba",
@@ -3594,7 +3869,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dc65ff4d0f45",
@@ -3607,7 +3883,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_cb124551fe4d",
@@ -3618,7 +3895,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2295b62fa805",
@@ -3629,7 +3907,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_828bf14b3026",
@@ -3640,7 +3919,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dd2b20d4f014",
@@ -3651,7 +3931,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_daebc2d37094",
@@ -3662,7 +3943,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1058fcbf8466",
@@ -3675,7 +3957,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_869649006f56",
@@ -3686,7 +3969,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_bd3d5dd0c600",
@@ -3697,7 +3981,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f37da0d4816c",
@@ -3708,7 +3993,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b272101ff1ee",
@@ -3721,7 +4007,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b8fb59f32eb6",
@@ -3734,7 +4021,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_459d35c12090",
@@ -3745,7 +4033,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8bac3e5a17de",
@@ -3760,7 +4049,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_df4112d8a1d6",
@@ -3771,7 +4061,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f55e8219a1ee",
@@ -3782,7 +4073,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b17f7110704e",
@@ -3795,7 +4087,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b5238fbbad13",
@@ -3812,7 +4105,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_4c19ba2eb695",
@@ -3829,7 +4123,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_55aca4fc0ab6",
@@ -3842,7 +4137,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d8b48f167bf2",
@@ -3857,7 +4153,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_c9ed9bb959bc",
@@ -3868,7 +4165,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3693b9f78d48",
@@ -3883,7 +4181,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a4318864115b",
@@ -3896,7 +4195,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_aa95013d93e1",
@@ -3907,7 +4207,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_338c6c62125f",
@@ -3920,7 +4221,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_53ffe9ea0faa",
@@ -3933,7 +4235,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_059aab13d37b",
@@ -3944,7 +4247,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8c33be5921b6",
@@ -3955,7 +4259,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b5131b45ff79",
@@ -3968,7 +4273,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_eb49fa16972d",
@@ -3983,7 +4289,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_9abe36d4b03d",
@@ -3996,7 +4303,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_e147e21f5c61",
@@ -4009,7 +4317,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_560657da36d8",
@@ -4020,7 +4329,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9411e5132705",
@@ -4031,7 +4341,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d6198c253010",
@@ -4042,7 +4353,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ed912e2a6ba5",
@@ -4053,7 +4365,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8eef4d4d8684",
@@ -4064,7 +4377,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ca1453d4cae2",
@@ -4077,7 +4391,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ad977e35d0a9",
@@ -4090,7 +4405,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9b71f7d6bb6a",
@@ -4101,7 +4417,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_93f053e2a6bd",
@@ -4116,7 +4433,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_091492934125",
@@ -4131,7 +4449,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0dee8a956a11",
@@ -4144,7 +4463,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5b4c92d879ad",
@@ -4157,7 +4477,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_893228bb34ef",
@@ -4170,7 +4491,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_44401e735db7",
@@ -4181,7 +4503,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4793fe1d28df",
@@ -4198,7 +4521,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_94a8e11896ac",
@@ -4209,7 +4533,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9228a652412c",
@@ -4220,7 +4545,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1154e1124ecd",
@@ -4231,7 +4557,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_08386a997777",
@@ -4242,7 +4569,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_470ef30dec50",
@@ -4253,7 +4581,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dd13f985b343",
@@ -4266,7 +4595,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_023f3150a19e",
@@ -4277,7 +4607,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_27138dbebe19",
@@ -4290,7 +4621,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_55e35df463f4",
@@ -4301,7 +4633,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3e76aa762ac1",
@@ -4314,7 +4647,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2d224b584e19",
@@ -4327,7 +4661,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1ea301f91753",
@@ -4338,7 +4673,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_321924b212ec",
@@ -4349,7 +4685,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a9337ae89eea",
@@ -4364,7 +4701,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_835db31c1c9d",
@@ -4375,7 +4713,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ed56de520d18",
@@ -4388,7 +4727,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2d6118fecd0c",
@@ -4401,7 +4741,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_18eac8f21efc",
@@ -4412,7 +4753,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ace157b0feed",
@@ -4427,7 +4769,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3c186c58370a",
@@ -4440,7 +4783,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a3da3cd1a8c7",
@@ -4451,7 +4795,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f00ebf1c9bf9",
@@ -4464,7 +4809,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ac3a496465da",
@@ -4477,7 +4823,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_cf981cd59785",
@@ -4492,7 +4839,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1af7581fe856",
@@ -4507,7 +4855,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_6393b5e1061c",
@@ -4524,7 +4873,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_707bb9ce0e0b",
@@ -4537,20 +4887,23 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_b5925b2212e5",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_4604519b6e5f",
+   "recordCount": 4,
+   "outlets": 4,
    "distinctActions": [
     "business_result"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_74a3792d85d7",
@@ -4561,7 +4914,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9497a9e7e5fe",
@@ -4572,7 +4926,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9e1ae9085dff",
@@ -4583,7 +4938,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_845e73c77626",
@@ -4597,7 +4953,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1b8be8de5620",
@@ -4608,7 +4965,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_aa126f4c6085",
@@ -4619,7 +4977,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_33f5e76809ee",
@@ -4635,7 +4994,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_4a7d3bd93147",
@@ -4646,7 +5006,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3adc9d08790e",
@@ -4659,7 +5020,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0014897b4834",
@@ -4672,7 +5034,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_0fcb9179c59a",
@@ -4685,7 +5048,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c7a457a6793e",
@@ -4698,11 +5062,12 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
-   "cardId": "ev_8d93615350ad",
-   "recordCount": 6,
+   "cardId": "ev_ac48e2032d36",
+   "recordCount": 7,
    "outlets": 6,
    "distinctActions": [
     "resignation_appointment"
@@ -4712,7 +5077,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_02618acbd481",
@@ -4723,7 +5089,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4a8ba7e49b29",
@@ -4736,7 +5103,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4f988674fca2",
@@ -4747,7 +5115,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_129731552f17",
@@ -4760,7 +5129,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_239d9513e4b4",
@@ -4776,7 +5146,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8cd57d7838d4",
@@ -4789,7 +5160,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5ce4933afe68",
@@ -4802,7 +5174,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a5f30e5ba2e4",
@@ -4815,7 +5188,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_42c1e9c2db60",
@@ -4826,7 +5200,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a2d4c0d6b612",
@@ -4837,7 +5212,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c3534b96cacf",
@@ -4848,7 +5224,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7194258bcbbe",
@@ -4859,7 +5236,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f675223f6c3a",
@@ -4870,7 +5248,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_fa53ddf3cca3",
@@ -4883,7 +5262,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1998bac4f922",
@@ -4894,7 +5274,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ea97ad32aa99",
@@ -4905,7 +5286,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_3d36a323d5b6",
@@ -4916,7 +5298,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2fb436c917b0",
@@ -4927,7 +5310,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1f64351cc29e",
@@ -4938,7 +5322,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_31ec065fcf33",
@@ -4949,7 +5334,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7c26f4c3e8f5",
@@ -4962,7 +5348,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_09c5d859c1ac",
@@ -4977,7 +5364,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_61da886d269e",
@@ -4990,7 +5378,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6f42cb3fc1d7",
@@ -5003,7 +5392,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5f282b0f1f6b",
@@ -5019,7 +5409,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f3ddd3ec4a75",
@@ -5030,7 +5421,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7bf26ca6a4be",
@@ -5045,7 +5437,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5a835b41fa5f",
@@ -5060,7 +5453,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b3f8b296783c",
@@ -5075,7 +5469,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_00b24be83d22",
@@ -5089,7 +5484,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_2f943a518af0",
@@ -5104,7 +5500,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_77889c0d5a63",
@@ -5117,7 +5514,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_68e56546b435",
@@ -5132,7 +5530,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_cddfe101cea1",
@@ -5143,7 +5542,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9e29fd982295",
@@ -5156,7 +5556,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_aa01d3d5a530",
@@ -5169,7 +5570,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f0b2361a88ec",
@@ -5184,7 +5586,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2f1bd7d423b2",
@@ -5199,7 +5602,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_91cb0173a11d",
@@ -5213,20 +5617,8 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true
-  },
-  {
-   "cardId": "ev_1cd634624a26",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5917488bf3fd",
@@ -5239,7 +5631,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2d9c9bdab23a",
@@ -5250,7 +5643,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_c9e5af2d2bb4",
@@ -5265,7 +5659,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a4adaa275a73",
@@ -5280,7 +5675,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7d84784671ff",
@@ -5293,7 +5689,8 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_438ae783b5c8",
@@ -5304,7 +5701,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_bd927e869309",
@@ -5315,7 +5713,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_90818c7686a6",
@@ -5326,7 +5725,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8507d463b66d",
@@ -5339,7 +5739,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e4fc23c566c2",
@@ -5352,7 +5753,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_514f317fe5a4",
@@ -5365,7 +5767,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1bfae4f14426",
@@ -5376,7 +5779,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_8809ea7fe760",
@@ -5387,7 +5791,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_473e90804775",
@@ -5398,7 +5803,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4d432eacf43c",
@@ -5411,7 +5817,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dfd82027534e",
@@ -5422,7 +5829,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_812fcc56c879",
@@ -5435,7 +5843,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_2f12126ce223",
@@ -5448,7 +5857,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_89fbbca74e5f",
@@ -5459,7 +5869,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_aef1f2cc2f8d",
@@ -5474,7 +5885,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_be276c9f98e9",
@@ -5485,7 +5897,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_52d78642ed75",
@@ -5496,7 +5909,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_690802755054",
@@ -5511,7 +5925,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5c7d14a47308",
@@ -5526,7 +5941,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_58f918b25f9d",
@@ -5539,7 +5955,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ad4cc96f712f",
@@ -5550,7 +5967,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_4ebfd8c43667",
@@ -5561,7 +5979,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1a1c0dd0f120",
@@ -5576,7 +5995,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1d6e62f006de",
@@ -5589,7 +6009,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9783efe3ace3",
@@ -5602,7 +6023,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_ec0d48604691",
@@ -5613,7 +6035,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_9311067744ff",
@@ -5630,7 +6053,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_e38c395dbd93",
@@ -5643,7 +6067,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_f089b70befc8",
@@ -5654,7 +6079,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_41665db40803",
@@ -5665,7 +6091,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_abee257490ca",
@@ -5676,7 +6103,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1d46294f327e",
@@ -5689,7 +6117,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_57c15f35079b",
@@ -5702,7 +6131,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1bd1829e8533",
@@ -5717,7 +6147,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_438801910ab4",
@@ -5728,7 +6159,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7a38d50886c8",
@@ -5741,7 +6173,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d97010502649",
@@ -5752,7 +6185,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_7b673c4dd0e7",
@@ -5765,7 +6199,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_5706feb30970",
@@ -5776,7 +6211,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_44d95730313b",
@@ -5787,7 +6223,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_23128d7f1f35",
@@ -5800,7 +6237,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_e847e4f1c1bc",
@@ -5815,7 +6253,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_616ec9669791",
@@ -5830,7 +6269,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_d2cd8323a383",
@@ -5841,8 +6281,9 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false
+   "singleEvent": true,
+   "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.1973392461197339
+ "cardPrecision": 0.8244444444444444
 }

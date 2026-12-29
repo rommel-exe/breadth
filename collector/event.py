@@ -1187,6 +1187,9 @@ OBJECT_RULES = [
     ('bat', r'\bbat\b'),
     ('smart_glasses', r'\bsmart glasses\b'),
     ('plane', r'\b(?:plane|aircraft|airliner|jet)\b'),
+    ('jetski', r'\b(?:jet[\s-]?skis?|jetskis?)\b'),
+    ('boat_fire', r'\b(?:boat|vessel|yacht)\s+(?:on\s+)?fire\b|\bfire\b[^.]{0,30}\b(?:boat|vessel|yacht)\b'),
+    ('boat_capsize', r'\b(?:boat|vessel|yacht)\b[^.]{0,40}\b(?:capsiz\w*|overturn\w*)\b'),
     ('flight', r'\b(?:flights?|airports?)\b'),
     ('ute', r'\b(?:ute|truck|van)\b'),
     ('motorbike', r'\b(?:motorbike|motorcycle|scooter)\b'),
@@ -1258,6 +1261,15 @@ def extract_event_fields(title: str, summary: str, published: str = ''):
     text = str(title or '') + ' ' + str(summary or '')
     low = text.lower()
     objects = [name for name, pat in OBJECT_RULES if re.search(pat, low, re.I)]
+    # One summary-noun fallback: a content noun shared by both summaries can
+    # serve as a shared object when the lexicon finds no object.
+    summary_nouns = []
+    if not objects and summary:
+        stop = {'about','after','before','being','between','could','would','should','their','there','these','those','which','while','where','when','with','from','that','this','have','were','been','into','over','under','also','amid','near','more','most','than','then','they','them','said','says','will','just','only','some','such','other','police','people','against','through','during','without','because','still','very','much','many','make','made','take','took','year','years','today','yesterday','tomorrow'}
+        for w in re.findall(r'[a-z]{5,}', str(summary).lower()):
+            if w not in stop and w not in summary_nouns:
+                summary_nouns.append(w)
+        objects = summary_nouns[:3]
     outcomes = [name for name, pat in OUTCOME_RULES if re.search(pat, low, re.I)]
     venues = [name for name, pat in VENUE_RULES if re.search(pat, low, re.I)]
     docs = [name for name, pat in DOC_RULES if re.search(pat, low, re.I)]
@@ -2917,7 +2929,7 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         return ' '.join(re.findall(r'[a-z0-9]+', str(t or '').lower()))
     by_td = {}
     for rec in records:
-        day = (rec.get('day') or {}).get('iso') or str(rec.get('published') or '')[:10]
+        day = str(rec.get('published') or '')[:10]
         nt = _norm_title(rec.get('title'))
         if len(nt) >= 20 and day:
             by_td.setdefault((nt, day), []).append(rec)
@@ -2943,7 +2955,7 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
     td_owner = {}
     for gi, g in enumerate(groups):
         for rec in g['records']:
-            day = (rec.get('day') or {}).get('iso') or str(rec.get('published') or '')[:10]
+            day = str(rec.get('published') or '')[:10]
             nt = _norm_title(rec.get('title'))
             if len(nt) < 20 or not day:
                 continue
@@ -2952,7 +2964,6 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
                 td_parent[_tdf(gi)] = _tdf(td_owner[key])
             else:
                 td_owner[key] = gi
-            break
     if len(groups) > 1 and len({_tdf(i) for i in range(len(groups))}) < len(groups):
         merged_td = {}
         for gi, g in enumerate(groups):
