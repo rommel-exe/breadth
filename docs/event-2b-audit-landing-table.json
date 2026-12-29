@@ -1,0 +1,2148 @@
+{
+ "snapshot": {
+  "fixture": "fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz",
+  "updated": "2026-12-29T06:04:36Z",
+  "articles": 3033,
+  "legacyStories": 1823
+ },
+ "groups": [
+  {
+   "n": 1,
+   "auditRow": 1,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_b6faba34045a"
+   ],
+   "event": "Alleged Christmas Eve intruder rescued after roof chase in Diggers Rest",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 7,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4a70f31de586",
+    "ev_9937ed4066a5",
+    "ev_dd356fbd66e7",
+    "ev_e769bca6d4e6",
+    "ev_e7a4f3c92ec2"
+   ],
+   "where": "advertiser: ev_dd356fbd66e7; courier-mail: ev_4a70f31de586; daily-telegraph: ev_e769bca6d4e6; herald-sun: ev_9937ed4066a5; mercury: ev_e7a4f3c92ec2; the-australian: ev_9937ed4066a5; the-west-australian: ev_9937ed4066a5"
+  },
+  {
+   "n": 2,
+   "auditRow": 2,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_af19cd22b3b0"
+   ],
+   "event": "David Jones closes nine stores after voluntary administration",
+   "expectedOutlets": [
+    "mercury",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_eefb4309fd3b"
+   ],
+   "where": "mercury: ev_eefb4309fd3b; the-west-australian: ev_eefb4309fd3b"
+  },
+  {
+   "n": 3,
+   "auditRow": 3,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_e2b8cc875b2d"
+   ],
+   "event": "Sam Wood's stepdaughter Eve Markoski-Wood breaks social media silence",
+   "expectedOutlets": [
+    "courier-mail",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "linkCount": 3,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0bdeffcb23ef",
+    "ev_200479e2d037",
+    "ev_912773467b6a"
+   ],
+   "where": "courier-mail: ev_912773467b6a; herald-sun: ev_0bdeffcb23ef; the-west-australian: ev_200479e2d037"
+  },
+  {
+   "n": 4,
+   "auditRow": 4,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_2ac8421e55f5"
+   ],
+   "event": "Retailers report flat 3.6pc Boxing Day sales growth",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0d0dca4ef086",
+    "ev_18119978f97c",
+    "ev_8ef7831dc6a5",
+    "ev_e67758149886"
+   ],
+   "where": "advertiser: ev_0d0dca4ef086; afr: ev_18119978f97c; daily-telegraph: ev_8ef7831dc6a5; the-australian: ev_e67758149886"
+  },
+  {
+   "n": 5,
+   "auditRow": 5,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_550d54228427"
+   ],
+   "event": "Man charged with murder after 92-year-old body found in freezer at Cooma",
+   "expectedOutlets": [
+    "canberra-times",
+    "daily-telegraph",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 9,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0fab8cf4dbf4",
+    "ev_24d891eafbda",
+    "ev_3212ea07f63f",
+    "ev_3502b6ef95a2",
+    "ev_8c0740c6fcd1",
+    "ev_a8e0d652bf49",
+    "ev_eb27c5433084"
+   ],
+   "where": "canberra-times: ev_eb27c5433084; daily-telegraph: ev_8c0740c6fcd1, ev_3212ea07f63f; guardian-au: ev_8c0740c6fcd1; smh: ev_24d891eafbda; the-age: ev_a8e0d652bf49; the-west-australian: ev_3502b6ef95a2, ev_0fab8cf4dbf4, ev_8c0740c6fcd1"
+  },
+  {
+   "n": 6,
+   "auditRow": 6,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_2769fd26b7ce"
+   ],
+   "event": "Nigeria approves three mining lease transfers to Chariot Resources",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_1327a100840d",
+    "ev_812fcc56c879"
+   ],
+   "where": "smh: ev_812fcc56c879; the-age: ev_812fcc56c879; the-australian: ev_1327a100840d; the-west-australian: ev_812fcc56c879"
+  },
+  {
+   "n": 7,
+   "auditRow": 7,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_f8dbd001b5df"
+   ],
+   "event": "Illawarra Hawks beat New Zealand Breakers in NBL",
+   "expectedOutlets": [
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_248ac9e1bf6a",
+    "ev_f671525b5a7b"
+   ],
+   "where": "the-age: ev_f671525b5a7b; the-west-australian: ev_248ac9e1bf6a"
+  },
+  {
+   "n": 8,
+   "auditRow": 8,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_706473562a94"
+   ],
+   "event": "Aiden Markram's thrown bat hits England fan at Centurion",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4841b1a69028",
+    "ev_701e0d56d756",
+    "ev_e748dd1aedb4",
+    "ev_ef3309a18221"
+   ],
+   "where": "courier-mail: ev_ef3309a18221; guardian-au: ev_4841b1a69028; the-australian: ev_e748dd1aedb4; the-west-australian: ev_701e0d56d756"
+  },
+  {
+   "n": 9,
+   "auditRow": 9,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_286b549b59f3"
+   ],
+   "event": "Kyiv ballet performs Christmas show weeks after opera house drone damage",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 3,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_2acd7af8fd24",
+    "ev_f40453149c33"
+   ],
+   "where": "smh: ev_f40453149c33; the-age: ev_f40453149c33; the-west-australian: ev_2acd7af8fd24"
+  },
+  {
+   "n": 10,
+   "auditRow": 10,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_facd6953ea18"
+   ],
+   "event": "Man arrested after 65-year-old stabbed with spear gun at Wallsend",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 8,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0b82be204d09",
+    "ev_2877f154a4b6",
+    "ev_2a435bfb30ed",
+    "ev_2f655cc087bb",
+    "ev_36c2ab824833",
+    "ev_d991777e63f9"
+   ],
+   "where": "advertiser: ev_2f655cc087bb; courier-mail: ev_2f655cc087bb; daily-telegraph: ev_d991777e63f9, ev_0b82be204d09; herald-sun: ev_2877f154a4b6; mercury: ev_36c2ab824833; the-australian: ev_2f655cc087bb; the-west-australian: ev_2a435bfb30ed"
+  },
+  {
+   "n": 11,
+   "auditRow": 11,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_ac0bd25be41c"
+   ],
+   "event": "Teen driver airlifted after ute rolls on Forrest Highway at Myalup",
+   "expectedOutlets": [
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_5fc635ef5c53",
+    "ev_b3a9a4e2a00c"
+   ],
+   "where": "the-west-australian: ev_5fc635ef5c53, ev_b3a9a4e2a00c"
+  },
+  {
+   "n": 12,
+   "auditRow": 12,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_93fc2a8e5bed"
+   ],
+   "event": "Tel Aviv protest against new Israeli government clashes with police",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 5,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_01165748be82",
+    "ev_63844567c65d"
+   ],
+   "where": "afr: ev_01165748be82; guardian-au: ev_01165748be82; the-australian: ev_63844567c65d; the-west-australian: ev_63844567c65d"
+  },
+  {
+   "n": 13,
+   "auditRow": 13,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_1aae61323d75"
+   ],
+   "event": "Dutch court bans sale of Meta smart glasses over privacy",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4d3e17ecbcd2",
+    "ev_89cfd8e0867b"
+   ],
+   "where": "guardian-au: ev_4d3e17ecbcd2; the-west-australian: ev_89cfd8e0867b"
+  },
+  {
+   "n": 14,
+   "auditRow": 14,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_c5d6b14a9792"
+   ],
+   "event": "Federal police seize Happy Water drug and warn public",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 5,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0a1b93e2c1ad",
+    "ev_46ba3077e8f7",
+    "ev_ccf068239bcd",
+    "ev_e1292da00848"
+   ],
+   "where": "daily-telegraph: ev_0a1b93e2c1ad; guardian-au: ev_e1292da00848; the-australian: ev_46ba3077e8f7; the-west-australian: ev_46ba3077e8f7, ev_ccf068239bcd"
+  },
+  {
+   "n": 15,
+   "auditRow": 15,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_06abdd73f551"
+   ],
+   "event": "Minister accuses Coalition over AI-powered cyber attacks",
+   "expectedOutlets": [
+    "mercury",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_f75bb4ecfe4f"
+   ],
+   "where": "mercury: ev_f75bb4ecfe4f; the-west-australian: ev_f75bb4ecfe4f"
+  },
+  {
+   "n": 16,
+   "auditRow": 16,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_7b1b5c9f92cb"
+   ],
+   "event": "Calls for tougher regulation of smart glasses",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_3bab2c91d9f5",
+    "ev_89c270157d27",
+    "ev_c18a7b0a6ca6",
+    "ev_ef0b75047e9f"
+   ],
+   "where": "advertiser: ev_3bab2c91d9f5; daily-telegraph: ev_89c270157d27; herald-sun: ev_ef0b75047e9f; the-west-australian: ev_c18a7b0a6ca6"
+  },
+  {
+   "n": 17,
+   "auditRow": 17,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_765100dc1ab3"
+   ],
+   "event": "Logan house fire kills elderly woman and injures man",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 9,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_ac17bb30a4f6",
+    "ev_b70326c2cd93",
+    "ev_df65693c0240"
+   ],
+   "where": "advertiser: ev_df65693c0240; courier-mail: ev_df65693c0240, ev_b70326c2cd93; herald-sun: ev_ac17bb30a4f6; mercury: ev_ac17bb30a4f6; smh: ev_df65693c0240; the-age: ev_df65693c0240; the-australian: ev_df65693c0240; the-west-australian: ev_df65693c0240"
+  },
+  {
+   "n": 18,
+   "auditRow": 18,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_27011636a132"
+   ],
+   "event": "Dustin Poirier says he has irreversible brain damage",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ],
+   "linkCount": 6,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_29a797a7fc53",
+    "ev_6934c5d68ec0",
+    "ev_6e4e94113307",
+    "ev_729668dcfcfb",
+    "ev_cbf942c39e20",
+    "ev_f8228b2d14a0"
+   ],
+   "where": "advertiser: ev_f8228b2d14a0; courier-mail: ev_729668dcfcfb; daily-telegraph: ev_6e4e94113307; herald-sun: ev_29a797a7fc53; mercury: ev_cbf942c39e20; the-west-australian: ev_6934c5d68ec0"
+  },
+  {
+   "n": 19,
+   "auditRow": 19,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_972a7072576c"
+   ],
+   "event": "Erin Patterson awaits High Court appeal decision in prison",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 3,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_36423d8122b5"
+   ],
+   "where": "herald-sun: ev_36423d8122b5; the-australian: ev_36423d8122b5; the-west-australian: ev_36423d8122b5"
+  },
+  {
+   "n": 20,
+   "auditRow": 20,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_0d5c39a2b30a"
+   ],
+   "event": "Investor group offers lifeline to customers of liquidated camper trailer business",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_30976df197b6",
+    "ev_83524149c336",
+    "ev_dc39e77baf62",
+    "ev_fbc678a126a4"
+   ],
+   "where": "advertiser: ev_30976df197b6; courier-mail: ev_fbc678a126a4; herald-sun: ev_83524149c336; the-west-australian: ev_dc39e77baf62"
+  },
+  {
+   "n": 21,
+   "auditRow": 21,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_b6e6412fbc57"
+   ],
+   "event": "Review of the new Harry Potter TV series",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 6,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_255fa183d0e5",
+    "ev_2827819cfdaa",
+    "ev_2eca0cd4c6e8",
+    "ev_511d0318b388",
+    "ev_585f5c3a550c",
+    "ev_628dcb6f6197"
+   ],
+   "where": "courier-mail: ev_511d0318b388; guardian-au: ev_628dcb6f6197; smh: ev_2eca0cd4c6e8; the-age: ev_585f5c3a550c; the-west-australian: ev_2827819cfdaa, ev_255fa183d0e5"
+  },
+  {
+   "n": 22,
+   "auditRow": 22,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_101228c0e481"
+   ],
+   "event": "Queensland police officer dies chasing man from station",
+   "expectedOutlets": [
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 5,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4456a6646dec",
+    "ev_4fd443f72d26",
+    "ev_50abc28f482c",
+    "ev_a62a4d3e88cd",
+    "ev_c09f7af579be"
+   ],
+   "where": "courier-mail: ev_c09f7af579be; herald-sun: ev_4456a6646dec; mercury: ev_4fd443f72d26; the-australian: ev_a62a4d3e88cd; the-west-australian: ev_50abc28f482c"
+  },
+  {
+   "n": 23,
+   "auditRow": 23,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_a3e4716499ef"
+   ],
+   "event": "How the US precision strike on Cuba unfolded",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "linkCount": 3,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_2f2244c80b35",
+    "ev_4dfb25c94c4d",
+    "ev_7b32e0d39192"
+   ],
+   "where": "guardian-au: ev_2f2244c80b35, ev_7b32e0d39192; the-australian: ev_4dfb25c94c4d"
+  },
+  {
+   "n": 24,
+   "auditRow": 24,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_61caa9fff815"
+   ],
+   "event": "Australian councillor says US strikes on Cuba are justified",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian"
+   ],
+   "linkCount": 7,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_2f2244c80b35",
+    "ev_6421b4c1a8c7",
+    "ev_e60106086803"
+   ],
+   "where": "guardian-au: ev_2f2244c80b35; smh: ev_2f2244c80b35; the-age: ev_2f2244c80b35; the-australian: ev_e60106086803, ev_6421b4c1a8c7"
+  },
+  {
+   "n": 25,
+   "auditRow": 25,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_c6d042620744"
+   ],
+   "event": "VietJet Australia's first plane arrives in Brisbane",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ],
+   "linkCount": 3,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_f482bbaa4a3a"
+   ],
+   "where": "afr: ev_f482bbaa4a3a; the-west-australian: ev_f482bbaa4a3a"
+  },
+  {
+   "n": 26,
+   "auditRow": 26,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_6dffdc7b9bf8"
+   ],
+   "event": "Man fined and evicted from MCG after field stunt as ICC official",
+   "expectedOutlets": [
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_625e9999bb15",
+    "ev_633b934c0b2a",
+    "ev_a83befcaed37",
+    "ev_e3a8356f88b7"
+   ],
+   "where": "courier-mail: ev_a83befcaed37; daily-telegraph: ev_e3a8356f88b7; herald-sun: ev_625e9999bb15; the-west-australian: ev_633b934c0b2a"
+  },
+  {
+   "n": 27,
+   "auditRow": 27,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_d433ff4b035e"
+   ],
+   "event": "Christmas Day retirement home fire kills 14 in Brazil",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_6c5cf6ba71a2",
+    "ev_7868698d8896"
+   ],
+   "where": "the-australian: ev_6c5cf6ba71a2; the-west-australian: ev_7868698d8896"
+  },
+  {
+   "n": 28,
+   "auditRow": 28,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_f4e37b9c005e"
+   ],
+   "event": "AFL player Jarman Impey missing then found dead after Murray River boat capsize",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 40,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0f2ff59746ef",
+    "ev_424c4c710b8b",
+    "ev_4347d84b8ddb",
+    "ev_4b8cd5d1a957",
+    "ev_65610471f55e",
+    "ev_67621d37dcce",
+    "ev_c76ed1b99f34"
+   ],
+   "where": "advertiser: ev_4347d84b8ddb, ev_0f2ff59746ef, ev_4b8cd5d1a957, ev_65610471f55e; courier-mail: ev_67621d37dcce, ev_4b8cd5d1a957; daily-telegraph: ev_67621d37dcce, ev_4347d84b8ddb, ev_4b8cd5d1a957; guardian-au: ev_4347d84b8ddb; herald-sun: ev_67621d37dcce, ev_4347d84b8ddb, ev_65610471f55e; mercury: ev_67621d37dcce, ev_65610471f55e; smh: ev_4347d84b8ddb, ev_4b8cd5d1a957, ev_424c4c710b8b; the-age: ev_4347d84b8ddb, ev_4b8cd5d1a957, ev_c76ed1b99f34; the-australian: ev_67621d37dcce, ev_4b8cd5d1a957, ev_65610471f55e; the-west-australian: ev_4347d84b8ddb, ev_4b8cd5d1a957"
+  },
+  {
+   "n": 29,
+   "auditRow": 29,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_cd043eb9f5a2"
+   ],
+   "event": "Covid cases surge in Australia and Tasmania before Christmas",
+   "expectedOutlets": [
+    "guardian-au",
+    "mercury"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_2c5a44554c49",
+    "ev_54b5988cc110"
+   ],
+   "where": "guardian-au: ev_2c5a44554c49; mercury: ev_54b5988cc110"
+  },
+  {
+   "n": 30,
+   "auditRow": 30,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_62d618950c5e"
+   ],
+   "event": "Mother killed when tree falls on holiday home near Daylesford",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 5,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_55aca4fc0ab6",
+    "ev_6ad4a8d85dff",
+    "ev_72f790da8336",
+    "ev_d1ce067ed3d2"
+   ],
+   "where": "advertiser: ev_72f790da8336; daily-telegraph: ev_d1ce067ed3d2; smh: ev_55aca4fc0ab6; the-age: ev_55aca4fc0ab6; the-west-australian: ev_6ad4a8d85dff"
+  },
+  {
+   "n": 31,
+   "auditRow": 31,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_6c2cb0e54f84"
+   ],
+   "event": "Tony Popovic quits as Socceroos head coach",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 19,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_1c134fb7714f",
+    "ev_593a05b91f2b",
+    "ev_7c1f3ef29186",
+    "ev_8fa9e73b53ee",
+    "ev_96df47e22413",
+    "ev_b7f5c03083dd",
+    "ev_ea712d52e071",
+    "ev_fcceae88315c"
+   ],
+   "where": "advertiser: ev_fcceae88315c, ev_b7f5c03083dd; courier-mail: ev_fcceae88315c; daily-telegraph: ev_fcceae88315c; guardian-au: ev_fcceae88315c; herald-sun: ev_7c1f3ef29186; mercury: ev_ea712d52e071, ev_fcceae88315c; smh: ev_fcceae88315c, ev_8fa9e73b53ee; the-age: ev_fcceae88315c, ev_96df47e22413; the-west-australian: ev_593a05b91f2b, ev_1c134fb7714f, ev_fcceae88315c"
+  },
+  {
+   "n": 32,
+   "auditRow": 32,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_3b3e4bd02115"
+   ],
+   "event": "Jim Maxwell announces retirement from ABC cricket commentary",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 6,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_8d93615350ad"
+   ],
+   "where": "daily-telegraph: ev_8d93615350ad; guardian-au: ev_8d93615350ad; herald-sun: ev_8d93615350ad; smh: ev_8d93615350ad; the-age: ev_8d93615350ad; the-west-australian: ev_8d93615350ad"
+  },
+  {
+   "n": 33,
+   "auditRow": 33,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_827d3facdd46"
+   ],
+   "event": "Radomir Saicic wins Serbia's presidential election",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_778ec10b079b",
+    "ev_c03be153e0cf"
+   ],
+   "where": "guardian-au: ev_778ec10b079b; the-west-australian: ev_c03be153e0cf"
+  },
+  {
+   "n": 34,
+   "auditRow": 34,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_e7b3b5d2f12b"
+   ],
+   "event": "Thousands of Cubans march in Havana against US strike",
+   "expectedOutlets": [
+    "afr",
+    "the-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_18e72a147e87",
+    "ev_545592e0b477"
+   ],
+   "where": "afr: ev_545592e0b477; the-australian: ev_18e72a147e87"
+  },
+  {
+   "n": 35,
+   "auditRow": 35,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_147cf39941c7"
+   ],
+   "event": "Storms knock out power across NSW and Victoria at Christmas",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0e8397c87296",
+    "ev_1276c8a47799",
+    "ev_9a18e43b6f34",
+    "ev_c8a77698ba77"
+   ],
+   "where": "advertiser: ev_0e8397c87296; daily-telegraph: ev_c8a77698ba77; herald-sun: ev_1276c8a47799; the-west-australian: ev_9a18e43b6f34"
+  },
+  {
+   "n": 36,
+   "auditRow": 36,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_ac1ca76be46a"
+   ],
+   "event": "Dog slashed with machete during brawl in Orange, NSW",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_239d9513e4b4"
+   ],
+   "where": "daily-telegraph: ev_239d9513e4b4; mercury: ev_239d9513e4b4; the-australian: ev_239d9513e4b4; the-west-australian: ev_239d9513e4b4"
+  },
+  {
+   "n": 37,
+   "auditRow": 37,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_d3a9e4e1043c"
+   ],
+   "event": "Ex-AFL player Kevin Caton charged over alleged one-punch attack",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 3,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_9311067744ff"
+   ],
+   "where": "smh: ev_9311067744ff; the-age: ev_9311067744ff; the-west-australian: ev_9311067744ff"
+  },
+  {
+   "n": 38,
+   "auditRow": 38,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_5320d972f4a0"
+   ],
+   "event": "Footy player Boyden George dies in crash at South Trayning aged 18",
+   "expectedOutlets": [
+    "advertiser",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_28c84352c6c8",
+    "ev_d5cd40ed3346"
+   ],
+   "where": "advertiser: ev_d5cd40ed3346; herald-sun: ev_28c84352c6c8; mercury: ev_28c84352c6c8; the-west-australian: ev_28c84352c6c8"
+  },
+  {
+   "n": 39,
+   "auditRow": 39,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_a34dd973d86a"
+   ],
+   "event": "David Jones closes nine stores as mass closures begin",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 13,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0c775f4356d2",
+    "ev_153a4c15d398",
+    "ev_74f7548bcc29",
+    "ev_7c19684f1230",
+    "ev_890984c52f7b",
+    "ev_aa48f138b07f",
+    "ev_b70f31f18f41",
+    "ev_c8f312ba177e",
+    "ev_dfada313048f",
+    "ev_eefb4309fd3b"
+   ],
+   "where": "advertiser: ev_74f7548bcc29; courier-mail: ev_c8f312ba177e, ev_0c775f4356d2, ev_aa48f138b07f; daily-telegraph: ev_890984c52f7b, ev_0c775f4356d2, ev_153a4c15d398; smh: ev_eefb4309fd3b; the-age: ev_eefb4309fd3b; the-west-australian: ev_b70f31f18f41, ev_7c19684f1230, ev_eefb4309fd3b, ev_dfada313048f"
+  },
+  {
+   "n": 40,
+   "auditRow": 40,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_6de5cdaacd12"
+   ],
+   "event": "Manchester United beat Nottingham Forest 2-0",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 6,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_bd9af984c849"
+   ],
+   "where": "guardian-au: ev_bd9af984c849; smh: ev_bd9af984c849; the-age: ev_bd9af984c849; the-west-australian: ev_bd9af984c849"
+  },
+  {
+   "n": 41,
+   "auditRow": 41,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_67c32353f593"
+   ],
+   "event": "Trump claims Cuban drones threatened the US after strike",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 15,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_18fe1850fbba",
+    "ev_2f2244c80b35",
+    "ev_3c96493ace07",
+    "ev_4a4a4c231812",
+    "ev_6a4259c35aee",
+    "ev_7a0c22d62bc7",
+    "ev_7b7d296db194",
+    "ev_8e1ea934fed3",
+    "ev_948b8755f772",
+    "ev_e60106086803"
+   ],
+   "where": "afr: ev_7b7d296db194; guardian-au: ev_7a0c22d62bc7, ev_18fe1850fbba; smh: ev_2f2244c80b35, ev_6a4259c35aee; the-age: ev_2f2244c80b35, ev_3c96493ace07; the-australian: ev_8e1ea934fed3, ev_e60106086803, ev_4a4a4c231812; the-west-australian: ev_948b8755f772"
+  },
+  {
+   "n": 42,
+   "auditRow": 42,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_7a8078df5141"
+   ],
+   "event": "Feature on cricketer Joel Davies and first-over wickets",
+   "expectedOutlets": [
+    "advertiser",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "linkCount": 3,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_11679f309dfb",
+    "ev_352bccda3787",
+    "ev_f8e72d1d02d6"
+   ],
+   "where": "advertiser: ev_f8e72d1d02d6; herald-sun: ev_11679f309dfb; the-west-australian: ev_352bccda3787"
+  },
+  {
+   "n": 43,
+   "auditRow": 43,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_6d5e6d20c7d5"
+   ],
+   "event": "US seeks direct talks with Iran; Iran dismisses proposal",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "linkCount": 3,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_18fe1850fbba",
+    "ev_5325b1fe00c3",
+    "ev_76b98a5279ca"
+   ],
+   "where": "guardian-au: ev_18fe1850fbba; the-australian: ev_76b98a5279ca, ev_5325b1fe00c3"
+  },
+  {
+   "n": 44,
+   "auditRow": 44,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_0f492d6218fe"
+   ],
+   "event": "Newspoll shows Labor support falling",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 7,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_1356a7fe6dd2",
+    "ev_7fce4116dfcb",
+    "ev_a90f4061161e",
+    "ev_d2c65edc0f15",
+    "ev_d3e8a2c9aa8f",
+    "ev_d63391534c6f",
+    "ev_faae5eef7ce7"
+   ],
+   "where": "advertiser: ev_faae5eef7ce7; courier-mail: ev_7fce4116dfcb; herald-sun: ev_d2c65edc0f15; the-australian: ev_a90f4061161e, ev_d63391534c6f; the-west-australian: ev_d3e8a2c9aa8f, ev_1356a7fe6dd2"
+  },
+  {
+   "n": 45,
+   "auditRow": 46,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_d1176784c2f5"
+   ],
+   "event": "US launches strikes on Cuba and world reacts",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 26,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_2f2244c80b35",
+    "ev_8e1ea934fed3",
+    "ev_c2f5a2de0106",
+    "ev_c9565ae5e930",
+    "ev_e1f347082f1f",
+    "ev_e60106086803"
+   ],
+   "where": "afr: ev_e60106086803; courier-mail: ev_e60106086803; daily-telegraph: ev_e60106086803; guardian-au: ev_2f2244c80b35; herald-sun: ev_e60106086803; mercury: ev_e60106086803, ev_c9565ae5e930; smh: ev_2f2244c80b35; the-age: ev_2f2244c80b35; the-australian: ev_e60106086803, ev_c2f5a2de0106; the-west-australian: ev_e1f347082f1f, ev_2f2244c80b35, ev_8e1ea934fed3"
+  },
+  {
+   "n": 46,
+   "auditRow": 47,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_ec44630ac263"
+   ],
+   "event": "Police hunt motorcyclist after tunnel escape in Brisbane",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 7,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_1365683de52c",
+    "ev_1d94cd43dc08",
+    "ev_590ccf2829c5",
+    "ev_6a3cb4a002b1",
+    "ev_76717bc74307",
+    "ev_9a8a50ea2f04",
+    "ev_cfd50ee9fa2e"
+   ],
+   "where": "advertiser: ev_cfd50ee9fa2e; courier-mail: ev_1365683de52c; daily-telegraph: ev_6a3cb4a002b1; herald-sun: ev_1d94cd43dc08; mercury: ev_76717bc74307; the-australian: ev_9a8a50ea2f04; the-west-australian: ev_590ccf2829c5"
+  },
+  {
+   "n": 47,
+   "auditRow": 48,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_28e9483dc321"
+   ],
+   "event": "Players' union warns Cricket Australia over contracts",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_5b7dfcb909b4",
+    "ev_bc0f0d3ae90e"
+   ],
+   "where": "the-australian: ev_bc0f0d3ae90e; the-west-australian: ev_5b7dfcb909b4"
+  },
+  {
+   "n": 48,
+   "auditRow": 49,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_3887b87f64f3"
+   ],
+   "event": "South Africa build 385-run lead over England on day three",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "linkCount": 7,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_05ea6762a78c",
+    "ev_201a083b5d56",
+    "ev_29274bcd455a",
+    "ev_5779358b4cb7",
+    "ev_759aae37fb91",
+    "ev_cb347e40f13b",
+    "ev_f52256f3d329"
+   ],
+   "where": "guardian-au: ev_201a083b5d56, ev_05ea6762a78c, ev_f52256f3d329, ev_5779358b4cb7, ev_759aae37fb91; the-west-australian: ev_29274bcd455a, ev_cb347e40f13b"
+  },
+  {
+   "n": 49,
+   "auditRow": 50,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_1907421d711c"
+   ],
+   "event": "Victoria Police crackdown shuts 211 black market tobacco stores",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_8347fa16ef24",
+    "ev_a2fdeba19f04"
+   ],
+   "where": "herald-sun: ev_a2fdeba19f04; the-west-australian: ev_8347fa16ef24"
+  },
+  {
+   "n": 50,
+   "auditRow": 51,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_b80f76399bdb"
+   ],
+   "event": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "expectedOutlets": [
+    "smh",
+    "the-age"
+   ],
+   "linkCount": 2,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_c9e5af2d2bb4"
+   ],
+   "where": "smh: ev_c9e5af2d2bb4; the-age: ev_c9e5af2d2bb4"
+  },
+  {
+   "n": 51,
+   "auditRow": 52,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_a7e4be438ebe"
+   ],
+   "event": "Supré cyber attack exposes card details of 32,000 shoppers",
+   "expectedOutlets": [
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 8,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_07b956b992a7",
+    "ev_262c5b1205e4",
+    "ev_4b914fdb69d7",
+    "ev_ace4de35f74d"
+   ],
+   "where": "afr: ev_4b914fdb69d7; daily-telegraph: ev_ace4de35f74d; guardian-au: ev_4b914fdb69d7; herald-sun: ev_262c5b1205e4, ev_4b914fdb69d7; smh: ev_4b914fdb69d7; the-age: ev_4b914fdb69d7; the-west-australian: ev_07b956b992a7"
+  },
+  {
+   "n": 52,
+   "auditRow": 53,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_777f8c5773f4"
+   ],
+   "event": "Bunnings warns customers of possible data breach",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "linkCount": 3,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_5561ef515da4"
+   ],
+   "where": "guardian-au: ev_5561ef515da4; the-australian: ev_5561ef515da4"
+  },
+  {
+   "n": 53,
+   "auditRow": 54,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_46ebbfdc910b"
+   ],
+   "event": "Man and girl killed by jet ski at Altona Pier",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 16,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4ff48506120b",
+    "ev_6bc4f3efac58",
+    "ev_73445cf9c368",
+    "ev_8a2522d33846",
+    "ev_a3f84cae737a",
+    "ev_cd181d2f4fe2",
+    "ev_e103b7bac32d",
+    "ev_e9bfa47c0f4b"
+   ],
+   "where": "daily-telegraph: ev_73445cf9c368; guardian-au: ev_8a2522d33846, ev_4ff48506120b; herald-sun: ev_6bc4f3efac58, ev_cd181d2f4fe2, ev_4ff48506120b; mercury: ev_e9bfa47c0f4b; smh: ev_4ff48506120b; the-age: ev_4ff48506120b; the-australian: ev_e103b7bac32d, ev_a3f84cae737a; the-west-australian: ev_4ff48506120b"
+  },
+  {
+   "n": 54,
+   "auditRow": 55,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_20bfca2bd422"
+   ],
+   "event": "Sydney Roosters sign Herbie Farnworth from 2028",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian"
+   ],
+   "linkCount": 7,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_5161bcaf64fd",
+    "ev_9c3659e62d0c"
+   ],
+   "where": "advertiser: ev_5161bcaf64fd; courier-mail: ev_5161bcaf64fd; daily-telegraph: ev_5161bcaf64fd; herald-sun: ev_5161bcaf64fd; smh: ev_9c3659e62d0c; the-age: ev_9c3659e62d0c; the-australian: ev_5161bcaf64fd"
+  },
+  {
+   "n": 55,
+   "auditRow": 56,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_f0536a87ff23"
+   ],
+   "event": "Australia name four changes for Boxing Day Test; Renshaw out",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 14,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0dfdd86492bf",
+    "ev_350251e3f074",
+    "ev_3b069e2e96b3",
+    "ev_511fc51ccd22",
+    "ev_5d82a7ce3d16",
+    "ev_61d198e4bfbe",
+    "ev_70d2d3223f6a",
+    "ev_760e6d37e3a3",
+    "ev_849c75b93efa",
+    "ev_856e4cb73e36",
+    "ev_992d9ba91752",
+    "ev_cdc7e4e80f9f",
+    "ev_f757f14ce855"
+   ],
+   "where": "courier-mail: ev_70d2d3223f6a; guardian-au: ev_992d9ba91752, ev_350251e3f074; herald-sun: ev_5d82a7ce3d16; mercury: ev_cdc7e4e80f9f; smh: ev_760e6d37e3a3, ev_0dfdd86492bf; the-age: ev_3b069e2e96b3, ev_849c75b93efa; the-australian: ev_61d198e4bfbe, ev_511fc51ccd22; the-west-australian: ev_992d9ba91752, ev_856e4cb73e36, ev_f757f14ce855"
+  },
+  {
+   "n": 56,
+   "auditRow": 57,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_8d458bae0d8e"
+   ],
+   "event": "Family of three injured when Jeep drives over tent in Riverland",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 7,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_72e7e15a0b72",
+    "ev_8041b6840229",
+    "ev_a88a241d7441",
+    "ev_dba76db4a7ea",
+    "ev_e7723a7362f4",
+    "ev_e9f4e615baf1"
+   ],
+   "where": "advertiser: ev_72e7e15a0b72; courier-mail: ev_dba76db4a7ea; daily-telegraph: ev_e9f4e615baf1; herald-sun: ev_e7723a7362f4; mercury: ev_8041b6840229; the-australian: ev_8041b6840229; the-west-australian: ev_a88a241d7441"
+  },
+  {
+   "n": 57,
+   "auditRow": 59,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_1b436cd0771b"
+   ],
+   "event": "Victorian bail bill blocked by One Nation with Labor and Greens",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "the-australian"
+   ],
+   "linkCount": 5,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_2067d60fb79f",
+    "ev_3a2cd08f0f95",
+    "ev_77d0b8bb6b83",
+    "ev_ba33fafd38e5",
+    "ev_c477b94e10ec"
+   ],
+   "where": "afr: ev_c477b94e10ec; guardian-au: ev_2067d60fb79f; herald-sun: ev_3a2cd08f0f95; the-australian: ev_77d0b8bb6b83, ev_ba33fafd38e5"
+  },
+  {
+   "n": 58,
+   "auditRow": 60,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_64e8cbf9ab1f"
+   ],
+   "event": "JK Rowling backs Snape casting in new Harry Potter series",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 3,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4be75be27176",
+    "ev_c06ae7d63907"
+   ],
+   "where": "smh: ev_c06ae7d63907; the-age: ev_c06ae7d63907; the-west-australian: ev_4be75be27176"
+  },
+  {
+   "n": 59,
+   "auditRow": 62,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_a4d03225dc54"
+   ],
+   "event": "First trailer released for The Legend of Zelda movie",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_7a618cea468d",
+    "ev_fbc62d3912d5"
+   ],
+   "where": "guardian-au: ev_7a618cea468d; the-west-australian: ev_fbc62d3912d5"
+  },
+  {
+   "n": 60,
+   "auditRow": 63,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_4d5d5bdb3f4d"
+   ],
+   "event": "Jelena Dokic announces engagement to Yane Veselinov",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 8,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0c2d3fa11c4b",
+    "ev_72c71b47ca3d"
+   ],
+   "where": "advertiser: ev_0c2d3fa11c4b; daily-telegraph: ev_0c2d3fa11c4b; mercury: ev_0c2d3fa11c4b; smh: ev_0c2d3fa11c4b; the-age: ev_0c2d3fa11c4b; the-australian: ev_0c2d3fa11c4b; the-west-australian: ev_0c2d3fa11c4b, ev_72c71b47ca3d"
+  },
+  {
+   "n": 61,
+   "auditRow": 64,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_c845418a238f"
+   ],
+   "event": "Trump signs bill restricting China's access to AI chips",
+   "expectedOutlets": [
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 7,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0848ef76e314",
+    "ev_319a9588f76d",
+    "ev_5d47e55585da",
+    "ev_8aa6040a4504",
+    "ev_a6231a97974c",
+    "ev_b8c98705b767",
+    "ev_e7589ec8021d"
+   ],
+   "where": "afr: ev_5d47e55585da; daily-telegraph: ev_0848ef76e314; guardian-au: ev_a6231a97974c; the-australian: ev_8aa6040a4504, ev_b8c98705b767; the-west-australian: ev_319a9588f76d, ev_e7589ec8021d"
+  },
+  {
+   "n": 62,
+   "auditRow": 65,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_6df7ce934969"
+   ],
+   "event": "KPMG International approves bailout of Australian branch",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_1c9d029923d4",
+    "ev_43388514f2f9",
+    "ev_47f13f42bbf7"
+   ],
+   "where": "afr: ev_47f13f42bbf7; courier-mail: ev_43388514f2f9; daily-telegraph: ev_1c9d029923d4; the-australian: ev_43388514f2f9"
+  },
+  {
+   "n": 63,
+   "auditRow": 66,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_9ad8e98f081b"
+   ],
+   "event": "Trump confirms US military precision strike on Cuba",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 46,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_091492934125",
+    "ev_0f11fba15f73",
+    "ev_18e72a147e87",
+    "ev_18fe1850fbba",
+    "ev_1aee5ba2cf29",
+    "ev_2f2244c80b35",
+    "ev_419c9a39c83a",
+    "ev_50e02210918d",
+    "ev_603893090b79",
+    "ev_7a0c22d62bc7",
+    "ev_7b32e0d39192",
+    "ev_8e1ea934fed3",
+    "ev_9dd63afad31d",
+    "ev_b6f4774e1cc3",
+    "ev_d3bcefc0dee5",
+    "ev_e60106086803",
+    "ev_e6d5dc5b6e19",
+    "ev_f6bb84662822",
+    "ev_f875b38739a4"
+   ],
+   "where": "advertiser: ev_8e1ea934fed3, ev_419c9a39c83a; afr: ev_18e72a147e87, ev_e60106086803; courier-mail: ev_8e1ea934fed3, ev_419c9a39c83a; daily-telegraph: ev_8e1ea934fed3, ev_419c9a39c83a; guardian-au: ev_18fe1850fbba, ev_1aee5ba2cf29, ev_603893090b79, ev_b6f4774e1cc3, ev_0f11fba15f73, ev_7b32e0d39192, ev_7a0c22d62bc7; herald-sun: ev_8e1ea934fed3; mercury: ev_8e1ea934fed3; smh: ev_e6d5dc5b6e19, ev_2f2244c80b35, ev_091492934125; the-age: ev_f6bb84662822, ev_2f2244c80b35, ev_091492934125; the-australian: ev_9dd63afad31d, ev_e60106086803, ev_f875b38739a4, ev_8e1ea934fed3, ev_50e02210918d, ev_603893090b79; the-west-australian: ev_2f2244c80b35, ev_d3bcefc0dee5"
+  },
+  {
+   "n": 64,
+   "auditRow": 67,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_f8d8aa0c2a4e"
+   ],
+   "event": "Speculation grows that Steve Smith may retire after Sydney Test",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "the-west-australian"
+   ],
+   "linkCount": 3,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_98348c005e00",
+    "ev_c1ad6ad7e906"
+   ],
+   "where": "advertiser: ev_98348c005e00; daily-telegraph: ev_98348c005e00; the-west-australian: ev_c1ad6ad7e906"
+  },
+  {
+   "n": 65,
+   "auditRow": 68,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_6b4195ad75ca"
+   ],
+   "event": "Teen hospitalised after rock thrown through car window in Bentley, Perth",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_69c2f85d1ad0"
+   ],
+   "where": "herald-sun: ev_69c2f85d1ad0; the-australian: ev_69c2f85d1ad0; the-west-australian: ev_69c2f85d1ad0"
+  },
+  {
+   "n": 66,
+   "auditRow": 69,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_4f410798911a"
+   ],
+   "event": "Beyond the Valley festival cancels first two days over extreme weather",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 8,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_070c0ca823f8",
+    "ev_4a50079a20f9",
+    "ev_68db36c1d32f",
+    "ev_8ca3a98a379c",
+    "ev_99eeb212f54c",
+    "ev_bef560284fab",
+    "ev_c247fb230a3c",
+    "ev_f98334d580ca"
+   ],
+   "where": "advertiser: ev_070c0ca823f8; courier-mail: ev_99eeb212f54c; herald-sun: ev_4a50079a20f9; smh: ev_68db36c1d32f; the-age: ev_bef560284fab; the-west-australian: ev_c247fb230a3c, ev_8ca3a98a379c, ev_f98334d580ca"
+  },
+  {
+   "n": 67,
+   "auditRow": 70,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_f1861099b532"
+   ],
+   "event": "Australian box office passes $1bn for first time since 2019",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_ce215e3cf553"
+   ],
+   "where": "herald-sun: ev_ce215e3cf553; the-west-australian: ev_ce215e3cf553"
+  },
+  {
+   "n": 68,
+   "auditRow": 71,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_3d128e483f99"
+   ],
+   "event": "German apartment building collapses after explosion; rescuers search",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_a778cee38853",
+    "ev_c4c50ced178a"
+   ],
+   "where": "the-australian: ev_c4c50ced178a; the-west-australian: ev_a778cee38853"
+  },
+  {
+   "n": 69,
+   "auditRow": 72,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_0d5e187e9b07"
+   ],
+   "event": "Battery fire grounds Janus Electric truck fleet; shares fall $28m",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "linkCount": 6,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0ec2d83fa60b",
+    "ev_21ccefac485e",
+    "ev_b3706bcb8506",
+    "ev_b8cb67239c5b",
+    "ev_be5a3225c84c",
+    "ev_c68fb02b1a21"
+   ],
+   "where": "afr: ev_be5a3225c84c; courier-mail: ev_21ccefac485e; daily-telegraph: ev_b3706bcb8506; herald-sun: ev_0ec2d83fa60b; mercury: ev_b8cb67239c5b; the-australian: ev_c68fb02b1a21"
+  },
+  {
+   "n": 70,
+   "auditRow": 73,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_003542e5f19c"
+   ],
+   "event": "Russia-Ukraine Christmas ceasefire largely holds",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 9,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_fff559603d84"
+   ],
+   "where": "advertiser: ev_fff559603d84; afr: ev_fff559603d84; guardian-au: ev_fff559603d84; herald-sun: ev_fff559603d84; smh: ev_fff559603d84; the-age: ev_fff559603d84; the-australian: ev_fff559603d84; the-west-australian: ev_fff559603d84"
+  },
+  {
+   "n": 71,
+   "auditRow": 74,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_11487b9b7175"
+   ],
+   "event": "Bondi terror attack tribunal ruling prompts NSW victim payment reform",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0ee749f4528e",
+    "ev_93de6a27dc27"
+   ],
+   "where": "daily-telegraph: ev_0ee749f4528e; herald-sun: ev_93de6a27dc27"
+  },
+  {
+   "n": 72,
+   "auditRow": 75,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_34ed595d863a"
+   ],
+   "event": "US trade panel recommends lamb tariffs on Australia",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4a13a45b7a46",
+    "ev_8aa6040a4504"
+   ],
+   "where": "afr: ev_8aa6040a4504; the-west-australian: ev_4a13a45b7a46"
+  },
+  {
+   "n": 73,
+   "auditRow": 76,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_3699eba6bffd"
+   ],
+   "event": "Australia batting collapse exposes spin weakness before India tour",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 5,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4ad8921ce63b",
+    "ev_93a269a30fa3",
+    "ev_9d23adad9e90",
+    "ev_9e71108480c2",
+    "ev_e379ae081e37"
+   ],
+   "where": "advertiser: ev_9e71108480c2; courier-mail: ev_9d23adad9e90; herald-sun: ev_e379ae081e37; the-australian: ev_93a269a30fa3; the-west-australian: ev_4ad8921ce63b"
+  },
+  {
+   "n": 74,
+   "auditRow": 77,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_2f05eef6f55b"
+   ],
+   "event": "Boko Haram attack kills 56 Chadian soldiers at Lake Chad",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_747b9d5b8ec1"
+   ],
+   "where": "guardian-au: ev_747b9d5b8ec1; the-west-australian: ev_747b9d5b8ec1"
+  },
+  {
+   "n": 75,
+   "auditRow": 78,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_3872db8bec68"
+   ],
+   "event": "Jake Paul knocked out by Cédric Doumbé in Dubai",
+   "expectedOutlets": [
+    "advertiser",
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "linkCount": 4,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_2407d3a7c6ba",
+    "ev_906f6c30effd",
+    "ev_b12e1e004c54",
+    "ev_cf491b51d4a5"
+   ],
+   "where": "advertiser: ev_906f6c30effd; guardian-au: ev_b12e1e004c54, ev_2407d3a7c6ba; the-west-australian: ev_cf491b51d4a5"
+  },
+  {
+   "n": 76,
+   "auditRow": 79,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_6ad4373bcadf"
+   ],
+   "event": "Stampede before Tiakola concert in Cameroon kills at least 21",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 5,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_24067dcfa41f",
+    "ev_92c2d5d91287",
+    "ev_b130bcf02a7a",
+    "ev_ea9be562c950"
+   ],
+   "where": "guardian-au: ev_92c2d5d91287; smh: ev_ea9be562c950; the-age: ev_b130bcf02a7a; the-australian: ev_24067dcfa41f; the-west-australian: ev_92c2d5d91287"
+  },
+  {
+   "n": 77,
+   "auditRow": 80,
+   "auditKind": "multi",
+   "storyIds": [
+    "s_2357975317a9"
+   ],
+   "event": "Wet and chilly Christmas weather across south-east Australia",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_615317a5a35a",
+    "ev_954ea6b3a750"
+   ],
+   "where": "afr: ev_954ea6b3a750; the-west-australian: ev_615317a5a35a"
+  },
+  {
+   "n": 78,
+   "auditRow": 82,
+   "auditKind": "single",
+   "storyIds": [
+    "s_35d89e4f0596"
+   ],
+   "event": "Weather report for Macedon Ranges",
+   "expectedOutlets": [
+    "herald-sun"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_d49f0b4f1850",
+    "ev_e6e017df85c4"
+   ],
+   "where": "herald-sun: ev_d49f0b4f1850, ev_e6e017df85c4"
+  },
+  {
+   "n": 79,
+   "auditRow": 86,
+   "auditKind": "single",
+   "storyIds": [
+    "s_35a435015a21"
+   ],
+   "event": "Perth heatwave warning with 41C forecast for 2 January",
+   "expectedOutlets": [
+    "the-west-australian"
+   ],
+   "linkCount": 2,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_86690fa07900",
+    "ev_f4fc467b13c1"
+   ],
+   "where": "the-west-australian: ev_f4fc467b13c1, ev_86690fa07900"
+  },
+  {
+   "n": 80,
+   "auditRow": null,
+   "auditKind": "cluster",
+   "storyIds": [
+    "s_9ad8e98f081b",
+    "s_d1176784c2f5",
+    "s_67c32353f593",
+    "s_a3e4716499ef",
+    "s_61caa9fff815"
+   ],
+   "event": "split cluster",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 97,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_091492934125",
+    "ev_0f11fba15f73",
+    "ev_18e72a147e87",
+    "ev_18fe1850fbba",
+    "ev_1aee5ba2cf29",
+    "ev_2f2244c80b35",
+    "ev_3c96493ace07",
+    "ev_419c9a39c83a",
+    "ev_4a4a4c231812",
+    "ev_4dfb25c94c4d",
+    "ev_50e02210918d",
+    "ev_603893090b79",
+    "ev_6421b4c1a8c7",
+    "ev_6a4259c35aee",
+    "ev_7a0c22d62bc7",
+    "ev_7b32e0d39192",
+    "ev_7b7d296db194",
+    "ev_8e1ea934fed3",
+    "ev_948b8755f772",
+    "ev_9dd63afad31d",
+    "ev_b6f4774e1cc3",
+    "ev_c2f5a2de0106",
+    "ev_c9565ae5e930",
+    "ev_d3bcefc0dee5",
+    "ev_e1f347082f1f",
+    "ev_e60106086803",
+    "ev_e6d5dc5b6e19",
+    "ev_f6bb84662822",
+    "ev_f875b38739a4"
+   ],
+   "where": "advertiser: ev_8e1ea934fed3, ev_419c9a39c83a; afr: ev_e60106086803, ev_18e72a147e87, ev_7b7d296db194; courier-mail: ev_e60106086803, ev_8e1ea934fed3, ev_419c9a39c83a; daily-telegraph: ev_8e1ea934fed3, ev_e60106086803, ev_419c9a39c83a; guardian-au: ev_18fe1850fbba, ev_2f2244c80b35, ev_1aee5ba2cf29, ev_603893090b79, ev_b6f4774e1cc3, ev_0f11fba15f73, ev_7a0c22d62bc7, ev_7b32e0d39192; herald-sun: ev_e60106086803, ev_8e1ea934fed3; mercury: ev_e60106086803, ev_8e1ea934fed3, ev_c9565ae5e930; smh: ev_2f2244c80b35, ev_6a4259c35aee, ev_e6d5dc5b6e19, ev_091492934125; the-age: ev_2f2244c80b35, ev_3c96493ace07, ev_f6bb84662822, ev_091492934125; the-australian: ev_e60106086803, ev_9dd63afad31d, ev_8e1ea934fed3, ev_f875b38739a4, ev_50e02210918d, ev_c2f5a2de0106, ev_4a4a4c231812, ev_6421b4c1a8c7, ev_603893090b79, ev_4dfb25c94c4d; the-west-australian: ev_e1f347082f1f, ev_948b8755f772, ev_2f2244c80b35, ev_d3bcefc0dee5, ev_8e1ea934fed3"
+  },
+  {
+   "n": 81,
+   "auditRow": null,
+   "auditKind": "cluster",
+   "storyIds": [
+    "s_46ebbfdc910b",
+    "s_173697e7bc5f",
+    "s_ff20d186cabc",
+    "s_84ce1d65c222",
+    "s_9739fcd833e4",
+    "s_e9e26c72b8b9"
+   ],
+   "event": "split cluster",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 16,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_4ff48506120b",
+    "ev_6bc4f3efac58",
+    "ev_73445cf9c368",
+    "ev_8a2522d33846",
+    "ev_a3f84cae737a",
+    "ev_cd181d2f4fe2",
+    "ev_e103b7bac32d",
+    "ev_e9bfa47c0f4b"
+   ],
+   "where": "daily-telegraph: ev_73445cf9c368; guardian-au: ev_8a2522d33846, ev_4ff48506120b; herald-sun: ev_6bc4f3efac58, ev_cd181d2f4fe2, ev_4ff48506120b; mercury: ev_e9bfa47c0f4b; smh: ev_4ff48506120b; the-age: ev_4ff48506120b; the-australian: ev_e103b7bac32d, ev_a3f84cae737a; the-west-australian: ev_4ff48506120b"
+  },
+  {
+   "n": 82,
+   "auditRow": null,
+   "auditKind": "cluster",
+   "storyIds": [
+    "s_af19cd22b3b0",
+    "s_a34dd973d86a"
+   ],
+   "event": "split cluster",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 15,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0c775f4356d2",
+    "ev_153a4c15d398",
+    "ev_74f7548bcc29",
+    "ev_7c19684f1230",
+    "ev_890984c52f7b",
+    "ev_aa48f138b07f",
+    "ev_b70f31f18f41",
+    "ev_c8f312ba177e",
+    "ev_dfada313048f",
+    "ev_eefb4309fd3b"
+   ],
+   "where": "advertiser: ev_74f7548bcc29; courier-mail: ev_c8f312ba177e, ev_0c775f4356d2, ev_aa48f138b07f; daily-telegraph: ev_890984c52f7b, ev_0c775f4356d2, ev_153a4c15d398; mercury: ev_eefb4309fd3b; smh: ev_eefb4309fd3b; the-age: ev_eefb4309fd3b; the-west-australian: ev_b70f31f18f41, ev_eefb4309fd3b, ev_7c19684f1230, ev_dfada313048f"
+  },
+  {
+   "n": 83,
+   "auditRow": null,
+   "auditKind": "cluster",
+   "storyIds": [
+    "s_f4e37b9c005e",
+    "s_cd10b37f5124"
+   ],
+   "event": "split cluster",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 40,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_0f2ff59746ef",
+    "ev_424c4c710b8b",
+    "ev_4347d84b8ddb",
+    "ev_4b8cd5d1a957",
+    "ev_65610471f55e",
+    "ev_67621d37dcce",
+    "ev_c76ed1b99f34"
+   ],
+   "where": "advertiser: ev_4347d84b8ddb, ev_0f2ff59746ef, ev_4b8cd5d1a957, ev_65610471f55e; courier-mail: ev_67621d37dcce, ev_4b8cd5d1a957; daily-telegraph: ev_67621d37dcce, ev_4347d84b8ddb, ev_4b8cd5d1a957; guardian-au: ev_4347d84b8ddb; herald-sun: ev_67621d37dcce, ev_4347d84b8ddb, ev_65610471f55e; mercury: ev_67621d37dcce, ev_65610471f55e; smh: ev_4347d84b8ddb, ev_4b8cd5d1a957, ev_424c4c710b8b; the-age: ev_4347d84b8ddb, ev_4b8cd5d1a957, ev_c76ed1b99f34; the-australian: ev_67621d37dcce, ev_4b8cd5d1a957, ev_65610471f55e; the-west-australian: ev_4347d84b8ddb, ev_4b8cd5d1a957"
+  },
+  {
+   "n": 84,
+   "auditRow": null,
+   "auditKind": "cluster",
+   "storyIds": [
+    "s_c6d042620744",
+    "s_b80f76399bdb"
+   ],
+   "event": "split cluster",
+   "expectedOutlets": [
+    "afr",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "linkCount": 5,
+   "status": "split_across_cards",
+   "cardIds": [
+    "ev_c9e5af2d2bb4",
+    "ev_f482bbaa4a3a"
+   ],
+   "where": "afr: ev_f482bbaa4a3a; smh: ev_c9e5af2d2bb4; the-age: ev_c9e5af2d2bb4; the-west-australian: ev_f482bbaa4a3a"
+  },
+  {
+   "n": 85,
+   "auditRow": null,
+   "auditKind": "cluster",
+   "storyIds": [
+    "s_003542e5f19c",
+    "s_58c1648ca185"
+   ],
+   "event": "split cluster",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "linkCount": 10,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_fff559603d84"
+   ],
+   "where": "advertiser: ev_fff559603d84; afr: ev_fff559603d84; guardian-au: ev_fff559603d84; herald-sun: ev_fff559603d84; smh: ev_fff559603d84; the-age: ev_fff559603d84; the-australian: ev_fff559603d84; the-west-australian: ev_fff559603d84"
+  },
+  {
+   "n": 86,
+   "auditRow": null,
+   "auditKind": "cluster",
+   "storyIds": [
+    "s_777f8c5773f4",
+    "s_c29af9678bc5",
+    "s_0076fbef9b40"
+   ],
+   "event": "split cluster",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "linkCount": 3,
+   "status": "recalled_one_card",
+   "cardIds": [
+    "ev_5561ef515da4"
+   ],
+   "where": "guardian-au: ev_5561ef515da4; the-australian: ev_5561ef515da4"
+  }
+ ],
+ "statusCounts": {
+  "split_across_cards": 70,
+  "recalled_one_card": 16
+ }
+}

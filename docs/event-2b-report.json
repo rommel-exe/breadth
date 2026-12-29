@@ -11,9 +11,9 @@
  "gate": {
   "passed": false,
   "failures": [
-   "multi-outlet cards 420 < legacy 433",
-   "audit group recall 0.2791 < 0.95 (legacy 0.9535)",
-   "article purity 0.6079 < legacy 0.8987"
+   "multi-outlet cards 138 < legacy 433",
+   "audit group recall 0.186 < 0.95 (legacy 0.9535)",
+   "article purity 0.7223 < legacy 0.8987"
   ],
   "rule": "event2b audit group recall >= 0.95; article purity >= legacy; audit pair precision >= 0.96; multi-outlet cards >= legacy multi-outlet cards on the frozen 06:04:36Z fixture"
  },
@@ -33,18 +33,18 @@
    "unmatchedMultiOutletCards": 0
   },
   "event2b": {
-   "cards": 1808,
-   "cardsWithTwoOutlets": 420,
-   "cardsWithOneAgreedFact": 71,
-   "cardsWithTwoAgreedFacts": 54,
-   "articlesOnTwoOutletCards": 1405,
-   "pairPrecision": 0.9667,
-   "groupRecall": 0.2791,
-   "articlePurity": 0.6079,
-   "multiOutletCards": 420,
-   "completeMultiOutletCards": 264,
-   "partialMultiOutletCards": 146,
-   "unmatchedMultiOutletCards": 10
+   "cards": 2623,
+   "cardsWithTwoOutlets": 138,
+   "cardsWithOneAgreedFact": 49,
+   "cardsWithTwoAgreedFacts": 37,
+   "articlesOnTwoOutletCards": 538,
+   "pairPrecision": 0.9724,
+   "groupRecall": 0.186,
+   "articlePurity": 0.7223,
+   "multiOutletCards": 138,
+   "completeMultiOutletCards": 58,
+   "partialMultiOutletCards": 76,
+   "unmatchedMultiOutletCards": 4
   }
  },
  "cardCounts": {
@@ -60,76 +60,74 @@
    "unmatchedMultiOutletCards": 0
   },
   "event2b": {
-   "cards": 1808,
-   "cardsWithTwoOutlets": 420,
-   "cardsWithOneAgreedFact": 71,
-   "cardsWithTwoAgreedFacts": 54,
-   "articlesOnTwoOutletCards": 1405,
-   "multiOutletCards": 420,
-   "completeMultiOutletCards": 264,
-   "partialMultiOutletCards": 146,
-   "unmatchedMultiOutletCards": 10
+   "cards": 2623,
+   "cardsWithTwoOutlets": 138,
+   "cardsWithOneAgreedFact": 49,
+   "cardsWithTwoAgreedFacts": 37,
+   "articlesOnTwoOutletCards": 538,
+   "multiOutletCards": 138,
+   "completeMultiOutletCards": 58,
+   "partialMultiOutletCards": 76,
+   "unmatchedMultiOutletCards": 4
   }
  },
  "summary": {
   "articles": 3033,
   "fullRecords": 1384,
   "fullRecordRate": 0.4563,
-  "groupableRecords": 1131,
-  "proofMissingRecords": 179,
+  "groupableRecords": 919,
+  "proofMissingRecords": 863,
   "recordReasonCounts": {
    "no_action_pattern": 1185,
    "action_cue_but_no_typed_subject": 386,
    "match_opponent_missing": 151,
-   "ok": 1131,
+   "place_generic_subject": 164,
+   "ok": 919,
    "subject_type_rejected": 61,
-   "broad_place_single": 51,
+   "region_only_subject": 103,
    "strike_target_missing": 3,
    "generic_subject_rejected": 17,
-   "role_subject_needs_place": 20,
+   "role_subject_needs_place": 16,
    "election_person_ambiguous": 28
   },
-  "cards": 1808,
-  "cardsWithTwoOutlets": 420,
-  "cardsWithTwoOwnerGroups": 91,
-  "cardsWithChip": 565,
-  "cardsWithOneFact": 71,
-  "cardsWithTwoFacts": 54,
-  "cardsWithProofMissing": 0,
-  "articlesOnTwoOutletCards": 1405,
+  "cards": 2623,
+  "cardsWithTwoOutlets": 138,
+  "cardsWithTwoOwnerGroups": 67,
+  "cardsWithChip": 931,
+  "cardsWithOneFact": 49,
+  "cardsWithTwoFacts": 37,
+  "cardsWithProofMissing": 2323,
+  "articlesOnTwoOutletCards": 538,
   "cardReasonCounts": {
-   "single_outlet_no_group": 1388,
-   "same_owner_copy": 329,
-   "ok": 71,
-   "subject_not_in_headline_or_lead": 15,
-   "group_fact_not_shared": 5
+   "single_outlet_no_group": 2485,
+   "same_owner_copy": 71,
+   "ok": 49,
+   "group_fact_not_shared": 18
   }
  },
  "auditScore": {
   "stories": 120,
   "verdicts": {
-   "split": 48,
-   "over-merged": 14,
-   "pure": 56,
-   "missing": 2
+   "split": 65,
+   "over-merged": 5,
+   "pure": 50
   },
   "faultTypes": {
-   "split": 48,
-   "stage": 9,
-   "different_event": 5,
-   "missing": 2
+   "split": 65,
+   "different_event": 3,
+   "stage": 2
   },
-  "pairPrecision": 0.9667,
-  "pairTrue": 2234,
-  "pairFalse": 77,
-  "pairTotal": 2311,
-  "groupRecall": 0.2791,
-  "recalledGroups": 24,
+  "pairPrecision": 0.9724,
+  "pairTrue": 953,
+  "pairFalse": 27,
+  "pairTotal": 980,
+  "groupRecall": 0.186,
+  "recalledGroups": 16,
   "multiArticleGroups": 86,
-  "splitGroups": 62,
-  "articlePurity": 0.6079,
-  "pureArticles": 324,
-  "wrongArticles": 209
+  "splitGroups": 70,
+  "articlePurity": 0.7223,
+  "pureArticles": 385,
+  "wrongArticles": 148
  },
  "legacyAuditScore": {
   "stories": 120,
@@ -168,10 +166,10 @@
    "follow_up"
   ],
   "rule": "merge requires equal pieceType; typed from title and summary only",
-  "killedAllPairs": 503,
-  "killedOpinionAnalysisPairs": 148,
+  "killedAllPairs": 344,
+  "killedOpinionAnalysisPairs": 126,
   "straightNewsPairsSplit": 0,
-  "pairsAddedByRule": 5,
+  "pairsAddedByRule": 4,
   "legacyMixedOpinionAnalysisCards": 6,
   "legacyMixedOpinionAnalysisPairs": 227,
   "fixedStraightPairs": [
@@ -194,41 +192,41 @@
     "Australia’s bowlers fight back against New Zealand to leave Boxing Day Test up for grabs"
    ]
   ],
-  "auditNote": "Piece rule kills 148 mixed opinion/analysis-news pairs. The 3 straight-news pairs split in review 2 were a bad match_result place slot ('Boxing Day' and 'MCG Cummins' kept as places); after normalising sport place slots to venue aliases, straight-news pairs split by the piece rule: 0."
+  "auditNote": "Piece rule kills 126 mixed opinion/analysis-news pairs. The 3 straight-news pairs split in review 2 were a bad match_result place slot ('Boxing Day' and 'MCG Cummins' kept as places); after normalising sport place slots to venue aliases, straight-news pairs split by the piece rule: 0."
  },
  "fullText": {
   "recordField": "fullText.number, fullText.day, fullText.places",
   "rule": "widening confirm: same typed subject + action plus a fetched number, day or place from the page confirms a pair the summary record alone rejects; conflicting fetched number/day still blocks",
   "fetchedFixtureArticles": 194,
   "before": {
-   "groupRecall": 0.314,
-   "recalledGroups": 27,
-   "pairPrecision": 0.9639,
-   "pairTrue": 1602,
-   "pairTotal": 1662,
-   "articlePurity": 0.6735,
-   "multiOutletCards": 441,
-   "completeMultiOutletCards": 281,
-   "partialMultiOutletCards": 150,
-   "unmatchedMultiOutletCards": 10
+   "groupRecall": 0.1628,
+   "recalledGroups": 14,
+   "pairPrecision": 0.9813,
+   "pairTrue": 1105,
+   "pairTotal": 1126,
+   "articlePurity": 0.743,
+   "multiOutletCards": 136,
+   "completeMultiOutletCards": 55,
+   "partialMultiOutletCards": 77,
+   "unmatchedMultiOutletCards": 4
   },
   "after": {
-   "groupRecall": 0.3488,
-   "recalledGroups": 30,
-   "pairPrecision": 0.965,
-   "pairTrue": 2401,
-   "pairTotal": 2488,
-   "articlePurity": 0.6642,
-   "multiOutletCards": 444,
-   "completeMultiOutletCards": 283,
-   "partialMultiOutletCards": 151,
-   "unmatchedMultiOutletCards": 10
+   "groupRecall": 0.186,
+   "recalledGroups": 16,
+   "pairPrecision": 0.9724,
+   "pairTrue": 953,
+   "pairTotal": 980,
+   "articlePurity": 0.7223,
+   "multiOutletCards": 138,
+   "completeMultiOutletCards": 58,
+   "partialMultiOutletCards": 76,
+   "unmatchedMultiOutletCards": 4
   },
   "returnedSplitStories": [
    {
     "n": 25,
     "before": "split",
-    "after": "over-merged",
+    "after": "pure",
     "story": "s_c6d042620744"
    },
    {
@@ -238,18 +236,14 @@
     "story": "s_d3a9e4e1043c"
    }
   ],
-  "otherVerdictChanges": [
-   {
-    "n": 51,
-    "before": "pure",
-    "after": "over-merged"
-   }
-  ],
+  "otherVerdictChanges": [],
   "remainingSplitReasons": {
-   "action_but_no_typed_subject": 10,
+   "action_but_no_typed_subject": 16,
    "no_action_pattern": 28,
-   "different_action": 10,
-   "different_subject_key": 4
+   "different_action": 11,
+   "different_subject_key": 5,
+   "same_record_fields_different_card_grouping": 4,
+   "slot_mismatch_place_target_opponent": 1
   },
   "remainingSplitExamples": {
    "action_but_no_typed_subject": [
@@ -257,12 +251,18 @@
     4,
     5,
     9,
+    10,
+    16,
+    26,
+    38,
     46,
     50,
     54,
     71,
     72,
-    79
+    74,
+    79,
+    80
    ],
    "no_action_pattern": [
     3,
@@ -297,6 +297,7 @@
    "different_action": [
     6,
     7,
+    17,
     23,
     24,
     28,
@@ -308,66 +309,483 @@
    ],
    "different_subject_key": [
     12,
+    22,
     49,
     62,
     86
+   ],
+   "same_record_fields_different_card_grouping": [
+    13,
+    48,
+    63,
+    82
+   ],
+   "slot_mismatch_place_target_opponent": [
+    27
    ]
   },
   "recommendation": "keep collector/full_text.py; widening confirm recovers groups but recall is still far below legacy because most split stories have no shared typed subject/action for the confirm rule to use"
  },
  "proofMissingOutlets": {
-  "totalOutletRows": 2814,
-  "outletRowsWithoutProof": 0,
-  "shareWithoutProof": 0.0,
-  "cardsWithAnyProofMissing": 0,
-  "multiOutletRows": 1405,
-  "multiOutletRowsWithoutProof": 0,
-  "multiOutletShareWithoutProof": 0.0,
-  "multiOutletCardsWithProofMissing": 0,
-  "beforeFilter": {
-   "outletRows": 3033,
-   "multiOutletRows": 1502,
-   "multiOutletCards": 444,
-   "multiOutletRowsWithoutProof": 69,
-   "multiOutletCardsWithProofMissing": 40,
-   "multiOutletCardsWithProofMissingShare": 0.0901
+  "rule": "each agreed fact carries one verbatim summary sentence from one outlet that states subject and action, plus its article link; outlets without their own proof line stay on the card",
+  "cards": 2623,
+  "outletRowsOnCards": 3033,
+  "agreedFacts": 86,
+  "agreedFactsWithProof": 86,
+  "agreedFactsWithoutProof": 0,
+  "cardsWithAgreedFact": 49,
+  "cardsWithAgreedFactNoProof": 0,
+  "multiOutletCards": 138,
+  "multiOutletCardsWithAgreedFact": 49,
+  "multiOutletCardsWithAgreedFactNoProof": 0,
+  "outletsHiddenByProofRule": 0
+ },
+ "proofAtFactLevel": {
+  "rule": "each agreed fact carries one verbatim summary sentence from one outlet that states subject and action, plus its article link; outlets without their own proof line stay on the card",
+  "cards": 2623,
+  "outletRowsOnCards": 3033,
+  "agreedFacts": 86,
+  "agreedFactsWithProof": 86,
+  "agreedFactsWithoutProof": 0,
+  "cardsWithAgreedFact": 49,
+  "cardsWithAgreedFactNoProof": 0,
+  "multiOutletCards": 138,
+  "multiOutletCardsWithAgreedFact": 49,
+  "multiOutletCardsWithAgreedFactNoProof": 0,
+  "outletsHiddenByProofRule": 0
+ },
+ "sample30Recount": {
+  "rows": 30,
+  "recovered": 28,
+  "notRecovered": 2,
+  "recoveredIdenticalToHeadline": 26,
+  "recoveredHeadlineSentence": 27,
+  "recoveredBodyOrSummarySentence": 1,
+  "trueRecoveredAfterHeadlineBan": 1,
+  "trueProofMissingAfterHeadlineBan": 29
+ },
+ "ceilingTable": {
+  "summary": {
+   "auditGroups": 86,
+   "fullyTypedGroups": 40,
+   "reachableGroups": 27,
+   "recalledToday": 16,
+   "maxRecallIfAllTypedGroupedPerfectly": 0.4651,
+   "maxRecallIfAllReachableGroupedPerfectly": 0.314,
+   "unreachableReasons": {
+    "untyped": 46,
+    "not_groupable": 13
+   }
   },
-  "afterFilter": {
-   "outletRows": 2814,
-   "multiOutletRows": 1405,
-   "multiOutletCards": 420,
-   "multiOutletRowsWithoutProof": 0,
-   "multiOutletCardsWithProofMissing": 0,
-   "multiOutletCardsWithProofMissingShare": 0.0,
-   "outletRowsDropped": 219,
-   "cardsDropped": 143,
-   "multiOutletCardsDropped": 24
+  "file": "docs/event-2b-ceiling-table.md",
+  "json": "docs/event-2b-ceiling-table.json"
+ },
+ "landingTable": {
+  "groups": 86,
+  "statusCounts": {
+   "split_across_cards": 70,
+   "recalled_one_card": 16
   },
-  "sample": {
-   "rowsSampled": 30,
-   "usableSentenceMissedByOldMatcher": 28,
-   "oldMissingRows": 1178,
-   "oldMissingCards": 391,
-   "file": "docs/event-2b-proof-missing-sample30.md"
+  "file": "docs/event-2b-audit-landing-table.md",
+  "json": "docs/event-2b-audit-landing-table.json"
+ },
+ "typedDependency": {
+  "auditGroups": 86,
+  "groupsWithAnyUntypedStory": 46,
+  "groupsWithAllUntypedStories": 7,
+  "groupsFullyTyped": 40,
+  "expectedLinks": 678,
+  "untypedLinks": 131,
+  "untypedLinkReasonCounts": {
+   "action_cue_but_no_typed_subject": 50,
+   "no_action_pattern": 72,
+   "subject_type_rejected": 7,
+   "generic_subject_rejected": 2
+  }
+ },
+ "copyRule": {
+  "copySubjectKeysInCards": 0,
+  "multiOutletWeatherCards": 0,
+  "placeOrRegionSingleOnly": "weather_event and court_ruling are never groupable; a region-only place/country subject is never groupable"
+ },
+ "servingRefusal": {
+  "oneCodePath": "collector/event.py require_event2b_gate() called by selected_engine() for event2b and event_2b_preview.render()",
+  "gatePassedRead": false,
+  "test": "tests/event_2b_test.py::test_event2b_serving_refused_while_gate_fails",
+  "ci": ".github/workflows/tests.yml runs the refusal test always; --check fails only when BREADTH_EVENT_ENGINE=event2b and the gate fails"
+ },
+ "precisionContradiction": {
+  "gateMetric": "event_2b_audit_score.score_engine pairPrecision inside event2b cards, only pairs where both links are in the 120 audit-story legacy links; pair truth treats all links in an AUDIT_CLUSTERS group as one event",
+  "reproducedMainRound3": {
+   "gatePairPrecision": 0.9667,
+   "pairTrue": 2234,
+   "pairFalse": 77,
+   "pairTotal": 2311,
+   "pairAuditMerged": 126,
+   "pairAuditWrongMerged": 51,
+   "pairAuditCorrectRows": 83,
+   "pairAuditRows": 150,
+   "faultsMerged": {
+    "Stage/update": 24,
+    "Opinion/analysis": 15,
+    "Different event": 12
+   },
+   "legacyWrongMerged": 2
   },
-  "fix": "matcher accepts a complete verbatim headline, subject alias/canonical matches and action synonym cues; copy cards use the shared verbatim headline; any outlet without a clean verbatim proof line is hidden from the card"
+  "scopeCheckOnMainRound3": {
+   "wrongPairRowsPresentInFixture": 60,
+   "wrongPairRowsMerged": 46,
+   "bothLinksInAuditScope": 19,
+   "sameAuditClusterCountedTrue": 13,
+   "additionalCountedFalse": 1,
+   "outsideAuditScope": 48
+  },
+  "conclusion": "The gate pair precision is the wrong shipping metric. It covers only 19 of the 67 wrong pair rows and counts 13 wrong opinion/stage/different-event merges as true because they share an audit cluster. The 150-row pair audit is the decision metric: it samples merged pairs across all engine cards and marks stage, opinion and different-event merges wrong.",
+  "currentPairAuditFile": "docs/event-2b-audit-merge-pairs-scored.json"
+ },
+ "dailyFuelPair": {
+  "rule": "collector/collect.py evaluate_same_title_pair daily_series regex",
+  "pair": [
+   {
+    "outlet": "daily-telegraph",
+    "title": "Where to find the cheapest fuel in Parramatta",
+    "published": "2026-12-28T13:24:08Z",
+    "link": "https://www.dailytelegraph.com.au/newslocal/parramatta/hyperlocal/where-to-find-the-cheapest-fuel-in-parramatta/news-story/ad2bd3b02f639787c2dafa982132bd39",
+    "summary": ""
+   },
+   {
+    "outlet": "daily-telegraph",
+    "title": "Where to find the cheapest fuel in Parramatta",
+    "published": "2026-12-29T11:37:30Z",
+    "link": "https://www.dailytelegraph.com.au/newslocal/parramatta/hyperlocal/where-to-find-the-cheapest-fuel-in-parramatta/news-story/987736ed49fafb9a7ec16843a39409d8",
+    "summary": ""
+   }
+  ],
+  "gapHours": 22.22,
+  "whyOneSeries": "Same outlet daily-telegraph, identical title and Parramatta locality, different link, empty summaries, consecutive days; this is one recurring daily fuel-price guide page, not two unrelated news stories.",
+  "whyNotOneEvent": "It is one series but two daily time points. The old-engine duplicate rule admits the pair to stop a false duplicate alert; it does not make the two days one news event, and the old story s_aa642dc4b21f also contains Hills Shire and Byron Bay links, which is a separate grouping bug."
  },
  "splitLegacyCards": [
   {
-   "legacyCard": "s_68d649386c38",
-   "headline": "Bangladesh’s ousted PM Sheikh Hasina faces ‘immediate’ arrest if she returns Monday, prosecutor warns",
+   "legacyCard": "s_eebf7bf5e3e2",
+   "headline": "Life in the ’burbs: Your favourite Brisbane suburbs of 2026",
    "outlets": [
-    "guardian-au",
-    "the-australian"
+    "smh",
+    "the-age"
    ],
    "event2bCards": [
-    "ev_5f62d5514c31",
-    "ev_4c19ba2eb695",
-    "ev_4c79b159c019",
-    "ev_42a56c0f847a",
-    "ev_123bb48366d6"
+    "ev_a48f4d289f91",
+    "ev_fff3cbddaf2a"
    ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 0.46)"
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_e6124feefa86",
+   "headline": "Trump to allow China AI chip export bill to become law",
+   "outlets": [
+    "afr",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_32d35d6b379c",
+    "ev_962ba1145ced",
+    "ev_e6c59c74bcb8",
+    "ev_e2c88e8a9119",
+    "ev_fdb0b1be2764",
+    "ev_1f5dcf0c3643",
+    "+3 more"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_4ebab63bc3d4",
+   "headline": "Paramedics rush to Fraser Coast boat ramp as man dies from medical episode",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_c3763e25f83f",
+    "ev_6eb61128c423"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_75440b88ade5",
+   "headline": "Why students are deserting this $55,000 university degree",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_d36e618375c6",
+    "ev_7f26880b0901"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_3bf2900d0212",
+   "headline": "The hidden airline rule costing Aussies free flights",
+   "outlets": [
+    "courier-mail",
+    "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_1584e14c0f65",
+    "ev_4139201aad1d",
+    "ev_669b4f67aeca"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_9eff7213319f",
+   "headline": "Revealed: The $300m deal topping Australia’s biggest farm sales",
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_3c9a1372c00a",
+    "ev_262dd7481a2f",
+    "ev_40cab1967d98"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_3f87e960d24e",
+   "headline": "Elton, Mick, Kylie, Diana: All-star customers in my magical year of not thinking",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_9a910cba9804",
+    "ev_b421d68b6918"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_dd559cb40f03",
+   "headline": "Tribeca LOYAL takes Sydney to Hobart line honours after River Derwent thriller",
+   "outlets": [
+    "afr",
+    "guardian-au",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_4e631c8abc3d",
+    "ev_8fb9fc157c7e",
+    "ev_23d7c3173e75",
+    "ev_74a2ca90aa55",
+    "ev_b019eb319eb5",
+    "ev_7dbe9eab26b3",
+    "+4 more"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_c14ef14a75d8",
+   "headline": "Hilarious fan tribute to All Blacks superstar",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_d5b5ce287570",
+    "ev_c4b7a428ba2e"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_29384d325493",
+   "headline": "Hedged eyes back-to-back wins in Christmas Stakes at Sandown",
+   "outlets": [
+    "advertiser",
+    "daily-telegraph"
+   ],
+   "event2bCards": [
+    "ev_e90d537205b4",
+    "ev_62bdebec6979"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_f8dbd001b5df",
+   "headline": "Hawks beat 'pathetic' Breakers, sweat on star's injury",
+   "outlets": [
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_248ac9e1bf6a",
+    "ev_f671525b5a7b"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_0bd4c2f9942d",
+   "headline": "Free Transperth travel announced for New Year’s Eve revellers",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_732d17a2e928",
+    "ev_baccbad53b53"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_b49e7a01c1e5",
+   "headline": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+   "outlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_9d6b69412211",
+    "ev_e1d376d49349"
+   ],
+   "whoIsRight": "event2b right: split headlines describe different events"
+  },
+  {
+   "legacyCard": "s_a427d42b1fcd",
+   "headline": "Nurse sues hospital for $900k over patient ‘bear hug’",
+   "outlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_fdd593cf1055",
+    "ev_eaf7cfc67467",
+    "ev_f55ba0f055e0",
+    "ev_636baf166d42",
+    "ev_19f83eb8fa35"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_36f1085394db",
+   "headline": "Morrow: Bad guys don’t play by the rules, so spare me your ‘international law’",
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_12399030b12c",
+    "ev_8ec5b692227c",
+    "ev_1c8fc4a8e353"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_c631321d8b86",
+   "headline": "I spent half my year in Europe, half in Australia. Choosing between the two is easy",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_ac73c3d2902e",
+    "ev_25ba3ee1e501"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_17e816cb167d",
+   "headline": "Police find suspected remains in freezer",
+   "outlets": [
+    "courier-mail",
+    "daily-telegraph"
+   ],
+   "event2bCards": [
+    "ev_08fc3a7fb0e1",
+    "ev_ad106f82f6f6"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_eaec47d61848",
+   "headline": "Aussies set to spend big in Boxing Day blitz",
+   "outlets": [
+    "courier-mail",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_22d010eb8ac6",
+    "ev_312639bb15cb"
+   ],
+   "whoIsRight": "event2b right: split headlines describe different events"
+  },
+  {
+   "legacyCard": "s_1cfc6407f89b",
+   "headline": "The best places to watch Sydney’s NYE fireworks",
+   "outlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_57ef773c6a42",
+    "ev_5d6e7506f908",
+    "ev_89219db27aed"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_d4cef9d2d6f7",
+   "headline": "Gold Coast locals ditch NYE hangovers for 27km LSKD Broadbeach run on January 1",
+   "outlets": [
+    "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_1e10852cb1a0",
+    "ev_75d8dfe12a15"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_78073bcfb517",
+   "headline": "Family taken to hospital after car runs over tent at Riverland campsite",
+   "outlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "event2bCards": [
+    "ev_b5f7849b2061",
+    "ev_ccd8432957d1",
+    "ev_2ec52bbca891"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_f9e8f64c11b5",
+   "headline": "How the property market changed in 2026 in a way nobody expected",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_f29b7473fd65",
+    "ev_dc4fda2eae5e"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
    "legacyCard": "s_9bf4873feb7e",
@@ -381,22 +799,157 @@
     "the-west-australian"
    ],
    "event2bCards": [
-    "ev_ab8d1c6855e6",
-    "ev_bad86d1d3f8f"
+    "ev_496c91bcec7f",
+    "ev_e85682fa4ec4",
+    "ev_0324d36d455a",
+    "ev_0305af2e2cd6",
+    "ev_6a521a50f06e",
+    "ev_bad86d1d3f8f",
+    "+1 more"
    ],
    "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
   },
   {
-   "legacyCard": "s_5b8af1f4233e",
-   "headline": "Shinn sweats on appeal ahead of his moment in the Sunlight",
+   "legacyCard": "s_3872db8bec68",
+   "headline": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
+   "outlets": [
+    "advertiser",
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_cf491b51d4a5",
+    "ev_906f6c30effd",
+    "ev_b12e1e004c54",
+    "ev_2407d3a7c6ba"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_ea9c6def5e99",
+   "headline": "World news live: Chilling footage shows what Iran is building",
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_0f11fba15f73",
+    "ev_8aa6040a4504"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_79d982e3e280",
+   "headline": "Aussie households face tough 2027 as economists delay interest rate cut predictions",
+   "outlets": [
+    "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_a1447a31adf9",
+    "ev_fec5105a8d80"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_8d458bae0d8e",
+   "headline": "Holiday horror as family run over by Jeep",
    "outlets": [
     "advertiser",
     "courier-mail",
-    "herald-sun"
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
    ],
    "event2bCards": [
-    "ev_bd3d5dd0c600",
-    "ev_26beaf504e0d"
+    "ev_a88a241d7441",
+    "ev_72e7e15a0b72",
+    "ev_dba76db4a7ea",
+    "ev_e9f4e615baf1",
+    "ev_e7723a7362f4",
+    "ev_8041b6840229"
+   ],
+   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
+  },
+  {
+   "legacyCard": "s_5e158844732e",
+   "headline": "Father dies after being hit by rubbish truck on Christmas Eve",
+   "outlets": [
+    "herald-sun",
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_b817b2d69098",
+    "ev_196cfa2d2753"
+   ],
+   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+  },
+  {
+   "legacyCard": "s_b80f76399bdb",
+   "headline": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outlets": [
+    "guardian-au",
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_c9e5af2d2bb4",
+    "ev_b4276cd596d3"
+   ],
+   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (guardian-au)"
+  },
+  {
+   "legacyCard": "s_c4bc5a218629",
+   "headline": "‘I’m really proud of it’: Australia’s most popular homes of 2026",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_513f3620c450",
+    "ev_f514caed7657"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_213d122fb071",
+   "headline": "Why Sydney’s New Year’s Eve fireworks promise to be the most spectacular yet",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_988cf2af2431",
+    "ev_fe61af9880d9"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_df15cf503345",
+   "headline": "The 10 moments that defined WA in 2026",
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "event2bCards": [
+    "ev_38a39fb1accd",
+    "ev_684df3e5a7f6"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_725d5de6249c",
+   "headline": "New large cars and four-wheel-drives on the way in 2027",
+   "outlets": [
+    "advertiser",
+    "the-australian"
+   ],
+   "event2bCards": [
+    "ev_146448dbb2a5",
+    "ev_d6f821b4d488"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
@@ -417,324 +970,69 @@
    ],
    "event2bCards": [
     "ev_e1f347082f1f",
-    "ev_6c85f7392093",
-    "ev_c2f5a2de0106"
+    "ev_2f2244c80b35",
+    "ev_8e1ea934fed3",
+    "ev_e60106086803",
+    "ev_c2f5a2de0106",
+    "ev_c9565ae5e930"
    ],
    "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
   },
   {
-   "legacyCard": "s_5b8c73f4c58f",
-   "headline": "Far North Queensland braces for cyclone with heavy rain and flood risk remaining",
+   "legacyCard": "s_993d6fab5d3f",
+   "headline": "EgyptAir wants to fly to Australia. The airline’s not as bad as its reputation",
    "outlets": [
-    "advertiser",
-    "courier-mail",
-    "guardian-au",
-    "herald-sun",
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_7e671142ec5a",
-    "ev_ed6f00913628",
-    "ev_a9337ae89eea",
-    "ev_cf85aeec9a0b",
-    "ev_95551ed96ecf",
-    "ev_96894ebc798f",
-    "+9 more"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
-  },
-  {
-   "legacyCard": "s_3d128e483f99",
-   "headline": "Rescuers race to find survivors after deadly building collapse in Germany",
-   "outlets": [
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_a778cee38853",
-    "ev_c4c50ced178a"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_147cf39941c7",
-   "headline": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
-   "outlets": [
-    "advertiser",
-    "daily-telegraph",
-    "herald-sun",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_9a18e43b6f34",
-    "ev_41b3be24e41f",
-    "ev_c8a77698ba77"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_f0536a87ff23",
-   "headline": "Renshaw to miss Boxing Day Test, replacement locked in",
-   "outlets": [
-    "courier-mail",
-    "guardian-au",
-    "herald-sun",
-    "mercury",
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_992d9ba91752",
-    "ev_450b87e1b788",
-    "ev_f757f14ce855",
-    "ev_70d2d3223f6a",
-    "ev_544c73c4925f",
-    "ev_6e6c7967069d",
-    "+2 more"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_e600a8ceb7d0",
-   "headline": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "herald-sun",
-    "mercury",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_80eed0058e29",
-    "ev_58f918b25f9d"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
-  },
-  {
-   "legacyCard": "s_553fc79e3c44",
-   "headline": "Sydney to Hobart retirements: Every yacht ruled out so far of 2026 race",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "herald-sun",
-    "mercury",
-    "the-australian"
-   ],
-   "event2bCards": [
-    "ev_059ac14b194b",
-    "ev_7823e54b8038",
-    "ev_3e110326f522"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_1cff1e02c6f1",
-   "headline": "Father dies and 7-year-old daughter rescued after kayak capsizes on Central Coast lake",
-   "outlets": [
-    "daily-telegraph",
-    "herald-sun"
-   ],
-   "event2bCards": [
-    "ev_ab057c100e74",
-    "ev_48bfc9fbe5ca"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_2769fd26b7ce",
-   "headline": "Chariot eyes African lithium big league with Nigerian nod",
-   "outlets": [
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_812fcc56c879",
-    "ev_1327a100840d"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_a34dd973d86a",
-   "headline": "D-Day for David Jones: Nine stores lost as mass closures begin",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "herald-sun",
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_b70f31f18f41",
-    "ev_7c19684f1230",
-    "ev_06cd06433dd3",
-    "ev_dfada313048f",
-    "ev_0817d4c755c7",
-    "ev_0c775f4356d2",
-    "+2 more"
-   ],
-   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (the-australian, herald-sun)"
-  },
-  {
-   "legacyCard": "s_ce87657615c7",
-   "headline": "Financial advisers overhaul cyber security defences amid fears of major data breaches",
-   "outlets": [
-    "daily-telegraph",
-    "the-australian"
-   ],
-   "event2bCards": [
-    "ev_041c31237bc8",
-    "ev_bc515317ef37"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_5a39a48fae31",
-   "headline": "Simply irresistible: Penfolds Magill Estate’s marron, carrot, kumquat starter tops Michelin Guide best dishes list for 2026",
-   "outlets": [
-    "advertiser",
-    "daily-telegraph",
-    "herald-sun"
-   ],
-   "event2bCards": [
-    "ev_21dbd2df0793",
-    "ev_1f2c60e8f31f"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_93fc2a8e5bed",
-   "headline": "Protest against new Israeli government turns violent",
-   "outlets": [
-    "afr",
-    "guardian-au",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_63844567c65d",
-    "ev_01165748be82"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_f4e37b9c005e",
-   "headline": "AFL star feared missing after boat horror in Murray River",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "guardian-au",
-    "herald-sun",
-    "mercury",
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_011642698693",
-    "ev_e862c580b762",
-    "ev_67621d37dcce",
-    "ev_514f317fe5a4",
-    "ev_0f2ff59746ef"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_b49e7a01c1e5",
-   "headline": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
-   "outlets": [
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_9d6b69412211",
-    "ev_e1d376d49349"
-   ],
-   "whoIsRight": "event2b right: split headlines describe different events"
-  },
-  {
-   "legacyCard": "s_62d618950c5e",
-   "headline": "Mother killed as tree falls on holiday home",
-   "outlets": [
-    "advertiser",
-    "daily-telegraph",
-    "smh",
-    "the-age",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_3adc9d08790e",
-    "ev_72f790da8336",
-    "ev_55aca4fc0ab6"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_4c167472bed4",
-   "headline": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
-   "outlets": [
-    "afr",
-    "guardian-au",
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_b70139b6f0f3",
-    "ev_8374c944a74a",
-    "ev_1b8c504a738e",
-    "ev_8d97a143b44c",
-    "ev_9f015497bc14",
-    "ev_d2a11d8dc79d"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
-  },
-  {
-   "legacyCard": "s_7336298cd650",
-   "headline": "Queen Camilla misses royal family Christmas church service after falling ill with flu",
-   "outlets": [
-    "advertiser",
-    "daily-telegraph",
-    "herald-sun",
-    "mercury",
     "smh",
     "the-age"
    ],
    "event2bCards": [
-    "ev_eaf4fc976a86",
-    "ev_c55a605d2377"
+    "ev_893302b58afb",
+    "ev_cae32b0bf775"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_80116d3d2695",
+   "headline": "Magnetic Island pair revive historic Santa tradition after record festive cruiser run",
+   "outlets": [
+    "courier-mail",
+    "herald-sun",
+    "mercury"
+   ],
+   "event2bCards": [
+    "ev_e91cc7aab0f1",
+    "ev_68be7b1df0b7",
+    "ev_dedd2e2ad1e4"
+   ],
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
+  },
+  {
+   "legacyCard": "s_b3f0d7b7d193",
+   "headline": "Don’t wear yellow or shiny jewellery: Expert advice for avoiding shark attacks this summer",
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "event2bCards": [
+    "ev_8431dabc1efe",
+    "ev_e5f2ee8db620",
+    "ev_220e58caed5b"
    ],
    "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
   },
   {
-   "legacyCard": "s_78c241171726",
-   "headline": "Former NSW Liberal candidate Scott Yung charged over unlawful election donations",
+   "legacyCard": "s_978ddf443533",
+   "headline": "'Seconds' between supermaxi rivals on final stretch",
    "outlets": [
-    "daily-telegraph",
     "smh",
-    "the-age",
-    "the-australian"
+    "the-age"
    ],
    "event2bCards": [
-    "ev_5c79e310136f",
-    "ev_438af8518104"
+    "ev_7478523be6cb",
+    "ev_f3a5d1d74285"
    ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
+   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
   },
   {
    "legacyCard": "s_1b436cd0771b",
@@ -755,253 +1053,17 @@
    "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
   },
   {
-   "legacyCard": "s_874479ea979f",
-   "headline": "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+   "legacyCard": "s_bc6f7823d75d",
+   "headline": "Take a superhero movie. Add a Jumanji. That’s the winning offering this Boxing Day in cinemas",
    "outlets": [
-    "courier-mail",
-    "mercury"
-   ],
-   "event2bCards": [
-    "ev_2ddc879096c6",
-    "ev_54d07e4cfe08"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_1a05aaed4cd0",
-   "headline": "Yellowstone actor Marlin ‘Boots’ Southerland dead at 80",
-   "outlets": [
-    "advertiser",
-    "courier-mail"
-   ],
-   "event2bCards": [
-    "ev_77ddc4720b19",
-    "ev_0a9701f48c26"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_550d54228427",
-   "headline": "Arrest made after body found in home",
-   "outlets": [
-    "canberra-times",
-    "daily-telegraph",
-    "guardian-au",
-    "herald-sun",
-    "mercury",
-    "smh",
-    "the-age",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_9c103fc4464c",
-    "ev_0fab8cf4dbf4",
-    "ev_eb27c5433084",
-    "ev_3212ea07f63f",
-    "ev_3b14f3b78bf1",
-    "ev_b17f7110704e",
-    "+1 more"
-   ],
-   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (herald-sun, mercury)"
-  },
-  {
-   "legacyCard": "s_827d3facdd46",
-   "headline": "Serbia's Radomir Saicic tipped to win presidential vote",
-   "outlets": [
-    "guardian-au",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_c03be153e0cf",
-    "ev_bd7363985dc2",
-    "ev_778ec10b079b"
-   ],
-   "whoIsRight": "event2b right: audit marks legacy outlet row wrong (the-australian)"
-  },
-  {
-   "legacyCard": "s_ffd2568044bc",
-   "headline": "Two dead and 24 injured in Riyadh as intercepted Houthi missile debris falls",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "daily-telegraph",
-    "herald-sun",
-    "the-australian"
-   ],
-   "event2bCards": [
-    "ev_484bb848c5f1",
-    "ev_78c65d468da1"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_5e158844732e",
-   "headline": "Father dies after being hit by rubbish truck on Christmas Eve",
-   "outlets": [
-    "herald-sun",
     "smh",
     "the-age"
    ],
    "event2bCards": [
-    "ev_b817b2d69098",
-    "ev_196cfa2d2753"
-   ],
-   "whoIsRight": "legacy right: split headlines share wording (Jaccard 1.00)"
-  },
-  {
-   "legacyCard": "s_718e98bfdce6",
-   "headline": "Crosscourt: Ex-Adelaide 36ers coach Mike Wells reveals emotional reason behind shock exit, Sydney, Melbourne welcome back injured stars",
-   "outlets": [
-    "advertiser",
-    "herald-sun"
-   ],
-   "event2bCards": [
-    "ev_6d1b4c3ea261",
-    "ev_486cc38f95ea"
+    "ev_c5d057e9a4e3",
+    "ev_70212bddbe25"
    ],
    "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_67c32353f593",
-   "headline": "Trump claiming drones could reach US ‘in a matter of minutes’",
-   "outlets": [
-    "afr",
-    "guardian-au",
-    "smh",
-    "the-age",
-    "the-australian",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_948b8755f772",
-    "ev_7b7d296db194",
-    "ev_6c85f7392093",
-    "ev_cddfe101cea1",
-    "ev_2f625db184cb"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_1907421d711c",
-   "headline": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
-   "outlets": [
-    "herald-sun",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_8347fa16ef24",
-    "ev_a2fdeba19f04"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_784d616d4cd2",
-   "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
-   "outlets": [
-    "advertiser",
-    "guardian-au"
-   ],
-   "event2bCards": [
-    "ev_a8ced32852dd",
-    "ev_53c59d8dac2c"
-   ],
-   "whoIsRight": "event2b right: split headlines describe different events"
-  },
-  {
-   "legacyCard": "s_cbe3cc2ecdd9",
-   "headline": "James Corden’s award show outburst sparked co-star feud: ‘I will never speak to you again’",
-   "outlets": [
-    "advertiser",
-    "courier-mail",
-    "herald-sun"
-   ],
-   "event2bCards": [
-    "ev_2428db656341",
-    "ev_00b5e54225ba"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_cdea6c267078",
-   "headline": "Former QLD police commissioner’s son lands Adelaide Strikers deal after breaking cricket world record",
-   "outlets": [
-    "courier-mail",
-    "the-australian"
-   ],
-   "event2bCards": [
-    "ev_bfa5f1dc2472",
-    "ev_0f65b0ff81af"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_34ed595d863a",
-   "headline": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
-   "outlets": [
-    "afr",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_4a13a45b7a46",
-    "ev_8aa6040a4504"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
-  },
-  {
-   "legacyCard": "s_801083bad381",
-   "headline": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
-   "outlets": [
-    "advertiser",
-    "guardian-au"
-   ],
-   "event2bCards": [
-    "ev_a2f13cf9a8e8",
-    "ev_d2289dd82a49"
-   ],
-   "whoIsRight": "event2b right: split headlines describe different events"
-  },
-  {
-   "legacyCard": "s_9bf85df96bc5",
-   "headline": "Thousands of hotel rooms planned across Australia as global luxury brands expand",
-   "outlets": [
-    "daily-telegraph",
-    "herald-sun"
-   ],
-   "event2bCards": [
-    "ev_2080e3f1cb84",
-    "ev_d819fd962529"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_e9e26c72b8b9",
-   "headline": "‘My beautiful boy’: Mum’s heartbreaking tribute after son’s jet ski death",
-   "outlets": [
-    "courier-mail",
-    "herald-sun",
-    "mercury"
-   ],
-   "event2bCards": [
-    "ev_05090468ce42",
-    "ev_459a131738b1"
-   ],
-   "whoIsRight": "legacy right: same-owner/syndicated copies of one story"
-  },
-  {
-   "legacyCard": "s_e2b8cc875b2d",
-   "headline": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
-   "outlets": [
-    "courier-mail",
-    "herald-sun",
-    "the-west-australian"
-   ],
-   "event2bCards": [
-    "ev_200479e2d037",
-    "ev_912773467b6a",
-    "ev_0bdeffcb23ef"
-   ],
-   "whoIsRight": "legacy right: audit marks legacy card pure; event2b split a true group"
   }
  ],
  "perStory": [
@@ -1018,9 +1080,9 @@
   {
    "n": 2,
    "story": "s_af19cd22b3b0",
-   "engineCard": "ev_06cd06433dd3",
+   "engineCard": "ev_eefb4309fd3b",
    "verdict": "over-merged",
-   "faultType": "stage",
+   "faultType": "different_event",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1038,7 +1100,7 @@
   {
    "n": 4,
    "story": "s_2ac8421e55f5",
-   "engineCard": "ev_dd13f985b343",
+   "engineCard": "ev_0d0dca4ef086",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1048,7 +1110,7 @@
   {
    "n": 5,
    "story": "s_550d54228427",
-   "engineCard": "ev_0fab8cf4dbf4",
+   "engineCard": "ev_3502b6ef95a2",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1071,9 +1133,9 @@
   {
    "n": 7,
    "story": "s_f8dbd001b5df",
-   "engineCard": "ev_f671525b5a7b",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_248ac9e1bf6a",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1081,7 +1143,7 @@
   {
    "n": 8,
    "story": "s_706473562a94",
-   "engineCard": "ev_a2dd9245a962",
+   "engineCard": "ev_701e0d56d756",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1101,9 +1163,9 @@
   {
    "n": 10,
    "story": "s_facd6953ea18",
-   "engineCard": "ev_e415338905d0",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_2a435bfb30ed",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1133,9 +1195,9 @@
   {
    "n": 13,
    "story": "s_1aae61323d75",
-   "engineCard": "ev_6f7bfd888d7b",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_89cfd8e0867b",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1166,9 +1228,9 @@
   {
    "n": 16,
    "story": "s_7b1b5c9f92cb",
-   "engineCard": "ev_7d9911e9a2cb",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_c18a7b0a6ca6",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1176,9 +1238,9 @@
   {
    "n": 17,
    "story": "s_765100dc1ab3",
-   "engineCard": "ev_3f39bc465f38",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_df65693c0240",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1206,7 +1268,7 @@
   {
    "n": 20,
    "story": "s_0d5c39a2b30a",
-   "engineCard": "ev_a119378a82b6",
+   "engineCard": "ev_dc39e77baf62",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1216,7 +1278,7 @@
   {
    "n": 21,
    "story": "s_b6e6412fbc57",
-   "engineCard": "ev_255fa183d0e5",
+   "engineCard": "ev_2827819cfdaa",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1226,9 +1288,9 @@
   {
    "n": 22,
    "story": "s_101228c0e481",
-   "engineCard": "ev_c5a4d5b297cf",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_50abc28f482c",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1236,7 +1298,7 @@
   {
    "n": 23,
    "story": "s_a3e4716499ef",
-   "engineCard": "ev_6c85f7392093",
+   "engineCard": "ev_4dfb25c94c4d",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1246,7 +1308,7 @@
   {
    "n": 24,
    "story": "s_61caa9fff815",
-   "engineCard": "ev_6c85f7392093",
+   "engineCard": "ev_2f2244c80b35",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1256,9 +1318,9 @@
   {
    "n": 25,
    "story": "s_c6d042620744",
-   "engineCard": "ev_1e2afe4c8d04",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_f482bbaa4a3a",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1266,9 +1328,9 @@
   {
    "n": 26,
    "story": "s_6dffdc7b9bf8",
-   "engineCard": "ev_2e9126cfc8a4",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_633b934c0b2a",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1276,9 +1338,9 @@
   {
    "n": 27,
    "story": "s_d433ff4b035e",
-   "engineCard": "ev_2920588a919a",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_7868698d8896",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1286,7 +1348,7 @@
   {
    "n": 28,
    "story": "s_f4e37b9c005e",
-   "engineCard": "ev_e862c580b762",
+   "engineCard": "ev_4347d84b8ddb",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1306,7 +1368,7 @@
   {
    "n": 30,
    "story": "s_62d618950c5e",
-   "engineCard": "ev_3adc9d08790e",
+   "engineCard": "ev_6ad4a8d85dff",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1388,9 +1450,9 @@
   {
    "n": 38,
    "story": "s_5320d972f4a0",
-   "engineCard": "ev_f5424c83078d",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_28c84352c6c8",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1431,7 +1493,7 @@
   {
    "n": 42,
    "story": "s_7a8078df5141",
-   "engineCard": "ev_6339627e91a3",
+   "engineCard": "ev_352bccda3787",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1461,9 +1523,9 @@
   {
    "n": 45,
    "story": "s_915d7e7b1a21",
-   "engineCard": "ev_d69650a1d0e6",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_302f9cfd600f",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -1483,7 +1545,7 @@
   {
    "n": 47,
    "story": "s_ec44630ac263",
-   "engineCard": "ev_e7e598fbd224",
+   "engineCard": "ev_590ccf2829c5",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1493,9 +1555,9 @@
   {
    "n": 48,
    "story": "s_28e9483dc321",
-   "engineCard": "ev_8270f64a79cb",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_5b7dfcb909b4",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1523,9 +1585,9 @@
   {
    "n": 51,
    "story": "s_b80f76399bdb",
-   "engineCard": "ev_1e2afe4c8d04",
-   "verdict": "over-merged",
-   "faultType": "different_event",
+   "engineCard": "ev_c9e5af2d2bb4",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -1555,7 +1617,7 @@
   {
    "n": 54,
    "story": "s_46ebbfdc910b",
-   "engineCard": "ev_bf2973f6e33c",
+   "engineCard": "ev_4ff48506120b",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1621,8 +1683,8 @@
    "n": 60,
    "story": "s_64e8cbf9ab1f",
    "engineCard": "ev_4be75be27176",
-   "verdict": "pure",
-   "faultType": null,
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1643,8 +1705,8 @@
    "n": 62,
    "story": "s_a4d03225dc54",
    "engineCard": "ev_fbc62d3912d5",
-   "verdict": "pure",
-   "faultType": null,
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1652,9 +1714,9 @@
   {
    "n": 63,
    "story": "s_4d5d5bdb3f4d",
-   "engineCard": "ev_63e0549fd403",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_0c2d3fa11c4b",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1682,7 +1744,7 @@
   {
    "n": 66,
    "story": "s_9ad8e98f081b",
-   "engineCard": "ev_6c85f7392093",
+   "engineCard": "ev_2f2244c80b35",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1712,7 +1774,7 @@
   {
    "n": 69,
    "story": "s_4f410798911a",
-   "engineCard": "ev_81ab7da4b16c",
+   "engineCard": "ev_c247fb230a3c",
    "verdict": "split",
    "faultType": "split",
    "auditKind": "multi",
@@ -1762,9 +1824,9 @@
   {
    "n": 74,
    "story": "s_11487b9b7175",
-   "engineCard": "ev_1bd1829e8533",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_0ee749f4528e",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "no",
    "wrongOutlets": [
@@ -1784,9 +1846,9 @@
   {
    "n": 76,
    "story": "s_3699eba6bffd",
-   "engineCard": "ev_9e71108480c2",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_4ad8921ce63b",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1824,9 +1886,9 @@
   {
    "n": 80,
    "story": "s_2357975317a9",
-   "engineCard": "ev_a15ba0763f7f",
-   "verdict": "pure",
-   "faultType": null,
+   "engineCard": "ev_615317a5a35a",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "multi",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1844,9 +1906,9 @@
   {
    "n": 82,
    "story": "s_35d89e4f0596",
-   "engineCard": "ev_0f3ffdf98beb",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_d49f0b4f1850",
+   "verdict": "split",
+   "faultType": "split",
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1864,9 +1926,9 @@
   {
    "n": 84,
    "story": "s_1260ed503070",
-   "engineCard": null,
-   "verdict": "missing",
-   "faultType": "missing",
+   "engineCard": "ev_1260ed503070",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1914,9 +1976,9 @@
   {
    "n": 89,
    "story": "s_e44fd4e4a1b7",
-   "engineCard": null,
-   "verdict": "missing",
-   "faultType": "missing",
+   "engineCard": "ev_e44fd4e4a1b7",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -1964,9 +2026,9 @@
   {
    "n": 94,
    "story": "s_212e9e184d30",
-   "engineCard": "ev_0f3ffdf98beb",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_212e9e184d30",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -2014,9 +2076,9 @@
   {
    "n": 99,
    "story": "s_ee1e096ea952",
-   "engineCard": "ev_0f3ffdf98beb",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_ee1e096ea952",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []
@@ -2034,9 +2096,9 @@
   {
    "n": 101,
    "story": "s_2d306427a7f4",
-   "engineCard": "ev_0f3ffdf98beb",
-   "verdict": "over-merged",
-   "faultType": "stage",
+   "engineCard": "ev_2d306427a7f4",
+   "verdict": "pure",
+   "faultType": null,
    "auditKind": "single",
    "auditLabel": "yes",
    "wrongOutlets": []

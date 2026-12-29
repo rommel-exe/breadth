@@ -1,0 +1,1266 @@
+{
+ "snapshot": {
+  "fixture": "fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz",
+  "updated": "2026-12-29T06:04:36Z",
+  "articles": 3033,
+  "legacyStories": 1823
+ },
+ "summary": {
+  "auditGroups": 86,
+  "fullyTypedGroups": 40,
+  "reachableGroups": 27,
+  "recalledToday": 16,
+  "maxRecallIfAllTypedGroupedPerfectly": 0.4651,
+  "maxRecallIfAllReachableGroupedPerfectly": 0.314,
+  "unreachableReasons": {
+   "untyped": 46,
+   "not_groupable": 13
+  }
+ },
+ "groups": [
+  {
+   "n": 1,
+   "auditRow": 1,
+   "event": "Alleged Christmas Eve intruder rescued after roof chase in Diggers Rest",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 4)"
+  },
+  {
+   "n": 2,
+   "auditRow": 2,
+   "event": "David Jones closes nine stores after voluntary administration",
+   "expectedOutlets": [
+    "mercury",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 3,
+   "auditRow": 3,
+   "event": "Sam Wood's stepdaughter Eve Markoski-Wood breaks social media silence",
+   "expectedOutlets": [
+    "courier-mail",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (no_action_pattern 2)"
+  },
+  {
+   "n": 4,
+   "auditRow": 4,
+   "event": "Retailers report flat 3.6pc Boxing Day sales growth",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 3 link(s) (subject_type_rejected 2, generic_subject_rejected 1)"
+  },
+  {
+   "n": 5,
+   "auditRow": 5,
+   "event": "Man charged with murder after 92-year-old body found in freezer at Cooma",
+   "expectedOutlets": [
+    "canberra-times",
+    "daily-telegraph",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 2, subject_type_rejected 2)"
+  },
+  {
+   "n": 6,
+   "auditRow": 6,
+   "event": "Nigeria approves three mining lease transfers to Chariot Resources",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 1 link(s) (match_opponent_missing 1)"
+  },
+  {
+   "n": 7,
+   "auditRow": 7,
+   "event": "Illawarra Hawks beat New Zealand Breakers in NBL",
+   "expectedOutlets": [
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different action: announcement, injury"
+  },
+  {
+   "n": 8,
+   "auditRow": 8,
+   "event": "Aiden Markram's thrown bat hits England fan at Centurion",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+  },
+  {
+   "n": 9,
+   "auditRow": 9,
+   "event": "Kyiv ballet performs Christmas show weeks after opera house drone damage",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 10,
+   "auditRow": 10,
+   "event": "Man arrested after 65-year-old stabbed with spear gun at Wallsend",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 3, generic_subject_rejected 1)"
+  },
+  {
+   "n": 11,
+   "auditRow": 11,
+   "event": "Teen driver airlifted after ute rolls on Forrest Highway at Myalup",
+   "expectedOutlets": [
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different subject: place:jurien_bay, place:myalup"
+  },
+  {
+   "n": 12,
+   "auditRow": 12,
+   "event": "Tel Aviv protest against new Israeli government clashes with police",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different subject: person:benjamin_netanyahu, person:gadi_eisenkot"
+  },
+  {
+   "n": 13,
+   "auditRow": 13,
+   "event": "Dutch court bans sale of Meta smart glasses over privacy",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 2 link(s) (place_generic_subject 2)"
+  },
+  {
+   "n": 14,
+   "auditRow": 14,
+   "event": "Federal police seize Happy Water drug and warn public",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1)"
+  },
+  {
+   "n": 15,
+   "auditRow": 15,
+   "event": "Minister accuses Coalition over AI-powered cyber attacks",
+   "expectedOutlets": [
+    "mercury",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 16,
+   "auditRow": 16,
+   "event": "Calls for tougher regulation of smart glasses",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 4)"
+  },
+  {
+   "n": 17,
+   "auditRow": 17,
+   "event": "Logan house fire kills elderly woman and injures man",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different action: death, fire, injury"
+  },
+  {
+   "n": 18,
+   "auditRow": 18,
+   "event": "Dustin Poirier says he has irreversible brain damage",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 5 link(s) (no_action_pattern 5)"
+  },
+  {
+   "n": 19,
+   "auditRow": 19,
+   "event": "Erin Patterson awaits High Court appeal decision in prison",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 20,
+   "auditRow": 20,
+   "event": "Investor group offers lifeline to customers of liquidated camper trailer business",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (no_action_pattern 3, action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 21,
+   "auditRow": 21,
+   "event": "Review of the new Harry Potter TV series",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 5 link(s) (no_action_pattern 5)"
+  },
+  {
+   "n": 22,
+   "auditRow": 22,
+   "event": "Queensland police officer dies chasing man from station",
+   "expectedOutlets": [
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 4 link(s) (role_subject_needs_place 4)"
+  },
+  {
+   "n": 23,
+   "auditRow": 23,
+   "event": "How the US precision strike on Cuba unfolded",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different action: assault_attack, military_strike"
+  },
+  {
+   "n": 24,
+   "auditRow": 24,
+   "event": "Australian councillor says US strikes on Cuba are justified",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 1 link(s) (match_opponent_missing 1)"
+  },
+  {
+   "n": 25,
+   "auditRow": 25,
+   "event": "VietJet Australia's first plane arrives in Brisbane",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 26,
+   "auditRow": 26,
+   "event": "Man fined and evicted from MCG after field stunt as ICC official",
+   "expectedOutlets": [
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 4)"
+  },
+  {
+   "n": 27,
+   "auditRow": 27,
+   "event": "Christmas Day retirement home fire kills 14 in Brazil",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different slot: place"
+  },
+  {
+   "n": 28,
+   "auditRow": 28,
+   "event": "AFL player Jarman Impey missing then found dead after Murray River boat capsize",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 2 link(s) (region_only_subject 2)"
+  },
+  {
+   "n": 29,
+   "auditRow": 29,
+   "event": "Covid cases surge in Australia and Tasmania before Christmas",
+   "expectedOutlets": [
+    "guardian-au",
+    "mercury"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (no_action_pattern 1, action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 30,
+   "auditRow": 30,
+   "event": "Mother killed when tree falls on holiday home near Daylesford",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 3 link(s) (no_action_pattern 2, subject_type_rejected 1)"
+  },
+  {
+   "n": 31,
+   "auditRow": 31,
+   "event": "Tony Popovic quits as Socceroos head coach",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 6 link(s) (no_action_pattern 6)"
+  },
+  {
+   "n": 32,
+   "auditRow": 32,
+   "event": "Jim Maxwell announces retirement from ABC cricket commentary",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 33,
+   "auditRow": 33,
+   "event": "Radomir Saicic wins Serbia's presidential election",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 2 link(s) (election_person_ambiguous 2)"
+  },
+  {
+   "n": 34,
+   "auditRow": 34,
+   "event": "Thousands of Cubans march in Havana against US strike",
+   "expectedOutlets": [
+    "afr",
+    "the-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+  },
+  {
+   "n": 35,
+   "auditRow": 35,
+   "event": "Storms knock out power across NSW and Victoria at Christmas",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 4 link(s) (region_only_subject 4)"
+  },
+  {
+   "n": 36,
+   "auditRow": 36,
+   "event": "Dog slashed with machete during brawl in Orange, NSW",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 37,
+   "auditRow": 37,
+   "event": "Ex-AFL player Kevin Caton charged over alleged one-punch attack",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 38,
+   "auditRow": 38,
+   "event": "Footy player Boyden George dies in crash at South Trayning aged 18",
+   "expectedOutlets": [
+    "advertiser",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 39,
+   "auditRow": 39,
+   "event": "David Jones closes nine stores as mass closures begin",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 3 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_type_rejected 1)"
+  },
+  {
+   "n": 40,
+   "auditRow": 40,
+   "event": "Manchester United beat Nottingham Forest 2-0",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 41,
+   "auditRow": 41,
+   "event": "Trump claims Cuban drones threatened the US after strike",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (no_action_pattern 4)"
+  },
+  {
+   "n": 42,
+   "auditRow": 42,
+   "event": "Feature on cricketer Joel Davies and first-over wickets",
+   "expectedOutlets": [
+    "advertiser",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+  },
+  {
+   "n": 43,
+   "auditRow": 43,
+   "event": "US seeks direct talks with Iran; Iran dismisses proposal",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+  },
+  {
+   "n": 44,
+   "auditRow": 44,
+   "event": "Newspoll shows Labor support falling",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (no_action_pattern 2)"
+  },
+  {
+   "n": 45,
+   "auditRow": 46,
+   "event": "US launches strikes on Cuba and world reacts",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 46,
+   "auditRow": 47,
+   "event": "Police hunt motorcyclist after tunnel escape in Brisbane",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 7 link(s) (no_action_pattern 7)"
+  },
+  {
+   "n": 47,
+   "auditRow": 48,
+   "event": "Players' union warns Cricket Australia over contracts",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 2 link(s) (match_opponent_missing 2)"
+  },
+  {
+   "n": 48,
+   "auditRow": 49,
+   "event": "South Africa build 385-run lead over England on day three",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 3 link(s) (match_opponent_missing 3)"
+  },
+  {
+   "n": 49,
+   "auditRow": 50,
+   "event": "Victoria Police crackdown shuts 211 black market tobacco stores",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 50,
+   "auditRow": 51,
+   "event": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "expectedOutlets": [
+    "smh",
+    "the-age"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 51,
+   "auditRow": 52,
+   "event": "Supré cyber attack exposes card details of 32,000 shoppers",
+   "expectedOutlets": [
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 3 link(s) (no_action_pattern 2, action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 52,
+   "auditRow": 53,
+   "event": "Bunnings warns customers of possible data breach",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 53,
+   "auditRow": 54,
+   "event": "Man and girl killed by jet ski at Altona Pier",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 4)"
+  },
+  {
+   "n": 54,
+   "auditRow": 55,
+   "event": "Sydney Roosters sign Herbie Farnworth from 2028",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different action: announcement, transfer"
+  },
+  {
+   "n": 55,
+   "auditRow": 56,
+   "event": "Australia name four changes for Boxing Day Test; Renshaw out",
+   "expectedOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 5 link(s) (no_action_pattern 4, action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 56,
+   "auditRow": 57,
+   "event": "Family of three injured when Jeep drives over tent in Riverland",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (no_action_pattern 4)"
+  },
+  {
+   "n": 57,
+   "auditRow": 59,
+   "event": "Victorian bail bill blocked by One Nation with Labor and Greens",
+   "expectedOutlets": [
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "the-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (no_action_pattern 3, action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 58,
+   "auditRow": 60,
+   "event": "JK Rowling backs Snape casting in new Harry Potter series",
+   "expectedOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+  },
+  {
+   "n": 59,
+   "auditRow": 62,
+   "event": "First trailer released for The Legend of Zelda movie",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different subject: person:sam_neill, person:uli_latukefu"
+  },
+  {
+   "n": 60,
+   "auditRow": 63,
+   "event": "Jelena Dokic announces engagement to Yane Veselinov",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: same typed key but grouped apart (split_across_cards)"
+  },
+  {
+   "n": 61,
+   "auditRow": 64,
+   "event": "Trump signs bill restricting China's access to AI chips",
+   "expectedOutlets": [
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+  },
+  {
+   "n": 62,
+   "auditRow": 65,
+   "event": "KPMG International approves bailout of Australian branch",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different action: approval_licence, business_result"
+  },
+  {
+   "n": 63,
+   "auditRow": 66,
+   "event": "Trump confirms US military precision strike on Cuba",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (no_action_pattern 2)"
+  },
+  {
+   "n": 64,
+   "auditRow": 67,
+   "event": "Speculation grows that Steve Smith may retire after Sydney Test",
+   "expectedOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 1 link(s) (match_opponent_missing 1)"
+  },
+  {
+   "n": 65,
+   "auditRow": 68,
+   "event": "Teen hospitalised after rock thrown through car window in Bentley, Perth",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 66,
+   "auditRow": 69,
+   "event": "Beyond the Valley festival cancels first two days over extreme weather",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (no_action_pattern 2)"
+  },
+  {
+   "n": 67,
+   "auditRow": 70,
+   "event": "Australian box office passes $1bn for first time since 2019",
+   "expectedOutlets": [
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 68,
+   "auditRow": 71,
+   "event": "German apartment building collapses after explosion; rescuers search",
+   "expectedOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (action_cue_but_no_typed_subject 2)"
+  },
+  {
+   "n": 69,
+   "auditRow": 72,
+   "event": "Battery fire grounds Janus Electric truck fleet; shares fall $28m",
+   "expectedOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 70,
+   "auditRow": 73,
+   "event": "Russia-Ukraine Christmas ceasefire largely holds",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 71,
+   "auditRow": 74,
+   "event": "Bondi terror attack tribunal ruling prompts NSW victim payment reform",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 72,
+   "auditRow": 75,
+   "event": "US trade panel recommends lamb tariffs on Australia",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+  },
+  {
+   "n": 73,
+   "auditRow": 76,
+   "event": "Australia batting collapse exposes spin weakness before India tour",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 3, no_action_pattern 1)"
+  },
+  {
+   "n": 74,
+   "auditRow": 77,
+   "event": "Boko Haram attack kills 56 Chadian soldiers at Lake Chad",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 75,
+   "auditRow": 78,
+   "event": "Jake Paul knocked out by Cédric Doumbé in Dubai",
+   "expectedOutlets": [
+    "advertiser",
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+  },
+  {
+   "n": 76,
+   "auditRow": 79,
+   "event": "Stampede before Tiakola concert in Cameroon kills at least 21",
+   "expectedOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 3 link(s) (action_cue_but_no_typed_subject 3)"
+  },
+  {
+   "n": 77,
+   "auditRow": 80,
+   "event": "Wet and chilly Christmas weather across south-east Australia",
+   "expectedOutlets": [
+    "afr",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 2 link(s) (action_cue_but_no_typed_subject 2)"
+  },
+  {
+   "n": 78,
+   "auditRow": 82,
+   "event": "Weather report for Macedon Ranges",
+   "expectedOutlets": [
+    "herald-sun"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 2 link(s) (place_generic_subject 2)"
+  },
+  {
+   "n": 79,
+   "auditRow": 86,
+   "event": "Perth heatwave warning with 41C forecast for 2 January",
+   "expectedOutlets": [
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 2 link(s) (region_only_subject 2)"
+  },
+  {
+   "n": 80,
+   "auditRow": null,
+   "event": "split cluster",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 7 link(s) (no_action_pattern 6, action_cue_but_no_typed_subject 1)"
+  },
+  {
+   "n": 81,
+   "auditRow": null,
+   "event": "split cluster",
+   "expectedOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 4 link(s) (action_cue_but_no_typed_subject 4)"
+  },
+  {
+   "n": 82,
+   "auditRow": null,
+   "event": "split cluster",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: no typed record on 3 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1, subject_type_rejected 1)"
+  },
+  {
+   "n": 83,
+   "auditRow": null,
+   "event": "split cluster",
+   "expectedOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "unreachable",
+   "currentStatus": "split_across_cards",
+   "reason": "unreachable: typed but never groupable on 2 link(s) (region_only_subject 2)"
+  },
+  {
+   "n": 84,
+   "auditRow": null,
+   "event": "split cluster",
+   "expectedOutlets": [
+    "afr",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different slot: place"
+  },
+  {
+   "n": 85,
+   "auditRow": null,
+   "event": "split cluster",
+   "expectedOutlets": [
+    "advertiser",
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  },
+  {
+   "n": 86,
+   "auditRow": null,
+   "event": "split cluster",
+   "expectedOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
+  }
+ ]
+}

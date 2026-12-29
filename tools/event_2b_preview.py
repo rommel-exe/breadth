@@ -23,6 +23,7 @@ def esc(x):
 
 
 def render(articles, idx, out_path):
+    E.require_event2b_gate()
     records, cards = E.build_cards(articles)
     summary = E.summarise(records, cards)
     cards_sorted = sorted(cards, key=lambda c: (c.get('day') or '', c['action'], c['subjectKey'], c['id']))

@@ -35,3 +35,11 @@ Recovered by the fixed matcher: 28 of 30.
 | 28 | copy | copy:42m in 37 days why nrl s biggest signing spree since super league will rage on i | the-age | $42m in 37 days: Why NRL’s biggest signing spree since Super League will rage on in 2027 | yes | Twenty-one lucrative contracts have turned the NRL on its head in just six weeks – and the wildest player market in 30 years is not done yet. |
 | 29 | court_ruling | magistrates_court | mercury | Everybody appearing at Hobart Magistrates Court, Tuesday, December 29 | yes | Everybody appearing at Hobart Magistrates Court, Tuesday, December 29 |
 | 30 | weather_event | springfield | herald-sun | Weather report for Diamond Valley | yes | Weather report for Diamond Valley |
+
+## Review 4 recount (headline-as-proof excluded)
+
+- Non-empty proof rows: 28 of 30.
+- Identical to the outlet's own headline: 26 of 28 (rows 1-7, 11, 12, 14-17, 19-27).
+- A sentence taken from the headline: 1 more (row 9, the first headline sentence before the colon).
+- A body/summary sentence: 1 of 28 (row 28).
+- True recovered after banning headline proofs: 1 of 30. True proof-missing: 29 of 30.

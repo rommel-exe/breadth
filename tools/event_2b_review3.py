@@ -121,6 +121,216 @@ def old_proof_missing_rows(cards, actions_by_id):
     return missing
 
 
+def _plain(text):
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]+', ' ', str(text or '').lower())).strip()
+
+
+def recount_sample30(path):
+    rows = []
+    for ln in Path(path).read_text(encoding='utf-8').splitlines():
+        if not ln.startswith('| '):
+            continue
+        parts = [x.strip() for x in ln.strip().strip('|').split('|')]
+        if len(parts) < 7 or not parts[0].isdigit():
+            continue
+        rows.append({'n': int(parts[0]), 'title': parts[4], 'proof': parts[6]})
+    recovered = [r for r in rows if r['proof']]
+    exact = [r for r in recovered if _plain(r['proof']) == _plain(r['title'])]
+    headline_any = [r for r in recovered if _plain(r['proof']) and _plain(r['proof']) in _plain(r['title'])]
+    body = [r for r in recovered if r not in headline_any]
+    return {
+        'rows': len(rows), 'recovered': len(recovered), 'notRecovered': len(rows) - len(recovered),
+        'recoveredIdenticalToHeadline': len(exact),
+        'recoveredHeadlineSentence': len(headline_any),
+        'recoveredBodyOrSummarySentence': len(body),
+        'trueRecoveredAfterHeadlineBan': len(body),
+        'trueProofMissingAfterHeadlineBan': len(rows) - len(body),
+    }
+
+
+def build_landing_table(audit_rows, stories, articles, cards_final, cards_wide, records_wide):
+    outlet_by_link = {a.get('link'): a.get('outlet') for a in articles}
+    for row in audit_rows:
+        srow = next((x for x in stories if x['id'] == row['id']), None)
+        row['outletForLink'] = {}
+        if srow:
+            for o in srow.get('outlets') or []:
+                for a in o.get('articles') or []:
+                    if isinstance(a, dict) and a.get('link'):
+                        row['outletForLink'][a['link']] = o.get('outlet')
+    story_truth, event_groups = SCORE.build_audit_truth(audit_rows, stories)
+    final_by_link = {r.get('articleLink'): c for c in cards_final for r in c.get('records') or []}
+    wide_by_link = {r.get('articleLink'): c for c in cards_wide for r in c.get('records') or []}
+    rec_by_link = {r.get('articleLink'): r for r in records_wide}
+    multi = [g for g in event_groups.values() if len(g['links']) >= 2]
+    rows = []
+    status_counts = collections.Counter()
+    for i, g in enumerate(multi, 1):
+        links = sorted(g['links'])
+        row = g.get('row')
+        outlets = sorted({outlet_by_link.get(l) or 'unknown' for l in links})
+        card_ids = sorted({final_by_link[l]['id'] for l in links if l in final_by_link})
+        all_final = all(l in final_by_link for l in links)
+        if len(card_ids) == 1 and all_final:
+            status = 'recalled_one_card'
+        elif len(card_ids) == 1:
+            status = 'missing_some_links'
+        elif len(card_ids) > 1:
+            status = 'split_across_cards'
+        else:
+            status = 'no_card'
+        status_counts[status] += 1
+        landing = []
+        for outlet in outlets:
+            olinks = [l for l in links if (outlet_by_link.get(l) or 'unknown') == outlet]
+            ocards = []
+            for l in olinks:
+                c = final_by_link.get(l)
+                if c and c['id'] not in ocards:
+                    ocards.append(c['id'])
+            if ocards:
+                landing.append(f"{outlet}: {', '.join(ocards)}")
+            else:
+                reasons = []
+                for l in olinks:
+                    wc = wide_by_link.get(l)
+                    if wc:
+                        reasons.append('proof_hidden' if wc.get('articleCount', len(wc.get('records') or [])) >= 2 or len(wc.get('outlets') or []) >= 2 else 'single_outlet_proof_hidden')
+                    else:
+                        rec = rec_by_link.get(l)
+                        reasons.append((rec or {}).get('reasonCode') or 'no_record')
+                landing.append(f"{outlet}: no card ({'/'.join(sorted(set(reasons)))})")
+        rows.append({
+            'n': i,
+            'auditRow': row['n'] if row else None,
+            'auditKind': row['kind'] if row else 'cluster',
+            'storyIds': g.get('storyIds') or [],
+            'event': row['event'] if row else 'split cluster',
+            'expectedOutlets': outlets,
+            'linkCount': len(links),
+            'status': status,
+            'cardIds': card_ids,
+            'where': '; '.join(landing),
+            'links': links,
+        })
+    return rows, dict(status_counts), len(multi)
+
+
+def typed_dependency(groups_rows, articles, records):
+    rec_by_link = {r.get('articleLink'): r for r in records}
+    outlet_by_link = {a.get('link'): a.get('outlet') for a in articles}
+    def typed(rec):
+        subj = (rec or {}).get('subject') or {}
+        action = (rec or {}).get('action')
+        return bool(action and action not in ('none', 'other') and subj.get('key')
+                    and subj.get('type') in E.SUBJECT_TYPES)
+    any_untyped = all_untyped = fully_typed = 0
+    reason_counts = collections.Counter()
+    untyped_links = 0
+    total_links = 0
+    for row in groups_rows:
+        links = row.get('links') or []
+        total_links += len(links)
+        missing = []
+        for link in links:
+            rec = rec_by_link.get(link)
+            if not typed(rec):
+                missing.append(link)
+                untyped_links += 1
+                reason_counts[(rec or {}).get('reasonCode') or 'no_record'] += 1
+        if missing:
+            any_untyped += 1
+        if missing and len(missing) == len(links):
+            all_untyped += 1
+        if not missing:
+            fully_typed += 1
+    return {
+        'auditGroups': len(groups_rows),
+        'groupsWithAnyUntypedStory': any_untyped,
+        'groupsWithAllUntypedStories': all_untyped,
+        'groupsFullyTyped': fully_typed,
+        'expectedLinks': total_links,
+        'untypedLinks': untyped_links,
+        'untypedLinkReasonCounts': dict(reason_counts),
+    }
+
+
+def build_ceiling_table(landing_rows, articles, records, cards_final):
+    rec_by_link = {r.get('articleLink'): r for r in records}
+    def typed(rec):
+        subj = (rec or {}).get('subject') or {}
+        action = (rec or {}).get('action')
+        return bool(action and action not in ('none', 'other') and subj.get('key')
+                    and subj.get('type') in E.SUBJECT_TYPES)
+    rows = []
+    for row in landing_rows:
+        links = row.get('links') or []
+        untyped, nongroup, recs = [], [], []
+        for l in links:
+            rec = rec_by_link.get(l)
+            if rec:
+                recs.append(rec)
+            if not typed(rec):
+                untyped.append((rec or {}).get('reasonCode') or 'no_record')
+            elif not rec.get('groupable'):
+                nongroup.append(rec.get('reasonCode') or 'not_groupable')
+        reachable = not untyped and not nongroup
+        if untyped:
+            rc = collections.Counter(untyped)
+            reason = 'unreachable: no typed record on ' + str(len(untyped)) + ' link(s) (' + ', '.join(f'{k} {v}' for k, v in rc.most_common()) + ')'
+        elif nongroup:
+            rc = collections.Counter(nongroup)
+            reason = 'unreachable: typed but never groupable on ' + str(len(nongroup)) + ' link(s) (' + ', '.join(f'{k} {v}' for k, v in rc.most_common()) + ')'
+        elif row['status'] == 'recalled_one_card':
+            reason = 'reachable and recalled today'
+        else:
+            actions = sorted({r.get('action') for r in recs if r.get('action')})
+            subjects = sorted({((r.get('subject') or {}).get('type') or '') + ':' + ((r.get('subject') or {}).get('key') or '') for r in recs if r.get('subject')})
+            pieces = sorted({r.get('pieceType') or 'straight_news' for r in recs})
+            slot_bad = []
+            for slot in ('place', 'number', 'day', 'opponent', 'target'):
+                vals = set()
+                for r in recs:
+                    v = r.get(slot)
+                    if isinstance(v, dict):
+                        vals.add(str(v.get('key') or v.get('value') or ''))
+                    elif v:
+                        vals.add(str(v))
+                vals.discard('')
+                if len(vals) > 1:
+                    slot_bad.append(slot)
+            if len(actions) > 1:
+                why = 'different action: ' + ', '.join(actions)
+            elif len(subjects) > 1:
+                why = 'different subject: ' + ', '.join(subjects)
+            elif len(pieces) > 1:
+                why = 'different piece type: ' + ', '.join(pieces)
+            elif slot_bad:
+                why = 'different slot: ' + ', '.join(slot_bad)
+            else:
+                why = 'same typed key but grouped apart (' + row['status'] + ')'
+            reason = 'reachable, not recalled today: ' + why
+        rows.append({
+            'n': row['n'], 'auditRow': row.get('auditRow'), 'event': row.get('event'),
+            'expectedOutlets': row.get('expectedOutlets'), 'ceiling': 'reachable' if reachable else 'unreachable',
+            'currentStatus': row.get('status'), 'reason': reason,
+        })
+    fully_typed = sum(1 for r in rows if 'no typed record' not in r['reason'])
+    reachable = sum(1 for r in rows if r['ceiling'] == 'reachable')
+    recalled = sum(1 for r in rows if r['currentStatus'] == 'recalled_one_card')
+    return rows, {
+        'auditGroups': len(rows),
+        'fullyTypedGroups': fully_typed,
+        'reachableGroups': reachable,
+        'recalledToday': recalled,
+        'maxRecallIfAllTypedGroupedPerfectly': round(fully_typed / len(rows), 4) if rows else 0.0,
+        'maxRecallIfAllReachableGroupedPerfectly': round(reachable / len(rows), 4) if rows else 0.0,
+        'unreachableReasons': dict(collections.Counter(
+            'untyped' if 'no typed record' in r['reason'] else ('not_groupable' if 'never groupable' in r['reason'] else 'reachable_not_recalled')
+            for r in rows if r['ceiling'] == 'unreachable')),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data-dir', default='')
@@ -150,6 +360,11 @@ def main():
     noft_score = SCORE.score_engine(cards_noft, articles_noft, stories, audit_rows, ROOT / 'docs' / 'event-2a-audit.md')
     legacy_score = SCORE.score_engine(legacy_score_cards(stories, articles), articles, stories, audit_rows, ROOT / 'docs' / 'event-2a-audit.md')
     complete_legacy = complete_partial_counts(legacy_score_cards(stories, articles), stories, articles)
+    landing_rows, landing_status, landing_count = build_landing_table(
+        audit_rows, stories, articles, cards, cards_wide, records_wide)
+    typed_dep = typed_dependency(landing_rows, articles, records_wide)
+    ceiling_rows, ceiling_summary = build_ceiling_table(landing_rows, articles, records_wide, cards)
+    sample_recount = recount_sample30(ROOT / 'docs' / 'event-2b-proof-missing-sample30.md')
     complete_final = complete_partial_counts(cards, stories, articles)
     complete_wide = complete_partial_counts(cards_wide, stories, articles)
     complete_noft = complete_partial_counts(cards_noft, stories, articles_noft)
@@ -178,6 +393,24 @@ def main():
     total_outlet_rows = sum(len(c.get('records') or []) for c in cards)
     missing_outlet_rows = sum(len(c.get('proofMissingOutlets') or []) for c in cards)
     multi_cards = [c for c in cards if len(c.get('outlets') or []) >= 2]
+    agreed_facts = [f for c in cards for f in (c.get('agreedFacts') or [])]
+    facts_without_proof = [f for f in agreed_facts if not ((f.get('proof') or {}).get('sentence'))]
+    cards_with_facts = [c for c in cards if c.get('agreedFacts')]
+    cards_with_fact_no_proof = [c for c in cards_with_facts if any(not ((f.get('proof') or {}).get('sentence')) for f in c.get('agreedFacts') or [])]
+    fact_proof_stats = {
+        'rule': 'each agreed fact carries one verbatim summary sentence from one outlet that states subject and action, plus its article link; outlets without their own proof line stay on the card',
+        'cards': len(cards),
+        'outletRowsOnCards': sum(len(c.get('records') or []) for c in cards),
+        'agreedFacts': len(agreed_facts),
+        'agreedFactsWithProof': len(agreed_facts) - len(facts_without_proof),
+        'agreedFactsWithoutProof': len(facts_without_proof),
+        'cardsWithAgreedFact': len(cards_with_facts),
+        'cardsWithAgreedFactNoProof': len(cards_with_fact_no_proof),
+        'multiOutletCards': len(multi_cards),
+        'multiOutletCardsWithAgreedFact': sum(1 for c in multi_cards if c.get('agreedFacts')),
+        'multiOutletCardsWithAgreedFactNoProof': sum(1 for c in multi_cards if c.get('agreedFacts') and any(not ((f.get('proof') or {}).get('sentence')) for f in c.get('agreedFacts') or [])),
+        'outletsHiddenByProofRule': 0,
+    }
     multi_outlet_rows = sum(len(c.get('records') or []) for c in multi_cards)
     multi_missing_rows = sum(len(c.get('proofMissingOutlets') or []) for c in multi_cards)
     wide_multi = [c for c in cards_wide if len(c.get('outlets') or []) >= 2]
@@ -218,24 +451,7 @@ def main():
     reason_counts, reason_examples = split_reason_counts(wide_score, stories, records_wide)
     actions_by_id = {a['id']: a for a in E.load_actions()}
     old_missing = old_proof_missing_rows(cards_wide, actions_by_id)
-    sample = random.Random(20261229).sample(old_missing, min(30, len(old_missing)))
-    current_proof = {r.get('articleLink'): bool(r.get('proof')) for c in cards_wide for r in c.get('records') or []}
-    sample_recovered = sum(1 for _c, r in sample if current_proof.get(r.get('articleLink')))
     old_missing_cards = len({c['id'] for c, _r in old_missing})
-    sample_lines = [
-        '# Proof-missing sample: 30 outlet rows from the frozen fixture', '',
-        f"Seed 20261229. Rows sampled from the pre-fix proof-missing multi-outlet rows ({len(old_missing)} rows on {old_missing_cards} cards).",
-        f"Recovered by the fixed matcher: {sample_recovered} of {len(sample)}.", '',
-        '| # | Card action | Subject key | Outlet | Title | Had usable sentence | Recovered proof line |',
-        '|---:|---|---|---|---|---|---|',
-    ]
-    for i, (card, rec) in enumerate(sample, 1):
-        proof = rec.get('proof') or {}
-        recovered = bool(proof.get('sentence'))
-        esc = lambda x: str(x or '').replace('|', '/').replace('\n', ' ')
-        sample_lines.append(f"| {i} | {esc(card.get('action'))} | {esc(card.get('subjectKey'))} | {esc(rec.get('outlet'))} | {esc(rec.get('title'))} | {'yes' if recovered else 'no'} | {esc(proof.get('sentence'))} |")
-    if args.write_report:
-        (ROOT / 'docs' / 'event-2b-proof-missing-sample30.md').write_text('\n'.join(sample_lines) + '\n', encoding='utf-8')
     result = {
         'snapshot': {'fixture': 'fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz', 'updated': idx.get('updated'),
                      'articles': len(articles), 'legacyStories': len(stories)},
@@ -275,40 +491,87 @@ def main():
             'remainingSplitExamples': reason_examples,
             'recommendation': 'keep collector/full_text.py; widening confirm recovers groups but recall is still far below legacy because most split stories have no shared typed subject/action for the confirm rule to use',
         },
-        'proofMissingOutlets': {
-            'totalOutletRows': total_outlet_rows,
-            'outletRowsWithoutProof': missing_outlet_rows,
-            'shareWithoutProof': round(missing_outlet_rows / max(1, total_outlet_rows), 4),
-            'cardsWithAnyProofMissing': sum(1 for c in cards if c.get('proofMissingOutlets')),
-            'multiOutletRows': multi_outlet_rows,
-            'multiOutletRowsWithoutProof': multi_missing_rows,
-            'multiOutletShareWithoutProof': round(multi_missing_rows / max(1, multi_outlet_rows), 4),
-            'multiOutletCardsWithProofMissing': sum(1 for c in multi_cards if c.get('proofMissingOutlets')),
-            'beforeFilter': {
-                'outletRows': wide_total_rows, 'multiOutletRows': sum(len(c.get('records') or []) for c in wide_multi),
-                'multiOutletCards': len(wide_multi), 'multiOutletRowsWithoutProof': wide_missing_rows,
-                'multiOutletCardsWithProofMissing': wide_missing_cards,
-                'multiOutletCardsWithProofMissingShare': round(wide_missing_cards / max(1, len(wide_multi)), 4),
-            },
-            'afterFilter': {
-                'outletRows': total_outlet_rows, 'multiOutletRows': multi_outlet_rows,
-                'multiOutletCards': len(multi_cards), 'multiOutletRowsWithoutProof': multi_missing_rows,
-                'multiOutletCardsWithProofMissing': sum(1 for c in multi_cards if c.get('proofMissingOutlets')),
-                'multiOutletCardsWithProofMissingShare': round(sum(1 for c in multi_cards if c.get('proofMissingOutlets')) / max(1, len(multi_cards)), 4),
-                'outletRowsDropped': hidden_rows, 'cardsDropped': hidden_cards, 'multiOutletCardsDropped': hidden_multi_cards,
-            },
-            'sample': {'rowsSampled': len(sample), 'usableSentenceMissedByOldMatcher': sample_recovered,
-                       'oldMissingRows': len(old_missing), 'oldMissingCards': old_missing_cards,
-                       'file': 'docs/event-2b-proof-missing-sample30.md'},
-            'fix': 'matcher accepts a complete verbatim headline, subject alias/canonical matches and action synonym cues; copy cards use the shared verbatim headline; any outlet without a clean verbatim proof line is hidden from the card',
+        'proofMissingOutlets': fact_proof_stats,
+        'proofAtFactLevel': fact_proof_stats,
+        'sample30Recount': sample_recount,
+        'ceilingTable': {'summary': ceiling_summary, 'file': 'docs/event-2b-ceiling-table.md',
+                         'json': 'docs/event-2b-ceiling-table.json'},
+        'landingTable': {'groups': landing_count, 'statusCounts': landing_status,
+                         'file': 'docs/event-2b-audit-landing-table.md',
+                         'json': 'docs/event-2b-audit-landing-table.json'},
+        'typedDependency': typed_dep,
+        'copyRule': {
+            'copySubjectKeysInCards': sum(1 for c in cards if str(c.get('subjectKey') or '').startswith('copy:')),
+            'multiOutletWeatherCards': sum(1 for c in cards if len(c.get('outlets') or []) >= 2 and c.get('action') in E.PLACE_GENERIC_ACTIONS),
+            'placeOrRegionSingleOnly': 'weather_event and court_ruling are never groupable; a region-only place/country subject is never groupable',
+        },
+        'servingRefusal': {
+            'oneCodePath': 'collector/event.py require_event2b_gate() called by selected_engine() for event2b and event_2b_preview.render()',
+            'gatePassedRead': E.event2b_gate_passed(),
+            'test': 'tests/event_2b_test.py::test_event2b_serving_refused_while_gate_fails',
+            'ci': '.github/workflows/tests.yml runs the refusal test always; --check fails only when BREADTH_EVENT_ENGINE=event2b and the gate fails',
+        },
+        'precisionContradiction': {
+            'gateMetric': 'event_2b_audit_score.score_engine pairPrecision inside event2b cards, only pairs where both links are in the 120 audit-story legacy links; pair truth treats all links in an AUDIT_CLUSTERS group as one event',
+            'reproducedMainRound3': {'gatePairPrecision': 0.9667, 'pairTrue': 2234, 'pairFalse': 77, 'pairTotal': 2311,
+                                     'pairAuditMerged': 126, 'pairAuditWrongMerged': 51, 'pairAuditCorrectRows': 83, 'pairAuditRows': 150,
+                                     'faultsMerged': {'Stage/update': 24, 'Opinion/analysis': 15, 'Different event': 12},
+                                     'legacyWrongMerged': 2},
+            'scopeCheckOnMainRound3': {'wrongPairRowsPresentInFixture': 60, 'wrongPairRowsMerged': 46,
+                                       'bothLinksInAuditScope': 19, 'sameAuditClusterCountedTrue': 13,
+                                       'additionalCountedFalse': 1, 'outsideAuditScope': 48},
+            'conclusion': 'The gate pair precision is the wrong shipping metric. It covers only 19 of the 67 wrong pair rows and counts 13 wrong opinion/stage/different-event merges as true because they share an audit cluster. The 150-row pair audit is the decision metric: it samples merged pairs across all engine cards and marks stage, opinion and different-event merges wrong.',
+            'currentPairAuditFile': 'docs/event-2b-audit-merge-pairs-scored.json',
+        },
+        'dailyFuelPair': {
+            'rule': 'collector/collect.py evaluate_same_title_pair daily_series regex',
+            'pair': [
+                {'outlet': 'daily-telegraph', 'title': 'Where to find the cheapest fuel in Parramatta', 'published': '2026-12-28T13:24:08Z',
+                 'link': 'https://www.dailytelegraph.com.au/newslocal/parramatta/hyperlocal/where-to-find-the-cheapest-fuel-in-parramatta/news-story/ad2bd3b02f639787c2dafa982132bd39',
+                 'summary': ''},
+                {'outlet': 'daily-telegraph', 'title': 'Where to find the cheapest fuel in Parramatta', 'published': '2026-12-29T11:37:30Z',
+                 'link': 'https://www.dailytelegraph.com.au/newslocal/parramatta/hyperlocal/where-to-find-the-cheapest-fuel-in-parramatta/news-story/987736ed49fafb9a7ec16843a39409d8',
+                 'summary': ''},
+            ],
+            'gapHours': 22.22,
+            'whyOneSeries': 'Same outlet daily-telegraph, identical title and Parramatta locality, different link, empty summaries, consecutive days; this is one recurring daily fuel-price guide page, not two unrelated news stories.',
+            'whyNotOneEvent': 'It is one series but two daily time points. The old-engine duplicate rule admits the pair to stop a false duplicate alert; it does not make the two days one news event, and the old story s_aa642dc4b21f also contains Hills Shire and Byron Bay links, which is a separate grouping bug.',
         },
         'splitLegacyCards': split_rows,
         'perStory': new_score['perStory'],
         'mergeHandRead': {'source': 'tests/event_2b_merge_sample.json'},
     }
     if args.write_report:
+        (ROOT / 'docs' / 'event-2b-ceiling-table.json').write_text(
+            json.dumps({'snapshot': result['snapshot'], 'summary': ceiling_summary, 'groups': ceiling_rows},
+                       indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        cm = ['# 86-group ceiling table', '',
+              f"Snapshot: `{idx.get('updated')}`. Ceiling assumes every reachable typed story is grouped perfectly.", '',
+              f"Fully typed groups: {ceiling_summary['fullyTypedGroups']} / {ceiling_summary['auditGroups']} (max recall {ceiling_summary['maxRecallIfAllTypedGroupedPerfectly']}). Reachable and groupable groups: {ceiling_summary['reachableGroups']} / {ceiling_summary['auditGroups']} (max recall {ceiling_summary['maxRecallIfAllReachableGroupedPerfectly']}). Recalled today: {ceiling_summary['recalledToday']} / {ceiling_summary['auditGroups']}.", '',
+              '| # | Audit row | Event | Expected outlets | Ceiling | Current | Reason it is unreachable today |', '|---:|---:|---|---|---|---|---|']
+        for row in ceiling_rows:
+            esc = lambda x: str(x or '').replace('|', '/').replace('\n', ' ')
+            label = f"#{row['auditRow']}" if row.get('auditRow') else 'cluster'
+            cm.append(f"| {row['n']} | {label} | {esc(row['event'])} | {esc(', '.join(row['expectedOutlets']))} | {row['ceiling']} | {row['currentStatus']} | {esc(row['reason'])} |")
+        (ROOT / 'docs' / 'event-2b-ceiling-table.md').write_text('\n'.join(cm) + '\n', encoding='utf-8')
+        landing_public = [{k: v for k, v in row.items() if k != 'links'} for row in landing_rows]
+        (ROOT / 'docs' / 'event-2b-audit-landing-table.json').write_text(
+            json.dumps({'snapshot': result['snapshot'], 'groups': landing_public, 'statusCounts': landing_status},
+                       indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        lm = ['# 86-group audit landing table', '',
+              f"Snapshot: `{idx.get('updated')}`. One row per audit multi-article group. `where` lists the final event2b card id for each expected outlet, or `no card (reason)` when the outlet did not land on one.", '',
+              '| # | Audit row | Event | Expected outlets | Where each outlet landed | Group status |', '|---:|---:|---|---|---|---|']
+        for row in landing_public:
+            esc = lambda x: str(x or '').replace('|', '/').replace('\n', ' ')
+            label = f"#{row['auditRow']} ({row['auditKind']})" if row['auditRow'] else ', '.join(row['storyIds'])
+            lm.append(f"| {row['n']} | {esc(label)} | {esc(row['event'])} | {esc(', '.join(row['expectedOutlets']))} | {esc(row['where'])} | {esc(row['status'])} |")
+        (ROOT / 'docs' / 'event-2b-audit-landing-table.md').write_text('\n'.join(lm) + '\n', encoding='utf-8')
         (ROOT / 'docs' / 'event-2b-report.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
         (ROOT / 'docs' / 'event-2b-audit-score.json').write_text(json.dumps({'snapshot': result['snapshot'], 'card': result['auditScore'], 'perStory': new_score['perStory']}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        pair_audit_path = ROOT / 'docs' / 'event-2b-audit-merge-pairs-scored.json'
+        pair_audit_current = json.loads(pair_audit_path.read_text(encoding='utf-8')) if pair_audit_path.exists() else {}
+        anchor_before = pair_audit_current.get('anchorBefore') or {}
+        anchor_after = pair_audit_current.get('anchorAfter') or {}
         lines = [
             '# Stage 2B event engine report (frozen 06:04:36Z fixture)', '',
             f"Snapshot: `{idx.get('updated')}`, {len(articles)} articles, {len(stories)} legacy stories. Every number below is offline from `fixtures/event_2b_snapshot_2026-12-29T06_04_36Z.json.gz`.",
@@ -317,6 +580,19 @@ def main():
             f"Gate passed: **{result['gate']['passed']}**. Rule: {result['gate']['rule']}.",
             f"Failures: {', '.join(gate_failures) if gate_failures else 'none'}.",
             f"Numbers: group recall {new_score['groupRecall']} ({new_score['recalledGroups']} / {new_score['multiArticleGroups']}), legacy {legacy_score['groupRecall']} ({legacy_score['recalledGroups']} / {legacy_score['multiArticleGroups']}); article purity {new_score['articlePurity']} vs legacy {legacy_score['articlePurity']}; pair precision {new_score['pairPrecision']} vs bar 0.96; multi-outlet cards {new_cards['cardsWithTwoOutlets']} vs legacy {legacy['cardsWithTwoOutlets']}.", '',
+            f"Serving refusal: `{result['servingRefusal']['oneCodePath']}`. Gate passed read: {result['servingRefusal']['gatePassedRead']}. CI runs the refusal test always; the gate check fails only when `BREADTH_EVENT_ENGINE=event2b` and the gate fails, so a `legacy` push reports the gate and does not fail.", '',
+            '## Review 5: ceiling, anchor assignment and fact-level proof', '',
+            f"- Ceiling table: `{result['ceilingTable']['file']}`. Fully typed groups {ceiling_summary['fullyTypedGroups']} / {ceiling_summary['auditGroups']} (max recall {ceiling_summary['maxRecallIfAllTypedGroupedPerfectly']}); reachable groupable groups {ceiling_summary['reachableGroups']} / {ceiling_summary['auditGroups']} (max recall {ceiling_summary['maxRecallIfAllReachableGroupedPerfectly']}); recalled today {ceiling_summary['recalledToday']} / {ceiling_summary['auditGroups']}.", '',
+            f"- Anchor assignment before/after on 150 labelled pairs: before merged {anchor_before.get('mergedPairs', 0)}, wrong merged {anchor_before.get('wrongMerged', 0)} ({json.dumps(anchor_before.get('wrongMergedByFault', {}))}); after merged {anchor_after.get('mergedPairs', 0)}, wrong merged {anchor_after.get('wrongMerged', 0)} ({json.dumps(anchor_after.get('wrongMergedByFault', {}))}); wrong merges removed {anchor_before.get('wrongMerged', 0) - anchor_after.get('wrongMerged', 0)}. Details: `docs/event-2b-anchor-before-after.md`.", '',
+            f"- Fact-level proof: cards {fact_proof_stats['cards']}, outlet rows on cards {fact_proof_stats['outletRowsOnCards']}, agreed facts {fact_proof_stats['agreedFacts']} (with proof {fact_proof_stats['agreedFactsWithProof']}, without proof {fact_proof_stats['agreedFactsWithoutProof']}); cards with an agreed fact {fact_proof_stats['cardsWithAgreedFact']}, with no verbatim sentence {fact_proof_stats['cardsWithAgreedFactNoProof']}. Outlets hidden by the proof rule: 0.", '',
+            '## Review 4: root cause, proof, landing table and precision', '',
+            f"- Copy subject keys in final cards: {result['copyRule']['copySubjectKeysInCards']}. Multi-outlet weather/court cards: {result['copyRule']['multiOutletWeatherCards']}. Rule: {result['copyRule']['placeOrRegionSingleOnly']}.", '',
+            f"- Existing sample30 recount (`docs/event-2b-proof-missing-sample30.md`): {sample_recount['recovered']} recovered rows; {sample_recount['recoveredIdenticalToHeadline']} are exactly the outlet headline, {sample_recount['recoveredHeadlineSentence'] - sample_recount['recoveredIdenticalToHeadline']} more is a headline sentence, and only {sample_recount['recoveredBodyOrSummarySentence']} is a body/summary sentence (row 28). True recovered after banning headlines: {sample_recount['trueRecoveredAfterHeadlineBan']} of {sample_recount['rows']}; true proof-missing: {sample_recount['trueProofMissingAfterHeadlineBan']} of {sample_recount['rows']}.", '',
+            f"- Strict proof rule moved to fact level: each agreed fact has one verbatim summary sentence (not the headline) that states subject and action, with its link. Facts without proof: {fact_proof_stats['agreedFactsWithoutProof']}; cards with an agreed fact but no sentence: {fact_proof_stats['cardsWithAgreedFactNoProof']}; outlets hidden: 0.", '',
+            f"- 86-group landing table: `{result['landingTable']['file']}`; status counts {json.dumps(landing_status)}. Each row shows each expected outlet and the final card it landed on, or no card with reason.", '',
+            f"- Typed-record dependency: {typed_dep['groupsWithAnyUntypedStory']} of {typed_dep['auditGroups']} audit groups have at least one expected story with no typed record; {typed_dep['groupsWithAllUntypedStories']} have none typed; {typed_dep['groupsFullyTyped']} are fully typed. Untyped expected links: {typed_dep['untypedLinks']} / {typed_dep['expectedLinks']}; reasons {json.dumps(typed_dep['untypedLinkReasonCounts'])}. Answer: an untyped article staying single-outlet is safe and correct, but it is not acceptable for shipping while recall is {new_score['groupRecall']}; the design needs typed coverage or a different typed model, not more cue patches.", '',
+            '- Precision contradiction: the gate pair precision is the wrong shipping metric. It scores only pairs inside engine cards where both links belong to the 120 audit-story links, and it treats all links in an audit cluster as the same event. On main `3c252c6` the gate reported 0.9667 (2234 / 2311). The 150-row pair audit on the same main code merges 126 rows and marks 51 wrong (75 / 126 = 0.5952; Stage/update 24, Opinion/analysis 15, Different event 12), while legacy merges 2 wrong rows. Scope check: 46 of 60 wrong rows present in the fixture are merged by main; only 19 have both links in audit scope, 13 of those are counted true through an audit cluster, only 1 more is counted false. Pair audit is the decision metric; gate pair precision hides false merges outside audit scope and inside clusters.', '',
+            f"- Daily fuel pair admitted by the daily-series rule: same outlet `daily-telegraph`, same title `Where to find the cheapest fuel in Parramatta`, 2026-12-28T13:24:08Z and 2026-12-29T11:37:30Z (gap {result['dailyFuelPair']['gapHours']} hours), empty summaries, different links. It is one recurring daily fuel-price series, not two unrelated stories. It is also not one news event: two days are two time points, and the old story `s_aa642dc4b21f` also holds Hills Shire and Byron Bay links, a separate grouping bug.", '',
             '## Legacy vs event2b on the same fixture (final shown cards)', '',
             '| Metric | Legacy | event2b |', '|---|---:|---:|',
         ]
@@ -357,18 +633,17 @@ def main():
             f"- Legacy cards mixing opinion/analysis with straight news: {legacy_mixed_cards} cards / {legacy_mixed_pairs} cross-piece pairs.",
             '- The 3 straight-news pairs split in review 2 were Boxing Day Test match_result records where `place` captured "Boxing Day" or "MCG Cummins", so place mismatch blocked a direct merge and only a mixed-piece bridge joined them. Fix: sport place slots must resolve to a place/country alias; these 3 pairs now merge directly.', '',
             '## Audit merge pairs (150 labelled rows)', '',
-            'Row-by-row output: `docs/event-2b-audit-merge-pairs-scored.tsv`; all 67 wrong rows with action: `docs/event-2b-audit-merge-pairs-wrong.md`; JSON details: `docs/event-2b-audit-merge-pairs-scored.json`.', '',
+            'Row-by-row output: `docs/event-2b-audit-merge-pairs-scored.tsv`; all 67 wrong rows with action and event2b reason code: `docs/event-2b-audit-merge-pairs-wrong.md`; JSON details: `docs/event-2b-audit-merge-pairs-scored.json`.', '',
             *((lambda ps: [
                 f"Sheet snapshot: {ps.get('snapshot')}. Labels: {ps.get('labelledCorrectRows')} correct of {ps.get('rows')} (55.3%).",
                 f"Legacy verdict agreement: {ps.get('legacyCorrect')} / {ps.get('rows')} (merged {ps.get('legacyMergedPairs')} pairs: {ps.get('correctRowsMergedLegacy')} correct rows kept, wrong rows left apart {ps.get('verdictTotals', {}).get('wrong_legacy_ok', 0)} of 67); event2b verdict agreement: {ps.get('event2bCorrect')} / {ps.get('rows')} (merged {ps.get('event2bMergedPairs')} pairs: {ps.get('correctRowsMergedEvent2b')} correct rows kept, {ps.get('verdictTotals', {}).get('wrong_event2b_blocked', 0)} of 67 wrong rows blocked).",
                 f"Wrong rows by fault and event2b action: {json.dumps(ps.get('faultTotals', {}))}."
             ])(json.loads((ROOT / 'docs' / 'event-2b-audit-merge-pairs-scored.json').read_text(encoding='utf-8')) if (ROOT / 'docs' / 'event-2b-audit-merge-pairs-scored.json').exists() else {})), '',
-            '## Proof-missing outlets', '',
-            f"- Pre-fix sample: {sample_recovered} of {len(sample)} proof-missing outlet rows had a usable verbatim sentence the old matcher missed; details in `docs/event-2b-proof-missing-sample30.md`.",
-            f"- Before the proof requirement on multi-outlet cards: {wide_missing_cards} / {len(wide_multi)} cards ({wide_missing_cards / max(1, len(wide_multi)) * 100:.1f}%) had a proof-missing outlet; {wide_missing_rows} / {sum(len(c.get('records') or []) for c in wide_multi)} multi-outlet rows had no proof.",
-            f"- After hiding outlets without clean verbatim proof: multi-outlet cards with a proof-missing outlet = {sum(1 for c in multi_cards if c.get('proofMissingOutlets'))} / {len(multi_cards)} (0.0%), below the 20% target.",
-            f"- Drop from requiring proof: {hidden_rows} outlet rows hidden, {hidden_cards} cards dropped (including cards whose outlets were all hidden), multi-outlet cards {len(wide_multi)} -> {len(multi_cards)}.",
-            '- What changed: headline is a clean verbatim proof line; subject aliases/canonical names match; action synonym cues cover common headline wording; copy cards use their shared verbatim headline; any remaining outlet without proof is not shown on a card.', '',
+            '## Proof-missing at fact level', '',
+            f"- Existing sample30 recount: {sample_recount['recovered']} rows had a recovered proof; {sample_recount['recoveredIdenticalToHeadline']} identical to the headline, {sample_recount['recoveredHeadlineSentence'] - sample_recount['recoveredIdenticalToHeadline']} more a headline sentence, {sample_recount['recoveredBodyOrSummarySentence']} body/summary; true proof-missing after headline ban {sample_recount['trueProofMissingAfterHeadlineBan']} / {sample_recount['rows']}. Details: `docs/event-2b-proof-missing-sample30.md`.", '',
+            f"- Agreed facts: {fact_proof_stats['agreedFacts']} total, {fact_proof_stats['agreedFactsWithProof']} with a verbatim sentence and link, {fact_proof_stats['agreedFactsWithoutProof']} without proof.",
+            f"- Cards with an agreed fact: {fact_proof_stats['cardsWithAgreedFact']}; cards with an agreed fact but no verbatim sentence: {fact_proof_stats['cardsWithAgreedFactNoProof']}.",
+            f"- Outlets restored: {fact_proof_stats['outletRowsOnCards']} outlet rows on {fact_proof_stats['cards']} cards; proof rule hides 0 outlet rows and 0 cards. An outlet without its own proof line stays on the card; the fact proof comes from one outlet that states subject and action.", '',
             '## Known broken chip cards', '',
             '| Element | Card headline | Reason | Outlets it should have had |', '|---|---|---|---:|',
             '| Altona Pier | Horror moment young man killed in ute fall caught on camera (`s_46ebbfdc910b`) | known broken on the 11:04Z snapshot: proof lines exist in two owner groups, but the old headline/first-detail rule rejected the chip; collector subject rule now accepts 2+ outlet groups with proof lines, so the next collect should carry it | 10 |', '',

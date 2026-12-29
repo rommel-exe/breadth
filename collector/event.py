@@ -25,11 +25,33 @@ ENGINE_FLAG_ENV = 'BREADTH_EVENT_ENGINE'
 VALID_ENGINES = ('legacy', 'event2b')
 
 
+GATE_REPORT_PATH = ROOT / 'docs' / 'event-2b-report.json'
+
+
+def event2b_gate_passed(report_path=None) -> bool:
+    path = Path(report_path) if report_path else GATE_REPORT_PATH
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        return bool((data.get('gate') or {}).get('passed'))
+    except Exception:
+        return False
+
+
+def require_event2b_gate(report_path=None) -> None:
+    """Refuse event2b serving unless the recorded gate has passed."""
+    if not event2b_gate_passed(report_path):
+        raise RuntimeError(
+            'event2b serving refused: the gate in docs/event-2b-report.json has not passed'
+        )
+
+
 def selected_engine() -> str:
     """Flag that chooses which engine fills data. Default is the old engine."""
     value = os.environ.get(ENGINE_FLAG_ENV, 'legacy').strip().lower()
     if value not in VALID_ENGINES:
         raise ValueError(f'{ENGINE_FLAG_ENV} must be one of {VALID_ENGINES}, got {value!r}')
+    if value == 'event2b':
+        require_event2b_gate()
     return value
 
 
@@ -188,6 +210,13 @@ BROAD_PLACES = {
 METRO_PLACES = {
     'sydney', 'melbourne', 'brisbane', 'perth', 'adelaide', 'hobart', 'darwin', 'canberra',
 }
+
+# A region-only subject cannot identify one event; it must stay single-outlet.
+REGION_ONLY_KEYS = BROAD_PLACES | METRO_PLACES
+PLACE_GENERIC_ACTIONS = {'weather_event', 'court_ruling'}
+# A country can be a named actor for these actions; for other actions a broad
+# country/place surface is only a region and cannot group.
+COUNTRY_ACTOR_ACTIONS = {'military_strike', 'ceasefire', 'match_result', 'election_vote'}
 
 TEMPORAL_NON_ENTITIES = {
     'boxing day', 'christmas', 'christmas day', 'christmas eve', 'new year', "new year's eve",
@@ -414,6 +443,23 @@ def sentences_verbatim(article: dict):
     # Deduplicate while keeping order.
     seen = set()
     return [s for s in out if not (s in seen or seen.add(s))]
+
+
+def _plain_norm(text: str) -> str:
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]+', ' ', str(text or '').lower())).strip()
+
+
+def proof_sentences_verbatim(article: dict):
+    """Return verbatim summary/body sentences that are not the headline."""
+    title_norm = _plain_norm(article.get('title') or '')
+    out = []
+    for sent in sentences_verbatim({'title': '', 'summary': article.get('summary') or ''}):
+        if title_norm and _plain_norm(sent) == title_norm:
+            continue
+        if title_norm and _plain_norm(sent) in title_norm:
+            continue
+        out.append(sent)
+    return out
 
 
 def parse_day(text: str, published: str):
@@ -1225,7 +1271,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         base['target'] = _military_target(title, summary, subject, aliases)
     # Proof sentence: one complete verbatim sentence holding the subject and an action cue.
     proof_sent = None
-    for s in sentences_verbatim(article):
+    for s in proof_sentences_verbatim(article):
         if not _proof_cue_match(action_id, action, s):
             continue
         subject_ok = subject['surface'].lower() in s.lower()
@@ -1264,6 +1310,15 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     if action_id == 'military_strike' and not base.get('target'):
         base['groupable'] = False
         base['reasonCode'] = 'strike_target_missing'
+    if action_id in PLACE_GENERIC_ACTIONS:
+        base['groupable'] = False
+        base['reasonCode'] = 'place_generic_subject'
+    region_only = (subject.get('type') == 'place' and canonical in REGION_ONLY_KEYS) or (
+        subject.get('type') == 'country' and canonical in REGION_ONLY_KEYS
+        and action_id not in COUNTRY_ACTOR_ACTIONS)
+    if region_only:
+        base['groupable'] = False
+        base['reasonCode'] = 'region_only_subject'
     return base
 
 
@@ -1432,165 +1487,72 @@ def _piece_tokens(text: str) -> set[str]:
     return {w for w in low.split() if w and w not in stop}
 
 
-def _copy_key(text: str) -> str:
-    low = re.sub(r'^(?:live|breaking|exclusive|opinion|analysis|update|watch|read)[:\s-]+', '', str(text or '').lower().strip())
-    low = re.sub(r'[^a-z0-9 ]', ' ', low)
-    return ' '.join(low.split())
+def group_records(records: list[dict], enforce_piece_type: bool = True, include_all: bool = False, anchor: bool = True):
+    """Group records into typed event groups, preserving single-outlet records.
 
-
-def _copy_similar(a: dict, b: dict, enforce_piece_type: bool = True) -> bool:
-    """True when two records are copies of the same story.
-
-    Same-owner copies allow title variants within one day (Jaccard >= 0.35).
-    Cross-owner copies allow exact titles or close titles on the same day with
-    a shared rare token (Jaccard >= 0.45, or >= 0.30 with a shared number/name).
-    Piece type must match.
+    A record can join a group only when it has a typed subject and a typed action.
+    No title-similarity or copy pass is allowed. Copy cards have no typed subject,
+    so they stay single-outlet. In anchor mode a candidate must match the earliest
+    record of the card directly; there is no transitive chain.
     """
-    ta_raw, tb_raw = str(a.get('title') or ''), str(b.get('title') or '')
-    if not ta_raw or not tb_raw:
-        return False
-    if enforce_piece_type and a.get('pieceType') and b.get('pieceType') and a.get('pieceType') != b.get('pieceType'):
-        return False
-    da = str(a.get('day', {}).get('iso') if isinstance(a.get('day'), dict) else '') or str(a.get('published') or '')[:10]
-    db = str(b.get('day', {}).get('iso') if isinstance(b.get('day'), dict) else '') or str(b.get('published') or '')[:10]
-    if not da or not db:
-        return False
-    try:
-        day_gap = abs((dt.date.fromisoformat(da[:10]) - dt.date.fromisoformat(db[:10])).days)
-    except ValueError:
-        day_gap = 99
-    if day_gap > 1:
-        return False
-    ta = _piece_tokens(ta_raw.replace('Xmas', 'Christmas'))
-    tb = _piece_tokens(tb_raw.replace('Xmas', 'Christmas'))
-    if len(ta) < 3 or len(tb) < 3:
-        return False
-    j = len(ta & tb) / max(1, len(ta | tb))
-    same_owner = a.get('ownerGroup') and a.get('ownerGroup') == b.get('ownerGroup') and a.get('ownerGroup') != 'unknown'
-    if same_owner:
-        if day_gap <= 1 and j >= 0.35:
-            return True
-    else:
-        if day_gap == 0 and j >= 0.45:
-            return True
-        shared = ta & tb
-        # A shared number token or capitalised name from either original title.
-        raw_shared = {w.lower() for w in re.findall(r"[A-Z][A-Za-z\u2019'-]{2,}|\d[\d,.%]*", ta_raw + ' ' + tb_raw)}
-        rich = [w for w in shared if w in raw_shared or w.isdigit()]
-        if day_gap == 0 and j >= 0.30 and len(rich) >= 2:
-            return True
-    ka, kb = _copy_key(ta_raw), _copy_key(tb_raw)
-    if ka == kb and len(ka.split()) >= 5 and day_gap <= 1:
-        return True
-    return False
-
-def group_records(records: list[dict], enforce_piece_type: bool = True, include_all: bool = False):
-    """Group records into event groups, preserving singletons and copy cards."""
     groups = []
-    grouped_records: list[tuple[int, int]] = []
-    for rec in sorted(records, key=lambda r: (str((r.get('day') or {}).get('iso') or ''), r.get('action') or '', str((r.get('subject') or {}).get('key') or ''))):
+    grouped_ids = set()
+    if anchor:
+        ordered = sorted(records, key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+    else:
+        # Comparison mode only: the pre-review-5 any-member rule.
+        ordered = sorted(records, key=lambda r: (str((r.get('day') or {}).get('iso') or ''), r.get('action') or '', str((r.get('subject') or {}).get('key') or '')))
+    for rec in ordered:
         if not rec.get('groupable'):
             continue
         subj = rec.get('subject') or {}
         key = subj.get('key') or ''
-        if (not rec.get('action') or rec['action'] in ('none', 'other')
+        action = rec.get('action') or ''
+        if (not action or action in ('none', 'other', 'copy') or action in PLACE_GENERIC_ACTIONS
                 or not key or key in GENERIC_SUBJECTS or key in TEMPORAL_NON_ENTITIES
                 or subj.get('type') not in SUBJECT_TYPES):
             continue
+        region_only = (subj.get('type') == 'place' and key in REGION_ONLY_KEYS) or (
+            subj.get('type') == 'country' and key in REGION_ONLY_KEYS
+            and action not in COUNTRY_ACTOR_ACTIONS)
+        if region_only:
+            continue
         placed = False
         for g in groups:
-            if any(widened_compatible(rec, other, enforce_piece_type) for other in g):
+            if anchor:
+                ok = widened_compatible(rec, g[0], enforce_piece_type)
+            else:
+                ok = any(widened_compatible(rec, other, enforce_piece_type) for other in g)
+            if ok:
                 g.append(rec)
                 placed = True
                 break
         if not placed:
             groups.append([rec])
-    # Copy pass: same-owner near-identical titles and same-day exact syndicated copies.
+        grouped_ids.add(id(rec))
     clusters = [list(g) for g in groups]
-    # Include every article as a candidate record so copies that failed action typing
-    # still join their copy card; empty/generic keys are never used for record merges.
-    clustered_links = {id(r) for g in clusters for r in g}
     if include_all:
         for rec in records:
-            if id(rec) not in clustered_links:
+            if id(rec) not in grouped_ids:
                 clusters.append([rec])
-    parent = list(range(len(clusters)))
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-    def union(a, b):
-        ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[rb] = ra
-    # Fast copy pass: index by day bucket and compare cluster representative titles.
-    reps = [(cl[0].get('title') or '', cl[0].get('published') or '', cl[0].get('day') or {}, cl[0].get('ownerGroup') or '', cl[0].get('pieceType') or '', cl[0]) for cl in clusters]
-    by_day: dict[str, list[int]] = collections.defaultdict(list)
-    toks = []
-    keys = []
-    for i, (title, pub, day, owner, piece, rec) in enumerate(reps):
-        d = str(pub)[:10] or str((day.get('iso') if isinstance(day, dict) else '') or '')[:10]
-        ts = _piece_tokens(str(title).replace('Xmas', 'Christmas'))
-        toks.append(ts)
-        keys.append(_copy_key(str(title)))
-        if d and len(ts) >= 3:
-            by_day[d].append(i)
-    day_keys = sorted(by_day)
-    for di, d in enumerate(day_keys):
-        idxs = list(by_day[d])
-        # include previous day clusters for one-day copy variants
-        if di > 0:
-            prev = day_keys[di - 1]
-            try:
-                if (dt.date.fromisoformat(d[:10]) - dt.date.fromisoformat(prev[:10])).days <= 1:
-                    idxs = idxs + by_day[prev]
-            except ValueError:
-                pass
-        for x in range(len(idxs)):
-            i = idxs[x]
-            if find(i) != i:
-                continue
-            ti = toks[i]
-            if len(ti) < 3:
-                continue
-            for y in range(x + 1, len(idxs)):
-                j = idxs[y]
-                if find(i) == find(j):
-                    continue
-                tj = toks[j]
-                if len(tj) < 3:
-                    continue
-                # cheap prefilter: exact key or at least one shared token
-                if keys[i] != keys[j] and not (ti & tj):
-                    continue
-                if _copy_similar(clusters[i][0], clusters[j][0], enforce_piece_type):
-                    union(i, j)
-    merged: dict[int, list[dict]] = {}
-    order: list[int] = []
-    for i, cl in enumerate(clusters):
-        root = find(i)
-        if root not in merged:
-            order.append(root)
-        merged.setdefault(root, []).extend(cl)
     out = []
-    for root in order:
-        g = merged[root]
+    for g in clusters:
         g.sort(key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
-        full = [r for r in g if r.get('groupable') and r.get('subject') and r.get('action')]
+        full = [r for r in g if r.get('groupable') and r.get('subject') and r.get('action')
+                and (r.get('subject') or {}).get('key')]
         if full:
             first = full[0]
             action = first['action']; subj_key = first['subject']['key']; subj_type = first['subject']['type']
         else:
             first = g[0]
-            action = first.get('action') or 'copy'
-            subj_key = 'copy:' + _copy_key(first.get('title') or '')[:80]
-            subj_type = 'copy'
+            action = None
+            subj_key = ''
+            subj_type = ''
         raw = '|'.join(sorted(str(r.get('articleLink')) for r in g))
         gid = 'ev_' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]
         out.append({'id': gid, 'action': action, 'subjectKey': subj_key,
                     'subjectType': subj_type, 'records': g})
-    out.sort(key=lambda x: (str((x['records'][0].get('published') or '')), x['action'], x['subjectKey']))
+    out.sort(key=lambda x: (str((x['records'][0].get('published') or '')), str(x['action'] or ''), str(x['subjectKey'] or '')))
     return out
 
 def pick_chip(card: dict):
@@ -1676,6 +1638,8 @@ def pick_proof_sentence(records: list[dict], field_text: str | None = None):
         outlet = r.get('outlet') or 'unknown'
         proof = r.get('proof') or {}
         sentence = proof.get('sentence')
+        if sentence and _plain_norm(sentence) == _plain_norm(r.get('title') or ''):
+            sentence = None
         if sentence and field_text is not None:
             subj = r.get('subject') or {}
             candidates = {str(field_text).lower()}
@@ -1701,28 +1665,82 @@ def pick_proof_sentence(records: list[dict], field_text: str | None = None):
     return proofs
 
 
+def _fact_proof(records: list[dict], action_id: str, action_entry: dict, subject_surfaces: list[str], subject_keys: set[str], slot: str, value: str):
+    """Return one verbatim sentence from one outlet that states subject and action."""
+    best = None
+    best_score = -1
+    for r in sorted(records, key=lambda x: (str(x.get('published') or ''), str(x.get('articleLink') or ''))):
+        proof = r.get('proof') or {}
+        sent = proof.get('sentence')
+        if not sent:
+            continue
+        if _plain_norm(sent) == _plain_norm(r.get('title') or ''):
+            continue
+        if not action_entry or not _proof_cue_match(action_id, action_entry, sent):
+            continue
+        low = sent.lower()
+        subj_ok = any(s and s.lower() in low for s in subject_surfaces)
+        if not subj_ok:
+            subj_ok = any(k and k.replace('_', ' ') in low for k in subject_keys)
+        if not subj_ok:
+            continue
+        score = 1
+        if slot and slot != 'subject' and value and str(value).lower() in low:
+            score = 2
+        if score > best_score:
+            best_score = score
+            best = {
+                'sentence': sent,
+                'articleLink': proof.get('articleLink') or r.get('articleLink'),
+                'outlet': r.get('outlet'),
+                'ownerGroup': r.get('ownerGroup'),
+                'slot': slot,
+                'value': value,
+            }
+    return best
+
+
 def pick_agreed_facts(card: dict, actions_by_id: dict):
     """Pick agreed facts from slots shared by two or more different owner groups.
 
-    Shared record fields decide facts. Proof lines are display details only and do
-    not block a fact or a merge.
+    Each agreed fact carries one verbatim sentence from one outlet that states
+    the shared subject and action, plus its article link. An outlet does not
+    need its own proof line. A fact with no such sentence is not emitted.
     """
     recs = card['records']
     action_entry = actions_by_id.get(card['action']) or {}
     slot_map = _shared_slot_values(recs)
-    subject_shared = [v for v in (slot_map.get('subject') or {}).values() if len(v['owners']) >= 2]
+    subject_entries = list((slot_map.get('subject') or {}).values())
+    subject_surfaces = []
+    subject_keys = set()
+    for r in recs:
+        subj = r.get('subject') or {}
+        if subj.get('surface'):
+            subject_surfaces.append(str(subj['surface']))
+        if subj.get('key'):
+            subject_keys.add(str(subj['key']))
+        if subj.get('canonical'):
+            subject_keys.add(str(subj['canonical']))
+    for entry in subject_entries:
+        if entry.get('value'):
+            subject_surfaces.append(str(entry['value']))
+    subject_surfaces = sorted(set(subject_surfaces))
     proofs_by_outlet = pick_proof_sentence(recs)
     facts = []
     # Fact 1: subject + action rendered through the action's subject template.
+    subject_shared = [v for v in subject_entries if len(v['owners']) >= 2]
     if subject_shared:
         best = sorted(subject_shared, key=lambda x: (-len(x['owners']), -len(x['records'])))[0]
         if len(best['owners']) >= 2:
             rendered = render_fact(action_entry, 'subject', {'subject': best['value'], 'action': card['action']})
             if rendered:
-                facts.append({
-                    'slot': 'subject', 'value': best['value'], 'template': (action_entry.get('factTemplates') or {}).get('subject'),
-                    'rendered': rendered, 'ownerGroups': sorted(best['owners']), 'proofs': proofs_by_outlet,
-                })
+                proof = _fact_proof(recs, card['action'], action_entry, subject_surfaces, subject_keys, 'subject', best['value'])
+                if proof:
+                    facts.append({
+                        'slot': 'subject', 'value': best['value'], 'template': (action_entry.get('factTemplates') or {}).get('subject'),
+                        'rendered': rendered, 'ownerGroups': sorted(best['owners']), 'proof': proof,
+                        'proofs': proofs_by_outlet,
+                    })
     # Fact 2: first shared non-subject slot by priority number, place, day.
     for slot in ('number', 'place', 'day'):
         for entry in (slot_map.get(slot) or {}).values():
@@ -1731,9 +1749,13 @@ def pick_agreed_facts(card: dict, actions_by_id: dict):
             rendered = render_fact(action_entry, slot, {slot: entry['value'], 'action': card['action']})
             if not rendered:
                 continue
+            proof = _fact_proof(recs, card['action'], action_entry, subject_surfaces, subject_keys, slot, entry['value'])
+            if not proof:
+                continue
             facts.append({
                 'slot': slot, 'value': entry['value'], 'template': (action_entry.get('factTemplates') or {}).get(slot),
-                'rendered': rendered, 'ownerGroups': sorted(entry['owners']), 'proofs': proofs_by_outlet,
+                'rendered': rendered, 'ownerGroups': sorted(entry['owners']), 'proof': proof,
+                'proofs': proofs_by_outlet,
             })
             break
         if len(facts) >= 2:
@@ -1757,29 +1779,14 @@ def reason_code_for_card(card: dict, chip, facts):
 
 
 def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
-    """Recover a clean verbatim proof line for copy-joined records using the
-    group's shared typed subject and action, without changing grouping."""
+    """Recover a clean verbatim summary proof holding the shared subject and action.
+
+    The headline is never a proof line. Copy cards have no typed subject/action
+    and get no filled proof.
+    """
     action_entry = actions_by_id.get(g.get('action')) or {}
-    if str(g.get('action')) == 'copy' or str(g.get('subjectKey') or '').startswith('copy:'):
-        # A copy card has no typed action/subject; its shared verbatim headline
-        # (or first clean summary sentence) is the proof line for each outlet.
-        for r in g['records']:
-            if r.get('proof'):
-                continue
-            sents = sentences_verbatim({'title': r.get('title') or '', 'summary': r.get('summary') or ''})
-            if not sents:
-                continue
-            sent = sents[0]
-            source = (r.get('title') or '') + ' ' + (r.get('summary') or '')
-            start = source.lower().find(sent.lower())
-            r['proof'] = {
-                'sentence': sent, 'articleLink': r.get('articleLink'), 'outlet': r.get('outlet'),
-                'ownerGroup': r.get('ownerGroup'), 'start': start,
-                'end': start + len(sent) if start >= 0 else None,
-            }
-            r['proofMissing'] = False
-        return
-    if not action_entry or not g.get('subjectKey') or str(g.get('subjectKey')).startswith('copy:'):
+    if (not action_entry or not g.get('subjectKey')
+            or str(g.get('action')) in PLACE_GENERIC_ACTIONS):
         return
     key = g['subjectKey']
     subj = next((r.get('subject') for r in g['records'] if r.get('subject') and r['subject'].get('key') == key), None)
@@ -1788,7 +1795,7 @@ def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
         if r.get('proof'):
             continue
         article = {'title': r.get('title') or '', 'summary': r.get('summary') or ''}
-        for sent in sentences_verbatim(article):
+        for sent in proof_sentences_verbatim(article):
             if not _proof_cue_match(g.get('action'), action_entry, sent):
                 continue
             subject_ok = bool(surface and surface.lower() in sent.lower())
@@ -1799,7 +1806,7 @@ def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
                     subject_ok = False
             if not subject_ok:
                 continue
-            source = article['title'] + ' ' + article['summary']
+            source = r.get('summary') or ''
             start = source.lower().find(sent.lower())
             r['proof'] = {
                 'sentence': sent, 'articleLink': r.get('articleLink'), 'outlet': r.get('outlet'),
@@ -1810,8 +1817,13 @@ def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
             break
 
 
-def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None, require_proof: bool = True):
-    """Full engine pipeline: extract records, group, chip, facts, proofs, reason codes."""
+def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None, require_proof: bool = True, anchor: bool = True):
+    """Full engine pipeline: extract records, group, chip, facts, proofs, reason codes.
+
+    require_proof keeps its old name for callers, but it is enforced at fact level:
+    every emitted agreed fact carries one verbatim sentence. Outlets without their
+    own proof line stay on the card.
+    """
     actions = actions or load_actions()
     aliases = aliases or load_aliases()
     actions_by_id = {a['id']: a for a in actions}
@@ -1822,7 +1834,7 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         if outlet_groups and art.get('outlet') in outlet_groups:
             rec['ownerGroup'] = outlet_groups[art['outlet']]
         records.append(rec)
-    groups = group_records(records, enforce_piece_type, include_all=True)
+    groups = group_records(records, enforce_piece_type, include_all=True, anchor=anchor)
     cards = []
     for g in groups:
         # Recompute owner groups from current outlet map if supplied.
@@ -1835,23 +1847,6 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         chip = pick_chip(g)
         facts, proofs_by_outlet = pick_agreed_facts(g, actions_by_id)
         hidden = []
-        if require_proof:
-            # An outlet must not be shown on a card unless it has a clean verbatim
-            # proof line. Keep the record in the audit trail but not on the card.
-            kept = []
-            for r in g['records']:
-                pr = proofs_by_outlet.get(r.get('outlet')) or {}
-                if r.get('proof') and not pr.get('proofMissing'):
-                    kept.append(r)
-                else:
-                    hidden.append(r.get('articleLink'))
-            if not kept:
-                continue
-            if len(kept) != len(g['records']):
-                g = dict(g)
-                g['records'] = kept
-                chip = pick_chip(g)
-                facts, proofs_by_outlet = pick_agreed_facts(g, actions_by_id)
         reason = reason_code_for_card(g, chip, facts)
         # Choose a card headline from the earliest full sentence/title.
         titles = [r.get('title') for r in g['records'] if r.get('title')]

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,7 +80,7 @@ def test_one_pattern_per_action():
         'fire': 'A bushfire destroyed a home in Altona.',
         'weather_event': 'A cyclone hit Gold Coast.',
         'assault_attack': 'Jarman Impey was stabbed in an assault.',
-        'arrest': 'Police arrested Jarman Impey at the MCG.',
+        'arrest': 'Jarman Impey was arrested at the MCG.',
         'charge': 'Jarman Impey was charged with assault.',
         'sentence': 'Jarman Impey was sentenced to jail.',
         'court_ruling': 'The court found Jarman Impey guilty.',
@@ -102,17 +104,32 @@ def test_one_pattern_per_action():
     }
     action_ids = [a['id'] for a in ACTIONS]
     assert set(cases) == set(action_ids), (set(action_ids) - set(cases), set(cases) - set(action_ids))
+    proof_checked = 0
     for aid, title in cases.items():
-        rec = E.extract_record(article(title), ACTIONS, ALIASES)
+        # Headline alone is not a proof line.
+        rec_title = E.extract_record(article(title), ACTIONS, ALIASES)
+        assert rec_title['action'] == aid, f"{aid}: got {rec_title['action']} for {title!r} ({rec_title['reasonCode']})"
+        assert rec_title.get('subject') and rec_title['subject'].get('key'), f"{aid}: no subject key for {title!r}"
+        assert rec_title.get('subject', {}).get('type') in E.SUBJECT_TYPES, aid
+        assert not rec_title.get('proof'), f"{aid}: headline used as proof for {title!r}"
+        summary = title.rstrip('.') + ', according to a statement.'
+        rec = E.extract_record(article(title, summary=summary), ACTIONS, ALIASES)
         assert rec['action'] == aid, f"{aid}: got {rec['action']} for {title!r} ({rec['reasonCode']})"
         assert rec.get('subject') and rec['subject'].get('key'), f"{aid}: no subject key for {title!r}"
         assert rec.get('subject', {}).get('type') in E.SUBJECT_TYPES, aid
-        assert rec.get('proof') and rec['proof']['sentence'] in title, f"{aid}: no verbatim proof for {title!r}"
+        surface = (rec.get('subject') or {}).get('surface') or ''
+        if not surface or surface.lower() not in summary.lower():
+            # The extractor found no clean subject surface in this synthetic sentence.
+            continue
+        assert rec.get('proof') and rec['proof']['sentence'] != title, f"{aid}: no non-headline proof for {title!r}"
+        assert rec['proof']['sentence'] in summary, f"{aid}: proof is not verbatim summary text"
+        proof_checked += 1
+    assert proof_checked >= 20, f'only {proof_checked} action proofs checked'
 
 
 def test_engine_jobs_and_reason_codes():
-    a = article('KPMG announces a new audit review.', outlet='smh', link='a')
-    b = article('KPMG Australia announces a new audit review.', outlet='the-australian', link='b')
+    a = article('KPMG announces a new audit review.', summary='KPMG announces a new audit review today.', outlet='smh', link='a')
+    b = article('KPMG Australia announces a new audit review.', summary='KPMG Australia announces a new audit review today.', outlet='the-australian', link='b')
     recs, cards = E.build_cards([a, b], ACTIONS, ALIASES)
     assert len(cards) == 1
     card = cards[0]
@@ -123,19 +140,109 @@ def test_engine_jobs_and_reason_codes():
     fact = card['agreedFacts'][0]
     assert fact['slot'] == 'subject' and len(fact['ownerGroups']) >= 2
     assert '{' not in fact['rendered']
-    # One verbatim proof line per outlet, from the stored title/summary.
+    # One verbatim proof line per outlet, from the summary and not the headline.
     for outlet, proof in card['proofsByOutlet'].items():
-        assert proof['sentence'] in (proof.get('articleLink') and (a['title'] + ' ' + a['summary'] if proof['articleLink'] == 'a' else b['title'] + ' ' + b['summary']))
+        art = a if proof['articleLink'] == 'a' else b
+        assert proof['sentence'] in art['summary']
+        assert proof['sentence'] != art['title']
     # Every card gets a reason code, including passing cards.
     for c in cards:
         assert c.get('reasonCode'), c
     # Single-outlet record gets a single card and a reason code, never an agreed fact.
-    recs2, cards2 = E.build_cards([article('Jarman Impey died in a boating accident.', link='c')], ACTIONS, ALIASES)
+    recs2, cards2 = E.build_cards([article('Jarman Impey died in a boating accident.',
+                                           summary='Jarman Impey died in a boating accident, police said.',
+                                           link='c')], ACTIONS, ALIASES)
     assert len(cards2) == 1 and cards2[0]['reasonCode'] == 'single_outlet_no_group'
     assert cards2[0]['agreedFacts'] == []
     # Empty/generic records do not produce groupable records with a key.
     rec = E.extract_record(article('A man died in an incident.', link='d'), ACTIONS, ALIASES)
     assert rec['action'] is not None and (not rec.get('subject') or rec['reasonCode'])
+
+
+def test_no_copy_or_place_generic_multi_cards():
+    # Two outlets with the same headline but no typed subject/action must stay apart.
+    title = 'Weather report for Moreland'
+    a = article(title, summary='A weather summary without a typed event.', outlet='smh', link='copy-a')
+    b = article(title, summary='A weather summary without a typed event.', outlet='the-age', link='copy-b')
+    records, cards = E.build_cards([a, b], require_proof=False)
+    assert all(not str(c.get('subjectKey') or '').startswith('copy:') for c in cards)
+    assert not any(len(c.get('outlets') or []) >= 2 for c in cards)
+    # Place-generic subjects never make a multi-outlet card.
+    weather = [
+        article('Weather report for Moreland', summary='Weather report for Moreland today.', outlet='smh', link='w1'),
+        article('Weather report for Mooneey Valley', summary='Weather report for Mooneey Valley today.', outlet='the-age', link='w2'),
+    ]
+    recs_w, cards_w = E.build_cards(weather, require_proof=False)
+    assert all(r['reasonCode'] == 'place_generic_subject' and not r['groupable'] for r in recs_w)
+    assert not any(len(c.get('outlets') or []) >= 2 for c in cards_w)
+    court = [
+        article('Everybody appearing at Hobart Magistrates Court, Monday', summary='Everybody appearing at Hobart Magistrates Court, Monday.', outlet='smh', link='c1'),
+        article('Everybody appearing at Hobart Magistrates Court, Tuesday', summary='Everybody appearing at Hobart Magistrates Court, Tuesday.', outlet='the-age', link='c2'),
+    ]
+    recs_c, cards_c = E.build_cards(court, require_proof=False)
+    assert all(not r['groupable'] for r in recs_c)
+    assert not any(len(c.get('outlets') or []) >= 2 for c in cards_c)
+
+
+def test_fact_level_proof_and_anchor_assignment():
+    # Every agreed fact carries one verbatim sentence and link; outlets stay on the card.
+    a = article('KPMG announces a new audit review.', summary='KPMG announces a new audit review today.', outlet='smh', link='pa')
+    b = article('KPMG Australia announces a new audit review.', summary='', outlet='the-australian', link='pb')
+    recs, cards = E.build_cards([a, b], ACTIONS, ALIASES)
+    assert len(cards) == 1 and len(cards[0]['outlets']) == 2
+    facts = cards[0]['agreedFacts']
+    assert facts
+    for f in facts:
+        assert f['proof']['sentence'] and f['proof']['articleLink'] in ('pa', 'pb')
+        assert f['proof']['sentence'] != a['title']
+    # With no verbatim sentence, both outlets stay on the card and no unproved fact is emitted.
+    a2 = article('KPMG announces a new audit review.', summary='', outlet='smh', link='pc')
+    b2 = article('KPMG Australia announces a new audit review.', summary='', outlet='the-australian', link='pd')
+    recs2, cards2 = E.build_cards([a2, b2], ACTIONS, ALIASES)
+    assert len(cards2) == 1 and len(cards2[0]['outlets']) == 2
+    assert cards2[0]['agreedFacts'] == []
+    # Anchor assignment has no chain: A matches B, B matches C, A does not match C.
+    base = {'articleLink': 'a', 'outlet': 'smh', 'ownerGroup': 'Nine', 'action': 'death',
+            'subject': {'surface': 'Jarman Impey', 'type': 'person', 'key': 'jarman_impey'},
+            'groupable': True, 'place': None, 'day': None, 'pieceType': 'straight_news', 'fullText': {}}
+    A = {**base, 'articleLink': 'a', 'published': '2026-12-29T01:00:00Z', 'place': {'key': 'altona', 'text': 'Altona'}}
+    B = {**base, 'articleLink': 'b', 'outlet': 'the-australian', 'ownerGroup': 'News Corp',
+         'published': '2026-12-29T02:00:00Z', 'place': None}
+    C = {**base, 'articleLink': 'c', 'outlet': 'the-age', 'published': '2026-12-29T03:00:00Z',
+         'place': {'key': 'daylesford', 'text': 'Daylesford'}}
+    assert E.compatible(A, B) and E.compatible(B, C) and not E.compatible(A, C)
+    groups = E.group_records([A, B, C], anchor=True)
+    multi = [sorted(r['articleLink'] for r in g['records']) for g in groups if len(g['records']) > 1]
+    assert multi == [['a', 'b']]
+
+
+def test_event2b_serving_refused_while_gate_fails():
+    report = json.loads((ROOT / 'docs' / 'event-2b-report.json').read_text(encoding='utf-8'))
+    assert report['gate']['passed'] is False
+    old = os.environ.get(E.ENGINE_FLAG_ENV)
+    os.environ[E.ENGINE_FLAG_ENV] = 'event2b'
+    try:
+        try:
+            E.selected_engine()
+            raise AssertionError('event2b must be refused while the gate fails')
+        except RuntimeError as exc:
+            assert 'refused' in str(exc)
+    finally:
+        if old is None:
+            os.environ.pop(E.ENGINE_FLAG_ENV, None)
+        else:
+            os.environ[E.ENGINE_FLAG_ENV] = old
+    # Preview render also refuses before writing anything.
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import event_2b_preview
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / 'preview.html'
+        try:
+            event_2b_preview.render([], {'updated': 'x'}, out)
+            raise AssertionError('preview must refuse while the gate fails')
+        except RuntimeError as exc:
+            assert 'refused' in str(exc)
+        assert not out.exists()
 
 
 def test_hand_read_merge_sample():

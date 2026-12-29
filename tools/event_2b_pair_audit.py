@@ -135,6 +135,38 @@ def action_for_pair(row, rec_a, rec_b, legacy_same, new_same, new_map):
     return 'split'
 
 
+def pair_reason(rec_a, rec_b, card_a, card_b, new_same, row):
+    """Return the event2b reason code for one pair decision."""
+    if new_same and card_a:
+        return card_a.get('reasonCode') or 'merged_unknown'
+    if not rec_a or not rec_b:
+        return 'no_record'
+    for rec in (rec_a, rec_b):
+        if not rec.get('groupable'):
+            return rec.get('reasonCode') or 'not_groupable'
+    if not rec_a.get('action') or not rec_b.get('action'):
+        return (rec_a.get('reasonCode') if not rec_a.get('action') else rec_b.get('reasonCode')) or 'no_action_pattern'
+    if rec_a.get('action') != rec_b.get('action'):
+        return f"action_mismatch:{rec_a.get('action')}_vs_{rec_b.get('action')}"
+    sa, sb = rec_a.get('subject') or {}, rec_b.get('subject') or {}
+    if not sa.get('key') or not sb.get('key') or sa.get('key') != sb.get('key') or sa.get('type') != sb.get('type'):
+        return f"subject_mismatch:{sa.get('type')}:{sa.get('key')}_vs_{sb.get('type')}:{sb.get('key')}"
+    if rec_a.get('pieceType') and rec_b.get('pieceType') and rec_a.get('pieceType') != rec_b.get('pieceType'):
+        return f"piece_type_mismatch:{rec_a.get('pieceType')}_vs_{rec_b.get('pieceType')}"
+    # Same typed subject and action, but the pair stayed apart: name the blocking slot.
+    for slot in ('place', 'number', 'day', 'opponent', 'target'):
+        va, vb = rec_a.get(slot), rec_b.get(slot)
+        ka = (va or {}).get('key') if isinstance(va, dict) else (str(va) if va else '')
+        kb = (vb or {}).get('key') if isinstance(vb, dict) else (str(vb) if vb else '')
+        if ka and kb and ka != kb:
+            return f"{slot}_mismatch"
+    if not rec_a.get('proof') or not rec_b.get('proof'):
+        return 'proof_missing'
+    if card_a and card_b and card_a['id'] != card_b['id']:
+        return 'slot_or_grouping_split'
+    return 'blocked_by_grouping_rule'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
@@ -148,9 +180,13 @@ def main():
         return 2
     updated, stories, articles = load_snapshot(Path(args.snapshot))
     records, cards = E.build_cards(articles)
+    before_records, before_cards = E.build_cards(articles, anchor=False)
     rec_by_link = {r.get('articleLink'): r for r in records}
+    before_rec_by_link = {r.get('articleLink'): r for r in before_records}
     legacy_map = legacy_card_map(stories)
     new_map = engine_card_map(cards)
+    before_map = engine_card_map(before_cards)
+    card_by_id = {c['id']: c for c in cards}
     articles_by_outlet_title = collections.defaultdict(list)
     for a in articles:
         articles_by_outlet_title[(a.get('outlet'), norm(a.get('title')))].append(a)
@@ -174,11 +210,15 @@ def main():
             missing += 1
         legacy_same = bool(la and lb and legacy_map.get(la) and legacy_map.get(la) == legacy_map.get(lb))
         new_same = bool(la and lb and new_map.get(la) and new_map.get(la) == new_map.get(lb))
+        before_same = bool(la and lb and before_map.get(la) and before_map.get(la) == before_map.get(lb))
         legacy_ok = legacy_same if is_correct else not legacy_same
         new_ok = new_same if is_correct else not new_same
         legacy_correct += int(legacy_ok)
         new_correct += int(new_ok)
         action = action_for_pair(row, rec_by_link.get(la), rec_by_link.get(lb), legacy_same, new_same, new_map)
+        ca = card_by_id.get(new_map.get(la)) if la else None
+        cb = card_by_id.get(new_map.get(lb)) if lb else None
+        reason_code = pair_reason(rec_by_link.get(la), rec_by_link.get(lb), ca, cb, new_same, row)
         if is_correct:
             verdict_totals['correct_rows'] += 1
             verdict_totals['correct_legacy_ok'] += int(legacy_ok)
@@ -195,13 +235,32 @@ def main():
             'legacy_correct': legacy_ok,
             'event2b': 'merged' if new_same else 'separate',
             'event2b_action': action,
+            'event2b_reason': reason_code,
+            'event2b_card': ca['id'] if ca and new_same else (ca['id'] if ca else ''),
             'event2b_correct': new_ok,
+            'before_anchor': 'merged' if before_same else 'separate',
             'linkA': la, 'linkB': lb,
         })
     legacy_merged = sum(1 for l in lines if l['legacy'] == 'merged')
     event2b_merged = sum(1 for l in lines if l['event2b'] == 'merged')
     correct_rows_merged_legacy = sum(1 for l in lines if l['verdict'] == 'correct' and l['legacy'] == 'merged')
     correct_rows_merged_event2b = sum(1 for l in lines if l['verdict'] == 'correct' and l['event2b'] == 'merged')
+    def anchor_summary(card_map):
+        merged_rows = [l for l in lines if l['linkA'] and l['linkB'] and card_map.get(l['linkA']) and card_map.get(l['linkA']) == card_map.get(l['linkB'])]
+        wrong_merged = [l for l in merged_rows if l['verdict'] != 'correct']
+        correct_merged = [l for l in merged_rows if l['verdict'] == 'correct']
+        faults = collections.Counter(l['fault'] for l in wrong_merged)
+        correct_ok = sum(1 for l in lines if (l['verdict'] == 'correct') == (l['linkA'] in card_map and l['linkB'] in card_map and card_map.get(l['linkA']) == card_map.get(l['linkB'])))
+        return {
+            'mergedPairs': len(merged_rows),
+            'correctRowsMerged': len(correct_merged),
+            'wrongMerged': len(wrong_merged),
+            'wrongMergedByFault': dict(faults),
+            'verdictAgreement': correct_ok,
+            'mergedPairPrecision': round(len(correct_merged) / len(merged_rows), 4) if merged_rows else 0.0,
+        }
+    before_summary = anchor_summary(before_map)
+    after_summary = anchor_summary(new_map)
     out = {
         'snapshot': updated, 'rows': len(rows), 'missingLinks': missing,
         'legacyCorrect': legacy_correct, 'event2bCorrect': new_correct,
@@ -211,10 +270,13 @@ def main():
         'labelledCorrectRows': label_map and sum(1 for v, _f in label_map.values() if v == 'correct'),
         'verdictTotals': dict(verdict_totals),
         'faultTotals': {k: dict(v) for k, v in sorted(fault_totals.items())},
+        'anchorBefore': before_summary,
+        'anchorAfter': after_summary,
+        'anchorWrongMergedDisappeared': before_summary['wrongMerged'] - after_summary['wrongMerged'],
     }
     if args.write:
         tsv = ROOT / 'docs' / 'event-2b-audit-merge-pairs-scored.tsv'
-        header = ['row', 'verdict', 'fault', 'legacy', 'legacy_correct', 'event2b', 'event2b_action', 'event2b_correct']
+        header = ['row', 'verdict', 'fault', 'legacy', 'legacy_correct', 'event2b', 'event2b_action', 'event2b_reason', 'event2b_correct']
         text = ['\t'.join(header)]
         for line in lines:
             text.append('\t'.join(str(line[k]) for k in header))
@@ -224,15 +286,29 @@ def main():
         wrong_md = [
             '# Event2b on the 67 wrong audit merge pairs', '',
             f"Snapshot: {updated}. Rows from `docs/event-2b-audit-merge-pairs.json` and appendix.", '',
-            '| Row | Fault | event2b action |', '|---:|---|---|',
+            '| Row | Fault | event2b action | event2b reason code |', '|---:|---|---|---|',
         ]
         for line in lines:
             if line['verdict'] != 'correct':
-                wrong_md.append(f"| {line['row']} | {line['fault']} | {line['event2b_action']} |")
+                wrong_md.append(f"| {line['row']} | {line['fault']} | {line['event2b_action']} | `{line['event2b_reason']}` |")
         wrong_md += ['', '## Totals by fault', '', '| Fault | merged | blocked | split |', '|---|---:|---:|---:|']
         for fault, counts in sorted(fault_totals.items()):
             wrong_md.append(f"| {fault} | {counts.get('merged', 0)} | {counts.get('blocked', 0)} | {counts.get('split', 0)} |")
+        wrong_md += ['', '## Reason codes on wrong rows', '', '| Reason code | Rows |', '|---|---:|']
+        rc = collections.Counter(l['event2b_reason'] for l in lines if l['verdict'] != 'correct')
+        for reason, count in rc.most_common():
+            wrong_md.append(f"| `{reason}` | {count} |")
         (ROOT / 'docs' / 'event-2b-audit-merge-pairs-wrong.md').write_text('\n'.join(wrong_md) + '\n', encoding='utf-8')
+        am = [
+            '# Anchor assignment before and after (150 labelled wrong-pair audit)', '',
+            f"Snapshot: {updated}. Before = any-member grouping (pre-review-5 chain rule). After = anchor assignment (candidate must match the earliest card record directly).", '',
+            '| Rule | Merged pairs | Correct rows merged | Wrong merged | Wrong by fault | Merged pair precision |', '|---|---:|---:|---:|---|---:|',
+        ]
+        for label, sm in [('Before: any-member chain', before_summary), ('After: anchor assignment', after_summary)]:
+            fault_str = ', '.join(f"{k} {v}" for k, v in sorted(sm['wrongMergedByFault'].items())) or 'none'
+            am.append(f"| {label} | {sm['mergedPairs']} | {sm['correctRowsMerged']} | {sm['wrongMerged']} | {fault_str} | {sm['mergedPairPrecision']} |")
+        am += ['', f"Wrong merges removed by anchor assignment: {out['anchorWrongMergedDisappeared']}.", '']
+        (ROOT / 'docs' / 'event-2b-anchor-before-after.md').write_text('\n'.join(am) + '\n', encoding='utf-8')
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return 0
 
