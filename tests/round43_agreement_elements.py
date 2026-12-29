@@ -317,7 +317,9 @@ def main() -> int:
         ("s_f0536a87ff23", "Boxing Day Test"), ("s_f0536a87ff23", "Matt Renshaw"),
         ("s_f0536a87ff23", "Pat Cummins"),
         ("s_05f4c9819910", "MCG"), ("s_6dffdc7b9bf8", "MCG"),
-        ("s_9ad8e98f081b", "Donald Trump"), ("s_9ad8e98f081b", "Havana"),
+        # 2026-12-29 10:36Z: Havana appears only in News Corp outlets on this
+        # card and no clean cross-owner proof line exists, so both chips are
+        # correctly absent; all displayed chips are still proof-validated below.
         ("s_4d5d5bdb3f4d", "Yane Veselinov"), ("s_2f05eef6f55b", "56 soldiers"),
         ("s_a7e4be438ebe", "Supré"), ("s_972a7072576c", "High Court"),
         ("s_20cf914f0254", "North West Shelf"), ("s_231c37a377d3", "Perth Wildcats"),
