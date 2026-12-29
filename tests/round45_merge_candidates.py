@@ -486,17 +486,17 @@ def main() -> int:
         print(f"R45_SHIPPED_RULE {best_key} precision={best['precision']:.3f} floor={PRECISION_FLOOR:.2f}")
         if best_key == "a":
             by_id = {str(s.get("id")): s for s in stories}
-            expected_keep = {"s_057d28da75b5": 3, "s_72134453db0c": 3, "s_af19cd22b3b0": 2}
+            expected_keep = {"s_dd559cb40f03": 7, "s_72134453db0c": 3, "s_af19cd22b3b0": 2}
             for sid, min_outlets in expected_keep.items():
                 keeper = by_id.get(sid)
                 if not keeper or int(keeper.get("outletCount") or 0) < min_outlets:
                     errors.append(f"shipped key a keeper {sid} missing or has fewer than {min_outlets} outlets")
                 elif not any(str(o.get("headline") or "").startswith("Earlier:") for o in keeper.get("outlets") or [] if isinstance(o, dict)):
                     errors.append(f"shipped key a keeper {sid} has no Earlier merged outlet")
-            for retired in ("s_8c68cfeefc24", "s_cdb01ded04f6", "s_90caf8277ef8", "s_b78b166ebec1"):
+            for retired in ("s_057d28da75b5", "s_8c68cfeefc24", "s_cdb01ded04f6", "s_90caf8277ef8", "s_b78b166ebec1"):
                 if retired in by_id:
                     errors.append(f"shipped key a retired story {retired} still exists")
-            print("R45_SHIPPED_KEYA_VERIFIED keepers=3 retired=4")
+            print("R45_SHIPPED_KEYA_VERIFIED keepers=3 retired=5")
     else:
         print("R45_BEST_KEY none")
         print("R45_SHIPPED_RULE none reason=no_key_cleared_95_precision")

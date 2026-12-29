@@ -5,12 +5,16 @@ stories, 1292 single-outlet stories) for the pre-ship measurement. All
 eligible stories are pairs of stories with disjoint owner groups and neither
 story marked `sameOwnerCopy`, `syndicated`, `nonNews` or `followUpGroup`.
 Key a passed the 0.95 precision floor and was shipped in `collector/collect.py`;
-key b and key c were not shipped as separate rules. After shipping key a, the
-deployed corpus has 1664 stories and 0 remaining unmerged key-a proposals
-(the 4 measured pairs are already merged; key c's 3 pairs are a subset of
-key a and are also merged). `tests/round45_merge_candidates.py` verifies the
-shipped keepers have 3/3/2 outlets with merged Earlier outlet lines and the
-4 retired story ids are absent.
+key b and key c were not shipped as separate rules. After shipping key a and
+the existing duplicate-card guard, the deployed corpus has 1663 stories and
+0 remaining unmerged key-a proposals (the 4 measured pairs are already
+merged; key c's 3 pairs are a subset of key a and are also merged). The
+existing duplicate clean-card assert then merged the older key-a card
+`s_057d28da75b5` into the newer same-event Sydney to Hobart card
+`s_dd559cb40f03` (same 4 subject tokens and 2 shared outlets), which now has
+7 outlets and keeps the duplicate gate green. `tests/round45_merge_candidates.py`
+verifies the shipped keepers have 7/3/2 outlets with merged Earlier outlet
+lines and the 5 retired story ids are absent.
 
 ## Seeded recall baseline
 
@@ -73,8 +77,9 @@ Hand-read rows: 14 total (4 + 7 + 3), all in
 Key a catches all three key-c exact-headline duplicate pairs plus the Cuba
 same-event different-angle pair. **Shipped key a** using the exact rule
 above; key c is a strict subset and does not need a separate rule. The key-a
-merge reduced total stories from 1668 to 1664 and increased clean cards from
-109 to 111 (the merged Sydney to Hobart and David Jones cards became clean).
+merge and duplicate guard reduced total stories from 1668 to 1663, with 110
+clean cards (57 with 1+ elements, 25 with 2+, 53 blocked; names 78, numbers
+4, scores 0, dates 0).
 
 ## Key b false-merge classes
 

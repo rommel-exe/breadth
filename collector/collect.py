@@ -12544,8 +12544,7 @@ def _round45_refresh_first_metrics(story: dict) -> None:
     story["first"] = first
 
 
-def _round45_merge_key_a(stories: list[dict]) -> list[dict]:
-    pairs = _round45_merge_key_a_pairs(stories)
+def _round45_apply_merge_pairs(stories: list[dict], pairs: list[tuple[str, str]]) -> list[dict]:
     if not pairs:
         return stories
     parent = {str(s.get("id") or ""): str(s.get("id") or "") for s in stories}
@@ -12604,6 +12603,55 @@ def _round45_merge_key_a(stories: list[dict]) -> list[dict]:
         out.append(keeper)
     return out
 
+
+
+def _round45_subject_tokens(story: dict) -> set[str]:
+    text = str(story.get("headline") or "").replace("Syd-Hob", "Sydney Hobart")
+    stop = set("""the a an this that these those new old police us un uk pm mp ceo nsw nt wa sa qld png abc afl nrl bbl nbl
+tv christmas boxing day monday tuesday wednesday thursday friday saturday sunday january february march april
+may june july august september october november december""".split())
+    found: set[str] = set()
+    for match in re.finditer(r"[A-Z][A-Za-z\u2019'-]+(?:[ -][A-Z][A-Za-z\u2019'-]+)*", text):
+        for word in re.findall(r"[A-Za-z]+", match.group(0)):
+            low = word.lower()
+            if low in stop or len(low) < 3:
+                continue
+            low = re.sub(r"(?:'s|ian|ians|ish)$", "", low)
+            found.add(low)
+    return found
+
+
+def _round45_duplicate_clean_pairs(stories: list[dict]) -> list[tuple[str, str]]:
+    clean = [
+        story for story in stories
+        if int(story.get("outletCount") or 0) > 1
+        and not story.get("sameOwnerCopy")
+        and not story.get("syndicated")
+        and not story.get("nonNews")
+    ]
+    pairs: list[tuple[str, str]] = []
+    for i, left in enumerate(clean):
+        left_outlets = {str(o.get("outlet") or "") for o in left.get("outlets") or [] if isinstance(o, dict)}
+        left_subjects = _round45_subject_tokens(left)
+        for right in clean[i + 1:]:
+            right_outlets = {str(o.get("outlet") or "") for o in right.get("outlets") or [] if isinstance(o, dict)}
+            if len(left_outlets & right_outlets) < 2:
+                continue
+            if len(left_subjects & _round45_subject_tokens(right)) < 2:
+                continue
+            if left.get("followUpGroup") and left.get("followUpGroup") == right.get("followUpGroup"):
+                continue
+            pair = tuple(sorted((str(left.get("id") or ""), str(right.get("id") or ""))))
+            pairs.append((pair[0], pair[1]))
+    return sorted(set(pairs))
+
+
+def _round45_merge_key_a(stories: list[dict]) -> list[dict]:
+    merged = _round45_apply_merge_pairs(stories, _round45_merge_key_a_pairs(stories))
+    duplicate_pairs = _round45_duplicate_clean_pairs(merged)
+    if duplicate_pairs:
+        merged = _round45_apply_merge_pairs(merged, duplicate_pairs)
+    return merged
 
 def _round36_merge_event_dupes(stories: list[dict]) -> list[dict]:
     groups: dict[tuple, list[dict]] = {}

@@ -1,12 +1,12 @@
 {
   "round": 45,
-  "updated": "2026-12-29T01:51:29Z",
+  "updated": "2026-12-29T02:02:27Z",
   "floor": 0.6,
   "floor_lowered": false,
-  "holdout_clean": 55,
-  "independent_agreement": 32,
-  "independent_ratio": 0.582,
-  "stored_agreement": 28,
+  "holdout_clean": 54,
+  "independent_agreement": 31,
+  "independent_ratio": 0.574,
+  "stored_agreement": 27,
   "rows": [
     {
       "id": "s_003542e5f19c",
@@ -17,28 +17,6 @@
       "independent_chips": [],
       "independent_agreement": false,
       "note": "no raw-text candidate appears in a clean sentence from two owner groups and in the card headline or a raw detail snippet"
-    },
-    {
-      "id": "s_057d28da75b5",
-      "headline": "Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire",
-      "published": "2026-12-27T04:14:54Z",
-      "stored_chips": [
-        "Tribeca LOYAL"
-      ],
-      "stored_checks": [
-        {
-          "element": "Tribeca LOYAL",
-          "raw_lines_clean": true,
-          "two_groups": true,
-          "subject": true,
-          "element_in_lines": true
-        }
-      ],
-      "independent_chips": [
-        "Tribeca LOYAL"
-      ],
-      "independent_agreement": true,
-      "note": "raw-text rebuild found valid two-group chip(s): Tribeca LOYAL; stored chip(s) validated from raw text"
     },
     {
       "id": "s_0c9bf0523cde",

@@ -1,14 +1,13 @@
 # Round 45 item 4: independent hold-out rebuild from raw article text
 
-Deployed corpus updated: 2026-12-29T01:51:29Z. Floor: 0.60 (not lowered).
-Independent raw-text rebuild: **32/55 = 0.582**; stored chip cards in same hold-out: 28/55.
+Deployed corpus updated: 2026-12-29T02:02:27Z. Floor: 0.60 (not lowered).
+Independent raw-text rebuild: **31/54 = 0.574**; stored chip cards in same hold-out: 27/54.
 
 This script uses only raw outlet headline/snippet/description/article fields and its own sentence splitter, candidate extractor and two-owner-group check. It does not import the collector and does not read stored proof lines when rebuilding.
 
 | Card | Published | Headline | Stored chips | Independent rebuild | Judge note |
 |---|---|---|---|---|---|
 | `s_003542e5f19c` | 2026-12-25 | Fragile ceasefire between Russia and Ukraine appears to hold | (none) | NO: no agreement | no raw-text candidate appears in a clean sentence from two owner groups and in the card headline or a raw detail snippet |
-| `s_057d28da75b5` | 2026-12-27 | Sydney to Hobart 2026: Tribeca LOYAL takes control as two boats retire | Tribeca LOYAL | YES: Tribeca LOYAL | raw-text rebuild found valid two-group chip(s): Tribeca LOYAL; stored chip(s) validated from raw text |
 | `s_0c9bf0523cde` | 2026-12-24 | British ace to skip Australian Open to protect comeback | Jack Draper, Australian Open | YES: Jack Draper | raw-text rebuild found valid two-group chip(s): Jack Draper; stored chip(s) validated from raw text |
 | `s_101228c0e481` | 2026-12-27 | ‘Lost one of our own’: Police officer dies chasing man from station | (none) | NO: no agreement | no raw-text candidate appears in a clean sentence from two owner groups and in the card headline or a raw detail snippet |
 | `s_147cf39941c7` | 2026-12-25 | Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve | (none) | NO: no agreement | no raw-text candidate appears in a clean sentence from two owner groups and in the card headline or a raw detail snippet |
