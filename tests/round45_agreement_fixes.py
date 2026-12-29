@@ -154,6 +154,10 @@ def line_raw_ok(story: dict, outlet_id: str, line: str) -> bool:
 def element_in_line(element: str, line: str) -> bool:
     ekey = key(element)
     lkey = key(line)
+    # Match common numeric abbreviations in headlines ($1 billion vs $1bn).
+    for word, short in (("billion", "bn"), ("million", "m"), ("thousand", "k")):
+        ekey = re.sub(r"(\d)\s+" + word + r"\b", r"\1" + short, ekey)
+        lkey = re.sub(r"(\d)\s+" + word + r"\b", r"\1" + short, lkey)
     if not ekey:
         return False
     if ekey in lkey:

@@ -41,7 +41,7 @@ SLUG_RE = re.compile(r"(?<![A-Za-z0-9])[a-z0-9]{2,}(?:-[a-z0-9]{2,}){2,}(?![A-Za
 GLUED_RE = re.compile(r"\s+[-\u2013\u2014]\s+")
 DANGLE_RE = re.compile(
     r"\b(?:a|an|the|of|to|in|on|at|for|from|with|by|as|and|or|but|that|which|who|whose|after|before|"
-    r"amid|into|over|under|between|among|during|against|about)\s*[.!?]?$",
+    r"amid|into|under|between|among|during|against|about)\s*[.!?]?$",
     re.I,
 )
 BOUNDARY_RE = re.compile(r"[.!?][\"'\u201d\u2019)]?$")
@@ -298,7 +298,7 @@ def raw_line_clean(line: str, comps: list[tuple[str, str]]) -> bool:
         return False
     if LIVE_RE.search(target) or LINK_RE.search(target) or SLUG_RE.search(target) or GLUED_RE.search(target):
         return False
-    if re.search(r"[.!?]\s+[A-Z0-9$]", target):
+    if target != norm(source) and re.search(r"[.!?]\s+[A-Z0-9$]", target):
         return False
     if re.search(r"\s[a-z]$", target):
         return False

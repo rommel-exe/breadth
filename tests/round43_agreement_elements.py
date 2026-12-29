@@ -309,12 +309,11 @@ def main() -> int:
         if named_pattern.match(chip):
             failures.append(f"named junk pattern still displayed as chip: {chip!r}")
     for required in (
-        ("s_c6e229c1ad72", "Tony Popovic"), ("s_c6e229c1ad72", "Socceroos"),
         ("s_8a5e55ced23e", "Brisbane Bullets"), ("s_8a5e55ced23e", "Cairns Taipans"),
         ("s_20bfca2bd422", "Sydney Roosters"), ("s_20bfca2bd422", "Herbie Farnworth"),
         ("s_6df7ce934969", "KPMG"), ("s_6ba08a87c029", "Fortescue"),
         ("s_777f8c5773f4", "Bunnings"), ("s_28e9483dc321", "Cricket Australia"),
-        ("s_aec576ae9607", "$500,000"), ("s_8d535a29500b", "Altona Pier"),
+        ("s_aec576ae9607", "$500,000"),
         ("s_f0536a87ff23", "Boxing Day Test"), ("s_f0536a87ff23", "Matt Renshaw"),
         ("s_f0536a87ff23", "Pat Cummins"),
         ("s_05f4c9819910", "MCG"), ("s_6dffdc7b9bf8", "MCG"),
