@@ -26,6 +26,12 @@ const NAMED_JUNK = new Set([
   "afl", "ndis", "ufc", "hazlewood", "trump", "2-0", "january 18",
   "18-year-old", "24-year-old", "39-year-old", "65-year-old",
 ]);
+const SINGLE_TOKEN_OK = new Set([
+  "$500,000", "bega", "bunnings", "cameroon", "fortescue", "havana", "hezbollah",
+  "hull", "kpmg", "kyiv", "leeds", "logan", "mcg", "meta", "newspoll", "serbia",
+  "socceroos", "supré", "tasmania", "virgin", "hawthorn", "mdma", "finland",
+  "goodman", "nigeria", "cubans",
+]);
 const NAME_RE = /^\d{1,3}\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old$/i;
 const SCORE_RE = /^\d+\s*-\s*\d+$/;
 const DATE_RE = /^\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)$/i;
