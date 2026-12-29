@@ -1,0 +1,29 @@
+name: Push Stage 2B event engine
+on:
+  push:
+    paths:
+      - '.github/workflows/e2b-push.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and extract Stage 2B bundle
+        run: |
+          curl -fsSL https://pomf2.lain.la/f/o51xi7w7.tar -o /tmp/e2b.tar
+          tar -xf /tmp/e2b.tar -C .
+      - name: Commit and push to main
+        run: |
+          git config user.name 'Freebuff'
+          git config user.email 'freebuff@users.noreply.github.com'
+          git add collector/event.py collector/actions.json collector/subject_aliases.json tests/event_2b_alias_pairs.json tests/event_2b_test.py tests/event_2b_merge_sample.json tools/event_2b_measure.py tools/event_2b_preview.py tools/round30_apply_live.py site/event-preview.html docs/event-2b-report.json docs/event-2b-report.md docs/event-2b-engine.md .github/workflows/tests.yml
+          git status --short
+          git commit -m 'Stage 2B: build event engine beside old engine with aliases, preview, tests and report'
+          git pull --rebase origin main || true
+          git push origin HEAD:main
