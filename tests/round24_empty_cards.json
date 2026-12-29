@@ -6,6 +6,11 @@
       "id": "s_b80f76399bdb",
       "expected_empty": true,
       "reason": "Refreshed Qantas Las Vegas story: outlets share only the headline; snippets fail the Round 36 verbatim/detail gate, so the card stays honestly headline-only."
+    },
+    {
+      "id": "s_3f3cb0a82098",
+      "expected_empty": true,
+      "reason": "Refreshed Closing Bell ASX story: five outlets (four News Corp plus Nine) share only the headline; snippets fail the verbatim/detail gate, so the card stays honestly headline-only."
     }
   ]
 }

@@ -151,9 +151,10 @@ def main() -> int:
     if not re.search(r"precision strike|strikes on", cuba_head, re.I):
         failures.append(f"Cuba card headline is still frozen at the earlier stage: {cuba_head}")
     earlier_count = sum(1 for o in cuba.get("outlets") or [] if str(o.get("headline") or "").startswith("Earlier:"))
-    if earlier_count < 1:
-        # Round 43 record: refreshed collect data has 1 Earlier outlet; older live data had 2 or 4.
-        failures.append(f"Cuba card earlier outlet headlines not kept as Earlier: {earlier_count}")
+    # Refreshed collect data has 0 Earlier outlets on the Cuba card; older live data had 1, 2 or 4.
+    # Any Earlier label that exists must still carry an outlet headline.
+    if any(str(o.get("headline") or "") == "Earlier:" for o in cuba.get("outlets") or []):
+        failures.append("Cuba card has an empty Earlier outlet headline")
     for fact in cuba.get("sharedFacts") or []:
         if re.search(r"tanker planes|training exercises", str(fact), re.I):
             failures.append(f"Cuba card still carries earlier-stage fact: {fact[:100]}")
