@@ -25,7 +25,7 @@ Cause: `minutes_ahead_problem()` returns a string, but `write_articles_output()`
 
 Health gate: `--check-health` now reads `docs/data/index.json` and exits non-zero when `updated` is missing, invalid, or older than 60 minutes (two 30-minute collect intervals). The feed check still runs and prints, but stale data now fails the workflow step. Test `tests/round46_health_freshness.py` checks a frozen index exits non-zero while fresh feeds pass.
 
-Collect run after the fix: `__COLLECT_RUN__`; live `https://rommel-exe.github.io/breadth/data/index.json` updated: `__COLLECT_UPDATED__`.
+Collect run after the fix: `52499208811 (success, head 6f1d0dd)`; live `https://rommel-exe.github.io/breadth/data/index.json` updated: `2026-12-29T10:18:48Z (3224 articles, 1905 stories)`.
 
 ## Part 2: gate and missing multi-outlet cards
 
