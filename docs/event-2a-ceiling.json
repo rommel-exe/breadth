@@ -1,0 +1,178 @@
+{
+ "liveUpdated": "2026-12-29T06:04:36Z",
+ "liveStoryCount": 1823,
+ "liveArticleCount": 3033,
+ "liveCleanMultiOutletCards": 118,
+ "groupingScore": {
+  "storyCards": 200,
+  "articleCount": 835,
+  "labelledGroups": 190,
+  "multiArticleGroups": 93,
+  "splitGroups": 7,
+  "recallGroups": 0.9247,
+  "splitExamples": [
+   {
+    "groupId": "CUBA",
+    "articles": 105,
+    "cards": [
+     "s_4aaf77a4c0aa",
+     "s_61caa9fff815",
+     "s_67c32353f593",
+     "s_9ad8e98f081b",
+     "s_a3e4716499ef",
+     "s_ccb38f007e83",
+     "s_d1176784c2f5",
+     "s_e07d76c1652b",
+     "s_e7b3b5d2f12b",
+     "s_f2bf1aedff01"
+    ]
+   },
+   {
+    "groupId": "IMPEY",
+    "articles": 55,
+    "cards": [
+     "s_cd10b37f5124",
+     "s_f4e37b9c005e"
+    ]
+   },
+   {
+    "groupId": "TEST",
+    "articles": 44,
+    "cards": [
+     "s_05f4c9819910",
+     "s_2f4b56229a6d",
+     "s_3699eba6bffd",
+     "s_6274830d357e",
+     "s_6423b0503702",
+     "s_91b8fc2e3f5a",
+     "s_cbb0d0832f35",
+     "s_f8d8aa0c2a4e"
+    ]
+   }
+  ],
+  "impureCards": 10,
+  "wrongArticles": 22,
+  "precisionPairs": 0.9546,
+  "precisionExamples": [
+   {
+    "storyId": "s_5b8c73f4c58f",
+    "articles": 19,
+    "groups": {
+     "QHEATWAVE": 2,
+     "CYCLONE": 12,
+     "FIREDANGER": 5
+    },
+    "wrongArticles": 7
+   },
+   {
+    "storyId": "s_ac0bd25be41c",
+    "articles": 4,
+    "groups": {
+     "G_M037": 1,
+     "HILLRIVER": 1,
+     "HERVEY_FOUND": 1,
+     "IRUKANDJI": 1
+    },
+    "wrongArticles": 3
+   },
+   {
+    "storyId": "s_46ebbfdc910b",
+    "articles": 23,
+    "groups": {
+     "ALTONA": 20,
+     "G_M026_UTEFALL": 2,
+     "TREE": 1
+    },
+    "wrongArticles": 3
+   }
+  ],
+  "splitGroupArticles": 264
+ },
+ "patternCeiling": {
+  "articles": 3033,
+  "articlesCovered": 485,
+  "articleCoverage": 0.1599,
+  "proofOkArticles": 456,
+  "liveMultiOutletCards": 118,
+  "liveCardsCoveredAtLeastOne": 78,
+  "liveCardsCoveredAllArticles": 13,
+  "liveCardsAllArticlesSamePatternKey": 7,
+  "predictedGroups": 303,
+  "storiesGrouped": 77,
+  "cardsWithOneAgreedFact": 74,
+  "cardsWithTwoAgreedFacts": 68,
+  "unmatchedReasons": {
+   "no_action_pattern": 1220,
+   "action_cue_but_no_typed_subject": 1328,
+   "record_without_proof_sentence": 29
+  },
+  "recordsByAction": {
+   "announcement": 55,
+   "match_result": 34,
+   "arrest": 15,
+   "injury": 24,
+   "business_result": 10,
+   "closure": 23,
+   "charge": 19,
+   "assault_attack": 24,
+   "fire": 23,
+   "missing_person": 11,
+   "death": 20,
+   "military_strike": 76,
+   "protest": 15,
+   "weather_event": 13,
+   "transfer": 12,
+   "resignation_appointment": 13,
+   "approval_licence": 12,
+   "crash": 26,
+   "court_ruling": 3,
+   "election_vote": 9,
+   "price_rate": 6,
+   "rescue": 12,
+   "cyber_breach": 9,
+   "ceasefire": 12,
+   "strike_dispute": 1,
+   "outbreak": 7,
+   "sentence": 1
+  },
+  "labelledArticles": 835,
+  "labelledArticlesCovered": 272,
+  "labelledArticleCoverage": 0.3257,
+  "labelledGroups": 190,
+  "labelledGroupsAtLeastOneArticleCovered": 79,
+  "labelledGroupsAllArticlesCovered": 31,
+  "labelledGroupsAllArticlesSamePatternKey": 26,
+  "labelledMultiOutletGroups": 91,
+  "labelledMultiOutletAtLeastOne": 58,
+  "labelledMultiOutletAllArticlesCovered": 10,
+  "labelledMultiOutletAllSamePatternKey": 6,
+  "labelledPredictedStoriesGrouped": 53,
+  "labelledPredictedMultiOutletGroupsPure": 50,
+  "labelledPredictedMultiOutletGroupPurity": 0.9434,
+  "labelledPredictedArticlePurity": 0.7892,
+  "labelledCardsWithOneAgreedFact": 50,
+  "labelledCardsWithTwoAgreedFacts": 47,
+  "labelledUncoveredGroups": 111,
+  "labelledUncoveredNewsGroups": 66,
+  "labelledUncoveredNonNewsGroups": 45,
+  "labelledUncoveredByAction": {
+   "announcement": 25,
+   "weather_event": 3,
+   "match_result": 4,
+   "business_result": 4,
+   "assault_attack": 3,
+   "charge": 5,
+   "death": 7,
+   "arrest": 3,
+   "closure": 2,
+   "injury": 2,
+   "sentence": 1,
+   "resignation_appointment": 2,
+   "none": 45,
+   "election_vote": 2,
+   "court_ruling": 1,
+   "fire": 1,
+   "missing_person": 1
+  }
+ }
+}
