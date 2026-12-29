@@ -1,0 +1,23 @@
+name: tmp-2b-push
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply files
+        run: |
+          set -e
+          curl -fsSL https://pomf2.lain.la/f/rj018caj.tar.gz -o /tmp/a.tar.gz
+          tar -xzf /tmp/a.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add collector/event.py collector/actions.json collector/subject_aliases.json collector/full_text.py tools/event_2b_measure.py tools/event_2b_preview.py tools/event_2b_fulltext_measure.py tools/event_2a_reconcile.py tests/event_2b_test.py tests/event_2b_merge_sample.json tests/event_2b_fulltext_test.py tests/data_budget.py tests/data_budget_growth.py tests/event_2a_reconcile_test.py tests/adversarial_check.py docs/event-2b-report.json docs/event-2b-report.md docs/event-2b-engine.md docs/event-2b-fulltext-measure.json docs/event-2b-fulltext-measure.md docs/event-2b-failure-fixes.json docs/event-2b-failure-fixes.md docs/event-2a-reconciliation.json docs/event-2a-reconciliation.md docs/data-budget.md site/event-preview.html
+          git commit -m "Stage 2B review 1: card-level report, proof-free merge, full-text fetch, data budget, audit reconciliation"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
