@@ -1097,6 +1097,70 @@ def _choose_place_entity(title: str, summary: str, action: str, aliases: AliasBo
     return None
 
 
+LOCATIVE_PLACE_RE = re.compile(
+    r"\b(?:in|at|near|outside|off|on|across)\s+(?:the\s+)?(?P<place>[A-Z][A-Za-z'’.-]*(?:\s+[A-Z][A-Za-z'’.-]*){0,4})"
+)
+
+
+def _place_from_match(raw: str, action_id: str, aliases: AliasBook, scope: str,
+                      allow_unknown: bool = True):
+    """Turn one explicit locative phrase into a typed place, or None."""
+    p = (raw or '').strip(" ,.;:'’")
+    toks = p.split()
+    if not p or not toks:
+        return None
+    if toks[0].lower() in {'the', 'a', 'an', 'this', 'that', 'his', 'her', 'their'}:
+        return None
+    # Prefer a known place/country name inside the phrase. This avoids taking
+    # sentence words that follow a place in a short summary snippet.
+    hits = [m for m in aliases.scan(p) if m.get('type') in ('place', 'country')]
+    if hits:
+        hit = max(hits, key=lambda m: (len(str(m.get('surface') or '')), -int(m.get('start') or 0)))
+        return {'text': hit['surface'], 'key': hit['canonical'], 'type': hit['type']}
+    if not allow_unknown:
+        return None
+    if action_id in TEAM_ACTIONS:
+        # Sport place slots must be a real venue/place alias, not a date
+        # phrase or two adjacent capitalised words (e.g. 'MCG Cummins').
+        if aliases.surface_type.get(p.lower()) in ('place', 'country'):
+            canon, typ = aliases.normalize(p, 'place', action_id, scope)
+            if canon:
+                return {'text': p, 'key': canon, 'type': aliases.surface_type[p.lower()]}
+        return None
+    p = ' '.join(toks).strip(" ,.;:'’")
+    first = (toks[0] if toks else '').lower()
+    day_words = {'boxing', 'boxing_day', 'christmas', 'easter', 'new_year',
+                 'new_year_day', 'new_years', 'new_years_day', 'new_years_eve',
+                 'today', 'tonight', 'yesterday', 'tomorrow', 'day', 'port'}
+    first_stop = day_words - {'port'}
+    first_temporal = first in TEMPORAL_NON_ENTITIES and first != 'new'
+    if (not p or _is_generic_surface(p) or p.lower() in TEMPORAL_NON_ENTITIES
+            or p.lower() in day_words or first_temporal
+            or first in MONTHS or first in first_stop):
+        return None
+    if p.lower() in {'australian', 'australians', 'cuban', 'cubans', 'aboriginal'}:
+        return None
+    # A possessive name such as "Michelin's" is an owner, not a place.
+    if p.endswith(("'s", "’s")):
+        return None
+
+    canon, typ = aliases.normalize(p, 'place', action_id or '', scope)
+    if not canon or canon in TEMPORAL_NON_ENTITIES or canon in ('boxing_day',):
+        return None
+    return {'text': p, 'key': canon, 'type': typ if typ in ('place', 'country') else 'place'}
+
+
+def _extract_record_place(title: str, summary: str, action_id: str, aliases: AliasBook,
+                          allow_unknown: bool = True):
+    """Read a place from an explicit locative phrase in the headline or summary."""
+    for scope in (title or '', summary or ''):
+        for m in LOCATIVE_PLACE_RE.finditer(scope):
+            place = _place_from_match(m.group('place'), action_id, aliases, scope, allow_unknown)
+            if place:
+                return place
+    return None
+
+
 def _choose_headline_single(title: str, action: str, aliases: AliasBook):
     """Single-token headline subject for team/organisation when no longer name exists."""
     allowed = ACTION_ALLOWED.get(action) or SUBJECT_TYPES
@@ -1534,6 +1598,9 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         action = next((a for a in actions if a['id'] == 'court_ruling'), action)
     if action is None and re.search(r'\b(?:find|finds|found|discover(?:ed|s)?)\b[^.]{0,80}\b(?:remains|body)\b|\b(?:remains|body)\b[^.]{0,80}\b(?:found|discovered)\b', title + ' ' + summary, re.I):
         action = next((a for a in actions if a['id'] == 'death'), None)
+    # Before the subject checks only known place/country aliases are accepted.
+    # An unknown place name is added after the record has a typed subject.
+    base['place'] = _extract_record_place(title, summary, action['id'] if action else '', aliases, allow_unknown=False)
     if action is None:
         base['reasonCode'] = 'no_action_pattern'
         return base
@@ -1717,27 +1784,9 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         if gd.get('number'):
             unit = gd.get('unit')
             base['number'] = {'value': gd.get('number'), 'unit': unit, 'raw': nm.group(0)}
-    # Place
-    pm = re.search(action['placeRegex'], text)
-    if pm:
-        p = (pm.groupdict().get('place') or '').strip(" ,.;:'’")
-        p_toks = p.split()
-        if p and p_toks and p_toks[0].lower() not in {'the', 'a', 'an', 'this', 'that', 'his', 'her', 'their'} and len(p_toks) <= 4:
-            pc, ptype = aliases.normalize(p, 'place', action_id, text)
-            if pc in TEMPORAL_NON_ENTITIES or pc in ('boxing_day',):
-                base['place'] = None
-            elif action_id in TEAM_ACTIONS:
-                # Sport place slots must be a real venue/place alias, not a date
-                # phrase or two adjacent capitalised words (e.g. 'MCG Cummins').
-                hits = [m for m in aliases.scan(p) if m.get('type') in ('place', 'country')]
-                if hits:
-                    base['place'] = {'text': hits[0]['surface'], 'key': hits[0]['canonical'], 'type': hits[0]['type']}
-                elif aliases.surface_type.get(p.lower()) in ('place', 'country'):
-                    base['place'] = {'text': p, 'key': pc, 'type': aliases.surface_type[p.lower()]}
-                else:
-                    base['place'] = None
-            else:
-                base['place'] = {'text': p, 'key': pc, 'type': ptype}
+    # A typed record may also take a real unknown place name from an explicit
+    # locative phrase in its headline or summary.
+    base['place'] = _extract_record_place(title, summary, action_id, aliases, allow_unknown=True)
     day, day_src = parse_day(text, article.get('published'))
     base['day'] = {'iso': day, 'source': day_src} if day else None
     # Full-text article-page fields are optional inputs. Only extracted fields
