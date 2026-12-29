@@ -1,6 +1,5 @@
 {
- "snapshot": "2026-12-29T07:32:30Z",
- "review": 10,
+ "review": 11,
  "cards": [
   {
    "cardId": "ev_33cbd05a014b",
@@ -9,13 +8,14 @@
    "distinctActions": [
     "strike_dispute"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "melbourne"
+   ],
    "distinctDays": [
     "2026-12-22",
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_310e303bdb3d",
@@ -29,24 +29,20 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
-   "cardId": "ev_e9d69d04d95a",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_992d9ba91752",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
-    "injury",
-    "match_result"
+    "injury"
    ],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_f482bbaa4a3a",
@@ -56,14 +52,14 @@
     "announcement"
    ],
    "distinctPlaces": [
-    "brisbane"
+    "brisbane",
+    "qantas"
    ],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_fff559603d84",
@@ -73,14 +69,14 @@
     "ceasefire"
    ],
    "distinctPlaces": [
-    "ukraine"
+    "ukraine",
+    "zaporizhzhia"
    ],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_daa4e539660e",
@@ -89,12 +85,13 @@
    "distinctActions": [
     "missing_person"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "bicheno"
+   ],
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_d693589b7752",
@@ -109,8 +106,7 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_547dbc6c5249",
@@ -126,8 +122,7 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_a3dfa2b6968a",
@@ -143,8 +138,7 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_e81854d65bbd",
@@ -158,8 +152,7 @@
     "2026-12-24",
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_9937ed4066a5",
@@ -174,8 +167,7 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_130cb969f532",
@@ -191,8 +183,7 @@
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_647a42e478e0",
@@ -201,12 +192,13 @@
    "distinctActions": [
     "charge"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "westfield coomera"
+   ],
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_36423d8122b5",
@@ -219,8 +211,7 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_783fe50b337f",
@@ -231,14 +222,15 @@
     "closure",
     "transfer"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "tv"
+   ],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25",
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_87cbb1aaca50",
@@ -253,8 +245,7 @@
     "2026-12-24",
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_43388514f2f9",
@@ -269,8 +260,7 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_59125446591c",
@@ -281,14 +271,14 @@
     "closure"
    ],
    "distinctPlaces": [
+    "bondi",
     "bondi dior"
    ],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_19040f60b39d",
@@ -301,8 +291,7 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_50d63767d7d8",
@@ -317,8 +306,7 @@
     "2026-12-24",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_eaf4fc976a86",
@@ -331,8 +319,21 @@
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
+  },
+  {
+   "cardId": "ev_544c73c4925f",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": true
   },
   {
    "cardId": "ev_7723bdeaae89",
@@ -349,8 +350,7 @@
     "2026-12-25",
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_d705c9c95663",
@@ -359,13 +359,14 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_b237afbe7f3c",
@@ -375,13 +376,14 @@
     "arrest",
     "resignation_appointment"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "september"
+   ],
    "distinctDays": [
     "2026-12-25",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_5a815ddabfb4",
@@ -390,12 +392,13 @@
    "distinctActions": [
     "resignation_appointment"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "october"
+   ],
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_d84048be63e9",
@@ -410,8 +413,7 @@
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_01cf87946607",
@@ -420,12 +422,13 @@
    "distinctActions": [
     "death"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "gunnamatta beach"
+   ],
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_714527b4f310",
@@ -434,32 +437,30 @@
    "distinctActions": [
     "death"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "phillip island"
+   ],
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
-   "cardId": "ev_f1260cc66bd9",
-   "recordCount": 5,
-   "outlets": 5,
+   "cardId": "ev_8b16aac3c354",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "crash",
-    "injury",
-    "match_result",
-    "resignation_appointment"
+    "injury"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "jafer chohan"
+   ],
    "distinctDays": [
     "2026-12-25",
-    "2026-12-26",
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_c2cae34a7cf0",
@@ -476,8 +477,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_747b9d5b8ec1",
@@ -486,12 +486,13 @@
    "distinctActions": [
     "death"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "lake chad"
+   ],
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_c0b4d2f5980c",
@@ -505,8 +506,7 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_532dbdc16c36",
@@ -516,13 +516,14 @@
     "protest",
     "resignation_appointment"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "march"
+   ],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_61f49db059e9",
@@ -537,8 +538,7 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_5c21c6a856fb",
@@ -556,8 +556,7 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_484bb848c5f1",
@@ -572,25 +571,21 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
-   "cardId": "ev_b8fb146ab936",
-   "recordCount": 8,
-   "outlets": 6,
+   "cardId": "ev_6e16b434d8df",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
-    "match_result",
     "resignation_appointment"
    ],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_71a319c23f47",
@@ -606,8 +601,7 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_63e0549fd403",
@@ -622,8 +616,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_4804b7501033",
@@ -637,8 +630,7 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_ae74aef66e98",
@@ -648,14 +640,15 @@
     "death"
    ],
    "distinctPlaces": [
+    "nsw south coast",
+    "snowy mountains highway",
     "stony creek"
    ],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_6eb61128c423",
@@ -664,12 +657,14 @@
    "distinctActions": [
     "death"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "hervey bay",
+    "kgari"
+   ],
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_9f7a0ccfb6c5",
@@ -687,8 +682,7 @@
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_467f86005bb2",
@@ -697,13 +691,16 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "kyiv",
+    "ukraine",
+    "ukrainians"
+   ],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_522accc32f30",
@@ -714,14 +711,17 @@
    ],
    "distinctPlaces": [
     "beirut",
-    "israeli"
+    "havana",
+    "israel",
+    "israeli",
+    "lebanon",
+    "nabi chit"
    ],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_b3a0cfb33b89",
@@ -736,15 +736,13 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
-   "cardId": "ev_0749059ffdd7",
-   "recordCount": 9,
+   "cardId": "ev_233446b5f329",
+   "recordCount": 8,
    "outlets": 7,
    "distinctActions": [
-    "match_result",
     "resignation_appointment"
    ],
    "distinctPlaces": [],
@@ -753,8 +751,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_68a6b774ad34",
@@ -767,8 +764,7 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_0a7a3c2a051b",
@@ -777,31 +773,30 @@
    "distinctActions": [
     "protest"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "tel aviv"
+   ],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
-   "cardId": "ev_f593b115ac6f",
-   "recordCount": 7,
+   "cardId": "ev_3c1281481118",
+   "recordCount": 3,
    "outlets": 3,
    "distinctActions": [
-    "injury",
-    "match_result",
-    "resignation_appointment"
+    "injury"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "scg"
+   ],
    "distinctDays": [
     "2026-12-26",
-    "2026-12-27",
-    "2026-12-29"
+    "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_f574ebea1e69",
@@ -815,8 +810,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_c06ae7d63907",
@@ -829,8 +823,7 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_2ba59f9b80c8",
@@ -843,8 +836,7 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_754d01f4b4b4",
@@ -860,8 +852,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_13a1e73435e2",
@@ -870,12 +861,13 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_d3252d89be62",
@@ -885,13 +877,27 @@
     "assault_attack"
    ],
    "distinctPlaces": [
-    "neutral bay"
+    "neutral bay",
+    "sydney"
    ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
+  },
+  {
+   "cardId": "ev_d85a990852b1",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-29"
+   ],
+   "singleEvent": false
   },
   {
    "cardId": "ev_2bfce3081e92",
@@ -904,8 +910,7 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_2428db656341",
@@ -918,8 +923,7 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_2469ddb23415",
@@ -928,12 +932,13 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_1923ca2ead41",
@@ -948,8 +953,7 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_6339627e91a3",
@@ -963,8 +967,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_d90664778ffe",
@@ -977,8 +980,7 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_53bdd5b5fc46",
@@ -990,15 +992,15 @@
     "death"
    ],
    "distinctPlaces": [
-    "cooma"
+    "cooma",
+    "nsw snowy mountains"
    ],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_8152d5802ce7",
@@ -1007,12 +1009,13 @@
    "distinctActions": [
     "charge"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "royal randwick"
+   ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_13e247676303",
@@ -1025,8 +1028,7 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_dfff854335a7",
@@ -1035,13 +1037,14 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "centurion"
+   ],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_ea9212e7f64d",
@@ -1051,14 +1054,14 @@
     "injury"
    ],
    "distinctPlaces": [
+    "riverland",
     "south australia"
    ],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_ae26e64624c6",
@@ -1067,12 +1070,13 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "february"
+   ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_851de570913e",
@@ -1082,8 +1086,10 @@
     "death"
    ],
    "distinctPlaces": [
+    "altona",
     "altona pier",
     "melbourne",
+    "melbourne altona pier",
     "victoria"
    ],
    "distinctDays": [
@@ -1091,8 +1097,7 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_4553972948e7",
@@ -1101,12 +1106,13 @@
    "distinctActions": [
     "death"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "cottesloe"
+   ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_c5b1e4049cbe",
@@ -1119,8 +1125,7 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_f4f18a67bf40",
@@ -1134,8 +1139,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_00f3bf90c94d",
@@ -1148,26 +1152,22 @@
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
-   "cardId": "ev_3f3e24ec5a6f",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_98348c005e00",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
-    "match_result",
     "resignation_appointment"
    ],
    "distinctPlaces": [
-    "sydney"
+    "kayo sports"
    ],
    "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
+    "2026-12-27"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_923d5df16c29",
@@ -1182,8 +1182,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_46ba3077e8f7",
@@ -1199,8 +1198,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_4e12309f2634",
@@ -1217,8 +1215,7 @@
     "2026-12-27",
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_fc0065ec5314",
@@ -1234,8 +1231,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_e59e1093432c",
@@ -1246,14 +1242,14 @@
     "missing_person"
    ],
    "distinctPlaces": [
+    "moama",
     "torrumbarry"
    ],
    "distinctDays": [
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_1b896c1a8430",
@@ -1263,13 +1259,17 @@
     "military_strike"
    ],
    "distinctPlaces": [
-    "cuba two"
+    "cuba",
+    "cuba two",
+    "cuba two months ago",
+    "cuban",
+    "donald trump",
+    "trump"
    ],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_f028711ac68a",
@@ -1282,8 +1282,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_5b7f3d29eecf",
@@ -1296,8 +1295,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_4c19ba2eb695",
@@ -1308,13 +1306,13 @@
    ],
    "distinctPlaces": [
     "bangladesh",
+    "bangladesh bangladesh",
     "india"
    ],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_d8b48f167bf2",
@@ -1323,12 +1321,41 @@
    "distinctActions": [
     "military_strike"
    ],
+   "distinctPlaces": [
+    "december"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true
+  },
+  {
+   "cardId": "ev_eb49fa16972d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctPlaces": [
+    "sydney"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false
+  },
+  {
+   "cardId": "ev_9abe36d4b03d",
+   "recordCount": 5,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_4793fe1d28df",
@@ -1337,13 +1364,15 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "congress",
+    "cuba"
+   ],
    "distinctDays": [
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_2d224b584e19",
@@ -1356,8 +1385,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_ed56de520d18",
@@ -1370,8 +1398,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_cf981cd59785",
@@ -1380,12 +1407,13 @@
    "distinctActions": [
     "rescue"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "townsville ross creek"
+   ],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_1af7581fe856",
@@ -1400,8 +1428,7 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_6393b5e1061c",
@@ -1418,8 +1445,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_b5925b2212e5",
@@ -1432,8 +1458,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_845e73c77626",
@@ -1447,8 +1472,7 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_33f5e76809ee",
@@ -1464,8 +1488,21 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
+  },
+  {
+   "cardId": "ev_8d93615350ad",
+   "recordCount": 6,
+   "outlets": 6,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false
   },
   {
    "cardId": "ev_239d9513e4b4",
@@ -1481,8 +1518,7 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_8cd57d7838d4",
@@ -1495,8 +1531,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_09c5d859c1ac",
@@ -1511,8 +1546,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_5f282b0f1f6b",
@@ -1521,28 +1555,14 @@
    "distinctActions": [
     "death"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "nsw central coast"
+   ],
    "distinctDays": [
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
-  },
-  {
-   "cardId": "ev_fce6563b1178",
-   "recordCount": 3,
-   "outlets": 3,
-   "distinctActions": [
-    "resignation_appointment"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_5a835b41fa5f",
@@ -1551,12 +1571,13 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "cuba"
+   ],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_00b24be83d22",
@@ -1570,8 +1591,7 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_91cb0173a11d",
@@ -1585,8 +1605,7 @@
     "2026-12-28",
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_c9e5af2d2bb4",
@@ -1601,8 +1620,7 @@
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_a4adaa275a73",
@@ -1611,12 +1629,13 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "united states"
+   ],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_4d432eacf43c",
@@ -1629,8 +1648,7 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_2f12126ce223",
@@ -1643,8 +1661,7 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_5c7d14a47308",
@@ -1653,12 +1670,13 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "havana"
+   ],
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   },
   {
    "cardId": "ev_9311067744ff",
@@ -1668,13 +1686,14 @@
     "charge"
    ],
    "distinctPlaces": [
-    "perth"
+    "crown casino",
+    "perth",
+    "perth si paradiso"
    ],
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": false
   },
   {
    "cardId": "ev_23128d7f1f35",
@@ -1687,9 +1706,8 @@
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": true,
-   "singleEventNote": "One event; no conflicting place, state, outcome or live-blog page."
+   "singleEvent": true
   }
  ],
- "cardPrecision": 1.0
+ "cardPrecision": 0.6428571428571429
 }

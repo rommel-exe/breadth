@@ -2028,6 +2028,8 @@ def hard_veto(a: dict, b: dict):
         return {'reason': 'outcome_veto:burned_vs_' + ','.join(sorted((oa0 | ob0) & {'missing', 'found'})), 'type': 'outcome'}
     if tuple(sorted((aa, bb))) in {('ceasefire', 'military_strike'), ('military_strike', 'protest')}:
         return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
+    if tuple(sorted((aa, bb))) in {('injury', 'resignation_appointment'), ('injury', 'match_result'), ('match_result', 'resignation_appointment')}:
+        return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
     if 'military_strike' in (aa, bb):
         ta = (str(a.get('title') or '') + ' ' + str(a.get('summary') or '')).lower()
         tb = (str(b.get('title') or '') + ' ' + str(b.get('summary') or '')).lower()

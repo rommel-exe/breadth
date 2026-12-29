@@ -15,3 +15,12 @@ The command reads only the committed fixture `fixtures/event_2b_combined_snapsho
 The independent checker is `tools/event2b_review10_checker.py`. It imports no engine code and reads only headlines, summaries, published day and record fields. It checks live blogs and multi-match pages, object state (burning vs capsized), outcome (burned vs missing) and named places.
 
 The command exits 0 only when the review-10 pass mark is met: zero wrong pairs, every card `singleEvent: true`, and recall at least 40/84. On this branch it exits 1 and reports `REVIEW10_FAIL` because recall is 16/84.
+
+
+## Review 11 update
+
+The checker now returns `unlabelled` by default. `correct` needs positive facts printed in the note: same action, same object, same place and same day. Each audit row carries `fieldsA` and `fieldsB`.
+
+Review 11 result from this command: 1,485 merged pairs, 689 hand rows (0 wrong), 796 independent rows (70 wrong, 684 unlabelled), independent precision 0.0528, card precision 0.6429 (112 cards, 72 singleEvent), recall 16/84, diagnosis counts in `docs/event-2b-review10-groups.json`. The command prints `REVIEW11_FAIL`.
+
+The 84-group evidence table is `docs/event-2b-review11-groups.md`.

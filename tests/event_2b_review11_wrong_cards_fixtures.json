@@ -1,0 +1,80 @@
+{
+  "snapshot": "2026-12-29T07:32:30Z",
+  "review": 11,
+  "cases": [
+    {
+      "cardId": "chohan_injury_vs_maxwell_retirement",
+      "expected": "no_merge",
+      "articleA": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "\u2018Pretty scary\u2019: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
+        "link": "https://www.adelaidenow.com.au/sport/cricket/sydney-sixers-spinner-jafer-chohan-in-ambulance-after-sickening-scg-collision-with-teammate/news-story/fff6588b19a98c3e2c754bc156be6185",
+        "published": "2026-12-26T23:01:46Z",
+        "section": "Sport",
+        "summary": "",
+        "fullText": null
+      },
+      "articleB": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "Jim Maxwell to retire from commentary after Sydney Test",
+        "link": "https://www.smh.com.au/sport/cricket/jim-maxwell-to-retire-from-commentary-after-sydney-test-20261229-p61p7e.html",
+        "published": "2026-12-29T01:52:35Z",
+        "section": "Sport",
+        "summary": "Australian Prime Minister Anthony Albanese has joined the tributes for legendary ABC radio broadcaster Jim Maxwell, who has told listeners that the SCG New Year\u2019s Test will be his last as a\u2026",
+        "fullText": null
+      },
+      "expectedVetoType": "event_kind",
+      "vetoField": {
+        "hardVeto": {
+          "reason": "event_kind_veto:injury_vs_resignation_appointment",
+          "type": "event_kind"
+        },
+        "actions": [
+          "injury",
+          "resignation_appointment"
+        ]
+      },
+      "titleA": "\u2018Pretty scary\u2019: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
+      "titleB": "Jim Maxwell to retire from commentary after Sydney Test"
+    },
+    {
+      "cardId": "chohan_injury_vs_warne_mcgrath_retirement",
+      "expected": "no_merge",
+      "articleA": {
+        "outlet": "advertiser",
+        "outletName": "The Advertiser",
+        "title": "\u2018Pretty scary\u2019: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
+        "link": "https://www.adelaidenow.com.au/sport/cricket/sydney-sixers-spinner-jafer-chohan-in-ambulance-after-sickening-scg-collision-with-teammate/news-story/fff6588b19a98c3e2c754bc156be6185",
+        "published": "2026-12-26T23:01:46Z",
+        "section": "Sport",
+        "summary": "",
+        "fullText": null
+      },
+      "articleB": {
+        "outlet": "smh",
+        "outletName": "The Sydney Morning Herald",
+        "title": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
+        "link": "https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
+        "published": "2026-12-29T05:46:49Z",
+        "section": "Sport",
+        "summary": "Australian cricket was sent into a spin 20 years ago when Shane Warne, Glenn McGrath and Justin Langer bowed out of Test cricket together at the SCG following the final Test of the 2006-07 Ashes\u2026",
+        "fullText": null
+      },
+      "expectedVetoType": "event_kind",
+      "vetoField": {
+        "hardVeto": {
+          "reason": "event_kind_veto:injury_vs_match_result",
+          "type": "event_kind"
+        },
+        "actions": [
+          "injury",
+          "match_result"
+        ]
+      },
+      "titleA": "\u2018Pretty scary\u2019: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
+      "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements"
+    }
+  ]
+}

@@ -4965,6 +4965,38 @@
    "ciRunId": "52609005880",
    "gatePassed": false,
    "auditFile": "docs/event-2b-review10-audit.json"
+  },
+  {
+   "review": 11,
+   "pairPrecisionHand": 1.0,
+   "pairPrecisionIndependent": 0.0528,
+   "handRows": 689,
+   "handWrongPairs": 0,
+   "independentRows": 796,
+   "independentWrongPairs": 70,
+   "independentUnlabelled": 684,
+   "labelledMergedPairs": 1485,
+   "totalMergedPairs": 1485,
+   "coverage": "1485/1485 labelled merges / total merges",
+   "cards": 112,
+   "cardsSingleEvent": 72,
+   "cardPrecision": 0.6429,
+   "realNewsRecall": "16/84 (0.1905)",
+   "diagnosisCounts": {
+    "object_missing": 29,
+    "no_candidate:time_window": 5,
+    "no_candidate:no_shared_identity": 5,
+    "vetoed:victim_count": 1,
+    "vetoed:locality": 3,
+    "place_missing": 7,
+    "action_mismatch": 4,
+    "no_record": 2,
+    "vetoed:piece_live_blog": 7,
+    "vetoed:piece_opinion": 4,
+    "vetoed:event_kind": 1
+   },
+   "ciRunId": "PENDING_CI",
+   "gatePassed": false
   }
  ],
  "coverageRow": {
@@ -5008,5 +5040,39 @@
   "cardsFile": "docs/event-2b-review10-cards.json",
   "groupsFile": "docs/event-2b-review10-groups.json",
   "verifyDoc": "docs/event-2b-review10-verify.md"
+ },
+ "review11": {
+  "snapshot": "2026-12-29T07:32:30Z",
+  "totalMergedPairs": 1485,
+  "labelledMergedPairs": 1485,
+  "coverage": 1.0,
+  "handRows": 689,
+  "handWrongPairs": 0,
+  "independentRows": 796,
+  "independentWrongPairs": 70,
+  "independentUnlabelled": 684,
+  "pairPrecisionIndependent": 0.0528,
+  "cardPrecision": 0.6429,
+  "cards": 112,
+  "cardsSingleEvent": 72,
+  "recallReal84": 16,
+  "realGroups": 84,
+  "diagnosisCounts": {
+   "object_missing": 29,
+   "no_candidate:time_window": 5,
+   "no_candidate:no_shared_identity": 5,
+   "vetoed:victim_count": 1,
+   "vetoed:locality": 3,
+   "place_missing": 7,
+   "action_mismatch": 4,
+   "no_record": 2,
+   "vetoed:piece_live_blog": 7,
+   "vetoed:piece_opinion": 4,
+   "vetoed:event_kind": 1
+  },
+  "ciRunId": "PENDING_CI",
+  "gatePassed": false,
+  "verifyDoc": "docs/event-2b-review10-verify.md",
+  "groupsEvidence": "docs/event-2b-review11-groups.md"
  }
 }
