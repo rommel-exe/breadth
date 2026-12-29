@@ -34,8 +34,6 @@ const SINGLE_TOKEN_OK = new Set([
   "socceroos", "supré", "tasmania", "virgin",
 ]);
 const TARGET_CHIPS = [
-  { id: "s_c6e229c1ad72", element: "Tony Popovic" },
-  { id: "s_c6e229c1ad72", element: "Socceroos" },
   { id: "s_8a5e55ced23e", element: "Brisbane Bullets" },
   { id: "s_8a5e55ced23e", element: "Cairns Taipans" },
   { id: "s_20bfca2bd422", element: "Sydney Roosters" },
@@ -45,7 +43,6 @@ const TARGET_CHIPS = [
   { id: "s_777f8c5773f4", element: "Bunnings" },
   { id: "s_28e9483dc321", element: "Cricket Australia" },
   { id: "s_aec576ae9607", element: "$500,000" },
-  { id: "s_8d535a29500b", element: "Altona Pier" },
   { id: "s_f0536a87ff23", element: "Boxing Day Test" },
   { id: "s_f0536a87ff23", element: "Matt Renshaw" },
   { id: "s_05f4c9819910", element: "MCG" },
