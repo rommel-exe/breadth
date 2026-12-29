@@ -9,20 +9,20 @@
  "handRows": 444,
  "handWrongPairs": 0,
  "independentRows": 1233,
- "independentWrongPairs": 248,
- "independentUnlabelled": 818,
- "wrongMergedPairs": 248,
- "unlabelledMergedPairs": 818,
+ "independentWrongPairs": 106,
+ "independentUnlabelled": 890,
+ "wrongMergedPairs": 106,
+ "unlabelledMergedPairs": 890,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.13544201135442013,
+ "pairPrecisionIndependent": 0.1922141119221411,
  "cards": 459,
- "cardsSingleEvent": 334,
- "cardPrecision": 0.7276688453159041,
+ "cardsSingleEvent": 337,
+ "cardPrecision": 0.7342047930283224,
  "sameHeadlinePairs": 959,
- "confirmedPairs": 1818,
- "confirmedWrong": 248,
- "confirmedPrecision": 0.8635863586358636,
- "cardPrecisionConfirmed": 0.7389380530973451,
+ "confirmedPairs": 1746,
+ "confirmedWrong": 106,
+ "confirmedPrecision": 0.9392898052691867,
+ "cardPrecisionConfirmed": 0.745575221238938,
  "cardsAllSameHeadline": 391,
  "recallReal84": 24,
  "realGroups": 81,
@@ -31,12 +31,12 @@
   "field_absent_both": 18,
   "no_candidate:time_window": 3,
   "field_conflict:action": 8,
-  "vetoed:victim_count": 3,
+  "vetoed:victim_count": 1,
   "vetoed:piece_live_blog": 7,
-  "vetoed:object_state": 2,
-  "vetoed:piece_opinion": 4,
+  "vetoed:piece_opinion": 6,
   "vetoed:locality": 1,
   "no_record": 1,
+  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  },
  "pairs": [
@@ -10340,9 +10340,7 @@
     "object": [
      "international"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-24",
     "state": [],
     "outcome": []
@@ -10383,9 +10381,7 @@
     "object": [
      "international"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-24",
     "state": [],
     "outcome": []
@@ -10397,9 +10393,7 @@
     "object": [
      "international"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-24",
     "state": [],
     "outcome": []
@@ -10440,9 +10434,7 @@
     "object": [
      "international"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-24",
     "state": [],
     "outcome": []
@@ -12038,9 +12030,7 @@
     "object": [
      "agency"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-25",
     "state": [],
     "outcome": []
@@ -12052,9 +12042,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12081,9 +12069,7 @@
     "object": [
      "agency"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-25",
     "state": [],
     "outcome": []
@@ -12095,9 +12081,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12124,9 +12108,7 @@
     "object": [
      "agency"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-25",
     "state": [],
     "outcome": []
@@ -12138,9 +12120,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12167,9 +12147,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12181,9 +12159,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12210,9 +12186,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12224,9 +12198,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12253,9 +12225,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12267,9 +12237,7 @@
     "object": [
      "popovic"
     ],
-    "place": [
-     "september"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -12448,9 +12416,7 @@
     "object": [
      "julie"
     ],
-    "place": [
-     "october"
-    ],
+    "place": [],
     "day": "2026-12-25",
     "state": [],
     "outcome": []
@@ -12462,9 +12428,7 @@
     "object": [
      "julie"
     ],
-    "place": [
-     "october"
-    ],
+    "place": [],
     "day": "2026-12-25",
     "state": [],
     "outcome": []
@@ -15541,9 +15505,7 @@
     "object": [
      "bicycle"
     ],
-    "place": [
-     "march"
-    ],
+    "place": [],
     "day": "2026-12-26",
     "state": [],
     "outcome": []
@@ -15555,9 +15517,7 @@
     "object": [
      "coach"
     ],
-    "place": [
-     "march"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -21158,8 +21118,7 @@
     ],
     "place": [
      "beirut",
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21347,8 +21306,7 @@
      "strike"
     ],
     "place": [
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21445,8 +21403,7 @@
     ],
     "place": [
      "beirut",
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21626,8 +21583,7 @@
      "strike"
     ],
     "place": [
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21707,8 +21663,7 @@
     ],
     "place": [
      "beirut",
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21755,8 +21710,7 @@
     ],
     "place": [
      "beirut",
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21803,8 +21757,7 @@
     ],
     "place": [
      "beirut",
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21852,8 +21805,7 @@
     ],
     "place": [
      "beirut",
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21870,8 +21822,7 @@
      "strike"
     ],
     "place": [
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -21904,8 +21855,7 @@
     ],
     "place": [
      "beirut",
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -22055,8 +22005,7 @@
      "strike"
     ],
     "place": [
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -22192,8 +22141,7 @@
      "strike"
     ],
     "place": [
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -22286,8 +22234,7 @@
      "strike"
     ],
     "place": [
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -22366,8 +22313,7 @@
      "strike"
     ],
     "place": [
-     "israel",
-     "israeli"
+     "israel"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -22394,7 +22340,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (israel,israeli vs beirut)."
+   "note": "Wrong: named place differs (israel vs beirut)."
   },
   {
    "pairId": "('https://www.adelaidenow.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e', 'https://www.couriermail.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e')",
@@ -26089,8 +26035,7 @@
      "everything"
     ],
     "place": [
-     "australia",
-     "europe"
+     "australia"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -26102,8 +26047,7 @@
      "everything"
     ],
     "place": [
-     "australia",
-     "europe"
+     "australia"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -27486,9 +27430,7 @@
     "object": [
      "ceasefire"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": [
@@ -27529,9 +27471,7 @@
     "object": [
      "ceasefire"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": [
@@ -27572,9 +27512,7 @@
     "object": [
      "ceasefire"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": [
@@ -27615,9 +27553,7 @@
     "object": [
      "ceasefire"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": [
@@ -27646,9 +27582,7 @@
     "object": [
      "ceasefire"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": [
@@ -27662,9 +27596,7 @@
     "object": [
      "ceasefire"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": [
@@ -33714,9 +33646,7 @@
     "object": [
      "former"
     ],
-    "place": [
-     "february"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -33728,9 +33658,7 @@
     "object": [
      "former"
     ],
-    "place": [
-     "february"
-    ],
+    "place": [],
     "day": "2026-12-27",
     "state": [],
     "outcome": []
@@ -35511,7 +35439,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -35527,15 +35456,16 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3', 'https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c')",
@@ -35741,7 +35671,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -35759,7 +35690,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -35767,9 +35699,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs victoria)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -36183,7 +36115,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -36199,7 +36132,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -36207,9 +36141,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c')",
@@ -36954,7 +36888,8 @@
     "place": [
      "altona",
      "melbourne",
-     "melbourne altona pier"
+     "melbourne altona pier",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -36972,7 +36907,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -36980,9 +36916,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,melbourne,melbourne altona pier vs victoria)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://www.heraldsun.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -37875,7 +37811,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -37891,15 +37828,16 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c', 'https://www.couriermail.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -38100,7 +38038,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -38118,7 +38057,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -38126,9 +38066,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona vs victoria)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -38533,7 +38473,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-27",
     "state": [],
@@ -38549,7 +38490,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -38557,9 +38499,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.couriermail.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c')",
@@ -38961,7 +38903,8 @@
     ],
     "place": [
      "altona",
-     "melbourne altona pier"
+     "melbourne altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -38977,15 +38920,16 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,melbourne altona pier vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for action; no conflict found."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3', 'https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db')",
@@ -39191,7 +39135,8 @@
     ],
     "place": [
      "altona",
-     "melbourne altona pier"
+     "melbourne altona pier",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -39209,7 +39154,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -39217,9 +39163,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,melbourne altona pier vs victoria)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,victoria; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -39633,7 +39579,8 @@
     ],
     "place": [
      "altona",
-     "melbourne altona pier"
+     "melbourne altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -39649,7 +39596,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -39657,9 +39605,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,melbourne altona pier vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db')",
@@ -40007,7 +39955,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -40023,15 +39972,16 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for action; no conflict found."
   },
   {
    "pairId": "('https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c', 'https://www.couriermail.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -40232,7 +40182,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -40250,7 +40201,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -40258,9 +40210,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona vs victoria)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,victoria; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -40665,7 +40617,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -40681,7 +40634,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -40689,9 +40643,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c')",
@@ -41894,7 +41848,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -41910,15 +41865,16 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for action; no conflict found."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3', 'https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html')",
@@ -42124,7 +42080,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -42142,7 +42099,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -42150,9 +42108,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs victoria)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,victoria; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -42566,7 +42524,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -42582,7 +42541,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -42590,9 +42550,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html')",
@@ -42803,7 +42763,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -42819,15 +42780,16 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for action; no conflict found."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3', 'https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html')",
@@ -43033,7 +42995,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -43051,7 +43014,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -43059,9 +43023,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs victoria)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,victoria; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -43475,7 +43439,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -43491,7 +43456,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -43499,9 +43465,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html')",
@@ -44668,7 +44634,8 @@
     "place": [
      "altona",
      "melbourne",
-     "melbourne altona pier"
+     "melbourne altona pier",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -44686,7 +44653,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -44694,9 +44662,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,melbourne,melbourne altona pier vs victoria)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,victoria; same day=2026-12-28."
   },
   {
    "pairId": "('https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -46113,7 +46081,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -46129,7 +46098,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -46137,9 +46107,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (melbourne vs victoria)."
+   "note": "Unlabelled: no positive same event fact for action; no conflict found."
   },
   {
    "pairId": "('https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb', 'https://www.themercury.com.au/news/victoria/heartbreak-of-losing-you-tributes-flow-for-melbourne-man-adrian-blanksby-after-fatal-murray-river-jet-ski-crash/news-story/b7cefc015a0aebb7b1dc7bac65fde0c3')",
@@ -46338,7 +46308,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -46352,7 +46323,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [
@@ -46362,9 +46334,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (melbourne vs altona)."
+   "note": "Unlabelled: no positive same event fact for action; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html', 'https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb')",
@@ -46385,7 +46357,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -46399,7 +46372,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [
@@ -46409,9 +46383,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (melbourne vs altona)."
+   "note": "Unlabelled: no positive same event fact for action; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html', 'https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb')",
@@ -46432,7 +46406,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -46447,7 +46422,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [
@@ -46457,9 +46433,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (melbourne vs altona,altona pier)."
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html', 'https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb')",
@@ -46480,7 +46456,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -46495,7 +46472,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [
@@ -46505,9 +46483,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (melbourne vs altona,altona pier)."
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
   },
   {
    "pairId": "('https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb', 'https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb')",
@@ -49082,7 +49060,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -49098,7 +49077,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [
@@ -49108,9 +49088,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (victoria vs altona)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,victoria; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html', 'https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9')",
@@ -49133,7 +49113,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -49149,7 +49130,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [
@@ -49159,9 +49141,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (victoria vs altona)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,victoria; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html', 'https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9')",
@@ -49184,7 +49166,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -49201,7 +49184,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-29",
     "state": [
@@ -49211,9 +49195,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (victoria vs altona,altona pier)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html', 'https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9')",
@@ -49236,7 +49220,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -49253,7 +49238,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-29",
     "state": [
@@ -49263,9 +49249,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (victoria vs altona,altona pier)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9', 'https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb')",
@@ -49288,7 +49274,8 @@
      "strike"
     ],
     "place": [
-     "victoria"
+     "victoria",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -49304,7 +49291,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -49312,9 +49300,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (victoria vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9')",
@@ -50961,7 +50949,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [
@@ -50979,7 +50968,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -50987,9 +50977,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html')",
@@ -51161,7 +51151,8 @@
      "jet_ski"
     ],
     "place": [
-     "altona"
+     "altona",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-28",
     "state": [
@@ -51179,7 +51170,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -51187,9 +51179,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona vs melbourne)."
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html')",
@@ -51311,7 +51303,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [
@@ -51329,7 +51322,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -51337,9 +51331,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs melbourne)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,melbourne,victoria; same day=2026-12-29."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.smh.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html')",
@@ -51409,7 +51403,8 @@
     ],
     "place": [
      "altona",
-     "altona pier"
+     "altona pier",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [
@@ -51427,7 +51422,8 @@
      "jet_ski"
     ],
     "place": [
-     "melbourne"
+     "melbourne",
+     "hierarchy:australia,melbourne,victoria"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -51435,9 +51431,9 @@
      "killed"
     ]
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (altona,altona pier vs melbourne)."
+   "note": "Correct: same action=death; same object=jet_ski; same place=australia,melbourne,victoria; same day=2026-12-29."
   },
   {
    "pairId": "('https://thewest.com.au/news/crime/jet-ski-rules-under-scrutiny-after-double-fatal-tragedy-c-23349516', 'https://www.theage.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html')",
@@ -55842,9 +55838,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -56656,9 +56650,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -57431,9 +57423,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58194,9 +58184,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58216,9 +58204,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuban vs cuba two,cuba two months ago)."
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/rubio-praises-trump-for-strike-on-cuba/video/124312853584a7b99feb62869bfe5c4c', 'https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815')",
@@ -58238,9 +58226,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58259,9 +58245,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuban vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object, place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815', 'https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond')",
@@ -58281,9 +58267,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58322,9 +58306,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58365,9 +58347,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58408,9 +58388,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58451,9 +58429,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58493,9 +58469,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58536,9 +58510,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58579,9 +58551,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58620,9 +58590,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58663,9 +58631,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58706,9 +58672,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58749,9 +58713,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58792,9 +58754,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58835,9 +58795,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58878,9 +58836,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58899,9 +58855,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuban vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object, place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/politics/anthony-albanese-breaks-with-trump-on-cuba-in-biggest-foreign-policy-split-in-years/news-story/74b376a7236f5cc481f8b177d50f157c', 'https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815')",
@@ -58921,9 +58877,7 @@
     "object": [
      "missile"
     ],
-    "place": [
-     "cuban"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -58942,9 +58896,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuban vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object, place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/rubio-praises-trump-for-strike-on-cuba/video/124312853584a7b99feb62869bfe5c4c', 'https://www.theaustralian.com.au/news/trump-us-knew-about-weapons-in-cuba-two-months-ago/video/0bc2386f802de18e9778555da1b85484')",
@@ -65780,16 +65734,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs december)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/news/us-launches-strikes-on-cuba-days-after-warship-spotted-off-island/video/3e88a26bbe1af2b37662f2407f98786f')",
@@ -65896,7 +65848,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -65910,15 +65863,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/us-launches-strikes-on-cuba-days-after-warship-spotted-off-island/video/3e88a26bbe1af2b37662f2407f98786f', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -65952,16 +65906,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs australian)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26', 'https://www.theaustralian.com.au/news/us-launches-strikes-on-cuba-days-after-warship-spotted-off-island/video/3e88a26bbe1af2b37662f2407f98786f')",
@@ -65995,16 +65947,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs europe)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0', 'https://www.theaustralian.com.au/news/us-launches-strikes-on-cuba-days-after-warship-spotted-off-island/video/3e88a26bbe1af2b37662f2407f98786f')",
@@ -66196,7 +66146,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -66210,15 +66161,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/us-launches-strikes-on-cuba-days-after-warship-spotted-off-island/video/3e88a26bbe1af2b37662f2407f98786f')",
@@ -66239,7 +66191,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -66253,15 +66206,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74', 'https://www.theaustralian.com.au/news/us-launches-strikes-on-cuba-days-after-warship-spotted-off-island/video/3e88a26bbe1af2b37662f2407f98786f')",
@@ -66325,7 +66279,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -66339,15 +66294,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theaustralian.com.au/news/us-launches-strikes-on-cuba-days-after-warship-spotted-off-island/video/3e88a26bbe1af2b37662f2407f98786f')",
@@ -66926,9 +66882,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -67090,16 +67044,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/outraged-but-calm-havana-resident-reacts-to-us-strikes/video/26e642b0da1feb81f15eb23bce251886', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -67131,9 +67083,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -67830,9 +67780,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theaustralian.com.au/news/outraged-but-calm-havana-resident-reacts-to-us-strikes/video/26e642b0da1feb81f15eb23bce251886')",
@@ -67871,9 +67821,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/kremlin-calls-the-us-strike-on-cuba-unprovoked-aggression/video/ac8b8712f8d7e0314dc627443280f921', 'https://www.theaustralian.com.au/news/us-has-no-plan-b-if-cuba-does-not-surrender-after-strikes-says-analyst/video/e73cdb8ad564fc7e606932ceae5d7e15')",
@@ -67991,16 +67941,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs december)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/news/kremlin-calls-the-us-strike-on-cuba-unprovoked-aggression/video/ac8b8712f8d7e0314dc627443280f921')",
@@ -68107,7 +68055,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -68121,15 +68070,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/kremlin-calls-the-us-strike-on-cuba-unprovoked-aggression/video/ac8b8712f8d7e0314dc627443280f921', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -68163,16 +68113,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs australian)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/kremlin-calls-the-us-strike-on-cuba-unprovoked-aggression/video/ac8b8712f8d7e0314dc627443280f921', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -68206,16 +68154,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs europe)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/kremlin-calls-the-us-strike-on-cuba-unprovoked-aggression/video/ac8b8712f8d7e0314dc627443280f921', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -68407,7 +68353,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -68421,15 +68368,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/kremlin-calls-the-us-strike-on-cuba-unprovoked-aggression/video/ac8b8712f8d7e0314dc627443280f921')",
@@ -68450,7 +68398,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -68464,15 +68413,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74', 'https://www.theaustralian.com.au/news/kremlin-calls-the-us-strike-on-cuba-unprovoked-aggression/video/ac8b8712f8d7e0314dc627443280f921')",
@@ -68536,7 +68486,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -68550,15 +68501,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theaustralian.com.au/news/kremlin-calls-the-us-strike-on-cuba-unprovoked-aggression/video/ac8b8712f8d7e0314dc627443280f921')",
@@ -69057,9 +69009,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -69221,16 +69171,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26', 'https://www.theaustralian.com.au/news/us-has-no-plan-b-if-cuba-does-not-surrender-after-strikes-says-analyst/video/e73cdb8ad564fc7e606932ceae5d7e15')",
@@ -69262,9 +69210,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -69961,9 +69907,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theaustralian.com.au/news/us-has-no-plan-b-if-cuba-does-not-surrender-after-strikes-says-analyst/video/e73cdb8ad564fc7e606932ceae5d7e15')",
@@ -70002,9 +69948,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -70038,16 +69984,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs december)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e')",
@@ -70154,7 +70098,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -70168,15 +70113,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -70210,16 +70156,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs australian)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -70253,16 +70197,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs europe)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -70454,7 +70396,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -70468,15 +70411,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e')",
@@ -70497,7 +70441,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -70511,15 +70456,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74', 'https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e')",
@@ -70583,7 +70529,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -70597,15 +70544,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theaustralian.com.au/news/flighttracking-data-shows-us-military-buildup-ahead-of-reported-strikes-on-cuba/video/03c10bcdd8fa9b5f88e9f1536ec7f41e')",
@@ -71051,9 +70999,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71072,9 +71018,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71094,9 +71040,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71115,9 +71059,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71137,9 +71081,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71158,9 +71100,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs havana)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -71180,9 +71122,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71194,16 +71134,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs australian)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71223,9 +71161,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71237,16 +71173,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs europe)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -71266,9 +71200,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71308,9 +71240,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71329,9 +71259,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71351,9 +71281,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71372,9 +71300,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71394,9 +71322,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71415,9 +71341,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71437,9 +71363,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71458,9 +71382,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs havana)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71480,9 +71404,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71501,9 +71423,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs havana)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71523,9 +71445,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71544,9 +71464,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71566,9 +71486,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71587,9 +71505,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs havana)."
+   "note": "Unlabelled: no positive same event fact for object, place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71609,9 +71527,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71650,9 +71566,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71691,9 +71605,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71712,9 +71624,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71734,9 +71646,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71755,9 +71665,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71777,9 +71687,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71798,9 +71706,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71820,9 +71728,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71841,9 +71747,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71863,9 +71769,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71884,9 +71788,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/world/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71906,9 +71810,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71927,9 +71829,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71949,9 +71851,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -71972,7 +71872,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs united states)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7')",
@@ -71992,9 +71892,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -72015,7 +71913,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (december vs united states)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html')",
@@ -72079,7 +71977,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -72093,15 +71992,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -72135,16 +72035,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs australian)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -72178,16 +72076,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs europe)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -72379,7 +72275,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -72393,15 +72290,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -72422,7 +72320,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -72436,15 +72335,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74')",
@@ -72508,7 +72408,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -72522,15 +72423,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html')",
@@ -72977,7 +72879,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -72991,15 +72894,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -73033,16 +72937,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs australian)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -73076,16 +72978,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs europe)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -73277,7 +73177,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -73291,15 +73192,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html')",
@@ -73320,7 +73222,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -73334,15 +73237,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html', 'https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74')",
@@ -73406,7 +73310,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -73420,15 +73325,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html')",
@@ -73888,16 +73794,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs australian)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -73931,16 +73835,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs europe)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -74003,7 +73905,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74017,15 +73920,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html')",
@@ -74046,7 +73950,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74060,15 +73965,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html')",
@@ -74089,7 +73995,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74103,15 +74010,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -74218,7 +74126,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74232,15 +74141,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -74386,7 +74296,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74400,15 +74311,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html')",
@@ -74429,7 +74341,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74443,15 +74356,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html')",
@@ -74472,7 +74386,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74486,15 +74401,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html')",
@@ -74515,7 +74431,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74529,15 +74446,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6')",
@@ -74558,7 +74476,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74572,15 +74491,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://thewest.com.au/news/world/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289', 'https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f')",
@@ -74601,7 +74521,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -74615,15 +74536,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f', 'https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html')",
@@ -74729,9 +74651,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -74743,16 +74663,14 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs europe)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -74772,9 +74690,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -74792,9 +74708,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/latest-news/top-us-diplomat-rubio-a-central-figure-in-cuba-strikes/news-story/ec8dc0154af618b761300a06b2d8ef24', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -74814,9 +74730,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -74837,7 +74751,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -74857,9 +74771,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -74880,7 +74792,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -74900,9 +74812,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -74923,7 +74833,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -74943,9 +74853,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -74966,7 +74874,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs havana)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -74986,9 +74894,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75009,7 +74915,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs havana)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75029,9 +74935,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75052,7 +74956,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75072,9 +74976,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75095,7 +74997,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs havana)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75115,9 +75017,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75134,9 +75034,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75156,9 +75056,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75175,9 +75073,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75197,9 +75095,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75220,7 +75116,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75240,9 +75136,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75263,7 +75157,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75283,9 +75177,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75306,7 +75198,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75326,9 +75218,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75349,7 +75239,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75369,9 +75259,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75392,7 +75280,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://thewest.com.au/news/world/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75412,9 +75300,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75435,7 +75321,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs cuba)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75455,9 +75341,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75476,9 +75360,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs united states)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
@@ -75498,9 +75382,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "australian"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75519,9 +75401,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (australian vs united states)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -75541,9 +75423,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75583,9 +75463,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75604,9 +75482,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -75626,9 +75504,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75647,9 +75523,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -75669,9 +75545,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75690,9 +75564,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -75712,9 +75586,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75733,9 +75605,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs havana)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -75755,9 +75627,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75776,9 +75646,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs havana)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -75798,9 +75668,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75819,9 +75687,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -75841,9 +75709,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75862,9 +75728,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs havana)."
+   "note": "Unlabelled: no positive same event fact for object, place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -75884,9 +75750,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75925,9 +75789,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75966,9 +75828,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -75987,9 +75847,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -76009,9 +75869,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -76030,9 +75888,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -76052,9 +75910,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -76073,9 +75929,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -76095,9 +75951,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -76116,9 +75970,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -76138,9 +75992,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -76159,9 +76011,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/world/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -76181,9 +76033,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -76202,9 +76052,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs cuba)."
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -76224,9 +76074,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -76247,7 +76095,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs united states)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26')",
@@ -76267,9 +76115,7 @@
     "object": [
      "strike"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -76290,7 +76136,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (europe vs united states)."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/news/latest-news/top-us-diplomat-rubio-a-central-figure-in-cuba-strikes/news-story/ec8dc0154af618b761300a06b2d8ef24', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -76956,9 +76802,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0')",
@@ -76998,9 +76844,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theaustralian.com.au/news/latest-news/top-us-diplomat-rubio-a-central-figure-in-cuba-strikes/news-story/ec8dc0154af618b761300a06b2d8ef24')",
@@ -77107,7 +76953,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -77121,15 +76968,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/latest-news/top-us-diplomat-rubio-a-central-figure-in-cuba-strikes/news-story/ec8dc0154af618b761300a06b2d8ef24')",
@@ -77150,7 +76998,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -77164,15 +77013,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74', 'https://www.theaustralian.com.au/news/latest-news/top-us-diplomat-rubio-a-central-figure-in-cuba-strikes/news-story/ec8dc0154af618b761300a06b2d8ef24')",
@@ -77236,7 +77086,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -77250,15 +77101,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theaustralian.com.au/news/latest-news/top-us-diplomat-rubio-a-central-figure-in-cuba-strikes/news-story/ec8dc0154af618b761300a06b2d8ef24')",
@@ -77748,7 +77600,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -77762,15 +77615,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -77791,7 +77645,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -77805,15 +77660,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74')",
@@ -77877,7 +77733,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -77891,15 +77748,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html')",
@@ -78346,7 +78204,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -78360,15 +78219,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html')",
@@ -78389,7 +78249,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -78403,15 +78264,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html', 'https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74')",
@@ -78475,7 +78337,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -78489,15 +78352,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html')",
@@ -78987,7 +78851,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79001,15 +78866,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -79155,7 +79021,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79169,15 +79036,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html')",
@@ -79198,7 +79066,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79212,15 +79081,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -79241,7 +79111,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79255,15 +79126,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html')",
@@ -79284,7 +79156,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79298,15 +79171,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6')",
@@ -79327,7 +79201,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79341,15 +79216,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://thewest.com.au/news/world/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289', 'https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -79370,7 +79246,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79384,15 +79261,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.smh.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -79499,7 +79377,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79513,15 +79392,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -79667,7 +79547,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79681,15 +79562,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html')",
@@ -79710,7 +79592,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79724,15 +79607,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -79753,7 +79637,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79767,15 +79652,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -79796,7 +79682,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79810,15 +79697,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html', 'https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6')",
@@ -79839,7 +79727,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79853,15 +79742,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://thewest.com.au/news/world/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289', 'https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -79882,7 +79772,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -79896,15 +79787,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-28."
   },
   {
    "pairId": "('https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theage.com.au/world/north-america/explosions-heard-in-havana-after-us-strike-20261229-p61p42.html')",
@@ -80011,7 +79903,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -80025,15 +79918,16 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74')",
@@ -80562,7 +80456,8 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -80576,15 +80471,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -80605,7 +80501,8 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -80619,15 +80516,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -80648,7 +80546,8 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -80662,15 +80561,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -80691,7 +80591,8 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -80705,15 +80606,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -80734,7 +80636,8 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -80748,15 +80651,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/news/world/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -80777,7 +80681,8 @@
      "missile"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -80791,15 +80696,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5')",
@@ -81209,9 +81115,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html', 'https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html')",
@@ -81250,9 +81156,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html', 'https://www.theage.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html')",
@@ -81537,9 +81443,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html', 'https://www.theage.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html')",
@@ -81578,9 +81484,9 @@
     "state": [],
     "outcome": []
    },
-   "verdict": "unlabelled",
+   "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+   "note": "Wrong: background mention; the event is not the main subject of the wrap."
   },
   {
    "pairId": "('https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html', 'https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html')",
@@ -82865,16 +82771,14 @@
     "object": [
      "shot"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (russia vs december)."
+   "note": "Unlabelled: no positive same event fact for object, place; no conflict found."
   },
   {
    "pairId": "('https://www.theage.com.au/world/europe/putin-admits-russian-missile-crossed-into-finland-says-it-was-unintentional-20261229-p61p5c.html', 'https://www.theguardian.com/world/2026/dec/28/ukraine-war-briefing-strike-russia-ukrainian-made-missiles')",
@@ -82911,16 +82815,14 @@
     "object": [
      "shot"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "unlabelled",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (russia vs december)."
+   "note": "Unlabelled: no positive same event fact for object, place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/world/europe/putin-admits-russian-missile-crossed-into-finland-says-it-was-unintentional-20261229-p61p5c.html', 'https://www.theaustralian.com.au/news/putin-expresses-regret-over-russian-missile-entering-finnish-airspace/video/6beaab30d0a88fae486ae18060bb18cf')",
@@ -82952,9 +82854,7 @@
     "object": [
      "shot"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -82993,9 +82893,7 @@
     "object": [
      "shot"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -83022,9 +82920,7 @@
     "object": [
      "shot"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -83036,9 +82932,7 @@
     "object": [
      "shot"
     ],
-    "place": [
-     "december"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -100193,7 +100087,6 @@
      "remains"
     ],
     "place": [
-     "australian",
      "torrumbarry"
     ],
     "day": "2026-12-28",
@@ -100212,7 +100105,6 @@
      "remains"
     ],
     "place": [
-     "australian",
      "torrumbarry"
     ],
     "day": "2026-12-28",
@@ -104160,9 +104052,7 @@
     "object": [
      "rough"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -104172,9 +104062,7 @@
     "object": [
      "rough"
     ],
-    "place": [
-     "europe"
-    ],
+    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -106199,7 +106087,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -106213,15 +106102,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522', 'https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html')",
@@ -106242,7 +106132,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -106256,15 +106147,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522', 'https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html')",
@@ -106625,7 +106517,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -106639,15 +106532,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.smh.com.au/world/australians-in-cuba-deliver-message-of-condemnation-20261229-p61p7c.html', 'https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html')",
@@ -106668,7 +106562,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -106682,15 +106577,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.smh.com.au/world/australians-in-cuba-deliver-message-of-condemnation-20261229-p61p7c.html', 'https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html')",
@@ -107008,7 +106904,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -107022,15 +106919,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.theage.com.au/world/australians-in-cuba-deliver-message-of-condemnation-20261229-p61p7c.html', 'https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html')",
@@ -107051,7 +106949,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -107065,15 +106964,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html', 'https://www.theage.com.au/world/australians-in-cuba-deliver-message-of-condemnation-20261229-p61p7c.html')",
@@ -107633,7 +107533,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -107647,15 +107548,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://thewest.com.au/politics/world-politics/albanese-says-world-doesnt-need-another-war-c-23349080', 'https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html')",
@@ -107676,7 +107578,8 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -107690,15 +107593,16 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cuba vs havana)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://thewest.com.au/politics/world-politics/albanese-says-world-doesnt-need-another-war-c-23349080', 'https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html')",
@@ -107975,7 +107879,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -107989,15 +107894,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html', 'https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html')",
@@ -108018,7 +107924,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -108032,15 +107939,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.dailytelegraph.com.au/news/nsw/cuban-leaders-hold-rally-after-us-strikes-havana/video/c9dcc7a8e150bd486a44744e38388494', 'https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html')",
@@ -108102,7 +108010,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -108116,15 +108025,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html', 'https://www.theage.com.au/world/us-launches-air-strikes-on-cuba-20261229-p61p9a.html')",
@@ -108145,7 +108055,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -108159,15 +108070,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html', 'https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html')",
@@ -108188,7 +108100,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -108202,15 +108115,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html', 'https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html')",
@@ -108231,7 +108145,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -108245,15 +108160,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.dailytelegraph.com.au/news/nsw/cuban-leaders-hold-rally-after-us-strikes-havana/video/c9dcc7a8e150bd486a44744e38388494', 'https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html')",
@@ -108315,7 +108231,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -108329,15 +108246,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html', 'https://www.theage.com.au/world/us-launches-air-strikes-on-cuba-20261229-p61p9a.html')",
@@ -108358,7 +108276,8 @@
      "strike"
     ],
     "place": [
-     "havana"
+     "havana",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
@@ -108372,15 +108291,16 @@
      "strike"
     ],
     "place": [
-     "cuba"
+     "cuba",
+     "hierarchy:cuba"
     ],
     "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
-   "verdict": "wrong",
+   "verdict": "correct",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (havana vs cuba)."
+   "note": "Correct: same action=strike; same object=strike; same place=cuba; same day=2026-12-29."
   },
   {
    "pairId": "('https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html', 'https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html')",

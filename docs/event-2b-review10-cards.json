@@ -717,13 +717,12 @@
     "approval_licence"
    ],
    "distinctPlaces": [
-    "australia",
-    "australian"
+    "australia"
    ],
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": false
   },
   {
@@ -929,9 +928,7 @@
     "arrest",
     "resignation_appointment"
    ],
-   "distinctPlaces": [
-    "september"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25",
     "2026-12-27"
@@ -1000,9 +997,7 @@
    "distinctActions": [
     "resignation_appointment"
    ],
-   "distinctPlaces": [
-    "october"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
    ],
@@ -1510,9 +1505,7 @@
     "protest",
     "resignation_appointment"
    ],
-   "distinctPlaces": [
-    "march"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
@@ -1888,7 +1881,6 @@
     "beirut",
     "havana",
     "israel",
-    "israeli",
     "lebanon",
     "nabi chit"
    ],
@@ -2243,13 +2235,12 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctPlaces": [
-    "australia",
-    "europe"
+    "australia"
    ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -2618,9 +2609,7 @@
    "distinctActions": [
     "ceasefire"
    ],
-   "distinctPlaces": [
-    "australian"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28"
@@ -3290,9 +3279,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctPlaces": [
-    "february"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3837,7 +3824,6 @@
     "cuba",
     "cuba two",
     "cuba two months ago",
-    "cuban",
     "trump"
    ],
    "distinctDays": [
@@ -3898,10 +3884,7 @@
     "military_strike"
    ],
    "distinctPlaces": [
-    "australian",
     "cuba",
-    "december",
-    "europe",
     "havana",
     "united states"
    ],
@@ -3919,7 +3902,6 @@
     "military_strike"
    ],
    "distinctPlaces": [
-    "december",
     "russia"
    ],
    "distinctDays": [
@@ -5096,13 +5078,12 @@
     "death"
    ],
    "distinctPlaces": [
-    "australian",
     "torrumbarry"
    ],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -5366,9 +5347,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctPlaces": [
-    "europe"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6436,5 +6415,5 @@
    "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.7276688453159041
+ "cardPrecision": 0.7342047930283224
 }

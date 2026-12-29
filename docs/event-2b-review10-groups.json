@@ -26,14 +26,14 @@
    ],
    "expectedSharedFields": [
     [
-     "department",
-     "store",
-     "giant"
-    ],
-    [
      "david",
      "jones",
      "close"
+    ],
+    [
+     "department",
+     "store",
+     "giant"
     ]
    ],
    "links": 2
@@ -54,11 +54,7 @@
      "disgraced",
      "bachelor"
     ],
-    [
-     "markoski",
-     "finally",
-     "broken"
-    ]
+    []
    ],
    "links": 3
   },
@@ -73,11 +69,15 @@
     "Retailers tip 3.6pc rise in Boxing Day sales"
    ],
    "expectedSharedFields": [
-    [],
     [
      "nation",
      "economy",
      "teetering"
+    ],
+    [
+     "retailers",
+     "increasingly",
+     "forced"
     ]
    ],
    "links": 4
@@ -167,8 +167,7 @@
    ],
    "expectedSharedFields": [
     [
-     "bat",
-     "strike"
+     "bat"
     ],
     [
      "bat"
@@ -211,13 +210,13 @@
     [
      "spear_gun",
      "gun",
-     "knife"
+     "knife",
+     "strike"
     ],
     [
      "spear_gun",
      "gun",
-     "knife",
-     "jeep"
+     "knife"
     ]
    ],
    "links": 8
@@ -236,14 +235,14 @@
    ],
    "expectedSharedFields": [
     [
+     "demonstrators",
+     "clashed",
+     "leader"
+    ],
+    [
      "israeli",
      "prime",
      "minister"
-    ],
-    [
-     "thousands",
-     "protests",
-     "clashes"
     ]
    ],
    "links": 5
@@ -379,11 +378,15 @@
     "Customers thrown lifeline after $11m blunder"
    ],
    "expectedSharedFields": [
-    [],
     [
      "customers",
      "business",
      "undergoing"
+    ],
+    [
+     "customers",
+     "camper",
+     "trailer"
     ]
    ],
    "links": 4
@@ -406,11 +409,7 @@
      "wizard",
      "given"
     ],
-    [
-     "bigger",
-     "better",
-     "films"
-    ]
+    []
    ],
    "links": 6
   },
@@ -491,9 +490,9 @@
      "linkedin"
     ],
     [
-     "photo",
-     "posted",
-     "linkedin"
+     "fined",
+     "bizarre",
+     "stunt"
     ]
    ],
    "links": 4
@@ -521,7 +520,7 @@
    "group": 28,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:object_state",
+   "diagnosis": "vetoed:piece_opinion",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -551,8 +550,7 @@
    "expectedSharedFields": [
     [
      "boat",
-     "boat_capsize",
-     "remains"
+     "boat_capsize"
     ],
     [
      "boat"
@@ -625,14 +623,12 @@
    ],
    "expectedSharedFields": [
     [
-     "deputy",
-     "chief",
-     "executive"
-    ],
-    [
      "three",
      "socceroos",
      "coaches"
+    ],
+    [
+     "remains"
     ]
    ],
    "links": 19
@@ -650,9 +646,9 @@
    ],
    "expectedSharedFields": [
     [
-     "maxwell",
-     "known",
-     "voice"
+     "australian",
+     "prime",
+     "minister"
     ],
     [
      "hailed",
@@ -696,13 +692,13 @@
    ],
    "expectedSharedFields": [
     [
+     "missile",
+     "strike"
+    ],
+    [
      "certainly",
      "scepticism",
      "american"
-    ],
-    [
-     "missile",
-     "strike"
     ]
    ],
    "links": 2
@@ -742,7 +738,11 @@
    ],
    "expectedSharedFields": [
     [],
-    []
+    [
+     "lacerations",
+     "teenage",
+     "allegedly"
+    ]
    ],
    "links": 4
   },
@@ -778,9 +778,7 @@
    ],
    "expectedSharedFields": [
     [
-     "football",
-     "community",
-     "chorus"
+     "car"
     ],
     [
      "car"
@@ -807,14 +805,14 @@
    ],
    "expectedSharedFields": [
     [
-     "retailer",
-     "entered",
-     "voluntary"
+     "monday",
+     "marks",
+     "david"
     ],
     [
-     "david",
-     "jones",
-     "closed"
+     "monday",
+     "marks",
+     "david"
     ]
    ],
    "links": 13
@@ -833,12 +831,14 @@
    ],
    "expectedSharedFields": [
     [
-     "marcus",
-     "rashford",
-     "first"
+     "premier",
+     "league",
+     "updates"
     ],
     [
-     "strike"
+     "manchester",
+     "united",
+     "moved"
     ]
    ],
    "links": 6
@@ -863,11 +863,10 @@
    ],
    "expectedSharedFields": [
     [
-     "missile"
+     "strike"
     ],
     [
-     "missile",
-     "strike"
+     "missile"
     ]
    ],
    "links": 15
@@ -886,7 +885,9 @@
      "gun"
     ],
     [
-     "gun"
+     "mitchell",
+     "starc",
+     "striking"
     ]
    ],
    "links": 3
@@ -903,13 +904,14 @@
    ],
    "expectedSharedFields": [
     [
-     "strike",
-     "data_breach"
-    ],
-    [
      "president",
      "vance",
      "treasury"
+    ],
+    [
+     "dismissed",
+     "diplomatic",
+     "effort"
     ]
    ],
    "links": 3
@@ -933,9 +935,9 @@
      "bottom"
     ],
     [
-     "labor",
-     "haemorrhaging",
-     "support"
+     "fresh",
+     "analysis",
+     "revealed"
     ]
    ],
    "links": 7
@@ -987,7 +989,11 @@
     "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "underway",
+     "sunday",
+     "evening"
+    ],
     []
    ],
    "links": 7
@@ -1032,7 +1038,7 @@
     [
      "south",
      "africa",
-     "reach"
+     "ended"
     ],
     [
      "robinson",
@@ -1053,14 +1059,14 @@
    ],
    "expectedSharedFields": [
     [
-     "operation",
-     "dubbed",
-     "tiana"
-    ],
-    [
      "multi",
      "agency",
      "operation"
+    ],
+    [
+     "operation",
+     "dubbed",
+     "tiana"
     ]
    ],
    "links": 2
@@ -1118,7 +1124,6 @@
    ],
    "expectedSharedFields": [
     [
-     "strike",
      "data_breach"
     ],
     [
@@ -1131,7 +1136,7 @@
    "group": 53,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_count",
+   "diagnosis": "vetoed:victim_type",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1149,7 +1154,6 @@
    "expectedSharedFields": [
     [
      "jet_ski",
-     "plane",
      "jetski"
     ],
     [
@@ -1203,15 +1207,11 @@
    ],
    "expectedSharedFields": [
     [
-     "aussies",
-     "already",
-     "confirmed"
+     "brettig",
+     "collins",
+     "analyse"
     ],
-    [
-     "weatherald",
-     "received",
-     "early"
-    ]
+    []
    ],
    "links": 14
   },
@@ -1248,15 +1248,9 @@
    ],
    "expectedSharedFields": [
     [
-     "attorney",
-     "general",
-     "accuses"
+     "strike"
     ],
-    [
-     "adult",
-     "crime",
-     "legislation"
-    ]
+    []
    ],
    "links": 5
   },
@@ -1276,9 +1270,9 @@
      "approval"
     ],
     [
-     "selling",
+     "normally",
      "author",
-     "slams"
+     "approval"
     ]
    ],
    "links": 3
@@ -1319,14 +1313,14 @@
    ],
    "expectedSharedFields": [
     [
-     "jelena",
-     "dokic",
-     "announced"
+     "australia",
+     "known",
+     "former"
     ],
     [
-     "aussie",
+     "australian",
      "tennis",
-     "favourite"
+     "jelena"
     ]
    ],
    "links": 8
@@ -1347,11 +1341,15 @@
    ],
    "expectedSharedFields": [
     [
-     "beijing",
-     "threatens",
-     "retaliation"
+     "president",
+     "trump",
+     "plans"
     ],
-    []
+    [
+     "president",
+     "donald",
+     "trump"
+    ]
    ],
    "links": 7
   },
@@ -1371,11 +1369,7 @@
      "emergency",
      "funding"
     ],
-    [
-     "international",
-     "chiefs",
-     "approved"
-    ]
+    []
    ],
    "links": 4
   },
@@ -1421,11 +1415,14 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
+     "president",
+     "pursuing",
+     "another"
     ],
     [
-     "plane",
-     "strike"
+     "aggression",
+     "choice",
+     "justification"
     ]
    ],
    "links": 46
@@ -1441,9 +1438,9 @@
    ],
    "expectedSharedFields": [
     [
-     "smith",
-     "taken",
-     "series"
+     "mounting",
+     "speculation",
+     "australia"
     ],
     [
      "smith",
@@ -1488,9 +1485,9 @@
    ],
    "expectedSharedFields": [
     [
-     "thousands",
-     "aussies",
-     "stranded"
+     "beyond",
+     "valley",
+     "festivalgoers"
     ],
     [
      "festivalgoers",
@@ -1511,13 +1508,13 @@
    "expectedSharedFields": [
     [
      "covid",
-     "gutted",
-     "cinema"
+     "devastated",
+     "cinemas"
     ],
     [
      "covid",
-     "devastated",
-     "cinemas"
+     "gutted",
+     "cinema"
     ]
    ],
    "links": 2
@@ -1620,14 +1617,14 @@
    ],
    "expectedSharedFields": [
     [
-     "international",
-     "trade",
-     "commission"
-    ],
-    [
      "australian",
      "sheep",
      "producers"
+    ],
+    [
+     "international",
+     "trade",
+     "commission"
     ]
    ],
    "links": 2
@@ -1647,8 +1644,9 @@
      "doctor"
     ],
     [
-     "aussies",
-     "doctor"
+     "australia",
+     "ripped",
+     "apart"
     ]
    ],
    "links": 5
@@ -1823,8 +1821,9 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
-     "strike"
+     "president",
+     "pursuing",
+     "another"
     ],
     [
      "strike"
@@ -1836,7 +1835,7 @@
    "group": 81,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_count",
+   "diagnosis": "vetoed:victim_type",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1854,7 +1853,6 @@
    "expectedSharedFields": [
     [
      "jet_ski",
-     "plane",
      "jetski"
     ],
     [
@@ -1885,9 +1883,9 @@
    ],
    "expectedSharedFields": [
     [
-     "retailer",
-     "entered",
-     "voluntary"
+     "monday",
+     "marks",
+     "david"
     ],
     [
      "david",
@@ -1901,7 +1899,7 @@
    "group": 83,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:object_state",
+   "diagnosis": "vetoed:piece_opinion",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -1931,8 +1929,7 @@
    "expectedSharedFields": [
     [
      "boat",
-     "boat_capsize",
-     "remains"
+     "boat_capsize"
     ],
     [
      "boat"
@@ -1953,7 +1950,7 @@
    ],
    "expectedSharedFields": [
     [
-     "plane"
+     "flight"
     ],
     [
      "flight"
@@ -1998,7 +1995,6 @@
    ],
    "expectedSharedFields": [
     [
-     "strike",
      "data_breach"
     ],
     [
@@ -2015,12 +2011,12 @@
   "field_absent_both": 18,
   "no_candidate:time_window": 3,
   "field_conflict:action": 8,
-  "vetoed:victim_count": 3,
+  "vetoed:victim_count": 1,
   "vetoed:piece_live_blog": 7,
-  "vetoed:object_state": 2,
-  "vetoed:piece_opinion": 4,
+  "vetoed:piece_opinion": 6,
   "vetoed:locality": 1,
   "no_record": 1,
+  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  }
 }

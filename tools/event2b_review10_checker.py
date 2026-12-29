@@ -29,6 +29,27 @@ STATES = [("burning", r"\b(?:burning|on fire|boat fire|fire|blaze|flames?)\b"), 
 OUTCOMES = [("burned", r"\b(?:burns?|burnt|burned)\b"), ("missing", r"\b(?:missing|failed to resurface|not resurfaced|feared)\b"),
             ("body_found", r"\b(?:body|remains)\b[^.]{0,80}\b(?:found|discovered)\b"), ("killed", r"\b(?:died|dead|death|killed|fatal)\b")]
 PLACE_RE = re.compile(r"\b(?:near|at|in|outside|from)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)")
+PLACE_PARENT = {"havana":"cuba", "altona":"melbourne", "melbourne":"victoria", "victoria":"australia",
+                "myalup":"western_australia", "jurien bay":"western_australia", "hill river":"western_australia",
+                "cooma":"new_south_wales", "mulwala":"new_south_wales", "logan":"queensland", "wallsend":"new_south_wales",
+                "torrumbarry":"victoria", "sydney":"new_south_wales", "brisbane":"queensland", "perth":"western_australia",
+                "adelaide":"south_australia", "hobart":"tasmania", "darwin":"northern_territory", "canberra":"australian_capital_territory",
+                "london":"united_kingdom", "paris":"france", "washington":"united_states", "new york":"united_states",
+                "beijing":"china", "tokyo":"japan", "delhi":"india", "auckland":"new_zealand"}
+PLACE_REJECT = set("january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday australian american cuban european europe asian african british english french german chinese japanese indian russian ukrainian israeli iranian".split())
+def _place_chain(x):
+    x = re.sub(r"\s+", " ", str(x or "").strip().lower())
+    x = re.sub(r"\s+(?:pier|beach|river|street|road|highway|park|bay|lake|station|airport)$", "", x)
+    out=[]
+    seen=set()
+    while x and x not in seen and x not in PLACE_REJECT:
+        out.append(x); seen.add(x); x=PLACE_PARENT.get(x, "")
+    return out
+def _places_match(a, b):
+    ca, cb = _place_chain(a), _place_chain(b)
+    if not ca or not cb: return []
+    shared = [x for x in ca if x in cb]
+    return shared
 
 def _first(lst, pats, low):
     return sorted({name for name, pat in pats if re.search(pat, low, re.I)})
@@ -43,14 +64,16 @@ def signals(rec: dict) -> dict:
     places = set()
     for m in PLACE_RE.finditer(rec.get("title") or ""):
         p = re.sub(r"\s+", " ", m.group(1)).strip().lower()
-        if p and p not in {"the", "new", "south", "north", "west", "east"} and not p.endswith("river"):
+        if p and p not in {"the", "new", "south", "north", "west", "east"} and p not in PLACE_REJECT and not p.endswith("river"):
             places.add(p)
     subj = rec.get("subject") or {}
     if isinstance(subj, dict) and subj.get("type") == "place" and subj.get("key") and not str(subj["key"]).endswith("_river"):
-        places.add(str(subj["key"]).replace("_", " "))
+        pv=str(subj["key"]).replace("_", " ")
+        if pv not in PLACE_REJECT: places.add(pv)
     pl = rec.get("place") or {}
     if isinstance(pl, dict) and pl.get("key") and not str(pl["key"]).endswith("_river"):
-        places.add(str(pl["key"]).replace("_", " "))
+        pv=str(pl["key"]).replace("_", " ")
+        if pv not in PLACE_REJECT: places.add(pv)
     live = bool(re.search(r"\blive\s*$|\bmatchday live\b|\bpremier league\s*[-\u2013]\s*live\b|\blive (?:blog|updates|coverage)\b", low))
     fixtures = len(re.findall(r"\b[A-Z][A-Za-z.]+(?:\s+(?:United|City|Town|Forest))?\s+(?:v|vs|host|face)\s+[A-Z][A-Za-z.]+", rec.get("title") or ""))
     if fixtures >= 2:
@@ -70,14 +93,29 @@ def pair_verdict(a: dict, b: dict):
         return "wrong", "Wrong: object state differs (" + ",".join(sorted(sa["states"])) + " vs " + ",".join(sorted(sb["states"])) + ").", fa, fb
     if "burned" in (sa["outcomes"] | sb["outcomes"]) and not (sa["outcomes"] & sb["outcomes"]):
         return "wrong", "Wrong: outcome differs (" + ",".join(sorted(sa["outcomes"])) + " vs " + ",".join(sorted(sb["outcomes"])) + ").", fa, fb
-    if sa["places"] and sb["places"] and not (sa["places"] & sb["places"]):
-        return "wrong", "Wrong: named place differs (" + ",".join(sorted(sa["places"])) + " vs " + ",".join(sorted(sb["places"])) + ").", fa, fb
+    matched_places=[]
+    if sa["places"] and sb["places"]:
+        for pa in sa["places"]:
+            for pb in sb["places"]:
+                matched_places += _places_match(pa, pb)
+        matched_places=sorted(set(matched_places))
+        if not matched_places:
+            return "wrong", "Wrong: named place differs (" + ",".join(sorted(sa["places"])) + " vs " + ",".join(sorted(sb["places"])) + ").", fa, fb
     if sa["actions"] and sb["actions"] and not (set(sa["actions"]) & set(sb["actions"])):
         return "wrong", "Wrong: action differs (" + ",".join(sa["actions"]) + " vs " + ",".join(sb["actions"]) + ").", fa, fb
     shared_a = set(sa["actions"]) & set(sb["actions"])
     shared_o = set(sa["objects"]) & set(sb["objects"])
     shared_p = sa["places"] & sb["places"]
     same_day = bool(sa["day"] and sa["day"] == sb["day"])
+    if sa["places"] and sb["places"] and not shared_p and matched_places:
+        shared_p = set(matched_places)
+        fa["place"] = sorted(sa["places"]) + ["hierarchy:" + ",".join(matched_places)]
+        fb["place"] = sorted(sb["places"]) + ["hierarchy:" + ",".join(matched_places)]
+    # Background mention rule: a markets/politics wrap that mentions an event is not that event card.
+    bga = bool(re.search(r"\basx\b|wall street|big tech|markets? wrap|year in .{0,30}politics", (sa.get("title") or "").lower()))
+    bgb = bool(re.search(r"\basx\b|wall street|big tech|markets? wrap|year in .{0,30}politics", (sb.get("title") or "").lower()))
+    if (bga != bgb) and (sa["actions"] or sb["actions"]):
+        return "wrong", "Wrong: background mention; the event is not the main subject of the wrap.", fa, fb
     if shared_a and shared_o and shared_p and same_day:
         note = f"Correct: same action={','.join(sorted(shared_a))}; same object={','.join(sorted(shared_o))}; same place={','.join(sorted(shared_p))}; same day={sa['day']}."
         return "correct", note, fa, fb
