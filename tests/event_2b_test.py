@@ -204,12 +204,13 @@ def test_fact_level_proof_and_anchor_assignment():
     # Anchor assignment has no chain: A matches B, B matches C, A does not match C.
     base = {'articleLink': 'a', 'outlet': 'smh', 'ownerGroup': 'Nine', 'action': 'death',
             'subject': {'surface': 'Jarman Impey', 'type': 'person', 'key': 'jarman_impey'},
-            'groupable': True, 'place': None, 'day': None, 'pieceType': 'straight_news', 'fullText': {}}
-    A = {**base, 'articleLink': 'a', 'published': '2026-12-29T01:00:00Z', 'place': {'key': 'altona', 'text': 'Altona'}}
+            'groupable': True, 'place': None, 'day': {'iso': '2026-12-27', 'source': 'published'},
+            'pieceType': 'straight_news', 'fullText': {}}
+    A = {**base, 'articleLink': 'a', 'published': '2026-12-27T01:00:00Z', 'place': {'key': 'altona', 'text': 'Altona'}}
     B = {**base, 'articleLink': 'b', 'outlet': 'the-australian', 'ownerGroup': 'News Corp',
-         'published': '2026-12-29T02:00:00Z', 'place': None}
-    C = {**base, 'articleLink': 'c', 'outlet': 'the-age', 'published': '2026-12-29T03:00:00Z',
-         'place': {'key': 'daylesford', 'text': 'Daylesford'}}
+         'published': '2026-12-28T01:00:00Z', 'day': {'iso': '2026-12-28', 'source': 'published'}, 'place': None}
+    C = {**base, 'articleLink': 'c', 'outlet': 'the-age', 'published': '2026-12-29T01:00:00Z',
+         'day': {'iso': '2026-12-29', 'source': 'published'}, 'place': {'key': 'daylesford', 'text': 'Daylesford'}}
     assert E.compatible(A, B) and E.compatible(B, C) and not E.compatible(A, C)
     groups = E.group_records([A, B, C], anchor=True)
     multi = [sorted(r['articleLink'] for r in g['records']) for g in groups if len(g['records']) > 1]
@@ -260,6 +261,27 @@ def test_hand_read_merge_sample():
             bad_keys.append(p['pairId'])
     assert bad_keys == [], f'merges on empty/generic key: {bad_keys}'
     assert data['summary']['emptyOrGenericKeyMerges'] == 0
+
+
+def test_review6_identity_stage_piece_and_region_rules():
+    # Action is a veto only, not an identity key.
+    assert ('death', 'transfer') in E.ACTION_VETO_PAIRS
+    a = {'action': 'death', 'title': 'Man died', 'summary': '', 'subject': {'key': 'x', 'type': 'person'}}
+    b = {'action': 'transfer', 'title': 'Player signs', 'summary': '', 'subject': {'key': 'x', 'type': 'person'}}
+    assert E.action_veto(a, b) == ('death', 'transfer')
+    assert E.action_veto({'action': 'fire'}, {'action': 'injury'}) is None
+    # Stage ladder: arrested and charged cannot share a card.
+    arrest = {'action': 'arrest', 'title': 'Man arrested after fight', 'summary': ''}
+    charged = {'action': 'charge', 'title': 'Man charged with murder after fight', 'summary': ''}
+    assert E.stage_veto(arrest, charged) is not None
+    assert E.stage_veto({'action': 'fire', 'title': 'House fire', 'summary': ''}, {'action': 'injury', 'title': 'Man injured', 'summary': ''}) is None
+    # Rare entity threshold and near-place region alias.
+    assert E.RARE_ENTITY_MAX_ARTICLES == 20
+    assert ALIASES.region_for_place('myalup') == ALIASES.region_for_place('jurien_bay') != ''
+    # Piece classifier catches bylines and analysis cues; piece is a hard gate.
+    assert E.classify_piece_type('US strikes on Cuba are yet another test | Donald Rothwell') == 'opinion'
+    assert E.classify_piece_type('‘Sad truth’: US strike brings four centuries of Spanish rule into focus') == 'analysis'
+    assert E.classify_piece_type('New video shows moment of US strikes') == 'straight_news'
 
 
 def test_preview_page_and_flag_default():

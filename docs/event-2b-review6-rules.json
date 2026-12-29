@@ -1,0 +1,150 @@
+{
+ "rareEntityMaxArticles": 20,
+ "actionVetoPairs": [
+  "announcement_vs_death",
+  "approval_licence_vs_death",
+  "approval_licence_vs_injury",
+  "approval_licence_vs_weather_event",
+  "arrest_vs_business_result",
+  "arrest_vs_transfer",
+  "arrest_vs_weather_event",
+  "award_vs_death",
+  "award_vs_injury",
+  "award_vs_weather_event",
+  "business_result_vs_death",
+  "business_result_vs_injury",
+  "business_result_vs_match_result",
+  "business_result_vs_weather_event",
+  "ceasefire_vs_death",
+  "charge_vs_transfer",
+  "charge_vs_weather_event",
+  "closure_vs_death",
+  "closure_vs_match_result",
+  "closure_vs_weather_event",
+  "cyber_breach_vs_death",
+  "cyber_breach_vs_fire",
+  "cyber_breach_vs_injury",
+  "cyber_breach_vs_match_result",
+  "cyber_breach_vs_weather_event",
+  "death_vs_election_vote",
+  "death_vs_match_result",
+  "death_vs_price_rate",
+  "death_vs_transfer",
+  "death_vs_weather_event",
+  "fire_vs_transfer",
+  "injury_vs_transfer",
+  "match_result_vs_weather_event",
+  "sentence_vs_transfer",
+  "sentence_vs_weather_event",
+  "transfer_vs_weather_event"
+ ],
+ "eventWindowHours": {
+  "death": 24,
+  "injury": 24,
+  "crash": 24,
+  "fire": 24,
+  "assault_attack": 24,
+  "arrest": 24,
+  "charge": 24,
+  "sentence": 24,
+  "accident_at_work": 24,
+  "missing_person": 48,
+  "rescue": 48,
+  "protest": 48,
+  "military_strike": 48,
+  "court_ruling": 48,
+  "price_rate": 48,
+  "weather_event": 24,
+  "ceasefire": 72,
+  "election_vote": 72,
+  "resignation_appointment": 72,
+  "match_result": 72,
+  "transfer": 72,
+  "award": 72,
+  "cyber_breach": 72,
+  "outbreak": 72,
+  "recall": 72,
+  "closure": 72,
+  "approval_licence": 72,
+  "business_result": 72,
+  "strike_dispute": 72,
+  "announcement": 72
+ },
+ "stageLadders": {
+  "justice": [
+   "arrested",
+   "charged",
+   "appeared_in_court",
+   "convicted",
+   "sentenced"
+  ],
+  "injury": [
+   "injured",
+   "hospitalised",
+   "died"
+  ],
+  "official": [
+   "announced",
+   "confirmed",
+   "denied"
+  ]
+ },
+ "pieceGate": "piece type is a hard gate before identity matching; direct opinion/analysis cues and author bylines now classify commentary correctly",
+ "doubleScore": {
+  "all86": {
+   "groups": 86,
+   "recalled": 22,
+   "recall": 0.2558
+  },
+  "realNews": {
+   "groups": 84,
+   "recalled": 22,
+   "recall": 0.2619
+  },
+  "excludedNonNews": [
+   {
+    "n": 78,
+    "auditRow": 82,
+    "event": "Weather report for Macedon Ranges"
+   },
+   {
+    "n": 79,
+    "auditRow": 86,
+    "event": "Perth heatwave warning with 41C forecast for 2 January"
+   }
+  ],
+  "namedRows": [
+   {
+    "n": 78,
+    "auditRow": 82,
+    "event": "Weather report for Macedon Ranges",
+    "isNonNews": true
+   },
+   {
+    "n": 79,
+    "auditRow": 86,
+    "event": "Perth heatwave warning with 41C forecast for 2 January",
+    "isNonNews": true
+   },
+   {
+    "n": 82,
+    "auditRow": null,
+    "event": "split cluster",
+    "isNonNews": false
+   }
+  ],
+  "note": "Only two of the 86 groups are non-news listing/weather pages (#78 weather report, #79 heatwave warning). No court-list group is in the 86; court-list pages are single-outlet cards. #82 is the David Jones split cluster, real news, so real-news count is 84, not 81."
+ },
+ "linkCoverage": {
+  "event2b": {
+   "expectedLinks": 678,
+   "linksOnBiggestCorrectCard": 154,
+   "linkCoverage": 0.2271
+  },
+  "legacy": {
+   "expectedLinks": 678,
+   "linksOnBiggestCorrectCard": 544,
+   "linkCoverage": 0.8024
+  }
+ }
+}

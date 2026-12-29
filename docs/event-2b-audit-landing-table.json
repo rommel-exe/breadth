@@ -49,9 +49,9 @@
    "linkCount": 2,
    "status": "recalled_one_card",
    "cardIds": [
-    "ev_eefb4309fd3b"
+    "ev_06cd06433dd3"
    ],
-   "where": "mercury: ev_eefb4309fd3b; the-west-australian: ev_eefb4309fd3b"
+   "where": "mercury: ev_06cd06433dd3; the-west-australian: ev_06cd06433dd3"
   },
   {
    "n": 3,
@@ -118,15 +118,14 @@
    "linkCount": 9,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_0fab8cf4dbf4",
     "ev_24d891eafbda",
     "ev_3212ea07f63f",
     "ev_3502b6ef95a2",
-    "ev_8c0740c6fcd1",
+    "ev_64e1c19f1d5b",
     "ev_a8e0d652bf49",
     "ev_eb27c5433084"
    ],
-   "where": "canberra-times: ev_eb27c5433084; daily-telegraph: ev_8c0740c6fcd1, ev_3212ea07f63f; guardian-au: ev_8c0740c6fcd1; smh: ev_24d891eafbda; the-age: ev_a8e0d652bf49; the-west-australian: ev_3502b6ef95a2, ev_0fab8cf4dbf4, ev_8c0740c6fcd1"
+   "where": "canberra-times: ev_eb27c5433084; daily-telegraph: ev_64e1c19f1d5b, ev_3212ea07f63f; guardian-au: ev_64e1c19f1d5b; smh: ev_24d891eafbda; the-age: ev_a8e0d652bf49; the-west-australian: ev_3502b6ef95a2, ev_64e1c19f1d5b"
   },
   {
    "n": 6,
@@ -143,12 +142,11 @@
     "the-west-australian"
    ],
    "linkCount": 4,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_1327a100840d",
-    "ev_812fcc56c879"
+    "ev_ffb90e2c9d73"
    ],
-   "where": "smh: ev_812fcc56c879; the-age: ev_812fcc56c879; the-australian: ev_1327a100840d; the-west-australian: ev_812fcc56c879"
+   "where": "smh: ev_ffb90e2c9d73; the-age: ev_ffb90e2c9d73; the-australian: ev_ffb90e2c9d73; the-west-australian: ev_ffb90e2c9d73"
   },
   {
    "n": 7,
@@ -166,9 +164,9 @@
    "status": "split_across_cards",
    "cardIds": [
     "ev_248ac9e1bf6a",
-    "ev_f671525b5a7b"
+    "ev_a4bfd5eba0ef"
    ],
-   "where": "the-age: ev_f671525b5a7b; the-west-australian: ev_248ac9e1bf6a"
+   "where": "the-age: ev_a4bfd5eba0ef; the-west-australian: ev_248ac9e1bf6a"
   },
   {
    "n": 8,
@@ -185,14 +183,11 @@
     "the-west-australian"
    ],
    "linkCount": 4,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_4841b1a69028",
-    "ev_701e0d56d756",
-    "ev_e748dd1aedb4",
-    "ev_ef3309a18221"
+    "ev_ddada1ed295d"
    ],
-   "where": "courier-mail: ev_ef3309a18221; guardian-au: ev_4841b1a69028; the-australian: ev_e748dd1aedb4; the-west-australian: ev_701e0d56d756"
+   "where": "courier-mail: ev_ddada1ed295d; guardian-au: ev_ddada1ed295d; the-australian: ev_ddada1ed295d; the-west-australian: ev_ddada1ed295d"
   },
   {
    "n": 9,
@@ -208,12 +203,11 @@
     "the-west-australian"
    ],
    "linkCount": 3,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_2acd7af8fd24",
-    "ev_f40453149c33"
+    "ev_508e1f43b4e8"
    ],
-   "where": "smh: ev_f40453149c33; the-age: ev_f40453149c33; the-west-australian: ev_2acd7af8fd24"
+   "where": "smh: ev_508e1f43b4e8; the-age: ev_508e1f43b4e8; the-west-australian: ev_508e1f43b4e8"
   },
   {
    "n": 10,
@@ -235,14 +229,13 @@
    "linkCount": 8,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_0b82be204d09",
     "ev_2877f154a4b6",
     "ev_2a435bfb30ed",
-    "ev_2f655cc087bb",
     "ev_36c2ab824833",
+    "ev_d15c6f415489",
     "ev_d991777e63f9"
    ],
-   "where": "advertiser: ev_2f655cc087bb; courier-mail: ev_2f655cc087bb; daily-telegraph: ev_d991777e63f9, ev_0b82be204d09; herald-sun: ev_2877f154a4b6; mercury: ev_36c2ab824833; the-australian: ev_2f655cc087bb; the-west-australian: ev_2a435bfb30ed"
+   "where": "advertiser: ev_d15c6f415489; courier-mail: ev_d15c6f415489; daily-telegraph: ev_d991777e63f9, ev_d15c6f415489; herald-sun: ev_2877f154a4b6; mercury: ev_36c2ab824833; the-australian: ev_d15c6f415489; the-west-australian: ev_2a435bfb30ed"
   },
   {
    "n": 11,
@@ -256,12 +249,11 @@
     "the-west-australian"
    ],
    "linkCount": 2,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_5fc635ef5c53",
-    "ev_b3a9a4e2a00c"
+    "ev_decf600776a9"
    ],
-   "where": "the-west-australian: ev_5fc635ef5c53, ev_b3a9a4e2a00c"
+   "where": "the-west-australian: ev_decf600776a9"
   },
   {
    "n": 12,
@@ -280,10 +272,10 @@
    "linkCount": 5,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_01165748be82",
-    "ev_63844567c65d"
+    "ev_5dc72a9af2ae",
+    "ev_f8295c914751"
    ],
-   "where": "afr: ev_01165748be82; guardian-au: ev_01165748be82; the-australian: ev_63844567c65d; the-west-australian: ev_63844567c65d"
+   "where": "afr: ev_f8295c914751; guardian-au: ev_f8295c914751; the-australian: ev_5dc72a9af2ae; the-west-australian: ev_f8295c914751"
   },
   {
    "n": 13,
@@ -393,11 +385,10 @@
    "linkCount": 9,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_ac17bb30a4f6",
-    "ev_b70326c2cd93",
+    "ev_7ac66e745428",
     "ev_df65693c0240"
    ],
-   "where": "advertiser: ev_df65693c0240; courier-mail: ev_df65693c0240, ev_b70326c2cd93; herald-sun: ev_ac17bb30a4f6; mercury: ev_ac17bb30a4f6; smh: ev_df65693c0240; the-age: ev_df65693c0240; the-australian: ev_df65693c0240; the-west-australian: ev_df65693c0240"
+   "where": "advertiser: ev_df65693c0240; courier-mail: ev_df65693c0240, ev_7ac66e745428; herald-sun: ev_7ac66e745428; mercury: ev_7ac66e745428; smh: ev_df65693c0240; the-age: ev_df65693c0240; the-australian: ev_df65693c0240; the-west-australian: ev_df65693c0240"
   },
   {
    "n": 18,
@@ -539,11 +530,11 @@
    "linkCount": 3,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_2f2244c80b35",
+    "ev_42d5ed7da69c",
     "ev_4dfb25c94c4d",
-    "ev_7b32e0d39192"
+    "ev_b19761b64766"
    ],
-   "where": "guardian-au: ev_2f2244c80b35, ev_7b32e0d39192; the-australian: ev_4dfb25c94c4d"
+   "where": "guardian-au: ev_42d5ed7da69c, ev_b19761b64766; the-australian: ev_4dfb25c94c4d"
   },
   {
    "n": 24,
@@ -562,11 +553,15 @@
    "linkCount": 7,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_2f2244c80b35",
+    "ev_1331e7b02120",
+    "ev_33729e2978a3",
+    "ev_3e35fa01a1e5",
+    "ev_53ccd27b174d",
+    "ev_5dc72a9af2ae",
     "ev_6421b4c1a8c7",
-    "ev_e60106086803"
+    "ev_6cdb3f797511"
    ],
-   "where": "guardian-au: ev_2f2244c80b35; smh: ev_2f2244c80b35; the-age: ev_2f2244c80b35; the-australian: ev_e60106086803, ev_6421b4c1a8c7"
+   "where": "guardian-au: ev_5dc72a9af2ae; smh: ev_33729e2978a3; the-age: ev_53ccd27b174d; the-australian: ev_6cdb3f797511, ev_3e35fa01a1e5, ev_6421b4c1a8c7, ev_1331e7b02120"
   },
   {
    "n": 25,
@@ -583,9 +578,9 @@
    "linkCount": 3,
    "status": "recalled_one_card",
    "cardIds": [
-    "ev_f482bbaa4a3a"
+    "ev_60651a9d3f0e"
    ],
-   "where": "afr: ev_f482bbaa4a3a; the-west-australian: ev_f482bbaa4a3a"
+   "where": "afr: ev_60651a9d3f0e; the-west-australian: ev_60651a9d3f0e"
   },
   {
    "n": 26,
@@ -624,12 +619,11 @@
     "the-west-australian"
    ],
    "linkCount": 2,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_6c5cf6ba71a2",
-    "ev_7868698d8896"
+    "ev_2920588a919a"
    ],
-   "where": "the-australian: ev_6c5cf6ba71a2; the-west-australian: ev_7868698d8896"
+   "where": "the-australian: ev_2920588a919a; the-west-australian: ev_2920588a919a"
   },
   {
    "n": 28,
@@ -654,15 +648,27 @@
    "linkCount": 40,
    "status": "split_across_cards",
    "cardIds": [
+    "ev_01d891a67933",
     "ev_0f2ff59746ef",
+    "ev_2651b81fb4a8",
+    "ev_3f4e85e94264",
     "ev_424c4c710b8b",
-    "ev_4347d84b8ddb",
+    "ev_471b3ebed5da",
     "ev_4b8cd5d1a957",
-    "ev_65610471f55e",
-    "ev_67621d37dcce",
-    "ev_c76ed1b99f34"
+    "ev_5f46db39a098",
+    "ev_616cb73132f6",
+    "ev_70308b609b56",
+    "ev_72fa2016426a",
+    "ev_8af4c27f51bc",
+    "ev_8ff3e916e326",
+    "ev_bbae0f6ece4b",
+    "ev_c76ed1b99f34",
+    "ev_df22be783c33",
+    "ev_e27b3a91de55",
+    "ev_ef396e417750",
+    "ev_ffcb050f29c0"
    ],
-   "where": "advertiser: ev_4347d84b8ddb, ev_0f2ff59746ef, ev_4b8cd5d1a957, ev_65610471f55e; courier-mail: ev_67621d37dcce, ev_4b8cd5d1a957; daily-telegraph: ev_67621d37dcce, ev_4347d84b8ddb, ev_4b8cd5d1a957; guardian-au: ev_4347d84b8ddb; herald-sun: ev_67621d37dcce, ev_4347d84b8ddb, ev_65610471f55e; mercury: ev_67621d37dcce, ev_65610471f55e; smh: ev_4347d84b8ddb, ev_4b8cd5d1a957, ev_424c4c710b8b; the-age: ev_4347d84b8ddb, ev_4b8cd5d1a957, ev_c76ed1b99f34; the-australian: ev_67621d37dcce, ev_4b8cd5d1a957, ev_65610471f55e; the-west-australian: ev_4347d84b8ddb, ev_4b8cd5d1a957"
+   "where": "advertiser: ev_e27b3a91de55, ev_0f2ff59746ef, ev_4b8cd5d1a957, ev_70308b609b56; courier-mail: ev_bbae0f6ece4b, ev_8af4c27f51bc, ev_4b8cd5d1a957; daily-telegraph: ev_8ff3e916e326, ev_e27b3a91de55, ev_4b8cd5d1a957, ev_616cb73132f6; guardian-au: ev_616cb73132f6; herald-sun: ev_ffcb050f29c0, ev_e27b3a91de55, ev_471b3ebed5da, ev_616cb73132f6, ev_2651b81fb4a8; mercury: ev_01d891a67933, ev_3f4e85e94264, ev_5f46db39a098, ev_df22be783c33; smh: ev_e27b3a91de55, ev_4b8cd5d1a957, ev_424c4c710b8b; the-age: ev_e27b3a91de55, ev_4b8cd5d1a957, ev_c76ed1b99f34; the-australian: ev_616cb73132f6, ev_4b8cd5d1a957, ev_ef396e417750, ev_72fa2016426a; the-west-australian: ev_e27b3a91de55, ev_4b8cd5d1a957, ev_616cb73132f6"
   },
   {
    "n": 29,
@@ -732,15 +738,18 @@
    "status": "split_across_cards",
    "cardIds": [
     "ev_1c134fb7714f",
+    "ev_532dbdc16c36",
     "ev_593a05b91f2b",
     "ev_7c1f3ef29186",
     "ev_8fa9e73b53ee",
     "ev_96df47e22413",
-    "ev_b7f5c03083dd",
-    "ev_ea712d52e071",
-    "ev_fcceae88315c"
+    "ev_a32f0e965ba9",
+    "ev_b237afbe7f3c",
+    "ev_cee9f32b3ca3",
+    "ev_deda4d8d67a5",
+    "ev_ea712d52e071"
    ],
-   "where": "advertiser: ev_fcceae88315c, ev_b7f5c03083dd; courier-mail: ev_fcceae88315c; daily-telegraph: ev_fcceae88315c; guardian-au: ev_fcceae88315c; herald-sun: ev_7c1f3ef29186; mercury: ev_ea712d52e071, ev_fcceae88315c; smh: ev_fcceae88315c, ev_8fa9e73b53ee; the-age: ev_fcceae88315c, ev_96df47e22413; the-west-australian: ev_593a05b91f2b, ev_1c134fb7714f, ev_fcceae88315c"
+   "where": "advertiser: ev_cee9f32b3ca3; courier-mail: ev_cee9f32b3ca3, ev_b237afbe7f3c; daily-telegraph: ev_b237afbe7f3c; guardian-au: ev_532dbdc16c36, ev_a32f0e965ba9; herald-sun: ev_7c1f3ef29186; mercury: ev_ea712d52e071, ev_b237afbe7f3c; smh: ev_deda4d8d67a5, ev_8fa9e73b53ee; the-age: ev_deda4d8d67a5, ev_96df47e22413; the-west-australian: ev_593a05b91f2b, ev_1c134fb7714f, ev_cee9f32b3ca3, ev_deda4d8d67a5"
   },
   {
    "n": 32,
@@ -759,11 +768,13 @@
     "the-west-australian"
    ],
    "linkCount": 6,
-   "status": "recalled_one_card",
+   "status": "split_across_cards",
    "cardIds": [
-    "ev_8d93615350ad"
+    "ev_7835a596503b",
+    "ev_a446b0e6f655",
+    "ev_f1260cc66bd9"
    ],
-   "where": "daily-telegraph: ev_8d93615350ad; guardian-au: ev_8d93615350ad; herald-sun: ev_8d93615350ad; smh: ev_8d93615350ad; the-age: ev_8d93615350ad; the-west-australian: ev_8d93615350ad"
+   "where": "daily-telegraph: ev_f1260cc66bd9; guardian-au: ev_a446b0e6f655; herald-sun: ev_f1260cc66bd9; smh: ev_7835a596503b; the-age: ev_7835a596503b; the-west-australian: ev_a446b0e6f655"
   },
   {
    "n": 33,
@@ -800,10 +811,10 @@
    "linkCount": 2,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_18e72a147e87",
+    "ev_4c0ba71373cf",
     "ev_545592e0b477"
    ],
-   "where": "afr: ev_545592e0b477; the-australian: ev_18e72a147e87"
+   "where": "afr: ev_545592e0b477; the-australian: ev_4c0ba71373cf"
   },
   {
    "n": 35,
@@ -887,10 +898,10 @@
    "linkCount": 4,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_28c84352c6c8",
+    "ev_71a319c23f47",
     "ev_d5cd40ed3346"
    ],
-   "where": "advertiser: ev_d5cd40ed3346; herald-sun: ev_28c84352c6c8; mercury: ev_28c84352c6c8; the-west-australian: ev_28c84352c6c8"
+   "where": "advertiser: ev_d5cd40ed3346; herald-sun: ev_71a319c23f47; mercury: ev_71a319c23f47; the-west-australian: ev_71a319c23f47"
   },
   {
    "n": 39,
@@ -911,6 +922,7 @@
    "linkCount": 13,
    "status": "split_across_cards",
    "cardIds": [
+    "ev_06cd06433dd3",
     "ev_0c775f4356d2",
     "ev_153a4c15d398",
     "ev_74f7548bcc29",
@@ -919,10 +931,9 @@
     "ev_aa48f138b07f",
     "ev_b70f31f18f41",
     "ev_c8f312ba177e",
-    "ev_dfada313048f",
-    "ev_eefb4309fd3b"
+    "ev_dfada313048f"
    ],
-   "where": "advertiser: ev_74f7548bcc29; courier-mail: ev_c8f312ba177e, ev_0c775f4356d2, ev_aa48f138b07f; daily-telegraph: ev_890984c52f7b, ev_0c775f4356d2, ev_153a4c15d398; smh: ev_eefb4309fd3b; the-age: ev_eefb4309fd3b; the-west-australian: ev_b70f31f18f41, ev_7c19684f1230, ev_eefb4309fd3b, ev_dfada313048f"
+   "where": "advertiser: ev_74f7548bcc29; courier-mail: ev_c8f312ba177e, ev_0c775f4356d2, ev_aa48f138b07f; daily-telegraph: ev_890984c52f7b, ev_0c775f4356d2, ev_153a4c15d398; smh: ev_06cd06433dd3; the-age: ev_06cd06433dd3; the-west-australian: ev_b70f31f18f41, ev_7c19684f1230, ev_06cd06433dd3, ev_dfada313048f"
   },
   {
    "n": 40,
@@ -939,11 +950,13 @@
     "the-west-australian"
    ],
    "linkCount": 6,
-   "status": "recalled_one_card",
+   "status": "split_across_cards",
    "cardIds": [
-    "ev_bd9af984c849"
+    "ev_11747a7f55bf",
+    "ev_4909f1308623",
+    "ev_d15c6f415489"
    ],
-   "where": "guardian-au: ev_bd9af984c849; smh: ev_bd9af984c849; the-age: ev_bd9af984c849; the-west-australian: ev_bd9af984c849"
+   "where": "guardian-au: ev_4909f1308623, ev_11747a7f55bf, ev_d15c6f415489; smh: ev_11747a7f55bf; the-age: ev_11747a7f55bf; the-west-australian: ev_11747a7f55bf"
   },
   {
    "n": 41,
@@ -964,18 +977,23 @@
    "linkCount": 15,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_18fe1850fbba",
-    "ev_2f2244c80b35",
+    "ev_0148c8eb0000",
     "ev_3c96493ace07",
     "ev_4a4a4c231812",
+    "ev_679b33495c6a",
     "ev_6a4259c35aee",
-    "ev_7a0c22d62bc7",
+    "ev_75d03b045e71",
     "ev_7b7d296db194",
-    "ev_8e1ea934fed3",
+    "ev_8e144de7e3e1",
     "ev_948b8755f772",
-    "ev_e60106086803"
+    "ev_9f9565c2571f",
+    "ev_bc4fa0f7dbe9",
+    "ev_c5674aa2466d",
+    "ev_cb028a0459ea",
+    "ev_e9293e18290a",
+    "ev_f74f9f85c7f9"
    ],
-   "where": "afr: ev_7b7d296db194; guardian-au: ev_7a0c22d62bc7, ev_18fe1850fbba; smh: ev_2f2244c80b35, ev_6a4259c35aee; the-age: ev_2f2244c80b35, ev_3c96493ace07; the-australian: ev_8e1ea934fed3, ev_e60106086803, ev_4a4a4c231812; the-west-australian: ev_948b8755f772"
+   "where": "afr: ev_7b7d296db194; guardian-au: ev_679b33495c6a, ev_c5674aa2466d; smh: ev_e9293e18290a, ev_75d03b045e71, ev_6a4259c35aee, ev_0148c8eb0000; the-age: ev_9f9565c2571f, ev_8e144de7e3e1, ev_3c96493ace07, ev_cb028a0459ea; the-australian: ev_f74f9f85c7f9, ev_bc4fa0f7dbe9, ev_4a4a4c231812; the-west-australian: ev_948b8755f772"
   },
   {
    "n": 42,
@@ -993,11 +1011,11 @@
    "linkCount": 3,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_11679f309dfb",
     "ev_352bccda3787",
+    "ev_549cc3b901c3",
     "ev_f8e72d1d02d6"
    ],
-   "where": "advertiser: ev_f8e72d1d02d6; herald-sun: ev_11679f309dfb; the-west-australian: ev_352bccda3787"
+   "where": "advertiser: ev_f8e72d1d02d6; herald-sun: ev_549cc3b901c3; the-west-australian: ev_352bccda3787"
   },
   {
    "n": 43,
@@ -1014,11 +1032,10 @@
    "linkCount": 3,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_18fe1850fbba",
-    "ev_5325b1fe00c3",
-    "ev_76b98a5279ca"
+    "ev_c5674aa2466d",
+    "ev_e1310049e8f4"
    ],
-   "where": "guardian-au: ev_18fe1850fbba; the-australian: ev_76b98a5279ca, ev_5325b1fe00c3"
+   "where": "guardian-au: ev_c5674aa2466d; the-australian: ev_e1310049e8f4"
   },
   {
    "n": 44,
@@ -1071,14 +1088,31 @@
    "linkCount": 26,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_2f2244c80b35",
-    "ev_8e1ea934fed3",
-    "ev_c2f5a2de0106",
+    "ev_0cdc2d5a17d9",
+    "ev_113b5528fcdd",
+    "ev_128537d52edf",
+    "ev_13e5e0b42092",
+    "ev_221a1d99d0ed",
+    "ev_2733069c3faa",
+    "ev_3aa26f8d0d0c",
+    "ev_5913e0e85276",
+    "ev_6e74e94f39af",
+    "ev_81ba16c25409",
+    "ev_939682b4b1e0",
+    "ev_a3629398d363",
+    "ev_a44e155417ff",
+    "ev_ab318a9236c0",
+    "ev_bed2d411390a",
     "ev_c9565ae5e930",
     "ev_e1f347082f1f",
-    "ev_e60106086803"
+    "ev_e842bca5a61d",
+    "ev_eb9bfce21010",
+    "ev_ee0a21294763",
+    "ev_f2a49179bb71",
+    "ev_f4b4e94d44b6",
+    "ev_fa00eb6fbac4"
    ],
-   "where": "afr: ev_e60106086803; courier-mail: ev_e60106086803; daily-telegraph: ev_e60106086803; guardian-au: ev_2f2244c80b35; herald-sun: ev_e60106086803; mercury: ev_e60106086803, ev_c9565ae5e930; smh: ev_2f2244c80b35; the-age: ev_2f2244c80b35; the-australian: ev_e60106086803, ev_c2f5a2de0106; the-west-australian: ev_e1f347082f1f, ev_2f2244c80b35, ev_8e1ea934fed3"
+   "where": "afr: ev_939682b4b1e0; courier-mail: ev_113b5528fcdd; daily-telegraph: ev_2733069c3faa; guardian-au: ev_221a1d99d0ed, ev_128537d52edf, ev_f4b4e94d44b6, ev_5913e0e85276; herald-sun: ev_ee0a21294763; mercury: ev_81ba16c25409, ev_c9565ae5e930; smh: ev_0cdc2d5a17d9, ev_13e5e0b42092, ev_5913e0e85276, ev_ab318a9236c0; the-age: ev_0cdc2d5a17d9, ev_a3629398d363, ev_5913e0e85276, ev_e842bca5a61d; the-australian: ev_fa00eb6fbac4, ev_6e74e94f39af, ev_eb9bfce21010, ev_3aa26f8d0d0c; the-west-australian: ev_e1f347082f1f, ev_bed2d411390a, ev_f2a49179bb71, ev_a44e155417ff"
   },
   {
    "n": 46,
@@ -1123,12 +1157,11 @@
     "the-west-australian"
    ],
    "linkCount": 2,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_5b7dfcb909b4",
-    "ev_bc0f0d3ae90e"
+    "ev_8270f64a79cb"
    ],
-   "where": "the-australian: ev_bc0f0d3ae90e; the-west-australian: ev_5b7dfcb909b4"
+   "where": "the-australian: ev_8270f64a79cb; the-west-australian: ev_8270f64a79cb"
   },
   {
    "n": 48,
@@ -1145,15 +1178,12 @@
    "linkCount": 7,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_05ea6762a78c",
-    "ev_201a083b5d56",
-    "ev_29274bcd455a",
-    "ev_5779358b4cb7",
     "ev_759aae37fb91",
-    "ev_cb347e40f13b",
-    "ev_f52256f3d329"
+    "ev_b55a331a1ed1",
+    "ev_c4ec84d78cc7",
+    "ev_ddada1ed295d"
    ],
-   "where": "guardian-au: ev_201a083b5d56, ev_05ea6762a78c, ev_f52256f3d329, ev_5779358b4cb7, ev_759aae37fb91; the-west-australian: ev_29274bcd455a, ev_cb347e40f13b"
+   "where": "guardian-au: ev_b55a331a1ed1, ev_ddada1ed295d, ev_c4ec84d78cc7, ev_759aae37fb91; the-west-australian: ev_b55a331a1ed1, ev_ddada1ed295d"
   },
   {
    "n": 49,
@@ -1170,10 +1200,10 @@
    "linkCount": 2,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_8347fa16ef24",
-    "ev_a2fdeba19f04"
+    "ev_021234c9ed0a",
+    "ev_8347fa16ef24"
    ],
-   "where": "herald-sun: ev_a2fdeba19f04; the-west-australian: ev_8347fa16ef24"
+   "where": "herald-sun: ev_021234c9ed0a; the-west-australian: ev_8347fa16ef24"
   },
   {
    "n": 50,
@@ -1190,9 +1220,9 @@
    "linkCount": 2,
    "status": "recalled_one_card",
    "cardIds": [
-    "ev_c9e5af2d2bb4"
+    "ev_0ab92db7fc79"
    ],
-   "where": "smh: ev_c9e5af2d2bb4; the-age: ev_c9e5af2d2bb4"
+   "where": "smh: ev_0ab92db7fc79; the-age: ev_0ab92db7fc79"
   },
   {
    "n": 51,
@@ -1215,11 +1245,11 @@
    "status": "split_across_cards",
    "cardIds": [
     "ev_07b956b992a7",
-    "ev_262c5b1205e4",
-    "ev_4b914fdb69d7",
+    "ev_455f9f7844ae",
+    "ev_aa048a99739d",
     "ev_ace4de35f74d"
    ],
-   "where": "afr: ev_4b914fdb69d7; daily-telegraph: ev_ace4de35f74d; guardian-au: ev_4b914fdb69d7; herald-sun: ev_262c5b1205e4, ev_4b914fdb69d7; smh: ev_4b914fdb69d7; the-age: ev_4b914fdb69d7; the-west-australian: ev_07b956b992a7"
+   "where": "afr: ev_455f9f7844ae; daily-telegraph: ev_ace4de35f74d; guardian-au: ev_aa048a99739d; herald-sun: ev_455f9f7844ae; smh: ev_455f9f7844ae; the-age: ev_455f9f7844ae; the-west-australian: ev_07b956b992a7"
   },
   {
    "n": 52,
@@ -1236,9 +1266,9 @@
    "linkCount": 3,
    "status": "recalled_one_card",
    "cardIds": [
-    "ev_5561ef515da4"
+    "ev_1d79777c20e9"
    ],
-   "where": "guardian-au: ev_5561ef515da4; the-australian: ev_5561ef515da4"
+   "where": "guardian-au: ev_1d79777c20e9; the-australian: ev_1d79777c20e9"
   },
   {
    "n": 53,
@@ -1261,16 +1291,16 @@
    "linkCount": 16,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_4ff48506120b",
-    "ev_6bc4f3efac58",
+    "ev_021234c9ed0a",
     "ev_73445cf9c368",
-    "ev_8a2522d33846",
+    "ev_94bfa5627358",
     "ev_a3f84cae737a",
+    "ev_aca66bf17eed",
     "ev_cd181d2f4fe2",
-    "ev_e103b7bac32d",
+    "ev_cec417820483",
     "ev_e9bfa47c0f4b"
    ],
-   "where": "daily-telegraph: ev_73445cf9c368; guardian-au: ev_8a2522d33846, ev_4ff48506120b; herald-sun: ev_6bc4f3efac58, ev_cd181d2f4fe2, ev_4ff48506120b; mercury: ev_e9bfa47c0f4b; smh: ev_4ff48506120b; the-age: ev_4ff48506120b; the-australian: ev_e103b7bac32d, ev_a3f84cae737a; the-west-australian: ev_4ff48506120b"
+   "where": "daily-telegraph: ev_73445cf9c368; guardian-au: ev_cec417820483, ev_94bfa5627358; herald-sun: ev_021234c9ed0a, ev_cd181d2f4fe2, ev_cec417820483; mercury: ev_e9bfa47c0f4b; smh: ev_aca66bf17eed, ev_cec417820483; the-age: ev_aca66bf17eed, ev_cec417820483; the-australian: ev_cec417820483, ev_a3f84cae737a; the-west-australian: ev_cec417820483"
   },
   {
    "n": 54,
@@ -1290,12 +1320,11 @@
     "the-australian"
    ],
    "linkCount": 7,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_5161bcaf64fd",
-    "ev_9c3659e62d0c"
+    "ev_d3e3ad499f04"
    ],
-   "where": "advertiser: ev_5161bcaf64fd; courier-mail: ev_5161bcaf64fd; daily-telegraph: ev_5161bcaf64fd; herald-sun: ev_5161bcaf64fd; smh: ev_9c3659e62d0c; the-age: ev_9c3659e62d0c; the-australian: ev_5161bcaf64fd"
+   "where": "advertiser: ev_d3e3ad499f04; courier-mail: ev_d3e3ad499f04; daily-telegraph: ev_d3e3ad499f04; herald-sun: ev_d3e3ad499f04; smh: ev_d3e3ad499f04; the-age: ev_d3e3ad499f04; the-australian: ev_d3e3ad499f04"
   },
   {
    "n": 55,
@@ -1318,21 +1347,18 @@
    "linkCount": 14,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_0dfdd86492bf",
-    "ev_350251e3f074",
     "ev_3b069e2e96b3",
     "ev_511fc51ccd22",
-    "ev_5d82a7ce3d16",
     "ev_61d198e4bfbe",
     "ev_70d2d3223f6a",
     "ev_760e6d37e3a3",
-    "ev_849c75b93efa",
+    "ev_7a4ff2002f70",
     "ev_856e4cb73e36",
-    "ev_992d9ba91752",
-    "ev_cdc7e4e80f9f",
+    "ev_a93f3456dbad",
+    "ev_e9d69d04d95a",
     "ev_f757f14ce855"
    ],
-   "where": "courier-mail: ev_70d2d3223f6a; guardian-au: ev_992d9ba91752, ev_350251e3f074; herald-sun: ev_5d82a7ce3d16; mercury: ev_cdc7e4e80f9f; smh: ev_760e6d37e3a3, ev_0dfdd86492bf; the-age: ev_3b069e2e96b3, ev_849c75b93efa; the-australian: ev_61d198e4bfbe, ev_511fc51ccd22; the-west-australian: ev_992d9ba91752, ev_856e4cb73e36, ev_f757f14ce855"
+   "where": "courier-mail: ev_70d2d3223f6a; guardian-au: ev_e9d69d04d95a, ev_a93f3456dbad; herald-sun: ev_e9d69d04d95a; mercury: ev_e9d69d04d95a; smh: ev_760e6d37e3a3, ev_7a4ff2002f70; the-age: ev_3b069e2e96b3, ev_7a4ff2002f70; the-australian: ev_61d198e4bfbe, ev_511fc51ccd22; the-west-australian: ev_e9d69d04d95a, ev_856e4cb73e36, ev_f757f14ce855"
   },
   {
    "n": 56,
@@ -1355,13 +1381,12 @@
    "status": "split_across_cards",
    "cardIds": [
     "ev_72e7e15a0b72",
-    "ev_8041b6840229",
-    "ev_a88a241d7441",
     "ev_dba76db4a7ea",
     "ev_e7723a7362f4",
-    "ev_e9f4e615baf1"
+    "ev_e9f4e615baf1",
+    "ev_ea9212e7f64d"
    ],
-   "where": "advertiser: ev_72e7e15a0b72; courier-mail: ev_dba76db4a7ea; daily-telegraph: ev_e9f4e615baf1; herald-sun: ev_e7723a7362f4; mercury: ev_8041b6840229; the-australian: ev_8041b6840229; the-west-australian: ev_a88a241d7441"
+   "where": "advertiser: ev_72e7e15a0b72; courier-mail: ev_dba76db4a7ea; daily-telegraph: ev_e9f4e615baf1; herald-sun: ev_e7723a7362f4; mercury: ev_ea9212e7f64d; the-australian: ev_ea9212e7f64d; the-west-australian: ev_ea9212e7f64d"
   },
   {
    "n": 57,
@@ -1402,12 +1427,11 @@
     "the-west-australian"
    ],
    "linkCount": 3,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_4be75be27176",
-    "ev_c06ae7d63907"
+    "ev_f0ba06ac8fa5"
    ],
-   "where": "smh: ev_c06ae7d63907; the-age: ev_c06ae7d63907; the-west-australian: ev_4be75be27176"
+   "where": "smh: ev_f0ba06ac8fa5; the-age: ev_f0ba06ac8fa5; the-west-australian: ev_f0ba06ac8fa5"
   },
   {
    "n": 59,
@@ -1447,12 +1471,11 @@
     "the-west-australian"
    ],
    "linkCount": 8,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_0c2d3fa11c4b",
-    "ev_72c71b47ca3d"
+    "ev_63e0549fd403"
    ],
-   "where": "advertiser: ev_0c2d3fa11c4b; daily-telegraph: ev_0c2d3fa11c4b; mercury: ev_0c2d3fa11c4b; smh: ev_0c2d3fa11c4b; the-age: ev_0c2d3fa11c4b; the-australian: ev_0c2d3fa11c4b; the-west-australian: ev_0c2d3fa11c4b, ev_72c71b47ca3d"
+   "where": "advertiser: ev_63e0549fd403; daily-telegraph: ev_63e0549fd403; mercury: ev_63e0549fd403; smh: ev_63e0549fd403; the-age: ev_63e0549fd403; the-australian: ev_63e0549fd403; the-west-australian: ev_63e0549fd403"
   },
   {
    "n": 61,
@@ -1473,14 +1496,14 @@
    "status": "split_across_cards",
    "cardIds": [
     "ev_0848ef76e314",
-    "ev_319a9588f76d",
     "ev_5d47e55585da",
-    "ev_8aa6040a4504",
-    "ev_a6231a97974c",
+    "ev_6f237d321b86",
+    "ev_951fdf63fe84",
     "ev_b8c98705b767",
+    "ev_e264ccaae4f7",
     "ev_e7589ec8021d"
    ],
-   "where": "afr: ev_5d47e55585da; daily-telegraph: ev_0848ef76e314; guardian-au: ev_a6231a97974c; the-australian: ev_8aa6040a4504, ev_b8c98705b767; the-west-australian: ev_319a9588f76d, ev_e7589ec8021d"
+   "where": "afr: ev_5d47e55585da; daily-telegraph: ev_0848ef76e314; guardian-au: ev_e264ccaae4f7; the-australian: ev_6f237d321b86, ev_b8c98705b767; the-west-australian: ev_951fdf63fe84, ev_e7589ec8021d"
   },
   {
    "n": 62,
@@ -1497,13 +1520,11 @@
     "the-australian"
    ],
    "linkCount": 4,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_1c9d029923d4",
-    "ev_43388514f2f9",
-    "ev_47f13f42bbf7"
+    "ev_04e3a0feba43"
    ],
-   "where": "afr: ev_47f13f42bbf7; courier-mail: ev_43388514f2f9; daily-telegraph: ev_1c9d029923d4; the-australian: ev_43388514f2f9"
+   "where": "afr: ev_04e3a0feba43; courier-mail: ev_04e3a0feba43; daily-telegraph: ev_04e3a0feba43; the-australian: ev_04e3a0feba43"
   },
   {
    "n": 63,
@@ -1529,27 +1550,49 @@
    "linkCount": 46,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_091492934125",
-    "ev_0f11fba15f73",
-    "ev_18e72a147e87",
-    "ev_18fe1850fbba",
+    "ev_023f76af1698",
+    "ev_0436ed76ced2",
+    "ev_0d5423b63b4a",
+    "ev_0df962ed303f",
+    "ev_0f895c1017ca",
+    "ev_128537d52edf",
     "ev_1aee5ba2cf29",
-    "ev_2f2244c80b35",
-    "ev_419c9a39c83a",
-    "ev_50e02210918d",
-    "ev_603893090b79",
-    "ev_7a0c22d62bc7",
-    "ev_7b32e0d39192",
-    "ev_8e1ea934fed3",
-    "ev_9dd63afad31d",
-    "ev_b6f4774e1cc3",
-    "ev_d3bcefc0dee5",
-    "ev_e60106086803",
-    "ev_e6d5dc5b6e19",
-    "ev_f6bb84662822",
+    "ev_1f74145f6308",
+    "ev_213c08d3c88c",
+    "ev_2659734c528f",
+    "ev_2f99c0a4706e",
+    "ev_3321cee6b04a",
+    "ev_351fff8460b7",
+    "ev_39a47b2b2f55",
+    "ev_3e35fa01a1e5",
+    "ev_3e76aa762ac1",
+    "ev_3fe70b3d4077",
+    "ev_46f136639352",
+    "ev_47b6d34a28d1",
+    "ev_4f25e46c3eeb",
+    "ev_5822471abe09",
+    "ev_5913e0e85276",
+    "ev_6311cd444cff",
+    "ev_645233ec1e27",
+    "ev_659696d1c7be",
+    "ev_69145413b521",
+    "ev_71e00e2710de",
+    "ev_774492c3ae7f",
+    "ev_94e18b44a02e",
+    "ev_97263bf2c25b",
+    "ev_a11ee4ee9c50",
+    "ev_a5a136b9064e",
+    "ev_ad67b010e10a",
+    "ev_b64bfdbcedab",
+    "ev_c37fcadc325d",
+    "ev_c683e2e2c1da",
+    "ev_c765ea3f20f2",
+    "ev_d831ea69b681",
+    "ev_f0e7ccce7757",
+    "ev_f751ebb2e7e7",
     "ev_f875b38739a4"
    ],
-   "where": "advertiser: ev_8e1ea934fed3, ev_419c9a39c83a; afr: ev_18e72a147e87, ev_e60106086803; courier-mail: ev_8e1ea934fed3, ev_419c9a39c83a; daily-telegraph: ev_8e1ea934fed3, ev_419c9a39c83a; guardian-au: ev_18fe1850fbba, ev_1aee5ba2cf29, ev_603893090b79, ev_b6f4774e1cc3, ev_0f11fba15f73, ev_7b32e0d39192, ev_7a0c22d62bc7; herald-sun: ev_8e1ea934fed3; mercury: ev_8e1ea934fed3; smh: ev_e6d5dc5b6e19, ev_2f2244c80b35, ev_091492934125; the-age: ev_f6bb84662822, ev_2f2244c80b35, ev_091492934125; the-australian: ev_9dd63afad31d, ev_e60106086803, ev_f875b38739a4, ev_8e1ea934fed3, ev_50e02210918d, ev_603893090b79; the-west-australian: ev_2f2244c80b35, ev_d3bcefc0dee5"
+   "where": "advertiser: ev_f751ebb2e7e7, ev_645233ec1e27; afr: ev_47b6d34a28d1, ev_a5a136b9064e; courier-mail: ev_659696d1c7be, ev_023f76af1698; daily-telegraph: ev_3321cee6b04a, ev_b64bfdbcedab, ev_a11ee4ee9c50; guardian-au: ev_0436ed76ced2, ev_1aee5ba2cf29, ev_128537d52edf, ev_2f99c0a4706e, ev_5822471abe09, ev_351fff8460b7, ev_774492c3ae7f; herald-sun: ev_2659734c528f, ev_c37fcadc325d; mercury: ev_d831ea69b681, ev_c765ea3f20f2; smh: ev_213c08d3c88c, ev_3e76aa762ac1, ev_ad67b010e10a, ev_1f74145f6308, ev_0f895c1017ca; the-age: ev_213c08d3c88c, ev_3e76aa762ac1, ev_ad67b010e10a, ev_1f74145f6308, ev_39a47b2b2f55; the-australian: ev_f0e7ccce7757, ev_4f25e46c3eeb, ev_f875b38739a4, ev_46f136639352, ev_3e35fa01a1e5, ev_3fe70b3d4077, ev_71e00e2710de, ev_c683e2e2c1da, ev_0d5423b63b4a, ev_97263bf2c25b, ev_69145413b521, ev_6311cd444cff; the-west-australian: ev_94e18b44a02e, ev_0df962ed303f, ev_5913e0e85276"
   },
   {
    "n": 64,
@@ -1565,12 +1608,11 @@
     "the-west-australian"
    ],
    "linkCount": 3,
-   "status": "split_across_cards",
+   "status": "recalled_one_card",
    "cardIds": [
-    "ev_98348c005e00",
-    "ev_c1ad6ad7e906"
+    "ev_fba9d99d4317"
    ],
-   "where": "advertiser: ev_98348c005e00; daily-telegraph: ev_98348c005e00; the-west-australian: ev_c1ad6ad7e906"
+   "where": "advertiser: ev_fba9d99d4317; daily-telegraph: ev_fba9d99d4317; the-west-australian: ev_fba9d99d4317"
   },
   {
    "n": 65,
@@ -1586,11 +1628,12 @@
     "the-west-australian"
    ],
    "linkCount": 4,
-   "status": "recalled_one_card",
+   "status": "split_across_cards",
    "cardIds": [
-    "ev_69c2f85d1ad0"
+    "ev_180853e32c5c",
+    "ev_894d12daefe2"
    ],
-   "where": "herald-sun: ev_69c2f85d1ad0; the-australian: ev_69c2f85d1ad0; the-west-australian: ev_69c2f85d1ad0"
+   "where": "herald-sun: ev_894d12daefe2; the-australian: ev_894d12daefe2; the-west-australian: ev_180853e32c5c, ev_894d12daefe2"
   },
   {
    "n": 66,
@@ -1612,15 +1655,15 @@
    "status": "split_across_cards",
    "cardIds": [
     "ev_070c0ca823f8",
-    "ev_4a50079a20f9",
     "ev_68db36c1d32f",
+    "ev_7f0b47cfb211",
     "ev_8ca3a98a379c",
     "ev_99eeb212f54c",
     "ev_bef560284fab",
     "ev_c247fb230a3c",
     "ev_f98334d580ca"
    ],
-   "where": "advertiser: ev_070c0ca823f8; courier-mail: ev_99eeb212f54c; herald-sun: ev_4a50079a20f9; smh: ev_68db36c1d32f; the-age: ev_bef560284fab; the-west-australian: ev_c247fb230a3c, ev_8ca3a98a379c, ev_f98334d580ca"
+   "where": "advertiser: ev_070c0ca823f8; courier-mail: ev_99eeb212f54c; herald-sun: ev_7f0b47cfb211; smh: ev_68db36c1d32f; the-age: ev_bef560284fab; the-west-australian: ev_c247fb230a3c, ev_8ca3a98a379c, ev_f98334d580ca"
   },
   {
    "n": 67,
@@ -1680,14 +1723,14 @@
    "linkCount": 6,
    "status": "split_across_cards",
    "cardIds": [
+    "ev_0cdc2d5a17d9",
     "ev_0ec2d83fa60b",
     "ev_21ccefac485e",
     "ev_b3706bcb8506",
     "ev_b8cb67239c5b",
-    "ev_be5a3225c84c",
     "ev_c68fb02b1a21"
    ],
-   "where": "afr: ev_be5a3225c84c; courier-mail: ev_21ccefac485e; daily-telegraph: ev_b3706bcb8506; herald-sun: ev_0ec2d83fa60b; mercury: ev_b8cb67239c5b; the-australian: ev_c68fb02b1a21"
+   "where": "afr: ev_0cdc2d5a17d9; courier-mail: ev_21ccefac485e; daily-telegraph: ev_b3706bcb8506; herald-sun: ev_0ec2d83fa60b; mercury: ev_b8cb67239c5b; the-australian: ev_c68fb02b1a21"
   },
   {
    "n": 70,
@@ -1708,11 +1751,12 @@
     "the-west-australian"
    ],
    "linkCount": 9,
-   "status": "recalled_one_card",
+   "status": "split_across_cards",
    "cardIds": [
-    "ev_fff559603d84"
+    "ev_508e1f43b4e8",
+    "ev_d5a670cc64a1"
    ],
-   "where": "advertiser: ev_fff559603d84; afr: ev_fff559603d84; guardian-au: ev_fff559603d84; herald-sun: ev_fff559603d84; smh: ev_fff559603d84; the-age: ev_fff559603d84; the-australian: ev_fff559603d84; the-west-australian: ev_fff559603d84"
+   "where": "advertiser: ev_d5a670cc64a1; afr: ev_d5a670cc64a1; guardian-au: ev_508e1f43b4e8, ev_d5a670cc64a1; herald-sun: ev_d5a670cc64a1; smh: ev_d5a670cc64a1; the-age: ev_d5a670cc64a1; the-australian: ev_d5a670cc64a1; the-west-australian: ev_d5a670cc64a1"
   },
   {
    "n": 71,
@@ -1749,10 +1793,10 @@
    "linkCount": 2,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_4a13a45b7a46",
-    "ev_8aa6040a4504"
+    "ev_3276b009cbec",
+    "ev_85e20f13e303"
    ],
-   "where": "afr: ev_8aa6040a4504; the-west-australian: ev_4a13a45b7a46"
+   "where": "afr: ev_85e20f13e303; the-west-australian: ev_3276b009cbec"
   },
   {
    "n": 73,
@@ -1815,12 +1859,10 @@
    "linkCount": 4,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_2407d3a7c6ba",
-    "ev_906f6c30effd",
-    "ev_b12e1e004c54",
-    "ev_cf491b51d4a5"
+    "ev_adeddb040a23",
+    "ev_e7b99a773e27"
    ],
-   "where": "advertiser: ev_906f6c30effd; guardian-au: ev_b12e1e004c54, ev_2407d3a7c6ba; the-west-australian: ev_cf491b51d4a5"
+   "where": "advertiser: ev_e7b99a773e27; guardian-au: ev_adeddb040a23; the-west-australian: ev_e7b99a773e27"
   },
   {
    "n": 76,
@@ -1933,37 +1975,94 @@
    "linkCount": 97,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_091492934125",
-    "ev_0f11fba15f73",
-    "ev_18e72a147e87",
-    "ev_18fe1850fbba",
+    "ev_0148c8eb0000",
+    "ev_023f76af1698",
+    "ev_0436ed76ced2",
+    "ev_0cdc2d5a17d9",
+    "ev_0d5423b63b4a",
+    "ev_0df962ed303f",
+    "ev_0f895c1017ca",
+    "ev_113b5528fcdd",
+    "ev_128537d52edf",
+    "ev_1331e7b02120",
+    "ev_13e5e0b42092",
     "ev_1aee5ba2cf29",
-    "ev_2f2244c80b35",
+    "ev_1f74145f6308",
+    "ev_213c08d3c88c",
+    "ev_221a1d99d0ed",
+    "ev_2659734c528f",
+    "ev_2733069c3faa",
+    "ev_2f99c0a4706e",
+    "ev_3321cee6b04a",
+    "ev_33729e2978a3",
+    "ev_351fff8460b7",
+    "ev_39a47b2b2f55",
+    "ev_3aa26f8d0d0c",
     "ev_3c96493ace07",
-    "ev_419c9a39c83a",
+    "ev_3e35fa01a1e5",
+    "ev_3e76aa762ac1",
+    "ev_3fe70b3d4077",
+    "ev_42d5ed7da69c",
+    "ev_46f136639352",
+    "ev_47b6d34a28d1",
     "ev_4a4a4c231812",
     "ev_4dfb25c94c4d",
-    "ev_50e02210918d",
-    "ev_603893090b79",
+    "ev_4f25e46c3eeb",
+    "ev_53ccd27b174d",
+    "ev_5822471abe09",
+    "ev_5913e0e85276",
+    "ev_5dc72a9af2ae",
+    "ev_6311cd444cff",
     "ev_6421b4c1a8c7",
+    "ev_645233ec1e27",
+    "ev_659696d1c7be",
+    "ev_679b33495c6a",
+    "ev_69145413b521",
     "ev_6a4259c35aee",
-    "ev_7a0c22d62bc7",
-    "ev_7b32e0d39192",
+    "ev_6cdb3f797511",
+    "ev_6e74e94f39af",
+    "ev_71e00e2710de",
+    "ev_75d03b045e71",
+    "ev_774492c3ae7f",
     "ev_7b7d296db194",
-    "ev_8e1ea934fed3",
+    "ev_81ba16c25409",
+    "ev_8e144de7e3e1",
+    "ev_939682b4b1e0",
     "ev_948b8755f772",
-    "ev_9dd63afad31d",
-    "ev_b6f4774e1cc3",
-    "ev_c2f5a2de0106",
+    "ev_94e18b44a02e",
+    "ev_97263bf2c25b",
+    "ev_9f9565c2571f",
+    "ev_a11ee4ee9c50",
+    "ev_a3629398d363",
+    "ev_a44e155417ff",
+    "ev_a5a136b9064e",
+    "ev_ab318a9236c0",
+    "ev_ad67b010e10a",
+    "ev_b19761b64766",
+    "ev_b64bfdbcedab",
+    "ev_bc4fa0f7dbe9",
+    "ev_bed2d411390a",
+    "ev_c37fcadc325d",
+    "ev_c5674aa2466d",
+    "ev_c683e2e2c1da",
+    "ev_c765ea3f20f2",
     "ev_c9565ae5e930",
-    "ev_d3bcefc0dee5",
+    "ev_cb028a0459ea",
+    "ev_d831ea69b681",
     "ev_e1f347082f1f",
-    "ev_e60106086803",
-    "ev_e6d5dc5b6e19",
-    "ev_f6bb84662822",
-    "ev_f875b38739a4"
+    "ev_e842bca5a61d",
+    "ev_e9293e18290a",
+    "ev_eb9bfce21010",
+    "ev_ee0a21294763",
+    "ev_f0e7ccce7757",
+    "ev_f2a49179bb71",
+    "ev_f4b4e94d44b6",
+    "ev_f74f9f85c7f9",
+    "ev_f751ebb2e7e7",
+    "ev_f875b38739a4",
+    "ev_fa00eb6fbac4"
    ],
-   "where": "advertiser: ev_8e1ea934fed3, ev_419c9a39c83a; afr: ev_e60106086803, ev_18e72a147e87, ev_7b7d296db194; courier-mail: ev_e60106086803, ev_8e1ea934fed3, ev_419c9a39c83a; daily-telegraph: ev_8e1ea934fed3, ev_e60106086803, ev_419c9a39c83a; guardian-au: ev_18fe1850fbba, ev_2f2244c80b35, ev_1aee5ba2cf29, ev_603893090b79, ev_b6f4774e1cc3, ev_0f11fba15f73, ev_7a0c22d62bc7, ev_7b32e0d39192; herald-sun: ev_e60106086803, ev_8e1ea934fed3; mercury: ev_e60106086803, ev_8e1ea934fed3, ev_c9565ae5e930; smh: ev_2f2244c80b35, ev_6a4259c35aee, ev_e6d5dc5b6e19, ev_091492934125; the-age: ev_2f2244c80b35, ev_3c96493ace07, ev_f6bb84662822, ev_091492934125; the-australian: ev_e60106086803, ev_9dd63afad31d, ev_8e1ea934fed3, ev_f875b38739a4, ev_50e02210918d, ev_c2f5a2de0106, ev_4a4a4c231812, ev_6421b4c1a8c7, ev_603893090b79, ev_4dfb25c94c4d; the-west-australian: ev_e1f347082f1f, ev_948b8755f772, ev_2f2244c80b35, ev_d3bcefc0dee5, ev_8e1ea934fed3"
+   "where": "advertiser: ev_f751ebb2e7e7, ev_645233ec1e27; afr: ev_939682b4b1e0, ev_47b6d34a28d1, ev_7b7d296db194, ev_a5a136b9064e; courier-mail: ev_113b5528fcdd, ev_659696d1c7be, ev_023f76af1698; daily-telegraph: ev_3321cee6b04a, ev_2733069c3faa, ev_b64bfdbcedab, ev_a11ee4ee9c50; guardian-au: ev_0436ed76ced2, ev_221a1d99d0ed, ev_42d5ed7da69c, ev_1aee5ba2cf29, ev_128537d52edf, ev_2f99c0a4706e, ev_679b33495c6a, ev_5822471abe09, ev_5dc72a9af2ae, ev_f4b4e94d44b6, ev_351fff8460b7, ev_5913e0e85276, ev_c5674aa2466d, ev_b19761b64766, ev_774492c3ae7f; herald-sun: ev_ee0a21294763, ev_2659734c528f, ev_c37fcadc325d; mercury: ev_81ba16c25409, ev_d831ea69b681, ev_c9565ae5e930, ev_c765ea3f20f2; smh: ev_0cdc2d5a17d9, ev_33729e2978a3, ev_e9293e18290a, ev_75d03b045e71, ev_6a4259c35aee, ev_213c08d3c88c, ev_3e76aa762ac1, ev_13e5e0b42092, ev_5913e0e85276, ev_ad67b010e10a, ev_1f74145f6308, ev_0148c8eb0000, ev_ab318a9236c0, ev_0f895c1017ca; the-age: ev_0cdc2d5a17d9, ev_53ccd27b174d, ev_9f9565c2571f, ev_8e144de7e3e1, ev_3c96493ace07, ev_213c08d3c88c, ev_3e76aa762ac1, ev_a3629398d363, ev_5913e0e85276, ev_ad67b010e10a, ev_1f74145f6308, ev_cb028a0459ea, ev_e842bca5a61d, ev_39a47b2b2f55; the-australian: ev_fa00eb6fbac4, ev_f0e7ccce7757, ev_4f25e46c3eeb, ev_6e74e94f39af, ev_f74f9f85c7f9, ev_f875b38739a4, ev_6cdb3f797511, ev_46f136639352, ev_3e35fa01a1e5, ev_3fe70b3d4077, ev_eb9bfce21010, ev_bc4fa0f7dbe9, ev_3aa26f8d0d0c, ev_4a4a4c231812, ev_71e00e2710de, ev_6421b4c1a8c7, ev_c683e2e2c1da, ev_1331e7b02120, ev_0d5423b63b4a, ev_97263bf2c25b, ev_69145413b521, ev_4dfb25c94c4d, ev_6311cd444cff; the-west-australian: ev_e1f347082f1f, ev_948b8755f772, ev_94e18b44a02e, ev_0df962ed303f, ev_bed2d411390a, ev_5913e0e85276, ev_f2a49179bb71, ev_a44e155417ff"
   },
   {
    "n": 81,
@@ -1991,16 +2090,16 @@
    "linkCount": 16,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_4ff48506120b",
-    "ev_6bc4f3efac58",
+    "ev_021234c9ed0a",
     "ev_73445cf9c368",
-    "ev_8a2522d33846",
+    "ev_94bfa5627358",
     "ev_a3f84cae737a",
+    "ev_aca66bf17eed",
     "ev_cd181d2f4fe2",
-    "ev_e103b7bac32d",
+    "ev_cec417820483",
     "ev_e9bfa47c0f4b"
    ],
-   "where": "daily-telegraph: ev_73445cf9c368; guardian-au: ev_8a2522d33846, ev_4ff48506120b; herald-sun: ev_6bc4f3efac58, ev_cd181d2f4fe2, ev_4ff48506120b; mercury: ev_e9bfa47c0f4b; smh: ev_4ff48506120b; the-age: ev_4ff48506120b; the-australian: ev_e103b7bac32d, ev_a3f84cae737a; the-west-australian: ev_4ff48506120b"
+   "where": "daily-telegraph: ev_73445cf9c368; guardian-au: ev_cec417820483, ev_94bfa5627358; herald-sun: ev_021234c9ed0a, ev_cd181d2f4fe2, ev_cec417820483; mercury: ev_e9bfa47c0f4b; smh: ev_aca66bf17eed, ev_cec417820483; the-age: ev_aca66bf17eed, ev_cec417820483; the-australian: ev_cec417820483, ev_a3f84cae737a; the-west-australian: ev_cec417820483"
   },
   {
    "n": 82,
@@ -2023,6 +2122,7 @@
    "linkCount": 15,
    "status": "split_across_cards",
    "cardIds": [
+    "ev_06cd06433dd3",
     "ev_0c775f4356d2",
     "ev_153a4c15d398",
     "ev_74f7548bcc29",
@@ -2031,10 +2131,9 @@
     "ev_aa48f138b07f",
     "ev_b70f31f18f41",
     "ev_c8f312ba177e",
-    "ev_dfada313048f",
-    "ev_eefb4309fd3b"
+    "ev_dfada313048f"
    ],
-   "where": "advertiser: ev_74f7548bcc29; courier-mail: ev_c8f312ba177e, ev_0c775f4356d2, ev_aa48f138b07f; daily-telegraph: ev_890984c52f7b, ev_0c775f4356d2, ev_153a4c15d398; mercury: ev_eefb4309fd3b; smh: ev_eefb4309fd3b; the-age: ev_eefb4309fd3b; the-west-australian: ev_b70f31f18f41, ev_eefb4309fd3b, ev_7c19684f1230, ev_dfada313048f"
+   "where": "advertiser: ev_74f7548bcc29; courier-mail: ev_c8f312ba177e, ev_0c775f4356d2, ev_aa48f138b07f; daily-telegraph: ev_890984c52f7b, ev_0c775f4356d2, ev_153a4c15d398; mercury: ev_06cd06433dd3; smh: ev_06cd06433dd3; the-age: ev_06cd06433dd3; the-west-australian: ev_b70f31f18f41, ev_06cd06433dd3, ev_7c19684f1230, ev_dfada313048f"
   },
   {
    "n": 83,
@@ -2060,15 +2159,27 @@
    "linkCount": 40,
    "status": "split_across_cards",
    "cardIds": [
+    "ev_01d891a67933",
     "ev_0f2ff59746ef",
+    "ev_2651b81fb4a8",
+    "ev_3f4e85e94264",
     "ev_424c4c710b8b",
-    "ev_4347d84b8ddb",
+    "ev_471b3ebed5da",
     "ev_4b8cd5d1a957",
-    "ev_65610471f55e",
-    "ev_67621d37dcce",
-    "ev_c76ed1b99f34"
+    "ev_5f46db39a098",
+    "ev_616cb73132f6",
+    "ev_70308b609b56",
+    "ev_72fa2016426a",
+    "ev_8af4c27f51bc",
+    "ev_8ff3e916e326",
+    "ev_bbae0f6ece4b",
+    "ev_c76ed1b99f34",
+    "ev_df22be783c33",
+    "ev_e27b3a91de55",
+    "ev_ef396e417750",
+    "ev_ffcb050f29c0"
    ],
-   "where": "advertiser: ev_4347d84b8ddb, ev_0f2ff59746ef, ev_4b8cd5d1a957, ev_65610471f55e; courier-mail: ev_67621d37dcce, ev_4b8cd5d1a957; daily-telegraph: ev_67621d37dcce, ev_4347d84b8ddb, ev_4b8cd5d1a957; guardian-au: ev_4347d84b8ddb; herald-sun: ev_67621d37dcce, ev_4347d84b8ddb, ev_65610471f55e; mercury: ev_67621d37dcce, ev_65610471f55e; smh: ev_4347d84b8ddb, ev_4b8cd5d1a957, ev_424c4c710b8b; the-age: ev_4347d84b8ddb, ev_4b8cd5d1a957, ev_c76ed1b99f34; the-australian: ev_67621d37dcce, ev_4b8cd5d1a957, ev_65610471f55e; the-west-australian: ev_4347d84b8ddb, ev_4b8cd5d1a957"
+   "where": "advertiser: ev_e27b3a91de55, ev_0f2ff59746ef, ev_4b8cd5d1a957, ev_70308b609b56; courier-mail: ev_bbae0f6ece4b, ev_8af4c27f51bc, ev_4b8cd5d1a957; daily-telegraph: ev_8ff3e916e326, ev_e27b3a91de55, ev_4b8cd5d1a957, ev_616cb73132f6; guardian-au: ev_616cb73132f6; herald-sun: ev_ffcb050f29c0, ev_e27b3a91de55, ev_471b3ebed5da, ev_616cb73132f6, ev_2651b81fb4a8; mercury: ev_01d891a67933, ev_3f4e85e94264, ev_5f46db39a098, ev_df22be783c33; smh: ev_e27b3a91de55, ev_4b8cd5d1a957, ev_424c4c710b8b; the-age: ev_e27b3a91de55, ev_4b8cd5d1a957, ev_c76ed1b99f34; the-australian: ev_616cb73132f6, ev_4b8cd5d1a957, ev_ef396e417750, ev_72fa2016426a; the-west-australian: ev_e27b3a91de55, ev_4b8cd5d1a957, ev_616cb73132f6"
   },
   {
    "n": 84,
@@ -2088,10 +2199,10 @@
    "linkCount": 5,
    "status": "split_across_cards",
    "cardIds": [
-    "ev_c9e5af2d2bb4",
-    "ev_f482bbaa4a3a"
+    "ev_0ab92db7fc79",
+    "ev_60651a9d3f0e"
    ],
-   "where": "afr: ev_f482bbaa4a3a; smh: ev_c9e5af2d2bb4; the-age: ev_c9e5af2d2bb4; the-west-australian: ev_f482bbaa4a3a"
+   "where": "afr: ev_60651a9d3f0e; smh: ev_0ab92db7fc79; the-age: ev_0ab92db7fc79; the-west-australian: ev_60651a9d3f0e"
   },
   {
    "n": 85,
@@ -2113,11 +2224,12 @@
     "the-west-australian"
    ],
    "linkCount": 10,
-   "status": "recalled_one_card",
+   "status": "split_across_cards",
    "cardIds": [
-    "ev_fff559603d84"
+    "ev_508e1f43b4e8",
+    "ev_d5a670cc64a1"
    ],
-   "where": "advertiser: ev_fff559603d84; afr: ev_fff559603d84; guardian-au: ev_fff559603d84; herald-sun: ev_fff559603d84; smh: ev_fff559603d84; the-age: ev_fff559603d84; the-australian: ev_fff559603d84; the-west-australian: ev_fff559603d84"
+   "where": "advertiser: ev_d5a670cc64a1; afr: ev_d5a670cc64a1; guardian-au: ev_508e1f43b4e8, ev_d5a670cc64a1; herald-sun: ev_d5a670cc64a1; smh: ev_d5a670cc64a1; the-age: ev_d5a670cc64a1; the-australian: ev_d5a670cc64a1; the-west-australian: ev_d5a670cc64a1"
   },
   {
    "n": 86,
@@ -2136,13 +2248,13 @@
    "linkCount": 3,
    "status": "recalled_one_card",
    "cardIds": [
-    "ev_5561ef515da4"
+    "ev_1d79777c20e9"
    ],
-   "where": "guardian-au: ev_5561ef515da4; the-australian: ev_5561ef515da4"
+   "where": "guardian-au: ev_1d79777c20e9; the-australian: ev_1d79777c20e9"
   }
  ],
  "statusCounts": {
-  "split_across_cards": 70,
-  "recalled_one_card": 16
+  "split_across_cards": 64,
+  "recalled_one_card": 22
  }
 }

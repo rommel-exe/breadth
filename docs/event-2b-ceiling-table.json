@@ -7,14 +7,14 @@
  },
  "summary": {
   "auditGroups": 86,
-  "fullyTypedGroups": 40,
-  "reachableGroups": 27,
-  "recalledToday": 16,
-  "maxRecallIfAllTypedGroupedPerfectly": 0.4651,
-  "maxRecallIfAllReachableGroupedPerfectly": 0.314,
+  "fullyTypedGroups": 50,
+  "reachableGroups": 41,
+  "recalledToday": 22,
+  "maxRecallIfAllTypedGroupedPerfectly": 0.5814,
+  "maxRecallIfAllReachableGroupedPerfectly": 0.4767,
   "unreachableReasons": {
-   "untyped": 46,
-   "not_groupable": 13
+   "untyped": 36,
+   "not_groupable": 9
   }
  },
  "groups": [
@@ -100,9 +100,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
-   "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 1 link(s) (match_opponent_missing 1)"
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 7,
@@ -126,9 +126,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
-   "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 9,
@@ -139,9 +139,9 @@
     "the-age",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
-   "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 10,
@@ -168,8 +168,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different subject: place:jurien_bay, place:myalup"
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 12,
@@ -350,9 +350,9 @@
     "the-age",
     "the-australian"
    ],
-   "ceiling": "unreachable",
+   "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 1 link(s) (match_opponent_missing 1)"
+   "reason": "reachable, not recalled today: different action: match_result, military_strike"
   },
   {
    "n": 25,
@@ -389,8 +389,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different slot: place"
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 28,
@@ -471,8 +471,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: same typed key but grouped apart (split_across_cards)"
   },
   {
    "n": 33,
@@ -494,9 +494,9 @@
     "afr",
     "the-australian"
    ],
-   "ceiling": "unreachable",
+   "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+   "reason": "reachable, not recalled today: same typed key but grouped apart (split_across_cards)"
   },
   {
    "n": 35,
@@ -580,8 +580,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different piece type: opinion, straight_news"
   },
   {
    "n": 41,
@@ -597,7 +597,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 4 link(s) (no_action_pattern 4)"
+   "reason": "unreachable: no typed record on 3 link(s) (no_action_pattern 3)"
   },
   {
    "n": 42,
@@ -620,9 +620,9 @@
     "guardian-au",
     "the-australian"
    ],
-   "ceiling": "unreachable",
+   "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+   "reason": "reachable, not recalled today: different action: announcement, military_strike"
   },
   {
    "n": 44,
@@ -655,9 +655,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
+   "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+   "reason": "reachable, not recalled today: different subject: country:china, country:u_s, country:united_states"
   },
   {
    "n": 46,
@@ -684,9 +684,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
-   "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 2 link(s) (match_opponent_missing 2)"
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 48,
@@ -696,9 +696,9 @@
     "guardian-au",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
+   "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 3 link(s) (match_opponent_missing 3)"
+   "reason": "reachable, not recalled today: different subject: country:england, country:south_africa"
   },
   {
    "n": 49,
@@ -739,7 +739,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 3 link(s) (no_action_pattern 2, action_cue_but_no_typed_subject 1)"
+   "reason": "unreachable: no typed record on 2 link(s) (action_cue_but_no_typed_subject 1, no_action_pattern 1)"
   },
   {
    "n": 52,
@@ -785,8 +785,8 @@
     "the-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different action: announcement, transfer"
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 55,
@@ -846,9 +846,9 @@
     "the-age",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
-   "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 59,
@@ -876,8 +876,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: same typed key but grouped apart (split_across_cards)"
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 61,
@@ -890,9 +890,9 @@
     "the-australian",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
+   "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+   "reason": "reachable, not recalled today: different action: announcement, approval_licence, ceasefire, match_result, transfer"
   },
   {
    "n": 62,
@@ -905,8 +905,8 @@
     "the-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "split_across_cards",
-   "reason": "reachable, not recalled today: different action: approval_licence, business_result"
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 63,
@@ -938,9 +938,9 @@
     "daily-telegraph",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
-   "currentStatus": "split_across_cards",
-   "reason": "unreachable: typed but never groupable on 1 link(s) (match_opponent_missing 1)"
+   "ceiling": "reachable",
+   "currentStatus": "recalled_one_card",
+   "reason": "reachable and recalled today"
   },
   {
    "n": 65,
@@ -952,8 +952,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: same typed key but grouped apart (split_across_cards)"
   },
   {
    "n": 66,
@@ -1026,8 +1026,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different slot: place"
   },
   {
    "n": 71,
@@ -1039,7 +1039,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (action_cue_but_no_typed_subject 1)"
+   "reason": "unreachable: typed but never groupable on 2 link(s) (place_generic_subject 2)"
   },
   {
    "n": 72,
@@ -1049,9 +1049,9 @@
     "afr",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
+   "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+   "reason": "reachable, not recalled today: different subject: person:anthony_albanese, person:donald_trump"
   },
   {
    "n": 73,
@@ -1089,9 +1089,9 @@
     "guardian-au",
     "the-west-australian"
    ],
-   "ceiling": "unreachable",
+   "ceiling": "reachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 1 link(s) (no_action_pattern 1)"
+   "reason": "reachable, not recalled today: different subject: country:united_states, person:dubai_cameron, person:jake_paul"
   },
   {
    "n": 76,
@@ -1161,7 +1161,7 @@
    ],
    "ceiling": "unreachable",
    "currentStatus": "split_across_cards",
-   "reason": "unreachable: no typed record on 7 link(s) (no_action_pattern 6, action_cue_but_no_typed_subject 1)"
+   "reason": "unreachable: no typed record on 5 link(s) (no_action_pattern 5)"
   },
   {
    "n": 81,
@@ -1247,8 +1247,8 @@
     "the-west-australian"
    ],
    "ceiling": "reachable",
-   "currentStatus": "recalled_one_card",
-   "reason": "reachable and recalled today"
+   "currentStatus": "split_across_cards",
+   "reason": "reachable, not recalled today: different slot: place"
   },
   {
    "n": 86,

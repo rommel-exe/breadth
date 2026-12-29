@@ -135,36 +135,52 @@ def action_for_pair(row, rec_a, rec_b, legacy_same, new_same, new_map):
     return 'split'
 
 
-def pair_reason(rec_a, rec_b, card_a, card_b, new_same, row):
-    """Return the event2b reason code for one pair decision."""
-    if new_same and card_a:
-        return card_a.get('reasonCode') or 'merged_unknown'
+def pair_reason_detail(row, rec_a, rec_b, card_a, card_b, new_same):
+    """Return the per-pair evidence and a real per-pair reason code."""
     if not rec_a or not rec_b:
-        return 'no_record'
-    for rec in (rec_a, rec_b):
-        if not rec.get('groupable'):
-            return rec.get('reasonCode') or 'not_groupable'
-    if not rec_a.get('action') or not rec_b.get('action'):
-        return (rec_a.get('reasonCode') if not rec_a.get('action') else rec_b.get('reasonCode')) or 'no_action_pattern'
-    if rec_a.get('action') != rec_b.get('action'):
-        return f"action_mismatch:{rec_a.get('action')}_vs_{rec_b.get('action')}"
-    sa, sb = rec_a.get('subject') or {}, rec_b.get('subject') or {}
-    if not sa.get('key') or not sb.get('key') or sa.get('key') != sb.get('key') or sa.get('type') != sb.get('type'):
-        return f"subject_mismatch:{sa.get('type')}:{sa.get('key')}_vs_{sb.get('type')}:{sb.get('key')}"
-    if rec_a.get('pieceType') and rec_b.get('pieceType') and rec_a.get('pieceType') != rec_b.get('pieceType'):
-        return f"piece_type_mismatch:{rec_a.get('pieceType')}_vs_{rec_b.get('pieceType')}"
-    # Same typed subject and action, but the pair stayed apart: name the blocking slot.
-    for slot in ('place', 'number', 'day', 'opponent', 'target'):
-        va, vb = rec_a.get(slot), rec_b.get(slot)
-        ka = (va or {}).get('key') if isinstance(va, dict) else (str(va) if va else '')
-        kb = (vb or {}).get('key') if isinstance(vb, dict) else (str(vb) if vb else '')
-        if ka and kb and ka != kb:
-            return f"{slot}_mismatch"
-    if not rec_a.get('proof') or not rec_b.get('proof'):
-        return 'proof_missing'
-    if card_a and card_b and card_a['id'] != card_b['id']:
-        return 'slot_or_grouping_split'
-    return 'blocked_by_grouping_rule'
+        return {'reason': 'no_record'}
+    anchor = None
+    if new_same and card_a:
+        recs = sorted(card_a.get('records') or [], key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+        anchor = recs[0] if recs else None
+    if anchor is None:
+        anchor = min([rec_a, rec_b], key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+    identity = E.pair_identity_proof(rec_a, rec_b)
+    shared = identity.get('sharedEntity') or E.shared_rare_entity(rec_a, rec_b)
+    conf = identity.get('confirmation') or E.pair_confirmation(rec_a, rec_b)
+    veto = identity.get('actionVeto')
+    if veto is None:
+        veto = 'vetoed' if E.action_veto(rec_a, rec_b) else 'allowed'
+    stage = identity.get('stageVeto')
+    if stage is None:
+        stage = 'vetoed:' + '_vs_'.join(E.stage_veto(rec_a, rec_b)[0][1:] + E.stage_veto(rec_a, rec_b)[1][1:]) if E.stage_veto(rec_a, rec_b) else 'allowed'
+    piece_a, piece_b = rec_a.get('pieceType'), rec_b.get('pieceType')
+    if new_same:
+        reason = 'merged_by_identity'
+    elif piece_a and piece_b and piece_a != piece_b:
+        reason = f'piece_type_gate:{piece_a}_vs_{piece_b}'
+    elif not rec_a.get('groupable') or not rec_b.get('groupable'):
+        reason = 'not_groupable:' + str(rec_a.get('reasonCode') or rec_b.get('reasonCode') or 'not_groupable')
+    elif not identity.get('ok'):
+        reason = identity.get('reason') or 'identity_rejected'
+    else:
+        reason = 'split_by_anchor_or_order'
+    return {
+        'reason': reason,
+        'anchorArticle': {
+            'link': anchor.get('articleLink'),
+            'title': anchor.get('title'),
+            'outlet': anchor.get('outlet'),
+        },
+        'sharedEntity': shared or {'type': '', 'key': '', 'articleCount': 0, 'threshold': E.RARE_ENTITY_MAX_ARTICLES},
+        'confirmation': conf or {'type': 'none', 'value': ''},
+        'actionVeto': veto,
+        'stageVeto': stage,
+        'identityOk': bool(identity.get('ok')),
+        'pieceA': piece_a or '',
+        'pieceB': piece_b or '',
+        'timeWindowHours': E.event_window_hours(rec_a, rec_b),
+    }
 
 
 def main():
@@ -218,7 +234,8 @@ def main():
         action = action_for_pair(row, rec_by_link.get(la), rec_by_link.get(lb), legacy_same, new_same, new_map)
         ca = card_by_id.get(new_map.get(la)) if la else None
         cb = card_by_id.get(new_map.get(lb)) if lb else None
-        reason_code = pair_reason(rec_by_link.get(la), rec_by_link.get(lb), ca, cb, new_same, row)
+        detail = pair_reason_detail(row, rec_by_link.get(la), rec_by_link.get(lb), ca, cb, new_same)
+        reason_code = detail['reason']
         if is_correct:
             verdict_totals['correct_rows'] += 1
             verdict_totals['correct_legacy_ok'] += int(legacy_ok)
@@ -236,6 +253,15 @@ def main():
             'event2b': 'merged' if new_same else 'separate',
             'event2b_action': action,
             'event2b_reason': reason_code,
+            'anchorArticle': detail['anchorArticle'],
+            'sharedEntity': detail['sharedEntity'],
+            'confirmation': detail['confirmation'],
+            'actionVeto': detail['actionVeto'],
+            'stageVeto': detail['stageVeto'],
+            'identityOk': detail['identityOk'],
+            'pieceA': detail['pieceA'],
+            'pieceB': detail['pieceB'],
+            'timeWindowHours': detail['timeWindowHours'],
             'event2b_card': ca['id'] if ca and new_same else (ca['id'] if ca else ''),
             'event2b_correct': new_ok,
             'before_anchor': 'merged' if before_same else 'separate',
@@ -261,6 +287,14 @@ def main():
         }
     before_summary = anchor_summary(before_map)
     after_summary = anchor_summary(new_map)
+    # Stage ladder counterfactual: build once with the stage veto disabled.
+    orig_stage_veto = E.stage_veto
+    E.stage_veto = lambda a, b: None
+    _ns_records, nostage_cards = E.build_cards(articles)
+    E.stage_veto = orig_stage_veto
+    nostage_map = engine_card_map(nostage_cards)
+    nostage_wrong = [l for l in lines if l['verdict'] != 'correct' and l['linkA'] and l['linkB'] and nostage_map.get(l['linkA']) and nostage_map.get(l['linkA']) == nostage_map.get(l['linkB'])]
+    stage_removed = [l for l in nostage_wrong if not (new_map.get(l['linkA']) and new_map.get(l['linkA']) == new_map.get(l['linkB']))]
     out = {
         'snapshot': updated, 'rows': len(rows), 'missingLinks': missing,
         'legacyCorrect': legacy_correct, 'event2bCorrect': new_correct,
@@ -273,24 +307,42 @@ def main():
         'anchorBefore': before_summary,
         'anchorAfter': after_summary,
         'anchorWrongMergedDisappeared': before_summary['wrongMerged'] - after_summary['wrongMerged'],
+        'stageLadderRemovedWrongMerged': len(stage_removed),
+        'stageLadderRemovedRows': [l['row'] for l in stage_removed],
+        'stageLadderWrongStillMerged': [l['row'] for l in lines if l['verdict'] != 'correct' and l['event2b'] == 'merged'],
+        'opinionRows': [{'row': l['row'], 'pieceA': l['pieceA'], 'pieceB': l['pieceB']} for l in lines if l['verdict'] != 'correct' and l['fault'] == 'Opinion/analysis' and l['event2b'] == 'merged'],
     }
     if args.write:
         tsv = ROOT / 'docs' / 'event-2b-audit-merge-pairs-scored.tsv'
-        header = ['row', 'verdict', 'fault', 'legacy', 'legacy_correct', 'event2b', 'event2b_action', 'event2b_reason', 'event2b_correct']
+        header = ['row', 'verdict', 'fault', 'legacy', 'legacy_correct', 'event2b', 'event2b_action', 'event2b_reason', 'event2b_correct', 'anchor_link', 'anchor_outlet', 'shared_entity', 'shared_count', 'confirmation_type', 'confirmation_value', 'action_veto', 'stage_veto', 'piece_a', 'piece_b']
         text = ['\t'.join(header)]
         for line in lines:
-            text.append('\t'.join(str(line[k]) for k in header))
+            flat = dict(line)
+            flat['anchor_link'] = (line.get('anchorArticle') or {}).get('link', '')
+            flat['anchor_outlet'] = (line.get('anchorArticle') or {}).get('outlet', '')
+            flat['shared_entity'] = ((line.get('sharedEntity') or {}).get('type', '') + ':' + (line.get('sharedEntity') or {}).get('key', '')).strip(':')
+            flat['shared_count'] = (line.get('sharedEntity') or {}).get('articleCount', 0)
+            flat['confirmation_type'] = (line.get('confirmation') or {}).get('type', '')
+            flat['confirmation_value'] = (line.get('confirmation') or {}).get('value', '')
+            flat['action_veto'] = line.get('actionVeto', '')
+            flat['stage_veto'] = line.get('stageVeto', '')
+            flat['piece_a'] = line.get('pieceA', '')
+            flat['piece_b'] = line.get('pieceB', '')
+            text.append('\t'.join(str(flat.get(k, '')) for k in header))
         tsv.write_text('\n'.join(text) + '\n', encoding='utf-8')
         (ROOT / 'docs' / 'event-2b-audit-merge-pairs-scored.json').write_text(
             json.dumps({**out, 'rowsDetail': lines}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
         wrong_md = [
             '# Event2b on the 67 wrong audit merge pairs', '',
             f"Snapshot: {updated}. Rows from `docs/event-2b-audit-merge-pairs.json` and appendix.", '',
-            '| Row | Fault | event2b action | event2b reason code |', '|---:|---|---|---|',
+            '| Row | Fault | event2b action | event2b reason code | anchor article | shared entity (count/N) | confirmation | action veto | stage veto | piece A/B |', '|---:|---|---|---|---|---|---|---|---|---|',
         ]
         for line in lines:
             if line['verdict'] != 'correct':
-                wrong_md.append(f"| {line['row']} | {line['fault']} | {line['event2b_action']} | `{line['event2b_reason']}` |")
+                sh = line.get('sharedEntity') or {}
+                cf = line.get('confirmation') or {}
+                anc = line.get('anchorArticle') or {}
+                wrong_md.append(f"| {line['row']} | {line['fault']} | {line['event2b_action']} | `{line['event2b_reason']}` | {anc.get('outlet','')}: {str(anc.get('title',''))[:70]} | {sh.get('type','')}:{sh.get('key','')} ({sh.get('articleCount',0)}/{sh.get('threshold','')}) | {cf.get('type','')}:{cf.get('value','')} | {line.get('actionVeto','')} | {line.get('stageVeto','')} | {line.get('pieceA','')}/{line.get('pieceB','')} |")
         wrong_md += ['', '## Totals by fault', '', '| Fault | merged | blocked | split |', '|---|---:|---:|---:|']
         for fault, counts in sorted(fault_totals.items()):
             wrong_md.append(f"| {fault} | {counts.get('merged', 0)} | {counts.get('blocked', 0)} | {counts.get('split', 0)} |")

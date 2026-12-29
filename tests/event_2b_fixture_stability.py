@@ -41,7 +41,7 @@ def main():
     # Piece type must match before a merge.
     base = {'articleLink': 'a', 'outlet': 'smh', 'ownerGroup': 'Nine', 'action': 'death',
             'subject': {'surface': 'Jarman Impey', 'type': 'person', 'key': 'jarman_impey'},
-            'groupable': True, 'place': None, 'day': None, 'pieceType': 'straight_news', 'fullText': {}}
+            'groupable': True, 'place': None, 'day': {'iso': '2026-12-29', 'source': 'published'}, 'pieceType': 'straight_news', 'fullText': {}}
     other = {**base, 'articleLink': 'b', 'outlet': 'the-australian', 'ownerGroup': 'News Corp'}
     assert E.compatible(base, other) is True
     assert E.compatible({**base, 'pieceType': 'opinion'}, other) is False

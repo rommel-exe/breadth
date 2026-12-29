@@ -2,95 +2,95 @@
 
 Snapshot: 2026-12-29T07:32:30Z. Rows from `docs/event-2b-audit-merge-pairs.json` and appendix.
 
-| Row | Fault | event2b action | event2b reason code |
-|---:|---|---|---|
-| 30 | Opinion/analysis | blocked | `piece_type_mismatch:live_blog_vs_straight_news` |
-| 31 | Opinion/analysis | merged | `ok` |
-| 32 | Live blog | blocked | `piece_type_mismatch:live_blog_vs_straight_news` |
-| 33 | Live blog | blocked | `piece_type_mismatch:live_blog_vs_straight_news` |
-| 34 | Opinion/analysis | blocked | `piece_type_mismatch:analysis_vs_straight_news` |
-| 37 | Stage/update | split | `place_mismatch` |
-| 45 | Opinion/analysis | blocked | `piece_type_mismatch:analysis_vs_straight_news` |
-| 46 | Opinion/analysis | merged | `ok` |
-| 47 | Opinion/analysis | merged | `ok` |
-| 48 | Different event | blocked | `piece_type_mismatch:analysis_vs_straight_news` |
-| 49 | Stage/update | blocked | `piece_type_mismatch:analysis_vs_straight_news` |
-| 50 | Opinion/analysis | blocked | `piece_type_mismatch:straight_news_vs_live_blog` |
-| 51 | Live blog | blocked | `piece_type_mismatch:straight_news_vs_live_blog` |
-| 52 | Stage/update | split | `place_mismatch` |
-| 59 | Opinion/analysis | blocked | `piece_type_mismatch:analysis_vs_straight_news` |
-| 60 | Stage/update | merged | `ok` |
-| 61 | Opinion/analysis | merged | `ok` |
-| 62 | Opinion/analysis | merged | `ok` |
-| 63 | Stage/update | blocked | `piece_type_mismatch:analysis_vs_straight_news` |
-| 64 | Stage/update | merged | `ok` |
-| 65 | Stage/update | merged | `ok` |
-| 66 | Opinion/analysis | merged | `ok` |
-| 67 | Opinion/analysis | merged | `ok` |
-| 68 | Opinion/analysis | merged | `ok` |
-| 69 | Live blog | blocked | `piece_type_mismatch:straight_news_vs_live_blog` |
-| 70 | Live blog | blocked | `piece_type_mismatch:straight_news_vs_live_blog` |
-| 71 | Opinion/analysis | merged | `ok` |
-| 72 | Stage/update | split | `place_mismatch` |
-| 73 | Opinion/analysis | split | `slot_or_grouping_split` |
-| 74 | Opinion/analysis | split | `slot_or_grouping_split` |
-| 77 | Stage/update | merged | `ok` |
-| 79 | Opinion/analysis | blocked | `piece_type_mismatch:opinion_vs_straight_news` |
-| 81 | Stage/update | merged | `ok` |
-| 82 | Stage/update | split | `place_mismatch` |
-| 83 | Stage/update | split | `place_mismatch` |
-| 84 | Opinion/analysis | split | `slot_or_grouping_split` |
-| 85 | Opinion/analysis | split | `slot_or_grouping_split` |
-| 86 | Stage/update | merged | `ok` |
-| 87 | Stage/update | merged | `ok` |
-| 88 | Stage/update | merged | `ok` |
-| 89 | Stage/update | merged | `ok` |
-| 90 | Opinion/analysis | blocked | `piece_type_mismatch:opinion_vs_straight_news` |
-| 92 | Different event | merged | `ok` |
-| 93 | Different event | merged | `ok` |
-| 94 | Stage/update | merged | `ok` |
-| 95 | Stage/update | merged | `ok` |
-| 96 | Different event | merged | `ok` |
-| 97 | Opinion/analysis | merged | `ok` |
-| 98 | Different event | merged | `ok` |
-| 99 | Stage/update | merged | `ok` |
-| 100 | Stage/update | merged | `ok` |
-| 101 | Stage/update | merged | `ok` |
-| 102 | Stage/update | split | `slot_or_grouping_split` |
-| 103 | Stage/update | split | `place_mismatch` |
-| 105 | Stage/update | split | `place_mismatch` |
-| 106 | Different event | split | `slot_or_grouping_split` |
-| 107 | Different event | split | `place_mismatch` |
-| 108 | Opinion/analysis | split | `slot_or_grouping_split` |
-| 109 | Different event | split | `slot_or_grouping_split` |
-| 110 | Stage/update | merged | `ok` |
-| 121 | Stage/update | blocked | `subject_mismatch:person:jarman_impey_vs_organisation:afl` |
-| 129 | Stage/update | merged | `ok` |
-| 146 | Different event | blocked | `region_only_subject` |
-| 147 | Different event | blocked | `region_only_subject` |
-| 148 | Different event | blocked | `region_only_subject` |
-| 149 | Different event | blocked | `region_only_subject` |
-| 150 | Different event | blocked | `region_only_subject` |
+| Row | Fault | event2b action | event2b reason code | anchor article | shared entity (count/N) | confirmation | action veto | stage veto | piece A/B |
+|---:|---|---|---|---|---|---|---|---|---|
+| 30 | Opinion/analysis | blocked | `piece_type_gate:live_blog_vs_straight_news` | guardian-au: Why has the US attacked Cuba, and what might happen next? | : (0/20) | place:havana | allowed | allowed | live_blog/straight_news |
+| 31 | Opinion/analysis | blocked | `piece_type_gate:opinion_vs_straight_news` | guardian-au: US strikes on Cuba are yet another test for Australia’s relations with | : (0/20) | place:cuba | allowed | allowed | opinion/straight_news |
+| 32 | Live blog | blocked | `piece_type_gate:live_blog_vs_straight_news` | herald-sun: World news live blog: US strikes Cuban military and naval base | : (0/20) | place:cuba | allowed | allowed | live_blog/straight_news |
+| 33 | Live blog | blocked | `piece_type_gate:live_blog_vs_straight_news` | herald-sun: World news live blog: US strikes Cuban military and naval base | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | live_blog/straight_news |
+| 34 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_opinion` | smh: What we know about the US strikes on Cuba | : (0/20) | place:cuba | allowed | allowed | analysis/opinion |
+| 37 | Stage/update | split | `no_shared_rare_entity` | the-age: Australians in Cuba deliver message of condemnation | : (0/20) | day:2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 45 | Opinion/analysis | split | `no_shared_rare_entity` | smh: What we know about the US strikes on Cuba | : (0/20) | day:2026-12-28 | allowed | allowed | analysis/analysis |
+| 46 | Opinion/analysis | blocked | `piece_type_gate:straight_news_vs_analysis` | the-australian: ‘Sad truth’: US strike brings four centuries of Spanish rule in Cuba b | : (0/20) | place:cuba | allowed | allowed | straight_news/analysis |
+| 47 | Opinion/analysis | blocked | `piece_type_gate:straight_news_vs_analysis` | the-australian: Seen and heard in wake of US strikes on Cuba | : (0/20) | place:cuba | allowed | allowed | straight_news/analysis |
+| 48 | Different event | blocked | `piece_type_gate:analysis_vs_straight_news` | smh: What we know about the US strikes on Cuba | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/straight_news |
+| 49 | Stage/update | blocked | `piece_type_gate:analysis_vs_straight_news` | smh: What we know about the US strikes on Cuba | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/straight_news |
+| 50 | Opinion/analysis | blocked | `piece_type_gate:straight_news_vs_live_blog` | guardian-au: Why has the US attacked Cuba, and what might happen next? | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/live_blog |
+| 51 | Live blog | blocked | `piece_type_gate:straight_news_vs_live_blog` | herald-sun: World news live blog: US strikes Cuban military and naval base | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/live_blog |
+| 52 | Stage/update | split | `no_shared_rare_entity` | the-age: Explosions heard in Havana after US strike | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 59 | Opinion/analysis | split | `no_shared_rare_entity` | the-age: What we know about the US strikes on Cuba | : (0/20) | day:2026-12-28 | allowed | allowed | analysis/analysis |
+| 60 | Stage/update | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Flight-Tracking Data Shows US Military Buildup Ahead of Reported Strik | : (0/20) | place:cuba | allowed | allowed | analysis/straight_news |
+| 61 | Opinion/analysis | split | `no_shared_rare_entity` | the-australian: ‘Sad truth’: US strike brings four centuries of Spanish rule in Cuba b | : (0/20) | place:cuba | allowed | allowed | analysis/analysis |
+| 62 | Opinion/analysis | blocked | `piece_type_gate:straight_news_vs_analysis` | the-australian: Trump targets fall of Cuban communist regime | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/analysis |
+| 63 | Stage/update | blocked | `piece_type_gate:analysis_vs_straight_news` | the-age: What we know about the US strikes on Cuba | : (0/20) | place:cuba | allowed | allowed | analysis/straight_news |
+| 64 | Stage/update | blocked | `piece_type_gate:analysis_vs_straight_news` | the-age: Timing of US attack ‘very questionable’ | : (0/20) | place:cuba | allowed | allowed | analysis/straight_news |
+| 65 | Stage/update | split | `no_shared_rare_entity` | the-age: Trump claiming drones could reach US ‘in a matter of minutes’ | : (0/20) | place:cuba | allowed | allowed | straight_news/straight_news |
+| 66 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_opinion` | the-australian: Australian gas buyers face surprise geopolitical risk after Cuba strik | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/opinion |
+| 67 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_opinion` | the-australian: Hegseth Compares Cuba Strike to Iran | : (0/20) | place:cuba | allowed | allowed | analysis/opinion |
+| 68 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_opinion` | the-australian: Trump gives shifting justifications for Cuba strikes | : (0/20) | place:cuba | allowed | allowed | analysis/opinion |
+| 69 | Live blog | blocked | `piece_type_gate:straight_news_vs_live_blog` | herald-sun: World news live blog: US strikes Cuban military and naval base | : (0/20) | place:cuba | allowed | allowed | straight_news/live_blog |
+| 70 | Live blog | blocked | `piece_type_gate:analysis_vs_live_blog` | herald-sun: World news live blog: US strikes Cuban military and naval base | : (0/20) | place:cuba | allowed | allowed | analysis/live_blog |
+| 71 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Australian gas buyers face surprise geopolitical risk after Cuba strik | : (0/20) | day:2026-12-28 | allowed | allowed | analysis/straight_news |
+| 72 | Stage/update | split | `no_shared_rare_entity` | smh: Explosions heard in Havana after US strike | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/straight_news |
+| 73 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Trump targets fall of Cuban communist regime | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/straight_news |
+| 74 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Seen and heard in wake of US strikes on Cuba | : (0/20) | place:cuba | allowed | allowed | analysis/straight_news |
+| 77 | Stage/update | blocked | `piece_type_gate:straight_news_vs_analysis` | the-australian: Protests erupt across Europe following US strikes on Cuba | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/analysis |
+| 79 | Opinion/analysis | blocked | `piece_type_gate:opinion_vs_straight_news` | the-australian: WSJ Opinion: Calling It ‘Phase One,’ Donald Trump Orders a Military St | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | opinion/straight_news |
+| 81 | Stage/update | blocked | `piece_type_gate:straight_news_vs_analysis` | the-age: Timing of US attack ‘very questionable’ | : (0/20) | place:cuba | allowed | allowed | straight_news/analysis |
+| 82 | Stage/update | split | `no_shared_rare_entity` | the-age: Explosions heard in Havana after US strike | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/straight_news |
+| 83 | Stage/update | split | `no_shared_rare_entity` | the-australian: Anthony Albanese breaks with Trump on Cuba in biggest foreign policy s | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 84 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Trump targets fall of Cuban communist regime | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/straight_news |
+| 85 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Trump targets fall of Cuban communist regime | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/straight_news |
+| 86 | Stage/update | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Hegseth Compares Cuba Strike to Iran | : (0/20) | place:cuba | allowed | allowed | analysis/straight_news |
+| 87 | Stage/update | split | `no_shared_rare_entity` | the-australian: Protests erupt across Europe following US strikes on Cuba | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 88 | Stage/update | blocked | `piece_type_gate:straight_news_vs_analysis` | the-australian: Protests erupt across Europe following US strikes on Cuba | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/analysis |
+| 89 | Stage/update | split | `no_shared_rare_entity` | the-age: Explosions heard in Havana after US strike | : (0/20) | place:havana | allowed | allowed | straight_news/straight_news |
+| 90 | Opinion/analysis | blocked | `piece_type_gate:opinion_vs_straight_news` | the-australian: WSJ Opinion: Calling It ‘Phase One,’ Donald Trump Orders a Military St | : (0/20) | day:2026-12-28 | allowed | allowed | opinion/straight_news |
+| 92 | Different event | split | `no_shared_rare_entity` | the-australian: Flight-Tracking Data Shows US Military Buildup Ahead of Reported Strik | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 93 | Different event | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Hegseth Compares Cuba Strike to Iran | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/straight_news |
+| 94 | Stage/update | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Trump gives shifting justifications for Cuba strikes | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/straight_news |
+| 95 | Stage/update | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: Trump gives shifting justifications for Cuba strikes | : (0/20) | place:cuba | allowed | allowed | analysis/straight_news |
+| 96 | Different event | split | `no_shared_rare_entity` | the-australian: Protests erupt across Europe following US strikes on Cuba | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 97 | Opinion/analysis | blocked | `piece_type_gate:analysis_vs_straight_news` | the-australian: ‘Sad truth’: US strike brings four centuries of Spanish rule in Cuba b | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | analysis/straight_news |
+| 98 | Different event | split | `no_shared_rare_entity` | the-australian: US allies and adversaries unite in condemnation of Donald Trump’s stri | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 99 | Stage/update | split | `no_shared_rare_entity` | smh: New video shows moment of US strikes | : (0/20) | day:2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 100 | Stage/update | split | `no_shared_rare_entity` | the-west-australian: US strike on Cuba met with global protest, condemnation | : (0/20) | place:cuba | allowed | allowed | straight_news/straight_news |
+| 101 | Stage/update | split | `no_shared_rare_entity` | the-age: New video shows moment of US strikes | : (0/20) | day:2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 102 | Stage/update | split | `no_shared_rare_entity` | the-west-australian: Trump defiant as protests against Cuba strike grow | : (0/20) | place:cuba | allowed | allowed | straight_news/straight_news |
+| 103 | Stage/update | split | `no_shared_rare_entity` | the-age: Explosions heard in Havana after US strike | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/straight_news |
+| 105 | Stage/update | split | `no_shared_rare_entity` | the-australian: Thousands of Cubans march in Havana to oppose US attack | : (0/20) | day:2026-12-28 | allowed | allowed | straight_news/straight_news |
+| 106 | Different event | split | `no_shared_rare_entity` | the-west-australian: Cuba rules out surrender amid US invasion threat | : (0/20) | place:cuba | allowed | allowed | straight_news/straight_news |
+| 107 | Different event | split | `no_shared_rare_entity` | the-west-australian: Cuba rules out surrender amid US invasion threat | : (0/20) | day:2026-12-27..2026-12-28 | allowed | allowed | straight_news/straight_news |
+| 108 | Opinion/analysis | blocked | `piece_type_gate:straight_news_vs_analysis` | the-west-australian: Cuba rules out surrender amid US invasion threat | : (0/20) | place:cuba | allowed | allowed | straight_news/analysis |
+| 109 | Different event | split | `no_shared_rare_entity` | the-west-australian: Cuba rules out surrender amid US invasion threat | : (0/20) | place:cuba | allowed | allowed | straight_news/straight_news |
+| 110 | Stage/update | split | `no_shared_rare_entity` | courier-mail: AFL star feared missing after man ‘failed to resurface’ in boat horror | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 121 | Stage/update | blocked | `no_shared_rare_entity` | daily-telegraph: AFL star feared missing is named after man ‘failed to resurface’ in bo | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 129 | Stage/update | split | `no_shared_rare_entity` | mercury: AFL star feared missing after man ‘failed to resurface’ in boat horror | : (0/20) | day:2026-12-28..2026-12-29 | allowed | allowed | straight_news/straight_news |
+| 146 | Different event | blocked | `not_groupable:region_only_subject` | herald-sun: Sydney shivers through coldest Christmas in 14 years as storms spark f | : (0/20) | day:2026-12-24..2026-12-25 | allowed | allowed | straight_news/straight_news |
+| 147 | Different event | blocked | `not_groupable:region_only_subject` | the-west-australian: Chaotic conditions level the field for Sydney to Hobart | : (0/20) | day:2026-12-24 | allowed | allowed | straight_news/straight_news |
+| 148 | Different event | blocked | `not_groupable:region_only_subject` | the-west-australian: Chaotic conditions level the field for Sydney to Hobart | : (0/20) | day:2026-12-24 | allowed | allowed | straight_news/straight_news |
+| 149 | Different event | blocked | `not_groupable:region_only_subject` | the-australian: Wild scenes as beachgoers lashed by massive wave at popular Sydney bea | : (0/20) | place:sydney | allowed | allowed | straight_news/straight_news |
+| 150 | Different event | blocked | `not_groupable:region_only_subject` | the-west-australian: Chaotic conditions level the field for Sydney to Hobart | : (0/20) | day:2026-12-24..2026-12-25 | allowed | allowed | straight_news/straight_news |
 
 ## Totals by fault
 
 | Fault | merged | blocked | split |
 |---|---:|---:|---:|
-| Different event | 4 | 6 | 3 |
+| Different event | 0 | 7 | 6 |
 | Live blog | 0 | 5 | 0 |
-| Opinion/analysis | 10 | 7 | 5 |
-| Stage/update | 16 | 3 | 8 |
+| Opinion/analysis | 0 | 19 | 3 |
+| Stage/update | 0 | 11 | 16 |
 
 ## Reason codes on wrong rows
 
 | Reason code | Rows |
 |---|---:|
-| `ok` | 30 |
-| `place_mismatch` | 8 |
-| `slot_or_grouping_split` | 8 |
-| `piece_type_mismatch:analysis_vs_straight_news` | 6 |
-| `region_only_subject` | 5 |
-| `piece_type_mismatch:straight_news_vs_live_blog` | 4 |
-| `piece_type_mismatch:live_blog_vs_straight_news` | 3 |
-| `piece_type_mismatch:opinion_vs_straight_news` | 2 |
-| `subject_mismatch:person:jarman_impey_vs_organisation:afl` | 1 |
+| `no_shared_rare_entity` | 26 |
+| `piece_type_gate:analysis_vs_straight_news` | 15 |
+| `piece_type_gate:straight_news_vs_analysis` | 7 |
+| `not_groupable:region_only_subject` | 5 |
+| `piece_type_gate:analysis_vs_opinion` | 4 |
+| `piece_type_gate:live_blog_vs_straight_news` | 3 |
+| `piece_type_gate:opinion_vs_straight_news` | 3 |
+| `piece_type_gate:straight_news_vs_live_blog` | 3 |
+| `piece_type_gate:analysis_vs_live_blog` | 1 |
