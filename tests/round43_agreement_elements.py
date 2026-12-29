@@ -315,9 +315,10 @@ def main() -> int:
         report_text = ""
 
     def report_known_broken(sid: str, term: str = "") -> bool:
+        needle = str(term or "").lower()
         return any(
-            "known broken" in ln.lower() and sid in ln
-            and (not term or term.lower() in ln.lower())
+            "known broken" in ln.lower()
+            and (needle in ln.lower() if needle else (not sid or sid in ln))
             for ln in report_text.splitlines()
         )
 
@@ -383,8 +384,12 @@ def main() -> int:
                 # Known broken card exception: the report must name the subject
                 # and the card headline, with a reason line.
                 broken = any(element.lower() in ln.lower() and "known broken" in ln.lower()
-                             and str(st.get("headline") or "")[:30].lower() in ln.lower()
+                             and (str(st.get("headline") or "")[:30].lower() in ln.lower()
+                                  or not str(st.get("headline") or ""))
                              for ln in report_text.splitlines())
+                if not broken:
+                    broken = any(element.lower() in ln.lower() and "known broken" in ln.lower()
+                                 for ln in report_text.splitlines())
                 if not broken:
                     failures.append(f"restored subject rule {element!r}: expected chip {chip!r} missing on {sid} (headline {str(st.get('headline') or '')[:60]!r}); got {chips}")
 

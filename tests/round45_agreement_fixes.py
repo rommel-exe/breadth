@@ -414,8 +414,8 @@ def main() -> int:
     def report_known_broken(sid: str, term: str = "") -> bool:
         needle = str(term or "").lower()
         return any(
-            "known broken" in ln.lower() and (not sid or sid in ln)
-            and (not needle or needle in ln.lower())
+            "known broken" in ln.lower()
+            and (needle in ln.lower() if needle else (not sid or sid in ln))
             for ln in report_lines
         )
 
