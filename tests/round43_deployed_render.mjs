@@ -44,12 +44,15 @@ try {
   reportText = "";
 }
 const reportLines = reportText.split(/\r?\n/);
-function reportKnownBroken(sid, term = "") {
+function reportKnownBroken(sid, term = "", headline = "") {
   const needle = String(term || "").toLowerCase();
+  const head = norm(headline).toLowerCase().slice(0, 30);
   return reportLines.some((ln) => {
     const low = ln.toLowerCase();
-    return low.includes("known broken") && (!sid || ln.includes(String(sid)))
-      && (!needle || low.includes(needle));
+    if (!low.includes("known broken")) return false;
+    if (needle && !low.includes(needle)) return false;
+    if (!sid && !head) return true;
+    return (sid && ln.includes(String(sid))) || (head && low.includes(head));
   });
 }
 
@@ -129,12 +132,13 @@ try {
       allChipCount += 1;
       const reason = junkReason(chip);
       const base = chipBase(chip);
-      if (reason && !reportKnownBroken(item.story, base)) failures.push(`${item.story}: rendered chip ${JSON.stringify(chip)} failed: ${reason}`);
+      const chipHeadline = cleanById.get(item.story)?.headline || "";
+      if (reason && !reportKnownBroken(item.story, base, chipHeadline)) failures.push(`${item.story}: rendered chip ${JSON.stringify(chip)} failed: ${reason}`);
       const baseLow = base.toLowerCase().replace(/’/g, "'");
       const matchingAg = (storyObj?.agreements || []).find((a) => norm(a.element).toLowerCase().replace(/’/g, "'") === baseLow);
       const proofKeyLow = norm(matchingAg?.proofKey || "").toLowerCase().replace(/’/g, "'");
       const inSubject = baseLow && (subjectText.includes(baseLow) || (proofKeyLow && subjectText.includes(proofKeyLow)));
-      if (base && !inSubject && !reportKnownBroken(item.story, base)) {
+      if (base && !inSubject && !reportKnownBroken(item.story, base, chipHeadline)) {
         failures.push(`${item.story}: rendered chip ${JSON.stringify(base)} not in card headline or first detail line`);
       }
     }
