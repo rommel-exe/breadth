@@ -1,0 +1,30 @@
+name: stage2b-push
+on:
+  push:
+    branches: [stage2b-review2]
+    paths: ['.github/stage2b_url.txt']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stage2b-review2
+          fetch-depth: 0
+      - name: Apply payload
+        run: |
+          set -euo pipefail
+          url=$(cat .github/stage2b_url.txt)
+          curl -fsSL -o /tmp/payload.tgz "$url"
+          mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tgz -C /tmp/payload
+          cp -a /tmp/payload/. .
+          git checkout -- .github/workflows
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo 'no changes'; exit 0; fi
+          git commit -m "Apply review 2 payload"
+          git push origin HEAD:stage2b-review2

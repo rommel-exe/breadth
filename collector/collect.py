@@ -16100,15 +16100,58 @@ def write_step_summary(health: dict) -> None:
         pass
 
 
-def check_health_cli() -> int:
-    """GitHub Actions entry point: annotate flagged outlets and fail on down feeds."""
+COLLECT_INTERVAL_MINUTES = 30
+INDEX_MAX_AGE_MINUTES = 2 * COLLECT_INTERVAL_MINUTES
+
+
+def index_freshness_problem(index: dict | None, now: datetime | None = None) -> str | None:
+    """Return a problem when the saved index timestamp is missing or too old.
+
+    The collector runs every 30 minutes. An index older than two intervals
+    means the pipeline that writes data has stopped, even when feeds look fine.
+    """
+    if not isinstance(index, dict):
+        return "index file is missing or has an unexpected shape"
+    updated = parse_iso(str(index.get("updated") or ""))
+    if updated is None:
+        return "index has no valid updated timestamp"
+    if updated.tzinfo is None:
+        updated = updated.replace(tzinfo=timezone.utc)
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    age_minutes = (current - updated).total_seconds() / 60.0
+    if age_minutes > INDEX_MAX_AGE_MINUTES:
+        return (
+            f"index updated {index.get('updated')} is {int(age_minutes)} minutes old "
+            f"(limit {INDEX_MAX_AGE_MINUTES} minutes, two collect intervals)"
+        )
+    return None
+
+
+def check_health_cli(
+    health_path: Path | None = None,
+    data_path: Path | None = None,
+    now: datetime | None = None,
+) -> int:
+    """GitHub Actions entry point: annotate flagged outlets and fail on down feeds or a stale index."""
+    health_target = Path(HEALTH_PATH if health_path is None else health_path)
+    data_target = Path(DATA_PATH if data_path is None else data_path)
     try:
-        health = json.loads(HEALTH_PATH.read_text(encoding="utf-8"))
+        health = json.loads(health_target.read_text(encoding="utf-8"))
         if not isinstance(health, dict) or not isinstance(health.get("outlets"), list):
             raise ValueError("health file has an unexpected shape")
     except Exception as exc:  # noqa: BLE001
         print(f"::error title=Feed health::Could not read docs/data/health.json: {exc}")
         return 1
+    try:
+        index = json.loads(data_target.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        print(f"::error title=Feed health::Could not read docs/data/index.json: {exc}")
+        return 1
+    freshness = index_freshness_problem(index, now)
+    if freshness:
+        print(f"::error title=Feed health::Stale data: {freshness}")
     for entry in health["outlets"]:
         if entry.get("healthy"):
             if entry.get("sourceNote"):
@@ -16122,6 +16165,10 @@ def check_health_cli() -> int:
         else:
             print(f"::warning title=Feed health: {entry.get('name')}::{reason}")
     print_health(health)
+    if freshness:
+        print(f"Data freshness: FAIL - {freshness}")
+        return 1
+    print(f"Data freshness: OK - index updated {index.get('updated')}")
     return 1 if health_should_fail(health) else 0
 
 
@@ -17275,13 +17322,24 @@ def write_articles_output(output: dict, feeds: list[dict], path: Path | None = N
     stories = _round29_apply_stories(stories)
     stories = _round30_apply_stories(stories)
     stories = _round24_attach_followups(stories)
+    for story in stories:
+        _round45_refresh_first_metrics(story)
     grouped_count = sum(1 for story in stories if int(story.get("outletCount") or 0) >= 2)
     single_count = len(stories) - grouped_count
     print(
         f"Grouping: {len(stories)} stories from {len(articles)} articles "
         f"({grouped_count} grouped, {single_count} single outlet)"
     )
-    time_errors = [problem for story in stories if (problem := minutes_ahead_problem(story))]
+    time_errors = []
+    for story in stories:
+        problem = minutes_ahead_problem(story)
+        if problem:
+            first = story.get("first") if isinstance(story.get("first"), dict) else {}
+            time_errors.append({
+                "id": str(story.get("id") or story.get("headline") or "unknown"),
+                "outlet": str(first.get("outlet") or ""),
+                "issues": [problem],
+            })
     if time_errors:
         report_validation_failures(time_errors)
         return False
