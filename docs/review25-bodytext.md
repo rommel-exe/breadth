@@ -70,7 +70,7 @@ Notes:
 - The 22 West Australian bodies came from the page's JSON-LD `articleBody` because the visible HTML was a subscription-page shell with no body `<p>` tags.
 - The 9 `empty` records are SMH/The Age pages whose HTML served no extractable body text to this fetcher. No text was invented.
 - The 5 AFR pages are short bodies with subscription strings and were recorded as `paywall`, not `ok`.
-- The sidecar is `docs/data/bodytext/2026-12-30.jsonl.gz` (99 rows, 22 KB).
+- The run wrote the sidecar to `docs/data/bodytext/2026-12-30.jsonl.gz` (99 rows, 39,886 bytes gzipped). It is generated output and is not committed to the branch.
 
 ## 5. Honest effect on grouping
 
@@ -107,4 +107,4 @@ Existing tests run and their output is reported in the task reply:
 - Could not read the local probe commit `21d5504` or its two files. The 99-article list was rebuilt from the fixture and matches every count in the brief.
 - Could not read the 58 News Corp articles with any of the three routes.
 - SMH and The Age returned 200 but no extractable body text with this HTML parser; they need a different extraction approach or are not usable this way.
-- Body text is stored only in `docs/data/bodytext/` and is not committed into `index.json` or the story shards. The live `collect.yml` workflow is not changed here.
+- Body text is written only to the gzipped sidecar under `docs/data/bodytext/`, not into `index.json` or the story shards. The live `collect.yml` workflow is not changed here.

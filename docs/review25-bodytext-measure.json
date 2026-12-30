@@ -1,5 +1,5 @@
 {
- "bodytext_file": "/workspace/chats/4c07ccca1a3a58a8aa405294/docs/data/bodytext/2026-12-30.jsonl.gz",
+ "bodytext_file": "docs/data/bodytext/2026-12-30.jsonl.gz",
  "probe_articles": 99,
  "bodytext_applied": 27,
  "bodytext_not_found_in_fixture": [],
@@ -142,31 +142,156 @@
   "blockedGroupsReady": 6,
   "blockedGroupsTotal": 25,
   "blockedGroupRows": [
-   {"group": 3, "typed": 2, "articles": 3, "ready": true},
-   {"group": 4, "typed": 1, "articles": 4, "ready": false},
-   {"group": 6, "typed": 3, "articles": 4, "ready": true},
-   {"group": 7, "typed": 0, "articles": 2, "ready": false},
-   {"group": 10, "typed": 1, "articles": 8, "ready": false},
-   {"group": 15, "typed": 0, "articles": 2, "ready": false},
-   {"group": 16, "typed": 0, "articles": 4, "ready": false},
-   {"group": 18, "typed": 0, "articles": 6, "ready": false},
-   {"group": 20, "typed": 0, "articles": 4, "ready": false},
-   {"group": 21, "typed": 3, "articles": 6, "ready": true},
-   {"group": 22, "typed": 0, "articles": 5, "ready": false},
-   {"group": 26, "typed": 0, "articles": 4, "ready": false},
-   {"group": 27, "typed": 0, "articles": 2, "ready": false},
-   {"group": 29, "typed": 0, "articles": 2, "ready": false},
-   {"group": 30, "typed": 0, "articles": 5, "ready": false},
-   {"group": 46, "typed": 3, "articles": 7, "ready": true},
-   {"group": 49, "typed": 1, "articles": 2, "ready": false},
-   {"group": 57, "typed": 1, "articles": 5, "ready": false},
-   {"group": 59, "typed": 0, "articles": 2, "ready": false},
-   {"group": 68, "typed": 0, "articles": 2, "ready": false},
-   {"group": 69, "typed": 0, "articles": 6, "ready": false},
-   {"group": 72, "typed": 2, "articles": 2, "ready": true},
-   {"group": 73, "typed": 4, "articles": 5, "ready": true},
-   {"group": 76, "typed": 0, "articles": 5, "ready": false},
-   {"group": 77, "typed": 0, "articles": 2, "ready": false}
+   {
+    "group": 3,
+    "typed": 2,
+    "articles": 3,
+    "ready": true
+   },
+   {
+    "group": 4,
+    "typed": 1,
+    "articles": 4,
+    "ready": false
+   },
+   {
+    "group": 6,
+    "typed": 3,
+    "articles": 4,
+    "ready": true
+   },
+   {
+    "group": 7,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 10,
+    "typed": 1,
+    "articles": 8,
+    "ready": false
+   },
+   {
+    "group": 15,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 16,
+    "typed": 0,
+    "articles": 4,
+    "ready": false
+   },
+   {
+    "group": 18,
+    "typed": 0,
+    "articles": 6,
+    "ready": false
+   },
+   {
+    "group": 20,
+    "typed": 0,
+    "articles": 4,
+    "ready": false
+   },
+   {
+    "group": 21,
+    "typed": 3,
+    "articles": 6,
+    "ready": true
+   },
+   {
+    "group": 22,
+    "typed": 0,
+    "articles": 5,
+    "ready": false
+   },
+   {
+    "group": 26,
+    "typed": 0,
+    "articles": 4,
+    "ready": false
+   },
+   {
+    "group": 27,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 29,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 30,
+    "typed": 0,
+    "articles": 5,
+    "ready": false
+   },
+   {
+    "group": 46,
+    "typed": 3,
+    "articles": 7,
+    "ready": true
+   },
+   {
+    "group": 49,
+    "typed": 1,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 57,
+    "typed": 1,
+    "articles": 5,
+    "ready": false
+   },
+   {
+    "group": 59,
+    "typed": 1,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 68,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 69,
+    "typed": 0,
+    "articles": 6,
+    "ready": false
+   },
+   {
+    "group": 72,
+    "typed": 2,
+    "articles": 2,
+    "ready": true
+   },
+   {
+    "group": 73,
+    "typed": 4,
+    "articles": 5,
+    "ready": true
+   },
+   {
+    "group": 76,
+    "typed": 0,
+    "articles": 5,
+    "ready": false
+   },
+   {
+    "group": 77,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   }
   ]
  }
 }
