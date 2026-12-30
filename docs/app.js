@@ -862,13 +862,18 @@ function renderFeed() {
     if (isStory(item)) return renderStoryCard(item, index);
     return renderSingleArticleCard(item, noteId);
   }).join("");
+  const showAllButton = state.loadingAll
+    ? `<button type="button" class="load-more load-all-stories" id="showAllStories" disabled>Loading all saved stories...</button>`
+    : `<button type="button" class="load-more load-all-stories" id="showAllStories">Show all saved stories</button>`;
   if (list.length > state.visible) {
-    html += `<div class="feed-actions"><button type="button" class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button><button type="button" class="load-more load-all-stories" id="showAllStories">Show all saved stories</button></div>`;
-  } else if (state.loadedShards < state.shards.length && !state.loadingAll) {
+    html += `<div class="feed-actions"><button type="button" class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button>${showAllButton}</div>`;
+  } else if (state.loadingAll) {
+    html += `<div class="feed-actions">${showAllButton}</div>`;
+  } else if (state.loadedShards < state.shards.length) {
     if (state.olderError) {
       html += `<p class="older-error" role="alert">${escapeHtml(state.olderError)}</p>`;
     }
-    html += `<button type="button" class="load-more load-older" id="loadOlder"${state.loadingOlder ? " disabled" : ""}>${state.loadingOlder ? "Loading older..." : "Load older"}</button>`;
+    html += `<div class="feed-actions"><button type="button" class="load-more load-older" id="loadOlder"${state.loadingOlder ? " disabled" : ""}>${state.loadingOlder ? "Loading older..." : "Load older"}</button>${showAllButton}</div>`;
   } else if (state.olderError) {
     html += `<p class="older-error" role="alert">${escapeHtml(state.olderError)}</p>`;
   }
@@ -900,7 +905,12 @@ function renderFeed() {
   }
   const showAllStories = $("showAllStories");
   if (showAllStories) {
-    showAllStories.addEventListener("click", () => {
+    showAllStories.addEventListener("click", async () => {
+      if (state.loadingAll) return;
+      if (state.loadedShards < state.shards.length) {
+        const loadedAll = await loadAllRemainingShards();
+        if (!loadedAll) return;
+      }
       const matches = filteredArticles();
       const wholeList = matches.length > WORST_CASE_STORY_LIMIT ? cappedStories(matches) : matches;
       state.visible = Math.max(state.visible, wholeList.length);

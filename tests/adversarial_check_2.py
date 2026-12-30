@@ -584,7 +584,7 @@ vm.runInContext(src + '\n;globalThis.__api = { init, state, loadNextShard, loadA
 const api = ctx.__api;
 (async () => {
   const out = {};
-  const read = () => ({ feed: els.feed.innerHTML, header: els.headerMeta.textContent, statusCls: els.feedStatus.className, statusText: els.feedStatus.textContent, resultCount: (els.resultCount || {}).textContent || '', cards: (els.feed.innerHTML.match(/<article class="/g) || []).length, hasLoadOlder: els.feed.innerHTML.includes('id="loadOlder"'), hasLoadMore: els.feed.innerHTML.includes('id="loadMore"'), showMoreLeft: ((els.feed.innerHTML.match(/Show more articles \((\d+) left\)/) || [])[1] || '') });
+  const read = () => ({ feed: els.feed.innerHTML, header: els.headerMeta.textContent, statusCls: els.feedStatus.className, statusText: els.feedStatus.textContent, resultCount: (els.resultCount || {}).textContent || '', cards: (els.feed.innerHTML.match(/<article class="/g) || []).length, hasLoadOlder: els.feed.innerHTML.includes('id="loadOlder"'), hasLoadMore: els.feed.innerHTML.includes('id="loadMore"'), hasShowAll: els.feed.innerHTML.includes('id="showAllStories"'), showAllDisabled: /<button[^>]*id="showAllStories"[^>]*\bdisabled\b/.test(els.feed.innerHTML), showAllText: (els.feed.innerHTML.match(/<button[^>]*id="showAllStories"[^>]*>([^<]*)<\/button>/) || [])[1] || '', showMoreLeft: ((els.feed.innerHTML.match(/Show more articles \((\d+) left\)/) || [])[1] || '') });
   const reset = () => { els.feed.innerHTML = ''; els.headerMeta.textContent = ''; els.feedStatus.textContent = ''; els.feedStatus.className = ''; if (els.resultCount) els.resultCount.textContent = ''; delete ctx.__mode; };
   mode = 'blocked'; payloads = basePayloads(); await api.init(); out.blocked = read();
   reset(); mode = 'index404'; await api.init(); out.notFound = read();
@@ -690,6 +690,30 @@ const api = ctx.__api;
   api.setMode('ok');
   await api.loadNextShard();
   out.r11OlderRetry = { ...read(), error: api.state.olderError, loadedShards: api.state.loadedShards };
+  reset(); mode = 'ok'; payloads = r11Payloads(); calls.length = 0; await api.init();
+  out.showAllFailBefore = read();
+  api.setMode('r11partial');
+  const showAllFailPromise = els.showAllStories._listeners.click();
+  out.showAllFailDuring = { ...read(), loading: api.state.loadingAll, loadedShards: api.state.loadedShards };
+  await showAllFailPromise;
+  out.showAllFailAfter = { ...read(), loading: api.state.loadingAll, error: api.state.allError, loadedShards: api.state.loadedShards, titles: api.state.articles.map((a) => a.title) };
+  api.setMode('ok');
+  await api.loadAllRemainingShards();
+  out.showAllFailRetry = { ...read(), loading: api.state.loadingAll, error: api.state.allError, loadedShards: api.state.loadedShards };
+  const realIndex = JSON.parse(fs.readFileSync('docs/data/index.json', 'utf8'));
+  const realPayloads = { 'index.json': realIndex };
+  for (const shard of realIndex.shards) realPayloads[shard.file] = JSON.parse(fs.readFileSync('docs/data/' + shard.file, 'utf8'));
+  realPayloads['outlets.json'] = JSON.parse(fs.readFileSync('docs/data/outlets.json', 'utf8'));
+  realPayloads['health.json'] = JSON.parse(fs.readFileSync('docs/data/health.json', 'utf8'));
+  reset(); mode = 'ok'; payloads = realPayloads; calls.length = 0; await api.init();
+  const realStoryTotal = realIndex.shards.reduce((sum, shard) => sum + (Number(shard.storyCount) || 0), 0);
+  out.showAllRealFirst = { ...read(), totalStories: api.state.totalStories, storyTotal: realStoryTotal, loadedShards: api.state.loadedShards, shardCount: api.state.shards.length };
+  const showAllRealPromise = els.showAllStories._listeners.click();
+  out.showAllRealDuring = { ...read(), loading: api.state.loadingAll, loadedShards: api.state.loadedShards, calls: calls.length };
+  els.showAllStories._listeners.click();
+  out.showAllRealDuringAgain = { ...read(), loading: api.state.loadingAll, loadedShards: api.state.loadedShards, calls: calls.length };
+  await showAllRealPromise;
+  out.showAllRealAfter = { ...read(), loading: api.state.loadingAll, loadedShards: api.state.loadedShards, shardCount: api.state.shards.length, totalStories: api.state.totalStories, storyTotal: realStoryTotal, visible: api.state.visible, calls: calls.length };
   console.log(JSON.stringify(out));
 })().catch((error) => console.log(JSON.stringify({ _error: error && error.stack || String(error) })));
 """
@@ -6203,6 +6227,53 @@ console.log(JSON.stringify({
         and not hard_failures,
         str(hard_failures[:4]),
     )
+    # 60. Show all saved stories loads every older shard in one press.
+    if init_probe is not None and "_error" not in init_probe:
+        real_first = init_probe.get("showAllRealFirst", {})
+        real_during = init_probe.get("showAllRealDuring", {})
+        real_again = init_probe.get("showAllRealDuringAgain", {})
+        real_after = init_probe.get("showAllRealAfter", {})
+        real_total = real_after.get("storyTotal", 0)
+        check(
+            "show all saved stories loads every older shard and shows the full real multi-shard total",
+            real_total > 0 and real_first.get("loadedShards") == 1 and real_first.get("shardCount", 0) > 1
+            and real_first.get("cards") == min(60, real_first.get("cards", 0))
+            and real_first.get("resultCount") == f"{real_first.get('cards')} shown in loaded stories of {real_total} total"
+            and real_during.get("loading") is True and real_during.get("cards") == real_first.get("cards")
+            and real_during.get("hasShowAll") is True and real_during.get("showAllDisabled") is True
+            and real_during.get("showAllText") == "Loading all saved stories..."
+            and "Loading older stories to check every saved story..." in real_during.get("feed", "")
+            and real_again.get("loading") is True and real_again.get("calls") == real_during.get("calls")
+            and real_after.get("loading") is False and real_after.get("loadedShards") == real_after.get("shardCount")
+            and real_after.get("cards") == real_total and real_after.get("totalStories") == real_total
+            and real_after.get("resultCount") == f"{real_total} shown of {real_total} total"
+            and real_after.get("hasLoadMore") is False and real_after.get("hasLoadOlder") is False
+            and real_after.get("hasShowAll") is False,
+            str([real_first, real_during, real_again, real_after]),
+        )
+        fail_before = init_probe.get("showAllFailBefore", {})
+        fail_during = init_probe.get("showAllFailDuring", {})
+        fail_after = init_probe.get("showAllFailAfter", {})
+        fail_retry = init_probe.get("showAllFailRetry", {})
+        check(
+            "show all saved stories keeps shown cards and shows retry when an older shard fails",
+            fail_before.get("cards") == 60
+            and fail_during.get("loading") is True and fail_during.get("showAllDisabled") is True
+            and "Loading older stories to check every saved story..." in fail_during.get("feed", "")
+            and fail_after.get("loading") is False and bool(fail_after.get("error"))
+            and fail_after.get("loadedShards") == 1 and fail_after.get("cards") == 60
+            and fail_after.get("resultCount") == "60 shown in loaded stories of 160 total"
+            and "Older stories could not load. Try again." in fail_after.get("feed", "")
+            and 'id="loadAllRetry"' in fail_after.get("feed", "")
+            and "Shared Age old 39" not in fail_after.get("feed", "")
+            and fail_retry.get("loading") is False and fail_retry.get("error") == ""
+            and fail_retry.get("loadedShards") == 3 and fail_retry.get("cards") == 160
+            and fail_retry.get("resultCount") == "160 shown of 160 total"
+            and fail_retry.get("hasLoadMore") is False and fail_retry.get("hasLoadOlder") is False
+            and fail_retry.get("hasShowAll") is False,
+            str([fail_before, fail_during, fail_after, fail_retry]),
+        )
+
     check(
         "offline test suite made no unexpected network calls",
         _NETWORK_GUARD["blocked"] == guard_calls_after_self_test and _NETWORK_GUARD["active"],
