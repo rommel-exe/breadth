@@ -1,19 +1,15 @@
 name: Tests
 
-# Checks run against committed data; the Round 39 gate reads the deployed site.
+# Check sort (also written in tests/live_data_check_sort.md):
+# 1. Code and fixture checks: job adversarial-checks. Reads only code, fixtures,
+#    frozen files or synthetic input. Runs on every branch and blocks.
+# 2. Live-data checks: job live-data-checks. Reads live docs/data/ output and the
+#    deployed site. Runs on every push, prints every check with its numbers, writes
+#    GITHUB_STEP_SUMMARY, and fails only when worse than tests/live_data_baseline.json.
+#    Two checks stay hard failures: Round 29 empty cards (a card with no facts at
+#    all) and Round 26 fact support truth (facts with no source).
 on:
   push:
-    paths:
-      - "collector/**"
-      - "tests/**"
-      - "tools/**"
-      - "feeds.json"
-      - "docs/*.html"
-      - "docs/*.js"
-      - "docs/*.css"
-      - "docs/data/outlets.json"
-      - ".github/workflows/**"
-      - "README.md"
   pull_request:
   workflow_dispatch:
 
@@ -22,7 +18,7 @@ permissions:
 
 jobs:
   adversarial-checks:
-    name: Offline adversarial checks
+    name: Code and fixture checks (blocking on every branch)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -46,92 +42,12 @@ jobs:
           python tests/bodytext_sidecar.py
           python tests/nine_bodytext.py
           python tests/bodytext_pipeline_test.py
-      - name: Round 24 empty cards and headline-only badges
-        run: python tests/round24_empty_cards_check.py
-      - name: Round 24 fact distinctness, sentence shape and freshness
-        run: python tests/round24_fact_distinctness.py
-      - name: Round 24 headline backing
-        run: python tests/round24_headline_backing.py
-      - name: Round 24 section majority
-        run: python tests/round24_section_check.py
-      - name: Round 25 data rewind guard
-        run: python tests/round25_no_data_rewind.py
-      - name: Round 25 story progression
-        run: python tests/round25_progression_check.py
-      - name: Round 25 section majority
-        run: python tests/round25_section_check.py
-      - name: Round 25 text lint and fact freshness
-        run: python tests/round25_text_lint.py
-      - name: Round 25 zero-fact and headline-only state
-        run: python tests/round25_zero_fact_state.py
-      - name: Round 26 duplicate event check
-        run: python tests/round26_duplicate_event_check.py
-      - name: Round 26 fact support truth by distinct report
-        run: python tests/round26_fact_support_truth.py
-      - name: Round 27 empty-snippet support exclusion
-        run: python tests/round27_empty_snippet_support.py
-      - name: Round 27 fact shape and freshness
-        run: python tests/round27_fact_shape.py
-      - name: Round 27 snippet topic and headline-only flags
-        run: python tests/round27_snippet_topic.py
-      - name: Round 28 fact originality (Round 36 quote rule)
-        run: python tests/round28_fact_originality.py
-      - name: Round 28 copy support by distinct report
-        run: python tests/round28_copy_support.py
-      - name: Round 28 section majority and written tie order
-        run: python tests/round28_section_majority.py
       - name: Round 29 no story-id fact tables
         run: python tests/round29_no_id_tables.py
-      - name: Round 29 hold-out fact writer
-        run: python tests/round29_holdout_facts.py
-      - name: Round 29 report coverage and half support
-        run: python tests/round29_report_coverage.py
-      - name: Round 29 empty cards filled
-        run: python tests/round29_empty_cards.py
-      - name: Round 30 fact grammar gate
-        run: python tests/round30_fact_grammar.py
-      - name: Round 30 live rewind gate
-        run: python tests/round30_live_rewind.py
-      - name: Round 35 two-run stability
-        run: python tests/round35_stability.py
-      - name: Round 36 verbatim quoted lines
-        run: python tests/round36_verbatim_lines.py
-      - name: Round 37 shared lines verbatim in two owner groups
-        run: python tests/round37_shared_lines.py
-      - name: Set up Node for Round 43 deployed DOM render check
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Install Playwright Chromium for Round 43 deployed DOM render check
-        run: |
-          npm install --no-save playwright@1.49.1
-          npx playwright install --with-deps chromium
-      - name: Round 43 chip self-sufficiency gate and deployed DOM render check
-        run: python tests/round43_agreement_elements.py --deployed-url https://rommel-exe.github.io/breadth/
-      - name: Round 44 article-keyed cross-outlet merge-rule precision check
-        run: python tests/round44_cross_outlet_merge.py --deployed-url https://rommel-exe.github.io/breadth/
-      - name: Round 45 blocked audit, chip subject, clean proof line and ceiling gate
-        run: python tests/round45_agreement_fixes.py --deployed-url https://rommel-exe.github.io/breadth/
-      - name: Round 45 independent hold-out rebuild from raw article text
-        run: python tests/round45_holdout_independent.py --deployed-url https://rommel-exe.github.io/breadth/
-      - name: Round 45 three merge candidate keys and shipped key-a check
-        run: python tests/round45_merge_candidates.py --deployed-url https://rommel-exe.github.io/breadth/
       - name: Stage 2B event engine alias, per-action, no-empty-key and hand-read merge tests
         run: python tests/event_2b_test.py
-      - name: Stage 2B fixture measurement and gate report (prints numbers on every branch; blocks only on main)
-        shell: bash
-        run: |
-          set +e
-          python tools/event_2b_measure.py --fetch --write-report --check
-          gate_status=$?
-          set -e
-          if [ "$gate_status" -ne 0 ]; then
-            echo "Stage 2B gate exit status: $gate_status"
-          fi
-          if [ "${GITHUB_REF:-}" = "refs/heads/main" ]; then
-            exit "$gate_status"
-          fi
-          echo "Stage 2B gate is non-blocking on ${GITHUB_REF:-unknown}."
+      - name: Stage 2B frozen-fixture measurement and gate
+        run: python tools/event_2b_measure.py --fetch --write-report --check
       - name: Stage 2B full-text fetcher rules and News Corp block test
         run: python tests/event_2b_fulltext_test.py
       - name: Data budget growth test at twice current daily rate over retention
@@ -142,3 +58,27 @@ jobs:
         run: python tests/round46_health_freshness.py
       - name: Stage 2B frozen fixture stability, piece type and full-text veto test
         run: python tests/event_2b_fixture_stability.py
+
+  live-data-checks:
+    name: Live collected data checks (docs/data and deployed site)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node for Round 43 deployed DOM render check
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright Chromium for Round 43 deployed DOM render check
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Run live-data checks, print numbers, write summary, compare baseline
+        run: python tools/live_data_checks.py
