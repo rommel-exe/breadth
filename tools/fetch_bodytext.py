@@ -28,6 +28,9 @@ def load_articles(input_path: str | None) -> list[dict]:
         doc = json.loads(Path(input_path).read_text(encoding='utf-8'))
         if isinstance(doc, dict):
             articles = doc.get('articles') or doc.get('records') or []
+            if isinstance(articles, dict):
+                # Fixture form: {link: {link, outlet, ...}}.
+                articles = list(articles.values())
         else:
             articles = doc
         out = []
@@ -69,15 +72,17 @@ def main(argv: list[str] | None = None) -> int:
         timeout=args.timeout,
     )
     records = fetcher.fetch_articles(articles, limit=args.limit)
-    rows = B.write_jsonl_gz(records, out_path)
+    rows = B.write_sidecar(records, out_path)
     summary = B.summarize(records)
     print(f'bodytext file={out_path} rows_in_file={rows} fetched={summary["total"]} requests={fetcher.requests}')
     print('status ' + ' '.join(f'{key}={summary["by_status"].get(key, 0)}' for key in B.STATUSES))
     if not args.quiet:
         for outlet in sorted(summary['by_outlet']):
             row = summary['by_outlet'][outlet]
-            rate = row['ok'] / row['total'] if row['total'] else 0.0
-            print(f'outlet {outlet} ok={row["ok"]}/{row["total"]} read_rate={rate:.3f}')
+            print(
+                f'outlet {outlet} total={row["total"]} ok={row["ok"]} '
+                f'blocked={row["blocked"]} paywall={row["paywall"]} error={row["error"]}'
+            )
     return 0
 
 
