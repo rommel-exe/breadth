@@ -97,10 +97,13 @@ def main() -> int:
     empty_html = page('<script>var x = "not article text";</script><style>.x{}</style>')
     client = FakeClient([(200, empty_html, {'content-type': 'text/html'}, 'https://example.test/empty')])
     record = B.BodyTextFetcher(client=client).fetch('https://example.test/empty')
+    empty_row = B.sidecar_row(record)
     check(
         'empty body',
         B.extract_body(empty_html) == '' and record['status'] == 'empty'
-        and record['text'] == '' and record['chars'] == 0,
+        and record['text'] == '' and record['chars'] == 0
+        and empty_row['status'] == 'error' and empty_row['textKind'] == 'none'
+        and empty_row['textChars'] == 0,
         f"status={record['status']}",
     )
 
@@ -164,6 +167,31 @@ def main() -> int:
         len(client.calls) == 3 and record['status'] == 'error'
         and record['text'] == '' and record['http_status'] == 503,
         f"requests={len(client.calls)} status={record['status']}",
+    )
+
+    # 9. A gallery page with no body text is no_article, not a failed article
+    # and never textKind=full with zero characters.
+    gallery_url = 'https://www.theguardian.com/news/gallery/2026/dec/30/sample-photos-of-the-day'
+    gallery_html = page(
+        '<title>Photos of the day</title>'
+        '<div class="gallery" data-component="gallery"><div class="gallery-item">'
+        '<img src="photo.jpg" alt="A photo"></div></div>'
+    )
+    client = FakeClient([(200, gallery_html, {'content-type': 'text/html'}, gallery_url)])
+    record = B.BodyTextFetcher(client=client).fetch(gallery_url)
+    row = B.sidecar_row(record)
+    check(
+        'gallery page comes back no_article with textKind=none',
+        record['status'] == 'no_article' and row['status'] == 'no_article'
+        and row['reason'] == 'no_article' and row['textKind'] == 'none'
+        and row['text'] == '' and row['textChars'] == 0,
+        f"status={row['status']} reason={row['reason']} kind={row['textKind']}",
+    )
+    check(
+        'no zero-text row can carry textKind=full',
+        not (row['textChars'] == 0 and row['textKind'] == 'full')
+        and not (empty_row['textChars'] == 0 and empty_row['textKind'] == 'full')
+        and not (paywall_row['textChars'] == 0 and paywall_row['textKind'] == 'full'),
     )
 
     if failed:

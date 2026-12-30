@@ -58,9 +58,34 @@ STATUSES = (
     'ok',
     'blocked_bot',
     'paywall',
+    'no_article',
     'empty',
     'error',
     'not_attempted',
+)
+
+TEXT_KINDS = ('full', 'standfirst', 'none')
+
+# URL paths and page markers for pages that are not articles: photo galleries,
+# cartoons, video pages and live indexes. Used only when no body text is found.
+NON_ARTICLE_PATH_RE = re.compile(
+    r'(?:^|/)(?:gallery|galleries|videos?|cartoons?)(?:/|$|[-_])'
+    r'|(?:^|/)(?:live|live-coverage|live-index|live-news)(?:/|$)'
+    r'|best-of-cartoons|cartoons-of-the-week',
+    re.I,
+)
+NO_ARTICLE_HTML_RE = re.compile(
+    r'(?i)(?:"@type"\s*:\s*"(?:ImageGallery|Gallery|VideoObject)"'
+    r'|data-component=["\'][^"\']*(?:gallery|video|cartoon|live-blog|live-index)'
+    r'|class=["\'][^"\']*\b(?:photo-gallery|image-gallery|gallery-page|cartoon-gallery|video-page|live-index)\b)'
+)
+NO_ARTICLE_TITLE_MARKERS = (
+    'cartoon',
+    'photo gallery',
+    'photos of the day',
+    'best photographs',
+    'picture gallery',
+    'photo essay',
 )
 
 PAYWALL_MARKERS = (
@@ -600,6 +625,25 @@ def is_paywall(body_text: str, page_text: str) -> bool:
     return any(marker in low for marker in PAYWALL_MARKERS)
 
 
+def is_non_article_page(url: str, page_html: str = '', title: str = '') -> bool:
+    """True for gallery, cartoon, video or live-index pages, not articles."""
+    try:
+        path = urllib.parse.urlparse(str(url or '').strip()).path
+    except Exception:
+        path = ''
+    if path and NON_ARTICLE_PATH_RE.search(path):
+        return True
+    title_text = str(title or extract_title(page_html or '')).strip().lower()
+    if title_text:
+        if any(marker in title_text for marker in NO_ARTICLE_TITLE_MARKERS):
+            return True
+        if re.match(r'^(?:video|watch|live)\s*[:\-|]', title_text):
+            return True
+    if page_html and NO_ARTICLE_HTML_RE.search(page_html):
+        return True
+    return False
+
+
 def page_visible_text(page_html: str) -> str:
     parser = _BodyParser()
     try:
@@ -675,14 +719,20 @@ def make_record(
 ) -> dict:
     if status not in STATUSES:
         raise ValueError(f'unknown body text status: {status}')
-    if text_kind not in ('full', 'standfirst'):
+    if text_kind not in TEXT_KINDS:
         raise ValueError(f'unknown text kind: {text_kind}')
     # Keep text for ok rows and for standfirst-only paywall rows. Never store
-    # text for other paywall, blocked or error rows.
+    # text for other paywall, blocked, no-article or error rows.
     if status != 'ok' and text_kind != 'standfirst':
         text = ''
         chars = 0
-    if text and not chars:
+    if text_kind == 'none':
+        text = ''
+        chars = 0
+    if not text:
+        text_kind = 'none'
+        chars = 0
+    elif text and not chars:
         chars = len(text)
     record = {
         'url': str(url or ''),
@@ -832,9 +882,16 @@ class BodyTextFetcher:
                                      content_type=content_type, fetched_at=fetched_at,
                                      outlet=outlet, teaser_chars=len(body))
             elif len(body) < MIN_BODY_CHARS:
-                record = make_record(url, 'empty', http_status=http_status, final_url=final_url,
-                                     content_type=content_type, fetched_at=fetched_at,
-                                     error=None if not body else 'short_body', outlet=outlet)
+                title = extract_title(page_html)
+                if is_non_article_page(url, page_html, title):
+                    record = make_record(url, 'no_article', http_status=http_status, final_url=final_url,
+                                         content_type=content_type, fetched_at=fetched_at,
+                                         error='no_article', outlet=outlet, title=title)
+                else:
+                    record = make_record(url, 'empty', http_status=http_status, final_url=final_url,
+                                         content_type=content_type, fetched_at=fetched_at,
+                                         error=None if not body else 'short_body', outlet=outlet,
+                                         title=title)
             else:
                 text = body[:self.max_chars]
                 record = make_record(url, 'ok', http_status=http_status, final_url=final_url,
@@ -914,6 +971,7 @@ def write_jsonl_gz(records: list[dict], path: str | Path) -> int:
 SIDECAR_STATUS = {
     'ok': 'ok',
     'paywall': 'paywall',
+    'no_article': 'no_article',
     'blocked_bot': 'blocked',
     'empty': 'error',
     'error': 'error',
@@ -924,14 +982,18 @@ SIDECAR_STATUS = {
 def sidecar_row(record: dict) -> dict:
     """Convert a fetcher record to the stored sidecar row schema."""
     status = SIDECAR_STATUS.get(str(record.get('status') or 'error'), 'error')
-    text_kind = record.get('text_kind') or ('standfirst' if status == 'paywall' else 'full')
-    if text_kind not in ('full', 'standfirst'):
-        text_kind = 'full'
     text = record.get('text') or ''
+    text_kind = record.get('text_kind') or ('standfirst' if status == 'paywall' else 'full')
     if status != 'ok' and text_kind != 'standfirst':
         text = ''
+    if not text:
+        text_kind = 'none'
+    elif text_kind not in ('full', 'standfirst'):
+        text_kind = 'full' if status == 'ok' else 'standfirst'
     reason = str(record.get('error') or record.get('status') or '')
-    if status == 'paywall' and text_kind == 'standfirst' and text:
+    if status == 'no_article':
+        reason = 'no_article'
+    elif status == 'paywall' and text_kind == 'standfirst' and text:
         reason = 'standfirst_only'
     elif status == 'paywall' and record.get('teaser_chars'):
         reason = f'paywall:teaser_chars={int(record["teaser_chars"])}'
@@ -947,6 +1009,33 @@ def sidecar_row(record: dict) -> dict:
         'text': text,
         'textChars': len(text),
     }
+
+
+def normalize_sidecar_row(row: dict) -> dict:
+    """Repair old labels: zero text is textKind=none and non-articles get no_article."""
+    out = dict(row or {})
+    text = str(out.get('text') or '')
+    status = str(out.get('status') or 'error')
+    reason = str(out.get('reason') or '')
+    kind = str(out.get('textKind') or '')
+    if not text:
+        out['text'] = ''
+        out['textChars'] = 0
+        out['textKind'] = 'none'
+        if status in ('error', 'empty') and reason in ('empty', 'short_body', ''):
+            if is_non_article_page(str(out.get('link') or ''), '', str(out.get('title') or '')):
+                out['status'] = 'no_article'
+                out['reason'] = 'no_article'
+        elif status == 'no_article':
+            out['reason'] = 'no_article'
+        return out
+    out['text'] = text
+    out['textChars'] = len(text)
+    if kind not in ('full', 'standfirst'):
+        out['textKind'] = 'full' if status == 'ok' else 'standfirst'
+    if status == 'no_article':
+        out['status'] = 'ok' if out.get('textKind') == 'full' else 'paywall'
+    return out
 
 
 def write_sidecar(records: list[dict], path: str | Path) -> int:
@@ -980,7 +1069,7 @@ def summarize(records: list[dict]) -> dict:
         by_status[status] = by_status.get(status, 0) + 1
         outlet = str(record.get('outlet') or 'unknown')
         row = by_outlet.setdefault(
-            outlet, {'total': 0, 'ok': 0, 'blocked': 0, 'paywall': 0, 'error': 0}
+            outlet, {'total': 0, 'ok': 0, 'blocked': 0, 'paywall': 0, 'no_article': 0, 'error': 0}
         )
         row['total'] += 1
         mapped = SIDECAR_STATUS.get(status, 'error')

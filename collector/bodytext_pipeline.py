@@ -286,9 +286,13 @@ def write_report(path: str | Path, summary: dict) -> None:
         f"- Skipped by cap: {summary.get('skipped_cap', 0)}",
         f"- Skipped blocked domain: {summary.get('skipped_blocked', 0)}",
         f"- Not attempted (time budget): {summary.get('not_attempted', 0)}",
+        f"- Text kinds fetched: full={summary.get('text_full', 0)}, "
+        f"standfirst={summary.get('text_standfirst', 0)}, none={summary.get('text_none', 0)}",
+        f"- Day file text kinds: full={summary.get('day_full', 0)}, "
+        f"standfirst={summary.get('day_standfirst', 0)}, none={summary.get('day_none', 0)}",
         f"- Results: ok={summary.get('status_ok', 0)}, paywall={summary.get('status_paywall', 0)}, "
-        f"standfirst={summary.get('status_standfirst', 0)}, blocked={summary.get('status_blocked', 0)}, "
-        f"error={summary.get('status_error', 0)}",
+        f"standfirst={summary.get('status_standfirst', 0)}, no_article={summary.get('status_no_article', 0)}, "
+        f"blocked={summary.get('status_blocked', 0)}, error={summary.get('status_error', 0)}",
         '',
         '## Per-outlet windows',
         '',
@@ -370,8 +374,13 @@ def run_pipeline(
         fetcher = B.BodyTextFetcher(max_retries=0, max_seconds=max_seconds)
 
     status_counts: Counter = Counter()
+    text_kind_counts: Counter = Counter()
     new_rows: list[dict] = []
+    existing_rows: list[dict] = []
+    normalized_existing: list[dict] = []
     if not dry_run:
+        existing_rows = load_day_rows(day_path)
+        normalized_existing = [B.normalize_sidecar_row(row) for row in existing_rows]
         for candidate in selected:
             link = candidate['link']
             outlet = candidate['outlet']
@@ -395,13 +404,13 @@ def run_pipeline(
             stats = per_outlet.setdefault(outlet, _empty_stats())
             stats['fetched'] += 1
             status_counts[status] += 1
+            text_kind_counts[str(row.get('textKind') or 'none')] += 1
             if row.get('textKind') == 'standfirst':
                 status_counts['standfirst'] += 1
-        if new_rows:
-            existing_rows = load_day_rows(day_path)
-            merged_by_link = {str(row.get('link')): row for row in existing_rows if row.get('link')}
+        if new_rows or normalized_existing != existing_rows:
+            merged_by_link = {str(row.get('link')): row for row in normalized_existing if row.get('link')}
             order: list[str] = []
-            for row in existing_rows + new_rows:
+            for row in normalized_existing + new_rows:
                 link = str(row.get('link') or '')
                 if link and link not in order:
                     order.append(link)
@@ -411,8 +420,11 @@ def run_pipeline(
 
     if dry_run:
         fetched = 0
+        day_rows_for_counts = load_day_rows(day_path)
     else:
         fetched = len(new_rows)
+        day_rows_for_counts = load_day_rows(day_path)
+    day_kind_counts = Counter(str(row.get('textKind') or 'none') for row in day_rows_for_counts)
     try:
         day_display = str(day_path.resolve().relative_to(ROOT))
     except ValueError:
@@ -433,9 +445,16 @@ def run_pipeline(
         'skipped_blocked': _sum_stats(per_outlet, 'skipped_blocked'),
         'not_attempted': _sum_stats(per_outlet, 'not_attempted'),
         'per_outlet': per_outlet,
+        'text_full': text_kind_counts.get('full', 0),
+        'text_standfirst': text_kind_counts.get('standfirst', 0),
+        'text_none': text_kind_counts.get('none', 0),
+        'day_full': day_kind_counts.get('full', 0),
+        'day_standfirst': day_kind_counts.get('standfirst', 0),
+        'day_none': day_kind_counts.get('none', 0),
         'status_ok': status_counts.get('ok', 0),
         'status_paywall': status_counts.get('paywall', 0),
         'status_standfirst': status_counts.get('standfirst', 0),
+        'status_no_article': status_counts.get('no_article', 0),
         'status_blocked': status_counts.get('blocked_bot', 0) + status_counts.get('blocked', 0),
         'status_error': status_counts.get('error', 0),
     }

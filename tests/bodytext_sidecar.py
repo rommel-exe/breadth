@@ -45,7 +45,11 @@ def main() -> int:
         checks = [
             ('row count', rows == 4 and len(lines) == 4),
             ('required keys on every row', all(required <= set(row) for row in lines)),
-            ('textKind is full or standfirst on every row', all(row['textKind'] in ('full', 'standfirst') for row in lines)),
+            ('textKind is full, standfirst or none on every row', all(row['textKind'] in ('full', 'standfirst', 'none') for row in lines)),
+            ('no zero-text row carries textKind=full', all(row['textChars'] > 0 or row['textKind'] != 'full' for row in lines)),
+            ('no-text rows use textKind=none', by_link['https://example.test/blocked']['textKind'] == 'none'
+             and by_link['https://example.test/paywall']['textKind'] == 'none'
+             and by_link['https://example.test/empty']['textKind'] == 'none'),
             ('ok row keeps title and text', by_link['https://example.test/ok']['status'] == 'ok'
              and by_link['https://example.test/ok']['textKind'] == 'full'
              and by_link['https://example.test/ok']['title'] == 'An OK story'
@@ -60,6 +64,32 @@ def main() -> int:
              and by_link['https://example.test/paywall']['textChars'] == 0),
             ('empty row maps to error', by_link['https://example.test/empty']['status'] == 'error'
              and by_link['https://example.test/empty']['text'] == ''),
+            ('old zero-text full row normalises to none and no_article for a gallery',
+             B.normalize_sidecar_row({
+                 'link': 'https://www.theguardian.com/news/gallery/2026/dec/30/sample',
+                 'status': 'error', 'reason': 'empty', 'textKind': 'full',
+                 'text': '', 'textChars': 0, 'title': '',
+             })['textKind'] == 'none'
+             and B.normalize_sidecar_row({
+                 'link': 'https://www.theguardian.com/news/gallery/2026/dec/30/sample',
+                 'status': 'error', 'reason': 'empty', 'textKind': 'full',
+                 'text': '', 'textChars': 0, 'title': '',
+             })['reason'] == 'no_article'
+             and B.normalize_sidecar_row({
+                 'link': 'https://www.theguardian.com/news/gallery/2026/dec/30/sample',
+                 'status': 'error', 'reason': 'empty', 'textKind': 'full',
+                 'text': '', 'textChars': 0, 'title': '',
+             })['status'] == 'no_article'
+             and B.normalize_sidecar_row({
+                 'link': 'https://example.test/error', 'status': 'error',
+                 'reason': 'http_404', 'textKind': 'full', 'text': '',
+                 'textChars': 0, 'title': '',
+             })['textKind'] == 'none'
+             and B.normalize_sidecar_row({
+                 'link': 'https://example.test/error', 'status': 'error',
+                 'reason': 'http_404', 'textKind': 'full', 'text': '',
+                 'textChars': 0, 'title': '',
+             })['status'] == 'error'),
         ]
         failed = 0
         for index, (name, ok) in enumerate(checks, 1):
