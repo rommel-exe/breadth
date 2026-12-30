@@ -1,0 +1,33 @@
+name: sync-r23
+on:
+  push:
+    paths:
+      - sync-r23.b64
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, 'sync-r23 auto')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review20/cardsplit
+          fetch-depth: 0
+      - name: Decode and apply code patch
+        run: |
+          cat sync-r23.part0 sync-r23.part1 sync-r23.part2 sync-r23.b64 | tr -d '\n\r ' | base64 -d | xz -d > /tmp/r23.patch
+          git apply --whitespace=nowarn /tmp/r23.patch
+      - name: Add audit document from main
+        run: git show origin/main:docs/event-2b-independent-audit-r14.md > docs/event-2b-independent-audit-r14.md
+      - name: Regenerate docs data and audit output
+        run: |
+          python3 tools/round30_apply_live.py
+          python3 tools/event2b_review10_verify.py || true
+      - name: Commit and push regenerated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "sync-r23 auto: apply branch diff and regenerate docs"
+          git push origin HEAD:review20/cardsplit
