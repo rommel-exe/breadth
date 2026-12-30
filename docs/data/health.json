@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T12:31:24Z",
+      "lastNewAt": "2026-12-30T13:02:42Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T11:02:04Z",
+      "lastNewAt": "2026-12-30T13:02:42Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T11:02:04Z",
+      "lastNewAt": "2026-12-30T13:02:42Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T12:31:24Z",
+      "lastNewAt": "2026-12-30T13:02:42Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,10 +112,10 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T12:01:06Z",
+      "lastNewAt": "2026-12-30T13:02:42Z",
       "noNew24h": false,
-      "backup429": 34,
-      "backup429Day": "2026-12-30"
+      "backup429": 1,
+      "backup429Day": "2026-12-31"
     },
     {
       "outlet": "herald-sun",
@@ -128,10 +128,10 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T12:01:06Z",
+      "lastNewAt": "2026-12-30T13:02:42Z",
       "noNew24h": false,
-      "backup429": 34,
-      "backup429Day": "2026-12-30"
+      "backup429": 1,
+      "backup429Day": "2026-12-31"
     },
     {
       "outlet": "daily-telegraph",
@@ -149,8 +149,8 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T11:31:18Z",
       "noNew24h": false,
-      "backup429": 36,
-      "backup429Day": "2026-12-30"
+      "backup429": 1,
+      "backup429Day": "2026-12-31"
     },
     {
       "outlet": "courier-mail",
@@ -166,10 +166,10 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T11:31:18Z",
+      "lastNewAt": "2026-12-30T13:02:42Z",
       "noNew24h": false,
-      "backup429": 36,
-      "backup429Day": "2026-12-30"
+      "backup429": 1,
+      "backup429Day": "2026-12-31"
     },
     {
       "outlet": "advertiser",
@@ -185,10 +185,10 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T12:01:06Z",
+      "lastNewAt": "2026-12-30T13:02:42Z",
       "noNew24h": false,
-      "backup429": 38,
-      "backup429Day": "2026-12-30"
+      "backup429": 1,
+      "backup429Day": "2026-12-31"
     },
     {
       "outlet": "mercury",
@@ -206,8 +206,8 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T09:01:46Z",
       "noNew24h": false,
-      "backup429": 39,
-      "backup429Day": "2026-12-30"
+      "backup429": 1,
+      "backup429Day": "2026-12-31"
     }
   ]
 }
