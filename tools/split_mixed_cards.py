@@ -729,6 +729,16 @@ def split_cards(cards: list[dict]):
         out = R25H.merge_cards_exact_headline(out)
     except Exception:
         pass
+    # Review 25 attempt: add one action pair to the stage table.
+    try:
+        import sys
+        cdir = str(ROOT / 'collector')
+        if cdir not in sys.path:
+            sys.path.insert(0, cdir)
+        import review25_action_pairs as R25A
+        out = R25A.merge_cards_action_pairs(out)
+    except Exception:
+        pass
     return out, splits
 
 
