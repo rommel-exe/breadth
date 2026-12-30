@@ -1,0 +1,154 @@
+{
+ "routes": [
+  {
+   "outlet": "courier-mail",
+   "base_url": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+   "route": "normal",
+   "target_url": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72"
+  },
+  {
+   "outlet": "courier-mail",
+   "base_url": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+   "route": "amp",
+   "target_url": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72?amp",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72?amp"
+  },
+  {
+   "outlet": "courier-mail",
+   "base_url": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+   "route": "www_toggle",
+   "target_url": "https://couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72"
+  },
+  {
+   "outlet": "herald-sun",
+   "base_url": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+   "route": "normal",
+   "target_url": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3"
+  },
+  {
+   "outlet": "herald-sun",
+   "base_url": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+   "route": "amp",
+   "target_url": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3?amp",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3?amp"
+  },
+  {
+   "outlet": "herald-sun",
+   "base_url": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+   "route": "www_toggle",
+   "target_url": "https://heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3"
+  },
+  {
+   "outlet": "daily-telegraph",
+   "base_url": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "normal",
+   "target_url": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+  },
+  {
+   "outlet": "daily-telegraph",
+   "base_url": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "amp",
+   "target_url": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984?amp",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984?amp"
+  },
+  {
+   "outlet": "daily-telegraph",
+   "base_url": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "www_toggle",
+   "target_url": "https://dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+  },
+  {
+   "outlet": "advertiser",
+   "base_url": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "normal",
+   "target_url": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+  },
+  {
+   "outlet": "advertiser",
+   "base_url": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "amp",
+   "target_url": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984?amp",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984?amp"
+  },
+  {
+   "outlet": "advertiser",
+   "base_url": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "www_toggle",
+   "target_url": "https://adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+  },
+  {
+   "outlet": "the-australian",
+   "base_url": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "normal",
+   "target_url": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+  },
+  {
+   "outlet": "the-australian",
+   "base_url": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "amp",
+   "target_url": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984?amp",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984?amp"
+  },
+  {
+   "outlet": "the-australian",
+   "base_url": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "route": "www_toggle",
+   "target_url": "https://theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "status": "blocked_bot",
+   "http_status": 403,
+   "chars": 0,
+   "final_url": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "bodytext_file": "docs/data/bodytext/2026-12-30.jsonl.gz",
+ "probe_articles": 99,
+ "bodytext_applied": 27,
+ "bodytext_not_found_in_fixture": [],
+ "status_counts": {
+  "blocked_bot": 58,
+  "ok": 27,
+  "paywall": 5,
+  "empty": 9
+ },
+ "outlets": {
+  "advertiser": {
+   "total": 8,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "blocked_bot": 8
+   }
+  },
+  "afr": {
+   "total": 5,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "paywall": 5
+   }
+  },
+  "courier-mail": {
+   "total": 10,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "blocked_bot": 10
+   }
+  },
+  "daily-telegraph": {
+   "total": 9,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "blocked_bot": 9
+   }
+  },
+  "guardian-au": {
+   "total": 5,
+   "ok": 5,
+   "read_rate": 1.0,
+   "statuses": {
+    "ok": 5
+   }
+  },
+  "herald-sun": {
+   "total": 12,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "blocked_bot": 12
+   }
+  },
+  "mercury": {
+   "total": 7,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "blocked_bot": 7
+   }
+  },
+  "smh": {
+   "total": 4,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "empty": 4
+   }
+  },
+  "the-age": {
+   "total": 5,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "empty": 5
+   }
+  },
+  "the-australian": {
+   "total": 12,
+   "ok": 0,
+   "read_rate": 0.0,
+   "statuses": {
+    "blocked_bot": 12
+   }
+  },
+  "the-west-australian": {
+   "total": 22,
+   "ok": 22,
+   "read_rate": 1.0,
+   "statuses": {
+    "ok": 22
+   }
+  }
+ },
+ "baseline": {
+  "recall81": 25,
+  "recall68": 23,
+  "wrongMergedPairs": 24,
+  "unlabelledMergedPairs": 569,
+  "cards": 453,
+  "confirmedPrecision": 0.9835616438356164,
+  "cardPrecision": 0.7726269315673289,
+  "blockedGroupsReady": 1,
+  "blockedGroupsTotal": 25
+ },
+ "after": {
+  "recall81": 25,
+  "recall68": 23,
+  "wrongMergedPairs": 24,
+  "unlabelledMergedPairs": 579,
+  "handWrongPairs": 0,
+  "independentWrongPairs": 24,
+  "confirmedPrecision": 0.9836,
+  "cardPrecision": 0.7743,
+  "cardPrecisionConfirmed": 0.7047,
+  "cards": 452,
+  "singleEventCards": 350,
+  "sameHeadlinePairs": 949,
+  "mergedPairs": 2039,
+  "confirmedPairs": 1460,
+  "confirmedWrong": 24,
+  "diagnosis": {
+   "field_missing_one_side": 12,
+   "field_conflict:action": 15,
+   "field_absent_both": 5,
+   "no_candidate:time_window": 5,
+   "vetoed:locality": 1,
+   "vetoed:piece_live_blog": 7,
+   "no_candidate:no_shared_identity": 1,
+   "vetoed:waterway_conflict": 2,
+   "vetoed:piece_opinion": 4,
+   "vetoed:victim_type": 2,
+   "vetoed:event_kind": 2
+  },
+  "blockedGroupsReady": 6,
+  "blockedGroupsTotal": 25,
+  "blockedGroupRows": [
+   {
+    "group": 3,
+    "typed": 2,
+    "articles": 3,
+    "ready": true
+   },
+   {
+    "group": 4,
+    "typed": 1,
+    "articles": 4,
+    "ready": false
+   },
+   {
+    "group": 6,
+    "typed": 3,
+    "articles": 4,
+    "ready": true
+   },
+   {
+    "group": 7,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 10,
+    "typed": 1,
+    "articles": 8,
+    "ready": false
+   },
+   {
+    "group": 15,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 16,
+    "typed": 0,
+    "articles": 4,
+    "ready": false
+   },
+   {
+    "group": 18,
+    "typed": 0,
+    "articles": 6,
+    "ready": false
+   },
+   {
+    "group": 20,
+    "typed": 0,
+    "articles": 4,
+    "ready": false
+   },
+   {
+    "group": 21,
+    "typed": 3,
+    "articles": 6,
+    "ready": true
+   },
+   {
+    "group": 22,
+    "typed": 0,
+    "articles": 5,
+    "ready": false
+   },
+   {
+    "group": 26,
+    "typed": 0,
+    "articles": 4,
+    "ready": false
+   },
+   {
+    "group": 27,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 29,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 30,
+    "typed": 0,
+    "articles": 5,
+    "ready": false
+   },
+   {
+    "group": 46,
+    "typed": 3,
+    "articles": 7,
+    "ready": true
+   },
+   {
+    "group": 49,
+    "typed": 1,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 57,
+    "typed": 1,
+    "articles": 5,
+    "ready": false
+   },
+   {
+    "group": 59,
+    "typed": 1,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 68,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   },
+   {
+    "group": 69,
+    "typed": 0,
+    "articles": 6,
+    "ready": false
+   },
+   {
+    "group": 72,
+    "typed": 2,
+    "articles": 2,
+    "ready": true
+   },
+   {
+    "group": 73,
+    "typed": 4,
+    "articles": 5,
+    "ready": true
+   },
+   {
+    "group": 76,
+    "typed": 0,
+    "articles": 5,
+    "ready": false
+   },
+   {
+    "group": 77,
+    "typed": 0,
+    "articles": 2,
+    "ready": false
+   }
+  ]
+ }
+}
