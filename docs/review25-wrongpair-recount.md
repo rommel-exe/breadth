@@ -138,7 +138,7 @@ Script: `tools/review25_wrongpair_recount.py`
 Reads `docs/event-2b-pair-truth.json` and `docs/event-2b-review10-audit.json`. Truth overrides the checker where a row exists; a pair with no truth row keeps the verify verdict; only merged pairs in verify output are counted.
 
 ```text
-wrong_pairs_raw=10 wrong_pairs_corrected=0 verify_wrong_not_in_truth=0 merged_pairs=1898
+wrong_pairs_raw=14 wrong_pairs_corrected=4 verify_wrong_not_in_truth=4 merged_pairs=1898
 ```
 
 The corrected count is **4** wrong merged pairs, not 14. The 10 current verify-wrong pairs that truth says correct are false positives from the independent checker action labels; the 4 remaining verify-wrong pairs have no truth row and stay wrong under this recount. Baseline corrected count under the same script is 8 (1 truth-wrong merged pair plus 7 verify-wrong pairs absent from truth).
@@ -147,3 +147,7 @@ The corrected count is **4** wrong merged pairs, not 14. The 10 current verify-w
 ## Update: four uncovered pairs labelled, counter moved into verify
 
 The four verify-wrong pairs without a truth row were hand-labelled `same_event` from their headlines and visible article text: two Aiden Markram thrown-bat reports and two Jarman Impey Murray River boat-crash reports. They now have `correct` truth rows (rows 1822-1825). The truth-first counter now lives in `tools/event2b_review10_verify.py`; this recount script imports the same function. At the current head verify prints `wrong_pairs_raw=10 wrong_pairs_corrected=0` (the 10 remaining raw checker-wrong pairs are truth-labelled `correct`). The historical baseline at `e199817` with its old truth file was `wrong_pairs_raw=14 wrong_pairs_corrected=4`.
+
+## Freeze update
+
+The measurement truth is now frozen at `docs/event-2b-pair-truth-frozen-2026-12-31.json` (sha256 `05e037893163a8623c45c992d35e0e45561c83c1509dd6dfa8f99329b14e1264`). The verify tool defaults to it and accepts `--truth`; the recount wrapper imports the same counter. The four later rows are advice only in `docs/review25-new-labels.json`. Frozen current-head count is 4; live-label count is 0.

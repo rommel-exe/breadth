@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Review 11 offline verify command: python tools/event2b_review10_verify.py"""
 from __future__ import annotations
-import json, re, sys
+import argparse, json, re, sys
 from datetime import date
 from pathlib import Path
 
@@ -98,14 +98,18 @@ def audit_genuine_group_ids():
     return out
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--truth', default=str(ROOT / 'docs' / 'event-2b-pair-truth-frozen-2026-12-31.json'))
+    args = ap.parse_args(argv)
+    truth_path = Path(args.truth)
     idx, stories, articles = load_fixture()
     _r, cards = E.build_cards(articles)
     for rec in _r:
         E.event_fields(rec)
     cards, card_splits = SPLIT.split_cards(cards)
     multi=[c for c in cards if len(c.get('outlets') or [])>=2]
-    pt=json.loads((ROOT/'docs/event-2b-pair-truth.json').read_text())
+    pt=json.loads(truth_path.read_text())
     hand_map={tuple(sorted((p['linkA'],p['linkB']))):p for p in pt.get('pairs',[]) if p.get('source')!='review9_full_audit' and p.get('verdict')=='correct' and p.get('source')}
     rows=[]; cards_rows=[]; card_bad=False
     for card in multi:
@@ -152,7 +156,7 @@ def main():
     cards_pair_wrong_new={c['cardId'] for c in cards_rows if c['pairWrongNew']}
     cards_high_conf_new=sum(1 for c in cards_rows if c['singleEventNew'] and c['unknownPairs']==0)
     sh=[r for r in rows if r['verdictSource']=='same_headline']
-    truth_verdicts = load_truth_verdicts()
+    truth_verdicts = load_truth_verdicts(truth_path)
     wrong_pairs_raw, wrong_pairs_corrected = count_wrong_pairs(rows, truth_verdicts)
     cw=sum(1 for r in rows if r['verdict']=='wrong')
     confirmed=[r for r in rows if r['verdict']!='unlabelled']

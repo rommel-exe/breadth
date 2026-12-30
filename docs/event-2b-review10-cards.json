@@ -4589,7 +4589,7 @@
    "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
-   "pairWrongNew": false,
+   "pairWrongNew": true,
    "livePageNew": false,
    "unknownPairs": 3,
    "allSameHeadline": false

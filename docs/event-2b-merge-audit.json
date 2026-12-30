@@ -6,17 +6,17 @@
  "totalMergedPairs": 1898,
  "labelledMergedPairs": 1898,
  "coverage": 1.0,
- "handRows": 371,
+ "handRows": 367,
  "handWrongPairs": 0,
- "independentRows": 590,
- "independentWrongPairs": 10,
+ "independentRows": 594,
+ "independentWrongPairs": 14,
  "independentUnlabelled": 511,
- "wrongMergedPairs": 0,
- "wrongMergedPairsRaw": 10,
- "wrongMergedPairsCorrected": 0,
+ "wrongMergedPairs": 4,
+ "wrongMergedPairsRaw": 14,
+ "wrongMergedPairsCorrected": 4,
  "unlabelledMergedPairs": 511,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.11694915254237293,
+ "pairPrecisionIndependent": 0.11616161616161613,
  "cards": 452,
  "cardsSingleEvent": 348,
  "cardPrecision": 0.7699115044247787,
@@ -28,14 +28,14 @@
  "badCardsNewAll": 1,
  "cardsUnknownNew": 43,
  "cardsLiveNew": 3,
- "cardsPairWrongNew": 4,
+ "cardsPairWrongNew": 5,
  "cardsSingleEventHighConfidenceNew": 409,
  "cardPrecisionConfirmedOld": 0.6547085201793722,
  "cardPrecisionConfirmedNew": 0.9977578475336323,
  "sameHeadlinePairs": 937,
  "confirmedPairs": 1387,
- "confirmedWrong": 10,
- "confirmedPrecision": 0.992790194664744,
+ "confirmedWrong": 14,
+ "confirmedPrecision": 0.9899062725306417,
  "cardPrecisionConfirmed": 0.6547085201793722,
  "cardsAllSameHeadline": 395,
  "recallReal84": 26,
@@ -45,14 +45,14 @@
  "diagnosisCounts": {
   "field_missing_one_side": 9,
   "field_absent_both": 9,
-  "no_candidate:time_window": 5,
+  "no_candidate:time_window": 3,
   "field_conflict:action": 8,
   "vetoed:place_conflict": 8,
   "vetoed:piece_live_blog": 6,
   "no_candidate:no_shared_identity": 2,
-  "vetoed:waterway_conflict": 2,
-  "vetoed:piece_opinion": 3,
+  "vetoed:piece_opinion": 5,
   "no_record": 1,
+  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  },
  "pairs": [
@@ -28701,9 +28701,9 @@
     "outcome": []
    },
    "checkerVerdict": "wrong",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+   "verdict": "wrong",
+   "verdictSource": "independent",
+   "note": "Wrong: action differs (match vs strike)."
   },
   {
    "pairId": "('https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794', 'https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9')",
@@ -28791,9 +28791,9 @@
     "outcome": []
    },
    "checkerVerdict": "wrong",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+   "verdict": "wrong",
+   "verdictSource": "independent",
+   "note": "Wrong: action differs (match vs strike)."
   },
   {
    "pairId": "('https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
@@ -67217,9 +67217,9 @@
     ]
    },
    "checkerVerdict": "wrong",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+   "verdict": "wrong",
+   "verdictSource": "independent",
+   "note": "Wrong: action differs (rescue vs death)."
   },
   {
    "pairId": "('https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635', 'https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
@@ -67459,9 +67459,9 @@
     ]
    },
    "checkerVerdict": "wrong",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+   "verdict": "wrong",
+   "verdictSource": "independent",
+   "note": "Wrong: action differs (rescue vs death)."
   },
   {
    "pairId": "('https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",

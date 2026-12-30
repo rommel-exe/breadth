@@ -13,7 +13,7 @@ from event2b_review10_verify import count_wrong_pairs, load_truth_verdicts
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument('--truth', default=str(ROOT / 'docs' / 'event-2b-pair-truth.json'))
+    ap.add_argument('--truth', default=str(ROOT / 'docs' / 'event-2b-pair-truth-frozen-2026-12-31.json'))
     ap.add_argument('--verify', default=str(ROOT / 'docs' / 'event-2b-review10-audit.json'))
     args = ap.parse_args(argv)
     truth = load_truth_verdicts(args.truth)
