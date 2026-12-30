@@ -2,70 +2,135 @@
 
 Branch: `fetch/bodytext`
 Input: `fixtures/event_2b_fulltext_2026-12-29T06_04_36Z.json` (194 links)
-Output: `docs/data/bodytext/2026-12-29.jsonl.gz` (194 rows, 213,037 bytes gzipped)
+Output: `docs/data/bodytext/2026-12-29.jsonl.gz` (194 rows, 213,563 bytes gzipped)
 
 ## Result
 
-**194 of 194 articles are readable (`ok`). 0 of 194 are genuinely paywalled.**
+- **Full body text: 163 of 194.**
+- **Standfirst only: 31 of 194.**
+- **Not read: 0 of 194.**
 
-The first run read 121 of 194. The 73 failures were all `smh` (36) and `the-age` (37), both HTTP 200 with no extracted body. That was an extractor miss on the Nine template, not a block and not a paywall.
+The earlier 194/194 "readable" result was wrong. 31 rows marked `ok` held only
+the standfirst (63 to 187 characters), the one or two sentence summary under the
+headline. Those pages serve the intro and then a subscribe wall. They are now
+labelled separately so no downstream user mistakes them for full article text.
+This correction did not fetch any page: the existing sidecar was relabelled
+from stored rows and the page evidence already recorded from the earlier run.
 
-The sidecar was built with the existing fetcher, with a normal browser User-Agent, a per-host delay of at least 1 second, a 10 second timeout, one request per URL, and no retries on HTTP 403 or 429. No paywall, login or robots rule was bypassed. No text was invented or reconstructed. No text was stored for non-`ok` rows.
+## Per-outlet counts
+
+| Outlet | Total | Full body text | Standfirst only | Not read |
+|---|---:|---:|---:|---:|
+| the-west-australian | 76 | 76 | 0 | 0 |
+| guardian-au | 44 | 44 | 0 | 0 |
+| canberra-times | 1 | 1 | 0 | 0 |
+| smh | 36 | 21 | 15 | 0 |
+| the-age | 37 | 21 | 16 | 0 |
+| **Total** | **194** | **163** | **31** | **0** |
+
+There is no single "readable" number. Use the three counts above.
+
+## Standfirst-only rows
+
+All 31 rows are from Nine metro mastheads (`smh` 15, `the-age` 16). Each now
+has:
+
+- `status`: `"paywall"`
+- `reason`: `"standfirst_only"`
+- `textKind`: `"standfirst"`
+- `text`: the standfirst, kept unchanged (63 to 187 characters)
+- `textChars`: the length of the kept standfirst
+
+The page evidence was recorded on the earlier run: on those pages the article
+wrapper or article header held only the article-intro paragraph
+(`<p data-testid="article-intro">`) and no body paragraphs, and the page then
+showed the subscribe wall. The fetcher does not bypass that wall. The standfirst
+is kept because downstream may use it when it knows what it is.
+
+A row is marked `textKind=standfirst` when the extracted text is the page
+standfirst or description (matching meta description, `og:description` or
+JSON-LD `description`, for bodies up to 1,200 characters), or when the Nine
+template has only the article-intro paragraph in its article header/wrapper, or
+when a short body comes with a subscribe prompt. Otherwise it is `textKind=full`.
+Non-standfirst `paywall`, blocked and error rows keep empty `text` and
+`textChars=0`.
+
+## Check of the other 163 rows for cut-short-at-intro
+
+Checked: **all 163 full-body-text rows**, from the stored sidecar only (no new
+fetch). This check looks for the opposite error: a row cut short at the intro
+while the page serves more text.
+
+Findings:
+
+- Length range is 571 to 8,000 characters, mean 4,047.
+- Length groups: 3 rows at 401-800, 15 at 801-1500, 68 at 1501-4000, 77 above
+  4000. 12 rows hit the fetcher's 8,000-character cap; those are long, not cut
+  at the intro.
+- The 42 full Nine rows (`smh` 21, `the-age` 21) are 2,448 to 8,000 characters.
+  The 121 rows from other outlets are 571 to 8,000 characters.
+- None of the 163 rows matches the short standfirst/description pattern that
+  flagged the 31 rows.
+- None contains a subscribe/paywall prompt string inside the stored body text.
+- None equals its title.
+- The 8 rows under 1,000 characters are complete short articles or pieces ending
+  with helpline/contact lines, not intro-only snippets.
+- 35 rows end without sentence punctuation, mostly because they end on
+  helpline/contact lines or were cut at the 8,000-character cap; none shows an
+  intro-only body pattern.
+
+Conclusion: **no cut-short-at-intro error found among the 163 checked rows.**
+This check uses stored text only. Stored text alone cannot prove that a page
+serves no more text; proving that would need fetching the pages again, which
+this correction did not do.
+
+## Sidecar schema
+
+Every row has `textKind` with value `full` or `standfirst`, in addition to
+`link`, `outlet`, `status`, `reason`, `httpStatus`, `fetchedAt`, `title`,
+`text` and `textChars`. `ok` rows are full body text. The 31 `paywall` rows are
+standfirst only, with the standfirst kept.
 
 ## Nine template findings
 
-Three failing links checked before the fix:
+The earlier run found that the Nine metro mastheads (`smh.com.au`,
+`theage.com.au`, `brisbanetimes.com.au`, `watoday.com.au`) share one
+server-rendered template. The extractor reads JSON-LD `articleBody` and the
+server-rendered body markup, keeps the longer one, and drops site chrome and
+prompts. The `article paywall` class can sit on a wrapper that holds full free
+text, so the class alone does not mean the page is paywalled; the page is
+paywalled when it serves only the intro/standfirst and then the subscribe wall.
 
-| Outlet and link | HTTP | Page bytes | Old extractor result | Where the text sits |
-|---|---:|---:|---|---|
-| smh, `/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html` | 200 | 190,728 | `extract_body` 0 chars, JSON-LD `articleBody` 0 | `<p data-testid="article-intro">` inside the article `<header>` in `<main>`; full articles add `<p>` tags inside `<div class="sc-... article paywall">` |
-| the-age, `/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html` | 200 | 270,790 | `extract_body` 0 chars, JSON-LD `articleBody` 0 | Same Nine template: article intro `<p>` inside `<header>` in `<main>` |
-| the-age, `/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html` | 200 | 289,554 | `extract_body` 0 chars, JSON-LD `articleBody` 0 | 16 body `<p>` tags inside `<div class="sc-... article paywall">` |
-
-The old extractor skipped the text for two reasons. The wrapper class contains `paywall`, which was in the generic skip list. The intro paragraph also sits inside a `<header>` element inside `<main>`, and `header` was a skip tag. The `article paywall` class is on the body wrapper even when the full free text is served; the class alone does not mean the page is paywalled.
-
-### Site extractor
-
-`collector/bodytext.py` now has a Nine extractor for `smh.com.au`, `theage.com.au`, `brisbanetimes.com.au` and `watoday.com.au`.
-
-- Reads JSON-LD `articleBody` and the server-rendered body markup, and keeps the longer one. No text comes from login, archive copies or another site.
-- Keeps the article `<header>` inside `<main>` and `<p>` tags inside the article wrapper. It drops `.noPrint`, prompt, share, nav, footer and other site chrome, plus chat prompts such as "Save You have reached" and "Updated ..." timestamp lines.
-- A page is marked `paywall` only when the extracted body is short (under 1,200 characters) and the page shows a subscribe prompt. The row then has `status: "paywall"`, empty `text`, and `reason: "paywall:teaser_chars=N"` with the number of teaser characters offered. No text is stored for a paywall row.
-
-In this snapshot no Nine page served only a teaser plus a subscribe prompt, so no row is `paywall`.
-
-## New per-outlet counts
-
-| Outlet | Total | ok | blocked | paywall | genuinely paywalled | error |
-|---|---:|---:|---:|---:|---:|---:|
-| the-west-australian | 76 | 76 | 0 | 0 | 0 | 0 |
-| guardian-au | 44 | 44 | 0 | 0 | 0 | 0 |
-| canberra-times | 1 | 1 | 0 | 0 | 0 | 0 |
-| smh | 36 | 36 | 0 | 0 | 0 | 0 |
-| the-age | 37 | 37 | 0 | 0 | 0 | 0 |
-| **Total** | **194** | **194** | **0** | **0** | **0** | **0** |
-
-Text lengths for `ok` rows are 63 to 8,000 characters (mean 3,418). The gzipped file is far below 30 MB, so the 4,000-character trim was not needed. The fetcher's existing 8,000-character cap applies.
-
-## Refetch and merge
-
-Only the failed rows were refetched with `tools/refetch_bodytext_failed.py`. The 121 rows that were already `ok` were not requested again.
-
-- First refetch: 73 failed rows. 42 became `ok`; 31 stayed `error` because their intro text sits in the article `<header>`.
-- Second refetch after keeping the `<header>` intro: the remaining 31 failed rows all became `ok`.
-
-The merged sidecar keeps the same 194 rows, row order and schema. A `paywall` row, if one occurs in a future run, carries the teaser count in `reason`; `text` stays empty and `textChars` is 0.
+The first run read 121 of 194. The 73 failures were all `smh` (36) and
+`the-age` (37), both HTTP 200 with no extracted body. That was an extractor
+miss on the Nine template, not a block and not a paywall. Only failed rows were
+refetched with `tools/refetch_bodytext_failed.py`; the 121 `ok` rows were not
+requested again. The fetcher uses a normal browser User-Agent, a per-host delay
+of at least 1 second, a 10 second timeout, one request per URL, and no retries
+on HTTP 403 or 429. No paywall, login or robots rule was bypassed.
 
 ## Outlets we cannot read at A$0
 
-In this 194-article snapshot, **all five outlets are readable**: the-west-australian, guardian-au, canberra-times, smh and the-age. No outlet in the snapshot is blocked or paywalled.
-
-News Corp outlets (`theaustralian.com.au`, `heraldsun.com.au`, `dailytelegraph.com.au`, `couriermail.com.au`, `advertiser.com.au`, `themercury.com.au`) remain unreadable at A$0: the fixture lists them in `blockedDomains`, none of the 194 links are from these outlets, and the earlier route test found HTTP 403 `blocked_bot` for normal, AMP and host-toggle forms.
+News Corp outlets (`theaustralian.com.au`, `heraldsun.com.au`,
+`dailytelegraph.com.au`, `couriermail.com.au`, `advertiser.com.au`,
+`themercury.com.au`) remain unreadable at A$0: the fixture lists them in
+`blockedDomains`, none of the 194 links are from these outlets, and the earlier
+route test found HTTP 403 `blocked_bot` for normal, AMP and host-toggle forms.
 
 ## Tests
 
 - `python3 tests/fetch_bodytext.py` -> `FETCH_BODYTEXT_PASS 8/8`
-- `python3 tests/bodytext_sidecar.py` -> `BODYTEXT_SIDECAR_PASS 6/6`
-- `python3 tests/nine_bodytext.py` -> `NINE_BODYTEXT_PASS 5/5`
+- `python3 tests/bodytext_sidecar.py` -> `BODYTEXT_SIDECAR_PASS 7/7`
+- `python3 tests/nine_bodytext.py` -> `NINE_BODYTEXT_PASS 6/6`
 
-The Nine test covers a saved sample page with body text inside the `article paywall` wrapper and article `<header>`, JSON-LD `articleBody`, and a saved sample page with only a teaser plus a subscribe prompt that returns `paywall` with no text and an offered-character count.
+The Nine tests include a real article returning `status=ok` with
+`textKind=full`, a standfirst-only page returning `status=paywall` with
+`textKind=standfirst` and the standfirst text kept, and a teaser plus subscribe
+prompt returning `paywall` with `textKind=standfirst` and `reason=standfirst_only`.
+
+## Relabel tool
+
+`tools/relabel_bodytext_sidecar.py` relabels the stored sidecar without fetching:
+Nine rows with text up to 400 characters become `status=paywall`,
+`reason=standfirst_only`, `textKind=standfirst`; all other rows get
+`textKind=full`. It was run on the runner against the sidecar.
