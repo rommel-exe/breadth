@@ -729,6 +729,16 @@ def split_cards(cards: list[dict]):
         out = R25H.merge_cards_exact_headline(out)
     except Exception:
         pass
+    # Review 25 attempt: missing place is unknown, not a disagreement.
+    try:
+        import sys
+        cdir = str(ROOT / 'collector')
+        if cdir not in sys.path:
+            sys.path.insert(0, cdir)
+        import review25_missing_place as R25P
+        out = R25P.merge_cards_missing_place(out)
+    except Exception:
+        pass
     return out, splits
 
 
