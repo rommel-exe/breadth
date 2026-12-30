@@ -499,6 +499,13 @@ h1 {
 
 .load-more:hover { border-color: var(--accent); color: var(--accent); }
 
+.feed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 .outlets-guide {
   margin-top: 36px;
   background: var(--card);

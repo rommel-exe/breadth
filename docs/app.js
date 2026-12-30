@@ -863,7 +863,7 @@ function renderFeed() {
     return renderSingleArticleCard(item, noteId);
   }).join("");
   if (list.length > state.visible) {
-    html += `<button class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button>`;
+    html += `<div class="feed-actions"><button type="button" class="load-more" id="loadMore">Show more articles (${list.length - state.visible} left)</button><button type="button" class="load-more load-all-stories" id="showAllStories">Show all saved stories</button></div>`;
   } else if (state.loadedShards < state.shards.length && !state.loadingAll) {
     if (state.olderError) {
       html += `<p class="older-error" role="alert">${escapeHtml(state.olderError)}</p>`;
@@ -895,6 +895,15 @@ function renderFeed() {
   if (loadMore) {
     loadMore.addEventListener("click", () => {
       state.visible += 60;
+      renderFeed();
+    });
+  }
+  const showAllStories = $("showAllStories");
+  if (showAllStories) {
+    showAllStories.addEventListener("click", () => {
+      const matches = filteredArticles();
+      const wholeList = matches.length > WORST_CASE_STORY_LIMIT ? cappedStories(matches) : matches;
+      state.visible = Math.max(state.visible, wholeList.length);
       renderFeed();
     });
   }

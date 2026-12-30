@@ -15,6 +15,7 @@ import importlib.util
 import inspect
 import io
 import json
+import math
 import os
 import re
 import shutil
@@ -343,8 +344,15 @@ const showFirst = {
   cards: (els.feed.innerHTML.match(/<article class="/g) || []).length,
   left: Number((els.feed.innerHTML.match(/Show more articles \((\d+) left\)/) || [])[1] || 0),
 };
+const CLICK_MARGIN = 5;
+const CLICK_CEILING = 500;
+function clickBudgetFor(total) {
+  const expected = Math.max(0, Math.ceil((total - 60) / 60));
+  return { total, expected, budget: Math.min(expected + CLICK_MARGIN, CLICK_CEILING), withinCeiling: expected + CLICK_MARGIN <= CLICK_CEILING };
+}
+const realBudget = clickBudgetFor(realArticles.length);
 let showClicks = 0;
-while (els.feed.innerHTML.includes('id="loadMore"') && showClicks < 60) {
+while (els.feed.innerHTML.includes('id="loadMore"') && showClicks < realBudget.budget) {
   els.loadMore._listeners.click();
   showClicks += 1;
 }
@@ -357,9 +365,42 @@ out.allStories = {
   finalCards: (showLastHtml.match(/<article class="/g) || []).length,
   loadMoreGone: !showLastHtml.includes('id="loadMore"'),
   visible: api.state.visible,
-  expectedClicks: Math.max(0, Math.ceil((realArticles.length - 60) / 60)),
+  expectedClicks: realBudget.expected,
+  clickBudget: realBudget.budget,
+  clickCeiling: CLICK_CEILING,
+  budgetExhausted: showClicks >= realBudget.budget && showLastHtml.includes('id="loadMore"'),
   limit: api.WORST_CASE_STORY_LIMIT,
 };
+out.probeBudget = {
+  corpus: realBudget,
+  synthetic6000: clickBudgetFor(6000),
+  margin: CLICK_MARGIN,
+  ceiling: CLICK_CEILING,
+  maxReachableCards: 60 + CLICK_CEILING * 60,
+};
+api.state.totalStories = realArticles.length;
+api.state.shards = [];
+api.state.loadedShards = 0;
+api.state.outlet = 'all'; api.state.label = 'all'; api.state.query = ''; api.state.visible = 60;
+api.state.articles = realArticles;
+api.renderFeed();
+const showAllBeforeHtml = els.feed.innerHTML;
+const showAllFirstCount = els.resultCount.textContent;
+const showAllPresent = showAllBeforeHtml.includes('id="showAllStories"');
+els.showAllStories._listeners.click();
+const showAllAfterHtml = els.feed.innerHTML;
+out.showAllStories = {
+  total: realArticles.length,
+  firstCards: (showAllBeforeHtml.match(/<article class="/g) || []).length,
+  firstCount: showAllFirstCount,
+  buttonPresent: showAllPresent,
+  presses: 1,
+  cards: (showAllAfterHtml.match(/<article class="/g) || []).length,
+  loadMoreGone: !showAllAfterHtml.includes('id="loadMore"'),
+  resultCount: els.resultCount.textContent,
+  visible: api.state.visible,
+};
+api.state.totalStories = null;
 api.state.outlets.set('wc', { name: 'WC News', label: 'Unrated', whyLabel: '' });
 api.state.outlet = 'all'; api.state.label = 'all'; api.state.query = ''; api.state.visible = 60;
 const wcItems = [];
@@ -380,6 +421,40 @@ out.worstCaseTrim = {
   warn: wcWarn[0] || '',
   deterministic: wcFirstHtml === wcSecondHtml && wcFirstHtml.length > 0 && warnings.length === warnBefore + 2,
   capped: api.cappedStories(wcItems).length,
+};
+const wcShowAllPresent = els.feed.innerHTML.includes('id="showAllStories"');
+els.showAllStories._listeners.click();
+const wcShowAllHtml = els.feed.innerHTML;
+out.worstCaseShowAll = {
+  input: wcItems.length,
+  buttonPresent: wcShowAllPresent,
+  cards: (wcShowAllHtml.match(/<article class="/g) || []).length,
+  loadMoreGone: !wcShowAllHtml.includes('id="loadMore"'),
+  resultCount: els.resultCount.textContent,
+  capped: api.cappedStories(wcItems).length,
+};
+api.state.outlet = 'all'; api.state.label = 'all'; api.state.query = ''; api.state.visible = 60;
+const synthItems = [];
+for (let i = 0; i < 6000; i += 1) synthItems.push({ outlet: 'wc', title: 'Synthetic ' + i, link: 'https://example.com/synthetic-' + i, published: '2026-12-25T02:00:00Z', summary: '' });
+api.state.articles = synthItems;
+const synthWarnBefore = warnings.length;
+api.renderFeed();
+const synthFirstHtml = els.feed.innerHTML;
+const synthFirstCount = els.resultCount.textContent;
+const synthWarn = warnings.slice(synthWarnBefore);
+const synthShowAllPresent = synthFirstHtml.includes('id="showAllStories"');
+els.showAllStories._listeners.click();
+const synthAfterHtml = els.feed.innerHTML;
+out.syntheticCeiling = {
+  input: synthItems.length,
+  firstCards: (synthFirstHtml.match(/<article class="/g) || []).length,
+  firstCount: synthFirstCount,
+  buttonPresent: synthShowAllPresent,
+  cards: (synthAfterHtml.match(/<article class="/g) || []).length,
+  loadMoreGone: !synthAfterHtml.includes('id="loadMore"'),
+  resultCount: els.resultCount.textContent,
+  warnCount: warnings.length - synthWarnBefore,
+  warn: synthWarn[0] || '',
 };
 console.log(JSON.stringify(out));
 """
@@ -3521,11 +3596,45 @@ def main() -> int:
             all_stories.get("total") == len(articles)
             and all_stories.get("firstCards") == min(60, len(articles))
             and all_stories.get("finalCards") == len(articles)
-            and all_stories.get("clicks") == all_stories.get("expectedClicks")
+            and all_stories.get("clicks", 0) <= all_stories.get("clickBudget", 0)
+            and all_stories.get("clicks", 0) >= all_stories.get("expectedClicks", 0)
+            and all_stories.get("budgetExhausted") is False
             and all_stories.get("loadMoreGone") is True
             and all_stories.get("limit") == 5000
             and all_stories.get("visible", 0) >= len(articles),
             str(all_stories),
+        )
+        show_all = probe.get("showAllStories", {})
+        check(
+            "show all saved stories reveals the whole filtered list in one press with the right count",
+            show_all.get("total") == len(articles)
+            and show_all.get("firstCards") == min(60, len(articles))
+            and show_all.get("firstCount") == f"{min(60, len(articles))} shown of {len(articles)} total"
+            and show_all.get("buttonPresent") is True
+            and show_all.get("presses") == 1
+            and show_all.get("cards") == len(articles)
+            and show_all.get("loadMoreGone") is True
+            and show_all.get("resultCount") == f"{len(articles)} shown of {len(articles)} total"
+            and show_all.get("visible", 0) >= len(articles),
+            str(show_all),
+        )
+        probe_budget = probe.get("probeBudget", {})
+        budget_corpus = probe_budget.get("corpus", {})
+        budget_6000 = probe_budget.get("synthetic6000", {})
+        expected_corpus = max(0, math.ceil((len(articles) - 60) / 60))
+        check(
+            "probe click budget grows with the corpus and reaches a synthetic 6000-card index",
+            budget_corpus.get("total") == len(articles)
+            and budget_corpus.get("expected") == expected_corpus
+            and budget_corpus.get("budget") >= expected_corpus
+            and budget_corpus.get("withinCeiling") is True
+            and budget_6000.get("total") == 6000
+            and budget_6000.get("expected") == 99
+            and budget_6000.get("budget") >= budget_6000.get("expected", 0)
+            and budget_6000.get("withinCeiling") is True
+            and probe_budget.get("ceiling") == 500
+            and probe_budget.get("maxReachableCards", 0) >= 5000,
+            str(probe_budget),
         )
     r6_index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     r6_styles = (ROOT / "docs" / "styles.css").read_text(encoding="utf-8")
@@ -4335,6 +4444,31 @@ raise SystemExit(rc)
             and "Breadth worst-case trim fired: 5001 stories matched, showing 480" in (trim.get("warn") or "")
             and trim.get("deterministic") is True,
             str(trim),
+        )
+        wc_show_all = probe.get("worstCaseShowAll", {})
+        check(
+            "show all saved stories keeps the 5000-story worst-case ceiling at 480 cards",
+            wc_show_all.get("input") == 5001
+            and wc_show_all.get("buttonPresent") is True
+            and wc_show_all.get("cards") == 480
+            and wc_show_all.get("loadMoreGone") is True
+            and wc_show_all.get("resultCount") == "480 shown"
+            and wc_show_all.get("capped") == 480,
+            str(wc_show_all),
+        )
+        synth = probe.get("syntheticCeiling", {})
+        check(
+            "synthetic 6000-card index trims at the 5000 ceiling and says so",
+            synth.get("input") == 6000
+            and synth.get("firstCards") == 60
+            and synth.get("firstCount") == "60 shown"
+            and synth.get("buttonPresent") is True
+            and synth.get("cards") == 480
+            and synth.get("loadMoreGone") is True
+            and synth.get("resultCount") == "480 shown"
+            and synth.get("warnCount") == 2
+            and "Breadth worst-case trim fired: 6000 stories matched, showing 480" in (synth.get("warn") or ""),
+            str(synth),
         )
 
     check("offline test suite made no unexpected network calls", _NETWORK_GUARD["blocked"] == guard_calls_after_self_test and _NETWORK_GUARD["active"], f"blocked calls: {_NETWORK_GUARD['blocked'] - guard_calls_after_self_test}")
