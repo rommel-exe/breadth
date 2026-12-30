@@ -1,0 +1,652 @@
+{
+ "note": "Reconstructed probe list: 25 blocked genuine news groups, 99 articles; 58 News Corp, 29 with existing ok fetch records, 17 headline-only.",
+ "groups": [
+  {
+   "group": 3,
+   "typed": 1,
+   "links": [
+    "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+    "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+    "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3"
+   ]
+  },
+  {
+   "group": 4,
+   "typed": 1,
+   "links": [
+    "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+    "https://www.afr.com/companies/retail/flat-boxing-day-sales-an-ominous-sign-says-gerry-harvey-20261229-p61p0t",
+    "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+    "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+   ]
+  },
+  {
+   "group": 6,
+   "typed": 3,
+   "links": [
+    "https://www.smh.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html",
+    "https://www.theaustralian.com.au/business/stockhead/content/ministerial-approval-has-chariot-on-the-path-to-maiden-lithium-drilling/news-story/145cf5ce980d449463d2a4b4a0168627",
+    "https://www.theage.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html",
+    "https://thewest.com.au/business/bulls-n-bears/chariot-eyes-african-lithium-big-league-with-nigerian-nod-c-23348810"
+   ]
+  },
+  {
+   "group": 7,
+   "typed": 0,
+   "links": [
+    "https://www.theage.com.au/sport/basketball/breakers-coach-unloads-on-pathetic-effort-20261228-p61p1d.html",
+    "https://thewest.com.au/sport/basketball/hawks-beat-pathetic-breakers-sweat-on-stars-injury-c-23344235"
+   ]
+  },
+  {
+   "group": 10,
+   "typed": 1,
+   "links": [
+    "https://www.themercury.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.adelaidenow.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://thewest.com.au/news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun-c-23343901",
+    "https://www.dailytelegraph.com.au/news/nsw/man-in-custody-after-victim-allegedly-stabbed-in-chest-with-spear-gun-at-wallsend-newcastle/news-story/6705210cb59e8c91b041af67a15eaba8",
+    "https://www.dailytelegraph.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.theaustralian.com.au/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.couriermail.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.heraldsun.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846"
+   ]
+  },
+  {
+   "group": 15,
+   "typed": 0,
+   "links": [
+    "https://www.themercury.com.au/business/economy/minister-accuses-coalition-of-stoking-fear-and-panic-over-aisupercharged-cyber-attacks/news-story/d1ec164432e3fe1675f06e8e554da36b",
+    "https://thewest.com.au/news/minister-accuses-coalition-of-stoking-fear-and-panic-over-ai-supercharged-cyber-attacks-c-23345925"
+   ]
+  },
+  {
+   "group": 16,
+   "typed": 0,
+   "links": [
+    "https://www.adelaidenow.com.au/technology/gadgets/alarming-urgent-calls-for-tougher-regulation-on-smart-glasses/news-story/e4ad9229db4e9cd02e10c51613d2c25e",
+    "https://www.dailytelegraph.com.au/technology/gadgets/alarming-urgent-calls-for-tougher-regulation-on-smart-glasses/news-story/e4ad9229db4e9cd02e10c51613d2c25e",
+    "https://www.heraldsun.com.au/technology/gadgets/alarming-urgent-calls-for-tougher-regulation-on-smart-glasses/news-story/e4ad9229db4e9cd02e10c51613d2c25e",
+    "https://thewest.com.au/lifestyle/alarming-urgent-calls-for-tougher-regulation-on-smart-glasses-c-23343698"
+   ]
+  },
+  {
+   "group": 18,
+   "typed": 1,
+   "links": [
+    "https://www.themercury.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+    "https://www.adelaidenow.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+    "https://www.heraldsun.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+    "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+    "https://www.dailytelegraph.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+    "https://www.couriermail.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e"
+   ]
+  },
+  {
+   "group": 20,
+   "typed": 0,
+   "links": [
+    "https://www.adelaidenow.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+    "https://thewest.com.au/business/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group-c-23346239",
+    "https://www.heraldsun.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+    "https://www.couriermail.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556"
+   ]
+  },
+  {
+   "group": 21,
+   "typed": 1,
+   "links": [
+    "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review",
+    "https://thewest.com.au/entertainment/tv/hbo-delivers-a-christmas-miracle-with-two-perfect-episodes-of-the-new-harry-potter-tv-adaptation-c-23334532",
+    "https://www.theage.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+    "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+    "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292",
+    "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a"
+   ]
+  },
+  {
+   "group": 22,
+   "typed": 0,
+   "links": [
+    "https://www.heraldsun.com.au/news/breaking-news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station/news-story/81d5a10af5c9472160579b71fb9c8e66",
+    "https://www.theaustralian.com.au/breaking-news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station/news-story/81d5a10af5c9472160579b71fb9c8e66",
+    "https://thewest.com.au/news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station-c-23343763",
+    "https://www.themercury.com.au/news/breaking-news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station/news-story/81d5a10af5c9472160579b71fb9c8e66",
+    "https://www.couriermail.com.au/news/breaking-news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station/news-story/81d5a10af5c9472160579b71fb9c8e66"
+   ]
+  },
+  {
+   "group": 26,
+   "typed": 0,
+   "links": [
+    "https://thewest.com.au/news/man-fined-evicted-from-mcg-after-entering-field-dressed-as-icc-official-during-boxing-day-test-c-23347227",
+    "https://www.dailytelegraph.com.au/sport/cricket/man-fined-evicted-from-mcg-after-entering-field-dressed-as-icc-official-during-boxing-day-test/news-story/22468d808cb2430fe63bba3e29516a2f",
+    "https://www.couriermail.com.au/sport/cricket/man-fined-evicted-from-mcg-after-entering-field-dressed-as-icc-official-during-boxing-day-test/news-story/22468d808cb2430fe63bba3e29516a2f",
+    "https://www.heraldsun.com.au/sport/cricket/man-fined-evicted-from-mcg-after-entering-field-dressed-as-icc-official-during-boxing-day-test/news-story/22468d808cb2430fe63bba3e29516a2f"
+   ]
+  },
+  {
+   "group": 27,
+   "typed": 0,
+   "links": [
+    "https://www.theaustralian.com.au/news/extremely-hot-deadly-christmas-fire-razes-brazil-retirement-home/video/ba1b9f2758589d2b90cffdb50aa5b427",
+    "https://thewest.com.au/news/disaster-and-emergency/christmas-day-retirement-home-fire-kills-14-in-brazil-c-23342993"
+   ]
+  },
+  {
+   "group": 29,
+   "typed": 0,
+   "links": [
+    "https://www.theguardian.com/australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb",
+    "https://www.themercury.com.au/news/tasmania/covid-cases-double-in-tasmania-in-three-weeks-as-doctors-issue-health-warning/news-story/f491fc4f2d25fe4e0432427b7d780af3"
+   ]
+  },
+  {
+   "group": 30,
+   "typed": 0,
+   "links": [
+    "https://www.adelaidenow.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+    "https://www.dailytelegraph.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+    "https://thewest.com.au/news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria-c-23348470",
+    "https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+    "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html"
+   ]
+  },
+  {
+   "group": 46,
+   "typed": 0,
+   "links": [
+    "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+    "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61"
+   ]
+  },
+  {
+   "group": 49,
+   "typed": 1,
+   "links": [
+    "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585",
+    "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/massive-victoria-police-crackdown-shuts-211-black-market-tobacco-stores-across-50-suburbs/news-story/044721aabcc548e4b1651144ffce5a90"
+   ]
+  },
+  {
+   "group": 57,
+   "typed": 1,
+   "links": [
+    "https://www.theaustralian.com.au/nation/christmas-eve-setback-a-lesson-in-humility-for-the-wilson-government/news-story/5f77dfe465581747b075efa93e4fd1ec",
+    "https://www.theaustralian.com.au/nation/premier-jess-wilson-suffers-major-blow-as-one-nation-delays-signature-bail-laws/news-story/0c00b36bf574fa52a9b6ca9745972ffb",
+    "https://www.heraldsun.com.au/news/victoria/wilson-government-passes-adult-crime-adult-time-youth-justice-laws-on-christmas-eve/news-story/36975552b7e62315c588085dfa70db99",
+    "https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb",
+    "https://www.afr.com/politics/the-first-law-of-the-new-wilson-government-passes-parliament-20261224-p61oo5"
+   ]
+  },
+  {
+   "group": 59,
+   "typed": 1,
+   "links": [
+    "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+    "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released"
+   ]
+  },
+  {
+   "group": 68,
+   "typed": 0,
+   "links": [
+    "https://www.theaustralian.com.au/news/rescuers-race-to-find-survivors-after-deadly-building-collapse-in-germany/video/b8bba1eb7b657b35f69fa8a1871810fe",
+    "https://thewest.com.au/news/disaster-and-emergency/search-for-survivors-after-german-building-collapse-c-23347918"
+   ]
+  },
+  {
+   "group": 69,
+   "typed": 0,
+   "links": [
+    "https://www.theaustralian.com.au/business/technology/ev-firm-janus-electric-grounds-aussie-fleet-after-truck-battery-fire-and-securing-up-to-261m-from-taxpayers/news-story/81e627298d2e82de2aa46a0ee80867ea",
+    "https://www.couriermail.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+    "https://www.afr.com/companies/transport/ev-company-janus-pulls-trucks-off-the-road-after-thermal-event-20261229-p61p89",
+    "https://www.themercury.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+    "https://www.dailytelegraph.com.au/business/new-south-wales/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+    "https://www.heraldsun.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2"
+   ]
+  },
+  {
+   "group": 72,
+   "typed": 1,
+   "links": [
+    "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+    "https://www.afr.com/world/north-america/trump-trade-watchdog-urges-new-tariff-hit-to-australian-lamb-20261224-p61ol2"
+   ]
+  },
+  {
+   "group": 73,
+   "typed": 0,
+   "links": [
+    "https://www.heraldsun.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+    "https://www.adelaidenow.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+    "https://www.theaustralian.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+    "https://thewest.com.au/news/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse-c-23344243",
+    "https://www.couriermail.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8"
+   ]
+  },
+  {
+   "group": 76,
+   "typed": 0,
+   "links": [
+    "https://thewest.com.au/news/disaster-and-emergency/several-die-in-stampede-before-rap-concert-in-cameroon-c-23344688",
+    "https://www.smh.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html",
+    "https://www.theaustralian.com.au/news/witnesses-describe-chaos-before-cameroon-concert-crush/video/70814d8c75c7f33706fd8625c2c370b6",
+    "https://www.theage.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html",
+    "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon"
+   ]
+  },
+  {
+   "group": 77,
+   "typed": 0,
+   "links": [
+    "https://thewest.com.au/news/christmas/messages-of-hope-abound-amid-christmas-unease-c-23339937",
+    "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx"
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "link": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://www.afr.com/companies/retail/flat-boxing-day-sales-an-ominous-sign-says-gerry-harvey-20261229-p61p0t",
+   "outlet": "afr"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "outlet": "advertiser"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://www.smh.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html",
+   "outlet": "smh"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/business/stockhead/content/ministerial-approval-has-chariot-on-the-path-to-maiden-lithium-drilling/news-story/145cf5ce980d449463d2a4b4a0168627",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://www.theage.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html",
+   "outlet": "the-age"
+  },
+  {
+   "link": "https://thewest.com.au/business/bulls-n-bears/chariot-eyes-african-lithium-big-league-with-nigerian-nod-c-23348810",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.theage.com.au/sport/basketball/breakers-coach-unloads-on-pathetic-effort-20261228-p61p1d.html",
+   "outlet": "the-age"
+  },
+  {
+   "link": "https://thewest.com.au/sport/basketball/hawks-beat-pathetic-breakers-sweat-on-stars-injury-c-23344235",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.themercury.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+   "outlet": "mercury"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+   "outlet": "advertiser"
+  },
+  {
+   "link": "https://thewest.com.au/news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun-c-23343901",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/news/nsw/man-in-custody-after-victim-allegedly-stabbed-in-chest-with-spear-gun-at-wallsend-newcastle/news-story/6705210cb59e8c91b041af67a15eaba8",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://www.themercury.com.au/business/economy/minister-accuses-coalition-of-stoking-fear-and-panic-over-aisupercharged-cyber-attacks/news-story/d1ec164432e3fe1675f06e8e554da36b",
+   "outlet": "mercury"
+  },
+  {
+   "link": "https://thewest.com.au/news/minister-accuses-coalition-of-stoking-fear-and-panic-over-ai-supercharged-cyber-attacks-c-23345925",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/technology/gadgets/alarming-urgent-calls-for-tougher-regulation-on-smart-glasses/news-story/e4ad9229db4e9cd02e10c51613d2c25e",
+   "outlet": "advertiser"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/technology/gadgets/alarming-urgent-calls-for-tougher-regulation-on-smart-glasses/news-story/e4ad9229db4e9cd02e10c51613d2c25e",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/technology/gadgets/alarming-urgent-calls-for-tougher-regulation-on-smart-glasses/news-story/e4ad9229db4e9cd02e10c51613d2c25e",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://thewest.com.au/lifestyle/alarming-urgent-calls-for-tougher-regulation-on-smart-glasses-c-23343698",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.themercury.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+   "outlet": "mercury"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+   "outlet": "advertiser"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://www.couriermail.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+   "outlet": "advertiser"
+  },
+  {
+   "link": "https://thewest.com.au/business/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group-c-23346239",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review",
+   "outlet": "guardian-au"
+  },
+  {
+   "link": "https://thewest.com.au/entertainment/tv/hbo-delivers-a-christmas-miracle-with-two-perfect-episodes-of-the-new-harry-potter-tv-adaptation-c-23334532",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.theage.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+   "outlet": "the-age"
+  },
+  {
+   "link": "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+   "outlet": "smh"
+  },
+  {
+   "link": "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/news/breaking-news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station/news-story/81d5a10af5c9472160579b71fb9c8e66",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/breaking-news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station/news-story/81d5a10af5c9472160579b71fb9c8e66",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://thewest.com.au/news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station-c-23343763",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.themercury.com.au/news/breaking-news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station/news-story/81d5a10af5c9472160579b71fb9c8e66",
+   "outlet": "mercury"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/breaking-news/lost-one-of-our-own-police-officer-dies-chasing-man-from-station/news-story/81d5a10af5c9472160579b71fb9c8e66",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://thewest.com.au/news/man-fined-evicted-from-mcg-after-entering-field-dressed-as-icc-official-during-boxing-day-test-c-23347227",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/sport/cricket/man-fined-evicted-from-mcg-after-entering-field-dressed-as-icc-official-during-boxing-day-test/news-story/22468d808cb2430fe63bba3e29516a2f",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://www.couriermail.com.au/sport/cricket/man-fined-evicted-from-mcg-after-entering-field-dressed-as-icc-official-during-boxing-day-test/news-story/22468d808cb2430fe63bba3e29516a2f",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/sport/cricket/man-fined-evicted-from-mcg-after-entering-field-dressed-as-icc-official-during-boxing-day-test/news-story/22468d808cb2430fe63bba3e29516a2f",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/news/extremely-hot-deadly-christmas-fire-razes-brazil-retirement-home/video/ba1b9f2758589d2b90cffdb50aa5b427",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://thewest.com.au/news/disaster-and-emergency/christmas-day-retirement-home-fire-kills-14-in-brazil-c-23342993",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb",
+   "outlet": "guardian-au"
+  },
+  {
+   "link": "https://www.themercury.com.au/news/tasmania/covid-cases-double-in-tasmania-in-three-weeks-as-doctors-issue-health-warning/news-story/f491fc4f2d25fe4e0432427b7d780af3",
+   "outlet": "mercury"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+   "outlet": "advertiser"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://thewest.com.au/news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria-c-23348470",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+   "outlet": "the-age"
+  },
+  {
+   "link": "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+   "outlet": "smh"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "outlet": "mercury"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "outlet": "advertiser"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/massive-victoria-police-crackdown-shuts-211-black-market-tobacco-stores-across-50-suburbs/news-story/044721aabcc548e4b1651144ffce5a90",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/nation/christmas-eve-setback-a-lesson-in-humility-for-the-wilson-government/news-story/5f77dfe465581747b075efa93e4fd1ec",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/nation/premier-jess-wilson-suffers-major-blow-as-one-nation-delays-signature-bail-laws/news-story/0c00b36bf574fa52a9b6ca9745972ffb",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/news/victoria/wilson-government-passes-adult-crime-adult-time-youth-justice-laws-on-christmas-eve/news-story/36975552b7e62315c588085dfa70db99",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb",
+   "outlet": "guardian-au"
+  },
+  {
+   "link": "https://www.afr.com/politics/the-first-law-of-the-new-wilson-government-passes-parliament-20261224-p61oo5",
+   "outlet": "afr"
+  },
+  {
+   "link": "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released",
+   "outlet": "guardian-au"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/news/rescuers-race-to-find-survivors-after-deadly-building-collapse-in-germany/video/b8bba1eb7b657b35f69fa8a1871810fe",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://thewest.com.au/news/disaster-and-emergency/search-for-survivors-after-german-building-collapse-c-23347918",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/business/technology/ev-firm-janus-electric-grounds-aussie-fleet-after-truck-battery-fire-and-securing-up-to-261m-from-taxpayers/news-story/81e627298d2e82de2aa46a0ee80867ea",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://www.couriermail.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://www.afr.com/companies/transport/ev-company-janus-pulls-trucks-off-the-road-after-thermal-event-20261229-p61p89",
+   "outlet": "afr"
+  },
+  {
+   "link": "https://www.themercury.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+   "outlet": "mercury"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/business/new-south-wales/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+   "outlet": "daily-telegraph"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.afr.com/world/north-america/trump-trade-watchdog-urges-new-tariff-hit-to-australian-lamb-20261224-p61ol2",
+   "outlet": "afr"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+   "outlet": "herald-sun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+   "outlet": "advertiser"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://thewest.com.au/news/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse-c-23344243",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.couriermail.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+   "outlet": "courier-mail"
+  },
+  {
+   "link": "https://thewest.com.au/news/disaster-and-emergency/several-die-in-stampede-before-rap-concert-in-cameroon-c-23344688",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.smh.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html",
+   "outlet": "smh"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/news/witnesses-describe-chaos-before-cameroon-concert-crush/video/70814d8c75c7f33706fd8625c2c370b6",
+   "outlet": "the-australian"
+  },
+  {
+   "link": "https://www.theage.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html",
+   "outlet": "the-age"
+  },
+  {
+   "link": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+   "outlet": "guardian-au"
+  },
+  {
+   "link": "https://thewest.com.au/news/christmas/messages-of-hope-abound-amid-christmas-unease-c-23339937",
+   "outlet": "the-west-australian"
+  },
+  {
+   "link": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+   "outlet": "afr"
+  }
+ ]
+}
