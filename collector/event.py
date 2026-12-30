@@ -2290,9 +2290,12 @@ def victim_profile(rec: dict):
         # Two named victim types joined by "and" means at least two victims.
         if len(types) >= 2:
             count = 2
-    if count is None and len({t for t in types if t not in ('elderly_man', 'elderly_woman')}) >= 2:
+    count_roles = {'elderly_man', 'elderly_woman', 'driver', 'player', 'worker', 'officer', 'fan'}
+    if count is None and len({t for t in types if t not in count_roles}) >= 2:
         count = 2
-    if count is None and re.search(r'\bvictim\b', low) and not re.search(r'\bvictims\b', low):
+    # Bare singular "victim" in a tribute or single-person story does not state
+    # the event's victim count (for example "Altona jet-ski victim remembered").
+    if count is None and re.search(r'\b(?:one|single|1)\s+victim\b', low):
         count = 1
     prof = {'types': types, 'count': count}
     rec['_victimProfile'] = prof
