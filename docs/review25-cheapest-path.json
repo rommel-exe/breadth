@@ -1,0 +1,171 @@
+{
+ "review": 25,
+ "baseRef": "197f110",
+ "baseRecall": "30/81",
+ "blockingCauses": {
+  "totalGroups": 51,
+  "counts": {
+   "missing subject": 27,
+   "subject disagree": 5,
+   "missing action": 3,
+   "action pair not in the table": 3,
+   "day outside the window": 1,
+   "place veto": 5,
+   "missing place": 7,
+   "other": 0
+  },
+  "fixability": {
+   "missing subject": {
+    "groups": 27,
+    "fixability": "data",
+    "note": "Record has no stored subject; the headline usually does not supply one."
+   },
+   "subject disagree": {
+    "groups": 5,
+    "fixability": "data",
+    "note": "Records store different subjects; one extraction is wrong or too broad."
+   },
+   "missing action": {
+    "groups": 3,
+    "fixability": "data",
+    "note": "Record has no usable action; needs extraction or data."
+   },
+   "action pair not in the table": {
+    "groups": 3,
+    "fixability": "rule",
+    "note": "Could add an action compatibility/stage pair; tested one pair at a time."
+   },
+   "day outside the window": {
+    "groups": 1,
+    "fixability": "rule",
+    "note": "Could widen the window; tested +1 day for exact subject/action/place."
+   },
+   "place veto": {
+    "groups": 5,
+    "fixability": "data",
+    "note": "Both places are present and conflict; relaxing would merge different places."
+   },
+   "missing place": {
+    "groups": 7,
+    "fixability": "rule",
+    "note": "Could treat a missing place as unknown; tested with subject/action/day agreement."
+   },
+   "other": {
+    "groups": 0,
+    "fixability": "data/layout",
+    "note": "Piece type, anchor layout, region-only subject or another non-field gate."
+   }
+  },
+  "ruleFixable": {
+   "day outside the window": 1,
+   "missing place": 7,
+   "action pair not in the table": 3
+  },
+  "needDataOrLayout": {
+   "missing subject": 27,
+   "subject disagree": 5,
+   "missing action": 3,
+   "place veto": 5,
+   "other": 0
+  }
+ },
+ "attempts": [
+  {
+   "attempt": "Day window +1 day",
+   "branch": "review25/day-window-plus1",
+   "change": "Widen the event window by 24 hours only when typed subject, action and place all agree exactly; pair must be straight news, no hard/action veto, and currently outside the window.",
+   "candidatePairs": 33,
+   "acceptedEdges": 20,
+   "mergedComponents": 10,
+   "groupsWon": [
+    84
+   ],
+   "groupsWonCount": 1,
+   "newWrongPairs": 0,
+   "wrongAtHead": 4,
+   "largestComponent": 22,
+   "maxOutletRecords": 7,
+   "guard": "PASS",
+   "decision": "KEPT",
+   "recall": "31/81",
+   "recall68": "28/68",
+   "note": "All guard limits pass. Kept in the best combination."
+  },
+  {
+   "attempt": "Missing place unknown when subject and action agree",
+   "branch": "review25/missing-place-unknown",
+   "change": "Let one record with no place match one record with a place when typed subject and action agree exactly, straight news, day inside one event window; no rare-subject cap.",
+   "candidatePairs": 219,
+   "acceptedEdges": 53,
+   "mergedComponents": 8,
+   "groupsWon": [],
+   "groupsWonCount": 0,
+   "newWrongPairs": 104,
+   "wrongAtHead": 108,
+   "largestComponent": 48,
+   "maxOutletRecords": 16,
+   "guard": "FAIL",
+   "decision": "REFUSED",
+   "recall": "30/81",
+   "recall68": "28/68",
+   "note": "Fails wrong <=4 (108), largest <=40 (48) and outlet <=8 (16). With the existing rare-subject cap 5 it makes 0 candidate pairs. Caps 10 and 15 merge one component but win 0 groups; cap 20 already fails wrong <=4. No setting wins a group."
+  },
+  {
+   "attempt": "Action table + announcement/match_result",
+   "branch": "review25/action-pair-announcement-match-result",
+   "change": "Add one missing action pair to the stage table, with same typed subject, same place or both missing, day within 2 days, same victim count, straight news and no hard/action veto.",
+   "candidatePairs": 11,
+   "acceptedEdges": 5,
+   "mergedComponents": 3,
+   "groupsWon": [],
+   "groupsWonCount": 0,
+   "newWrongPairs": 0,
+   "wrongAtHead": 4,
+   "largestComponent": 22,
+   "maxOutletRecords": 7,
+   "guard": "FAIL card gate",
+   "decision": "REFUSED",
+   "recall": "30/81",
+   "recall68": "28/68",
+   "note": "The three numeric limits pass, but the project card gate fails on 3 action-mixed cards. Groups won: 0. The other observed pairs were screened: announcement/death 0 pairs, announcement/military_strike 0 pairs, match_result/resignation_appointment 0 pairs; assault_attack/military_strike 66 pairs, 5 edges, 1 component, max outlet 10, 0 groups won."
+  }
+ ],
+ "bestCombination": {
+  "branch": "review25/best-combo",
+  "changes": [
+   "day window +1 day for exact subject/action/place"
+  ],
+  "stackedChanges": [
+   "day window +1 day"
+  ],
+  "changesNotStacked": [
+   "missing place unknown (guard FAIL)",
+   "action pair table addition (card gate FAIL, 0 groups won)"
+  ],
+  "recall": "31/81",
+  "recall68": "28/68",
+  "cardsMultiOutlet": 466,
+  "mergedPairs": 2000,
+  "frozenWrongCorrected": 4,
+  "frozenWrongRaw": 14,
+  "largestComponent": 22,
+  "maxOutletRecords": 7,
+  "guard": "PASS",
+  "reaches40": false,
+  "bindingLimit": "Guard limits and data gaps. The only rule that wins a group safely is the +1 day window, which adds 1 group (G84). Broad missing-place and action-table rules fail guard or the card gate and win zero groups. The other 50 groups need field data or layout fixes; no tested rule reaches 40."
+ },
+ "newLabelsFile": "docs/review25-new-labels.json",
+ "newLabelsSummary": {
+  "total": 263,
+  "byAttempt": {
+   "day_window_plus1_kept": 33,
+   "action_pair_announcement_match_result_refused": 11,
+   "missing_place_unknown_refused": 219
+  },
+  "notInFrozenTruth": 248,
+  "checkerVerdicts": {
+   "unlabelled": 231,
+   "wrong": 32
+  }
+ }
+}

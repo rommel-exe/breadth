@@ -1,0 +1,5714 @@
+{
+ "review": 25,
+ "baseRef": "197f110",
+ "baseRecall": "30/81",
+ "unmergedGroups": 51,
+ "ordering": "Closest first: number of blocking fields, then cause severity (missing place, day window, place veto, action pair, missing action, subject disagree, missing subject, other), then day gap.",
+ "causeSummary": [
+  {
+   "cause": "missing subject",
+   "groups": 27,
+   "fixability": "data",
+   "note": "Record has no stored subject; the headline usually does not supply one."
+  },
+  {
+   "cause": "subject disagree",
+   "groups": 5,
+   "fixability": "data",
+   "note": "Records store different subjects; one extraction is wrong or too broad."
+  },
+  {
+   "cause": "missing action",
+   "groups": 3,
+   "fixability": "data",
+   "note": "Record has no usable action; needs extraction or data."
+  },
+  {
+   "cause": "action pair not in the table",
+   "groups": 3,
+   "fixability": "rule",
+   "note": "Could add an action compatibility/stage pair; tested one pair at a time."
+  },
+  {
+   "cause": "day outside the window",
+   "groups": 1,
+   "fixability": "rule",
+   "note": "Could widen the window; tested +1 day for exact subject/action/place."
+  },
+  {
+   "cause": "place veto",
+   "groups": 5,
+   "fixability": "data",
+   "note": "Both places are present and conflict; relaxing would merge different places."
+  },
+  {
+   "cause": "missing place",
+   "groups": 7,
+   "fixability": "rule",
+   "note": "Could treat a missing place as unknown; tested with subject/action/day agreement."
+  },
+  {
+   "cause": "other",
+   "groups": 0,
+   "fixability": "data/layout",
+   "note": "Piece type, anchor layout, region-only subject or another non-field gate."
+  }
+ ],
+ "rows": [
+  {
+   "group": 28,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     1,
+     1,
+     0,
+     6
+    ]
+   },
+   "gapText": "1 blocker(s), missing place, day gap 0",
+   "cause": "missing place",
+   "fixability": "rule",
+   "outlets": [
+    "the-west-australian",
+    "advertiser"
+   ],
+   "headlines": [
+    "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
+    "Tributes flow for AFL star Jarman Impey after tragic boating accident on Murray River"
+   ],
+   "storedFactsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "warning"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Jarman Impey",
+     "type": "person",
+     "canonical": "jarman_impey",
+     "key": "jarman_impey"
+    },
+    "action": "missing_person",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Jarman Impey",
+     "type": "person",
+     "canonical": "jarman_impey",
+     "key": "jarman_impey"
+    },
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Murray River",
+     "key": "murray_river",
+     "type": "place"
+    },
+    "places": [
+     "murray river"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing place",
+   "blockingValues": [
+    "<missing>",
+    "murray river"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "murray river"
+    }
+   ],
+   "proofReason": "no_shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 453,
+   "links": [
+    "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
+    "https://www.adelaidenow.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be"
+   ]
+  },
+  {
+   "group": 39,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     1,
+     1,
+     0,
+     6
+    ]
+   },
+   "gapText": "1 blocker(s), missing place, day gap 0",
+   "cause": "missing place",
+   "fixability": "rule",
+   "outlets": [
+    "daily-telegraph",
+    "smh"
+   ],
+   "headlines": [
+    "First wave of NSW store closures for David Jones amid national closures",
+    "Nine David Jones shops close for the last time"
+   ],
+   "storedFactsA": {
+    "action": [
+     "closure"
+    ],
+    "object": [
+     "david"
+    ],
+    "place": [
+     "new south wales"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "closure"
+    ],
+    "object": [
+     "brand"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "David Jones",
+     "type": "organisation",
+     "canonical": "david_jones",
+     "key": "david_jones",
+     "source": "headline"
+    },
+    "action": "closure",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "NSW",
+     "key": "new_south_wales",
+     "type": "place"
+    },
+    "places": [
+     "new south wales"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "David Jones",
+     "type": "organisation",
+     "canonical": "david_jones",
+     "key": "david_jones"
+    },
+    "action": "closure",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing place",
+   "blockingValues": [
+    "new south wales",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing place",
+     "valueA": "new south wales",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 62,
+   "links": [
+    "https://www.dailytelegraph.com.au/news/nsw/first-wave-of-nsw-store-closures-for-david-jones-amid-national-closures/news-story/a2f5a45e35e7ee0faca7dbb74276f895",
+    "https://www.smh.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html"
+   ]
+  },
+  {
+   "group": 66,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     1,
+     1,
+     0,
+     6
+    ]
+   },
+   "gapText": "1 blocker(s), missing place, day gap 0",
+   "cause": "missing place",
+   "fixability": "rule",
+   "outlets": [
+    "the-west-australian",
+    "advertiser"
+   ],
+   "headlines": [
+    "Beyond The Valley music festival cancels its first two days due to extreme weather",
+    "\u2018Insane\u2019: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat"
+   ],
+   "storedFactsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "severe"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Beyond The Valley",
+     "type": "organisation",
+     "canonical": "beyond_the_valley",
+     "key": "beyond_the_valley"
+    },
+    "action": "weather_event",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Beyond The Valley",
+     "type": "organisation",
+     "canonical": "beyond_the_valley",
+     "key": "beyond_the_valley"
+    },
+    "action": "weather_event",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing place",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_typed_confirmation",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 21,
+   "links": [
+    "https://thewest.com.au/news/australia/beyond-the-valley-music-festival-cancels-its-first-two-days-due-to-extreme-weather--c-23345063",
+    "https://www.adelaidenow.com.au/entertainment/music/music-festivals/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria/news-story/c7a95f1bc3ab0b08047c17b07972c66d"
+   ]
+  },
+  {
+   "group": 82,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     1,
+     1,
+     0,
+     6
+    ]
+   },
+   "gapText": "1 blocker(s), missing place, day gap 0",
+   "cause": "missing place",
+   "fixability": "rule",
+   "outlets": [
+    "daily-telegraph",
+    "smh"
+   ],
+   "headlines": [
+    "First wave of NSW store closures for David Jones amid national closures",
+    "Nine David Jones shops close for the last time"
+   ],
+   "storedFactsA": {
+    "action": [
+     "closure"
+    ],
+    "object": [
+     "david"
+    ],
+    "place": [
+     "new south wales"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "closure"
+    ],
+    "object": [
+     "brand"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "David Jones",
+     "type": "organisation",
+     "canonical": "david_jones",
+     "key": "david_jones",
+     "source": "headline"
+    },
+    "action": "closure",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "NSW",
+     "key": "new_south_wales",
+     "type": "place"
+    },
+    "places": [
+     "new south wales"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "David Jones",
+     "type": "organisation",
+     "canonical": "david_jones",
+     "key": "david_jones"
+    },
+    "action": "closure",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing place",
+   "blockingValues": [
+    "new south wales",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing place",
+     "valueA": "new south wales",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 82,
+   "links": [
+    "https://www.dailytelegraph.com.au/news/nsw/first-wave-of-nsw-store-closures-for-david-jones-amid-national-closures/news-story/a2f5a45e35e7ee0faca7dbb74276f895",
+    "https://www.smh.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html"
+   ]
+  },
+  {
+   "group": 83,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     1,
+     1,
+     0,
+     6
+    ]
+   },
+   "gapText": "1 blocker(s), missing place, day gap 0",
+   "cause": "missing place",
+   "fixability": "rule",
+   "outlets": [
+    "the-west-australian",
+    "advertiser"
+   ],
+   "headlines": [
+    "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
+    "Tributes flow for AFL star Jarman Impey after tragic boating accident on Murray River"
+   ],
+   "storedFactsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "warning"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Jarman Impey",
+     "type": "person",
+     "canonical": "jarman_impey",
+     "key": "jarman_impey"
+    },
+    "action": "missing_person",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Jarman Impey",
+     "type": "person",
+     "canonical": "jarman_impey",
+     "key": "jarman_impey"
+    },
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Murray River",
+     "key": "murray_river",
+     "type": "place"
+    },
+    "places": [
+     "murray river"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing place",
+   "blockingValues": [
+    "<missing>",
+    "murray river"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "murray river"
+    }
+   ],
+   "proofReason": "no_shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 453,
+   "links": [
+    "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
+    "https://www.adelaidenow.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be"
+   ]
+  },
+  {
+   "group": 63,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 1,
+    "dayGap": 303,
+    "order": [
+     1,
+     1,
+     303,
+     6
+    ]
+   },
+   "gapText": "1 blocker(s), missing place, day gap 303",
+   "cause": "missing place",
+   "fixability": "rule",
+   "outlets": [
+    "smh",
+    "the-australian"
+   ],
+   "headlines": [
+    "The eight countries where Trump has ordered military strikes this year",
+    "Donald Trump says US has launched a \u2018precision strike against Cuba\u2019"
+   ],
+   "storedFactsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Trump",
+     "type": "person",
+     "canonical": "donald_trump",
+     "key": "donald_trump"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-02-28",
+     "source": "fulltext"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Donald Trump",
+     "type": "person",
+     "canonical": "donald_trump",
+     "key": "donald_trump"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Cuba",
+     "key": "cuba",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "cuba"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing place",
+   "blockingValues": [
+    "<missing>",
+    "cuba"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "cuba"
+    }
+   ],
+   "proofReason": "no_shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 874,
+   "links": [
+    "https://www.smh.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+    "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a"
+   ]
+  },
+  {
+   "group": 80,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 1,
+    "dayGap": 303,
+    "order": [
+     1,
+     1,
+     303,
+     6
+    ]
+   },
+   "gapText": "1 blocker(s), missing place, day gap 303",
+   "cause": "missing place",
+   "fixability": "rule",
+   "outlets": [
+    "smh",
+    "the-australian"
+   ],
+   "headlines": [
+    "The eight countries where Trump has ordered military strikes this year",
+    "Donald Trump says US has launched a \u2018precision strike against Cuba\u2019"
+   ],
+   "storedFactsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Trump",
+     "type": "person",
+     "canonical": "donald_trump",
+     "key": "donald_trump"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-02-28",
+     "source": "fulltext"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Donald Trump",
+     "type": "person",
+     "canonical": "donald_trump",
+     "key": "donald_trump"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Cuba",
+     "key": "cuba",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "cuba"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing place",
+   "blockingValues": [
+    "<missing>",
+    "cuba"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "cuba"
+    }
+   ],
+   "proofReason": "no_shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 3814,
+   "links": [
+    "https://www.smh.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+    "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a"
+   ]
+  },
+  {
+   "group": 84,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 2,
+    "dayGap": 3,
+    "order": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "gapText": "1 blocker(s), day outside the window, day gap 3",
+   "cause": "day outside the window",
+   "fixability": "rule",
+   "outlets": [
+    "the-west-australian",
+    "smh"
+   ],
+   "headlines": [
+    "Vietjet Australia to chase Qantas and Virgin\u2019s corporate customers with plans for at least 10 jets",
+    "Qantas launches first non-stop Las Vegas flight from Australia"
+   ],
+   "storedFactsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "plane"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Qantas",
+     "type": "organisation",
+     "canonical": "qantas",
+     "key": "qantas"
+    },
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-25",
+     "source": "published"
+    },
+    "place": {
+     "text": "Australia",
+     "key": "australia",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "australia"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Qantas",
+     "type": "organisation",
+     "canonical": "qantas",
+     "key": "qantas"
+    },
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Australia",
+     "key": "australia",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "australia"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "day outside the window",
+   "blockingValues": [
+    "2026-12-25",
+    "2026-12-28 (3 days)"
+   ],
+   "allBlockers": [
+    {
+     "field": "day outside the window",
+     "valueA": "2026-12-25",
+     "valueB": "2026-12-28 (3 days)"
+    }
+   ],
+   "proofReason": "outside_time_window",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 6,
+   "links": [
+    "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
+    "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html"
+   ]
+  },
+  {
+   "group": 35,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 3,
+    "dayGap": 0,
+    "order": [
+     1,
+     3,
+     0,
+     5
+    ]
+   },
+   "gapText": "1 blocker(s), place veto, day gap 0",
+   "cause": "place veto",
+   "fixability": "data",
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Christmas chaos: Wild weather and king tides swamp NSW",
+    "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day"
+   ],
+   "storedFactsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "new south wales"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "thousands"
+    ],
+    "place": [
+     "new south wales"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "NSW",
+     "type": "place",
+     "canonical": "new_south_wales",
+     "key": "new_south_wales"
+    },
+    "action": "weather_event",
+    "day": {
+     "iso": "2026-12-25",
+     "source": "published"
+    },
+    "place": {
+     "text": "NSW",
+     "key": "new_south_wales",
+     "type": "place",
+     "source": "headline"
+    },
+    "places": [
+     "new south wales"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "NSW",
+     "type": "place",
+     "canonical": "new_south_wales",
+     "key": "new_south_wales"
+    },
+    "action": "weather_event",
+    "day": {
+     "iso": "2026-12-25",
+     "source": "text"
+    },
+    "place": {
+     "text": "NSW",
+     "key": "new_south_wales",
+     "type": "place",
+     "source": "headline"
+    },
+    "places": [
+     "london",
+     "new south wales",
+     "united kingdom"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "place veto",
+   "blockingValues": [
+    "new south wales",
+    "london/new south wales/united kingdom"
+   ],
+   "allBlockers": [
+    {
+     "field": "place veto",
+     "valueA": "new south wales",
+     "valueB": "london/new south wales/united kingdom"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 6,
+   "links": [
+    "https://www.dailytelegraph.com.au/news/nsw/thousands-of-homes-without-power-as-heavy-rain-damaging-winds-and-flash-flooding-threaten-sydney-and-nsw-coast-on-christmas-day/news-story/fd1c5eca8fee3122a0356229141c47ad",
+    "https://www.heraldsun.com.au/news/nsw/thousands-of-homes-without-power-as-heavy-rain-damaging-winds-and-flash-flooding-threaten-sydney-and-nsw-coast-on-christmas-day/news-story/fd1c5eca8fee3122a0356229141c47ad"
+   ]
+  },
+  {
+   "group": 41,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 3,
+    "dayGap": 0,
+    "order": [
+     1,
+     3,
+     0,
+     5
+    ]
+   },
+   "gapText": "1 blocker(s), place veto, day gap 0",
+   "cause": "place veto",
+   "fixability": "data",
+   "outlets": [
+    "smh",
+    "guardian-au"
+   ],
+   "headlines": [
+    "Trump claiming drones could reach US \u2018in a matter of minutes\u2019",
+    "Cuban Americans in Miami hail Trump and celebrate US strikes on the island"
+   ],
+   "storedFactsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "miami"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "US",
+     "type": "country",
+     "canonical": "united_states",
+     "key": "united_states"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Cuba",
+     "key": "cuba",
+     "type": "country"
+    },
+    "places": [
+     "cuba"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "US",
+     "type": "country",
+     "canonical": "united_states",
+     "key": "united_states"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Miami",
+     "key": "miami",
+     "type": "place"
+    },
+    "places": [
+     "miami"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "place veto",
+   "blockingValues": [
+    "cuba",
+    "miami"
+   ],
+   "allBlockers": [
+    {
+     "field": "place veto",
+     "valueA": "cuba",
+     "valueB": "miami"
+    }
+   ],
+   "proofReason": "place_conflict:cuba_vs_miami",
+   "checkerVerdict": "wrong",
+   "candidatePairsInGroup": 80,
+   "links": [
+    "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
+    "https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction"
+   ]
+  },
+  {
+   "group": 45,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 3,
+    "dayGap": 0,
+    "order": [
+     1,
+     3,
+     0,
+     5
+    ]
+   },
+   "gapText": "1 blocker(s), place veto, day gap 0",
+   "cause": "place veto",
+   "fixability": "data",
+   "outlets": [
+    "smh",
+    "mercury"
+   ],
+   "headlines": [
+    "US launches strikes on Cuba",
+    "Federal MP Andrew Wilkie slams US strikes on Cuba ahead of Hobart protest"
+   ],
+   "storedFactsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "US",
+     "type": "country",
+     "canonical": "united_states",
+     "key": "united_states"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Cuba",
+     "key": "cuba",
+     "type": "country"
+    },
+    "places": [
+     "cuba"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "US",
+     "type": "country",
+     "canonical": "united_states",
+     "key": "united_states"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Cuba",
+     "key": "cuba",
+     "type": "country"
+    },
+    "places": [
+     "cuba",
+     "tasmania"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "place veto",
+   "blockingValues": [
+    "cuba",
+    "united_states"
+   ],
+   "allBlockers": [
+    {
+     "field": "place veto",
+     "valueA": "cuba",
+     "valueB": "united_states"
+    }
+   ],
+   "proofReason": "place_conflict:cuba_vs_united_states",
+   "checkerVerdict": "correct",
+   "candidatePairsInGroup": 247,
+   "links": [
+    "https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html",
+    "https://www.themercury.com.au/news/tasmania/federal-mp-andrew-wilkie-slams-us-strikes-on-cuba-ahead-of-hobart-protest/news-story/ee325fcbf74724aff3cd1851221f97bf"
+   ]
+  },
+  {
+   "group": 48,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 3,
+    "dayGap": 0,
+    "order": [
+     1,
+     3,
+     0,
+     5
+    ]
+   },
+   "gapText": "1 blocker(s), place veto, day gap 0",
+   "cause": "place veto",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "guardian-au"
+   ],
+   "headlines": [
+    "Bowlers shine to put England on top in South Africa",
+    "England seize upper hand against South Africa in second Test despite Bavuma defiance"
+   ],
+   "storedFactsA": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "captain"
+    ],
+    "place": [
+     "south africa"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "robinson"
+    ],
+    "place": [
+     "south africa"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "England",
+     "type": "country",
+     "canonical": "england",
+     "key": "england"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-26",
+     "source": "published"
+    },
+    "place": {
+     "text": "South Africa",
+     "key": "south_africa",
+     "type": "country"
+    },
+    "places": [
+     "south africa"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "England",
+     "type": "country",
+     "canonical": "england",
+     "key": "england"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-26",
+     "source": "published"
+    },
+    "place": {
+     "text": "South Africa",
+     "key": "south_africa",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "south africa"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "place veto",
+   "blockingValues": [
+    "england",
+    "south_africa"
+   ],
+   "allBlockers": [
+    {
+     "field": "place veto",
+     "valueA": "england",
+     "valueB": "south_africa"
+    }
+   ],
+   "proofReason": "place_conflict:england_vs_south_africa",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 10,
+   "links": [
+    "https://thewest.com.au/sport/cricket/bowlers-shine-to-put-england-on-top-in-south-africa-c-23343047",
+    "https://www.theguardian.com/sport/2026/dec/26/england-seize-upper-hand-against-south-africa-in-second-test-despite-bavuma-defiance"
+   ]
+  },
+  {
+   "group": 61,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 3,
+    "dayGap": 0,
+    "order": [
+     1,
+     3,
+     0,
+     5
+    ]
+   },
+   "gapText": "1 blocker(s), place veto, day gap 0",
+   "cause": "place veto",
+   "fixability": "data",
+   "outlets": [
+    "afr",
+    "the-australian"
+   ],
+   "headlines": [
+    "China threatens retaliation after Trump signs bill restricting chips",
+    "Trump won\u2019t veto US chip export control bill despite \u2018problems\u2019"
+   ],
+   "storedFactsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "beijing"
+    ],
+    "place": [
+     "tasmania"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match"
+    ],
+    "object": [
+     "president"
+    ],
+    "place": [
+     "united states"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Trump",
+     "type": "person",
+     "canonical": "donald_trump",
+     "key": "donald_trump"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "published"
+    },
+    "place": {
+     "text": "Tasmania",
+     "key": "tasmania",
+     "type": "place"
+    },
+    "places": [
+     "beijing",
+     "china",
+     "tasmania"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Trump",
+     "type": "person",
+     "canonical": "donald_trump",
+     "key": "donald_trump"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "published"
+    },
+    "place": {
+     "text": "US",
+     "key": "united_states",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "united states"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "place veto",
+   "blockingValues": [
+    "tasmania",
+    "united_states"
+   ],
+   "allBlockers": [
+    {
+     "field": "place veto",
+     "valueA": "tasmania",
+     "valueB": "united_states"
+    }
+   ],
+   "proofReason": "place_conflict:tasmania_vs_united_states",
+   "checkerVerdict": "wrong",
+   "candidatePairsInGroup": 19,
+   "links": [
+    "https://www.afr.com/politics/federal/australia-news-live-updates-russia-ukraine-hold-christmas-truce-as-kremlin-plays-down-longer-pause-20261225-p61oqr",
+    "https://www.theaustralian.com.au/world/trump-wont-veto-us-chip-export-control-bill-despite-problems/news-story/9cc5f0c443a121d8d2e86c8436d9bbae"
+   ]
+  },
+  {
+   "group": 55,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 4,
+    "dayGap": 0,
+    "order": [
+     1,
+     4,
+     0,
+     3
+    ]
+   },
+   "gapText": "1 blocker(s), action pair not in the table, day gap 0",
+   "cause": "action pair not in the table",
+   "fixability": "rule",
+   "outlets": [
+    "the-west-australian",
+    "guardian-au"
+   ],
+   "headlines": [
+    "Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return",
+    "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain"
+   ],
+   "storedFactsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "glaring"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "offspinner"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Pat Cummins",
+     "type": "person",
+     "canonical": "pat_cummins",
+     "key": "pat_cummins"
+    },
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-26",
+     "source": "text"
+    },
+    "place": {
+     "text": "Australia",
+     "key": "australia",
+     "type": "country"
+    },
+    "places": [
+     "australia"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Pat Cummins",
+     "type": "person",
+     "canonical": "pat_cummins",
+     "key": "pat_cummins"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-26",
+     "source": "text"
+    },
+    "place": {
+     "text": "Australia",
+     "key": "australia",
+     "type": "country"
+    },
+    "places": [
+     "australia"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "action pair not in the table",
+   "blockingValues": [
+    "announcement",
+    "match_result"
+   ],
+   "allBlockers": [
+    {
+     "field": "action pair not in the table",
+     "valueA": "announcement",
+     "valueB": "match_result"
+    }
+   ],
+   "proofReason": "no_shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 78,
+   "links": [
+    "https://thewest.com.au/sport/cricket/clues-dropped-as-pat-cummins-and-josh-hazlewood-firm-for-boxing-day-return-c-23339010",
+    "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain"
+   ]
+  },
+  {
+   "group": 12,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 7,
+    "dayGap": 0,
+    "order": [
+     1,
+     7,
+     0,
+     0
+    ]
+   },
+   "gapText": "1 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "afr",
+    "guardian-au"
+   ],
+   "headlines": [
+    "Eisenkot stands ground as Israel protests turn violent again",
+    "Large protest against new government in Israel erupts into \u2018severe violence\u2019"
+   ],
+   "storedFactsA": {
+    "action": [
+     "protest"
+    ],
+    "object": [
+     "israeli"
+    ],
+    "place": [
+     "israel"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "protest"
+    ],
+    "object": [
+     "demonstrators"
+    ],
+    "place": [
+     "israel"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Eisenkot",
+     "type": "person",
+     "canonical": "gadi_eisenkot",
+     "key": "gadi_eisenkot"
+    },
+    "action": "protest",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": {
+     "text": "Israel",
+     "key": "israel",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "israel"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "protest",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Israel",
+     "key": "israel",
+     "type": "country"
+    },
+    "places": [
+     "israel"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "gadi_eisenkot",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "gadi_eisenkot",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "ok:shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 6,
+   "links": [
+    "https://www.afr.com/world/middle-east/eisenkot-stands-ground-as-israel-protests-turns-violent-again-20261227-p61ow4",
+    "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent"
+   ]
+  },
+  {
+   "group": 30,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 7,
+    "dayGap": 0,
+    "order": [
+     1,
+     7,
+     0,
+     0
+    ]
+   },
+   "gapText": "1 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "daily-telegraph",
+    "smh"
+   ],
+   "headlines": [
+    "Mother of two crushed by falling tree while on holiday with family in regional Victoria",
+    "Mother killed as tree falls on holiday home"
+   ],
+   "storedFactsA": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "tree"
+    ],
+    "place": [
+     "victoria",
+     "hierarchy:australia,oceania,victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "tree"
+    ],
+    "place": [
+     "daylesford",
+     "hierarchy:australia,oceania,victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Victoria",
+     "key": "victoria",
+     "type": "place",
+     "source": "headline"
+    },
+    "places": [
+     "victoria"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Daylesford",
+     "key": "daylesford",
+     "type": "place"
+    },
+    "places": [
+     "daylesford"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 8,
+   "links": [
+    "https://www.dailytelegraph.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+    "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html"
+   ]
+  },
+  {
+   "group": 53,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 7,
+    "dayGap": 0,
+    "order": [
+     1,
+     7,
+     0,
+     0
+    ]
+   },
+   "gapText": "1 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "herald-sun",
+    "the-australian"
+   ],
+   "headlines": [
+    "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
+    "Two dead after jet ski strikes group of swimmers in Victoria"
+   ],
+   "storedFactsA": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "jet_ski"
+    ],
+    "place": [
+     "altona",
+     "melbourne",
+     "hierarchy:australia,oceania,victoria"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "storedFactsB": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "jet_ski",
+     "strike"
+    ],
+    "place": [
+     "victoria",
+     "hierarchy:australia,oceania,victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Altona Pier",
+     "type": "place",
+     "canonical": "altona",
+     "key": "altona"
+    },
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Altona Pier",
+     "key": "altona",
+     "type": "place"
+    },
+    "places": [
+     "altona",
+     "victoria"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Victoria",
+     "key": "victoria",
+     "type": "place"
+    },
+    "places": [
+     "victoria"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "altona",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "altona",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 39,
+   "links": [
+    "https://www.heraldsun.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1",
+    "https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9"
+   ]
+  },
+  {
+   "group": 76,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 7,
+    "dayGap": 0,
+    "order": [
+     1,
+     7,
+     0,
+     0
+    ]
+   },
+   "gapText": "1 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "the-australian",
+    "guardian-au"
+   ],
+   "headlines": [
+    "Witnesses describe chaos before Cameroon concert crush",
+    "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola"
+   ],
+   "storedFactsA": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "stampede"
+    ],
+    "place": [
+     "cameroon"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "storedFactsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "stampede"
+    ],
+    "place": [
+     "cameroon"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Cameroon",
+     "key": "cameroon",
+     "type": "country"
+    },
+    "places": [
+     "cameroon"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Cameroon",
+     "key": "cameroon",
+     "type": "country"
+    },
+    "places": [
+     "cameroon"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 9,
+   "links": [
+    "https://www.theaustralian.com.au/news/witnesses-describe-chaos-before-cameroon-concert-crush/video/70814d8c75c7f33706fd8625c2c370b6",
+    "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon"
+   ]
+  },
+  {
+   "group": 81,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 7,
+    "dayGap": 0,
+    "order": [
+     1,
+     7,
+     0,
+     0
+    ]
+   },
+   "gapText": "1 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "herald-sun",
+    "the-australian"
+   ],
+   "headlines": [
+    "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
+    "Two dead after jet ski strikes group of swimmers in Victoria"
+   ],
+   "storedFactsA": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "jet_ski"
+    ],
+    "place": [
+     "altona",
+     "melbourne",
+     "hierarchy:australia,oceania,victoria"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "storedFactsB": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "jet_ski",
+     "strike"
+    ],
+    "place": [
+     "victoria",
+     "hierarchy:australia,oceania,victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Altona Pier",
+     "type": "place",
+     "canonical": "altona",
+     "key": "altona"
+    },
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Altona Pier",
+     "key": "altona",
+     "type": "place"
+    },
+    "places": [
+     "altona",
+     "victoria"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Victoria",
+     "key": "victoria",
+     "type": "place"
+    },
+    "places": [
+     "victoria"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "altona",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "altona",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 39,
+   "links": [
+    "https://www.heraldsun.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1",
+    "https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9"
+   ]
+  },
+  {
+   "group": 10,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 7,
+    "dayGap": 1,
+    "order": [
+     1,
+     7,
+     1,
+     0
+    ]
+   },
+   "gapText": "1 blocker(s), missing subject, day gap 1",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "daily-telegraph"
+   ],
+   "headlines": [
+    "Police arrest driver after man allegedly stabbed in chest with spear gun",
+    "Man in custody after victim allegedly stabbed in chest with spear gun at Wallsend, Newcastle"
+   ],
+   "storedFactsA": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "spear_gun"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "spear_gun"
+    ],
+    "place": [
+     "wallsend"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "arrest",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [
+     "new south wales",
+     "newcastle"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Wallsend",
+     "type": "place",
+     "canonical": "wallsend",
+     "key": "wallsend"
+    },
+    "action": "arrest",
+    "day": {
+     "iso": "2026-12-26",
+     "source": "published"
+    },
+    "place": {
+     "text": "Wallsend",
+     "key": "wallsend",
+     "type": "place"
+    },
+    "places": [
+     "new south wales",
+     "wallsend"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "wallsend"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "wallsend"
+    }
+   ],
+   "proofReason": "ok:shared_rare_entity",
+   "checkerVerdict": "wrong",
+   "candidatePairsInGroup": 18,
+   "links": [
+    "https://www.adelaidenow.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.dailytelegraph.com.au/news/nsw/man-in-custody-after-victim-allegedly-stabbed-in-chest-with-spear-gun-at-wallsend-newcastle/news-story/6705210cb59e8c91b041af67a15eaba8"
+   ]
+  },
+  {
+   "group": 69,
+   "gap": {
+    "blockers": 1,
+    "causeSeverity": 7,
+    "dayGap": 1,
+    "order": [
+     1,
+     7,
+     1,
+     0
+    ]
+   },
+   "gapText": "1 blocker(s), missing subject, day gap 1",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "afr",
+    "courier-mail"
+   ],
+   "headlines": [
+    "EV company Janus pulls trucks off the road after \u2018thermal event\u2019",
+    "Battery blaze grounds EV truck fleet, $28m wiped off shares"
+   ],
+   "storedFactsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "moorebank"
+    ],
+    "day": "2026-12-29",
+    "state": [
+     "burning",
+     "collided"
+    ],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "car",
+     "fire"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "fire",
+    "day": {
+     "iso": "2026-12-29",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Moorebank",
+     "key": "moorebank",
+     "type": "place"
+    },
+    "places": [
+     "moorebank",
+     "new south wales"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "fire",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [
+     "new south wales"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 9,
+   "links": [
+    "https://www.afr.com/companies/transport/ev-company-janus-pulls-trucks-off-the-road-after-thermal-event-20261229-p61p89",
+    "https://www.couriermail.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2"
+   ]
+  },
+  {
+   "group": 1,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Alleged Xmas intruder rescued after chase",
+    "Accused Christmas Eve intruder rescued in Diggers Rest"
+   ],
+   "storedFactsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "charge",
+     "rescue"
+    ],
+    "object": [
+     "santa"
+    ],
+    "place": [
+     "diggers rest"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "rescue",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Diggers Rest",
+     "type": "place",
+     "canonical": "diggers_rest",
+     "key": "diggers_rest"
+    },
+    "action": "rescue",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "published"
+    },
+    "place": {
+     "text": "Diggers Rest",
+     "key": "diggers_rest",
+     "type": "place"
+    },
+    "places": [
+     "diggers rest",
+     "victoria"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "diggers_rest"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "diggers_rest"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "diggers rest/victoria"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 12,
+   "links": [
+    "https://www.adelaidenow.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+    "https://www.heraldsun.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9"
+   ]
+  },
+  {
+   "group": 4,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "the-australian"
+   ],
+   "headlines": [
+    "Flat Boxing Day sales mirror weak economy",
+    "Retailers tip 3.6pc rise in Boxing Day sales"
+   ],
+   "storedFactsA": {
+    "action": [
+     "business_result"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "business_result"
+    ],
+    "object": [
+     "nation"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "business_result",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "business_result",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 5,
+   "links": [
+    "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+    "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+   ]
+  },
+  {
+   "group": 5,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "daily-telegraph",
+    "smh"
+   ],
+   "headlines": [
+    "\u2018Cloudy in the head\u2019: Cooma freezer murder accused sent for mental health assessment",
+    "Arrest made after body found in home"
+   ],
+   "storedFactsA": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "freezer"
+    ],
+    "place": [
+     "cooma"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "death",
+     "rescue"
+    ],
+    "object": [
+     "remains"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "body_found",
+     "killed"
+    ]
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Cooma",
+     "type": "place",
+     "canonical": "cooma",
+     "key": "cooma"
+    },
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Cooma",
+     "key": "cooma",
+     "type": "place",
+     "source": "headline"
+    },
+    "places": [
+     "cooma",
+     "new south wales"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "cooma",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "cooma",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "cooma/new south wales",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "wrong",
+   "candidatePairsInGroup": 20,
+   "links": [
+    "https://www.dailytelegraph.com.au/newslocal/thesouthcoastnews/cloudy-in-the-head-cooma-freezer-murder-accused-sent-for-mental-health-assessment/news-story/8cca53677415061fe082e99ed0377761",
+    "https://www.smh.com.au/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html"
+   ]
+  },
+  {
+   "group": 38,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "advertiser"
+   ],
+   "headlines": [
+    "Boyden George: Tributes flow for 18yo who died in devastating crash in South Trayning that also killed 14yo",
+    "18yo footy star tragically dies in car crash"
+   ],
+   "storedFactsA": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "football"
+    ],
+    "place": [
+     "south trayning"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "storedFactsB": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "car"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [
+     "collided"
+    ],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Boyden George",
+     "type": "person",
+     "canonical": "boyden_george",
+     "key": "boyden_george"
+    },
+    "action": "death",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": {
+     "text": "South Trayning",
+     "key": "south_trayning",
+     "type": "place"
+    },
+    "places": [
+     "south trayning"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "boyden_george",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "boyden_george",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "south trayning",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 3,
+   "links": [
+    "https://thewest.com.au/news/wa/boyden-george-tributes-flow-for-18yo-who-died-in-devastating-crash-in-south-trayning-that-also-killed-14yo-c-23343814",
+    "https://www.adelaidenow.com.au/sport/afl/young-footy-player-boyden-george-tragically-dies-in-car-crash-aged-18/news-story/358e151b0d5650e69dab42fe29d21782"
+   ]
+  },
+  {
+   "group": 51,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "afr",
+    "smh"
+   ],
+   "headlines": [
+    "Card details stolen in major hack on popular label",
+    "Customer card details exposed in cyberattack on popular fashion label"
+   ],
+   "storedFactsA": {
+    "action": [
+     "breach"
+    ],
+    "object": [
+     "breach"
+    ],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "breach"
+    ],
+    "object": [
+     "breach"
+    ],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "cyber_breach",
+    "day": {
+     "iso": "2026-12-25",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "cyber_breach",
+    "day": {
+     "iso": "2026-12-25",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "ok:shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 25,
+   "links": [
+    "https://www.afr.com/technology/card-details-stolen-in-major-hack-on-popular-label-20261225-p61os7",
+    "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html"
+   ]
+  },
+  {
+   "group": 57,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "afr",
+    "the-australian"
+   ],
+   "headlines": [
+    "Wilson government fails to pass key laws in marathon pre-Christmas sitting",
+    "Jess Wilson\u2019s Christmas Eve bail laws defeat a wake-up call"
+   ],
+   "storedFactsA": {
+    "action": [
+     "match"
+    ],
+    "object": [
+     "adult"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match_result"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Jess Wilson",
+     "type": "person",
+     "canonical": "jess_wilson",
+     "key": "jess_wilson"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "jess_wilson"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "jess_wilson"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 9,
+   "links": [
+    "https://www.afr.com/politics/the-first-law-of-the-new-wilson-government-passes-parliament-20261224-p61oo5",
+    "https://www.theaustralian.com.au/nation/christmas-eve-setback-a-lesson-in-humility-for-the-wilson-government/news-story/5f77dfe465581747b075efa93e4fd1ec"
+   ]
+  },
+  {
+   "group": 21,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     2,
+     1,
+     0,
+     2
+    ]
+   },
+   "gapText": "2 blocker(s), missing action, day gap 0",
+   "cause": "missing action",
+   "fixability": "data",
+   "outlets": [
+    "courier-mail",
+    "smh"
+   ],
+   "headlines": [
+    "First impressions of the new Harry Potter show",
+    "Loved the first Harry Potter film? The new show does it better"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [],
+    "object": [
+     "story"
+    ],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Harry Potter",
+     "type": "person",
+     "canonical": "harry_potter",
+     "key": "harry_potter",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-25",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Harry Potter",
+     "type": "person",
+     "canonical": "harry_potter",
+     "key": "harry_potter",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-25",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing action",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "ok:shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 13,
+   "links": [
+    "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a",
+    "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html"
+   ]
+  },
+  {
+   "group": 31,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     2,
+     1,
+     0,
+     2
+    ]
+   },
+   "gapText": "2 blocker(s), missing action, day gap 0",
+   "cause": "missing action",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Tony Popovic departs from Socceroos top job",
+    "Who should replace Popovic \u2013 and why decision must come fast"
+   ],
+   "storedFactsA": {
+    "action": [
+     "resignation_appointment"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Tony Popovic",
+     "type": "person",
+     "canonical": "tony_popovic",
+     "key": "tony_popovic"
+    },
+    "action": "resignation_appointment",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Popovic",
+     "type": "person",
+     "canonical": "tony_popovic",
+     "key": "tony_popovic",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing action",
+   "blockingValues": [
+    "resignation_appointment",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing action",
+     "valueA": "resignation_appointment",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "ok:shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 104,
+   "links": [
+    "https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2",
+    "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2"
+   ]
+  },
+  {
+   "group": 3,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 1,
+    "order": [
+     2,
+     1,
+     1,
+     2
+    ]
+   },
+   "gapText": "2 blocker(s), missing action, day gap 1",
+   "cause": "missing action",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+    "Sam Wood\u2019s stepdaughter breaks social media silence, sharing family update"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [
+     "stepdaughter"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Sam Wood",
+     "type": "person",
+     "canonical": "sam_wood",
+     "key": "sam_wood",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-24",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Sam Wood",
+     "type": "person",
+     "canonical": "sam_wood",
+     "key": "sam_wood",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-25",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing action",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "ok:shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 2,
+   "links": [
+    "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+    "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3"
+   ]
+  },
+  {
+   "group": 59,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 1,
+    "dayGap": 3,
+    "order": [
+     2,
+     1,
+     3,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 3",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "guardian-au"
+   ],
+   "headlines": [
+    "Trailer confirms Sam Neill's posthumous Zelda role",
+    "First trailer for The Legend of Zelda movie released"
+   ],
+   "storedFactsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "neill"
+    ],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "initial"
+    ],
+    "place": [],
+    "day": "2026-12-22",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Sam Neill",
+     "type": "person",
+     "canonical": "sam_neill",
+     "key": "sam_neill"
+    },
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-25",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-22",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "sam_neill",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "sam_neill",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 1,
+   "links": [
+    "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+    "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released"
+   ]
+  },
+  {
+   "group": 17,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 3,
+    "dayGap": 0,
+    "order": [
+     2,
+     3,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "smh"
+   ],
+   "headlines": [
+    "Elderly woman dies after man pulled from house fire in Logan",
+    "Mum dead, son fighting for life after house fire south of Brisbane"
+   ],
+   "storedFactsA": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "logan",
+     "hierarchy:australia,oceania,queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "storedFactsB": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "brisbane",
+     "hierarchy:australia,oceania,queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Logan",
+     "type": "place",
+     "canonical": "logan",
+     "key": "logan"
+    },
+    "action": "death",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": {
+     "text": "Logan",
+     "key": "logan",
+     "type": "place"
+    },
+    "places": [
+     "logan",
+     "queensland"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Brisbane",
+     "key": "brisbane",
+     "type": "place",
+     "source": "headline"
+    },
+    "places": [
+     "brisbane",
+     "queensland"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "logan",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "logan",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "place veto",
+     "valueA": "logan",
+     "valueB": "brisbane"
+    }
+   ],
+   "proofReason": "place_conflict:logan_vs_brisbane",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 14,
+   "links": [
+    "https://www.adelaidenow.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+    "https://www.smh.com.au/national/mum-dead-son-fighting-for-life-after-house-fire-south-of-brisbane-20261227-p61oxq.html"
+   ]
+  },
+  {
+   "group": 68,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 4,
+    "dayGap": 0,
+    "order": [
+     2,
+     4,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "the-australian"
+   ],
+   "headlines": [
+    "Search for survivors after German building collapse",
+    "Rescuers race to find survivors after deadly building collapse in Germany"
+   ],
+   "storedFactsA": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "three"
+    ],
+    "place": [
+     "germany"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "killed",
+     "missing"
+    ]
+   },
+   "storedFactsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "rescue"
+    ],
+    "place": [
+     "germany"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "death",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "German",
+     "key": "germany",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "germany"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "closure",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Germany",
+     "key": "germany",
+     "type": "country"
+    },
+    "places": [
+     "germany"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "action pair not in the table",
+     "valueA": "death",
+     "valueB": "closure"
+    }
+   ],
+   "proofReason": "action_veto:closure_vs_death",
+   "checkerVerdict": "wrong",
+   "candidatePairsInGroup": 1,
+   "links": [
+    "https://thewest.com.au/news/disaster-and-emergency/search-for-survivors-after-german-building-collapse-c-23347918",
+    "https://www.theaustralian.com.au/news/rescuers-race-to-find-survivors-after-deadly-building-collapse-in-germany/video/b8bba1eb7b657b35f69fa8a1871810fe"
+   ]
+  },
+  {
+   "group": 29,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 5,
+    "dayGap": 0,
+    "order": [
+     2,
+     5,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "guardian-au",
+    "mercury"
+   ],
+   "headlines": [
+    "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
+    "Covid cases double in Tasmania in three weeks as doctors issue health warning"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [
+     "covid"
+    ],
+    "place": [
+     "australia",
+     "hierarchy:australia,oceania"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "tasmanian"
+    ],
+    "place": [
+     "tasmania",
+     "hierarchy:australia,oceania"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": null,
+    "day": {
+     "iso": "2026-12-24",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Australia",
+     "key": "australia",
+     "type": "country"
+    },
+    "places": [
+     "australia"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Tasmania",
+     "key": "tasmania",
+     "type": "place"
+    },
+    "places": [
+     "tasmania"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "announcement"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 1,
+   "links": [
+    "https://www.theguardian.com/australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb",
+    "https://www.themercury.com.au/news/tasmania/covid-cases-double-in-tasmania-in-three-weeks-as-doctors-issue-health-warning/news-story/f491fc4f2d25fe4e0432427b7d780af3"
+   ]
+  },
+  {
+   "group": 46,
+   "gap": {
+    "blockers": 2,
+    "causeSeverity": 5,
+    "dayGap": 0,
+    "order": [
+     2,
+     5,
+     0,
+     0
+    ]
+   },
+   "gapText": "2 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "headlines": [
+    "Police hunt rider after tunnel escape",
+    "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": null,
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [
+     "queensland"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Sunnybank Hills",
+     "type": "person",
+     "canonical": "sunnybank_hills",
+     "key": "sunnybank_hills",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [
+     "queensland"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "sunnybank_hills"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "sunnybank_hills"
+    },
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 12,
+   "links": [
+    "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61"
+   ]
+  },
+  {
+   "group": 20,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     3,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "3 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Customers of liquidated camper trailer business thrown major lifeline by investor group",
+    "Customers thrown lifeline after $11m blunder"
+   ],
+   "storedFactsA": {
+    "action": [
+     "business_result"
+    ],
+    "object": [
+     "customers"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "business_result",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": null,
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing action",
+     "valueA": "business_result",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 4,
+   "links": [
+    "https://www.adelaidenow.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+    "https://www.couriermail.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556"
+   ]
+  },
+  {
+   "group": 42,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     3,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "3 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Next Starc: Young gun\u2019s freak first-ball habit",
+    "Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [
+     "gun"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "mitchell"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": null,
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Joel Davies",
+     "type": "person",
+     "canonical": "joel_davies",
+     "key": "joel_davies"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "joel_davies"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "joel_davies"
+    },
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "match_result"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 2,
+   "links": [
+    "https://www.adelaidenow.com.au/sport/cricket/rising-aussie-star-joel-davies-builds-firstover-wicket-reputation-to-rival-mitchell-starc/news-story/060d1d348662ae5250d1eef430071138",
+    "https://www.heraldsun.com.au/sport/cricket/rising-aussie-star-joel-davies-builds-firstover-wicket-reputation-to-rival-mitchell-starc/news-story/060d1d348662ae5250d1eef430071138"
+   ]
+  },
+  {
+   "group": 56,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     3,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "3 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "mercury"
+   ],
+   "headlines": [
+    "Holiday horror as family run over by Jeep",
+    "Three injured after Jeep drives over sleeping family on camping trip in South Australia\u2019s Riverland region"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [
+     "jeep"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "injury"
+    ],
+    "object": [
+     "jeep"
+    ],
+    "place": [
+     "riverland",
+     "south australia"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "collided"
+    ],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": null,
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "South Australia's Riverland",
+     "type": "place",
+     "canonical": "riverland",
+     "key": "riverland"
+    },
+    "action": "injury",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "South Australia's Riverland",
+     "key": "riverland",
+     "type": "place"
+    },
+    "places": [
+     "riverland"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "riverland"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "riverland"
+    },
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "injury"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "riverland"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 12,
+   "links": [
+    "https://www.adelaidenow.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+    "https://www.themercury.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48"
+   ]
+  },
+  {
+   "group": 73,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     3,
+     1,
+     0,
+     0
+    ]
+   },
+   "gapText": "3 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "advertiser",
+    "courier-mail"
+   ],
+   "headlines": [
+    "In a spin: Aussies\u2019 issue again exposed",
+    "Australia faces spin crisis ahead of India tour after another batting collapse"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [
+     "aussies"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "closure"
+    ],
+    "object": [
+     "australia"
+    ],
+    "place": [
+     "mcg"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": null,
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "closure",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "MCG",
+     "key": "mcg",
+     "type": "place"
+    },
+    "places": [
+     "mcg"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "closure"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "mcg"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 4,
+   "links": [
+    "https://www.adelaidenow.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+    "https://www.couriermail.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8"
+   ]
+  },
+  {
+   "group": 72,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     3,
+     1,
+     0,
+     1
+    ]
+   },
+   "gapText": "3 blocker(s), subject disagree, day gap 0",
+   "cause": "subject disagree",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "afr"
+   ],
+   "headlines": [
+    "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+    "Trump trade watchdog urges new tariff hit to Australian lamb"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [
+     "australian"
+    ],
+    "place": [
+     "united states"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "international"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Anthony Albanese",
+     "type": "person",
+     "canonical": "anthony_albanese",
+     "key": "anthony_albanese",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-24",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "US",
+     "key": "united_states",
+     "type": "country",
+     "source": "headline"
+    },
+    "places": [
+     "united states"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Trump",
+     "type": "person",
+     "canonical": "donald_trump",
+     "key": "donald_trump"
+    },
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "subject disagree",
+   "blockingValues": [
+    "person:anthony_albanese",
+    "person:donald_trump"
+   ],
+   "allBlockers": [
+    {
+     "field": "subject disagree",
+     "valueA": "person:anthony_albanese",
+     "valueB": "person:donald_trump"
+    },
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "announcement"
+    },
+    {
+     "field": "missing place",
+     "valueA": "united states",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 1,
+   "links": [
+    "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+    "https://www.afr.com/world/north-america/trump-trade-watchdog-urges-new-tariff-hit-to-australian-lamb-20261224-p61ol2"
+   ]
+  },
+  {
+   "group": 75,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     3,
+     1,
+     0,
+     1
+    ]
+   },
+   "gapText": "3 blocker(s), subject disagree, day gap 0",
+   "cause": "subject disagree",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "advertiser"
+   ],
+   "headlines": [
+    "Ex-social media star Paul suffers another brutal defeat",
+    "OUT COLD! Jake Paul v Cedric Doumbe: Highlights"
+   ],
+   "storedFactsA": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "suffered"
+    ],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Paul",
+     "type": "person",
+     "canonical": "paul",
+     "key": "paul"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-25",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Cedric Doumbe",
+     "type": "person",
+     "canonical": "cedric_doumbe",
+     "key": "cedric_doumbe",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-25",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "subject disagree",
+   "blockingValues": [
+    "person:paul",
+    "person:cedric_doumbe"
+   ],
+   "allBlockers": [
+    {
+     "field": "subject disagree",
+     "valueA": "person:paul",
+     "valueB": "person:cedric_doumbe"
+    },
+    {
+     "field": "missing action",
+     "valueA": "match_result",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "ok:shared_rare_entity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 3,
+   "links": [
+    "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+    "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e"
+   ]
+  },
+  {
+   "group": 7,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 1,
+    "order": [
+     3,
+     1,
+     1,
+     0
+    ]
+   },
+   "gapText": "3 blocker(s), missing subject, day gap 1",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "the-age"
+   ],
+   "headlines": [
+    "Hawks beat 'pathetic' Breakers, sweat on star's injury",
+    "Breakers coach unloads on 'pathetic' effort"
+   ],
+   "storedFactsA": {
+    "action": [
+     "injury",
+     "match"
+    ],
+    "object": [
+     "illawarra"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "zealand"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "injury",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "action pair not in the table",
+     "valueA": "injury",
+     "valueB": "announcement"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 1,
+   "links": [
+    "https://thewest.com.au/sport/basketball/hawks-beat-pathetic-breakers-sweat-on-stars-injury-c-23344235",
+    "https://www.theage.com.au/sport/basketball/breakers-coach-unloads-on-pathetic-effort-20261228-p61p1d.html"
+   ]
+  },
+  {
+   "group": 18,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 1,
+    "order": [
+     3,
+     1,
+     1,
+     0
+    ]
+   },
+   "gapText": "3 blocker(s), missing subject, day gap 1",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "advertiser"
+   ],
+   "headlines": [
+    "Former UFC star says he has 'irreversible' brain damage",
+    "UFC icon suffers \u2018irreversible\u2019 brain damage and reveals illegal act to blame for condition"
+   ],
+   "storedFactsA": {
+    "action": [
+     "retirement"
+    ],
+    "object": [
+     "retired"
+    ],
+    "place": [],
+    "day": "2026-12-23",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "legendary"
+    ],
+    "place": [
+     "australian capital territory"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "UFC",
+     "type": "organisation",
+     "canonical": "ufc",
+     "key": "ufc"
+    },
+    "action": "resignation_appointment",
+    "day": {
+     "iso": "2026-12-23",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-24",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "act",
+     "key": "australian_capital_territory",
+     "type": "place",
+     "source": "headline"
+    },
+    "places": [
+     "australian capital territory"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "ufc",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "ufc",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "action pair not in the table",
+     "valueA": "resignation_appointment",
+     "valueB": "announcement"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "australian capital territory"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 5,
+   "links": [
+    "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+    "https://www.adelaidenow.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e"
+   ]
+  },
+  {
+   "group": 44,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 1,
+    "order": [
+     3,
+     1,
+     1,
+     0
+    ]
+   },
+   "gapText": "3 blocker(s), missing subject, day gap 1",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "the-australian"
+   ],
+   "headlines": [
+    "Newspoll: Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM",
+    "Newspoll reveals Labor\u2019s support among women has plunged 10 points to just 25 per cent since May"
+   ],
+   "storedFactsA": {
+    "action": [
+     "election_vote"
+    ],
+    "object": [
+     "labor"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Anthony Albanese",
+     "type": "person",
+     "canonical": "anthony_albanese",
+     "key": "anthony_albanese"
+    },
+    "action": "election_vote",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": {
+     "text": "Anthony Albanese",
+     "key": "anthony_albanese",
+     "type": "place"
+    },
+    "places": [
+     "anthony albanese"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "anthony_albanese",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "anthony_albanese",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "action pair not in the table",
+     "valueA": "election_vote",
+     "valueB": "announcement"
+    },
+    {
+     "field": "missing place",
+     "valueA": "anthony albanese",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 13,
+   "links": [
+    "https://thewest.com.au/politics/federal-politics/newspoll-labor-vote-hits-record-low-25-per-cent-as-anthony-albanese-trails-angus-taylor-as-preferred-pm-c-23344651",
+    "https://www.theaustralian.com.au/commentary/editorials/so-much-for-labors-political-realignment/news-story/caa34a212031dcd6bce0ea4bc6595860"
+   ]
+  },
+  {
+   "group": 58,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 1,
+    "order": [
+     3,
+     1,
+     1,
+     1
+    ]
+   },
+   "gapText": "3 blocker(s), subject disagree, day gap 1",
+   "cause": "subject disagree",
+   "fixability": "data",
+   "outlets": [
+    "the-west-australian",
+    "smh"
+   ],
+   "headlines": [
+    "JK Rowling backs Harry Potter show's Snape casting",
+    "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [
+     "selling"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "approval_licence"
+    ],
+    "object": [
+     "normally"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Harry Potter",
+     "type": "person",
+     "canonical": "harry_potter",
+     "key": "harry_potter",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-26",
+     "source": "publish_day"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "JK Rowling",
+     "type": "person",
+     "canonical": "jk_rowling",
+     "key": "jk_rowling"
+    },
+    "action": "approval_licence",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "subject disagree",
+   "blockingValues": [
+    "person:harry_potter",
+    "person:jk_rowling"
+   ],
+   "allBlockers": [
+    {
+     "field": "subject disagree",
+     "valueA": "person:harry_potter",
+     "valueB": "person:jk_rowling"
+    },
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "approval_licence"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 2,
+   "links": [
+    "https://thewest.com.au/entertainment/jk-rowling-backs-harry-potter-shows-snape-casting-c-23343139",
+    "https://www.smh.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html"
+   ]
+  },
+  {
+   "group": 6,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 1,
+    "dayGap": 128,
+    "order": [
+     3,
+     1,
+     128,
+     0
+    ]
+   },
+   "gapText": "3 blocker(s), missing subject, day gap 128",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "smh",
+    "the-australian"
+   ],
+   "headlines": [
+    "Chariot eyes African lithium big league with Nigerian nod",
+    "Ministerial approval has Chariot on the path to maiden lithium drilling"
+   ],
+   "storedFactsA": {
+    "action": [
+     "transfer"
+    ],
+    "object": [
+     "chariot"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "chariot"
+    ],
+    "place": [
+     "nigeria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Chariot Resources",
+     "type": "organisation",
+     "canonical": "chariot_resources",
+     "key": "chariot_resources"
+    },
+    "action": "transfer",
+    "day": {
+     "iso": "2027-05-05",
+     "source": "fulltext"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": null,
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Nigeria",
+     "key": "nigeria",
+     "type": "country"
+    },
+    "places": [
+     "nigeria"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "chariot_resources",
+    "<missing>"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "chariot_resources",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "action pair not in the table",
+     "valueA": "transfer",
+     "valueB": "match_result"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "nigeria"
+    }
+   ],
+   "proofReason": "no_shared_identity",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 3,
+   "links": [
+    "https://www.smh.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html",
+    "https://www.theaustralian.com.au/business/stockhead/content/ministerial-approval-has-chariot-on-the-path-to-maiden-lithium-drilling/news-story/145cf5ce980d449463d2a4b4a0168627"
+   ]
+  },
+  {
+   "group": 43,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 3,
+    "dayGap": 0,
+    "order": [
+     3,
+     3,
+     0,
+     3
+    ]
+   },
+   "gapText": "3 blocker(s), action pair not in the table, day gap 0",
+   "cause": "action pair not in the table",
+   "fixability": "rule",
+   "outlets": [
+    "the-australian",
+    "guardian-au"
+   ],
+   "headlines": [
+    "Iran rejects US move for direct negotiations over war",
+    "Iran dismisses US proposal of direct talks as propaganda to \u2018prepare ground for another attack\u2019"
+   ],
+   "storedFactsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "dismissed"
+    ],
+    "place": [
+     "persian gulf"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "US",
+     "type": "country",
+     "canonical": "united_states",
+     "key": "united_states"
+    },
+    "action": "announcement",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Persian Gulf",
+     "key": "persian_gulf",
+     "type": "place"
+    },
+    "places": [
+     "persian gulf"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "US",
+     "type": "country",
+     "canonical": "united_states",
+     "key": "united_states"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Cuba",
+     "key": "cuba",
+     "type": "country"
+    },
+    "places": [
+     "cuba"
+    ],
+    "pieceType": "live_blog"
+   },
+   "blockingField": "action pair not in the table",
+   "blockingValues": [
+    "announcement",
+    "military_strike"
+   ],
+   "allBlockers": [
+    {
+     "field": "action pair not in the table",
+     "valueA": "announcement",
+     "valueB": "military_strike"
+    },
+    {
+     "field": "place veto",
+     "valueA": "persian_gulf",
+     "valueB": "cuba"
+    },
+    {
+     "field": "other",
+     "valueA": "straight_news",
+     "valueB": "live_blog"
+    }
+   ],
+   "proofReason": "place_conflict:persian_gulf_vs_cuba",
+   "checkerVerdict": "wrong",
+   "candidatePairsInGroup": 2,
+   "links": [
+    "https://www.theaustralian.com.au/world/iran-rejects-us-move-for-direct-negotiations-over-war/news-story/bba0329f1f5096cd7da4a00bc465b5e0",
+    "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks"
+   ]
+  },
+  {
+   "group": 34,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 3,
+    "dayGap": 1,
+    "order": [
+     3,
+     3,
+     1,
+     1
+    ]
+   },
+   "gapText": "3 blocker(s), subject disagree, day gap 1",
+   "cause": "subject disagree",
+   "fixability": "data",
+   "outlets": [
+    "afr",
+    "the-australian"
+   ],
+   "headlines": [
+    "On Havana\u2019s decaying streets, Cubans pray this is just the start",
+    "Thousands of Cubans march in Havana to oppose US attack"
+   ],
+   "storedFactsA": {
+    "action": [],
+    "object": [
+     "certainly"
+    ],
+    "place": [
+     "havana"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "havana"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Havana",
+     "type": "place",
+     "canonical": "havana",
+     "key": "havana",
+     "source": "headline"
+    },
+    "action": null,
+    "day": {
+     "iso": "2026-12-29",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Havana",
+     "key": "havana",
+     "type": "place",
+     "source": "headline"
+    },
+    "places": [
+     "havana"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "US",
+     "type": "country",
+     "canonical": "united_states",
+     "key": "united_states"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "text"
+    },
+    "place": {
+     "text": "Havana",
+     "key": "havana",
+     "type": "place"
+    },
+    "places": [
+     "havana"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "subject disagree",
+   "blockingValues": [
+    "place:havana",
+    "country:united_states"
+   ],
+   "allBlockers": [
+    {
+     "field": "subject disagree",
+     "valueA": "place:havana",
+     "valueB": "country:united_states"
+    },
+    {
+     "field": "missing action",
+     "valueA": "<missing>",
+     "valueB": "military_strike"
+    },
+    {
+     "field": "place veto",
+     "valueA": "havana",
+     "valueB": "united_states"
+    }
+   ],
+   "proofReason": "place_conflict:havana_vs_united_states",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 1,
+   "links": [
+    "https://www.afr.com/world/central-america/on-havana-s-decaying-streets-cubans-pray-this-is-just-the-start-20261229-p61p4m",
+    "https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5"
+   ]
+  },
+  {
+   "group": 64,
+   "gap": {
+    "blockers": 3,
+    "causeSeverity": 3,
+    "dayGap": 1,
+    "order": [
+     3,
+     3,
+     1,
+     3
+    ]
+   },
+   "gapText": "3 blocker(s), action pair not in the table, day gap 1",
+   "cause": "action pair not in the table",
+   "fixability": "rule",
+   "outlets": [
+    "the-west-australian",
+    "advertiser"
+   ],
+   "headlines": [
+    "Speculation surround Australian superstar Steve Smith retiring in Sydney mounting",
+    "Steve Smith retirement rumour swirls as struggling Aussies fuel \u2018end of an era\u2019 claim"
+   ],
+   "storedFactsA": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "mounting"
+    ],
+    "place": [
+     "sydney"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match",
+     "retirement"
+    ],
+    "object": [
+     "smith"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Steve Smith",
+     "type": "person",
+     "canonical": "steve_smith",
+     "key": "steve_smith"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Sydney",
+     "key": "sydney",
+     "type": "place"
+    },
+    "places": [
+     "new south wales",
+     "sydney"
+    ],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Steve Smith",
+     "type": "person",
+     "canonical": "steve_smith",
+     "key": "steve_smith"
+    },
+    "action": "resignation_appointment",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": {
+     "text": "Kayo Sports",
+     "key": "kayo_sports",
+     "type": "place"
+    },
+    "places": [
+     "kayo sports"
+    ],
+    "pieceType": "straight_news"
+   },
+   "blockingField": "action pair not in the table",
+   "blockingValues": [
+    "match_result",
+    "resignation_appointment"
+   ],
+   "allBlockers": [
+    {
+     "field": "action pair not in the table",
+     "valueA": "match_result",
+     "valueB": "resignation_appointment"
+    },
+    {
+     "field": "place veto",
+     "valueA": "new south wales/sydney",
+     "valueB": "kayo sports"
+    },
+    {
+     "field": "other",
+     "valueA": "event_kind_veto:match_result_vs_resignation_appointment",
+     "valueB": "hard_veto"
+    }
+   ],
+   "proofReason": "event_kind_veto:match_result_vs_resignation_appointment",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 2,
+   "links": [
+    "https://thewest.com.au/sport/australian-cricket-team/speculation-surround-australian-superstar-steve-smith-retiring-in-sydney-mounting-c-23347071",
+    "https://www.adelaidenow.com.au/sport/cricket/steve-smith-retirement-rumour-swirls-as-struggling-aussies-fuel-end-of-an-era-claim/news-story/f872412c7258cf292968943ebd5c4fdf"
+   ]
+  },
+  {
+   "group": 40,
+   "gap": {
+    "blockers": 4,
+    "causeSeverity": 1,
+    "dayGap": 0,
+    "order": [
+     4,
+     1,
+     0,
+     1
+    ]
+   },
+   "gapText": "4 blocker(s), subject disagree, day gap 0",
+   "cause": "subject disagree",
+   "fixability": "data",
+   "outlets": [
+    "smh",
+    "guardian-au"
+   ],
+   "headlines": [
+    "Rashford snaps goal drought to lift Man United",
+    "Freedom and desire: Pochettino instils new belief in Manchester United attack | Will Unwin"
+   ],
+   "storedFactsA": {
+    "action": [
+     "match"
+    ],
+    "object": [
+     "marcus"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "match",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": {
+     "surface": "Rashford",
+     "type": "person",
+     "canonical": "marcus_rashford",
+     "key": "marcus_rashford"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "straight_news"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "Manchester United",
+     "type": "team",
+     "canonical": "manchester_united",
+     "key": "manchester_united"
+    },
+    "action": "match_result",
+    "day": {
+     "iso": "2026-12-27",
+     "source": "published"
+    },
+    "place": null,
+    "places": [],
+    "pieceType": "opinion"
+   },
+   "blockingField": "subject disagree",
+   "blockingValues": [
+    "person:marcus_rashford",
+    "team:manchester_united"
+   ],
+   "allBlockers": [
+    {
+     "field": "subject disagree",
+     "valueA": "person:marcus_rashford",
+     "valueB": "team:manchester_united"
+    },
+    {
+     "field": "missing place",
+     "valueA": "<missing>",
+     "valueB": "<missing>"
+    },
+    {
+     "field": "other",
+     "valueA": "straight_news",
+     "valueB": "opinion"
+    },
+    {
+     "field": "other",
+     "valueA": "piece_opinion_veto:straight_news_vs_opinion",
+     "valueB": "hard_veto"
+    }
+   ],
+   "proofReason": "piece_opinion_veto:straight_news_vs_opinion",
+   "checkerVerdict": "unlabelled",
+   "candidatePairsInGroup": 6,
+   "links": [
+    "https://www.smh.com.au/sport/soccer/rashford-snaps-goal-drought-to-lift-man-united-20261228-p61oy2.html",
+    "https://www.theguardian.com/football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack"
+   ]
+  },
+  {
+   "group": 23,
+   "gap": {
+    "blockers": 4,
+    "causeSeverity": 3,
+    "dayGap": 0,
+    "order": [
+     4,
+     3,
+     0,
+     0
+    ]
+   },
+   "gapText": "4 blocker(s), missing subject, day gap 0",
+   "cause": "missing subject",
+   "fixability": "data",
+   "outlets": [
+    "the-australian",
+    "guardian-au"
+   ],
+   "headlines": [
+    "How the US \u2018precision\u2019 attack on Cuba unfolded",
+    "Why has the US attacked Cuba, and what might happen next?"
+   ],
+   "storedFactsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "storedFactsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "havana"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "recordFieldsA": {
+    "subject": null,
+    "action": "assault_attack",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "publish_day"
+    },
+    "place": {
+     "text": "Cuba",
+     "key": "cuba",
+     "type": "country"
+    },
+    "places": [
+     "cuba"
+    ],
+    "pieceType": "analysis"
+   },
+   "recordFieldsB": {
+    "subject": {
+     "surface": "US",
+     "type": "country",
+     "canonical": "united_states",
+     "key": "united_states"
+    },
+    "action": "military_strike",
+    "day": {
+     "iso": "2026-12-28",
+     "source": "published"
+    },
+    "place": {
+     "text": "Havana",
+     "key": "havana",
+     "type": "place"
+    },
+    "places": [
+     "havana"
+    ],
+    "pieceType": "live_blog"
+   },
+   "blockingField": "missing subject",
+   "blockingValues": [
+    "<missing>",
+    "united_states"
+   ],
+   "allBlockers": [
+    {
+     "field": "missing subject",
+     "valueA": "<missing>",
+     "valueB": "united_states"
+    },
+    {
+     "field": "action pair not in the table",
+     "valueA": "assault_attack",
+     "valueB": "military_strike"
+    },
+    {
+     "field": "place veto",
+     "valueA": "cuba",
+     "valueB": "united_states"
+    },
+    {
+     "field": "other",
+     "valueA": "analysis",
+     "valueB": "live_blog"
+    }
+   ],
+   "proofReason": "place_conflict:cuba_vs_united_states",
+   "checkerVerdict": "wrong",
+   "candidatePairsInGroup": 2,
+   "links": [
+    "https://www.theaustralian.com.au/world/how-the-us-precision-attack-on-cuba-unfolded/news-story/43af712997c747d4f1dcb897be5c1da5",
+    "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next"
+   ]
+  }
+ ]
+}

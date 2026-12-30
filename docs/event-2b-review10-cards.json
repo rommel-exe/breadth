@@ -165,9 +165,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_310e303bdb3d",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_c90dadfaab89",
+   "recordCount": 7,
+   "outlets": 5,
    "distinctActions": [
     "military_strike"
    ],
@@ -175,19 +175,24 @@
     "missile"
    ],
    "distinctPlaces": [
+    "kyiv",
     "ukraine"
    ],
-   "daySpanDays": 1,
+   "daySpanDays": 3,
    "distinctDays": [
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
    ],
    "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
+   "singleEventNew": false,
+   "badReasonsNew": [
+    "day"
+   ],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 0,
+   "unknownPairs": 13,
    "allSameHeadline": false
   },
   {
@@ -233,9 +238,9 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_f482bbaa4a3a",
-   "recordCount": 3,
-   "outlets": 2,
+   "cardId": "ev_1e2afe4c8d04",
+   "recordCount": 5,
+   "outlets": 4,
    "distinctActions": [
     "announcement"
    ],
@@ -245,17 +250,20 @@
     "brisbane",
     "queensland"
    ],
-   "daySpanDays": 1,
+   "daySpanDays": 4,
    "distinctDays": [
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-28"
    ],
    "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
+   "singleEventNew": false,
+   "badReasonsNew": [
+    "day"
+   ],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 1,
+   "unknownPairs": 7,
    "allSameHeadline": false
   },
   {
@@ -889,6 +897,32 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_040ce812d25f",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "australia"
+   ],
+   "daySpanDays": 3,
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "singleEventNew": false,
+   "badReasonsNew": [
+    "day"
+   ],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 3,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_a15ba0763f7f",
@@ -2159,6 +2193,37 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_c9bc818703e1",
+   "recordCount": 10,
+   "outlets": 5,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "queensland"
+   ],
+   "daySpanDays": 4,
+   "distinctDays": [
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "singleEventNew": false,
+   "badReasonsNew": [
+    "day"
+   ],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 42,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_41b49a92e640",
    "recordCount": 2,
    "outlets": 2,
@@ -2932,33 +2997,6 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_467f86005bb2",
-   "recordCount": 4,
-   "outlets": 3,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [
-    "missile"
-   ],
-   "distinctPlaces": [
-    "kyiv",
-    "ukraine"
-   ],
-   "daySpanDays": 1,
-   "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 1,
-   "allSameHeadline": false
-  },
-  {
    "cardId": "ev_5f1ab8206bf0",
    "recordCount": 5,
    "outlets": 5,
@@ -3120,6 +3158,35 @@
    "pairWrongNew": false,
    "livePageNew": false,
    "unknownPairs": 0,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_2374b53ff2c6",
+   "recordCount": 4,
+   "outlets": 3,
+   "distinctActions": [
+    "assault_attack"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "cuba"
+   ],
+   "daySpanDays": 3,
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "singleEventNew": false,
+   "badReasonsNew": [
+    "day"
+   ],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 6,
    "allSameHeadline": false
   },
   {
@@ -3775,6 +3842,32 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_6c9433b268ae",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "south australia"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 3,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_476f9300922f",
    "recordCount": 2,
    "outlets": 2,
@@ -3905,6 +3998,31 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_7f3328095dd1",
+   "recordCount": 3,
+   "outlets": 2,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "melbourne",
+    "victoria"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 2,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_cbef45086438",
@@ -4255,9 +4373,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_7b72d3085d51",
-   "recordCount": 2,
-   "outlets": 2,
+   "cardId": "ev_e7d74f766f03",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "weather_event"
    ],
@@ -4266,17 +4384,18 @@
     "new south wales",
     "sydney"
    ],
-   "daySpanDays": 0,
+   "daySpanDays": 1,
    "distinctDays": [
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28"
    ],
-   "singleEvent": true,
+   "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
+   "unknownPairs": 2,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_dbb2410958c1",
@@ -5189,6 +5308,32 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_6d07564830cc",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "victoria"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 5,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_0817d4c755c7",
    "recordCount": 3,
    "outlets": 3,
@@ -5312,6 +5457,33 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_e349acea360d",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "fire"
+   ],
+   "distinctObjects": [
+    "fire"
+   ],
+   "distinctPlaces": [
+    "tasmania"
+   ],
+   "daySpanDays": 2,
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 2,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_e2e06f34ab00",
@@ -5950,29 +6122,6 @@
    "livePageNew": false,
    "unknownPairs": 125,
    "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_95551ed96ecf",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "weather_event"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "queensland"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-27"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
   },
   {
    "cardId": "ev_234fd1b122ed",
@@ -7251,29 +7400,6 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_93f053e2a6bd",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "weather_event"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "queensland"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_b1b4cc18e8d9",
    "recordCount": 2,
    "outlets": 2,
@@ -7760,31 +7886,6 @@
     "2026-12-29"
    ],
    "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_a9337ae89eea",
-   "recordCount": 3,
-   "outlets": 3,
-   "distinctActions": [
-    "fire"
-   ],
-   "distinctObjects": [
-    "fire"
-   ],
-   "distinctPlaces": [
-    "south australia"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": true,
    "singleEventNew": true,
    "badReasonsNew": [],
    "pairWrongNew": false,
@@ -9026,55 +9127,6 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_1d2dc8746a7d",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "fire"
-   ],
-   "distinctObjects": [
-    "fire"
-   ],
-   "distinctPlaces": [
-    "tasmania"
-   ],
-   "daySpanDays": 1,
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_2f943a518af0",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "fire"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "victoria"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_b3f12cd4ce45",
    "recordCount": 5,
    "outlets": 3,
@@ -9292,29 +9344,6 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "australia"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_c9e5af2d2bb4",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement"
-   ],
    "distinctObjects": [],
    "distinctPlaces": [
     "australia"
@@ -9683,29 +9712,6 @@
    ],
    "distinctPlaces": [
     "south australia"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-29"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_690802755054",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "weather_event"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "queensland"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -10261,5 +10267,5 @@
    "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.7430406852248393
+ "cardPrecision": 0.7296137339055794
 }
