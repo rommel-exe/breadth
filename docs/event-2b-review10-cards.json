@@ -857,29 +857,6 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_273c7949ef06",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "weather_event"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "ashfield"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-24"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_e36d9ac5b57c",
    "recordCount": 2,
    "outlets": 2,
@@ -2649,29 +2626,6 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_65fd372e44c1",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "sentence"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "new south wales"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-26"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_95c948d2790d",
    "recordCount": 3,
    "outlets": 3,
@@ -3019,28 +2973,6 @@
    "livePageNew": false,
    "unknownPairs": 7,
    "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_e7e598fbd224",
-   "recordCount": 3,
-   "outlets": 3,
-   "distinctActions": [],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "queensland"
-   ],
-   "daySpanDays": 1,
-   "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
   },
   {
    "cardId": "ev_b3a0cfb33b89",
@@ -4425,27 +4357,6 @@
     "car"
    ],
    "distinctPlaces": [],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-27"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_719751e7cca6",
-   "recordCount": 4,
-   "outlets": 4,
-   "distinctActions": [],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "queensland"
-   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -6733,27 +6644,6 @@
    "distinctPlaces": [
     "western australia"
    ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_b272101ff1ee",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -10265,7 +10155,187 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "sim_07_1",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "business_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 1,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "sim_07_2",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "weather_event"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "ashfield"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 2,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "sim_07_3",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "sentence"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 2,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "sim_07_4",
+   "recordCount": 7,
+   "outlets": 7,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "queensland"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 12,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "sim_07_5",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "resignation_appointment"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 1,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "sim_07_6",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "announcement"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 2,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "sim_07_7",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "missing_person"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 1,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "sim_07_8",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "award"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "adelaide",
+    "south australia"
+   ],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 1,
+   "allSameHeadline": false
   }
  ],
- "cardPrecision": 0.7296137339055794
+ "cardPrecision": 0.7164179104477612
 }

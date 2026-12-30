@@ -3,44 +3,44 @@
  "review": 11,
  "checker": "tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)",
  "handPass": "existing named hand rows from docs/event-2b-pair-truth.json",
- "totalMergedPairs": 2000,
- "labelledMergedPairs": 2000,
+ "totalMergedPairs": 2022,
+ "labelledMergedPairs": 2022,
  "coverage": 1.0,
  "handRows": 370,
  "handWrongPairs": 0,
- "independentRows": 692,
+ "independentRows": 714,
  "independentWrongPairs": 14,
- "independentUnlabelled": 609,
+ "independentUnlabelled": 631,
  "wrongMergedPairs": 4,
  "wrongMergedPairsRaw": 14,
  "wrongMergedPairsCorrected": 4,
- "unlabelledMergedPairs": 609,
+ "unlabelledMergedPairs": 631,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.0997109826589595,
- "cards": 466,
- "cardsSingleEvent": 340,
- "cardPrecision": 0.7296137339055794,
- "cardsSingleEventNew": 460,
- "cardPrecisionNew": 0.9871244635193133,
+ "pairPrecisionIndependent": 0.09663865546218486,
+ "cards": 469,
+ "cardsSingleEvent": 336,
+ "cardPrecision": 0.7164179104477612,
+ "cardsSingleEventNew": 463,
+ "cardPrecisionNew": 0.9872068230277186,
  "cardDayWindowDays": 2,
- "confirmedBadCardsOld": 158,
+ "confirmedBadCardsOld": 161,
  "confirmedBadCardsNew": 4,
  "badCardsNewAll": 6,
- "cardsUnknownNew": 66,
+ "cardsUnknownNew": 74,
  "cardsLiveNew": 3,
  "cardsPairWrongNew": 5,
- "cardsSingleEventHighConfidenceNew": 400,
- "cardPrecisionConfirmedOld": 0.6433408577878104,
- "cardPrecisionConfirmedNew": 0.9909706546275395,
+ "cardsSingleEventHighConfidenceNew": 395,
+ "cardPrecisionConfirmedOld": 0.6357466063348416,
+ "cardPrecisionConfirmedNew": 0.9909502262443439,
  "sameHeadlinePairs": 938,
  "confirmedPairs": 1391,
  "confirmedWrong": 14,
  "confirmedPrecision": 0.9899352983465133,
- "cardPrecisionConfirmed": 0.6433408577878104,
- "cardsAllSameHeadline": 387,
- "recallReal84": 31,
+ "cardPrecisionConfirmed": 0.6357466063348416,
+ "cardsAllSameHeadline": 382,
+ "recallReal84": 32,
  "realGroups": 81,
- "recall68": 28,
+ "recall68": 29,
  "realGroups68": 68,
  "diagnosisCounts": {
   "field_missing_one_side": 8,
@@ -49,10 +49,8 @@
   "field_conflict:action": 7,
   "vetoed:place_conflict": 8,
   "vetoed:piece_live_blog": 6,
-  "vetoed:object_state": 2,
+  "vetoed:piece_opinion": 5,
   "no_candidate:no_shared_identity": 1,
-  "vetoed:piece_opinion": 3,
-  "no_record": 1,
   "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  },
@@ -10615,50 +10613,6 @@
    "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
   },
   {
-   "pairId": "('https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6', 'https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6')",
-   "linkA": "https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
-   "linkB": "https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
-   "titleA": "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
-   "outletA": "courier-mail",
-   "titleB": "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
-   "outletB": "herald-sun",
-   "cardId": "ev_273c7949ef06",
-   "dayA": "2026-12-24",
-   "dayB": "2026-12-24",
-   "fieldsA": {
-    "action": [
-     "weather_event"
-    ],
-    "object": [
-     "thousands"
-    ],
-    "place": [
-     "ashfield"
-    ],
-    "day": "2026-12-24",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "weather_event"
-    ],
-    "object": [
-     "thousands"
-    ],
-    "place": [
-     "ashfield"
-    ],
-    "day": "2026-12-24",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
    "pairId": "('https://www.adelaidenow.com.au/news/victoria/west-gate-bridge-closures-trigger-90minute-delays-as-holiday-drivers-face-11-tolls/news-story/36e06fc6c087fa907316bda317e371b0', 'https://www.heraldsun.com.au/news/victoria/west-gate-bridge-closures-trigger-90minute-delays-as-holiday-drivers-face-11-tolls/news-story/36e06fc6c087fa907316bda317e371b0')",
    "linkA": "https://www.adelaidenow.com.au/news/victoria/west-gate-bridge-closures-trigger-90minute-delays-as-holiday-drivers-face-11-tolls/news-story/36e06fc6c087fa907316bda317e371b0",
    "linkB": "https://www.heraldsun.com.au/news/victoria/west-gate-bridge-closures-trigger-90minute-delays-as-holiday-drivers-face-11-tolls/news-story/36e06fc6c087fa907316bda317e371b0",
@@ -20477,50 +20431,6 @@
    "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
-   "pairId": "('https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d', 'https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d')",
-   "linkA": "https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
-   "linkB": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
-   "titleA": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
-   "outletA": "courier-mail",
-   "titleB": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
-   "outletB": "herald-sun",
-   "cardId": "ev_65fd372e44c1",
-   "dayA": "2026-12-26",
-   "dayB": "2026-12-26",
-   "fieldsA": {
-    "action": [
-     "sentence"
-    ],
-    "object": [
-     "bicycle"
-    ],
-    "place": [
-     "new south wales"
-    ],
-    "day": "2026-12-26",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "sentence"
-    ],
-    "object": [
-     "bicycle"
-    ],
-    "place": [
-     "new south wales"
-    ],
-    "day": "2026-12-26",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
    "pairId": "('https://www.adelaidenow.com.au/sport/nrl/penrith-panthers-champion-nathan-cleary-proposes-to-matildas-star-mary-fowler/news-story/438e00c788f3c18f22c071bd23f9b6fe', 'https://www.dailytelegraph.com.au/sport/nrl/penrith-panthers-champion-nathan-cleary-proposes-to-matildas-star-mary-fowler/news-story/438e00c788f3c18f22c071bd23f9b6fe')",
    "linkA": "https://www.adelaidenow.com.au/sport/nrl/penrith-panthers-champion-nathan-cleary-proposes-to-matildas-star-mary-fowler/news-story/438e00c788f3c18f22c071bd23f9b6fe",
    "linkB": "https://www.dailytelegraph.com.au/sport/nrl/penrith-panthers-champion-nathan-cleary-proposes-to-matildas-star-mary-fowler/news-story/438e00c788f3c18f22c071bd23f9b6fe",
@@ -24365,114 +24275,6 @@
    "verdict": "unlabelled",
    "verdictSource": "independent",
    "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
-   "outletA": "mercury",
-   "titleB": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
-   "outletB": "the-australian",
-   "cardId": "ev_e7e598fbd224",
-   "dayA": "2026-12-26",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [
-     "motorcyclist"
-    ],
-    "place": [],
-    "day": "2026-12-26",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [
-     "motorcyclist"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543', 'https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
-   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
-   "outletA": "mercury",
-   "titleB": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
-   "outletB": "the-west-australian",
-   "cardId": "ev_e7e598fbd224",
-   "dayA": "2026-12-26",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [
-     "motorcyclist"
-    ],
-    "place": [],
-    "day": "2026-12-26",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [
-     "motorcyclist"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543', 'https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
-   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
-   "outletA": "the-australian",
-   "titleB": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
-   "outletB": "the-west-australian",
-   "cardId": "ev_e7e598fbd224",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [
-     "motorcyclist"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [
-     "motorcyclist"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
    "pairId": "('https://www.dailytelegraph.com.au/news/victoria/kids-suffer-burns-from-boat-fire-in-the-murray-river-near-mulwala/news-story/93f387e7a2305e63397dbc49dd822058', 'https://www.heraldsun.com.au/news/victoria/kids-suffer-burns-from-boat-fire-in-the-murray-river-near-mulwala/news-story/93f387e7a2305e63397dbc49dd822058')",
@@ -30554,198 +30356,6 @@
     "object": [
      "car"
     ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "titleA": "Police hunt rider after tunnel escape",
-   "outletA": "advertiser",
-   "titleB": "Police hunt rider after tunnel escape",
-   "outletB": "herald-sun",
-   "cardId": "ev_719751e7cca6",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "titleA": "Police hunt rider after tunnel escape",
-   "outletA": "advertiser",
-   "titleB": "Police hunt rider after tunnel escape",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_719751e7cca6",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "titleA": "Police hunt rider after tunnel escape",
-   "outletA": "advertiser",
-   "titleB": "Police hunt rider after tunnel escape",
-   "outletB": "courier-mail",
-   "cardId": "ev_719751e7cca6",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "titleA": "Police hunt rider after tunnel escape",
-   "outletA": "herald-sun",
-   "titleB": "Police hunt rider after tunnel escape",
-   "outletB": "daily-telegraph",
-   "cardId": "ev_719751e7cca6",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "titleA": "Police hunt rider after tunnel escape",
-   "outletA": "herald-sun",
-   "titleB": "Police hunt rider after tunnel escape",
-   "outletB": "courier-mail",
-   "cardId": "ev_719751e7cca6",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
-   "linkA": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
-   "titleA": "Police hunt rider after tunnel escape",
-   "outletA": "daily-telegraph",
-   "titleB": "Police hunt rider after tunnel escape",
-   "outletB": "courier-mail",
-   "cardId": "ev_719751e7cca6",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [],
-    "object": [],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [],
-    "object": [],
     "place": [],
     "day": "2026-12-27",
     "state": [],
@@ -61049,46 +60659,6 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
-   "pairId": "('https://www.smh.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html', 'https://www.theage.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html')",
-   "linkA": "https://www.smh.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html",
-   "linkB": "https://www.theage.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html",
-   "titleA": "Open AI\u2019s boss is adding prepper amenities to his house. Should we be worried?",
-   "outletA": "smh",
-   "titleB": "Open AI\u2019s boss is adding prepper amenities to his house. Should we be worried?",
-   "outletB": "the-age",
-   "cardId": "ev_b272101ff1ee",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "announcement"
-    ],
-    "object": [
-     "billionaire"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "announcement"
-    ],
-    "object": [
-     "billionaire"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
    "pairId": "('https://www.smh.com.au/technology/hacked-and-turned-away-cyber-rescuers-overwhelmed-20261228-p61ozc.html', 'https://www.theage.com.au/technology/hacked-and-turned-away-cyber-rescuers-overwhelmed-20261228-p61ozc.html')",
    "linkA": "https://www.smh.com.au/technology/hacked-and-turned-away-cyber-rescuers-overwhelmed-20261228-p61ozc.html",
    "linkB": "https://www.theage.com.au/technology/hacked-and-turned-away-cyber-rescuers-overwhelmed-20261228-p61ozc.html",
@@ -86566,6 +86136,1247 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd', 'https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd')",
+   "linkA": "https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd",
+   "linkB": "https://www.couriermail.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd",
+   "titleA": "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+   "outletA": "mercury",
+   "titleB": "\u2018Dunesday\u2019 smashes \u2018Barbenheimer\u2019 record",
+   "outletB": "courier-mail",
+   "cardId": "sim_07_1",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-25",
+   "fieldsA": {
+    "action": [
+     "business_result"
+    ],
+    "object": [
+     "doomsday"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "business_result"
+    ],
+    "object": [
+     "doomsday"
+    ],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6', 'https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6')",
+   "linkA": "https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
+   "linkB": "https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
+   "titleA": "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
+   "outletA": "courier-mail",
+   "titleB": "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
+   "outletB": "herald-sun",
+   "cardId": "sim_07_2",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-24",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "thousands"
+    ],
+    "place": [
+     "ashfield"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "thousands"
+    ],
+    "place": [
+     "ashfield"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6', 'https://www.dailytelegraph.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6')",
+   "linkA": "https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
+   "linkB": "https://www.dailytelegraph.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
+   "titleA": "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
+   "outletA": "courier-mail",
+   "titleB": "\u2018Institution of kindness\u2019: Bill Crews serves up Christmas cheer",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_2",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-25",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "thousands"
+    ],
+    "place": [
+     "ashfield"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "thousands"
+    ],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6', 'https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6')",
+   "linkA": "https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
+   "linkB": "https://www.dailytelegraph.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
+   "titleA": "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
+   "outletA": "herald-sun",
+   "titleB": "\u2018Institution of kindness\u2019: Bill Crews serves up Christmas cheer",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_2",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-25",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "thousands"
+    ],
+    "place": [
+     "ashfield"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "thousands"
+    ],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d', 'https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d')",
+   "linkA": "https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+   "linkB": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+   "titleA": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+   "outletA": "courier-mail",
+   "titleB": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+   "outletB": "herald-sun",
+   "cardId": "sim_07_3",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-26",
+   "fieldsA": {
+    "action": [
+     "sentence"
+    ],
+    "object": [
+     "bicycle"
+    ],
+    "place": [
+     "new south wales"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "sentence"
+    ],
+    "object": [
+     "bicycle"
+    ],
+    "place": [
+     "new south wales"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d', 'https://www.dailytelegraph.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d')",
+   "linkA": "https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+   "linkB": "https://www.dailytelegraph.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+   "titleA": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+   "outletA": "courier-mail",
+   "titleB": "Dodgy e-bike sellers face $825k fines or two years jail",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_3",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "sentence"
+    ],
+    "object": [
+     "bicycle"
+    ],
+    "place": [
+     "new south wales"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "sentence"
+    ],
+    "object": [
+     "bicycle"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d', 'https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d')",
+   "linkA": "https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+   "linkB": "https://www.dailytelegraph.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+   "titleA": "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+   "outletA": "herald-sun",
+   "titleB": "Dodgy e-bike sellers face $825k fines or two years jail",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_3",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "sentence"
+    ],
+    "object": [
+     "bicycle"
+    ],
+    "place": [
+     "new south wales"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "sentence"
+    ],
+    "object": [
+     "bicycle"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "mercury",
+   "titleB": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletB": "the-australian",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "mercury",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "advertiser",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "mercury",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "herald-sun",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543', 'https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "mercury",
+   "titleB": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletB": "the-west-australian",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "mercury",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "mercury",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "courier-mail",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "the-australian",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "advertiser",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "the-australian",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "herald-sun",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543', 'https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "the-australian",
+   "titleB": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletB": "the-west-australian",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "the-australian",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "the-australian",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "courier-mail",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police hunt rider after tunnel escape",
+   "outletA": "advertiser",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "herald-sun",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543', 'https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+   "titleA": "Police hunt rider after tunnel escape",
+   "outletA": "advertiser",
+   "titleB": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletB": "the-west-australian",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police hunt rider after tunnel escape",
+   "outletA": "advertiser",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police hunt rider after tunnel escape",
+   "outletA": "advertiser",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "courier-mail",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543', 'https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+   "titleA": "Police hunt rider after tunnel escape",
+   "outletA": "herald-sun",
+   "titleB": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletB": "the-west-australian",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police hunt rider after tunnel escape",
+   "outletA": "herald-sun",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police hunt rider after tunnel escape",
+   "outletA": "herald-sun",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "courier-mail",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543', 'https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+   "linkB": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "the-west-australian",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "daily-telegraph",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543', 'https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543",
+   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+   "outletA": "the-west-australian",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "courier-mail",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "motorcyclist"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61', 'https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61')",
+   "linkA": "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "linkB": "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "titleA": "Police hunt rider after tunnel escape",
+   "outletA": "daily-telegraph",
+   "titleB": "Police hunt rider after tunnel escape",
+   "outletB": "courier-mail",
+   "cardId": "sim_07_4",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.heraldsun.com.au/business/working-until-i-die-first-guardian-collapse-victims-plead-for-federal-government-rescue/news-story/34b493e89783031a30ca2df3fb15400a', 'https://www.theaustralian.com.au/business/working-until-i-die-first-guardian-collapse-victims-plead-for-federal-government-rescue/news-story/34b493e89783031a30ca2df3fb15400a')",
+   "linkA": "https://www.heraldsun.com.au/business/working-until-i-die-first-guardian-collapse-victims-plead-for-federal-government-rescue/news-story/34b493e89783031a30ca2df3fb15400a",
+   "linkB": "https://www.theaustralian.com.au/business/working-until-i-die-first-guardian-collapse-victims-plead-for-federal-government-rescue/news-story/34b493e89783031a30ca2df3fb15400a",
+   "titleA": "\u2018Working until I die\u2019: First Guardian collapse victims plead for federal government rescue",
+   "outletA": "herald-sun",
+   "titleB": "\u2018Working until I die\u2019: Super collapse ruins thousands",
+   "outletB": "the-australian",
+   "cardId": "sim_07_5",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "rescue",
+     "retirement"
+    ],
+    "object": [
+     "losing"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "retirement"
+    ],
+    "object": [
+     "losing"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.afr.com/world/north-america/sam-altman-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyp', 'https://www.smh.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html')",
+   "linkA": "https://www.afr.com/world/north-america/sam-altman-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyp",
+   "linkB": "https://www.smh.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html",
+   "titleA": "Sam Altman is adding prepper amenities to his house. Should we be worried?",
+   "outletA": "afr",
+   "titleB": "Open AI\u2019s boss is adding prepper amenities to his house. Should we be worried?",
+   "outletB": "smh",
+   "cardId": "sim_07_6",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "openai"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "billionaire"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.afr.com/world/north-america/sam-altman-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyp', 'https://www.theage.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html')",
+   "linkA": "https://www.afr.com/world/north-america/sam-altman-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyp",
+   "linkB": "https://www.theage.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html",
+   "titleA": "Sam Altman is adding prepper amenities to his house. Should we be worried?",
+   "outletA": "afr",
+   "titleB": "Open AI\u2019s boss is adding prepper amenities to his house. Should we be worried?",
+   "outletB": "the-age",
+   "cardId": "sim_07_6",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "openai"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "billionaire"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html', 'https://www.theage.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html')",
+   "linkA": "https://www.smh.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html",
+   "linkB": "https://www.theage.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html",
+   "titleA": "Open AI\u2019s boss is adding prepper amenities to his house. Should we be worried?",
+   "outletA": "smh",
+   "titleB": "Open AI\u2019s boss is adding prepper amenities to his house. Should we be worried?",
+   "outletB": "the-age",
+   "cardId": "sim_07_6",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "billionaire"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "billionaire"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/sport/afl/afl-player-missing-after-a-boating-incident/video/e1984adc7e5cb2778db9e808b5005917', 'https://www.theaustralian.com.au/news/afl-star-missing-after-a-boating-incident/video/66f499f0e6775e4e200e821e9f79fbac')",
+   "linkA": "https://www.theaustralian.com.au/news/afl-star-missing-after-a-boating-incident/video/66f499f0e6775e4e200e821e9f79fbac",
+   "linkB": "https://www.couriermail.com.au/sport/afl/afl-player-missing-after-a-boating-incident/video/e1984adc7e5cb2778db9e808b5005917",
+   "titleA": "AFL star missing after a boating incident",
+   "outletA": "the-australian",
+   "titleB": "AFL player missing after a boating incident",
+   "outletB": "courier-mail",
+   "cardId": "sim_07_7",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "missing"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.adelaidenow.com.au/lifestyle/simply-irresistible-penfolds-magill-estates-marron-carrot-kumquat-starter-tops-michelin-guide-best-dishes-list-for-2026/news-story/8c7da2cfdf30473393c6c7018a3415ac', 'https://www.dailytelegraph.com.au/news/south-australia/simply-irresistible-penfolds-magill-estates-marron-carrot-kumquat-starter-tops-michelin-guide-best-dishes-list-for-2026/news-story/8c7da2cfdf30473393c6c7018a3415ac')",
+   "linkA": "https://www.dailytelegraph.com.au/news/south-australia/simply-irresistible-penfolds-magill-estates-marron-carrot-kumquat-starter-tops-michelin-guide-best-dishes-list-for-2026/news-story/8c7da2cfdf30473393c6c7018a3415ac",
+   "linkB": "https://www.adelaidenow.com.au/lifestyle/simply-irresistible-penfolds-magill-estates-marron-carrot-kumquat-starter-tops-michelin-guide-best-dishes-list-for-2026/news-story/8c7da2cfdf30473393c6c7018a3415ac",
+   "titleA": "The Aussie restaurant dish named best in the world",
+   "outletA": "daily-telegraph",
+   "titleB": "The Adelaide restaurant dish named best in the world",
+   "outletB": "advertiser",
+   "cardId": "sim_07_8",
+   "dayA": "2026-12-29",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "award"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "award"
+    ],
+    "object": [],
+    "place": [
+     "adelaide"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   }
  ]
 }

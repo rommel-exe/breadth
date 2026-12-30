@@ -19,7 +19,7 @@ Cross-outlet card pairs in the 72h scan window: **1582910**. Field rules refuse 
 
 ## Threshold sweep (guarded variant)
 
-Selected threshold: **0.6**. It is the lowest swept threshold that passes the unchanged guard with recall 32/81 and 29/68, wrong 4/14, largest component 7, max outlet 1 and card gate PASS. Threshold 0.5 is refused by wrong corrected > 4; threshold 0.8 gives no recall gain.
+Selected threshold: **0.7** (Decision 1). It is now wired into the default path behind the unchanged guard. Thresholds 0.6 and 0.7 both pass with recall 32/81 and 29/68, wrong 4/14, largest component 7, max outlet 1 and card gate PASS. Threshold 0.6 accepts 6 more pairs for no gain, so 0.7 is safer. Threshold 0.5 is refused by wrong corrected > 4; threshold 0.8 gives no recall gain.
 
 | Threshold | Accepted pairs | Merged cards | Recall /81 | Recall /68 | Wrong corrected | Wrong raw | Largest | Max outlet | Card gate bad | Guard | Failed limits |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|

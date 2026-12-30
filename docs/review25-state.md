@@ -23,3 +23,9 @@ The removal what-if stays report-only and must never enter the default path. It 
 ## After freeze confirmation
 
 Frozen verify run: recall **31/81**, recall68 **28/68**, wrong **4 corrected / 14 raw**, cards **466**, mergedPairs **2000**, largest **22**, max outlet **7**, card gate **PASS**. Guard code and frozen truth are unchanged.
+
+## Decision 3 and 4 (current round)
+
+- Decision 3: wire text similarity threshold **0.7** into the default path behind the unchanged guard. Threshold 0.6 and 0.7 gave the same result, so 0.7 is the safer setting.
+- Decision 4: the A4 tie rule stays frozen to the 194-row legacy snapshot. Do not touch it again.
+- Full verify after wiring 0.7: recall **32/81**, recall68 **29/68**, wrong **4 corrected / 14 raw**, cards **469**, mergedPairs **2022**, largest component **7**, max outlet **1**, card gate **PASS**. The actual cards and mergedPairs are 469 and 2022, not the expected 466 and 2016; neither is worse. The 7-record rider group adds 21 pairs in one card.

@@ -739,6 +739,26 @@ def split_cards(cards: list[dict]):
         out = R25D.merge_cards_day_window(out)
     except Exception:
         pass
+    # Review 25 Decision 1: guarded text similarity merge at threshold 0.7.
+    try:
+        import sys
+        cdir = str(ROOT / 'collector')
+        if cdir not in sys.path:
+            sys.path.insert(0, cdir)
+        import review25_text_similarity as R25S
+        out = R25S.merge_cards_text_similarity(out, threshold=R25S.THRESHOLD)
+    except Exception:
+        pass
+    # Review 25 subject aliasing rule, behind the unchanged guard.
+    try:
+        import sys
+        cdir = str(ROOT / 'collector')
+        if cdir not in sys.path:
+            sys.path.insert(0, cdir)
+        import review25_subject_alias as R25A
+        out = R25A.merge_cards_subject_alias(out)
+    except Exception:
+        pass
     return out, splits
 
 

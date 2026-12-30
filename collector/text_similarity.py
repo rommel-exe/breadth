@@ -57,7 +57,7 @@ STOP_WORDS = {
     'why', 'what', 'who', 'where', 'when', 'while', 'during', 'amid',
     'via', 'per', 'off', 'all', 'any', 'some', 'one', 'two', 'three',
 }
-SELECTED_THRESHOLD = 0.6
+SELECTED_THRESHOLD = 0.7
 BOILERPLATE_PHRASES = (
     'continue reading', 'continue reading the main story', 'read more',
     'read the full story', 'full story', 'full article', 'click here',

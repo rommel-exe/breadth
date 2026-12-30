@@ -28,7 +28,7 @@ def main():
     assert 'fire' in tokens and 'breaks' in tokens, tokens
 
     threshold = TS.SELECTED_THRESHOLD
-    assert threshold == 0.6, threshold
+    assert threshold == 0.7, threshold
 
     # Same event in different words: must score at or above the selected threshold.
     same_background = [

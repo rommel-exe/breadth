@@ -289,7 +289,7 @@ def main(argv=None):
         'review': 25,
         'branch': 'review25/best-combo',
         'selectedThreshold': TS.SELECTED_THRESHOLD,
-        'selectedThresholdReason': 'Lowest swept threshold that passes the unchanged guard with recall 32/81 and 29/68, wrong 4/14, largest 7, max outlet 1, card gate PASS. Threshold 0.5 fails wrong corrected > 4; 0.8 gives no recall gain.',
+        'selectedThresholdReason': 'Decision 1: threshold 0.7 is wired into the default path behind the unchanged guard. Thresholds 0.6 and 0.7 both pass with recall 32/81 and 29/68, wrong 4/14, largest 7, max outlet 1; 0.6 accepts 6 more pairs for no gain, so 0.7 is safer.',
         'defaultFrozenBaseline': {
             'note': 'A4 tie input frozen to legacy 194-row snapshot; see docs/review25-state.md',
             'recall': '31/81', 'recall68': '28/68',
