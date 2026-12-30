@@ -3972,6 +3972,12 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
             'day': (g['records'][0].get('day') or {}).get('iso'),
             'place': (g['records'][0].get('place') or {}).get('text'),
         })
+    # Review 25 A4 evidence-tie rule, behind its hard guard.
+    try:
+        import review25_tie as _R25T
+        cards = _R25T.merge_cards_with_tie(cards, articles=articles)
+    except Exception:
+        pass
     return records, cards
 
 

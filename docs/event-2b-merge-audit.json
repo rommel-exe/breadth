@@ -3,56 +3,55 @@
  "review": 11,
  "checker": "tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)",
  "handPass": "existing named hand rows from docs/event-2b-pair-truth.json",
- "totalMergedPairs": 1898,
- "labelledMergedPairs": 1898,
+ "totalMergedPairs": 1913,
+ "labelledMergedPairs": 1913,
  "coverage": 1.0,
- "handRows": 367,
+ "handRows": 370,
  "handWrongPairs": 0,
- "independentRows": 594,
+ "independentRows": 606,
  "independentWrongPairs": 14,
- "independentUnlabelled": 511,
+ "independentUnlabelled": 523,
  "wrongMergedPairs": 4,
  "wrongMergedPairsRaw": 14,
  "wrongMergedPairsCorrected": 4,
- "unlabelledMergedPairs": 511,
+ "unlabelledMergedPairs": 523,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.11616161616161613,
- "cards": 452,
- "cardsSingleEvent": 348,
- "cardPrecision": 0.7699115044247787,
- "cardsSingleEventNew": 451,
- "cardPrecisionNew": 0.9977876106194691,
+ "pairPrecisionIndependent": 0.11386138613861385,
+ "cards": 464,
+ "cardsSingleEvent": 347,
+ "cardPrecision": 0.7478448275862069,
+ "cardsSingleEventNew": 463,
+ "cardPrecisionNew": 0.9978448275862069,
  "cardDayWindowDays": 2,
- "confirmedBadCardsOld": 154,
+ "confirmedBadCardsOld": 155,
  "confirmedBadCardsNew": 1,
  "badCardsNewAll": 1,
- "cardsUnknownNew": 43,
+ "cardsUnknownNew": 55,
  "cardsLiveNew": 3,
  "cardsPairWrongNew": 5,
  "cardsSingleEventHighConfidenceNew": 409,
- "cardPrecisionConfirmedOld": 0.6547085201793722,
+ "cardPrecisionConfirmedOld": 0.6524663677130045,
  "cardPrecisionConfirmedNew": 0.9977578475336323,
  "sameHeadlinePairs": 937,
- "confirmedPairs": 1387,
+ "confirmedPairs": 1390,
  "confirmedWrong": 14,
- "confirmedPrecision": 0.9899062725306417,
- "cardPrecisionConfirmed": 0.6547085201793722,
+ "confirmedPrecision": 0.9899280575539569,
+ "cardPrecisionConfirmed": 0.6524663677130045,
  "cardsAllSameHeadline": 395,
- "recallReal84": 26,
+ "recallReal84": 30,
  "realGroups": 81,
- "recall68": 24,
+ "recall68": 28,
  "realGroups68": 68,
  "diagnosisCounts": {
-  "field_missing_one_side": 9,
-  "field_absent_both": 9,
-  "no_candidate:time_window": 3,
-  "field_conflict:action": 8,
+  "field_missing_one_side": 8,
+  "field_absent_both": 8,
+  "no_candidate:time_window": 5,
+  "field_conflict:action": 7,
   "vetoed:place_conflict": 8,
   "vetoed:piece_live_blog": 6,
-  "no_candidate:no_shared_identity": 2,
   "vetoed:piece_opinion": 5,
+  "no_candidate:no_shared_identity": 1,
   "no_record": 1,
-  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  },
  "pairs": [
@@ -917,6 +916,44 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140', 'https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+   "linkB": "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+   "titleA": "Sam Wood\u2019s stepdaughter shares family update after ex-Bachelor star\u2019s domestic violence plea",
+   "outletA": "courier-mail",
+   "titleB": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+   "outletB": "the-west-australian",
+   "cardId": "ev_93a836e33844",
+   "dayA": "2026-12-23",
+   "dayB": "2026-12-24",
+   "fieldsA": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "markoski"
+    ],
+    "place": [],
+    "day": "2026-12-23",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "stepdaughter"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.couriermail.com.au/news/world/world-news-live/live-coverage/f22216823e4409ab52cd7873aadf58ac', 'https://www.themercury.com.au/news/world/world-news-live/live-coverage/f22216823e4409ab52cd7873aadf58ac')",
    "linkA": "https://www.couriermail.com.au/news/world/world-news-live/live-coverage/f22216823e4409ab52cd7873aadf58ac",
    "linkB": "https://www.themercury.com.au/news/world/world-news-live/live-coverage/f22216823e4409ab52cd7873aadf58ac",
@@ -1149,6 +1186,44 @@
    "verdict": "correct",
    "verdictSource": "hand",
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488', 'https://www.theaustralian.com.au/business/agribusiness/anthony-albanese-urged-to-intervene-with-trump-as-us-trade-body-recommends-lamb-tariffs/news-story/3c5acba19c912339683f4d46108a09f5')",
+   "linkA": "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+   "linkB": "https://www.theaustralian.com.au/business/agribusiness/anthony-albanese-urged-to-intervene-with-trump-as-us-trade-body-recommends-lamb-tariffs/news-story/3c5acba19c912339683f4d46108a09f5",
+   "titleA": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+   "outletA": "the-west-australian",
+   "titleB": "\u2018You can\u2019t find another America\u2019: $1.67bn sheep meat trade faces 30pc US tariff by Easter",
+   "outletB": "the-australian",
+   "cardId": "ev_50a7152ae9d0",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-24",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "australian"
+    ],
+    "place": [
+     "united states"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [
+     "united states"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564', 'https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9')",
@@ -7074,6 +7149,48 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://thewest.com.au/technology/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-c-23340040', 'https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns')",
+   "linkA": "https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns",
+   "linkB": "https://thewest.com.au/technology/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-c-23340040",
+   "titleA": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+   "outletA": "guardian-au",
+   "titleB": "Dutch court orders Meta to halt sales of smart glasses",
+   "outletB": "the-west-australian",
+   "cardId": "ev_6f7bfd888d7b",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-24",
+   "fieldsA": {
+    "action": [
+     "court_ruling"
+    ],
+    "object": [
+     "smart_glasses"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "court_ruling"
+    ],
+    "object": [
+     "smart_glasses"
+    ],
+    "place": [
+     "netherlands"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
    "pairId": "('https://www.adelaidenow.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde', 'https://www.couriermail.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde')",
    "linkA": "https://www.couriermail.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde",
    "linkB": "https://www.adelaidenow.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde",
@@ -9290,6 +9407,50 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://www.dailytelegraph.com.au/newslocal/sydney-to-hobart-latest-weather-and-news-ahead-of-boxing-day-with-new-favourite-installed/news-story/e8f80d6309385582426e9b8db1b38e23', 'https://www.theaustralian.com.au/nation/sailing-veteran-grant-wharington-tackles-sydney-hobart-alongside-daughter/news-story/915f669059f888b2b73a9518920ba77e')",
+   "linkA": "https://www.dailytelegraph.com.au/newslocal/sydney-to-hobart-latest-weather-and-news-ahead-of-boxing-day-with-new-favourite-installed/news-story/e8f80d6309385582426e9b8db1b38e23",
+   "linkB": "https://www.theaustralian.com.au/nation/sailing-veteran-grant-wharington-tackles-sydney-hobart-alongside-daughter/news-story/915f669059f888b2b73a9518920ba77e",
+   "titleA": "Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start",
+   "outletA": "daily-telegraph",
+   "titleB": "Sailing veteran Grant Wharington tackles Sydney Hobart alongside daughter",
+   "outletB": "the-australian",
+   "cardId": "ev_22b3a89cf8e6",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-24",
+   "fieldsA": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "sydney"
+    ],
+    "place": [
+     "sydney"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "involved"
+    ],
+    "place": [
+     "sydney"
+    ],
+    "day": "2026-12-24",
+    "state": [
+     "capsized"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
+  },
+  {
    "pairId": "('https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6', 'https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6')",
    "linkA": "https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
    "linkB": "https://www.heraldsun.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
@@ -9714,6 +9875,48 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://thewest.com.au/sport/tennis/british-ace-to-skip-australian-open-to-protect-comeback-c-23340012', 'https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury')",
+   "linkA": "https://thewest.com.au/sport/tennis/british-ace-to-skip-australian-open-to-protect-comeback-c-23340012",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury",
+   "titleA": "British ace to skip Australian Open to protect comeback",
+   "outletA": "the-west-australian",
+   "titleB": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+   "outletB": "guardian-au",
+   "cardId": "ev_b1e72fb62698",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-24",
+   "fieldsA": {
+    "action": [
+     "injury"
+    ],
+    "object": [
+     "shot"
+    ],
+    "place": [
+     "united kingdom"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "injury"
+    ],
+    "object": [
+     "briton"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, place; no conflict found."
+  },
+  {
    "pairId": "('https://www.smh.com.au/world/europe/700-year-old-masterpieces-almost-sold-for-300-expected-to-fetch-millions-20261225-p61nzb.html', 'https://www.theage.com.au/world/europe/700-year-old-masterpieces-almost-sold-for-300-expected-to-fetch-millions-20261225-p61nzb.html')",
    "linkA": "https://www.smh.com.au/world/europe/700-year-old-masterpieces-almost-sold-for-300-expected-to-fetch-millions-20261225-p61nzb.html",
    "linkB": "https://www.theage.com.au/world/europe/700-year-old-masterpieces-almost-sold-for-300-expected-to-fetch-millions-20261225-p61nzb.html",
@@ -9793,7 +9996,7 @@
    "outletA": "courier-mail",
    "titleB": "KPMG global bosses approve bailout of scandal-hit Australia business",
    "outletB": "afr",
-   "cardId": "ev_3d684457032a",
+   "cardId": "ev_04e3a0feba43",
    "dayA": "2026-12-24",
    "dayB": "2026-12-24",
    "fieldsA": {
@@ -9835,7 +10038,7 @@
    "outletA": "courier-mail",
    "titleB": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
    "outletB": "the-australian",
-   "cardId": "ev_3d684457032a",
+   "cardId": "ev_04e3a0feba43",
    "dayA": "2026-12-24",
    "dayB": "2026-12-24",
    "fieldsA": {
@@ -9868,6 +10071,44 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://www.couriermail.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb', 'https://www.dailytelegraph.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb')",
+   "linkA": "https://www.couriermail.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb",
+   "linkB": "https://www.dailytelegraph.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb",
+   "titleA": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
+   "outletA": "courier-mail",
+   "titleB": "KPMG global chiefs back bailout of scandal-hit Australian offshoot",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_04e3a0feba43",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-25",
+   "fieldsA": {
+    "action": [
+     "approval_licence"
+    ],
+    "object": [
+     "international"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "business_result"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
    "pairId": "('https://www.afr.com/companies/professional-services/kpmg-global-bosses-approve-bailout-of-scandal-hit-australia-business-20261225-p61or7', 'https://www.theaustralian.com.au/business/companies/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb')",
    "linkA": "https://www.afr.com/companies/professional-services/kpmg-global-bosses-approve-bailout-of-scandal-hit-australia-business-20261225-p61or7",
    "linkB": "https://www.theaustralian.com.au/business/companies/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb",
@@ -9875,7 +10116,7 @@
    "outletA": "afr",
    "titleB": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
    "outletB": "the-australian",
-   "cardId": "ev_3d684457032a",
+   "cardId": "ev_04e3a0feba43",
    "dayA": "2026-12-24",
    "dayB": "2026-12-24",
    "fieldsA": {
@@ -9901,6 +10142,84 @@
     ],
     "place": [],
     "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://www.afr.com/companies/professional-services/kpmg-global-bosses-approve-bailout-of-scandal-hit-australia-business-20261225-p61or7', 'https://www.dailytelegraph.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb')",
+   "linkA": "https://www.afr.com/companies/professional-services/kpmg-global-bosses-approve-bailout-of-scandal-hit-australia-business-20261225-p61or7",
+   "linkB": "https://www.dailytelegraph.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb",
+   "titleA": "KPMG global bosses approve bailout of scandal-hit Australia business",
+   "outletA": "afr",
+   "titleB": "KPMG global chiefs back bailout of scandal-hit Australian offshoot",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_04e3a0feba43",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-25",
+   "fieldsA": {
+    "action": [
+     "approval_licence"
+    ],
+    "object": [
+     "approved"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "business_result"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb', 'https://www.theaustralian.com.au/business/companies/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb')",
+   "linkA": "https://www.theaustralian.com.au/business/companies/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb",
+   "linkB": "https://www.dailytelegraph.com.au/business/kpmg-international-approves-financial-lifeline-to-stem-partner-exodus-at-australian-branch/news-story/e41b4a63e355b2844696960823fec4cb",
+   "titleA": "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
+   "outletA": "the-australian",
+   "titleB": "KPMG global chiefs back bailout of scandal-hit Australian offshoot",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_04e3a0feba43",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-25",
+   "fieldsA": {
+    "action": [
+     "approval_licence"
+    ],
+    "object": [
+     "international"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "business_result"
+    ],
+    "object": [],
+    "place": [],
+    "day": "2026-12-25",
     "state": [],
     "outcome": []
    },
@@ -10472,6 +10791,38 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/entertainment/celebrity-life/kate-middletons-christmas-outfits-through-the-years/video/e5c40a01a67423fe7c1d96ca8dab7562', 'https://www.couriermail.com.au/entertainment/celebrity-life/royals/kate-middleton-sparks-speculation-with-awkward-exchange/video/2b3409860bbb978e40f9398471e50987')",
+   "linkA": "https://www.adelaidenow.com.au/entertainment/celebrity-life/kate-middletons-christmas-outfits-through-the-years/video/e5c40a01a67423fe7c1d96ca8dab7562",
+   "linkB": "https://www.couriermail.com.au/entertainment/celebrity-life/royals/kate-middleton-sparks-speculation-with-awkward-exchange/video/2b3409860bbb978e40f9398471e50987",
+   "titleA": "Kate Middleton\u2019s Christmas outfits through the years",
+   "outletA": "advertiser",
+   "titleB": "Kate Middleton sparks speculation with awkward exchange on Christmas Day",
+   "outletB": "courier-mail",
+   "cardId": "ev_1785359737a6",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-26",
+   "fieldsA": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.smh.com.au/lifestyle/life-and-relationships/you-can-shove-your-batteries-and-toilet-paper-there-is-only-one-thing-i-m-stockpiling-20261225-p61op7.html', 'https://www.theage.com.au/lifestyle/life-and-relationships/you-can-shove-your-batteries-and-toilet-paper-there-is-only-one-thing-i-m-stockpiling-20261225-p61op7.html')",
    "linkA": "https://www.smh.com.au/lifestyle/life-and-relationships/you-can-shove-your-batteries-and-toilet-paper-there-is-only-one-thing-i-m-stockpiling-20261225-p61op7.html",
    "linkB": "https://www.theage.com.au/lifestyle/life-and-relationships/you-can-shove-your-batteries-and-toilet-paper-there-is-only-one-thing-i-m-stockpiling-20261225-p61op7.html",
@@ -10818,6 +11169,42 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0', 'https://www.themercury.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0')",
+   "linkA": "https://www.themercury.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0",
+   "linkB": "https://www.couriermail.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0",
+   "titleA": "Chris Hemsworth and Elsa Pataky surprise sick children at Gold Coast University Hospital",
+   "outletA": "mercury",
+   "titleB": "Chris Hemsworth surprises sick kids in Christmas Day hospital stop",
+   "outletB": "courier-mail",
+   "cardId": "ev_22d9ad1db11c",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-25",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "hollywood"
+    ],
+    "place": [
+     "gold coast"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [],
+    "place": [],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395', 'https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement')",
@@ -14384,6 +14771,50 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879', 'https://www.heraldsun.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879')",
+   "linkA": "https://www.heraldsun.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879",
+   "titleA": "Lonsdale caterer Emmanuel Mahramas jailed over $1.4m arson attack on rival bakery Down South Bakery",
+   "outletA": "herald-sun",
+   "titleB": "Snack attack: \u2018Jealous\u2019 rival jailed for $1.4m bakery fire",
+   "outletB": "advertiser",
+   "cardId": "ev_434a463e8df9",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.adelaidenow.com.au/motoring/on-the-road/bridge-closes-until-january-18-as-council-begins-24hour-maintenance-blitz/news-story/dfc07ce02e67cb25674bb33b782d8da2', 'https://www.dailytelegraph.com.au/motoring/on-the-road/bridge-closes-until-january-18-as-council-begins-24hour-maintenance-blitz/news-story/dfc07ce02e67cb25674bb33b782d8da2')",
    "linkA": "https://www.adelaidenow.com.au/motoring/on-the-road/bridge-closes-until-january-18-as-council-begins-24hour-maintenance-blitz/news-story/dfc07ce02e67cb25674bb33b782d8da2",
    "linkB": "https://www.dailytelegraph.com.au/motoring/on-the-road/bridge-closes-until-january-18-as-council-begins-24hour-maintenance-blitz/news-story/dfc07ce02e67cb25674bb33b782d8da2",
@@ -16732,6 +17163,62 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/disaster-and-emergency/christmas-day-retirement-home-fire-kills-14-in-brazil-c-23342993', 'https://www.theaustralian.com.au/news/extremely-hot-deadly-christmas-fire-razes-brazil-retirement-home/video/ba1b9f2758589d2b90cffdb50aa5b427')",
+   "linkA": "https://thewest.com.au/news/disaster-and-emergency/christmas-day-retirement-home-fire-kills-14-in-brazil-c-23342993",
+   "linkB": "https://www.theaustralian.com.au/news/extremely-hot-deadly-christmas-fire-razes-brazil-retirement-home/video/ba1b9f2758589d2b90cffdb50aa5b427",
+   "titleA": "Christmas Day retirement home fire kills 14 in Brazil",
+   "outletA": "the-west-australian",
+   "titleB": "\u2018Extremely hot\u2019: Deadly Christmas fire razes Brazil retirement home",
+   "outletB": "the-australian",
+   "cardId": "ev_2920588a919a",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "retirement"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "brazil",
+     "hierarchy:brazil,south_america"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "retirement"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "porto belo",
+     "hierarchy:brazil,south_america"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for day; no conflict found."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d', 'https://www.heraldsun.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d')",
@@ -27354,6 +27841,46 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585', 'https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/massive-victoria-police-crackdown-shuts-211-black-market-tobacco-stores-across-50-suburbs/news-story/044721aabcc548e4b1651144ffce5a90')",
+   "linkA": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/massive-victoria-police-crackdown-shuts-211-black-market-tobacco-stores-across-50-suburbs/news-story/044721aabcc548e4b1651144ffce5a90",
+   "linkB": "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585",
+   "titleA": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
+   "outletA": "herald-sun",
+   "titleB": "Tobacco crackdown busts hundreds of black market stores",
+   "outletB": "the-west-australian",
+   "cardId": "ev_8e3521a428f9",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "closure"
+    ],
+    "object": [
+     "operation"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "closure"
+    ],
+    "object": [
+     "multi"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
    "pairId": "('https://www.adelaidenow.com.au/sport/cricket/australia-urged-to-demand-shaved-scg-pitch-after-mcg-spin-collapse-exposes-weakness/news-story/20a3d7760171a7b690a752caaf6d8d47', 'https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html')",
@@ -70945,6 +71472,46 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/truecrimeaustralia/billionaire-underworld-figure-linked-to-string-of-firebombings-fighting-to-survive-behind-bars-overseas/news-story/a84acd1e63d5881de8024d472d8ca19a', 'https://www.heraldsun.com.au/truecrimeaustralia/billionaire-underworld-figure-linked-to-string-of-firebombings-fighting-to-survive-behind-bars-overseas/news-story/a84acd1e63d5881de8024d472d8ca19a')",
+   "linkA": "https://www.adelaidenow.com.au/truecrimeaustralia/billionaire-underworld-figure-linked-to-string-of-firebombings-fighting-to-survive-behind-bars-overseas/news-story/a84acd1e63d5881de8024d472d8ca19a",
+   "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/billionaire-underworld-figure-linked-to-string-of-firebombings-fighting-to-survive-behind-bars-overseas/news-story/a84acd1e63d5881de8024d472d8ca19a",
+   "titleA": "Billionaire underworld figure linked to string of firebombings fighting to survive behind bars overseas",
+   "outletA": "advertiser",
+   "titleB": "Billionaire crime boss rotting in jail after Aussie police tip-off",
+   "outletB": "herald-sun",
+   "cardId": "ev_3bee0a292c6c",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "sentence"
+    ],
+    "object": [
+     "underworld"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "sentence"
+    ],
+    "object": [
+     "underworld"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
    "pairId": "('https://www.couriermail.com.au/business/opinion-analysis/the-points-whisperer/the-hidden-airline-rule-costing-aussies-free-flights/news-story/3cf0ed56e01ed431bb9b22137a8589e7', 'https://www.heraldsun.com.au/business/opinion-analysis/the-points-whisperer/the-hidden-airline-rule-costing-aussies-free-flights/news-story/3cf0ed56e01ed431bb9b22137a8589e7')",
    "linkA": "https://www.couriermail.com.au/business/opinion-analysis/the-points-whisperer/the-hidden-airline-rule-costing-aussies-free-flights/news-story/3cf0ed56e01ed431bb9b22137a8589e7",
    "linkB": "https://www.heraldsun.com.au/business/opinion-analysis/the-points-whisperer/the-hidden-airline-rule-costing-aussies-free-flights/news-story/3cf0ed56e01ed431bb9b22137a8589e7",
@@ -73459,6 +74026,46 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.adelaidenow.com.au/entertainment/celebrity-life/james-taylor-reveals-likely-cause-of-house-fire-marilee-fiebig-breaks-silence-headlines/video/04d8329f531cdc27a0175b974a5f1af3', 'https://www.themercury.com.au/entertainment/celebrity-life/hook-ups-break-ups/marilee-fiebig-breaks-silence-on-andrew-shue-marriage-after-their-famous-exes-romance-scandal/news-story/41edd442d32fb74d260356fe4dc381b4')",
+   "linkA": "https://www.themercury.com.au/entertainment/celebrity-life/hook-ups-break-ups/marilee-fiebig-breaks-silence-on-andrew-shue-marriage-after-their-famous-exes-romance-scandal/news-story/41edd442d32fb74d260356fe4dc381b4",
+   "linkB": "https://www.adelaidenow.com.au/entertainment/celebrity-life/james-taylor-reveals-likely-cause-of-house-fire-marilee-fiebig-breaks-silence-headlines/video/04d8329f531cdc27a0175b974a5f1af3",
+   "titleA": "Marilee Fiebig breaks silence on Andrew Shue marriage after their famous exes\u2019 romance scandal",
+   "outletA": "mercury",
+   "titleB": "James Taylor reveals likely cause of house fire, Marilee Fiebig breaks silence | Headlines",
+   "outletB": "advertiser",
+   "cardId": "ev_90a865481a70",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "marilee"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312', 'https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",

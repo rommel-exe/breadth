@@ -1,0 +1,708 @@
+{
+ "baselineRef": "4a2f2c1",
+ "baselineRecall": "26/81",
+ "unmergedGroups": 55,
+ "definition": "First stopping condition in this order: only one record; no action at all; record missing the field (action, subject, place or day); subject disagree; day outside window; action pair not in the table; place conflict. Full body text means a non-weak sidecar row with text.",
+ "lines": [
+  {
+   "group": 1,
+   "records": 7,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 4,
+    "place": 4
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 3,
+   "records": 3,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 2,
+    "place": 3
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 4,
+   "records": 4,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 3,
+    "place": 4
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 5,
+   "records": 9,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 4,
+    "place": 4
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 6,
+   "records": 4,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 3,
+    "subject": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 7,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 2,
+    "place": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 10,
+   "records": 8,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 7,
+    "place": 4
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 12,
+   "records": 5,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 1,
+    "subject": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 13,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 1
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 17,
+   "records": 9,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 2
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 18,
+   "records": 6,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 1,
+    "subject": 5
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 20,
+   "records": 4,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 4,
+    "place": 4,
+    "action": 3
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 21,
+   "records": 6,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 6,
+    "action": 5
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 23,
+   "records": 3,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 27,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 2
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 28,
+   "records": 40,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 2,
+    "place": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": true
+  },
+  {
+   "group": 29,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 1,
+    "subject": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 30,
+   "records": 5,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 4,
+    "action": 2,
+    "place": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 31,
+   "records": 19,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 6,
+    "place": 16
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 34,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 1
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 35,
+   "records": 4,
+   "condition": "subject disagree",
+   "missingFields": {},
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 38,
+   "records": 4,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 1,
+    "place": 3
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 39,
+   "records": 13,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 4,
+    "place": 9,
+    "action": 3
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 40,
+   "records": 6,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 6
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 41,
+   "records": 15,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 4,
+    "place": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 42,
+   "records": 3,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 3,
+    "action": 1,
+    "subject": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 43,
+   "records": 3,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 44,
+   "records": 7,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 6,
+    "subject": 1,
+    "action": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 45,
+   "records": 26,
+   "condition": "subject disagree",
+   "missingFields": {},
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 46,
+   "records": 7,
+   "condition": "no action at all",
+   "missingFields": {
+    "action": 7,
+    "subject": 4,
+    "place": 3
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 48,
+   "records": 7,
+   "condition": "subject disagree",
+   "missingFields": {},
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": true,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 49,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 1,
+    "place": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 51,
+   "records": 8,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 6,
+    "place": 8,
+    "action": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 53,
+   "records": 16,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 6,
+    "place": 3
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 55,
+   "records": 14,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 6,
+    "action": 4,
+    "subject": 4
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 56,
+   "records": 7,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 4,
+    "subject": 4,
+    "place": 4
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 57,
+   "records": 5,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 3,
+    "place": 4,
+    "action": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 58,
+   "records": 3,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 1,
+    "place": 3
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": true,
+   "fullBodyTextMissingRecords": true
+  },
+  {
+   "group": 59,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 2,
+    "subject": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": true,
+   "fullBodyTextMissingRecords": true
+  },
+  {
+   "group": 61,
+   "records": 7,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 1,
+    "place": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 62,
+   "records": 4,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 3
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 63,
+   "records": 46,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 2,
+    "action": 2,
+    "subject": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 64,
+   "records": 3,
+   "condition": "action pair not in the table",
+   "missingFields": {},
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 66,
+   "records": 8,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 6,
+    "action": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 68,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 69,
+   "records": 6,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 6,
+    "place": 1
+   },
+   "fullBodyTextAnyRecord": false,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 72,
+   "records": 2,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 1,
+    "place": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 73,
+   "records": 5,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 5,
+    "action": 1,
+    "place": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 75,
+   "records": 4,
+   "condition": "record missing the field",
+   "missingFields": {
+    "place": 4,
+    "action": 1
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 76,
+   "records": 5,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 5
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 80,
+   "records": 97,
+   "condition": "record missing the field",
+   "missingFields": {
+    "action": 6,
+    "place": 4,
+    "subject": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 81,
+   "records": 16,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 6,
+    "place": 3
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 82,
+   "records": 15,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 4,
+    "place": 9,
+    "action": 3
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  },
+  {
+   "group": 83,
+   "records": 40,
+   "condition": "record missing the field",
+   "missingFields": {
+    "subject": 2,
+    "place": 2
+   },
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": true
+  },
+  {
+   "group": 84,
+   "records": 5,
+   "condition": "day outside window",
+   "missingFields": {},
+   "fullBodyTextAnyRecord": true,
+   "fullBodyTextAllRecords": false,
+   "fullBodyTextMissingRecords": false
+  }
+ ],
+ "summary": [
+  {
+   "condition": "only one record",
+   "groups": 0,
+   "fullBodyTextAnyRecord": 0,
+   "fullBodyTextAllRecords": 0,
+   "fullBodyTextMissingRecords": 0
+  },
+  {
+   "condition": "no action at all",
+   "groups": 1,
+   "fullBodyTextAnyRecord": 1,
+   "fullBodyTextAllRecords": 0,
+   "fullBodyTextMissingRecords": 0
+  },
+  {
+   "condition": "record missing the field",
+   "groups": 49,
+   "fullBodyTextAnyRecord": 39,
+   "fullBodyTextAllRecords": 2,
+   "fullBodyTextMissingRecords": 4
+  },
+  {
+   "condition": "subject disagree",
+   "groups": 3,
+   "fullBodyTextAnyRecord": 3,
+   "fullBodyTextAllRecords": 1,
+   "fullBodyTextMissingRecords": 0
+  },
+  {
+   "condition": "day outside window",
+   "groups": 1,
+   "fullBodyTextAnyRecord": 1,
+   "fullBodyTextAllRecords": 0,
+   "fullBodyTextMissingRecords": 0
+  },
+  {
+   "condition": "action pair not in the table",
+   "groups": 1,
+   "fullBodyTextAnyRecord": 1,
+   "fullBodyTextAllRecords": 0,
+   "fullBodyTextMissingRecords": 0
+  },
+  {
+   "condition": "place conflict",
+   "groups": 0,
+   "fullBodyTextAnyRecord": 0,
+   "fullBodyTextAllRecords": 0,
+   "fullBodyTextMissingRecords": 0
+  }
+ ]
+}

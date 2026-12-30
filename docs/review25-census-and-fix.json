@@ -1,0 +1,158 @@
+{
+ "job1": {
+  "rule": "A4 tie rule wired into collector/event.py behind merge_cards_with_tie hard guard",
+  "verify_wrong_corrected": 4,
+  "verify_wrong_raw": 14,
+  "verify_recall": "28/81",
+  "verify_recall68": "26/68",
+  "a4_guard": "PASS (1911 pairs, wrong 4, largest component 22, max outlet 7)"
+ },
+ "census": {
+  "baselineRef": "4a2f2c1",
+  "unmergedGroups": 55,
+  "summary": [
+   {
+    "condition": "only one record",
+    "groups": 0,
+    "fullBodyTextAnyRecord": 0,
+    "fullBodyTextAllRecords": 0,
+    "fullBodyTextMissingRecords": 0
+   },
+   {
+    "condition": "no action at all",
+    "groups": 1,
+    "fullBodyTextAnyRecord": 1,
+    "fullBodyTextAllRecords": 0,
+    "fullBodyTextMissingRecords": 0
+   },
+   {
+    "condition": "record missing the field",
+    "groups": 49,
+    "fullBodyTextAnyRecord": 39,
+    "fullBodyTextAllRecords": 2,
+    "fullBodyTextMissingRecords": 4
+   },
+   {
+    "condition": "subject disagree",
+    "groups": 3,
+    "fullBodyTextAnyRecord": 3,
+    "fullBodyTextAllRecords": 1,
+    "fullBodyTextMissingRecords": 0
+   },
+   {
+    "condition": "day outside window",
+    "groups": 1,
+    "fullBodyTextAnyRecord": 1,
+    "fullBodyTextAllRecords": 0,
+    "fullBodyTextMissingRecords": 0
+   },
+   {
+    "condition": "action pair not in the table",
+    "groups": 1,
+    "fullBodyTextAnyRecord": 1,
+    "fullBodyTextAllRecords": 0,
+    "fullBodyTextMissingRecords": 0
+   },
+   {
+    "condition": "place conflict",
+    "groups": 0,
+    "fullBodyTextAnyRecord": 0,
+    "fullBodyTextAllRecords": 0,
+    "fullBodyTextMissingRecords": 0
+   }
+  ]
+ },
+ "winnerFix": {
+  "name": "Review 25 missing-field rare-subject merge",
+  "condition": "record missing the field (missing place side)",
+  "changedFiles": [
+   "collector/review25_missing_field.py",
+   "tools/split_mixed_cards.py"
+  ],
+  "winsGroups": [
+   13,
+   62
+  ],
+  "winsGroupHeadlines": {
+   "13": [
+    "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+    "Dutch court orders Meta to halt sales of smart glasses"
+   ],
+   "62": [
+    "KPMG International approves financial lifeline to stem partner exodus at Australian branch",
+    "KPMG global bosses approve bailout of scandal-hit Australia business",
+    "KPMG global chiefs back bailout of scandal-hit Australian offshoot"
+   ]
+  },
+  "newWrongPairs": [],
+  "newWrongPairsCount": 0,
+  "verify_wrong_corrected": 4,
+  "verify_wrong_raw": 14,
+  "verify_recall": "30/81",
+  "verify_recall68": "28/68",
+  "cards": 464,
+  "mergedPairs": 1913,
+  "unlabelledPairs": 523,
+  "guard": {
+   "ok": true,
+   "mergedComponents": 3,
+   "wrongBefore": 4,
+   "wrongAfter": 4,
+   "newWrongPairs": [],
+   "largestComponent": 22,
+   "maxOutletRecords": 7,
+   "limits": {
+    "wrong": 4,
+    "largestComponent": 40,
+    "maxOutletRecords": 8
+   }
+  },
+  "unsafeAttempts": [
+   {
+    "attempt": "fill all missing subject/action/place/day from stored body text",
+    "recall": "27/81",
+    "wrong": 10
+   },
+   {
+    "attempt": "fill missing subject from stored body text",
+    "recall": "28/81",
+    "wrong": 12
+   },
+   {
+    "attempt": "fill missing place from stored body text",
+    "recall": "27/81",
+    "wrong": 2
+   },
+   {
+    "attempt": "fill missing action only from stored body text",
+    "recall": "28/81",
+    "wrong": 4,
+    "note": "no recall gain"
+   },
+   {
+    "attempt": "fill missing day only from stored body text",
+    "recall": "28/81",
+    "wrong": 4,
+    "note": "no recall gain"
+   }
+  ],
+  "tightening": "only straight-news cards, same typed rare subject (<=5 records), same or compatible action, same event day window, one side missing place, no hard/action veto, post-split guard rejects any new wrong pair or component/outlet limit breach"
+ },
+ "frozenWrongAtHead": {
+  "corrected": 4,
+  "raw": 14,
+  "pairs": [
+   {
+    "count": 2,
+    "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+    "titleB": "South Africa apologise after Aiden Markram\u2019s bat hits fan in \u2018freakish accident\u2019"
+   },
+   {
+    "count": 2,
+    "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River"
+   }
+  ]
+ },
+ "stageDone": false
+}

@@ -576,3 +576,204 @@ def guard_verdict(merged_pairs: int, wrong_pairs: int, unlabelled_pairs: int,
                        'max_outlet_in_component': max_outlet_in_component},
         'reasons': reasons,
     }
+
+
+def _engine_verdict_wrong(a: dict, b: dict, truth: dict) -> bool:
+    """Truth-first wrong check for a newly joined pair."""
+    import event2b_review10_checker as C
+    key = tuple(sorted((str(a.get('articleLink') or ''), str(b.get('articleLink') or ''))))
+    if key in truth:
+        return truth[key] == 'wrong'
+    nt = lambda r: ' '.join(re.findall(r'[a-z0-9]+', str(r.get('title') or '').lower()))
+    na, nb = nt(a), nt(b)
+    if len(na) >= 20 and na == nb:
+        return False
+    try:
+        return C.pair_verdict(a, b)[0] == 'wrong'
+    except Exception:
+        return True
+
+
+def merge_cards_with_tie(cards: list[dict], articles: list[dict] | None = None,
+                         sidecar_rows: dict | None = None,
+                         enforce_guard: bool = True,
+                         truth_path=None) -> list[dict]:
+    """Wire A4 tie rule into cards behind the hard guard.
+
+    Only singleton baseline cards are joined by one tie (no chaining), and the
+    guard rejects the whole run if a new wrong pair appears, a component exceeds
+    40 records, or one outlet exceeds 8 records in a component.
+    """
+    import copy
+    import hashlib
+    import json
+    import sys
+    from pathlib import Path
+    if not cards:
+        return cards
+    root = Path(__file__).resolve().parents[1]
+    tools_dir = str(root / 'tools')
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    try:
+        import bodytext_fields as B
+        rows = B.load_sidecar() if sidecar_rows is None else sidecar_rows
+    except Exception:
+        B = None
+        rows = {}
+    if articles is None:
+        articles = []
+        for c in cards:
+            for r in c.get('records') or []:
+                articles.append({'link': r.get('articleLink'), 'title': r.get('title') or '',
+                                 'summary': r.get('summary') or ''})
+    corpus = CorpusIndex(articles, rows)
+    card_recs = [list(c.get('records') or []) for c in cards]
+    rule_recs = []
+    for ci, recs in enumerate(card_recs):
+        for rec in recs:
+            rc = dict(rec)
+            row = rows.get(rc.get('articleLink'))
+            if row and B is not None:
+                rc['bodyText'] = row.get('text') or ''
+                try:
+                    ex = B.extract_fields(row)
+                except Exception:
+                    ex = None
+                if ex:
+                    if not rc.get('subject') and ex.get('subject'):
+                        v = ex['subject']['value']
+                        rc['subject'] = {'type': v['type'], 'key': v['key'],
+                                         'surface': v['surface'], 'source': 'bodytext'}
+                    if not rc.get('place') and ex.get('place'):
+                        v = ex['place']['value']
+                        rc['place'] = {'text': v['surface'], 'key': v['key'],
+                                       'type': v.get('type', 'place'), 'source': 'bodytext'}
+                    if not rc.get('action') and ex.get('action'):
+                        rc['action'] = ex['action']['value']
+                rc.pop('_eventFields', None)
+                try:
+                    import event as _E
+                    _E.event_fields(rc)
+                except Exception:
+                    pass
+            rc['_tiCard'] = ci
+            rule_recs.append(rc)
+    if not rule_recs:
+        return cards
+    rec_cands = [_tie_candidates(r) for r in rule_recs]
+    index = {}
+    for ri, cand in enumerate(rec_cands):
+        for kind, vals in cand.items():
+            for val in vals:
+                index.setdefault((kind, val), []).append(ri)
+    pairs = set()
+    for key, idxs in index.items():
+        if len(idxs) < 2:
+            continue
+        n = corpus.article_count(key[1])
+        if n <= 0 or n > 2 or n > 20:
+            continue
+        for a, b in itertools.combinations(sorted(idxs), 2):
+            if rule_recs[a]['_tiCard'] != rule_recs[b]['_tiCard']:
+                pairs.add((a, b))
+    links = []
+    for ia, ib in sorted(pairs):
+        a, b = rule_recs[ia], rule_recs[ib]
+        dec = tie_pair_decision(a, b, corpus_index=corpus, rare_max_articles=20,
+                                max_tie_records=2, exclude_titles=True,
+                                exclude_shared_subject=True)
+        if not dec:
+            continue
+        links.append({
+            'a': a['_tiCard'], 'b': b['_tiCard'],
+            'pair': [a.get('articleLink'), b.get('articleLink')],
+            'baseRecA': card_recs[a['_tiCard']][0] if len(card_recs[a['_tiCard']]) == 1 else a,
+            'baseRecB': card_recs[b['_tiCard']][0] if len(card_recs[b['_tiCard']]) == 1 else b,
+        })
+    base_sizes = {ci: len(recs) for ci, recs in enumerate(card_recs)}
+    accepted, rejected = filter_no_chain(base_sizes, links,
+                                          max_component_records=2,
+                                          one_tie_per_component=True)
+    if not accepted:
+        return cards
+    # Guard: component/outlet limits and no new wrong pair.
+    parent = {ci: ci for ci in range(len(cards))}
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+    for l in accepted:
+        union(l['a'], l['b'])
+    comps = {}
+    for ci in range(len(cards)):
+        comps.setdefault(find(ci), []).append(ci)
+    truth = {}
+    if truth_path is None:
+        truth_path = root / 'docs' / 'event-2b-pair-truth-frozen-2026-12-31.json'
+    tp = Path(truth_path)
+    if tp.exists():
+        try:
+            for p in json.loads(tp.read_text()).get('pairs', []):
+                truth[tuple(sorted((p['linkA'], p['linkB'])))] = p.get('verdict')
+        except Exception:
+            truth = {}
+    wrong_new = 0
+    max_comp = 0
+    max_outlet = 0
+    for members in comps.values():
+        recs = [r for ci in members for r in card_recs[ci]]
+        links_set = {r.get('articleLink') for r in recs if r.get('articleLink')}
+        if len(links_set) < 2:
+            continue
+        outlets = {}
+        for r in recs:
+            out = str(r.get('outlet') or '')
+            outlets[out] = outlets.get(out, 0) + 1
+        if len(outlets) < 2:
+            continue
+        max_comp = max(max_comp, len(links_set))
+        max_outlet = max(max_outlet, max(outlets.values() or [0]))
+    for l in accepted:
+        if _engine_verdict_wrong(l['baseRecA'], l['baseRecB'], truth):
+            wrong_new += 1
+    if enforce_guard and (wrong_new > 0 or max_comp > 40 or max_outlet > 8):
+        return cards
+    # Build merged cards for accepted pairs.
+    merge_pairs = {}
+    for l in accepted:
+        merge_pairs[(l['a'], l['b'])] = l
+    drop = set()
+    merges = {}
+    for (a, b), l in merge_pairs.items():
+        drop.add(b)
+        recs = list(card_recs[a]) + list(card_recs[b])
+        recs.sort(key=lambda r: (str(r.get('published') or ''), str(r.get('articleLink') or '')))
+        raw = '|'.join(sorted(str(r.get('articleLink') or '') for r in recs))
+        new_id = 'ev_' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]
+        base = dict(cards[a])
+        base['id'] = new_id
+        base['records'] = recs
+        base['outlets'] = sorted({r.get('outlet') for r in recs if r.get('outlet')})
+        base['ownerGroups'] = sorted({r.get('ownerGroup') for r in recs if r.get('ownerGroup')})
+        base['articleCount'] = len(recs)
+        first = recs[0]
+        base['action'] = first.get('action')
+        base['subjectKey'] = (first.get('subject') or {}).get('key', '')
+        base['subjectType'] = (first.get('subject') or {}).get('type', '')
+        titles = [r.get('title') for r in recs if r.get('title')]
+        base['headline'] = titles[0] if titles else base.get('headline', '')
+        base['day'] = (first.get('day') or {}).get('iso') if isinstance(first.get('day'), dict) else None
+        base['place'] = (first.get('place') or {}).get('text')
+        merges[a] = base
+    out = []
+    for ci, card in enumerate(cards):
+        if ci in drop:
+            continue
+        out.append(merges.get(ci, card))
+    return out

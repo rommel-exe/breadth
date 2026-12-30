@@ -365,9 +365,10 @@ def actions_compatible(actions) -> bool:
             collector_dir = str(ROOT / 'collector')
             if collector_dir not in sys.path:
                 sys.path.insert(0, collector_dir)
-            from event import STAGE_AFTERMATH_PAIRS
+            from event import STAGE_AFTERMATH_PAIRS, ACTION_COMPAT_PAIRS
             raw_vals = sorted(str(a or '').strip().lower() for a in actions or [] if str(a or '').strip())
-            if len(raw_vals) == 2 and tuple(sorted(raw_vals)) in STAGE_AFTERMATH_PAIRS:
+            if len(raw_vals) == 2 and (tuple(sorted(raw_vals)) in STAGE_AFTERMATH_PAIRS
+                                       or tuple(sorted(raw_vals)) in ACTION_COMPAT_PAIRS):
                 return True
         except Exception:
             pass
@@ -708,6 +709,16 @@ def split_cards(cards: list[dict]):
                 for p in parts
             ],
         })
+    # Review 25 missing-field fix, behind its hard guard.
+    try:
+        import sys
+        cdir = str(ROOT / 'collector')
+        if cdir not in sys.path:
+            sys.path.insert(0, cdir)
+        import review25_missing_field as R25M
+        out = R25M.merge_cards_missing_field(out)
+    except Exception:
+        pass
     return out, splits
 
 
