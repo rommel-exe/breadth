@@ -3,43 +3,43 @@
  "review": 11,
  "checker": "tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)",
  "handPass": "existing named hand rows from docs/event-2b-pair-truth.json",
- "totalMergedPairs": 2041,
- "labelledMergedPairs": 2041,
+ "totalMergedPairs": 1996,
+ "labelledMergedPairs": 1996,
  "coverage": 1.0,
- "handRows": 392,
+ "handRows": 385,
  "handWrongPairs": 0,
- "independentRows": 696,
- "independentWrongPairs": 30,
- "independentUnlabelled": 570,
- "wrongMergedPairs": 30,
- "unlabelledMergedPairs": 570,
+ "independentRows": 662,
+ "independentWrongPairs": 26,
+ "independentUnlabelled": 540,
+ "wrongMergedPairs": 26,
+ "unlabelledMergedPairs": 540,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.13793103448275867,
+ "pairPrecisionIndependent": 0.14501510574018128,
  "cards": 452,
  "cardsSingleEvent": 350,
  "cardPrecision": 0.7743362831858407,
- "sameHeadlinePairs": 953,
- "confirmedPairs": 1471,
- "confirmedWrong": 30,
- "confirmedPrecision": 0.9796057104010877,
+ "sameHeadlinePairs": 949,
+ "confirmedPairs": 1456,
+ "confirmedWrong": 26,
+ "confirmedPrecision": 0.9821428571428571,
  "cardPrecisionConfirmed": 0.7008928571428572,
  "cardsAllSameHeadline": 397,
- "recallReal84": 24,
+ "recallReal84": 25,
  "realGroups": 81,
- "recall68": 22,
+ "recall68": 23,
  "realGroups68": 68,
  "diagnosisCounts": {
   "field_missing_one_side": 10,
   "field_absent_both": 10,
-  "no_candidate:time_window": 6,
-  "field_conflict:action": 12,
+  "no_candidate:time_window": 4,
+  "field_conflict:action": 11,
   "vetoed:victim_count": 1,
   "vetoed:piece_live_blog": 7,
   "no_candidate:no_shared_identity": 2,
-  "vetoed:waterway_conflict": 2,
-  "vetoed:piece_opinion": 3,
-  "vetoed:locality": 1,
+  "vetoed:object_state": 2,
+  "vetoed:piece_opinion": 4,
   "no_record": 1,
+  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  },
  "pairs": [
@@ -22648,47 +22648,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864', 'https://thewest.com.au/sport/cricket/kiwis-ram-home-advantage-over-flailing-aussies-at-mcg-c-23343740')",
-   "linkA": "https://thewest.com.au/sport/cricket/kiwis-ram-home-advantage-over-flailing-aussies-at-mcg-c-23343740",
-   "linkB": "https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864",
-   "titleA": "NZ openers dig in after Cummins heroics with bat",
-   "outletA": "the-west-australian",
-   "titleB": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
-   "outletB": "the-west-australian",
-   "cardId": "ev_f574ebea1e69",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "bat"
-    ],
-    "place": [
-     "mcg"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "cummins"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://www.smh.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html', 'https://www.theage.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html')",
    "linkA": "https://www.smh.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html",
    "linkB": "https://www.theage.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html",
@@ -22810,46 +22769,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864', 'https://www.smh.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html')",
-   "linkA": "https://www.smh.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html",
-   "linkB": "https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864",
-   "titleA": "MCG Boxing Day Test: Cummins, Hazlewood strike as Aussies take late wickets; NZ lead passes 50",
-   "outletA": "smh",
-   "titleB": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
-   "outletB": "the-west-australian",
-   "cardId": "ev_f574ebea1e69",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "match",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "cummins"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.smh.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html', 'https://www.theage.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html')",
    "linkA": "https://www.theage.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html",
    "linkB": "https://www.smh.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html",
@@ -22930,46 +22849,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   },
   {
-   "pairId": "('https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864', 'https://www.theage.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html')",
-   "linkA": "https://www.theage.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html",
-   "linkB": "https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864",
-   "titleA": "MCG Boxing Day Test: Cummins, Hazlewood strike as Aussies take late wickets; NZ lead passes 50",
-   "outletA": "the-age",
-   "titleB": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
-   "outletB": "the-west-australian",
-   "cardId": "ev_f574ebea1e69",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "match",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "cummins"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.smh.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html', 'https://www.theage.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html')",
    "linkA": "https://www.smh.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html",
    "linkB": "https://www.theage.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html",
@@ -23007,84 +22886,6 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864', 'https://www.smh.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html')",
-   "linkA": "https://www.smh.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html",
-   "linkB": "https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864",
-   "titleA": "Cummins finally breaks through as Green takes excellent catch",
-   "outletA": "smh",
-   "titleB": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
-   "outletB": "the-west-australian",
-   "cardId": "ev_f574ebea1e69",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "cummins"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "cummins"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864', 'https://www.theage.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html')",
-   "linkA": "https://www.theage.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html",
-   "linkB": "https://thewest.com.au/news/australia-faces-test-skipper-shortage-as-ageing-squad-clouds-pat-cummins-succession-plan-c-23346864",
-   "titleA": "Cummins finally breaks through as Green takes excellent catch",
-   "outletA": "the-age",
-   "titleB": "Australia faces Test skipper shortage as ageing squad clouds Pat Cummins succession plan",
-   "outletB": "the-west-australian",
-   "cardId": "ev_f574ebea1e69",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "cummins"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "cummins"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
    "pairId": "('https://www.couriermail.com.au/sport/football/disbelief-over-totally-insane-blunder-as-aussie-triggers-meltdown/news-story/a3004b4b7e1eef6f02cda534de87bcae', 'https://www.dailytelegraph.com.au/sport/football/disbelief-over-totally-insane-blunder-as-aussie-triggers-meltdown/news-story/a3004b4b7e1eef6f02cda534de87bcae')",
@@ -27047,88 +26848,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.adelaidenow.com.au/sport/cricket/australia-urged-to-demand-shaved-scg-pitch-after-mcg-spin-collapse-exposes-weakness/news-story/20a3d7760171a7b690a752caaf6d8d47', 'https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://www.adelaidenow.com.au/sport/cricket/australia-urged-to-demand-shaved-scg-pitch-after-mcg-spin-collapse-exposes-weakness/news-story/20a3d7760171a7b690a752caaf6d8d47",
-   "linkB": "https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Australia urged to demand shaved SCG pitch after MCG spin collapse exposes weakness",
-   "outletA": "advertiser",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "smh",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://www.adelaidenow.com.au/sport/cricket/australia-urged-to-demand-shaved-scg-pitch-after-mcg-spin-collapse-exposes-weakness/news-story/20a3d7760171a7b690a752caaf6d8d47', 'https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://www.adelaidenow.com.au/sport/cricket/australia-urged-to-demand-shaved-scg-pitch-after-mcg-spin-collapse-exposes-weakness/news-story/20a3d7760171a7b690a752caaf6d8d47",
-   "linkB": "https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Australia urged to demand shaved SCG pitch after MCG spin collapse exposes weakness",
-   "outletA": "advertiser",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "the-age",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/cricket/nz-move-in-for-mcg-kill-as-test-series-triumph-beckons-c-23347845', 'https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html')",
    "linkA": "https://thewest.com.au/sport/cricket/nz-move-in-for-mcg-kill-as-test-series-triumph-beckons-c-23347845",
    "linkB": "https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html",
@@ -27291,88 +27010,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://thewest.com.au/sport/cricket/nz-move-in-for-mcg-kill-as-test-series-triumph-beckons-c-23347845', 'https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://thewest.com.au/sport/cricket/nz-move-in-for-mcg-kill-as-test-series-triumph-beckons-c-23347845",
-   "linkB": "https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "NZ move in for MCG kill as Test series triumph beckons",
-   "outletA": "the-west-australian",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "smh",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/cricket/nz-move-in-for-mcg-kill-as-test-series-triumph-beckons-c-23347845', 'https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://thewest.com.au/sport/cricket/nz-move-in-for-mcg-kill-as-test-series-triumph-beckons-c-23347845",
-   "linkB": "https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "NZ move in for MCG kill as Test series triumph beckons",
-   "outletA": "the-west-australian",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "the-age",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html', 'https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html')",
    "linkA": "https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html",
    "linkB": "https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html",
@@ -27500,92 +27137,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html', 'https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html",
-   "linkB": "https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Australia vs New Zealand LIVE: Cummins, Aussies desperately chase wickets as Black Caps seek series win at boiling MCG",
-   "outletA": "smh",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "smh",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [
-     "mcg"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: named place differs (mcg vs scg)."
-  },
-  {
-   "pairId": "('https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html', 'https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://www.smh.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html",
-   "linkB": "https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Australia vs New Zealand LIVE: Cummins, Aussies desperately chase wickets as Black Caps seek series win at boiling MCG",
-   "outletA": "smh",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "the-age",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [
-     "mcg"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: named place differs (mcg vs scg)."
-  },
-  {
    "pairId": "('https://thewest.com.au/news/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg-c-23349206', 'https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html')",
    "linkA": "https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html",
    "linkB": "https://thewest.com.au/news/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg-c-23349206",
@@ -27670,92 +27221,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html', 'https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html')",
-   "linkA": "https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html",
-   "linkB": "https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Australia vs New Zealand LIVE: Cummins, Aussies desperately chase wickets as Black Caps seek series win at boiling MCG",
-   "outletA": "the-age",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "smh",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [
-     "mcg"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: named place differs (mcg vs scg)."
-  },
-  {
-   "pairId": "('https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html', 'https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://www.theage.com.au/sport/cricket/australia-vs-new-zealand-live-cummins-aussies-desperately-chase-wickets-as-black-caps-seek-series-win-at-boiling-mcg-20261229-p61p59.html",
-   "linkB": "https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Australia vs New Zealand LIVE: Cummins, Aussies desperately chase wickets as Black Caps seek series win at boiling MCG",
-   "outletA": "the-age",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "the-age",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [
-     "mcg"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: named place differs (mcg vs scg)."
-  },
-  {
    "pairId": "('https://thewest.com.au/news/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg-c-23349206', 'https://thewest.com.au/sport/why-new-zealands-mcg-dominance-is-just-the-start-of-australias-test-crisis-c-23349469')",
    "linkA": "https://thewest.com.au/news/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg-c-23349206",
    "linkB": "https://thewest.com.au/sport/why-new-zealands-mcg-dominance-is-just-the-start-of-australias-test-crisis-c-23349469",
@@ -27795,217 +27260,6 @@
    "verdict": "unlabelled",
    "verdictSource": "independent",
    "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg-c-23349206', 'https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://thewest.com.au/news/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg-c-23349206",
-   "linkB": "https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Jake Weatherald Test career in doubt after Australian opening crisis deepens at MCG",
-   "outletA": "the-west-australian",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "smh",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [
-     "mcg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: named place differs (mcg vs scg)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg-c-23349206', 'https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://thewest.com.au/news/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg-c-23349206",
-   "linkB": "https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Jake Weatherald Test career in doubt after Australian opening crisis deepens at MCG",
-   "outletA": "the-west-australian",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "the-age",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australia"
-    ],
-    "place": [
-     "mcg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: named place differs (mcg vs scg)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/why-new-zealands-mcg-dominance-is-just-the-start-of-australias-test-crisis-c-23349469', 'https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://thewest.com.au/sport/why-new-zealands-mcg-dominance-is-just-the-start-of-australias-test-crisis-c-23349469",
-   "linkB": "https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Why New Zealand\u2019s MCG dominance is just the start of Australia\u2019s Test crisis",
-   "outletA": "the-west-australian",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "smh",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "understating"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/why-new-zealands-mcg-dominance-is-just-the-start-of-australias-test-crisis-c-23349469', 'https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://thewest.com.au/sport/why-new-zealands-mcg-dominance-is-just-the-start-of-australias-test-crisis-c-23349469",
-   "linkB": "https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "Why New Zealand\u2019s MCG dominance is just the start of Australia\u2019s Test crisis",
-   "outletA": "the-west-australian",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "the-age",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "understating"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html', 'https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html')",
-   "linkA": "https://www.smh.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "linkB": "https://www.theage.com.au/sport/how-channel-nine-broke-the-news-of-shane-warne-and-glenn-mcgraths-test-retirements-20261229-p61p93.html",
-   "titleA": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletA": "smh",
-   "titleB": "How Channel Nine broke the news of Shane Warne and Glenn McGrath's Test retirements",
-   "outletB": "the-age",
-   "cardId": "ev_ef6cdba25371",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "match_result"
-    ],
-    "object": [
-     "australian"
-    ],
-    "place": [
-     "scg"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/national/german-backpacker-carolina-wilga-reveals-plan-to-return-to-australia-after-outback-survival/news-story/4a1c8ff0e33bd4177cc0c594d9b7673a', 'https://www.dailytelegraph.com.au/news/national/german-backpacker-carolina-wilga-reveals-plan-to-return-to-australia-after-outback-survival/news-story/4a1c8ff0e33bd4177cc0c594d9b7673a')",
@@ -28809,7 +28063,7 @@
    "outletA": "the-australian",
    "titleB": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
    "outletB": "courier-mail",
-   "cardId": "ev_1923ca2ead41",
+   "cardId": "ev_f6cff96bceea",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -28852,7 +28106,7 @@
    "outletA": "the-australian",
    "titleB": "South Africa apologise after bat hits England fan",
    "outletB": "the-west-australian",
-   "cardId": "ev_1923ca2ead41",
+   "cardId": "ev_f6cff96bceea",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -28886,6 +28140,47 @@
    "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   },
   {
+   "pairId": "('https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+   "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+   "outletA": "the-australian",
+   "titleB": "South Africa apologise after Aiden Markram\u2019s bat hits fan in \u2018freakish accident\u2019",
+   "outletB": "guardian-au",
+   "cardId": "ev_f6cff96bceea",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "match"
+    ],
+    "object": [
+     "bat"
+    ],
+    "place": [
+     "centurion"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "verdict": "wrong",
+   "verdictSource": "independent",
+   "note": "Wrong: action differs (match vs strike)."
+  },
+  {
    "pairId": "('https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794', 'https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9')",
    "linkA": "https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
    "linkB": "https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794",
@@ -28893,7 +28188,7 @@
    "outletA": "courier-mail",
    "titleB": "South Africa apologise after bat hits England fan",
    "outletB": "the-west-australian",
-   "cardId": "ev_1923ca2ead41",
+   "cardId": "ev_f6cff96bceea",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -28916,6 +28211,86 @@
     ],
     "object": [
      "bat"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+   "linkA": "https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+   "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+   "outletA": "courier-mail",
+   "titleB": "South Africa apologise after Aiden Markram\u2019s bat hits fan in \u2018freakish accident\u2019",
+   "outletB": "guardian-au",
+   "cardId": "ev_f6cff96bceea",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "match"
+    ],
+    "object": [
+     "bat"
+    ],
+    "place": [
+     "centurion"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "verdict": "wrong",
+   "verdictSource": "independent",
+   "note": "Wrong: action differs (match vs strike)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+   "linkA": "https://thewest.com.au/sport/cricket/south-africa-apologise-after-bat-hits-england-fan-c-23344794",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+   "titleA": "South Africa apologise after bat hits England fan",
+   "outletA": "the-west-australian",
+   "titleB": "South Africa apologise after Aiden Markram\u2019s bat hits fan in \u2018freakish accident\u2019",
+   "outletB": "guardian-au",
+   "cardId": "ev_f6cff96bceea",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "bat"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
     ],
     "place": [],
     "day": "2026-12-27",
@@ -29990,7 +29365,7 @@
    "outletA": "courier-mail",
    "titleB": "Tony Popovic departs as Socceroos head coach role after two years in charge",
    "outletB": "daily-telegraph",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30033,7 +29408,7 @@
    "outletA": "courier-mail",
    "titleB": "Tony Popovic departs as Socceroos head coach role after two years in charge",
    "outletB": "mercury",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30076,7 +29451,7 @@
    "outletA": "courier-mail",
    "titleB": "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach",
    "outletB": "guardian-au",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30117,7 +29492,7 @@
    "outletA": "courier-mail",
    "titleB": "Tony Popovic steps down as Socceroos coach: \u2018Proud of progress\u2019",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30158,7 +29533,7 @@
    "outletA": "courier-mail",
    "titleB": "Tony Popovic departs from Socceroos top job",
    "outletB": "advertiser",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30192,88 +29567,6 @@
    "note": "Wrong: named place differs (round vs socceroos)."
   },
   {
-   "pairId": "('https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "courier-mail",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "mercury",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
-   "linkA": "https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "courier-mail",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "courier-mail",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3', 'https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
    "linkA": "https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
    "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
@@ -30281,7 +29574,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "smh",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30322,7 +29615,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30356,47 +29649,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3', 'https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "courier-mail",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
    "linkA": "https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
    "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
@@ -30404,7 +29656,7 @@
    "outletA": "courier-mail",
    "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30445,7 +29697,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Tony Popovic departs as Socceroos head coach role after two years in charge",
    "outletB": "mercury",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30488,7 +29740,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach",
    "outletB": "guardian-au",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30529,7 +29781,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Tony Popovic steps down as Socceroos coach: \u2018Proud of progress\u2019",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30570,7 +29822,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Tony Popovic departs from Socceroos top job",
    "outletB": "advertiser",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30604,88 +29856,6 @@
    "note": "Wrong: named place differs (round vs socceroos)."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "daily-telegraph",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "mercury",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
-   "linkA": "https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "daily-telegraph",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "courier-mail",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3', 'https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
    "linkA": "https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
    "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
@@ -30693,7 +29863,7 @@
    "outletA": "daily-telegraph",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "smh",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30734,7 +29904,7 @@
    "outletA": "daily-telegraph",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30768,47 +29938,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3', 'https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "daily-telegraph",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
    "linkA": "https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
    "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
@@ -30816,7 +29945,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30857,7 +29986,7 @@
    "outletA": "mercury",
    "titleB": "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach",
    "outletB": "guardian-au",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30898,7 +30027,7 @@
    "outletA": "mercury",
    "titleB": "Tony Popovic steps down as Socceroos coach: \u2018Proud of progress\u2019",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -30939,7 +30068,7 @@
    "outletA": "mercury",
    "titleB": "Tony Popovic departs from Socceroos top job",
    "outletB": "advertiser",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -30973,88 +30102,6 @@
    "note": "Wrong: named place differs (round vs socceroos)."
   },
   {
-   "pairId": "('https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
-   "linkA": "https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "mercury",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "mercury",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
-   "linkA": "https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "mercury",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "courier-mail",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html', 'https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
    "linkA": "https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
    "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
@@ -31062,7 +30109,7 @@
    "outletA": "mercury",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "smh",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31103,7 +30150,7 @@
    "outletA": "mercury",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31137,47 +30184,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
-   "linkA": "https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs as Socceroos head coach role after two years in charge",
-   "outletA": "mercury",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [
-     "round"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3')",
    "linkA": "https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
    "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
@@ -31185,7 +30191,7 @@
    "outletA": "mercury",
    "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31226,7 +30232,7 @@
    "outletA": "guardian-au",
    "titleB": "Tony Popovic steps down as Socceroos coach: \u2018Proud of progress\u2019",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -31265,7 +30271,7 @@
    "outletA": "guardian-au",
    "titleB": "Tony Popovic departs from Socceroos top job",
    "outletB": "advertiser",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31297,84 +30303,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football",
-   "linkB": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach",
-   "outletA": "guardian-au",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "mercury",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "coach"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football')",
-   "linkA": "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football",
-   "linkB": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach",
-   "outletA": "guardian-au",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "courier-mail",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "coach"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html', 'https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football')",
    "linkA": "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football",
    "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
@@ -31382,7 +30310,7 @@
    "outletA": "guardian-au",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "smh",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31421,7 +30349,7 @@
    "outletA": "guardian-au",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31453,45 +30381,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football')",
-   "linkA": "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach",
-   "outletA": "guardian-au",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "coach"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football')",
    "linkA": "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football",
    "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
@@ -31499,7 +30388,7 @@
    "outletA": "guardian-au",
    "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31538,7 +30427,7 @@
    "outletA": "the-west-australian",
    "titleB": "Tony Popovic departs from Socceroos top job",
    "outletB": "advertiser",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31570,84 +30459,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537",
-   "linkB": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic steps down as Socceroos coach: \u2018Proud of progress\u2019",
-   "outletA": "the-west-australian",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "mercury",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "decision"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537', 'https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537",
-   "linkB": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic steps down as Socceroos coach: \u2018Proud of progress\u2019",
-   "outletA": "the-west-australian",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "courier-mail",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "decision"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537', 'https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
    "linkA": "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537",
    "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
@@ -31655,7 +30466,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "smh",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31694,7 +30505,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31726,45 +30537,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537', 'https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic steps down as Socceroos coach: \u2018Proud of progress\u2019",
-   "outletA": "the-west-australian",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "decision"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537')",
    "linkA": "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537",
    "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
@@ -31772,7 +30544,7 @@
    "outletA": "the-west-australian",
    "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-27",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31804,84 +30576,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
   },
   {
-   "pairId": "('https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2",
-   "linkB": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs from Socceroos top job",
-   "outletA": "advertiser",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "mercury",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [],
-    "place": [
-     "socceroos"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2', 'https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2",
-   "linkB": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs from Socceroos top job",
-   "outletA": "advertiser",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "courier-mail",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [],
-    "place": [
-     "socceroos"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2', 'https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
    "linkA": "https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2",
    "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
@@ -31889,7 +30583,7 @@
    "outletA": "advertiser",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "smh",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31928,7 +30622,7 @@
    "outletA": "advertiser",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -31949,45 +30643,6 @@
     ],
     "object": [
      "deputy"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2', 'https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Tony Popovic departs from Socceroos top job",
-   "outletA": "advertiser",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [],
-    "place": [
-     "socceroos"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
     ],
     "place": [],
     "day": "2026-12-28",
@@ -32006,7 +30661,7 @@
    "outletA": "advertiser",
    "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -32017,357 +30672,6 @@
     "place": [
      "socceroos"
     ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "mercury",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "courier-mail",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "mercury",
-   "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
-   "outletB": "smh",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "deputy"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "mercury",
-   "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
-   "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "deputy"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "mercury",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "mercury",
-   "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
-   "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
-   "linkA": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "courier-mail",
-   "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
-   "outletB": "smh",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "deputy"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
-   "linkA": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "courier-mail",
-   "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
-   "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "deputy"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "courier-mail",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "courier-mail",
-   "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
-   "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
     "day": "2026-12-28",
     "state": [],
     "outcome": []
@@ -32396,7 +30700,7 @@
    "outletA": "smh",
    "titleB": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
    "outletB": "the-age",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -32428,45 +30732,6 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
-   "pairId": "('https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
-   "linkA": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
-   "outletA": "smh",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "deputy"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
    "linkA": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
    "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
@@ -32474,7 +30739,7 @@
    "outletA": "smh",
    "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -32495,45 +30760,6 @@
     ],
     "object": [
      "popovic"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2', 'https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html')",
-   "linkA": "https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
-   "linkB": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "titleA": "\u2018Hindsight\u2019s a beautiful thing\u2019: Popovic\u2019s Socceroos exit leaves Football Australia at the altar",
-   "outletA": "the-age",
-   "titleB": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletB": "herald-sun",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "deputy"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
     ],
     "place": [],
     "day": "2026-12-28",
@@ -32552,7 +30778,7 @@
    "outletA": "the-age",
    "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
    "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
+   "cardId": "ev_6c2b37237439",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -32561,45 +30787,6 @@
     ],
     "object": [
      "deputy"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "popovic"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266', 'https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2')",
-   "linkA": "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
-   "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
-   "titleA": "Who should replace Popovic \u2013 and why decision must come fast",
-   "outletA": "herald-sun",
-   "titleB": "Tony Popovic: Football Australia\u2019s next appointment as Socceroos coach should define who they want to be",
-   "outletB": "the-west-australian",
-   "cardId": "ev_86600a639bbe",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "resignation_appointment"
-    ],
-    "object": [
-     "great"
     ],
     "place": [],
     "day": "2026-12-28",

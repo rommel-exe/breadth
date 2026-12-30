@@ -180,7 +180,9 @@ _STATEMENT_RE = re.compile(
     r'warns?|warned|praises?|praised|hails?|hailed|condemns?|condemned|'
     r'criticis(?:e|es|ed)|accuses?|denies|denied|urges?|urged|'
     r'calls?\s+for|called\s+for|breaks?\s+with|defends?|defended|'
-    r'vows?|vowed|blasts?|blasted|slams?|slammed|backs\b)\b',
+    r'vows?|vowed|blasts?|blasted|slams?|slammed|backs\b|'
+    r'apologis(?:e|es|ed)|apologiz(?:e|es|ed)|apolog(?:y|ies)|'
+    r'speculat(?:e|es|ed|ion|ions|ive))\b',
     re.I,
 )
 # An event action whose card can also collect statements about the event.
@@ -188,7 +190,23 @@ _STATEMENT_EVENT_ACTIONS = frozenset({
     'military_strike', 'assault_attack', 'death', 'injury', 'crash', 'fire',
     'missing_person', 'arrest', 'charge', 'closure', 'ceasefire',
     'match_result', 'protest', 'rescue', 'court_ruling', 'sentence',
+    'announcement',
 })
+# Opinion/selection pieces that sit beside a match report but are not the match.
+_OPINION_RE = re.compile(
+    r'(?:\b(?:succession\s+plan|skipper\s+shortage|selection\s+(?:debate|dilemma|call|plan)|'
+    r'who\s+should\s+(?:replace|be|coach|lead)|ageing\s+squad|'
+    r'captaincy\s+(?:debate|question|succession))\b|^(?:opinion|analysis|comment)\b|'
+    r'^how\b.*\bretirements?\b)',
+    re.I,
+)
+
+def is_opinion_record(rec: dict) -> bool:
+    """A team-selection or succession opinion piece, not the match event."""
+    title = str(rec.get('title') or '')
+    if not title:
+        return False
+    return bool(_OPINION_RE.search(title))
 # A direct report of the event itself, not a statement about it.
 _DIRECT_EVENT_RE = re.compile(
     r'\b(?:launches?|launched|strikes?|struck|hits?|bombed|bombing|destroys?|destroyed|'
@@ -421,7 +439,7 @@ _REFERRING_CUES = (
     ('crash', re.compile(r'\b(?:crash(?:es|ed)?|collision|derail(?:s|ed)?)\b', re.I)),
     ('fire', re.compile(r'\b(?:bushfire|wildfire|house\s+fire|fire\s+(?:breaks?|destroys?|tears?))\b', re.I)),
     ('closure', re.compile(r'\b(?:clos(?:e|es|ed|ure)|shut(?:s|ting)?\s+down|redundant)\b', re.I)),
-    ('match_result', re.compile(r'\b(?:wins?|won|beats?|defeats?|loss|victory|knockout|match|test|shield|cup|hobart|bbl|scg)\b', re.I)),
+    ('match_result', re.compile(r'\b(?:wins?|won|beats?|defeats?|loss|victory|knockout|match|test|shield|cup|hobart|bbl|scg|mcg|centurion|cricket|bat|fan|wicket|catch|innings|stumps|batsman|batter|bowler|retir(?:e|es|ed|ing|ement))\b', re.I)),
 )
 
 
@@ -632,6 +650,12 @@ def split_cards(cards: list[dict]):
     splits: list[dict] = []
     for card in cards:
         records = list(card.get('records') or [])
+        opinions = [r for r in records if is_opinion_record(r)]
+        if opinions and len(opinions) < len(records):
+            # Drop a team-selection opinion piece instead of making it a card
+            # of its own. The match card keeps its handle and its direct records.
+            records = [r for r in records if not is_opinion_record(r)]
+            card = _write_card(card, records, card.get('id'))
         clusters, rules = split_card_records(records)
         if len(clusters) <= 1:
             _refresh_card(card)

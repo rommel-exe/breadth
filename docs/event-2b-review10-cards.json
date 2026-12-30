@@ -2191,15 +2191,13 @@
   },
   {
    "cardId": "ev_f574ebea1e69",
-   "recordCount": 6,
+   "recordCount": 5,
    "outlets": 3,
    "distinctActions": [
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [
-    "victoria"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28"
@@ -3061,7 +3059,7 @@
   },
   {
    "cardId": "ev_ef6cdba25371",
-   "recordCount": 8,
+   "recordCount": 6,
    "outlets": 4,
    "distinctActions": [
     "match_result"
@@ -3262,9 +3260,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_1923ca2ead41",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_f6cff96bceea",
+   "recordCount": 4,
+   "outlets": 4,
    "distinctActions": [
     "match_result"
    ],
@@ -3344,9 +3342,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_86600a639bbe",
-   "recordCount": 12,
-   "outlets": 9,
+   "cardId": "ev_6c2b37237439",
+   "recordCount": 9,
+   "outlets": 8,
    "distinctActions": [
     "resignation_appointment"
    ],
@@ -4824,10 +4822,7 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [
-    "new south wales",
-    "sydney"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
