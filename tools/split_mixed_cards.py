@@ -719,6 +719,16 @@ def split_cards(cards: list[dict]):
         out = R25M.merge_cards_missing_field(out)
     except Exception:
         pass
+    # Review 25 exact-headline identity ground, behind its hard guard.
+    try:
+        import sys
+        cdir = str(ROOT / 'collector')
+        if cdir not in sys.path:
+            sys.path.insert(0, cdir)
+        import review25_headline as R25H
+        out = R25H.merge_cards_exact_headline(out)
+    except Exception:
+        pass
     return out, splits
 
 

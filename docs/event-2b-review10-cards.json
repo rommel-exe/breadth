@@ -4559,6 +4559,25 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_f41116a97c56",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 1,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_5939947a1eee",
    "recordCount": 2,
    "outlets": 2,
@@ -5702,6 +5721,25 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5f3114388762",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 1,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_f4f18a67bf40",
@@ -7561,6 +7599,25 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_4e8fdf55f5e8",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 1,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_023f3150a19e",
@@ -10204,5 +10261,5 @@
    "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.7478448275862069
+ "cardPrecision": 0.7430406852248393
 }

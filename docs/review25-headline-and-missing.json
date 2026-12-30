@@ -1,0 +1,991 @@
+{
+ "review": 25,
+ "branch": "review25/conflict",
+ "headline": {
+  "exact": {
+   "normalisation": "lowercase; collapse spaces; strip outlet own prefix/suffix separated by |, -, en dash, em dash, or :",
+   "wholeCorpusCrossOutletPairs": 960,
+   "wrongPairs": [],
+   "hardFieldDisagreeExactPairs": 104,
+   "wholeCorpusPairCountNote": "All unordered cross-outlet pairs of fixture articles with the same normalised headline.",
+   "engineExactPairsPostSplit": 956,
+   "engineHardRejectedPostSplit": 83,
+   "engineAcceptedCardEdges": 3,
+   "engineMergedComponents": 3,
+   "engineCardsAfter": 2227,
+   "engineMultiOutletCards": 467,
+   "engineGuard": {
+    "wrongBefore": 4,
+    "wrongAfter": 4,
+    "newWrongPairs": [],
+    "largestComponent": 22,
+    "maxOutletRecords": 7,
+    "limits": {
+     "wrong": 4,
+     "largestComponent": 40,
+     "maxOutletRecords": 8
+    }
+   }
+  },
+  "near": {
+   "metric": "token-order SequenceMatcher ratio over lowercase word tokens (not bag-of-words overlap)",
+   "threshold": 0.75,
+   "nonExactCrossOutletPairs": 2077,
+   "totalPairsIncludingExact": 3037,
+   "threshold080NonExactPairs": 37,
+   "wrongPairsAt075": [
+    {
+     "score": 0.75,
+     "outletA": "mercury",
+     "titleA": "Weather report for Hobart",
+     "outletB": "daily-telegraph",
+     "titleB": "Weather report for Newcastle",
+     "checker": "wrong",
+     "truth": null,
+     "linkA": "https://www.themercury.com.au/news/hobart-south/hyperlocal/heres-what-you-can-expect-with-todays-hobart-weather/news-story/33b6d54abc9b63d5026831e899f55023",
+     "linkB": "https://www.dailytelegraph.com.au/newslocal/newcastle/hyperlocal/heres-what-you-can-expect-with-todays-newcastle-weather/news-story/6410cce5ec9842ab7bcd6f9e038dc8a4"
+    },
+    {
+     "score": 0.75,
+     "outletA": "mercury",
+     "titleA": "Weather report for Hobart",
+     "outletB": "daily-telegraph",
+     "titleB": "Weather report for Gosford",
+     "checker": "wrong",
+     "truth": null,
+     "linkA": "https://www.themercury.com.au/news/hobart-south/hyperlocal/heres-what-you-can-expect-with-todays-hobart-weather/news-story/33b6d54abc9b63d5026831e899f55023",
+     "linkB": "https://www.dailytelegraph.com.au/newslocal/central-coast/hyperlocal/heres-what-you-can-expect-with-todays-gosford-weather/news-story/f403fa77aa0d07a21125790ebce82b32"
+    },
+    {
+     "score": 0.75,
+     "outletA": "mercury",
+     "titleA": "Weather report for Hobart",
+     "outletB": "daily-telegraph",
+     "titleB": "Weather report for Newcastle",
+     "checker": "wrong",
+     "truth": null,
+     "linkA": "https://www.themercury.com.au/news/hobart-south/hyperlocal/heres-what-you-can-expect-with-todays-hobart-weather/news-story/33b6d54abc9b63d5026831e899f55023",
+     "linkB": "https://www.dailytelegraph.com.au/newslocal/newcastle/hyperlocal/heres-what-you-can-expect-with-todays-newcastle-weather/news-story/01624154f67b329bedbd71fab64ff442"
+    },
+    {
+     "score": 0.75,
+     "outletA": "daily-telegraph",
+     "titleA": "Weather report for Newcastle",
+     "outletB": "mercury",
+     "titleB": "Weather report for Hobart",
+     "checker": "wrong",
+     "truth": null,
+     "linkA": "https://www.dailytelegraph.com.au/newslocal/newcastle/hyperlocal/heres-what-you-can-expect-with-todays-newcastle-weather/news-story/6410cce5ec9842ab7bcd6f9e038dc8a4",
+     "linkB": "https://www.themercury.com.au/news/hobart-south/hyperlocal/heres-what-you-can-expect-with-todays-hobart-weather/news-story/a124ed759d161ca7511d334daed9841a"
+    },
+    {
+     "score": 0.75,
+     "outletA": "mercury",
+     "titleA": "Weather report for Hobart",
+     "outletB": "daily-telegraph",
+     "titleB": "Weather report for Gosford",
+     "checker": "wrong",
+     "truth": null,
+     "linkA": "https://www.themercury.com.au/news/hobart-south/hyperlocal/heres-what-you-can-expect-with-todays-hobart-weather/news-story/a124ed759d161ca7511d334daed9841a",
+     "linkB": "https://www.dailytelegraph.com.au/newslocal/central-coast/hyperlocal/heres-what-you-can-expect-with-todays-gosford-weather/news-story/f403fa77aa0d07a21125790ebce82b32"
+    },
+    {
+     "score": 0.75,
+     "outletA": "mercury",
+     "titleA": "Weather report for Hobart",
+     "outletB": "daily-telegraph",
+     "titleB": "Weather report for Newcastle",
+     "checker": "wrong",
+     "truth": null,
+     "linkA": "https://www.themercury.com.au/news/hobart-south/hyperlocal/heres-what-you-can-expect-with-todays-hobart-weather/news-story/a124ed759d161ca7511d334daed9841a",
+     "linkB": "https://www.dailytelegraph.com.au/newslocal/newcastle/hyperlocal/heres-what-you-can-expect-with-todays-newcastle-weather/news-story/01624154f67b329bedbd71fab64ff442"
+    }
+   ],
+   "wrongPairsAt080": [],
+   "largestSimilarityFamily": 79,
+   "familiesOverFanoutCap6": 1,
+   "hardFieldAgreePairs": 26,
+   "hardFieldAgreeWrong": 0,
+   "guardResult": "refused: 6 wrong pairs (above limit 4) and largest near similarity family 79 records exceeds fan-out cap 6; hard-field-filtered pairs stay apart but add no recall gain",
+   "judgedCase": {
+    "titleA": "Flat Boxing Day sales an ominous sign, says Gerry Harvey",
+    "titleB": "Flat Boxing Day sales mirror weak economy",
+    "normalizedA": "flat boxing day sales an ominous sign, says gerry harvey",
+    "normalizedB": "flat boxing day sales mirror weak economy",
+    "ratio": 0.47058823529411764,
+    "hardAgree": true,
+    "verdict": "audit group G4 label same news event \"Retailers report flat 3.6pc Boxing Day sales growth\"; frozen pair row absent; checker unlabelled; not guessed by similarity",
+    "auditGroup": 4
+   }
+  },
+  "attemptTable": [
+   {
+    "attempt": "exact cap 2",
+    "candidatePairs": 960,
+    "acceptedCardEdges": 3,
+    "mergedComponents": 3,
+    "cards": 2227,
+    "multiCards": 467,
+    "wrong": 4,
+    "largestComponent": 22,
+    "maxOutlet": 7,
+    "guard": "PASS"
+   },
+   {
+    "attempt": "exact cap 3",
+    "candidatePairs": 960,
+    "acceptedCardEdges": 3,
+    "mergedComponents": 3,
+    "cards": 2227,
+    "multiCards": 467,
+    "wrong": 4,
+    "largestComponent": 22,
+    "maxOutlet": 7,
+    "guard": "PASS"
+   },
+   {
+    "attempt": "exact cap 4",
+    "candidatePairs": 960,
+    "acceptedCardEdges": 3,
+    "mergedComponents": 3,
+    "cards": 2227,
+    "multiCards": 467,
+    "wrong": 4,
+    "largestComponent": 22,
+    "maxOutlet": 7,
+    "guard": "PASS"
+   },
+   {
+    "attempt": "exact cap 6 (kept)",
+    "candidatePairs": 960,
+    "acceptedCardEdges": 3,
+    "mergedComponents": 3,
+    "cards": 2227,
+    "multiCards": 467,
+    "wrong": 4,
+    "largestComponent": 22,
+    "maxOutlet": 7,
+    "guard": "PASS"
+   },
+   {
+    "attempt": "near >=0.75 (refused)",
+    "candidatePairs": 2077,
+    "acceptedCardEdges": 0,
+    "mergedComponents": 0,
+    "cards": 2230,
+    "multiCards": 464,
+    "wrong": 4,
+    "largestComponent": 22,
+    "maxOutlet": 7,
+    "guard": "FAIL wrong pairs +6 > 4 (6 wrong) and fan-out: largest family 79 > 6"
+   }
+  ],
+  "wrongAtHead": {
+   "frozenWrong": 4,
+   "frozenWrongRaw": 14,
+   "cards": 467,
+   "mergedPairs": 1916,
+   "recall": "30/81",
+   "recall68": "28/68"
+  }
+ },
+ "missingFieldGroups": {
+  "groupCount": 49,
+  "definition": "For each of the 49 census missing-field groups: records carrying subject/day/action/place in the stored record; missing values = total records minus carried count per field; appears in headline = the record field is missing but a title-only extraction (summary empty) finds that typed field (day only if the title itself has a text date, not publish day).",
+  "totals": {
+   "records": 507,
+   "subject": 397,
+   "day": 507,
+   "action": 447,
+   "place": 353,
+   "missingValues": 324,
+   "appearInHeadline": 13,
+   "appearInHeadlineByField": {
+    "subject": 12,
+    "place": 1,
+    "action": 0,
+    "day": 0
+   }
+  },
+  "rows": [
+   {
+    "group": 1,
+    "records": 7,
+    "subject": 3,
+    "day": 7,
+    "action": 7,
+    "place": 3,
+    "missingTotal": 8,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 4,
+     "place": 4
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 3,
+    "records": 3,
+    "subject": 3,
+    "day": 3,
+    "action": 1,
+    "place": 0,
+    "missingTotal": 5,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 2,
+     "place": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 4,
+    "records": 4,
+    "subject": 1,
+    "day": 4,
+    "action": 4,
+    "place": 0,
+    "missingTotal": 7,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 3,
+     "place": 4
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 5,
+    "records": 9,
+    "subject": 5,
+    "day": 9,
+    "action": 9,
+    "place": 5,
+    "missingTotal": 8,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 4,
+     "place": 4
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 6,
+    "records": 4,
+    "subject": 3,
+    "day": 4,
+    "action": 4,
+    "place": 1,
+    "missingTotal": 4,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 3,
+     "subject": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 7,
+    "records": 2,
+    "subject": 0,
+    "day": 2,
+    "action": 2,
+    "place": 0,
+    "missingTotal": 4,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 2,
+     "place": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 10,
+    "records": 8,
+    "subject": 1,
+    "day": 8,
+    "action": 8,
+    "place": 4,
+    "missingTotal": 11,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 7,
+     "place": 4
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 12,
+    "records": 5,
+    "subject": 3,
+    "day": 5,
+    "action": 5,
+    "place": 4,
+    "missingTotal": 3,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 1,
+     "subject": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 13,
+    "records": 2,
+    "subject": 2,
+    "day": 2,
+    "action": 2,
+    "place": 1,
+    "missingTotal": 1,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 17,
+    "records": 9,
+    "subject": 7,
+    "day": 9,
+    "action": 9,
+    "place": 9,
+    "missingTotal": 2,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 18,
+    "records": 6,
+    "subject": 1,
+    "day": 6,
+    "action": 6,
+    "place": 5,
+    "missingTotal": 6,
+    "missingInHeadline": 5,
+    "missingByField": {
+     "place": 1,
+     "subject": 5
+    },
+    "inHeadlineByField": {
+     "subject": 5
+    }
+   },
+   {
+    "group": 20,
+    "records": 4,
+    "subject": 0,
+    "day": 4,
+    "action": 1,
+    "place": 0,
+    "missingTotal": 11,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 4,
+     "place": 4,
+     "action": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 21,
+    "records": 6,
+    "subject": 6,
+    "day": 6,
+    "action": 1,
+    "place": 0,
+    "missingTotal": 11,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 6,
+     "action": 5
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 23,
+    "records": 3,
+    "subject": 2,
+    "day": 3,
+    "action": 3,
+    "place": 3,
+    "missingTotal": 1,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 27,
+    "records": 2,
+    "subject": 0,
+    "day": 2,
+    "action": 2,
+    "place": 2,
+    "missingTotal": 2,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 28,
+    "records": 40,
+    "subject": 38,
+    "day": 40,
+    "action": 40,
+    "place": 38,
+    "missingTotal": 4,
+    "missingInHeadline": 1,
+    "missingByField": {
+     "subject": 2,
+     "place": 2
+    },
+    "inHeadlineByField": {
+     "subject": 1
+    }
+   },
+   {
+    "group": 29,
+    "records": 2,
+    "subject": 0,
+    "day": 2,
+    "action": 1,
+    "place": 2,
+    "missingTotal": 3,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 2,
+     "action": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 30,
+    "records": 5,
+    "subject": 1,
+    "day": 5,
+    "action": 3,
+    "place": 4,
+    "missingTotal": 7,
+    "missingInHeadline": 1,
+    "missingByField": {
+     "subject": 4,
+     "action": 2,
+     "place": 1
+    },
+    "inHeadlineByField": {
+     "subject": 1
+    }
+   },
+   {
+    "group": 31,
+    "records": 19,
+    "subject": 19,
+    "day": 19,
+    "action": 13,
+    "place": 3,
+    "missingTotal": 22,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 6,
+     "place": 16
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 34,
+    "records": 2,
+    "subject": 2,
+    "day": 2,
+    "action": 1,
+    "place": 2,
+    "missingTotal": 1,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 38,
+    "records": 4,
+    "subject": 3,
+    "day": 4,
+    "action": 4,
+    "place": 1,
+    "missingTotal": 4,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 1,
+     "place": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 39,
+    "records": 13,
+    "subject": 9,
+    "day": 13,
+    "action": 10,
+    "place": 4,
+    "missingTotal": 16,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 4,
+     "place": 9,
+     "action": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 40,
+    "records": 6,
+    "subject": 6,
+    "day": 6,
+    "action": 6,
+    "place": 0,
+    "missingTotal": 6,
+    "missingInHeadline": 1,
+    "missingByField": {
+     "place": 6
+    },
+    "inHeadlineByField": {
+     "place": 1
+    }
+   },
+   {
+    "group": 41,
+    "records": 15,
+    "subject": 15,
+    "day": 15,
+    "action": 11,
+    "place": 13,
+    "missingTotal": 6,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 4,
+     "place": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 42,
+    "records": 3,
+    "subject": 2,
+    "day": 3,
+    "action": 2,
+    "place": 0,
+    "missingTotal": 5,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 3,
+     "subject": 1,
+     "action": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 43,
+    "records": 3,
+    "subject": 3,
+    "day": 3,
+    "action": 2,
+    "place": 3,
+    "missingTotal": 1,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 44,
+    "records": 7,
+    "subject": 6,
+    "day": 7,
+    "action": 6,
+    "place": 1,
+    "missingTotal": 8,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 6,
+     "subject": 1,
+     "action": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 49,
+    "records": 2,
+    "subject": 1,
+    "day": 2,
+    "action": 2,
+    "place": 0,
+    "missingTotal": 3,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 1,
+     "place": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 51,
+    "records": 8,
+    "subject": 2,
+    "day": 8,
+    "action": 6,
+    "place": 0,
+    "missingTotal": 16,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 6,
+     "place": 8,
+     "action": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 53,
+    "records": 16,
+    "subject": 10,
+    "day": 16,
+    "action": 16,
+    "place": 13,
+    "missingTotal": 9,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 6,
+     "place": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 55,
+    "records": 14,
+    "subject": 10,
+    "day": 14,
+    "action": 10,
+    "place": 8,
+    "missingTotal": 14,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 6,
+     "subject": 4,
+     "action": 4
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 56,
+    "records": 7,
+    "subject": 3,
+    "day": 7,
+    "action": 3,
+    "place": 3,
+    "missingTotal": 12,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 4,
+     "action": 4,
+     "place": 4
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 57,
+    "records": 5,
+    "subject": 2,
+    "day": 5,
+    "action": 3,
+    "place": 1,
+    "missingTotal": 9,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 3,
+     "place": 4,
+     "action": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 58,
+    "records": 3,
+    "subject": 3,
+    "day": 3,
+    "action": 2,
+    "place": 0,
+    "missingTotal": 4,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 1,
+     "place": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 59,
+    "records": 2,
+    "subject": 1,
+    "day": 2,
+    "action": 2,
+    "place": 0,
+    "missingTotal": 3,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 2,
+     "subject": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 61,
+    "records": 7,
+    "subject": 7,
+    "day": 7,
+    "action": 6,
+    "place": 6,
+    "missingTotal": 2,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 1,
+     "place": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 62,
+    "records": 4,
+    "subject": 4,
+    "day": 4,
+    "action": 4,
+    "place": 1,
+    "missingTotal": 3,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 63,
+    "records": 46,
+    "subject": 45,
+    "day": 46,
+    "action": 44,
+    "place": 44,
+    "missingTotal": 5,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 2,
+     "subject": 1,
+     "action": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 66,
+    "records": 8,
+    "subject": 8,
+    "day": 8,
+    "action": 6,
+    "place": 2,
+    "missingTotal": 8,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 6,
+     "action": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 68,
+    "records": 2,
+    "subject": 0,
+    "day": 2,
+    "action": 2,
+    "place": 2,
+    "missingTotal": 2,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 69,
+    "records": 6,
+    "subject": 0,
+    "day": 6,
+    "action": 6,
+    "place": 5,
+    "missingTotal": 7,
+    "missingInHeadline": 1,
+    "missingByField": {
+     "subject": 6,
+     "place": 1
+    },
+    "inHeadlineByField": {
+     "subject": 1
+    }
+   },
+   {
+    "group": 72,
+    "records": 2,
+    "subject": 2,
+    "day": 2,
+    "action": 1,
+    "place": 1,
+    "missingTotal": 2,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 1,
+     "place": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 73,
+    "records": 5,
+    "subject": 0,
+    "day": 5,
+    "action": 4,
+    "place": 4,
+    "missingTotal": 7,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 5,
+     "action": 1,
+     "place": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 75,
+    "records": 4,
+    "subject": 4,
+    "day": 4,
+    "action": 3,
+    "place": 0,
+    "missingTotal": 5,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "place": 4,
+     "action": 1
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 76,
+    "records": 5,
+    "subject": 0,
+    "day": 5,
+    "action": 5,
+    "place": 5,
+    "missingTotal": 5,
+    "missingInHeadline": 3,
+    "missingByField": {
+     "subject": 5
+    },
+    "inHeadlineByField": {
+     "subject": 3
+    }
+   },
+   {
+    "group": 80,
+    "records": 97,
+    "subject": 95,
+    "day": 97,
+    "action": 91,
+    "place": 93,
+    "missingTotal": 12,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "action": 6,
+     "place": 4,
+     "subject": 2
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 81,
+    "records": 16,
+    "subject": 10,
+    "day": 16,
+    "action": 16,
+    "place": 13,
+    "missingTotal": 9,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 6,
+     "place": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 82,
+    "records": 15,
+    "subject": 11,
+    "day": 15,
+    "action": 12,
+    "place": 6,
+    "missingTotal": 16,
+    "missingInHeadline": 0,
+    "missingByField": {
+     "subject": 4,
+     "place": 9,
+     "action": 3
+    },
+    "inHeadlineByField": {}
+   },
+   {
+    "group": 83,
+    "records": 40,
+    "subject": 38,
+    "day": 40,
+    "action": 40,
+    "place": 38,
+    "missingTotal": 4,
+    "missingInHeadline": 1,
+    "missingByField": {
+     "subject": 2,
+     "place": 2
+    },
+    "inHeadlineByField": {
+     "subject": 1
+    }
+   }
+  ]
+ },
+ "groups": {
+  "G80": {
+   "records": 97,
+   "uniqueHeadlines": 72,
+   "outlets": 11,
+   "days": "2026-12-26 to 2026-12-29",
+   "story": "US military precision strikes on Cuba and the reaction: Trump claims of Cuban drone threat, Havana warnings, protests, Australian political reaction, market coverage and explainers/analysis.",
+   "eventCount": "one event family (US strikes on Cuba) with many follow-up and reaction pieces, not many unrelated events."
+  },
+  "G28": {
+   "records": 40,
+   "uniqueHeadlines": 24,
+   "outlets": 10,
+   "days": "2026-12-28 to 2026-12-29",
+   "story": "AFL player Jarman Impey missing after a Murray River boat capsize near Torrumbarry, then found dead; search, identification, tributes and reactions.",
+   "eventCount": "one event (boat capsize and death of Jarman Impey), with updates from missing/search to body found and tributes."
+  },
+  "G83": {
+   "records": 40,
+   "uniqueHeadlines": 24,
+   "outlets": 10,
+   "days": "2026-12-28 to 2026-12-29",
+   "story": "Same 40 links as G28: the Jarman Impey Murray River boat capsize and death story.",
+   "eventCount": "one event; G28 and G83 have identical link sets (40/40 overlap), so they are duplicate group entries for the same event."
+  }
+ }
+}

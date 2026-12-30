@@ -3,30 +3,30 @@
  "review": 11,
  "checker": "tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)",
  "handPass": "existing named hand rows from docs/event-2b-pair-truth.json",
- "totalMergedPairs": 1913,
- "labelledMergedPairs": 1913,
+ "totalMergedPairs": 1916,
+ "labelledMergedPairs": 1916,
  "coverage": 1.0,
  "handRows": 370,
  "handWrongPairs": 0,
- "independentRows": 606,
+ "independentRows": 609,
  "independentWrongPairs": 14,
- "independentUnlabelled": 523,
+ "independentUnlabelled": 526,
  "wrongMergedPairs": 4,
  "wrongMergedPairsRaw": 14,
  "wrongMergedPairsCorrected": 4,
- "unlabelledMergedPairs": 523,
+ "unlabelledMergedPairs": 526,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.11386138613861385,
- "cards": 464,
+ "pairPrecisionIndependent": 0.11330049261083741,
+ "cards": 467,
  "cardsSingleEvent": 347,
- "cardPrecision": 0.7478448275862069,
- "cardsSingleEventNew": 463,
- "cardPrecisionNew": 0.9978448275862069,
+ "cardPrecision": 0.7430406852248393,
+ "cardsSingleEventNew": 466,
+ "cardPrecisionNew": 0.9978586723768736,
  "cardDayWindowDays": 2,
  "confirmedBadCardsOld": 155,
  "confirmedBadCardsNew": 1,
  "badCardsNewAll": 1,
- "cardsUnknownNew": 55,
+ "cardsUnknownNew": 58,
  "cardsLiveNew": 3,
  "cardsPairWrongNew": 5,
  "cardsSingleEventHighConfidenceNew": 409,
@@ -45,14 +45,16 @@
  "diagnosisCounts": {
   "field_missing_one_side": 8,
   "field_absent_both": 8,
-  "no_candidate:time_window": 5,
-  "field_conflict:action": 7,
   "vetoed:place_conflict": 8,
-  "vetoed:piece_live_blog": 6,
-  "vetoed:piece_opinion": 5,
+  "field_conflict:action": 7,
+  "vetoed:piece_live_blog": 7,
+  "vetoed:waterway_conflict": 2,
   "no_candidate:no_shared_identity": 1,
+  "vetoed:piece_opinion": 3,
   "no_record": 1,
-  "vetoed:event_kind": 2
+  "vetoed:victim_type": 2,
+  "vetoed:event_kind": 2,
+  "no_candidate:time_window": 2
  },
  "pairs": [
   {
@@ -28297,6 +28299,42 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://www.smh.com.au/national/nsw/don-t-get-cross-20261227-p61oly.html', 'https://www.theage.com.au/national/nsw/don-t-get-cross-20261227-p61oly.html')",
+   "linkA": "https://www.smh.com.au/national/nsw/don-t-get-cross-20261227-p61oly.html",
+   "linkB": "https://www.theage.com.au/national/nsw/don-t-get-cross-20261227-p61oly.html",
+   "titleA": "Don\u2019t get cross",
+   "outletA": "smh",
+   "titleB": "Don\u2019t get cross",
+   "outletB": "the-age",
+   "cardId": "ev_f41116a97c56",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "start"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "start"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
+  },
+  {
    "pairId": "('https://www.smh.com.au/politics/federal/best-of-cartoons-december-28-2026-20261227-p61oxr.html', 'https://www.theage.com.au/politics/federal/best-of-cartoons-december-28-2026-20261227-p61oxr.html')",
    "linkA": "https://www.smh.com.au/politics/federal/best-of-cartoons-december-28-2026-20261227-p61oxr.html",
    "linkB": "https://www.theage.com.au/politics/federal/best-of-cartoons-december-28-2026-20261227-p61oxr.html",
@@ -36362,6 +36400,42 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/nsw/my-first-job-20261224-p61nnn.html', 'https://www.theage.com.au/national/nsw/my-first-job-20261224-p61nnn.html')",
+   "linkA": "https://www.smh.com.au/national/nsw/my-first-job-20261224-p61nnn.html",
+   "linkB": "https://www.theage.com.au/national/nsw/my-first-job-20261224-p61nnn.html",
+   "titleA": "My first job",
+   "outletA": "smh",
+   "titleB": "My first job",
+   "outletB": "the-age",
+   "cardId": "ev_5f3114388762",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "herald"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "herald"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   },
   {
    "pairId": "('https://www.couriermail.com.au/entertainment/terrible-news-veteran-australian-tv-producer-tim-cleary-dead/news-story/dece160475af84b2810c124b1a795b65', 'https://www.dailytelegraph.com.au/entertainment/terrible-news-veteran-australian-tv-producer-tim-cleary-dead/news-story/dece160475af84b2810c124b1a795b65')",
@@ -72662,6 +72736,42 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/nsw/borderline-banter-20261228-p61oz5.html', 'https://www.theage.com.au/national/nsw/borderline-banter-20261228-p61oz5.html')",
+   "linkA": "https://www.smh.com.au/national/nsw/borderline-banter-20261228-p61oz5.html",
+   "linkB": "https://www.theage.com.au/national/nsw/borderline-banter-20261228-p61oz5.html",
+   "titleA": "Borderline banter",
+   "outletA": "smh",
+   "titleB": "Borderline banter",
+   "outletB": "the-age",
+   "cardId": "ev_4e8fdf55f5e8",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [],
+    "object": [
+     "pivot"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [],
+    "object": [
+     "pivot"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/politics/federal/best-of-cartoons-december-29-2026-20261228-p61p3k.html', 'https://www.theage.com.au/politics/federal/best-of-cartoons-december-29-2026-20261228-p61p3k.html')",
