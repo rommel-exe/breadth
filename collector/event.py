@@ -1297,6 +1297,86 @@ ACTION_VETO_PAIRS = frozenset(tuple(sorted(p)) for p in {
     ('announcement', 'approval_licence'),
 })
 
+# Review 25 action compatibility table: actions that can be the same story moment.
+# A merge across a compatible pair still needs the same typed subject, a shared
+# object, and the same place or day. Death stays apart from the justice stages.
+# The closed action ids above map the headline verbs onto these groups:
+# justice stages: accused/alleged/charged/arrested/investigated/sentenced
+# official: announced/revealed/confirmed (plus an approval or business result)
+# emergency/death: death/funeral/tribute/remembered, and the same rescue or injury
+# sport: won/lost/result, all already the one closed match_result action
+ACTION_COMPAT_GROUPS = (
+    frozenset({'arrest', 'charge', 'court_ruling', 'sentence'}),
+    frozenset({'announcement', 'approval_licence', 'business_result'}),
+    frozenset({'announcement', 'cyber_breach'}),
+    frozenset({'death', 'injury', 'fire', 'rescue', 'missing_person'}),
+    frozenset({'match_result'}),
+)
+ACTION_COMPAT_PAIRS = frozenset(
+    tuple(sorted((x, y)))
+    for group in ACTION_COMPAT_GROUPS
+    for x in group for y in group if x != y
+)
+
+
+def _is_statement_or_opinion_record(rec: dict) -> bool:
+    if (rec.get('pieceType') or '') in ('opinion', 'statement'):
+        return True
+    docs = set(rec.get('documentTypes') or []) | set(event_fields(rec).get('documentTypes') or [])
+    return bool(docs & {'statement', 'police_statement'})
+
+
+def _same_typed_subject(a: dict, b: dict) -> bool:
+    sa, sb = a.get('subject') or {}, b.get('subject') or {}
+    key = sa.get('key') or ''
+    if not key or key != (sb.get('key') or ''):
+        return False
+    if not sa.get('type') or sa.get('type') != sb.get('type'):
+        return False
+    if sa.get('type') == 'role' or key in GENERIC_SUBJECTS or key in TEMPORAL_NON_ENTITIES:
+        return False
+    if sa.get('type') in ('place', 'country') and key in REGION_ONLY_KEYS:
+        return False
+    return True
+
+
+def _compat_subject_agree(a: dict, b: dict) -> bool:
+    if _same_typed_subject(a, b):
+        return True
+    ea = a.get('_identityEntities') or record_entities(a)
+    eb = b.get('_identityEntities') or record_entities(b)
+    for typ, key in (set(ea) & set(eb)):
+        if typ in ('person', 'organisation', 'team') and key not in GENERIC_SUBJECTS and key not in TEMPORAL_NON_ENTITIES:
+            return True
+    return False
+
+
+def _compat_place_or_day_agree(a: dict, b: dict) -> bool:
+    pa = (a.get('place') or {}).get('key') or ''
+    pb = (b.get('place') or {}).get('key') or ''
+    if pa and pb and pa == pb:
+        return True
+    da = (a.get('day') or {}).get('iso') or ''
+    db = (b.get('day') or {}).get('iso') or ''
+    return bool(da and db and da == db)
+
+
+def action_compat_pair(a: dict, b: dict) -> bool:
+    """True only for the strict Review 25 action-compatibility merge route."""
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if not aa or not bb or aa in ('none', 'other') or bb in ('none', 'other'):
+        return False
+    if aa == bb or tuple(sorted((aa, bb))) not in ACTION_COMPAT_PAIRS:
+        return False
+    if _is_statement_or_opinion_record(a) or _is_statement_or_opinion_record(b):
+        return False
+    if not _compat_subject_agree(a, b):
+        return False
+    if not shared_object_keys(a, b):
+        return False
+    return _compat_place_or_day_agree(a, b)
+
+
 STAGE_LADDERS = {
     'justice': ['arrested', 'charged', 'appeared_in_court', 'convicted', 'sentenced'],
     'injury': ['injured', 'hospitalised', 'died'],
@@ -2249,6 +2329,10 @@ def hard_veto(a: dict, b: dict):
         return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
     if tuple(sorted((aa, bb))) in {('injury', 'resignation_appointment'), ('injury', 'match_result'), ('match_result', 'resignation_appointment')}:
         return {'reason': 'event_kind_veto:' + aa + '_vs_' + bb, 'type': 'event_kind'}
+    justice_set = {'charge', 'arrest', 'court_ruling', 'sentence'}
+    if ((aa == 'death' and bb in justice_set) or (bb == 'death' and aa in justice_set)):
+        if named_person_keys(a) & named_person_keys(b):
+            return {'reason': 'event_kind_veto:death_vs_' + (bb if aa == 'death' else aa), 'type': 'event_kind'}
     if 'military_strike' in (aa, bb):
         ta = (str(a.get('title') or '') + ' ' + str(a.get('summary') or '')).lower()
         tb = (str(b.get('title') or '') + ' ' + str(b.get('summary') or '')).lower()
@@ -2720,9 +2804,6 @@ def pair_identity_proof(a: dict, b: dict):
     veto = action_veto(a, b)
     if veto:
         return {'ok': False, 'reason': 'action_veto:' + '_vs_'.join(veto), 'actionVeto': 'vetoed'}
-    sv = stage_veto(a, b)
-    if sv:
-        return {'ok': False, 'reason': f'stage_rung:{sv[0][1]}_vs_{sv[1][1]}', 'stageVeto': f'{sv[0][1]}_vs_{sv[1][1]}'}
     if not within_event_window(a, b):
         return {'ok': False, 'reason': 'outside_time_window'}
     hv = hard_veto(a, b)
@@ -2730,6 +2811,14 @@ def pair_identity_proof(a: dict, b: dict):
         return {'ok': False, 'reason': hv['reason'], 'hardVeto': hv['type'], 'actionVeto': 'allowed', 'stageVeto': 'allowed'}
     if not merge_identity_ground(a, b):
         return {'ok': False, 'reason': 'no_shared_identity'}
+    if action_compat_pair(a, b):
+        return {'ok': True, 'sharedEntity': {'type': 'subject', 'key': (a.get('subject') or {}).get('key')},
+                'confirmation': {'type': 'place_or_day', 'value': (a.get('place') or {}).get('key') or str((a.get('day') or {}).get('iso') or '')},
+                'actionVeto': 'allowed', 'stageVeto': 'allowed', 'windowHours': event_window_hours(a, b),
+                'route': 'action_compatibility'}
+    sv = stage_veto(a, b)
+    if sv:
+        return {'ok': False, 'reason': f'stage_rung:{sv[0][1]}_vs_{sv[1][1]}', 'stageVeto': f'{sv[0][1]}_vs_{sv[1][1]}'}
     conf = pair_confirmation(a, b)
     restricted_types = {'organisation', 'country'}
     obj_shared = bool(shared_object_keys(a, b))
