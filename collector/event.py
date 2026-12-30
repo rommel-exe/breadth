@@ -712,9 +712,11 @@ def classify_phrase(phrase: str, action: str, aliases: AliasBook):
         return 'team'
     # A proper 2-4 token name is a person even when the action usually takes an
     # organisation; only name/role/team/place suffixes change that type.
+    _lows = [t.lower().strip(".,'’") for t in toks]
     proper_name = (2 <= len(toks) <= 4 and all(t[:1].isupper() or t.isupper() for t in toks)
-                   and not any(tl in ORG_SUFFIX or tl in PLACE_SUFFIX or tl in NON_NAME_WORDS for tl in
-                               [t.lower().strip(".,'’") for t in toks]))
+                   and not any(tl in ORG_SUFFIX or tl in PLACE_SUFFIX
+                               or (tl in NON_NAME_WORDS and not (tl == 'best' and pos == len(toks) - 1))
+                               for pos, tl in enumerate(_lows)))
     if proper_name and 'person' in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
         if any(t.lower().strip(".,'’") in ROLE_WORDS for t in toks):
             return 'role'
@@ -767,7 +769,7 @@ def _unknown_person_from_title(title: str):
         return None
     return phrase
 
-def _choose_proper_headline(title: str, action: str, aliases: AliasBook):
+def _choose_proper_headline(title: str, action: str, aliases: AliasBook, summary: str = ''):
     """Choose a named entity from the headline by grammar, not by a stored alias."""
     for _pos, phrase in _proper_phrases(title):
         low = phrase.lower().strip()
@@ -777,6 +779,10 @@ def _choose_proper_headline(title: str, action: str, aliases: AliasBook):
             continue
         typ = classify_phrase(phrase, action, aliases)
         if typ not in SUBJECT_TYPES or typ == 'role':
+            continue
+        if typ == 'person' and _looks_like_place_phrase(phrase, title, summary, aliases):
+            continue
+        if typ in ('place', 'country') and 'person' in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
             continue
         clean = _clean_and_validate_subject(phrase, typ, action, aliases)
         if not clean:
@@ -790,6 +796,245 @@ def _choose_proper_headline(title: str, action: str, aliases: AliasBook):
             continue
         return {'surface': clean, 'type': typ, 'canonical': canon}
     return None
+
+
+MAIN_VERB_CUES = {
+    'is', 'are', 'was', 'were', 'be', 'been', 'being', 'has', 'have', 'had', 'does', 'do', 'did',
+    'will', 'would', 'can', 'could', 'may', 'might', 'shall', 'should', 'must', 'seems', 'appears',
+    'say', 'says', 'said', 'tell', 'tells', 'told', 'reveal', 'reveals', 'revealed', 'announce',
+    'announces', 'announced', 'launch', 'launches', 'launched', 'unveil', 'unveils', 'unveiled',
+    'confirm', 'confirms', 'confirmed', 'warn', 'warns', 'warned', 'call', 'calls', 'called',
+    'urge', 'urges', 'urged', 'plan', 'plans', 'planned', 'apologise', 'apologises', 'apologised',
+    'apologize', 'apologizes', 'apologized', 'accuse', 'accuses', 'accused', 'suffer', 'suffers',
+    'suffered', 'die', 'dies', 'died', 'kill', 'kills', 'killed', 'injure', 'injuries', 'injured',
+    'hospitalise', 'hospitalised', 'hospitalize', 'hospitalized', 'hurt', 'rescue', 'rescues',
+    'rescued', 'save', 'saves', 'saved', 'arrest', 'arrests', 'arrested', 'charge', 'charges',
+    'charged', 'face', 'faces', 'faced', 'win', 'wins', 'won', 'beat', 'beats', 'defeat', 'defeats',
+    'defeated', 'sign', 'signs', 'signed', 'join', 'joins', 'joined', 'transfer', 'transfers',
+    'transferred', 'eye', 'eyes', 'eyeing', 'issue', 'issues', 'issued', 'pull', 'pulls', 'pulled',
+    'ground', 'grounds', 'grounded', 'promise', 'promises', 'promised', 'pledge', 'pledges', 'pledged',
+    'rise', 'rises', 'rose', 'fall', 'falls', 'fell', 'drop', 'drops', 'dropped', 'surge', 'surges',
+    'surged', 'slump', 'slumps', 'slumped', 'climb', 'climbs', 'climbed', 'plunge', 'plunges',
+    'plunged', 'soar', 'soars', 'soared', 'hit', 'hits', 'strike', 'strikes', 'struck', 'attack',
+    'attacks', 'attacked', 'bomb', 'bombs', 'bombed', 'close', 'closes', 'closed', 'shut', 'shuts',
+    'shutdown', 'withdraw', 'withdraws', 'withdrawn', 'collapse', 'collapses', 'collapsed',
+    'stay', 'stays', 'stayed', 'remain', 'remains', 'remained', 'find', 'finds', 'found', 'search',
+    'searches', 'searched', 'jail', 'jails', 'jailed', 'sentence', 'sentences', 'sentenced', 'fine',
+    'fines', 'fined', 'evict', 'evicts', 'evicted', 'stop', 'stops', 'stopped', 'halt', 'halts',
+    'halted', 'question', 'questions', 'questioned', 'seek', 'seeks', 'sought', 'reject', 'rejects',
+    'rejected',     'block', 'blocks', 'blocked', 'approve', 'approves', 'approved', 'lose',
+    'loses', 'lost', 'buy', 'buys', 'bought', 'sell', 'sells', 'sold', 'cut', 'cuts', 'slashes',
+    'slashed', 'raise', 'raises', 'raised', 'hold', 'holds', 'held', 'set', 'sets', 'make', 'makes',
+    'made', 'take', 'takes', 'took', 'give', 'gives', 'gave', 'get', 'gets', 'got', 'go', 'goes',
+    'went', 'come', 'comes', 'came', 'become', 'becomes', 'became', 'leave', 'leaves', 'left',
+    'return', 'returns', 'returned', 'send', 'sends', 'sent', 'bring', 'brings', 'brought', 'order',
+    'orders', 'ordered', 'ask', 'asks', 'asked', 'back', 'backs', 'backed', 'slam', 'slams',
+    'slammed', 'vow', 'vows', 'vowed', 'deny', 'denies', 'denied', 'admit', 'admits', 'admitted',
+    'defend', 'defends', 'defended', 'enter', 'enters', 'entered', 'quit', 'quits', 'resign',
+    'resigns', 'resigned', 'step', 'steps', 'stepped', 'appoint', 'appoints', 'appointed', 'name',
+    'end', 'ends', 'ended', 'instil', 'instils', 'instill', 'instills', 'lands', 'landed', 'hold',
+    'holds', 'held', 'catch', 'catches', 'caught',
+    'names', 'named', 'sack', 'sacks', 'sacked', 'fire', 'fires', 'fired', 'disrespected', 'escape',
+    'escapes', 'escaped', 'release', 'releases', 'released', 'sparks', 'sparked', 'benefitted',
+    'benefited', 'grounds', 'wipes', 'wiped', 'racks', 'racked', 'faces', 'tipped', 'unloads',
+    'unloaded', 'erupts', 'erupted', 'turns', 'turned', 'mirror', 'mirrors', 'busts', 'busted',
+    'races', 'race', 'describe', 'describes', 'described', 'double', 'doubles', 'doubled', 'crushes',
+    'crushed', 'crush', 'thrown', 'throws', 'tips', 'tip', 'issue', 'issues', 'issues', 'reveals',
+}
+
+# Lowercase human nouns that make a headline noun phrase a role or generic
+# person, not a named person. A named person must come from a name or alias.
+HUMAN_ROLE_NOUNS = set(GENERIC_SUBJECTS) | {
+    'producer', 'icon', 'star', 'legend', 'veteran', 'pensioner', 'mother', 'mum', 'father',
+    'dad', 'grandmother', 'grandfather', 'wife', 'husband', 'son', 'daughter', 'teen', 'youth',
+    'baby', 'toddler', 'pensioner', 'worker', 'employee', 'owner', 'spokesman', 'spokeswoman',
+    'spokesperson', 'resident', 'local', 'visitor', 'shopper', 'customer', 'rider', 'motorcyclist',
+    'cyclist', 'passenger', 'boater', 'swimmer', 'climber', 'walker', 'surfer', 'trader', 'farmer',
+    'cattle', 'cattle', 'driver', 'pilot', 'sailor', 'soldier', 'officer', 'detective', 'nurse',
+    'doctor', 'teacher', 'student', 'apprentice', 'trainee', 'player', 'coach', 'captain',
+    'minister', 'premier', 'mayor', 'senator', 'judge', 'magistrate', 'commissioner', 'author',
+    'presenter', 'singer', 'actor', 'actress', 'athlete', 'boxer', 'jockey', 'trainer',
+}
+
+
+def _looks_like_place_phrase(phrase: str, title: str = '', summary: str = '', aliases=None) -> bool:
+    """True when a phrase is a place, including a locative mention in the text."""
+    raw = str(phrase or '').strip(" ,.;:'’\"“”")
+    if not raw:
+        return False
+    low = raw.lower()
+    if aliases is not None:
+        typ = aliases.surface_type.get(low)
+        if typ in ('place', 'country'):
+            return True
+    toks = [t.lower().strip(".,'’") for t in raw.split()]
+    if any(t in PLACE_SUFFIX for t in toks):
+        return True
+    if any(t in {'occupied', 'russian-occupied', 'city', 'town', 'region', 'state', 'province'} for t in toks):
+        return True
+    text = (str(title or '') + ' ' + str(summary or ''))
+    pat = (r'\b(?:in|at|near|outside|off|across)\s+'
+           r'(?:the\s+|a\s+|an\s+)?' + re.escape(raw) + r'(?![A-Za-z0-9])')
+    if re.search(pat, text, re.I):
+        return True
+    pat2 = (r'\b(?:north|south|east|west)\s+of\s+(?:the\s+)?' + re.escape(raw) + r'(?![A-Za-z0-9])')
+    if re.search(pat2, text, re.I):
+        return True
+    return False
+
+
+def _headline_main_clause(title: str) -> str:
+    """The headline clause that carries the main verb; after a colon lead when present."""
+    t = re.split(r'\s*\|\s*', str(title or '').strip())[0].strip()
+    for colon in (':', '：'):
+        if colon in t:
+            left, right = t.split(colon, 1)
+            if right.strip() and re.search(r'[A-Za-z]{2,}', right):
+                t = right.strip()
+            break
+    return t
+
+
+def _headline_subject_phrase(title: str):
+    """Return the noun phrase before the headline's main verb, or None."""
+    clause = _headline_main_clause(title)
+    if not clause:
+        return None
+    matches = list(re.finditer(r"[A-Za-z][A-Za-z'’.-]*", clause))
+    for idx, m in enumerate(matches):
+        if idx == 0:
+            continue
+        word = m.group(0).strip("'’.,").lower()
+        if word in MAIN_VERB_CUES:
+            phrase = clause[:m.start()].strip(" ,.;:'’\"“”")
+            phrase = re.sub(r"['’]s$", '', phrase).strip(" ,.;:'’\"“”")
+            # Strip a leading quoted lead or a bare article.
+            phrase = re.sub(r'^["“”‘’\']+', '', phrase).strip()
+            phrase = re.sub(r'^(?:the|a|an)\s+', '', phrase, flags=re.I).strip()
+            if phrase and len(phrase) >= 2 and len(phrase.split()) <= 6 and ',' not in phrase:
+                return phrase
+            return None
+    return None
+
+
+def _resolve_headline_actor(phrase: str, title: str, summary: str, action: str, aliases: AliasBook):
+    """Type a headline subject phrase as a named actor, resolving a surname from the summary."""
+    raw = str(phrase or '').strip(" ,.;:'’\"“”")
+    if not raw:
+        return None
+    low = raw.lower()
+    toks = raw.split()
+    lows = [t.lower().strip(".,'’") for t in toks]
+    # A phrase with a human role noun and no proper-name alias is not a named person.
+    alias_type = aliases.surface_type.get(low)
+    if alias_type is None and any(t in HUMAN_ROLE_NOUNS for t in lows):
+        # A role title with a name in apposition: 'Coach John Smith', 'company Janus'.
+        role_pat = '|'.join(re.escape(r) for r in sorted(HUMAN_ROLE_NOUNS, key=len, reverse=True))
+        m = re.search(r'\b(?:' + role_pat + r')\b\s+(.+)$', raw, re.I)
+        if not m:
+            return None
+        tail = re.sub(r'^(?:the|a|an)\s+', '', m.group(1).strip(), flags=re.I)
+        tail = re.sub(r"['’]s$", '', tail).strip(" ,.;:'’\"“”")
+        if not tail or tail[0] not in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':
+            return None
+        if _looks_like_place_phrase(tail, title, summary, aliases):
+            return None
+        raw = tail
+        toks = raw.split()
+        lows = [t.lower().strip(".,'’") for t in toks]
+        low = raw.lower()
+    if _looks_like_place_phrase(raw, title, summary, aliases) and alias_type not in ('person', 'organisation', 'team'):
+        if alias_type is None or alias_type in ('place', 'country'):
+            typ = alias_type or 'place'
+            if 'person' in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
+                return None
+            if typ not in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
+                return None
+            clean = _clean_and_validate_subject(raw, typ, action, aliases)
+            if clean:
+                return {'surface': clean, 'type': typ}
+            return None
+    candidate = raw
+    typ = None
+    if alias_type in SUBJECT_TYPES:
+        typ = alias_type
+    elif len(toks) == 1 and toks[0][:1].isupper():
+        # A headline surname/short name resolves to the full name named in the summary.
+        best = None
+        for _pos, sp in _proper_phrases(summary or ''):
+            stoks = sp.split()
+            if len(stoks) <= 1:
+                continue
+            if any(t.lower().strip(".,'’") == low for t in stoks):
+                styp = classify_phrase(sp, action, aliases)
+                if styp not in SUBJECT_TYPES or styp == 'role':
+                    continue
+                # Do not join a stray place/country token across a sentence break
+                # (for example 'of UK London has...').
+                if any(aliases.surface_type.get(t.lower().strip(".,'’")) in ('place', 'country')
+                       and t.lower().strip(".,'’") != low for t in stoks):
+                    continue
+                if styp == 'person' and len(stoks) > 2:
+                    continue
+                if _looks_like_place_phrase(sp, title, summary, aliases):
+                    continue
+                if action in TEAM_ACTIONS and styp == 'person' and len(stoks) == 2 and re.search(
+                        r'\b(?:beat|beats|win|wins|hold|holds|clash|triumph|victory|defeat|defeats)\b', title, re.I):
+                    styp = 'team'
+                if best is None or len(sp) > len(best[0]):
+                    best = (sp, styp)
+        if best:
+            candidate, typ = best
+    if typ is None:
+        typ = classify_phrase(candidate, action, aliases)
+    if typ not in SUBJECT_TYPES or typ == 'role':
+        return None
+    if typ == 'person' and _looks_like_place_phrase(candidate, title, summary, aliases):
+        return None
+    clean = _clean_and_validate_subject(candidate, typ, action, aliases)
+    if not clean:
+        return None
+    if not _allowed_subject(typ, action, clean):
+        return None
+    if typ in ('place', 'country') and 'person' in (ACTION_ALLOWED.get(action) or SUBJECT_TYPES):
+        return None
+    return {'surface': clean, 'type': typ}
+
+
+def _choose_headline_subject_phrase(title: str, summary: str, action: str, aliases: AliasBook):
+    """Read the subject from the headline's own grammatical subject phrase."""
+    phrase = _headline_subject_phrase(title)
+    if not phrase:
+        return None
+    return _resolve_headline_actor(phrase, title, summary, action, aliases)
+
+
+_HEADLINE_PERSON_CACHE = {}
+
+
+def _headline_names_person(title: str, summary: str, aliases: AliasBook) -> bool:
+    """True when the headline names a person (alias or proper name phrase)."""
+    ckey = (id(aliases), title, summary)
+    if ckey in _HEADLINE_PERSON_CACHE:
+        return _HEADLINE_PERSON_CACHE[ckey]
+    for e in aliases.scan(title):
+        if e.get('type') == 'person':
+            _HEADLINE_PERSON_CACHE[ckey] = True
+            return True
+    for _pos, phrase in _proper_phrases(title):
+        low = phrase.lower()
+        if _is_generic_surface(phrase) or _looks_like_place_phrase(phrase, title, summary, aliases):
+            continue
+        if aliases.surface_type.get(low) in ('place', 'country', 'organisation', 'team'):
+            continue
+        typ = classify_phrase(phrase, 'announcement', aliases)
+        if typ == 'person':
+            clean = _clean_and_validate_subject(phrase, 'person', 'announcement', aliases)
+            if clean:
+                _HEADLINE_PERSON_CACHE[ckey] = True
+                return True
+    _HEADLINE_PERSON_CACHE[ckey] = False
+    return False
 
 
 def _choose_alias_entity(title: str, summary: str, action: str, aliases: AliasBook):
@@ -809,6 +1054,11 @@ def _choose_alias_entity(title: str, summary: str, action: str, aliases: AliasBo
             e = dict(e)
             e['scopeOrder'] = scope_order
             found_all.append(e)
+    title_places = {e['canonical'] for e in aliases.scan(title) if e['type'] in ('place', 'country')}
+    has_person_in_headline = _headline_names_person(title, summary, aliases)
+    found_all = [e for e in found_all
+                 if not (e['scopeOrder'] == 1 and e['type'] in ('place', 'country')
+                         and (has_person_in_headline or (title_places and e['canonical'] not in title_places)))]
     found_all = [e for e in found_all if _allowed_subject(e['type'], action, e['surface'], e['canonical'])]
     if not found_all:
         return None
@@ -851,7 +1101,9 @@ def _choose_generic_entity(title: str, summary: str, action: str, aliases: Alias
         preferred = ['place', 'organisation']
     else:
         preferred = ['organisation', 'person', 'team', 'place', 'country']
-    for scope in (title, (summary or '')[:160]):
+    title_places = {e['canonical'] for e in aliases.scan(title) if e['type'] in ('place', 'country')}
+    has_person_in_headline = _headline_names_person(title, summary, aliases)
+    for scope_order, scope in enumerate((title, (summary or '')[:160])):
         phrases = _proper_phrases(scope)
         typed = []
         for pos, phrase in phrases:
@@ -859,6 +1111,10 @@ def _choose_generic_entity(title: str, summary: str, action: str, aliases: Alias
                 continue
             typ = classify_phrase(phrase, action, aliases)
             if typ == 'other' or typ not in SUBJECT_TYPES:
+                continue
+            if typ == 'person' and _looks_like_place_phrase(phrase, title, summary, aliases):
+                continue
+            if typ in ('place', 'country') and scope_order == 1 and (has_person_in_headline or title_places):
                 continue
             if not _allowed_subject(typ, action, phrase):
                 continue
@@ -900,12 +1156,22 @@ def _clean_and_validate_subject(surface: str, typ: str, action: str, aliases: Al
             return None
         if not all(t[:1].isupper() or t.isupper() for t in toks):
             return None
-        if any(tl in NON_NAME_WORDS or tl in COMMON_SENTENCE_START or tl in PLACE_SUFFIX or tl in ORG_SUFFIX or tl in TEAM_NICKNAMES or tl in ROLE_WORDS for tl in lows):
+        for pos, tl in enumerate(lows):
+            if tl in NON_NAME_WORDS and not (tl == 'best' and len(toks) >= 2 and pos == len(toks) - 1):
+                return None
+        if any(tl in COMMON_SENTENCE_START or tl in PLACE_SUFFIX or tl in ORG_SUFFIX or tl in TEAM_NICKNAMES or tl in ROLE_WORDS for tl in lows):
             return None
-        if any(tl in NUMBER_WORDS or tl in TEMPORAL_NON_ENTITIES or tl in GENERIC_SUBJECTS for tl in lows):
+        if any((tl in NUMBER_WORDS or tl in TEMPORAL_NON_ENTITIES or tl in GENERIC_SUBJECTS)
+               and not (tl == 'best' and len(toks) >= 2 and pos == len(toks) - 1)
+               for pos, tl in enumerate(lows)):
             return None
-        if any(part in NON_NAME_WORDS or part in NUMBER_WORDS for t in toks for part in t.lower().split('-') if len(part) > 2):
-            return None
+        for pos, t in enumerate(toks):
+            for part in t.lower().split('-'):
+                if len(part) > 2:
+                    if part in NUMBER_WORDS:
+                        return None
+                    if part in NON_NAME_WORDS and not (part == 'best' and len(toks) >= 2 and pos == len(toks) - 1):
+                        return None
         return raw
     if typ == 'organisation':
         if len(toks) == 1:
@@ -1709,6 +1975,13 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
             subj_match = m
             break
         if subject is None:
+            ent = _choose_headline_subject_phrase(scan_title, summary, action_id, aliases)
+            if ent:
+                subject = {'surface': ent['surface'], 'type': ent['type']}
+                if ent.get('canonical'):
+                    subject['canonical'] = ent['canonical']
+                pattern_source = f'{action_id}.headline_subject_phrase'
+        if subject is None:
             ent = _choose_alias_entity(scan_title, summary, action_id, aliases)
             if ent:
                 subject = {'surface': ent['surface'], 'type': ent['type']}
@@ -1719,6 +1992,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
                 subject = {'surface': ent['surface'], 'type': ent['type']}
                 pattern_source = f'{action_id}.name_phrase'
         # Root-cause subject classes, tried only after an explicit name/alias failed.
+        headline_has_person = _headline_names_person(scan_title, summary, aliases)
         fallbacks = (
             (_choose_org_entity, 'org_phrase', (scan_title, summary, action_id, aliases)),
             (_choose_team_result_entity, 'team_result', (scan_title, action_id, aliases)),
@@ -1727,12 +2001,16 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
             (_choose_role_entity, 'role_title', (scan_title, summary, action_id, aliases)),
             (_choose_place_entity, 'locative_place', (scan_title, summary, action_id, aliases, action.get('placeRegex') or '')),
             (_choose_headline_single, 'headline_single', (scan_title, action_id, aliases)),
-            (_choose_proper_headline, 'headline_proper', (scan_title, action_id, aliases)),
+            (_choose_proper_headline, 'headline_proper', (scan_title, action_id, aliases, summary)),
         )
         if subject is None:
             for fn, label, args in fallbacks:
+                if headline_has_person and label in ('adjectival_place', 'locative_place', 'headline_proper'):
+                    continue
                 ent = fn(*args)
                 if ent:
+                    if headline_has_person and ent.get('type') in ('place', 'country'):
+                        continue
                     subject = {'surface': ent['surface'], 'type': ent['type']}
                     if ent.get('canonical'):
                         subject['canonical'] = ent['canonical']
@@ -1778,14 +2056,15 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         subject['type'] = 'person'
     title_hits = {m.get('canonical') for m in aliases.scan(title) if m.get('canonical')}
     surface_low = str(subject.get('surface') or '').lower()
-    if surface_low not in title.lower() and canonical not in title_hits:
+    from_headline_phrase = bool(pattern_source and pattern_source.endswith('.headline_subject_phrase'))
+    if not from_headline_phrase and surface_low not in title.lower() and canonical not in title_hits:
         ent = None
         for fn, label, args in (
             (_choose_alias_entity, 'headline_alias', (scan_title, '', action_id, aliases)),
             (_choose_generic_entity, 'headline_name', (scan_title, '', action_id, aliases)),
             (_choose_org_entity, 'headline_org', (scan_title, '', action_id, aliases)),
             (_choose_team_result_entity, 'headline_team', (scan_title, action_id, aliases)),
-            (_choose_proper_headline, 'headline_proper', (scan_title, action_id, aliases)),
+            (_choose_proper_headline, 'headline_proper', (scan_title, action_id, aliases, summary)),
         ):
             ent = fn(*args)
             if ent:
