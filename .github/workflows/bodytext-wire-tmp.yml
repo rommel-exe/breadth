@@ -48,7 +48,7 @@ jobs:
           git config user.name "breadth-bot"
           git config user.email "breadth-bot@users.noreply.github.com"
           git rm -q .github/workflows/bodytext-wire-tmp.yml
-          git add -A docs/data/bodytext docs/review25-bodytext-pipeline.md collector/bodytext.py collector/bodytext_pipeline.py tests .github/workflows/collect.yml .github/workflows/tests.yml
+          git add -A docs/data/bodytext docs/review25-bodytext-pipeline.md collector/bodytext.py collector/bodytext_pipeline.py collector/collect.py tests .github/workflows/collect.yml .github/workflows/tests.yml
           git commit -m "Wire body text pipeline into collect run"
           attempt=1
           max_attempts=3
