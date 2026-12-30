@@ -43,13 +43,13 @@
  "diagnosisCounts": {
   "field_missing_one_side": 10,
   "field_absent_both": 10,
-  "no_candidate:time_window": 4,
+  "no_candidate:time_window": 6,
   "field_conflict:action": 12,
   "vetoed:piece_live_blog": 7,
   "no_candidate:no_shared_identity": 2,
-  "vetoed:piece_opinion": 6,
+  "vetoed:waterway_conflict": 2,
+  "vetoed:piece_opinion": 4,
   "no_record": 1,
-  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  },
  "pairs": [

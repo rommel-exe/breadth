@@ -1678,15 +1678,21 @@ def stage_aftermath_pair(a: dict, b: dict) -> bool:
     if not _same_typed_subject(a, b):
         return False
     pa, pb = a.get('place') or {}, b.get('place') or {}
-    if not pa.get('key') or pa.get('key') != pb.get('key'):
+    if not pa.get('key') and not pb.get('key'):
+        # Both records have no place: allow only when the action pair is not
+        # in the action/place veto table. Subject, day and victim count are
+        # still checked below.
+        if tuple(sorted((aa, bb))) in ACTION_VETO_PAIRS:
+            return False
+    elif not pa.get('key') or pa.get('key') != pb.get('key'):
         return False
     da, db = (a.get('day') or {}).get('iso') or '', (b.get('day') or {}).get('iso') or ''
-    if not da or da != db:
+    if not da or not db or day_distance(da, db) > 2:
         return False
     if victim_profile(a).get('count') != victim_profile(b).get('count'):
         return False
-    if not within_event_window(a, b):
-        return False
+    # The day check above is the card checker's 2-day window.  Do not apply
+    # the shorter action publication window here.
     if hard_veto(a, b):
         return False
     return True
