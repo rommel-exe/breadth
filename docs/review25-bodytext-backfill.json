@@ -1,0 +1,762 @@
+{
+ "tool": "tools/bodytext_backfill.py",
+ "start": "2026-12-15",
+ "end": "2026-12-29",
+ "auditDates": [
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29"
+ ],
+ "inputLinks": 3115,
+ "uniqueLinks": 3115,
+ "duplicateInputLinks": 0,
+ "cap": {
+  "maxFetchesPerRun": 320,
+  "maxSecondsPerRun": 210.0,
+  "timeMarginSeconds": 15.0,
+  "fetchesAttempted": 252,
+  "elapsedSeconds": 195.363,
+  "stoppedReason": "max_seconds",
+  "remainingEligible": 1041
+ },
+ "skipped": {
+  "alreadyInSidecar": 194,
+  "knownPermanentlyBlocked": 1628,
+  "knownPermanentlyBlockedByOutletReason": {
+   "advertiser": {
+    "permanently_unknown_news_corp_403": 225
+   },
+   "afr": {
+    "permanently_unknown_afr_paywall": 90
+   },
+   "courier-mail": {
+    "permanently_unknown_news_corp_403": 256
+   },
+   "daily-telegraph": {
+    "permanently_unknown_news_corp_403": 237
+   },
+   "herald-sun": {
+    "permanently_unknown_news_corp_403": 295
+   },
+   "mercury": {
+    "permanently_unknown_news_corp_403": 185
+   },
+   "the-australian": {
+    "permanently_unknown_news_corp_403": 340
+   }
+  }
+ },
+ "thisRun": {
+  "fetchesAttempted": 252,
+  "rowsWritten": 252,
+  "byStatus": {
+   "ok": 182,
+   "empty": 70
+  },
+  "byTextKind": {
+   "full": 181,
+   "none": 70,
+   "standfirst": 1
+  },
+  "byReason": {
+   "ok": 182,
+   "empty": 70
+  },
+  "perDay": [
+   {
+    "date": "2026-12-15",
+    "links": 1,
+    "sidecarRows": 1,
+    "full": 1,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 1,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 1,
+    "reasons": {
+     "ok": 1
+    }
+   },
+   {
+    "date": "2026-12-16",
+    "links": 3,
+    "sidecarRows": 2,
+    "full": 2,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 2,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 2,
+    "reasons": {
+     "ok": 2
+    }
+   },
+   {
+    "date": "2026-12-17",
+    "links": 3,
+    "sidecarRows": 3,
+    "full": 3,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 3,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 3,
+    "reasons": {
+     "ok": 3
+    }
+   },
+   {
+    "date": "2026-12-18",
+    "links": 3,
+    "sidecarRows": 2,
+    "full": 1,
+    "standfirst": 0,
+    "none": 1,
+    "ok": 1,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 1,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 2,
+    "reasons": {
+     "ok": 1,
+     "empty": 1
+    }
+   },
+   {
+    "date": "2026-12-19",
+    "links": 1,
+    "sidecarRows": 1,
+    "full": 1,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 1,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 1,
+    "reasons": {
+     "ok": 1
+    }
+   },
+   {
+    "date": "2026-12-20",
+    "links": 2,
+    "sidecarRows": 2,
+    "full": 2,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 2,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 2,
+    "reasons": {
+     "ok": 2
+    }
+   },
+   {
+    "date": "2026-12-21",
+    "links": 5,
+    "sidecarRows": 5,
+    "full": 5,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 5,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 5,
+    "reasons": {
+     "ok": 5
+    }
+   },
+   {
+    "date": "2026-12-22",
+    "links": 15,
+    "sidecarRows": 9,
+    "full": 9,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 9,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 9,
+    "reasons": {
+     "ok": 9
+    }
+   },
+   {
+    "date": "2026-12-23",
+    "links": 47,
+    "sidecarRows": 40,
+    "full": 39,
+    "standfirst": 0,
+    "none": 1,
+    "ok": 39,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 1,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 40,
+    "reasons": {
+     "ok": 39,
+     "empty": 1
+    }
+   },
+   {
+    "date": "2026-12-24",
+    "links": 490,
+    "sidecarRows": 32,
+    "full": 18,
+    "standfirst": 0,
+    "none": 14,
+    "ok": 18,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 14,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 32,
+    "reasons": {
+     "ok": 18,
+     "empty": 14
+    }
+   },
+   {
+    "date": "2026-12-25",
+    "links": 228,
+    "sidecarRows": 36,
+    "full": 22,
+    "standfirst": 0,
+    "none": 14,
+    "ok": 22,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 14,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 36,
+    "reasons": {
+     "ok": 22,
+     "empty": 14
+    }
+   },
+   {
+    "date": "2026-12-26",
+    "links": 288,
+    "sidecarRows": 25,
+    "full": 24,
+    "standfirst": 1,
+    "none": 0,
+    "ok": 25,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 25,
+    "reasons": {
+     "ok": 25
+    }
+   },
+   {
+    "date": "2026-12-27",
+    "links": 766,
+    "sidecarRows": 43,
+    "full": 27,
+    "standfirst": 0,
+    "none": 16,
+    "ok": 27,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 16,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 43,
+    "reasons": {
+     "ok": 27,
+     "empty": 16
+    }
+   },
+   {
+    "date": "2026-12-28",
+    "links": 982,
+    "sidecarRows": 29,
+    "full": 15,
+    "standfirst": 0,
+    "none": 14,
+    "ok": 15,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 14,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 29,
+    "reasons": {
+     "empty": 14,
+     "ok": 15
+    }
+   },
+   {
+    "date": "2026-12-29",
+    "links": 281,
+    "sidecarRows": 22,
+    "full": 12,
+    "standfirst": 0,
+    "none": 10,
+    "ok": 12,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 10,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 22,
+    "reasons": {
+     "ok": 12,
+     "empty": 10
+    }
+   }
+  ],
+  "byOutlet": {
+   "canberra-times": {
+    "total": 52,
+    "full": 52,
+    "standfirst": 0,
+    "none": 0,
+    "reasons": {
+     "ok": 52
+    }
+   },
+   "guardian-au": {
+    "total": 90,
+    "full": 87,
+    "standfirst": 1,
+    "none": 2,
+    "reasons": {
+     "empty": 2,
+     "ok": 88
+    }
+   },
+   "smh": {
+    "total": 34,
+    "full": 0,
+    "standfirst": 0,
+    "none": 34,
+    "reasons": {
+     "empty": 34
+    }
+   },
+   "the-age": {
+    "total": 34,
+    "full": 0,
+    "standfirst": 0,
+    "none": 34,
+    "reasons": {
+     "empty": 34
+    }
+   },
+   "the-west-australian": {
+    "total": 42,
+    "full": 42,
+    "standfirst": 0,
+    "none": 0,
+    "reasons": {
+     "ok": 42
+    }
+   }
+  }
+ },
+ "coverageAfterRun": {
+  "sidecarRowsInAuditWindow": 446,
+  "perDay": [
+   {
+    "date": "2026-12-15",
+    "links": 1,
+    "sidecarRows": 1,
+    "full": 1,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 1,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 1,
+    "reasons": {
+     "ok": 1
+    }
+   },
+   {
+    "date": "2026-12-16",
+    "links": 3,
+    "sidecarRows": 2,
+    "full": 2,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 2,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 2,
+    "reasons": {
+     "ok": 2
+    }
+   },
+   {
+    "date": "2026-12-17",
+    "links": 3,
+    "sidecarRows": 3,
+    "full": 3,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 3,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 3,
+    "reasons": {
+     "ok": 3
+    }
+   },
+   {
+    "date": "2026-12-18",
+    "links": 3,
+    "sidecarRows": 2,
+    "full": 1,
+    "standfirst": 0,
+    "none": 1,
+    "ok": 1,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 1,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 2,
+    "reasons": {
+     "ok": 1,
+     "empty": 1
+    }
+   },
+   {
+    "date": "2026-12-19",
+    "links": 1,
+    "sidecarRows": 1,
+    "full": 1,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 1,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 1,
+    "reasons": {
+     "ok": 1
+    }
+   },
+   {
+    "date": "2026-12-20",
+    "links": 2,
+    "sidecarRows": 2,
+    "full": 2,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 2,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 2,
+    "reasons": {
+     "ok": 2
+    }
+   },
+   {
+    "date": "2026-12-21",
+    "links": 5,
+    "sidecarRows": 5,
+    "full": 5,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 5,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 5,
+    "reasons": {
+     "ok": 5
+    }
+   },
+   {
+    "date": "2026-12-22",
+    "links": 15,
+    "sidecarRows": 10,
+    "full": 10,
+    "standfirst": 0,
+    "none": 0,
+    "ok": 10,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 9,
+    "reasons": {
+     "ok": 10
+    }
+   },
+   {
+    "date": "2026-12-23",
+    "links": 47,
+    "sidecarRows": 41,
+    "full": 40,
+    "standfirst": 0,
+    "none": 1,
+    "ok": 40,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 1,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 40,
+    "reasons": {
+     "ok": 40,
+     "empty": 1
+    }
+   },
+   {
+    "date": "2026-12-24",
+    "links": 490,
+    "sidecarRows": 50,
+    "full": 36,
+    "standfirst": 0,
+    "none": 14,
+    "ok": 36,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 14,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 32,
+    "reasons": {
+     "ok": 36,
+     "empty": 14
+    }
+   },
+   {
+    "date": "2026-12-25",
+    "links": 228,
+    "sidecarRows": 55,
+    "full": 39,
+    "standfirst": 2,
+    "none": 14,
+    "ok": 41,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 14,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 36,
+    "reasons": {
+     "ok": 41,
+     "empty": 14
+    }
+   },
+   {
+    "date": "2026-12-26",
+    "links": 288,
+    "sidecarRows": 31,
+    "full": 30,
+    "standfirst": 1,
+    "none": 0,
+    "ok": 31,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 0,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 25,
+    "reasons": {
+     "ok": 31
+    }
+   },
+   {
+    "date": "2026-12-27",
+    "links": 766,
+    "sidecarRows": 70,
+    "full": 54,
+    "standfirst": 0,
+    "none": 16,
+    "ok": 54,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 16,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 43,
+    "reasons": {
+     "ok": 54,
+     "empty": 16
+    }
+   },
+   {
+    "date": "2026-12-28",
+    "links": 982,
+    "sidecarRows": 119,
+    "full": 84,
+    "standfirst": 21,
+    "none": 14,
+    "ok": 105,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 14,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 29,
+    "reasons": {
+     "ok": 105,
+     "empty": 14
+    }
+   },
+   {
+    "date": "2026-12-29",
+    "links": 281,
+    "sidecarRows": 54,
+    "full": 36,
+    "standfirst": 8,
+    "none": 10,
+    "ok": 44,
+    "blocked_bot": 0,
+    "paywall": 0,
+    "empty": 10,
+    "error": 0,
+    "not_attempted": 0,
+    "attemptedThisRun": 22,
+    "reasons": {
+     "ok": 44,
+     "empty": 10
+    }
+   }
+  ],
+  "byOutlet": {
+   "canberra-times": {
+    "total": 53,
+    "full": 53,
+    "standfirst": 0,
+    "none": 0,
+    "reasons": {
+     "ok": 53
+    }
+   },
+   "guardian-au": {
+    "total": 134,
+    "full": 131,
+    "standfirst": 1,
+    "none": 2,
+    "reasons": {
+     "empty": 2,
+     "ok": 132
+    }
+   },
+   "smh": {
+    "total": 70,
+    "full": 21,
+    "standfirst": 15,
+    "none": 34,
+    "reasons": {
+     "empty": 34,
+     "ok": 36
+    }
+   },
+   "the-age": {
+    "total": 71,
+    "full": 21,
+    "standfirst": 16,
+    "none": 34,
+    "reasons": {
+     "empty": 34,
+     "ok": 37
+    }
+   },
+   "the-west-australian": {
+    "total": 118,
+    "full": 118,
+    "standfirst": 0,
+    "none": 0,
+    "reasons": {
+     "ok": 118
+    }
+   }
+  },
+  "byReason": {
+   "empty": 70,
+   "ok": 376
+  },
+  "full": 344,
+  "standfirst": 32,
+  "none": 70
+ },
+ "previousEmptyCards": {
+  "scope": "40 data-blocked groups before backfill",
+  "cardsWithoutSidecarBefore": 145,
+  "uniqueLinksBefore": 138,
+  "cardsNowWithReadableText": 7,
+  "cardsNowWithEmptyRow": 4,
+  "cardsStillWithoutSidecarRow": 134,
+  "readableCardsBeforeBackfill": 11,
+  "readableCardsAttempted": 11,
+  "readableCardsWithText": 7,
+  "readableCardsEmpty": 4,
+  "permanentlyBlockedCardsBefore": 134,
+  "nowTextOutlets": {
+   "the-west-australian": 4,
+   "guardian-au": 3
+  },
+  "note": "134 of the 145 cards are News Corp or AFR (permanently blocked). All 11 readable cards were attempted: 7 got text, 4 returned empty."
+ }
+}

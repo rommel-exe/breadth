@@ -1,0 +1,39 @@
+{
+ "review": 25,
+ "branch": "review25/best-combo",
+ "variant": "fill missing record fields from all readable sidecar rows before grouping",
+ "defaultBefore": "report-only (no bodytext_rows passed)",
+ "result": "REFUSED and rolled back to report-only",
+ "metrics": {
+  "before": {
+   "recall": "31/81",
+   "recall68": "28/68",
+   "wrongCorrected": 4,
+   "wrongRaw": 14,
+   "largestComponent": 22,
+   "maxOutlet": 7,
+   "cardGate": "PASS cards=466 bad=0"
+  },
+  "variant": {
+   "recall": "27/81",
+   "recall68": "25/68",
+   "wrongCorrected": 16,
+   "wrongRaw": 26,
+   "largestComponent": 22,
+   "maxOutlet": 7,
+   "cardGate": "PASS cards=463 bad=0",
+   "mergedPairs": 1917,
+   "cards": 463,
+   "verifyNewBadCards": 1,
+   "verifyNewBadCardsReason": "day"
+  },
+  "limits": {
+   "wrongAtOrBelow4": false,
+   "largestAtOrBelow40": true,
+   "maxOutletAtOrBelow8": true,
+   "cardGatePass": true
+  }
+ },
+ "refusedBy": "wrong <= 4 failed: 16 corrected / 26 raw. Recall also fell from 31/81 to 27/81 and 28/68 to 25/68.",
+ "note": "No default change was committed. The opt-in bodytext_rows hook stays available for tests and report-only tooling."
+}

@@ -2,18 +2,40 @@
  "review": 25,
  "branch": "review25/best-combo",
  "baseCommit": "b6e93ba",
- "sidecarFile": "docs/data/bodytext/2026-12-29.jsonl.gz",
- "sidecarRows": 194,
+ "sidecarFile": "docs/data/bodytext/*.jsonl.gz",
+ "sidecarFiles": [
+  "2026-12-15.jsonl.gz",
+  "2026-12-16.jsonl.gz",
+  "2026-12-17.jsonl.gz",
+  "2026-12-18.jsonl.gz",
+  "2026-12-19.jsonl.gz",
+  "2026-12-20.jsonl.gz",
+  "2026-12-21.jsonl.gz",
+  "2026-12-22.jsonl.gz",
+  "2026-12-23.jsonl.gz",
+  "2026-12-24.jsonl.gz",
+  "2026-12-25.jsonl.gz",
+  "2026-12-26.jsonl.gz",
+  "2026-12-27.jsonl.gz",
+  "2026-12-28.jsonl.gz",
+  "2026-12-29.jsonl.gz"
+ ],
+ "sidecarRows": 446,
  "sidecarStatusCounts": {
-  "ok": 194
+  "ok": 376,
+  "empty": 70
  },
  "sidecarReasonCounts": {
-  "ok": 194
+  "ok": 376,
+  "empty": 70
  },
  "sidecarTextKindCounts": {
+  "full": 181,
+  "none": 70,
+  "standfirst": 1,
   "None": 194
  },
- "sidecarWeakRows": 31,
+ "sidecarWeakRows": 102,
  "dataBlockedScope": {
   "note": "The prior table has 40 data-blocked groups: 27 missing subject, 5 subject disagree, 3 missing action, 5 place veto. The 7 missing-place groups are rule-fixable; they are also listed here because body text can supply place.",
   "causes": [
@@ -28,8 +50,10 @@
   "dataBlocked40": {
    "groups": 40,
    "cards": 265,
-   "cardsWithSidecar": 120,
-   "cardsWithoutSidecar": 145,
+   "cardsWithSidecar": 131,
+   "cardsWithReadableText": 127,
+   "cardsWithoutSidecar": 134,
+   "cardsWithoutReadableText": 138,
    "fullGroupComplete": 5,
    "fullGroupAgree": 0,
    "blockingPairComplete": 8,
@@ -48,8 +72,10 @@
   "missingPlace7": {
    "groups": 7,
    "cards": 259,
-   "cardsWithSidecar": 121,
-   "cardsWithoutSidecar": 138,
+   "cardsWithSidecar": 122,
+   "cardsWithReadableText": 122,
+   "cardsWithoutSidecar": 137,
+   "cardsWithoutReadableText": 137,
    "fullGroupComplete": 0,
    "fullGroupAgree": 0,
    "blockingPairComplete": 6,
@@ -70,8 +96,10 @@
   "fieldBlocked47": {
    "groups": 47,
    "cards": 524,
-   "cardsWithSidecar": 241,
-   "cardsWithoutSidecar": 283,
+   "cardsWithSidecar": 253,
+   "cardsWithReadableText": 249,
+   "cardsWithoutSidecar": 271,
+   "cardsWithoutReadableText": 275,
    "fullGroupComplete": 5,
    "fullGroupAgree": 0,
    "blockingPairComplete": 14,
@@ -96,8 +124,10 @@
   "allBlocked51": {
    "groups": 51,
    "cards": 549,
-   "cardsWithSidecar": 254,
-   "cardsWithoutSidecar": 295,
+   "cardsWithSidecar": 268,
+   "cardsWithReadableText": 262,
+   "cardsWithoutSidecar": 281,
+   "cardsWithoutReadableText": 287,
    "fullGroupComplete": 7,
    "fullGroupAgree": 0,
    "blockingPairComplete": 18,
@@ -121,12 +151,12 @@
   }
  },
  "blockedOutletsKnown": {
-  "mercury": "blocked_bot on every free route",
   "daily-telegraph": "blocked_bot on every free route",
-  "herald-sun": "blocked_bot on every free route",
   "courier-mail": "blocked_bot on every free route",
   "the-australian": "blocked_bot on every free route",
   "advertiser": "blocked_bot on every free route",
+  "herald-sun": "blocked_bot on every free route",
+  "mercury": "blocked_bot on every free route",
   "afr": "paywall",
   "smh": "empty in body-text fetch probe",
   "the-age": "empty in body-text fetch probe"
@@ -151,7 +181,9 @@
    ],
    "cardCount": 40,
    "sidecarCardCount": 15,
+   "readableCardCount": 15,
    "missingSidecarCount": 25,
+   "missingTextCount": 25,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -394,7 +426,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4187,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -458,7 +491,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -522,7 +556,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2086,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -579,7 +614,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2141,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -643,7 +679,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2336,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -696,7 +733,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4876,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -749,7 +787,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3130,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -802,7 +841,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2904,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -855,7 +895,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -895,7 +936,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -935,7 +977,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -975,7 +1018,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1015,7 +1059,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1055,7 +1100,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1095,7 +1141,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1135,7 +1182,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1175,7 +1223,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1215,7 +1264,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1257,7 +1307,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1297,7 +1348,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1337,7 +1389,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1377,7 +1430,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1419,7 +1473,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1459,7 +1514,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1495,7 +1551,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1535,7 +1592,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 63,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -1588,7 +1646,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5380,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -1641,7 +1700,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 117,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -1681,7 +1741,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 63,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -1734,7 +1795,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5380,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -1787,7 +1849,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 117,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -1827,7 +1890,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1863,7 +1927,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1903,7 +1968,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1943,7 +2009,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -1983,7 +2050,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5821,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -2047,7 +2115,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -2087,7 +2156,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -2127,7 +2197,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -2167,7 +2238,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -2209,7 +2281,9 @@
    ],
    "cardCount": 13,
    "sidecarCardCount": 6,
+   "readableCardCount": 6,
    "missingSidecarCount": 7,
+   "missingTextCount": 7,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -2375,7 +2449,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1932,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -2441,7 +2516,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3322,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -2505,7 +2581,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2580,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -2569,7 +2646,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4051,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -2633,7 +2711,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -2663,7 +2742,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -2693,7 +2773,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -2729,7 +2810,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -2765,7 +2847,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -2799,7 +2882,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -2835,7 +2919,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -2875,7 +2960,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 122,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -2939,7 +3025,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 122,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3005,7 +3092,9 @@
    ],
    "cardCount": 8,
    "sidecarCardCount": 5,
+   "readableCardCount": 5,
    "missingSidecarCount": 3,
+   "missingTextCount": 3,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -3090,7 +3179,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3352,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3145,7 +3235,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1414,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3209,7 +3300,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6419,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3273,7 +3365,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -3309,7 +3402,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -3345,7 +3439,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -3385,7 +3480,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 153,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3421,7 +3517,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 153,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3458,17 +3555,17 @@
     "<missing>"
    ],
    "cardCount": 15,
-   "sidecarCardCount": 6,
-   "missingSidecarCount": 9,
+   "sidecarCardCount": 7,
+   "readableCardCount": 7,
+   "missingSidecarCount": 8,
+   "missingTextCount": 8,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
     "daily-telegraph",
-    "mercury",
-    "the-west-australian"
+    "mercury"
    ],
    "missingSidecarNotes": {
-    "the-west-australian": "no sidecar row (not read or not stored)",
     "advertiser": "blocked_bot on every free route",
     "courier-mail": "blocked_bot on every free route",
     "daily-telegraph": "blocked_bot on every free route",
@@ -3517,6 +3614,22 @@
      "cards": 1,
      "links": [
       "https://thewest.com.au/business/david-jones-closures-nine-shops-including-hay-street-mall-perth-to-close-on-december-28-as-2000-lose-jobs-c-23345332"
+     ]
+    },
+    {
+     "field": "observed:place",
+     "value": {
+      "key": "new_south_wales",
+      "surface": "NSW",
+      "type": "place"
+     },
+     "sourceOutlet": "the-west-australian",
+     "sidecarField": "text",
+     "extractor": "bodytext_fields.place",
+     "weak": false,
+     "cards": 1,
+     "links": [
+      "https://thewest.com.au/business/david-jones-shuts-nine-stores-across-australia-after-entering-voluntary-administration-c-23345280"
      ]
     },
     {
@@ -3629,7 +3742,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1932,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -3689,13 +3803,14 @@
      "headline": "David Jones shuts nine stores across Australia after entering voluntary administration",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
-      "textChars": 0,
-      "weak": null
+      "status": "ok",
+      "reason": "ok",
+      "textKind": "full",
+      "textChars": 1435,
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3708,7 +3823,20 @@
       ],
       "day": "2026-12-26"
      },
-     "observedBlockingField": null,
+     "observedBlockingField": {
+      "field": "place",
+      "value": {
+       "key": "new_south_wales",
+       "surface": "NSW",
+       "type": "place"
+      },
+      "sourceOutlet": "the-west-australian",
+      "sidecarField": "text",
+      "extractor": "bodytext_fields.place",
+      "sentence": "The list of nine stores that will close include: NSW: Macarthur Square, Warringah Mall, Stockland Green Hills VIC: Highpoint, and Malvern Central QLD: Sunshine Plaza WA: Hay Street Mall SA: Marion and West Lakes The clo…",
+      "weak": false,
+      "used": false
+     },
      "recovered": {},
      "resulting": {
       "subject": [
@@ -3735,7 +3863,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3322,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3799,7 +3928,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2580,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3863,7 +3993,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4051,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -3927,7 +4058,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -3957,7 +4089,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -3987,7 +4120,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -4023,7 +4157,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -4059,7 +4194,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -4093,7 +4229,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -4129,7 +4266,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -4169,7 +4307,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 122,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -4233,7 +4372,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 122,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -4297,7 +4437,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -4339,7 +4480,9 @@
    ],
    "cardCount": 40,
    "sidecarCardCount": 15,
+   "readableCardCount": 15,
    "missingSidecarCount": 25,
+   "missingTextCount": 25,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -4582,7 +4725,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4187,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -4646,7 +4790,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -4710,7 +4855,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2086,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -4767,7 +4913,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2141,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -4831,7 +4978,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2336,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -4884,7 +5032,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4876,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -4937,7 +5086,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3130,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -4990,7 +5140,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2904,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -5043,7 +5194,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5083,7 +5235,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5123,7 +5276,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5163,7 +5317,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5203,7 +5358,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5243,7 +5399,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5283,7 +5440,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5323,7 +5481,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5363,7 +5522,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5403,7 +5563,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5445,7 +5606,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5485,7 +5647,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5525,7 +5688,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5565,7 +5729,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5607,7 +5772,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5647,7 +5813,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5683,7 +5850,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -5723,7 +5891,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 63,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -5776,7 +5945,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5380,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -5829,7 +5999,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 117,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -5869,7 +6040,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 63,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -5922,7 +6094,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5380,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -5975,7 +6148,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 117,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -6015,7 +6189,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6051,7 +6226,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6091,7 +6267,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6131,7 +6308,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6171,7 +6349,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5821,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -6235,7 +6414,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6275,7 +6455,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6315,7 +6496,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6355,7 +6537,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6397,7 +6580,9 @@
    ],
    "cardCount": 46,
    "sidecarCardCount": 21,
+   "readableCardCount": 21,
    "missingSidecarCount": 25,
+   "missingTextCount": 25,
    "missingSidecarOutlets": [
     "advertiser",
     "afr",
@@ -6648,7 +6833,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4188,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -6701,7 +6887,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2374,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -6754,7 +6941,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4692,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -6807,7 +6995,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6847,7 +7036,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6887,7 +7077,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6927,7 +7118,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -6967,7 +7159,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7007,7 +7200,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7047,7 +7241,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7087,7 +7282,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7127,7 +7323,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7167,7 +7364,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7207,7 +7405,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7247,7 +7446,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4746,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7311,7 +7511,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3340,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7364,7 +7565,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7417,7 +7619,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6227,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7470,7 +7673,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 187,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7523,7 +7727,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4746,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7587,7 +7792,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3340,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7640,7 +7846,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7693,7 +7900,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6227,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7746,7 +7954,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 187,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -7799,7 +8008,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7839,7 +8049,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7879,7 +8090,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -7913,7 +8125,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7953,7 +8166,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -7993,7 +8207,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8033,7 +8248,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8073,7 +8289,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8113,7 +8330,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8153,7 +8371,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8193,7 +8412,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8233,7 +8453,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8273,7 +8494,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2960,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -8328,7 +8550,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 7912,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -8381,7 +8604,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3821,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -8434,7 +8658,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5365,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -8487,7 +8712,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4473,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -8540,7 +8766,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 7229,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -8593,7 +8820,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -8646,7 +8874,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -8699,7 +8928,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8739,7 +8969,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -8781,7 +9012,9 @@
    ],
    "cardCount": 97,
    "sidecarCardCount": 53,
+   "readableCardCount": 53,
    "missingSidecarCount": 44,
+   "missingTextCount": 44,
    "missingSidecarOutlets": [
     "advertiser",
     "afr",
@@ -9235,7 +9468,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4156,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -9288,7 +9522,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3933,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -9360,7 +9595,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4188,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -9413,7 +9649,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2374,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -9466,7 +9703,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5673,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -9519,7 +9757,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4692,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -9572,7 +9811,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1262,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -9625,7 +9865,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3434,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -9678,7 +9919,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -9718,7 +9960,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -9758,7 +10001,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -9798,7 +10042,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -9838,7 +10083,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -9880,7 +10126,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -9920,7 +10167,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -9960,7 +10208,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10000,7 +10249,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10040,7 +10290,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10080,7 +10331,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10124,7 +10376,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10164,7 +10417,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10204,7 +10458,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10244,7 +10499,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10284,7 +10540,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -10324,7 +10581,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4142,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10377,7 +10635,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 111,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10430,7 +10689,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 98,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10483,7 +10743,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 81,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10536,7 +10797,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6251,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10598,7 +10860,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4746,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10662,7 +10925,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3340,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10715,7 +10979,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 109,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10768,7 +11033,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 7014,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10821,7 +11087,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10874,7 +11141,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6227,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10927,7 +11195,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 90,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -10980,7 +11249,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 112,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11033,7 +11303,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 187,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11086,7 +11357,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4142,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11139,7 +11411,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 111,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11192,7 +11465,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 98,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11245,7 +11519,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 81,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11298,7 +11573,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6251,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11360,7 +11636,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4746,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11424,7 +11701,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3340,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11477,7 +11755,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 109,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11530,7 +11809,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 7014,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11583,7 +11863,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11636,7 +11917,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6227,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11689,7 +11971,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 90,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11742,7 +12025,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 112,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11795,7 +12079,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 187,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -11848,7 +12133,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -11888,7 +12174,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -11928,7 +12215,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -11968,7 +12256,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12008,7 +12297,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12044,7 +12334,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -12078,7 +12369,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12118,7 +12410,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12158,7 +12451,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12198,7 +12492,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12238,7 +12533,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12278,7 +12574,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12318,7 +12615,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12358,7 +12656,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12398,7 +12697,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12438,7 +12738,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12478,7 +12779,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12518,7 +12820,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12558,7 +12861,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12598,7 +12902,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12638,7 +12943,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12678,7 +12984,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12718,7 +13025,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -12752,7 +13060,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -12792,7 +13101,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2960,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -12847,7 +13157,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4933,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -12900,7 +13211,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 817,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -12953,7 +13265,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 7912,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13006,7 +13319,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3821,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13059,7 +13373,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5365,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13112,7 +13427,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4541,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13169,7 +13485,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4473,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13222,7 +13539,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6227,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13275,7 +13593,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 7229,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13328,7 +13647,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5315,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13381,7 +13701,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13445,7 +13766,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13498,7 +13820,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4921,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13551,7 +13874,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4625,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13604,7 +13928,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6696,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13657,7 +13982,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13710,7 +14036,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -13750,7 +14077,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -13790,7 +14118,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -13832,7 +14161,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -13873,8 +14203,10 @@
     "2026-12-28 (3 days)"
    ],
    "cardCount": 5,
-   "sidecarCardCount": 2,
-   "missingSidecarCount": 3,
+   "sidecarCardCount": 4,
+   "readableCardCount": 2,
+   "missingSidecarCount": 1,
+   "missingTextCount": 3,
    "missingSidecarOutlets": [
     "afr",
     "smh",
@@ -13882,8 +14214,8 @@
    ],
    "missingSidecarNotes": {
     "afr": "paywall",
-    "smh": "empty in body-text fetch probe",
-    "the-age": "empty in body-text fetch probe"
+    "smh": "sidecar row has no readable text (empty)",
+    "the-age": "sidecar row has no readable text (empty)"
    },
    "fullGroupComplete": true,
    "fullGroupAgree": false,
@@ -13920,7 +14252,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1854,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -13960,7 +14293,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1488,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -14002,7 +14336,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -14038,13 +14373,14 @@
      "headline": "Qantas launches first non-stop Las Vegas flight from Australia",
      "inBlockingPair": true,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
+      "status": "empty",
+      "reason": "empty",
+      "textKind": "none",
       "textChars": 0,
-      "weak": null
+      "weak": true,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -14078,13 +14414,14 @@
      "headline": "Qantas launches first non-stop Las Vegas flight from Australia",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
+      "status": "empty",
+      "reason": "empty",
+      "textKind": "none",
       "textChars": 0,
-      "weak": null
+      "weak": true,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -14126,7 +14463,9 @@
    ],
    "cardCount": 4,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 3,
+   "missingTextCount": 3,
    "missingSidecarOutlets": [
     "advertiser",
     "daily-telegraph",
@@ -14189,7 +14528,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5911,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -14242,7 +14582,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -14282,7 +14623,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -14322,7 +14664,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -14368,7 +14711,9 @@
    ],
    "cardCount": 15,
    "sidecarCardCount": 11,
+   "readableCardCount": 11,
    "missingSidecarCount": 4,
+   "missingTextCount": 4,
    "missingSidecarOutlets": [
     "afr",
     "the-australian"
@@ -14590,7 +14935,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3933,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -14662,7 +15008,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -14704,7 +15051,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 98,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -14757,7 +15105,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 81,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -14810,7 +15159,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6251,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -14872,7 +15222,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 90,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -14925,7 +15276,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 98,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -14978,7 +15330,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 81,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15031,7 +15384,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6251,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15093,7 +15447,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 90,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15146,7 +15501,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -15182,7 +15538,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -15222,7 +15579,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -15262,7 +15620,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6227,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15315,7 +15674,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4625,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15370,7 +15730,9 @@
    ],
    "cardCount": 26,
    "sidecarCardCount": 16,
+   "readableCardCount": 16,
    "missingSidecarCount": 10,
+   "missingTextCount": 10,
    "missingSidecarOutlets": [
     "afr",
     "courier-mail",
@@ -15604,7 +15966,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4156,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15657,7 +16020,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5673,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15710,7 +16074,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1262,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15763,7 +16128,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3434,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -15816,7 +16182,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -15856,7 +16223,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -15896,7 +16264,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -15940,7 +16309,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -15980,7 +16350,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4142,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16033,7 +16404,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 109,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16086,7 +16458,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 7014,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16139,7 +16512,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 112,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16192,7 +16566,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4142,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16245,7 +16620,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 109,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16298,7 +16674,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 7014,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16351,7 +16728,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 112,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16404,7 +16782,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -16444,7 +16823,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -16484,7 +16864,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -16524,7 +16905,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -16564,7 +16946,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4933,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16617,7 +17000,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4541,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16674,7 +17058,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16738,7 +17123,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4921,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -16791,7 +17177,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -16831,7 +17218,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -16875,7 +17263,9 @@
    ],
    "cardCount": 7,
    "sidecarCardCount": 7,
+   "readableCardCount": 7,
    "missingSidecarCount": 0,
+   "missingTextCount": 0,
    "missingSidecarOutlets": [],
    "missingSidecarNotes": {},
    "fullGroupComplete": true,
@@ -16996,7 +17386,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2479,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17049,7 +17440,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2915,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17102,7 +17494,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4867,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17155,7 +17548,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5315,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17208,7 +17602,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5285,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17261,7 +17656,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17314,7 +17710,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17369,7 +17766,9 @@
    ],
    "cardCount": 7,
    "sidecarCardCount": 3,
+   "readableCardCount": 3,
    "missingSidecarCount": 4,
+   "missingTextCount": 4,
    "missingSidecarOutlets": [
     "afr",
     "daily-telegraph",
@@ -17444,7 +17843,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3334,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17497,7 +17897,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2438,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17550,7 +17951,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -17594,7 +17996,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -17630,7 +18033,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -17670,7 +18074,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -17710,7 +18115,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5390,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17765,7 +18171,9 @@
    ],
    "cardCount": 14,
    "sidecarCardCount": 9,
+   "readableCardCount": 9,
    "missingSidecarCount": 5,
+   "missingTextCount": 5,
    "missingSidecarOutlets": [
     "courier-mail",
     "herald-sun",
@@ -17935,7 +18343,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2775,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -17995,7 +18404,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1264,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -18044,7 +18454,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3629,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -18093,7 +18504,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -18123,7 +18535,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -18159,7 +18572,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 107,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -18210,7 +18624,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5952,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -18259,7 +18674,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 107,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -18310,7 +18726,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5952,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -18359,7 +18776,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -18399,7 +18817,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -18429,7 +18848,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3611,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -18489,7 +18909,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3170,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -18538,7 +18959,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -18576,7 +18998,9 @@
    ],
    "cardCount": 5,
    "sidecarCardCount": 2,
+   "readableCardCount": 2,
    "missingSidecarCount": 3,
+   "missingTextCount": 3,
    "missingSidecarOutlets": [
     "afr",
     "the-australian"
@@ -18648,7 +19072,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2538,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -18701,7 +19126,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -18741,7 +19167,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -18777,7 +19204,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -18811,7 +19239,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5773,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -18877,7 +19306,9 @@
    ],
    "cardCount": 5,
    "sidecarCardCount": 3,
+   "readableCardCount": 3,
    "missingSidecarCount": 2,
+   "missingTextCount": 2,
    "missingSidecarOutlets": [
     "advertiser",
     "daily-telegraph"
@@ -18911,7 +19342,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 887,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -18945,7 +19377,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -18975,7 +19408,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -19009,7 +19443,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 89,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -19043,7 +19478,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 89,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -19079,7 +19515,9 @@
    ],
    "cardCount": 16,
    "sidecarCardCount": 9,
+   "readableCardCount": 9,
    "missingSidecarCount": 7,
+   "missingTextCount": 7,
    "missingSidecarOutlets": [
     "daily-telegraph",
     "herald-sun",
@@ -19182,7 +19620,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -19224,7 +19663,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -19254,7 +19694,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -19296,7 +19737,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -19326,7 +19768,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -19368,7 +19811,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 85,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -19410,7 +19854,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -19465,7 +19910,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4147,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -19507,7 +19953,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 85,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -19549,7 +19996,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -19604,7 +20052,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4147,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -19646,7 +20095,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -19688,7 +20138,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -19722,7 +20173,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2804,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -19788,7 +20240,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5663,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -19854,7 +20307,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -19886,7 +20340,9 @@
    ],
    "cardCount": 5,
    "sidecarCardCount": 4,
+   "readableCardCount": 4,
    "missingSidecarCount": 1,
+   "missingTextCount": 1,
    "missingSidecarOutlets": [
     "the-australian"
    ],
@@ -19918,7 +20374,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2382,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -19952,7 +20409,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4050,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -19986,7 +20444,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4050,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -20020,7 +20479,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -20054,7 +20514,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3649,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -20090,7 +20551,9 @@
    ],
    "cardCount": 16,
    "sidecarCardCount": 9,
+   "readableCardCount": 9,
    "missingSidecarCount": 7,
+   "missingTextCount": 7,
    "missingSidecarOutlets": [
     "daily-telegraph",
     "herald-sun",
@@ -20193,7 +20656,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -20235,7 +20699,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -20265,7 +20730,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -20307,7 +20773,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -20337,7 +20804,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -20379,7 +20847,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 85,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -20421,7 +20890,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -20476,7 +20946,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4147,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -20518,7 +20989,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 85,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -20560,7 +21032,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -20615,7 +21088,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4147,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -20657,7 +21131,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -20699,7 +21174,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -20733,7 +21209,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2804,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -20799,7 +21276,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5663,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -20865,7 +21343,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -20896,19 +21375,19 @@
     "wallsend"
    ],
    "cardCount": 8,
-   "sidecarCardCount": 0,
-   "missingSidecarCount": 8,
+   "sidecarCardCount": 1,
+   "readableCardCount": 1,
+   "missingSidecarCount": 7,
+   "missingTextCount": 7,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
     "daily-telegraph",
     "herald-sun",
     "mercury",
-    "the-australian",
-    "the-west-australian"
+    "the-australian"
    ],
    "missingSidecarNotes": {
-    "the-west-australian": "no sidecar row (not read or not stored)",
     "advertiser": "blocked_bot on every free route",
     "courier-mail": "blocked_bot on every free route",
     "daily-telegraph": "blocked_bot on every free route",
@@ -20927,7 +21406,24 @@
    "blockingPairAgreeDetail": {
     "complete": false
    },
-   "recoverySummary": [],
+   "recoverySummary": [
+    {
+     "field": "place",
+     "value": {
+      "key": "wallsend",
+      "surface": "Wallsend",
+      "type": "place"
+     },
+     "sourceOutlet": "the-west-australian",
+     "sidecarField": "text",
+     "extractor": "bodytext_fields.place",
+     "weak": false,
+     "cards": 1,
+     "links": [
+      "https://thewest.com.au/news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun-c-23343901"
+     ]
+    }
+   ],
    "cards": [
     {
      "link": "https://thewest.com.au/news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun-c-23343901",
@@ -20935,13 +21431,14 @@
      "headline": "Police arrest driver after man allegedly stabbed in chest with spear gun",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
-      "textChars": 0,
-      "weak": null
+      "status": "ok",
+      "reason": "ok",
+      "textKind": "full",
+      "textChars": 729,
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -20950,11 +21447,26 @@
       "day": "2026-12-27"
      },
      "observedBlockingField": null,
-     "recovered": {},
+     "recovered": {
+      "place": {
+       "value": {
+        "key": "wallsend",
+        "surface": "Wallsend",
+        "type": "place"
+       },
+       "sourceOutlet": "the-west-australian",
+       "sidecarField": "text",
+       "extractor": "bodytext_fields.place",
+       "sentence": "A man has been charged after another man was allegedly wounded in the chest with a spear gun at a Wallsend service station on Sunday morning.",
+       "weak": false
+      }
+     },
      "resulting": {
       "subject": null,
       "action": "arrest",
-      "place": [],
+      "place": [
+       "wallsend"
+      ],
       "day": "2026-12-27"
      },
      "weakRecovered": false
@@ -20971,7 +21483,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21007,7 +21520,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21043,7 +21557,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21073,7 +21588,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -21115,7 +21631,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21145,7 +21662,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21181,7 +21699,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21213,7 +21732,9 @@
    ],
    "cardCount": 6,
    "sidecarCardCount": 0,
+   "readableCardCount": 0,
    "missingSidecarCount": 6,
+   "missingTextCount": 6,
    "missingSidecarOutlets": [
     "afr",
     "courier-mail",
@@ -21255,7 +21776,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21291,7 +21813,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21325,7 +21848,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21359,7 +21883,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21393,7 +21918,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21423,7 +21949,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21459,7 +21986,9 @@
    ],
    "cardCount": 7,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 6,
+   "missingTextCount": 6,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -21501,7 +22030,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 976,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -21541,7 +22071,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21571,7 +22102,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21601,7 +22133,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21631,7 +22164,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -21673,7 +22207,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -21715,7 +22250,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21747,7 +22283,9 @@
    ],
    "cardCount": 4,
    "sidecarCardCount": 0,
+   "readableCardCount": 0,
    "missingSidecarCount": 4,
+   "missingTextCount": 4,
    "missingSidecarOutlets": [
     "advertiser",
     "afr",
@@ -21785,7 +22323,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21815,7 +22354,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -21851,7 +22391,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21881,7 +22422,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -21913,7 +22455,9 @@
    ],
    "cardCount": 9,
    "sidecarCardCount": 7,
+   "readableCardCount": 7,
    "missingSidecarCount": 2,
+   "missingTextCount": 2,
    "missingSidecarOutlets": [
     "daily-telegraph"
    ],
@@ -22010,7 +22554,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1120,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -22055,7 +22600,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 729,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -22097,7 +22643,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 869,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -22139,7 +22686,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1524,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -22184,7 +22732,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -22226,7 +22775,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -22268,7 +22818,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 118,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -22313,7 +22864,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 118,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -22358,7 +22910,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1232,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -22403,16 +22956,16 @@
     "<missing>"
    ],
    "cardCount": 4,
-   "sidecarCardCount": 0,
-   "missingSidecarCount": 4,
+   "sidecarCardCount": 1,
+   "readableCardCount": 1,
+   "missingSidecarCount": 3,
+   "missingTextCount": 3,
    "missingSidecarOutlets": [
     "advertiser",
     "herald-sun",
-    "mercury",
-    "the-west-australian"
+    "mercury"
    ],
    "missingSidecarNotes": {
-    "the-west-australian": "no sidecar row (not read or not stored)",
     "advertiser": "blocked_bot on every free route",
     "herald-sun": "blocked_bot on every free route",
     "mercury": "blocked_bot on every free route"
@@ -22436,13 +22989,14 @@
      "headline": "Boyden George: Tributes flow for 18yo who died in devastating crash in South Trayning that also killed 14yo",
      "inBlockingPair": true,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
-      "textChars": 0,
-      "weak": null
+      "status": "ok",
+      "reason": "ok",
+      "textKind": "full",
+      "textChars": 6330,
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -22482,7 +23036,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -22512,7 +23067,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -22548,7 +23104,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -22586,7 +23143,9 @@
    ],
    "cardCount": 8,
    "sidecarCardCount": 4,
+   "readableCardCount": 4,
    "missingSidecarCount": 4,
+   "missingTextCount": 4,
    "missingSidecarOutlets": [
     "afr",
     "daily-telegraph",
@@ -22715,7 +23274,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1976,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -22760,7 +23320,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -22790,7 +23351,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -22820,7 +23382,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -22856,7 +23419,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -22892,7 +23456,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2529,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -22937,7 +23502,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2529,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -22982,7 +23548,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3558,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -23066,7 +23633,9 @@
    ],
    "cardCount": 5,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 4,
+   "missingTextCount": 4,
    "missingSidecarOutlets": [
     "afr",
     "herald-sun",
@@ -23119,7 +23688,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -23149,7 +23719,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -23179,7 +23750,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -23215,7 +23787,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -23251,7 +23824,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6576,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -23317,7 +23891,9 @@
    ],
    "cardCount": 6,
    "sidecarCardCount": 5,
+   "readableCardCount": 5,
    "missingSidecarCount": 1,
+   "missingTextCount": 1,
    "missingSidecarOutlets": [
     "courier-mail"
    ],
@@ -23394,7 +23970,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6776,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -23454,7 +24031,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2136,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -23490,7 +24068,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -23526,7 +24105,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4623,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -23562,7 +24142,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4623,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -23598,7 +24179,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5972,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -23651,7 +24233,9 @@
    ],
    "cardCount": 19,
    "sidecarCardCount": 10,
+   "readableCardCount": 10,
    "missingSidecarCount": 9,
+   "missingTextCount": 9,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -23946,7 +24530,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4123,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24014,7 +24599,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2637,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24082,7 +24668,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3775,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24142,7 +24729,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2810,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24202,7 +24790,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24242,7 +24831,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24278,7 +24868,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24314,7 +24905,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24350,7 +24942,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24386,7 +24979,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24422,7 +25016,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24458,7 +25053,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6043,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24518,7 +25114,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6739,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24586,7 +25183,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6043,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24646,7 +25244,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6739,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24714,7 +25313,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2927,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24774,7 +25374,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5424,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -24834,7 +25435,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24870,7 +25472,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -24908,7 +25511,9 @@
    ],
    "cardCount": 3,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 2,
+   "missingTextCount": 2,
    "missingSidecarOutlets": [
     "courier-mail",
     "herald-sun"
@@ -24971,7 +25576,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2148,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -25039,7 +25645,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -25075,7 +25682,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -25113,7 +25721,9 @@
    ],
    "cardCount": 2,
    "sidecarCardCount": 2,
+   "readableCardCount": 2,
    "missingSidecarCount": 0,
+   "missingTextCount": 0,
    "missingSidecarOutlets": [],
    "missingSidecarNotes": {},
    "fullGroupComplete": false,
@@ -25174,7 +25784,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1732,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -25223,7 +25834,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1519,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -25284,8 +25896,10 @@
     "<missing>"
    ],
    "cardCount": 9,
-   "sidecarCardCount": 0,
-   "missingSidecarCount": 9,
+   "sidecarCardCount": 3,
+   "readableCardCount": 1,
+   "missingSidecarCount": 6,
+   "missingTextCount": 8,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -25293,16 +25907,14 @@
     "mercury",
     "smh",
     "the-age",
-    "the-australian",
-    "the-west-australian"
+    "the-australian"
    ],
    "missingSidecarNotes": {
-    "the-west-australian": "no sidecar row (not read or not stored)",
     "advertiser": "blocked_bot on every free route",
     "courier-mail": "blocked_bot on every free route",
     "herald-sun": "blocked_bot on every free route",
-    "smh": "empty in body-text fetch probe",
-    "the-age": "empty in body-text fetch probe",
+    "smh": "sidecar row has no readable text (empty)",
+    "the-age": "sidecar row has no readable text (empty)",
     "the-australian": "blocked_bot on every free route",
     "mercury": "blocked_bot on every free route"
    },
@@ -25325,13 +25937,14 @@
      "headline": "Elderly woman dies after man pulled from house fire in Logan",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
-      "textChars": 0,
-      "weak": null
+      "status": "ok",
+      "reason": "ok",
+      "textKind": "full",
+      "textChars": 1027,
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -25373,7 +25986,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -25415,7 +26029,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -25457,7 +26072,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -25499,7 +26115,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -25535,13 +26152,14 @@
      "headline": "Mum dead, son fighting for life after house fire south of Brisbane",
      "inBlockingPair": true,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
+      "status": "empty",
+      "reason": "empty",
+      "textKind": "none",
       "textChars": 0,
-      "weak": null
+      "weak": true,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -25571,13 +26189,14 @@
      "headline": "Mum dead, son fighting for life after house fire south of Brisbane",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
+      "status": "empty",
+      "reason": "empty",
+      "textKind": "none",
       "textChars": 0,
-      "weak": null
+      "weak": true,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -25613,7 +26232,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -25655,7 +26275,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -25699,7 +26320,9 @@
    ],
    "cardCount": 2,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 1,
+   "missingTextCount": 1,
    "missingSidecarOutlets": [
     "the-australian"
    ],
@@ -25731,7 +26354,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1491,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -25765,7 +26389,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -25801,7 +26426,9 @@
    ],
    "cardCount": 2,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 1,
+   "missingTextCount": 1,
    "missingSidecarOutlets": [
     "mercury"
    ],
@@ -25846,7 +26473,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2925,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -25889,7 +26517,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -25925,7 +26554,9 @@
    ],
    "cardCount": 7,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 6,
+   "missingTextCount": 6,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -25980,7 +26611,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1085,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -26029,7 +26661,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26059,7 +26692,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26093,7 +26727,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26123,7 +26758,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26153,7 +26789,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -26193,7 +26830,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -26235,7 +26873,9 @@
    ],
    "cardCount": 4,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 3,
+   "missingTextCount": 3,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -26288,7 +26928,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2114,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -26333,7 +26974,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26363,7 +27005,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26393,7 +27036,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26425,7 +27069,9 @@
    ],
    "cardCount": 3,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 2,
+   "missingTextCount": 2,
    "missingSidecarOutlets": [
     "advertiser",
     "herald-sun"
@@ -26492,7 +27138,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2753,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -26556,7 +27203,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26586,7 +27234,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -26624,7 +27273,9 @@
    ],
    "cardCount": 7,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 6,
+   "missingTextCount": 6,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -26666,7 +27317,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 672,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -26706,7 +27358,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26736,7 +27389,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26766,7 +27420,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26796,7 +27451,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -26826,7 +27482,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -26866,7 +27523,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -26908,7 +27566,9 @@
    ],
    "cardCount": 5,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 4,
+   "missingTextCount": 4,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -26946,7 +27606,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3214,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -26980,7 +27641,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -27010,7 +27672,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -27044,7 +27707,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -27078,7 +27742,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -27114,7 +27779,9 @@
    ],
    "cardCount": 2,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 1,
+   "missingTextCount": 1,
    "missingSidecarOutlets": [
     "afr"
    ],
@@ -27163,7 +27830,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2109,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -27216,7 +27884,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -27254,7 +27923,9 @@
    ],
    "cardCount": 4,
    "sidecarCardCount": 3,
+   "readableCardCount": 3,
    "missingSidecarCount": 1,
+   "missingTextCount": 1,
    "missingSidecarOutlets": [
     "advertiser"
    ],
@@ -27368,7 +28039,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1442,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -27432,7 +28104,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -27468,7 +28141,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 8000,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -27532,7 +28206,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2771,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -27598,7 +28273,9 @@
    ],
    "cardCount": 2,
    "sidecarCardCount": 2,
+   "readableCardCount": 2,
    "missingSidecarCount": 0,
+   "missingTextCount": 0,
    "missingSidecarOutlets": [],
    "missingSidecarNotes": {},
    "fullGroupComplete": true,
@@ -27701,7 +28378,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 3176,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -27775,7 +28453,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 131,
-      "weak": true
+      "weak": true,
+      "hasText": true
      },
      "current": {
       "subject": null,
@@ -27851,7 +28530,9 @@
    ],
    "cardCount": 6,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 5,
+   "missingTextCount": 5,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -27908,7 +28589,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1776,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -27957,7 +28639,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -27991,7 +28674,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -28025,7 +28709,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -28059,7 +28744,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -28093,7 +28779,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -28129,7 +28816,9 @@
    ],
    "cardCount": 7,
    "sidecarCardCount": 2,
+   "readableCardCount": 2,
    "missingSidecarCount": 5,
+   "missingTextCount": 5,
    "missingSidecarOutlets": [
     "advertiser",
     "courier-mail",
@@ -28201,7 +28890,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2442,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -28265,7 +28955,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2271,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -28318,7 +29009,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -28354,7 +29046,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -28390,7 +29083,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -28426,7 +29120,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -28456,7 +29151,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -28494,7 +29190,9 @@
    ],
    "cardCount": 3,
    "sidecarCardCount": 3,
+   "readableCardCount": 3,
    "missingSidecarCount": 0,
+   "missingTextCount": 0,
    "missingSidecarOutlets": [],
    "missingSidecarNotes": {},
    "fullGroupComplete": true,
@@ -28609,7 +29307,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 2030,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -28681,7 +29380,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5448,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -28732,7 +29432,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5448,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -28785,7 +29486,9 @@
    ],
    "cardCount": 4,
    "sidecarCardCount": 3,
+   "readableCardCount": 3,
    "missingSidecarCount": 1,
+   "missingTextCount": 1,
    "missingSidecarOutlets": [
     "the-australian"
    ],
@@ -28914,7 +29617,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5471,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -28978,7 +29682,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5564,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -29042,7 +29747,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 5564,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -29106,7 +29812,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -29142,7 +29849,9 @@
    ],
    "cardCount": 3,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 2,
+   "missingTextCount": 2,
    "missingSidecarOutlets": [
     "the-australian"
    ],
@@ -29192,7 +29901,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -29232,7 +29942,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -29272,7 +29983,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 4407,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -29323,7 +30035,9 @@
    ],
    "cardCount": 2,
    "sidecarCardCount": 0,
+   "readableCardCount": 0,
    "missingSidecarCount": 2,
+   "missingTextCount": 2,
    "missingSidecarOutlets": [
     "afr",
     "the-australian"
@@ -29357,7 +30071,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -29397,7 +30112,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -29439,7 +30155,9 @@
    ],
    "cardCount": 3,
    "sidecarCardCount": 1,
+   "readableCardCount": 1,
    "missingSidecarCount": 2,
+   "missingTextCount": 2,
    "missingSidecarOutlets": [
     "advertiser",
     "daily-telegraph"
@@ -29496,7 +30214,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 1827,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -29547,7 +30266,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -29587,7 +30307,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -29628,19 +30349,17 @@
     "team:manchester_united"
    ],
    "cardCount": 6,
-   "sidecarCardCount": 0,
-   "missingSidecarCount": 6,
+   "sidecarCardCount": 6,
+   "readableCardCount": 4,
+   "missingSidecarCount": 0,
+   "missingTextCount": 2,
    "missingSidecarOutlets": [
-    "guardian-au",
     "smh",
-    "the-age",
-    "the-west-australian"
+    "the-age"
    ],
    "missingSidecarNotes": {
-    "the-west-australian": "no sidecar row (not read or not stored)",
-    "smh": "empty in body-text fetch probe",
-    "the-age": "empty in body-text fetch probe",
-    "guardian-au": "no sidecar row (not read or not stored)"
+    "smh": "sidecar row has no readable text (empty)",
+    "the-age": "sidecar row has no readable text (empty)"
    },
    "fullGroupComplete": false,
    "fullGroupAgree": false,
@@ -29653,7 +30372,104 @@
    "blockingPairAgreeDetail": {
     "complete": false
    },
-   "recoverySummary": [],
+   "recoverySummary": [
+    {
+     "field": "observed:subject",
+     "value": {
+      "key": "marcus_rashford",
+      "surface": "Marcus Rashford",
+      "type": "person"
+     },
+     "sourceOutlet": "guardian-au",
+     "sidecarField": "text",
+     "extractor": "bodytext_fields.subject",
+     "weak": false,
+     "cards": 1,
+     "links": [
+      "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report"
+     ]
+    },
+    {
+     "field": "observed:subject",
+     "value": {
+      "key": "marcus_rashford",
+      "surface": "Marcus Rashford",
+      "type": "person"
+     },
+     "sourceOutlet": "the-west-australian",
+     "sidecarField": "text",
+     "extractor": "bodytext_fields.subject",
+     "weak": false,
+     "cards": 1,
+     "links": [
+      "https://thewest.com.au/sport/soccer/man-utd-off-the-bottom-as-rashford-ends-goal-drought-c-23344939"
+     ]
+    },
+    {
+     "field": "observed:subject",
+     "value": {
+      "key": "marcus_rashford",
+      "surface": "Rashford",
+      "type": "person"
+     },
+     "sourceOutlet": "guardian-au",
+     "sidecarField": "text",
+     "extractor": "bodytext_fields.subject",
+     "weak": false,
+     "cards": 1,
+     "links": [
+      "https://www.theguardian.com/football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack"
+     ]
+    },
+    {
+     "field": "observed:subject",
+     "value": {
+      "key": "old_trafford",
+      "surface": "Old Trafford",
+      "type": "person"
+     },
+     "sourceOutlet": "guardian-au",
+     "sidecarField": "text",
+     "extractor": "bodytext_fields.subject",
+     "weak": false,
+     "cards": 1,
+     "links": [
+      "https://www.theguardian.com/football/live/2026/dec/27/manchester-united-v-nottingham-forest-premier-league-live"
+     ]
+    },
+    {
+     "field": "place",
+     "value": {
+      "key": "england",
+      "surface": "England",
+      "type": "country"
+     },
+     "sourceOutlet": "guardian-au",
+     "sidecarField": "text",
+     "extractor": "bodytext_fields.place",
+     "weak": false,
+     "cards": 1,
+     "links": [
+      "https://www.theguardian.com/football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack"
+     ]
+    },
+    {
+     "field": "place",
+     "value": {
+      "key": "newcastle",
+      "surface": "Newcastle",
+      "type": "place"
+     },
+     "sourceOutlet": "the-west-australian",
+     "sidecarField": "text",
+     "extractor": "bodytext_fields.place",
+     "weak": false,
+     "cards": 1,
+     "links": [
+      "https://thewest.com.au/sport/soccer/man-utd-off-the-bottom-as-rashford-ends-goal-drought-c-23344939"
+     ]
+    }
+   ],
    "cards": [
     {
      "link": "https://thewest.com.au/sport/soccer/man-utd-off-the-bottom-as-rashford-ends-goal-drought-c-23344939",
@@ -29661,13 +30477,14 @@
      "headline": "Man Utd off the bottom as Rashford ends goal drought",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
-      "textChars": 0,
-      "weak": null
+      "status": "ok",
+      "reason": "ok",
+      "textKind": "full",
+      "textChars": 2625,
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -29678,15 +30495,43 @@
       "place": [],
       "day": "2026-12-27"
      },
-     "observedBlockingField": null,
-     "recovered": {},
+     "observedBlockingField": {
+      "field": "subject",
+      "value": {
+       "type": "person",
+       "key": "marcus_rashford",
+       "surface": "Marcus Rashford"
+      },
+      "sourceOutlet": "the-west-australian",
+      "sidecarField": "text",
+      "extractor": "bodytext_fields.subject",
+      "sentence": "Marcus Rashford's first Manchester United goal in more than two years has helped Mauricio Pochettino's side beat Nottingham Forest and move out of the Premier League relegation zone.",
+      "weak": false,
+      "used": false
+     },
+     "recovered": {
+      "place": {
+       "value": {
+        "key": "newcastle",
+        "surface": "Newcastle",
+        "type": "place"
+       },
+       "sourceOutlet": "the-west-australian",
+       "sidecarField": "text",
+       "extractor": "bodytext_fields.place",
+       "sentence": "With second-place Manchester City beating Newcastle 2-1 on Saturday, Arsenal's lead has been trimmed to four points this weekend.",
+       "weak": false
+      }
+     },
      "resulting": {
       "subject": [
        "person",
        "marcus_rashford"
       ],
       "action": "match_result",
-      "place": [],
+      "place": [
+       "newcastle"
+      ],
       "day": "2026-12-27"
      },
      "weakRecovered": false
@@ -29697,13 +30542,14 @@
      "headline": "Rashford snaps goal drought to lift Man United",
      "inBlockingPair": true,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
+      "status": "empty",
+      "reason": "empty",
+      "textKind": "none",
       "textChars": 0,
-      "weak": null
+      "weak": true,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -29733,13 +30579,14 @@
      "headline": "Rashford snaps goal drought to lift Man United",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
+      "status": "empty",
+      "reason": "empty",
+      "textKind": "none",
       "textChars": 0,
-      "weak": null
+      "weak": true,
+      "hasText": false
      },
      "current": {
       "subject": [
@@ -29769,13 +30616,14 @@
      "headline": "Freedom and desire: Pochettino instils new belief in Manchester United attack | Will Unwin",
      "inBlockingPair": true,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
-      "textChars": 0,
-      "weak": null
+      "status": "ok",
+      "reason": "ok",
+      "textKind": "full",
+      "textChars": 4961,
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -29786,15 +30634,43 @@
       "place": [],
       "day": "2026-12-27"
      },
-     "observedBlockingField": null,
-     "recovered": {},
+     "observedBlockingField": {
+      "field": "subject",
+      "value": {
+       "type": "person",
+       "key": "marcus_rashford",
+       "surface": "Rashford"
+      },
+      "sourceOutlet": "guardian-au",
+      "sidecarField": "text",
+      "extractor": "bodytext_fields.subject",
+      "sentence": "Fernandes and Rashford among those to show they are up for relegation battle in win against Nottingham Forest When the pitchside announcer declares Old Trafford as “the Theatre of Dreams” there are many raised eyebrows…",
+      "weak": false,
+      "used": false
+     },
+     "recovered": {
+      "place": {
+       "value": {
+        "key": "england",
+        "surface": "England",
+        "type": "country"
+       },
+       "sourceOutlet": "guardian-au",
+       "sidecarField": "text",
+       "extractor": "bodytext_fields.place",
+       "sentence": "The England international prefers to play on the left and cut in, which in fairness is how his goal arrived, coming from a set piece and some incredibly lazy defending.",
+       "weak": false
+      }
+     },
      "resulting": {
       "subject": [
        "team",
        "manchester_united"
       ],
       "action": "match_result",
-      "place": [],
+      "place": [
+       "england"
+      ],
       "day": "2026-12-27"
      },
      "weakRecovered": false
@@ -29805,13 +30681,14 @@
      "headline": "Manchester United off the bottom after Tielemans and Rashford floor Nottingham Forest",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
-      "textChars": 0,
-      "weak": null
+      "status": "ok",
+      "reason": "ok",
+      "textKind": "full",
+      "textChars": 4920,
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -29822,7 +30699,20 @@
       "place": [],
       "day": "2026-12-27"
      },
-     "observedBlockingField": null,
+     "observedBlockingField": {
+      "field": "subject",
+      "value": {
+       "type": "person",
+       "key": "marcus_rashford",
+       "surface": "Marcus Rashford"
+      },
+      "sourceOutlet": "guardian-au",
+      "sidecarField": "text",
+      "extractor": "bodytext_fields.subject",
+      "sentence": "Marcus Rashford’s first goal for Manchester United in more than two years arrived on 51 minutes, sealed a third league victory of the season, and lifted Mauricio Pochettino’s team off the bottom of the Premier League.",
+      "weak": false,
+      "used": false
+     },
      "recovered": {},
      "resulting": {
       "subject": [
@@ -29841,13 +30731,14 @@
      "headline": "Manchester United v Nottingham Forest: Premier League – live",
      "inBlockingPair": false,
      "sidecar": {
-      "present": false,
+      "present": true,
       "sidecarField": "text",
-      "status": null,
-      "reason": null,
-      "textKind": null,
-      "textChars": 0,
-      "weak": null
+      "status": "ok",
+      "reason": "ok",
+      "textKind": "full",
+      "textChars": 8000,
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -29858,7 +30749,20 @@
       "place": [],
       "day": "2026-12-27"
      },
-     "observedBlockingField": null,
+     "observedBlockingField": {
+      "field": "subject",
+      "value": {
+       "type": "person",
+       "key": "old_trafford",
+       "surface": "Old Trafford"
+      },
+      "sourceOutlet": "guardian-au",
+      "sidecarField": "text",
+      "extractor": "bodytext_fields.subject",
+      "sentence": "Our correspondent at Old Trafford, Jamie Jackson, has filed his match report.",
+      "weak": false,
+      "used": false
+     },
      "recovered": {},
      "resulting": {
       "subject": [
@@ -29885,7 +30789,9 @@
    ],
    "cardCount": 3,
    "sidecarCardCount": 2,
+   "readableCardCount": 2,
    "missingSidecarCount": 1,
+   "missingTextCount": 1,
    "missingSidecarOutlets": [
     "the-australian"
    ],
@@ -29950,7 +30856,8 @@
       "reason": null,
       "textKind": null,
       "textChars": 0,
-      "weak": null
+      "weak": null,
+      "hasText": false
      },
      "current": {
       "subject": null,
@@ -29984,7 +30891,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 817,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [
@@ -30037,7 +30945,8 @@
       "reason": "ok",
       "textKind": null,
       "textChars": 6696,
-      "weak": false
+      "weak": false,
+      "hasText": true
      },
      "current": {
       "subject": [

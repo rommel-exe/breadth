@@ -22,7 +22,8 @@ def norm(s):
 
 
 def main():
-    rows = B.load_sidecar()
+    legacy_path = ROOT / 'docs' / 'data' / 'bodytext' / '2026-12-29.jsonl.gz'
+    rows = {k: v for k, v in B.load_sidecar(legacy_path).items() if 'textKind' not in v}
     al = E.load_aliases()
     acts = E.load_actions()
     assert len(rows) == 194, len(rows)

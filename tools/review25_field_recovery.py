@@ -219,7 +219,8 @@ def main():
                 'outlet': art.get('outlet') or (row or {}).get('outlet'),
                 'headline': art.get('title'),
                 'inBlockingPair': link in pair_links,
-                'sidecar': meta,
+                'sidecar': {**meta, 'hasText': bool(
+                    row and row.get('status') == 'ok' and str(row.get('text') or '').strip())},
                 'current': current,
                 'observedBlockingField': observed,
                 'recovered': recovered,
@@ -262,13 +263,18 @@ def main():
             'cards': len(v), 'links': v,
         } for k, v in sorted(summary.items())]
 
-        missing_cards = [c for c in card_rows if not c['sidecar']['present']]
+        missing_cards = [c for c in card_rows if not c['sidecar'].get('hasText')]
+        no_row_cards = [c for c in card_rows if not c['sidecar']['present']]
         missing_outlets = sorted({str(c['outlet'] or 'unknown') for c in missing_cards})
         missing_notes = {}
         for c in missing_cards:
             outlet = str(c['outlet'] or 'unknown')
-            missing_notes[outlet] = OUTLET_BLOCK_NOTE.get(
-                outlet, 'no sidecar row (not read or not stored)')
+            if c['sidecar']['present']:
+                missing_notes[outlet] = 'sidecar row has no readable text (' + str(
+                    c['sidecar'].get('reason') or c['sidecar'].get('status') or 'no text') + ')'
+            else:
+                missing_notes[outlet] = OUTLET_BLOCK_NOTE.get(
+                    outlet, 'no sidecar row (not read or not stored)')
         result_rows.append({
             'group': gid,
             'cause': cause,
@@ -278,7 +284,9 @@ def main():
             'blockingValues': brow.get('blockingValues'),
             'cardCount': len(card_rows),
             'sidecarCardCount': sum(1 for c in card_rows if c['sidecar']['present']),
-            'missingSidecarCount': len(missing_cards),
+            'readableCardCount': sum(1 for c in card_rows if c['sidecar'].get('hasText')),
+            'missingSidecarCount': len(no_row_cards),
+            'missingTextCount': len(missing_cards),
             'missingSidecarOutlets': missing_outlets,
             'missingSidecarNotes': missing_notes,
             'fullGroupComplete': full_complete,
@@ -298,7 +306,9 @@ def main():
             'groups': len(rows),
             'cards': sum(r['cardCount'] for r in rows),
             'cardsWithSidecar': sum(r['sidecarCardCount'] for r in rows),
+            'cardsWithReadableText': sum(r['readableCardCount'] for r in rows),
             'cardsWithoutSidecar': sum(r['missingSidecarCount'] for r in rows),
+            'cardsWithoutReadableText': sum(r['missingTextCount'] for r in rows),
             'fullGroupComplete': sum(1 for r in rows if r['fullGroupComplete']),
             'fullGroupAgree': sum(1 for r in rows if r['fullGroupAgree']),
             'blockingPairComplete': sum(1 for r in rows if r['blockingPairComplete']),
@@ -318,7 +328,8 @@ def main():
         'review': 25,
         'branch': 'review25/best-combo',
         'baseCommit': 'b6e93ba',
-        'sidecarFile': str(R.DEFAULT_SIDECAR.relative_to(ROOT)),
+        'sidecarFile': 'docs/data/bodytext/*.jsonl.gz',
+        'sidecarFiles': [p.name for p in sorted(R.B.sidecar_files())],
         'sidecarRows': len(sidecar),
         'sidecarStatusCounts': dict(collections.Counter(
             str(r.get('status')) for r in sidecar.values())),
@@ -348,7 +359,7 @@ def main():
             'News Corp outlets (advertiser, courier-mail, daily-telegraph, herald-sun, mercury, the-australian) returned 403 blocked_bot on normal, AMP and host-toggle routes in the body-text fetch. Need a new readable source or licensed feed/API; no free fetch route worked.',
             'AFR bodies were paywalled. Need a subscription/API source or another outlet copy.',
             'Some SMH and The Age pages returned empty HTML to the fetcher. Need a different fetch route or parser/layout change for those page templates.',
-            'The sidecar stores only successful ok rows (194 rows). Links with no sidecar row cannot be recovered from this sidecar; a new fetch run must store blocked rows and retry with another route.',
+            'Backfill now writes 15 per-day sidecar files with 446 rows: 376 ok with text and 70 empty with no text. Links with no sidecar row or an empty row have no text; retry with another fetch route or parser, or use a new source.',
             'The extractor reads subject from the lead sentence, action from the first three sentences, place from the earliest specific place, and day from explicit date patterns matching a headline token. A field not stated in those spans needs a layout change or a new source; it must not be invented.',
         ],
         'rows': result_rows,
@@ -359,8 +370,9 @@ def main():
     lines = [
         '# Review 25 field recovery table',
         '',
-        f"Branch `review25/best-combo` (base `b6e93ba`). Sidecar: `{doc['sidecarFile']}` "
-        f"({doc['sidecarRows']} rows, all status `ok`; weak standfirst rows: {doc['sidecarWeakRows']}).",
+        f"Branch `review25/best-combo`. Sidecar files: `{doc['sidecarFile']}` "
+        f"({len(doc.get('sidecarFiles') or [])} files, {doc['sidecarRows']} rows). "
+        f"Status counts: {doc['sidecarStatusCounts']}. Weak standfirst rows: {doc['sidecarWeakRows']}.",
         '',
         'The prior blocking table has **40 data-blocked groups**: 27 missing subject, '
         '5 subject disagree, 3 missing action and 5 place veto. The 7 missing-place '
@@ -373,7 +385,7 @@ def main():
         '',
         '## Counts after body-text recovery',
         '',
-        '| Set | Groups | Cards with sidecar | Cards without sidecar | All 4 fields complete on all cards | All 4 agree across all cards | Blocking pair complete | Blocking pair agrees | Blocking pair agrees (no weak text) |',
+        '| Set | Groups | Cards with readable text | Cards without readable text | All 4 fields complete on all cards | All 4 agree across all cards | Blocking pair complete | Blocking pair agrees | Blocking pair agrees (no weak text) |',
         '|---|---:|---:|---:|---:|---:|---:|---:|---:|',
     ]
     for label, key in [
@@ -384,7 +396,7 @@ def main():
     ]:
         s = doc['counts'][key]
         lines.append(
-            f"| {label} | {s['groups']} | {s['cardsWithSidecar']} | {s['cardsWithoutSidecar']} | "
+            f"| {label} | {s['groups']} | {s['cardsWithReadableText']} | {s['cardsWithoutReadableText']} | "
             f"{s['fullGroupComplete']} | {s['fullGroupAgree']} | {s['blockingPairComplete']} | "
             f"{s['blockingPairAgree']} | {s['blockingPairAgreeStrongOnly']} |")
     lines += [
@@ -421,7 +433,7 @@ def main():
         '',
         '## One row per blocked group',
         '',
-        '| Group | Cause / blocking field | Body text gave (value; source outlet; sidecar field -> extractor; weak) | All 4 agree across all cards? | Blocking pair agrees? | Cards with sidecar | Missing sidecar outlets (known reason) |',
+        '| Group | Cause / blocking field | Body text gave (value; source outlet; sidecar field -> extractor; weak) | All 4 agree across all cards? | Blocking pair agrees? | Cards with readable text | Cards without readable text (known reason) |',
         '|---:|---|---|---|---|---:|---|',
     ]
     for r in result_rows:
@@ -445,7 +457,7 @@ def main():
         pair_msg = ('Yes' if r['blockingPairAgreeStrongOnly'] else 'Yes (weak)') if r['blockingPairAgree'] else 'No'
         lines.append(
             f"| G{r['group']} | {r['cause']} / {r['blockedField']} | {gave} | {full_msg} | "
-            f"{pair_msg} | {r['sidecarCardCount']}/{r['cardCount']} | {missing} |")
+            f"{pair_msg} | {r['readableCardCount']}/{r['cardCount']} | {missing} |")
     lines += [
         '',
         'The JSON file has the full per-card evidence: headline, current fields, '

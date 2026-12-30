@@ -22,7 +22,13 @@ except ImportError:  # direct import when collector/ is on sys.path
     from place_hierarchy import normalize_place_key, place_known, places_conflict
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SIDECAR = ROOT / 'docs' / 'data' / 'bodytext' / '2026-12-29.jsonl.gz'
+SIDECAR_DIR = ROOT / 'docs' / 'data' / 'bodytext'
+DEFAULT_SIDECAR = SIDECAR_DIR / '2026-12-29.jsonl.gz'
+
+
+def sidecar_files(directory=None) -> list[Path]:
+    folder = Path(directory) if directory else SIDECAR_DIR
+    return sorted(folder.glob('*.jsonl.gz')) if folder.exists() else []
 
 MONTHS = {m: i for i, m in enumerate(
     ['january', 'february', 'march', 'april', 'may', 'june', 'july',
@@ -49,15 +55,25 @@ ORG_SUFFIX_RE = re.compile(
 
 
 def load_sidecar(path=None) -> dict:
-    target = Path(path) if path else DEFAULT_SIDECAR
+    """Load sidecar rows keyed by link; no path loads every per-day file."""
+    if path is None:
+        targets = sidecar_files()
+    else:
+        target = Path(path)
+        targets = sidecar_files(target) if target.is_dir() else [target]
     rows = {}
-    with gzip.open(target, 'rt', encoding='utf-8') as handle:
-        for line in handle:
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            if row.get('link'):
-                rows[row['link']] = row
+    for target in targets:
+        with gzip.open(target, 'rt', encoding='utf-8') as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                link = row.get('link') or row.get('url')
+                if not link:
+                    continue
+                if not row.get('link'):
+                    row = dict(row, link=link)
+                rows[link] = row
     return rows
 
 
@@ -70,7 +86,12 @@ def is_weak(row: dict) -> bool:
     """
     kind = row.get('textKind')
     if kind:
-        return str(kind).lower() == 'standfirst'
+        low = str(kind).lower()
+        if low in ('full', 'body'):
+            return False
+        if low in ('standfirst', 'none'):
+            return True
+        return low == 'standfirst'
     return len(str(row.get('text') or '').strip()) < 250
 
 
