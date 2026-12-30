@@ -118,8 +118,20 @@ jobs:
         run: python tests/round45_merge_candidates.py --deployed-url https://rommel-exe.github.io/breadth/
       - name: Stage 2B event engine alias, per-action, no-empty-key and hand-read merge tests
         run: python tests/event_2b_test.py
-      - name: Stage 2B fixture measurement and gate report (gate reports failure until recall work is complete)
-        run: python tools/event_2b_measure.py --fetch --write-report
+      - name: Stage 2B fixture measurement and gate report (prints numbers on every branch; blocks only on main)
+        shell: bash
+        run: |
+          set +e
+          python tools/event_2b_measure.py --fetch --write-report --check
+          gate_status=$?
+          set -e
+          if [ "$gate_status" -ne 0 ]; then
+            echo "Stage 2B gate exit status: $gate_status"
+          fi
+          if [ "${GITHUB_REF:-}" = "refs/heads/main" ]; then
+            exit "$gate_status"
+          fi
+          echo "Stage 2B gate is non-blocking on ${GITHUB_REF:-unknown}."
       - name: Stage 2B full-text fetcher rules and News Corp block test
         run: python tests/event_2b_fulltext_test.py
       - name: Data budget growth test at twice current daily rate over retention
