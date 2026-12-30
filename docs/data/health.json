@@ -1,8 +1,8 @@
 {
   "status": "warn",
-  "healthy": 8,
+  "healthy": 7,
   "total": 12,
-  "flagged": 4,
+  "flagged": 5,
   "rejected": 0,
   "outlets": [
     {
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T08:31:58Z",
+      "lastNewAt": "2026-12-30T09:01:46Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T08:31:58Z",
+      "lastNewAt": "2026-12-30T09:01:46Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T08:31:58Z",
+      "lastNewAt": "2026-12-30T09:01:46Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,25 +112,28 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T08:31:58Z",
+      "lastNewAt": "2026-12-30T09:01:46Z",
       "noNew24h": false,
-      "backup429": 26,
+      "backup429": 27,
       "backup429Day": "2026-12-30"
     },
     {
       "outlet": "herald-sun",
       "name": "Herald Sun",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Main feed failed: ParseError: not well-formed (invalid token): line 1, column 41",
+        "Merged total 9 items is under 15"
+      ],
       "sourceNote": null,
-      "mainFeedFailed": false,
+      "mainFeedFailed": true,
       "primary": "bing",
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T08:31:58Z",
       "noNew24h": false,
-      "backup429": 26,
+      "backup429": 27,
       "backup429Day": "2026-12-30"
     },
     {
@@ -149,7 +152,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T08:31:58Z",
       "noNew24h": false,
-      "backup429": 28,
+      "backup429": 29,
       "backup429Day": "2026-12-30"
     },
     {
@@ -168,7 +171,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T08:31:58Z",
       "noNew24h": false,
-      "backup429": 28,
+      "backup429": 29,
       "backup429Day": "2026-12-30"
     },
     {
@@ -185,9 +188,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T08:31:58Z",
+      "lastNewAt": "2026-12-30T09:01:46Z",
       "noNew24h": false,
-      "backup429": 30,
+      "backup429": 31,
       "backup429Day": "2026-12-30"
     },
     {
@@ -204,9 +207,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T08:01:51Z",
+      "lastNewAt": "2026-12-30T09:01:46Z",
       "noNew24h": false,
-      "backup429": 31,
+      "backup429": 32,
       "backup429Day": "2026-12-30"
     }
   ]
