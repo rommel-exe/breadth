@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T00:01:28Z",
+      "lastNewAt": "2026-12-30T00:31:32Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T00:01:28Z",
+      "lastNewAt": "2026-12-30T00:31:32Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T00:01:28Z",
+      "lastNewAt": "2026-12-30T00:31:32Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T00:01:28Z",
+      "lastNewAt": "2026-12-30T00:31:32Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,9 +112,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T00:01:28Z",
+      "lastNewAt": "2026-12-30T00:31:32Z",
       "noNew24h": false,
-      "backup429": 13,
+      "backup429": 14,
       "backup429Day": "2026-12-30"
     },
     {
@@ -128,9 +128,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T00:01:28Z",
+      "lastNewAt": "2026-12-30T00:31:32Z",
       "noNew24h": false,
-      "backup429": 13,
+      "backup429": 14,
       "backup429Day": "2026-12-30"
     },
     {
@@ -147,9 +147,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T00:01:28Z",
+      "lastNewAt": "2026-12-30T00:31:32Z",
       "noNew24h": false,
-      "backup429": 14,
+      "backup429": 15,
       "backup429Day": "2026-12-30"
     },
     {
@@ -168,7 +168,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
-      "backup429": 14,
+      "backup429": 15,
       "backup429Day": "2026-12-30"
     },
     {
@@ -187,7 +187,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
-      "backup429": 16,
+      "backup429": 17,
       "backup429Day": "2026-12-30"
     },
     {
@@ -204,9 +204,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T23:31:00Z",
+      "lastNewAt": "2026-12-30T00:31:32Z",
       "noNew24h": false,
-      "backup429": 17,
+      "backup429": 18,
       "backup429Day": "2026-12-30"
     }
   ]
