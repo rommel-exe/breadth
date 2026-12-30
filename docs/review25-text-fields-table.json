@@ -1,0 +1,3383 @@
+{
+ "report": "review25-text-fields-table",
+ "generatedAt": "2026-12-30",
+ "sources": {
+  "targetGroups": "docs/review25-target-groups.json (18 groups, 74 records)",
+  "bucketDiagnosis": "docs/event-2b-review10-groups.json",
+  "sidecar": "docs/data/bodytext/2026-12-30.jsonl.gz (main, 240 rows) + docs/data/bodytext/2026-12-29.jsonl.gz (194 rows) + docs/data/bodytext/2026-12-30.jsonl.gz (202 rows); 636 unique rows",
+  "engine": "origin/review25/conflict@4a2f2c1 collector/event.py (unchanged)",
+  "extractor": "origin/review25/conflict@4a2f2c1 collector/bodytext_fields.py",
+  "fixture": "fixtures/event_2b_combined_snapshot_2026-12-29T07_32_30Z.json.gz"
+ },
+ "definitions": {
+  "fields": [
+   "subject",
+   "day",
+   "action",
+   "place",
+   "victim_count"
+  ],
+  "storedFieldsNoText": "Typed fields from E.extract_record(article, actions, aliases, None), normalized: subject=type:key, day=YYYY-MM-DD, action=action id, place=hierarchy-normalized key, victim_count=E.victim_profile(rec).count; before fallback.",
+  "bodyTextRawFields": "Values returned by bodytext_fields.extract_fields(row, aliases, actions) directly from stored body text; standfirst rows are weak; null=not stated.",
+  "bodyTextField": "Stored fields with empty slots filled only from typed body-text extraction (same fill-only approach as tools/review25_text_fill_probe.py); existing stored values are not overwritten; standfirst rows are marked weak.",
+  "changed": "A record field changed when at least one empty stored field was filled from body text; bodyTextRawFields is not used to overwrite stored fields.",
+  "agreement": "At least one shared filled field and no disagreement on any field filled on both sides; place comparison is hierarchy-aware; subject/day/action/victim_count use equality."
+ },
+ "summary": {
+  "groupsTotal": 18,
+  "recordsTotal": 74,
+  "recordsWithFullText": 26,
+  "recordsWithStandfirst": 3,
+  "groupsChangedByBodyText": 12,
+  "changedGroupIds": [
+   3,
+   12,
+   13,
+   20,
+   21,
+   30,
+   42,
+   49,
+   58,
+   59,
+   72,
+   75
+  ],
+  "newAgreeGroupCount": 1,
+  "newAgreeGroupIds": [
+   21
+  ],
+  "refusalGroupCount": 7,
+  "refusalGroupIds": [
+   1,
+   4,
+   12,
+   38,
+   49,
+   69,
+   73
+  ],
+  "refusalReasons": [
+   "no_shared_identity"
+  ],
+  "pairAgreementDefinition": "at least one shared filled field and no disagreement on any field filled on both sides; place comparison is hierarchy-aware; subject/day/action/victim count use equality",
+  "mergeRuleSource": "origin/review25/conflict collector/event.py merge_predicate/pair_identity_proof/merge_identity_ground (unchanged)"
+ },
+ "groups": [
+  {
+   "group": 1,
+   "bucket": "field_missing_one_side",
+   "records": 7,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 0,
+   "changedRecordIds": [],
+   "agreeingPairsAfterText": 21,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 18,
+   "refusedPairDetails": [
+    {
+     "records": [
+      "R1",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R5"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R7"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R5"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R7"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R5"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R7"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R4",
+      "R5"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R4",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R4",
+      "R7"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R5",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R5",
+      "R7"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R6",
+      "R7"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    }
+   ],
+   "mergedAgreeingPairs": 3,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Accused Christmas Eve intruder rescued in Diggers Rest",
+     "link": "https://thewest.com.au/news/accused-christmas-eve-intruder-rescued-in-diggers-rest-c-23340171",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "place:diggers_rest",
+      "place": "diggers_rest",
+      "day": "2026-12-24",
+      "action": "rescue",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": "melbourne",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "place:diggers_rest",
+      "place": "diggers_rest",
+      "day": "2026-12-24",
+      "action": "rescue",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Accused Christmas Eve intruder rescued in Diggers Rest",
+     "link": "https://www.theaustralian.com.au/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+     "outlet": "the-australian",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "place:diggers_rest",
+      "place": "diggers_rest",
+      "day": "2026-12-24",
+      "action": "rescue",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "place:diggers_rest",
+      "place": "diggers_rest",
+      "day": "2026-12-24",
+      "action": "rescue",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Accused Christmas Eve intruder rescued in Diggers Rest",
+     "link": "https://www.heraldsun.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+     "outlet": "herald-sun",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "place:diggers_rest",
+      "place": "diggers_rest",
+      "day": "2026-12-24",
+      "action": "rescue",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "place:diggers_rest",
+      "place": "diggers_rest",
+      "day": "2026-12-24",
+      "action": "rescue",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Alleged Xmas intruder rescued after chase",
+     "link": "https://www.adelaidenow.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+     "outlet": "advertiser",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "rescue",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "rescue",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R5",
+     "title": "Alleged Xmas intruder rescued after chase",
+     "link": "https://www.couriermail.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+     "outlet": "courier-mail",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "rescue",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "rescue",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R6",
+     "title": "Alleged Xmas intruder rescued after chase",
+     "link": "https://www.themercury.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+     "outlet": "mercury",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "rescue",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "rescue",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R7",
+     "title": "Alleged Xmas intruder rescued after chase",
+     "link": "https://www.dailytelegraph.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+     "outlet": "daily-telegraph",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "rescue",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "rescue",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 3,
+   "bucket": "field_absent_both",
+   "records": 3,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R1"
+   ],
+   "agreeingPairsAfterText": 0,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+     "link": "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "subject",
+      "place",
+      "day",
+      "action"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:eve_markoski_wood",
+      "day": "2026-10-03",
+      "action": "sentence",
+      "place": "perth",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:eve_markoski_wood",
+      "place": "perth",
+      "day": "2026-10-03",
+      "action": "sentence",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Sam Wood’s stepdaughter breaks social media silence, sharing family update",
+     "link": "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
+     "outlet": "herald-sun",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
+     "link": "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+     "outlet": "courier-mail",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:sam_wood",
+      "place": null,
+      "day": "2026-12-23",
+      "action": "charge",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:sam_wood",
+      "place": null,
+      "day": "2026-12-23",
+      "action": "charge",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 4,
+   "bucket": "field_absent_both",
+   "records": 4,
+   "recordsWithFullText": 0,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 0,
+   "changedRecordIds": [],
+   "agreeingPairsAfterText": 6,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 6,
+   "refusedPairDetails": [
+    {
+     "records": [
+      "R1",
+      "R2"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R3"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R3"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    }
+   ],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Flat Boxing Day sales an ominous sign, says Gerry Harvey",
+     "link": "https://www.afr.com/companies/retail/flat-boxing-day-sales-an-ominous-sign-says-gerry-harvey-20261229-p61p0t",
+     "outlet": "afr",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:gerry_harvey",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "business_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:gerry_harvey",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "business_result",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Flat Boxing Day sales mirror weak economy",
+     "link": "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+     "outlet": "advertiser",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "business_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "business_result",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Flat Boxing Day sales mirror weak economy",
+     "link": "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+     "outlet": "daily-telegraph",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "business_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "business_result",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Retailers tip 3.6pc rise in Boxing Day sales",
+     "link": "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+     "outlet": "the-australian",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "business_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "business_result",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 12,
+   "bucket": "field_missing_one_side",
+   "records": 5,
+   "recordsWithFullText": 2,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R2"
+   ],
+   "agreeingPairsAfterText": 5,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 2,
+   "refusedPairDetails": [
+    {
+     "records": [
+      "R1",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    }
+   ],
+   "mergedAgreeingPairs": 3,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Eisenkot stands ground as Israel protests turn violent again",
+     "link": "https://www.afr.com/world/middle-east/eisenkot-stands-ground-as-israel-protests-turns-violent-again-20261227-p61ow4",
+     "outlet": "afr",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:gadi_eisenkot",
+      "place": null,
+      "day": "2026-12-27",
+      "action": "protest",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:gadi_eisenkot",
+      "place": null,
+      "day": "2026-12-27",
+      "action": "protest",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Large protest against new government in Israel erupts into ‘severe violence’",
+     "link": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent",
+     "outlet": "guardian-au",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "subject",
+      "day"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": "israel",
+      "day": null,
+      "action": "protest",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:gadi_eisenkot",
+      "day": "2026-12-10",
+      "action": "protest",
+      "place": "tel_aviv",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:gadi_eisenkot",
+      "place": "israel",
+      "day": "2026-12-10",
+      "action": "protest",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Pro-Netanyahu protesters clash with Israeli police",
+     "link": "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:benjamin_netanyahu",
+      "place": "tel_aviv",
+      "day": "2026-12-26",
+      "action": "protest",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:prime_minister_benjamin",
+      "day": "2026-12-10",
+      "action": "protest",
+      "place": "tel_aviv",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:benjamin_netanyahu",
+      "place": "tel_aviv",
+      "day": "2026-12-26",
+      "action": "protest",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Protest against new Israeli government turns violent",
+     "link": "https://www.theaustralian.com.au/world/protest-against-new-israeli-government-turns-violent/news-story/931f8a2abf02bf2e070bf1a1ebbed08d",
+     "outlet": "the-australian",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": "tel_aviv",
+      "day": null,
+      "action": "protest",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "tel_aviv",
+      "day": null,
+      "action": "protest",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R5",
+     "title": "Water cannon is fired at pro-Netanyahu protesters amid clashes with police",
+     "link": "https://www.theaustralian.com.au/news/water-cannon-is-fired-at-pronetanyahu-protesters-amid-clashes-with-police/video/13069b5b77c6beca3981942637f13164",
+     "outlet": "the-australian",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:benjamin_netanyahu",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "protest",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:benjamin_netanyahu",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "protest",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 13,
+   "bucket": "field_missing_one_side",
+   "records": 2,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R1"
+   ],
+   "agreeingPairsAfterText": 1,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 1,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+     "link": "https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns",
+     "outlet": "guardian-au",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": "organisation:dutch_court",
+      "place": null,
+      "day": "2026-12-24",
+      "action": "court_ruling",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": "2026-01-18",
+      "action": "court_ruling",
+      "place": "netherlands",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "organisation:dutch_court",
+      "place": "netherlands",
+      "day": "2026-12-24",
+      "action": "court_ruling",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Dutch court orders Meta to halt sales of smart glasses",
+     "link": "https://thewest.com.au/technology/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-c-23340040",
+     "outlet": "the-west-australian",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "organisation:dutch_court",
+      "place": "netherlands",
+      "day": "2026-12-24",
+      "action": "court_ruling",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "organisation:dutch_court",
+      "place": "netherlands",
+      "day": "2026-12-24",
+      "action": "court_ruling",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 20,
+   "bucket": "field_absent_both",
+   "records": 4,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R2"
+   ],
+   "agreeingPairsAfterText": 0,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Customers of liquidated camper trailer business thrown major lifeline by investor group",
+     "link": "https://www.adelaidenow.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+     "outlet": "advertiser",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Customers of liquidated camper trailer business thrown major lifeline by investor group",
+     "link": "https://thewest.com.au/business/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group-c-23346239",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "business_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "business_result",
+      "place": "brisbane",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "brisbane",
+      "day": null,
+      "action": "business_result",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Customers thrown lifeline after $11m blunder",
+     "link": "https://www.couriermail.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+     "outlet": "courier-mail",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Customers thrown lifeline after $11m blunder",
+     "link": "https://www.heraldsun.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+     "outlet": "herald-sun",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 21,
+   "bucket": "field_absent_both",
+   "records": 6,
+   "recordsWithFullText": 5,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 3,
+   "changedRecordIds": [
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "agreeingPairsAfterText": 1,
+   "newAgreeingPairs": 1,
+   "newAgreeingPairRecords": [
+    [
+     "R2",
+     "R3"
+    ]
+   ],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 1,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "First impressions of the new Harry Potter show",
+     "link": "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a",
+     "outlet": "courier-mail",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "HBO delivers a Christmas miracle with two perfect episodes of the new Harry Potter TV adaptation",
+     "link": "https://thewest.com.au/entertainment/tv/hbo-delivers-a-christmas-miracle-with-two-perfect-episodes-of-the-new-harry-potter-tv-adaptation-c-23334532",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "subject"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:harry_potter",
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:harry_potter",
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Harry Potter and the Philosopher’s Stone HBO TV series remake captures the magic of wizarding world",
+     "link": "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": "person:harry_potter",
+      "place": null,
+      "day": "2026-12-25",
+      "action": "court_ruling",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:harry_potter",
+      "day": null,
+      "action": "announcement",
+      "place": "united_states",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:harry_potter",
+      "place": "united_states",
+      "day": "2026-12-25",
+      "action": "court_ruling",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Harry Potter and the Philosopher’s Stone review – the most magical TV imaginable",
+     "link": "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review",
+     "outlet": "guardian-au",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": "united_kingdom",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "united_kingdom",
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R5",
+     "title": "Loved the first Harry Potter film? The new show does it better",
+     "link": "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+     "outlet": "smh",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R6",
+     "title": "Loved the first Harry Potter film? The new show does it better",
+     "link": "https://www.theage.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+     "outlet": "the-age",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 30,
+   "bucket": "field_missing_one_side",
+   "records": 5,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 2,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R4"
+   ],
+   "agreeingPairsAfterText": 3,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 3,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Mother killed as tree falls on holiday home",
+     "link": "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+     "outlet": "smh",
+     "textStatus": "paywall",
+     "textReason": "standfirst_only",
+     "textKind": "standfirst",
+     "fullText": false,
+     "standfirst": true,
+     "weak": true,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": "daylesford",
+      "day": null,
+      "action": "death",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "death",
+      "place": "daylesford",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "daylesford",
+      "day": null,
+      "action": "death",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Mother killed as tree falls on holiday home",
+     "link": "https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+     "outlet": "the-age",
+     "textStatus": "paywall",
+     "textReason": "standfirst_only",
+     "textKind": "standfirst",
+     "fullText": false,
+     "standfirst": true,
+     "weak": true,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": "daylesford",
+      "day": null,
+      "action": "death",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "death",
+      "place": "daylesford",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "daylesford",
+      "day": null,
+      "action": "death",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Mother of two crushed by falling tree while on holiday with family in regional Victoria",
+     "link": "https://www.dailytelegraph.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+     "outlet": "daily-telegraph",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Mother of two crushed by falling tree while on holiday with family in regional Victoria",
+     "link": "https://thewest.com.au/news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria-c-23348470",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "death",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "death",
+      "place": "daylesford",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "daylesford",
+      "day": null,
+      "action": "death",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R5",
+     "title": "Woman crushed by tree in horror accident",
+     "link": "https://www.adelaidenow.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+     "outlet": "advertiser",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 38,
+   "bucket": "field_missing_one_side",
+   "records": 4,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 0,
+   "changedRecordIds": [],
+   "agreeingPairsAfterText": 4,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 3,
+   "refusedPairDetails": [
+    {
+     "records": [
+      "R1",
+      "R2"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R3"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    }
+   ],
+   "mergedAgreeingPairs": 1,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "18yo footy star tragically dies in car crash",
+     "link": "https://www.adelaidenow.com.au/sport/afl/young-footy-player-boyden-george-tragically-dies-in-car-crash-aged-18/news-story/358e151b0d5650e69dab42fe29d21782",
+     "outlet": "advertiser",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "death",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "death",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Boyden George: Tributes flow for 18yo who died in devastating crash in South Trayning that also killed 14yo",
+     "link": "https://thewest.com.au/news/wa/boyden-george-tributes-flow-for-18yo-who-died-in-devastating-crash-in-south-trayning-that-also-killed-14yo-c-23343814",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:boyden_george",
+      "place": "south_trayning",
+      "day": "2026-12-27",
+      "action": "death",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "death",
+      "place": "melbourne",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:boyden_george",
+      "place": "south_trayning",
+      "day": "2026-12-27",
+      "action": "death",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Oakleigh Chargers captain and Caulfield Grammar footballer Boyden George dies at age 18",
+     "link": "https://www.heraldsun.com.au/leader/competitions/oakleigh-chargers-captain-and-caulfield-grammar-footballer-boyden-george-dies-at-age-18/news-story/4ed3e14fff43348537bb764c1c058e04",
+     "outlet": "herald-sun",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:boyden_george",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "death",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:boyden_george",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "death",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Young footy player Boyden George tragically dies in car crash aged 18",
+     "link": "https://www.themercury.com.au/sport/afl/young-footy-player-boyden-george-tragically-dies-in-car-crash-aged-18/news-story/358e151b0d5650e69dab42fe29d21782",
+     "outlet": "mercury",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:boyden_george",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "death",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:boyden_george",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "death",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 42,
+   "bucket": "field_absent_both",
+   "records": 3,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R3"
+   ],
+   "agreeingPairsAfterText": 0,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Next Starc: Young gun’s freak first-ball habit",
+     "link": "https://www.adelaidenow.com.au/sport/cricket/rising-aussie-star-joel-davies-builds-firstover-wicket-reputation-to-rival-mitchell-starc/news-story/060d1d348662ae5250d1eef430071138",
+     "outlet": "advertiser",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc",
+     "link": "https://www.heraldsun.com.au/sport/cricket/rising-aussie-star-joel-davies-builds-firstover-wicket-reputation-to-rival-mitchell-starc/news-story/060d1d348662ae5250d1eef430071138",
+     "outlet": "herald-sun",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:joel_davies",
+      "place": null,
+      "day": "2026-12-27",
+      "action": "match_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:joel_davies",
+      "place": null,
+      "day": "2026-12-27",
+      "action": "match_result",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc",
+     "link": "https://thewest.com.au/news/rising-aussie-star-joel-davies-builds-first-over-wicket-reputation-to-rival-mitchell-starc-c-23345948",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": "person:joel_davies",
+      "place": null,
+      "day": "2026-12-28",
+      "action": "match_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:mitchell_starc",
+      "day": null,
+      "action": "match_result",
+      "place": "scg",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:joel_davies",
+      "place": "scg",
+      "day": "2026-12-28",
+      "action": "match_result",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 49,
+   "bucket": "field_absent_both",
+   "records": 2,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R2"
+   ],
+   "agreeingPairsAfterText": 1,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 1,
+   "refusedPairDetails": [
+    {
+     "records": [
+      "R1",
+      "R2"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    }
+   ],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
+     "link": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/massive-victoria-police-crackdown-shuts-211-black-market-tobacco-stores-across-50-suburbs/news-story/044721aabcc548e4b1651144ffce5a90",
+     "outlet": "herald-sun",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "organisation:victoria_police",
+      "place": null,
+      "day": "2026-12-27",
+      "action": "closure",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "organisation:victoria_police",
+      "place": null,
+      "day": "2026-12-27",
+      "action": "closure",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Tobacco crackdown busts hundreds of black market stores",
+     "link": "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "closure",
+      "place": "melbourne",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "melbourne",
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 56,
+   "bucket": "field_missing_one_side",
+   "records": 7,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 0,
+   "changedRecordIds": [],
+   "agreeingPairsAfterText": 1,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 1,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Holiday horror as family run over by Jeep",
+     "link": "https://www.heraldsun.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "outlet": "herald-sun",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Holiday horror as family run over by Jeep",
+     "link": "https://www.adelaidenow.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "outlet": "advertiser",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Holiday horror as family run over by Jeep",
+     "link": "https://www.dailytelegraph.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "outlet": "daily-telegraph",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Holiday horror as family run over by Jeep",
+     "link": "https://www.couriermail.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "outlet": "courier-mail",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R5",
+     "title": "Three injured after Jeep drives over sleeping family on camping trip in South Australia’s Riverland region",
+     "link": "https://thewest.com.au/news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region-c-23346361",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "place:riverland",
+      "place": "riverland",
+      "day": "2026-12-28",
+      "action": "injury",
+      "victim_count": 3
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "injury",
+      "place": "riverland",
+      "victim_count": 3
+     },
+     "bodyTextField": {
+      "subject": "place:riverland",
+      "place": "riverland",
+      "day": "2026-12-28",
+      "action": "injury",
+      "victim_count": 3
+     }
+    },
+    {
+     "index": "R6",
+     "title": "Three injured after Jeep drives over sleeping family on camping trip in South Australia’s Riverland region",
+     "link": "https://www.themercury.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "outlet": "mercury",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "place:riverland",
+      "place": "riverland",
+      "day": "2026-12-27",
+      "action": "injury",
+      "victim_count": 3
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "place:riverland",
+      "place": "riverland",
+      "day": "2026-12-27",
+      "action": "injury",
+      "victim_count": 3
+     }
+    },
+    {
+     "index": "R7",
+     "title": "Three injured after Jeep drives over sleeping family on camping trip in South Australia’s Riverland region",
+     "link": "https://www.theaustralian.com.au/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "outlet": "the-australian",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "place:riverland",
+      "place": "riverland",
+      "day": "2026-12-27",
+      "action": "injury",
+      "victim_count": 3
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "place:riverland",
+      "place": "riverland",
+      "day": "2026-12-27",
+      "action": "injury",
+      "victim_count": 3
+     }
+    }
+   ]
+  },
+  {
+   "group": 58,
+   "bucket": "field_absent_both",
+   "records": 3,
+   "recordsWithFullText": 3,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 3,
+   "changedRecordIds": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "agreeingPairsAfterText": 1,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 1,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "JK Rowling backs Harry Potter show's Snape casting",
+     "link": "https://thewest.com.au/entertainment/jk-rowling-backs-harry-potter-shows-snape-casting-c-23343139",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "subject",
+      "place",
+      "action"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:paapa_essiedu",
+      "day": null,
+      "action": "announcement",
+      "place": "london",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:paapa_essiedu",
+      "place": "london",
+      "day": null,
+      "action": "announcement",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?",
+     "link": "https://www.theage.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html",
+     "outlet": "the-age",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": "person:jk_rowling",
+      "place": null,
+      "day": "2026-12-27",
+      "action": "approval_licence",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "court_ruling",
+      "place": "united_kingdom",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:jk_rowling",
+      "place": "united_kingdom",
+      "day": "2026-12-27",
+      "action": "approval_licence",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?",
+     "link": "https://www.smh.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html",
+     "outlet": "smh",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": "person:jk_rowling",
+      "place": null,
+      "day": "2026-12-27",
+      "action": "approval_licence",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "court_ruling",
+      "place": "united_kingdom",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:jk_rowling",
+      "place": "united_kingdom",
+      "day": "2026-12-27",
+      "action": "approval_licence",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 59,
+   "bucket": "field_absent_both",
+   "records": 2,
+   "recordsWithFullText": 2,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R1"
+   ],
+   "agreeingPairsAfterText": 0,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "First trailer for The Legend of Zelda movie released",
+     "link": "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released",
+     "outlet": "guardian-au",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "subject"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "announcement",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:uli_latukefu",
+      "day": null,
+      "action": "announcement",
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:uli_latukefu",
+      "place": null,
+      "day": null,
+      "action": "announcement",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Trailer confirms Sam Neill's posthumous Zelda role",
+     "link": "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:sam_neill",
+      "place": null,
+      "day": "2026-12-25",
+      "action": "announcement",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:sam_neill",
+      "day": null,
+      "action": "announcement",
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:sam_neill",
+      "place": null,
+      "day": "2026-12-25",
+      "action": "announcement",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 69,
+   "bucket": "field_missing_one_side",
+   "records": 6,
+   "recordsWithFullText": 0,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 0,
+   "changedRecordIds": [],
+   "agreeingPairsAfterText": 15,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 15,
+   "refusedPairDetails": [
+    {
+     "records": [
+      "R1",
+      "R2"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R3"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R5"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R3"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R5"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R5"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R4",
+      "R5"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R4",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R5",
+      "R6"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    }
+   ],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Battery blaze grounds EV truck fleet, $28m wiped off shares",
+     "link": "https://www.dailytelegraph.com.au/business/new-south-wales/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+     "outlet": "daily-telegraph",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Battery blaze grounds EV truck fleet, $28m wiped off shares",
+     "link": "https://www.themercury.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+     "outlet": "mercury",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Battery blaze grounds EV truck fleet, $28m wiped off shares",
+     "link": "https://www.heraldsun.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+     "outlet": "herald-sun",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Battery blaze grounds EV truck fleet, $28m wiped off shares",
+     "link": "https://www.couriermail.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+     "outlet": "courier-mail",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R5",
+     "title": "EV company Janus pulls trucks off the road after ‘thermal event’",
+     "link": "https://www.afr.com/companies/transport/ev-company-janus-pulls-trucks-off-the-road-after-thermal-event-20261229-p61p89",
+     "outlet": "afr",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": "moorebank",
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "moorebank",
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R6",
+     "title": "EV company grounds entire fleet after truck battery fire",
+     "link": "https://www.theaustralian.com.au/business/technology/ev-firm-janus-electric-grounds-aussie-fleet-after-truck-battery-fire-and-securing-up-to-261m-from-taxpayers/news-story/81e627298d2e82de2aa46a0ee80867ea",
+     "outlet": "the-australian",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "fire",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 72,
+   "bucket": "field_missing_one_side",
+   "records": 2,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 1,
+   "recordsChangedByBodyText": 1,
+   "changedRecordIds": [
+    "R1"
+   ],
+   "agreeingPairsAfterText": 0,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+     "link": "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "subject",
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:anthony_albanese",
+      "day": null,
+      "action": null,
+      "place": "united_states",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:anthony_albanese",
+      "place": "united_states",
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Trump trade watchdog urges new tariff hit to Australian lamb",
+     "link": "https://www.afr.com/world/north-america/trump-trade-watchdog-urges-new-tariff-hit-to-australian-lamb-20261224-p61ol2",
+     "outlet": "afr",
+     "textStatus": "paywall",
+     "textReason": "standfirst_only",
+     "textKind": "standfirst",
+     "fullText": false,
+     "standfirst": true,
+     "weak": true,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": "person:donald_trump",
+      "place": null,
+      "day": "2026-12-24",
+      "action": "announcement",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:prime_minister_anthony",
+      "day": null,
+      "action": null,
+      "place": "united_states",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:donald_trump",
+      "place": null,
+      "day": "2026-12-24",
+      "action": "announcement",
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 73,
+   "bucket": "field_missing_one_side",
+   "records": 5,
+   "recordsWithFullText": 1,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 0,
+   "changedRecordIds": [],
+   "agreeingPairsAfterText": 6,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 6,
+   "refusedPairDetails": [
+    {
+     "records": [
+      "R1",
+      "R2"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R3"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R1",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R3"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R2",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    },
+    {
+     "records": [
+      "R3",
+      "R4"
+     ],
+     "reason": "no_shared_identity",
+     "veto": null
+    }
+   ],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+     "link": "https://www.theaustralian.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+     "outlet": "the-australian",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+     "link": "https://thewest.com.au/news/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse-c-23344243",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": "mcg",
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": "match_result",
+      "place": "mcg",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": "mcg",
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+     "link": "https://www.couriermail.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+     "outlet": "courier-mail",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+     "link": "https://www.heraldsun.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+     "outlet": "herald-sun",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": "closure",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R5",
+     "title": "In a spin: Aussies’ issue again exposed",
+     "link": "https://www.adelaidenow.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+     "outlet": "advertiser",
+     "textStatus": "blocked",
+     "textReason": "http_403",
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    }
+   ]
+  },
+  {
+   "group": 75,
+   "bucket": "field_absent_both",
+   "records": 4,
+   "recordsWithFullText": 3,
+   "recordsWithStandfirst": 0,
+   "recordsChangedByBodyText": 3,
+   "changedRecordIds": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "agreeingPairsAfterText": 0,
+   "newAgreeingPairs": 0,
+   "newAgreeingPairRecords": [],
+   "refusedAgreeingPairs": 0,
+   "refusedPairDetails": [],
+   "mergedAgreeingPairs": 0,
+   "recordsList": [
+    {
+     "index": "R1",
+     "title": "Ex-social media star Paul suffers another brutal defeat",
+     "link": "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+     "outlet": "the-west-australian",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": "person:paul",
+      "place": null,
+      "day": "2026-12-25",
+      "action": "match_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:jake_paul",
+      "day": null,
+      "action": "match_result",
+      "place": "dubai",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:paul",
+      "place": "dubai",
+      "day": "2026-12-25",
+      "action": "match_result",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R2",
+     "title": "Jake Paul vows to fight on after ‘embarrassing’ knockout loss to Doumbé",
+     "link": "https://www.theguardian.com/sport/2026/dec/25/jake-paul-retirement-cedric-doumbe-knockout-ksi-boxing",
+     "outlet": "guardian-au",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": "person:jake_paul",
+      "place": null,
+      "day": "2026-12-26",
+      "action": "match_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:jake_paul",
+      "day": "2026-12-17",
+      "action": "resignation_appointment",
+      "place": "dubai",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:jake_paul",
+      "place": "dubai",
+      "day": "2026-12-26",
+      "action": "match_result",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R3",
+     "title": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
+     "link": "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement",
+     "outlet": "guardian-au",
+     "textStatus": "ok",
+     "textReason": "ok",
+     "textKind": "full",
+     "fullText": true,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [
+      "place"
+     ],
+     "storedFieldsNoText": {
+      "subject": "person:jake_paul",
+      "place": null,
+      "day": "2026-12-24",
+      "action": "match_result",
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": "person:anthony_joshua",
+      "day": null,
+      "action": "match_result",
+      "place": "dubai",
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": "person:jake_paul",
+      "place": "dubai",
+      "day": "2026-12-24",
+      "action": "match_result",
+      "victim_count": null
+     }
+    },
+    {
+     "index": "R4",
+     "title": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
+     "link": "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e",
+     "outlet": "advertiser",
+     "textStatus": "no_row",
+     "textReason": null,
+     "textKind": "none",
+     "fullText": false,
+     "standfirst": false,
+     "weak": false,
+     "changedFields": [],
+     "storedFieldsNoText": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     },
+     "bodyTextRawFields": {
+      "subject": null,
+      "day": null,
+      "action": null,
+      "place": null,
+      "victim_count": null
+     },
+     "bodyTextField": {
+      "subject": null,
+      "place": null,
+      "day": null,
+      "action": null,
+      "victim_count": null
+     }
+    }
+   ]
+  }
+ ]
+}
