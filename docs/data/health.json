@@ -1,8 +1,8 @@
 {
   "status": "warn",
-  "healthy": 7,
+  "healthy": 8,
   "total": 12,
-  "flagged": 5,
+  "flagged": 4,
   "rejected": 0,
   "outlets": [
     {
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T23:31:00Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -32,7 +32,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T20:31:27Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T23:13:11Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T23:13:11Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -80,7 +80,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T23:13:11Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-29T23:13:11Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,28 +112,25 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T23:13:11Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
-      "backup429": 12,
+      "backup429": 13,
       "backup429Day": "2026-12-30"
     },
     {
       "outlet": "herald-sun",
       "name": "Herald Sun",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: HTTPError: HTTP Error 429: Too Many Requests",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T23:31:00Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
-      "backup429": 12,
+      "backup429": 13,
       "backup429Day": "2026-12-30"
     },
     {
@@ -150,9 +147,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T23:13:11Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
-      "backup429": 13,
+      "backup429": 14,
       "backup429Day": "2026-12-30"
     },
     {
@@ -169,9 +166,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T23:31:00Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
-      "backup429": 13,
+      "backup429": 14,
       "backup429Day": "2026-12-30"
     },
     {
@@ -188,9 +185,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-29T23:31:00Z",
+      "lastNewAt": "2026-12-30T00:01:28Z",
       "noNew24h": false,
-      "backup429": 15,
+      "backup429": 16,
       "backup429Day": "2026-12-30"
     },
     {
@@ -209,7 +206,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-29T23:31:00Z",
       "noNew24h": false,
-      "backup429": 16,
+      "backup429": 17,
       "backup429Day": "2026-12-30"
     }
   ]
