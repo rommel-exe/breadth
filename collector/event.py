@@ -3842,7 +3842,7 @@ def apply_empty_field_fallback(rec: dict, actions_by_id: dict, aliases: AliasBoo
     return rec
 
 
-def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None, require_proof: bool = True, anchor: bool = True):
+def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None, require_proof: bool = True, anchor: bool = True, bodytext_rows=None):
     """Full engine pipeline: extract records, group, chip, facts, proofs, reason codes.
 
     require_proof keeps its old name for callers, but it is enforced at fact level:
@@ -3856,6 +3856,14 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
     for art in articles:
         ft = fulltext.get(art.get('link')) if isinstance(fulltext, dict) else None
         rec = extract_record(art, actions, aliases, ft)
+        if isinstance(bodytext_rows, dict):
+            try:
+                from . import bodytext_recovery as _BTR
+            except ImportError:
+                import bodytext_recovery as _BTR
+            row = bodytext_rows.get(art.get('link'))
+            if row:
+                rec, _ev = _BTR.recover_fields(rec, row, aliases, actions)
         apply_empty_field_fallback(rec, actions_by_id, aliases)
         if outlet_groups and art.get('outlet') in outlet_groups:
             rec['ownerGroup'] = outlet_groups[art['outlet']]
