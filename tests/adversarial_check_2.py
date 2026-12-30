@@ -1565,40 +1565,9 @@ def main() -> int:
     network_tool_tokens = ["cur" + "l", "wg" + "et", "urlret" + "rieve"]
     check("test suite does not call network tools", not any(token in main_src for token in network_tool_tokens))
     push_section = tests_workflow[tests_workflow.index("push:"):tests_workflow.index("pull_request:")]
-    check("tests workflow push has path filters", "paths:" in push_section)
-    check(
-        "tests workflow push runs on code, test and workflow changes",
-        all(
-            pattern in push_section
-            for pattern in ['"collector/**"', '"tests/**"', '"docs/*.html"', '"docs/*.js"', '"docs/*.css"', '"docs/data/outlets.json"', '"feeds.json"', '".github/workflows/**"', '"README.md"']
-        ),
-    )
-    check(
-        "tests workflow push skips bot data-only commits",
-        "docs/data/index.json" not in push_section
-        and "docs/data/runs.json" not in push_section
-        and "docs/data/stories" not in push_section
-        and "docs/data/health.json" not in push_section
-        and '"docs/**"' not in push_section
-        and '"docs/data/**"' not in push_section,
-    )
-    paths_block = push_section[push_section.index("paths:"):]
-    workflow_patterns = re.findall(r'-\s+"([^"]+)"', paths_block)
-
-    def workflow_matches(file_paths):
-        return any(fnmatch.fnmatch(path, pattern) for path in file_paths for pattern in workflow_patterns)
-
-    check("bot data commit does not match tests workflow paths", not workflow_matches(["docs/data/index.json", "docs/data/stories/2026-12.json", "docs/data/health.json", "docs/data/runs.json"]))
-    check(
-        "code, test and workflow files match tests workflow paths",
-        all(
-            workflow_matches([path])
-            for path in [
-                "collector/collect.py", "tests/adversarial_check.py", "docs/app.js", "docs/index.html", "docs/styles.css",
-                "docs/data/outlets.json", "feeds.json", ".github/workflows/collect.yml", "README.md",
-            ]
-        ),
-    )
+    check("tests workflow push runs on every push without path filters", "paths:" not in push_section)
+    check("tests workflow push keeps pull_request and manual dispatch triggers", "pull_request:" in tests_workflow and "workflow_dispatch:" in tests_workflow)
+    check("tests workflow has no path filters", "paths:" not in tests_workflow)
     pull_section = tests_workflow[tests_workflow.index("pull_request:"):tests_workflow.index("permissions:")]
     check("tests workflow runs on every pull request", "pull_request:" in tests_workflow and "paths:" not in pull_section)
     link_workflow_path = ROOT / ".github" / "workflows" / "link-check.yml"
@@ -3714,7 +3683,7 @@ def main() -> int:
     ]
     check(
         "every workflow action is pinned to a major version",
-        len(r6_uses) == 7
+        len(r6_uses) == 9
         and all(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@v\d+", uses) for uses in r6_uses)
         and set(r6_uses) == {"actions/checkout@v4", "actions/setup-python@v5", "actions/setup-node@v4"},
         str(r6_uses),
@@ -5617,12 +5586,12 @@ print(json.dumps({"rc": rc, "index": index, "runs": runs, "titles": [a["title"] 
     )
     link_workflow_text = (ROOT / ".github" / "workflows" / "link-check.yml").read_text(encoding="utf-8")
     check(
-        "CI live check workflow calls tools/stage1_check.py and tests workflow watches tools",
+        "CI live check workflow calls tools/stage1_check.py and tests workflow runs on tools changes every push",
         "python tools/stage1_check.py" in link_workflow_text
         and "python tests/link_check.py" not in link_workflow_text
         and "python tests/section_audit.py" not in link_workflow_text
         and "python tests/internal_link_check.py" not in link_workflow_text
-        and '"tools/**"' in tests_workflow,
+        and "paths:" not in tests_workflow,
     )
 
     r9_runs_script = r'''
