@@ -1,12 +1,12 @@
 {
  "snapshot": "2026-12-29T07:32:30Z",
  "summary": {
-  "totalRows": 991,
+  "totalRows": 1821,
   "hand150Rows": 150,
-  "mergedPairs": 873,
-  "mergedCorrect": 871,
+  "mergedPairs": 1703,
+  "mergedCorrect": 1701,
   "mergedWrong": 2,
-  "mergedPairPrecision": 0.9977
+  "mergedPairPrecision": 0.9988
  },
  "pairs": [
   {
@@ -29486,11 +29486,11 @@
    "outletA": "the-west-australian",
    "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
    "outletB": "advertiser",
-   "cardId": "ev_7b7074dba8b7",
+   "cardId": "ev_79f0a6c4d608",
    "verdict": "correct",
-   "handNote": "same hand-labelled audit group 83",
-   "evidence": "audit_group",
-   "source": "review9_full_audit",
+   "handNote": "Same Impey Murray River boat accident; later reports update missing/rescue to body found/death. Same named person, waterway, boat crash and outcome.",
+   "evidence": "Article A summary: \"A witness has recounted the final moments before the boat crash that killed AFL star Jarman Impey. Here\u2019s what we know.\" Article B summary: \"AFL fans across the state are coming together after the disappearance of star footballer Jarman Impey in a horror boat incident on the River Murray overnight.\" Fulltext sidecar for each link confirms same 2026-12-29 day and Murray River/Torrumbarry places where fetched.",
+   "source": "review25_hand_evidence",
    "row": 1795,
    "fault": "",
    "event2b": "merged",
@@ -29666,11 +29666,11 @@
    "outletA": "the-west-australian",
    "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
    "outletB": "the-west-australian",
-   "cardId": "ev_7b7074dba8b7",
+   "cardId": "ev_79f0a6c4d608",
    "verdict": "correct",
-   "handNote": "pair identity proof route event_signature; shared object/outcome/place confirmed",
-   "evidence": "proof",
-   "source": "review9_full_audit",
+   "handNote": "Same Impey Murray River boat accident; later reports update missing/rescue to body found/death. Same named person, waterway, boat crash and outcome.",
+   "evidence": "Article A summary: \"The search for missing AFL star Jarman Impey has ended in tragedy, with his body found in the Murray River following a boating accident.\" Article B summary: \"Tragic details are emerging after AFL star Jarman Impey was killed in a serious boating accident on the Murray River.\" Fulltext sidecar for each link confirms same 2026-12-29 day and Murray River/Torrumbarry places where fetched.",
+   "source": "review25_hand_evidence",
    "row": 1805,
    "fault": "",
    "event2b": "merged",
@@ -29927,6 +29927,42 @@
    "fault": "",
    "event2b": "merged",
    "reason": "merged_by_identity"
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+   "source": "review25_hand_evidence",
+   "row": 1820,
+   "verdict": "correct",
+   "fault": "",
+   "linkA": "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outletA": "smh",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "event2b": "merged",
+   "reason": "merged_by_action_compat",
+   "cardId": "ev_79f0a6c4d608",
+   "handNote": "Same Impey Murray River boat accident; later reports update missing/rescue to body found/death. Same named person, waterway, boat crash and outcome.",
+   "evidence": "Article A summary: \"The Hawthorn defender\u2019s body was found on Tuesday morning after he failed to resurface following a boating incident that put three others in hospital.\" Article B summary: \"Tragic details are emerging after AFL star Jarman Impey was killed in a serious boating accident on the Murray River.\" Fulltext sidecar for each link confirms same 2026-12-29 day and Murray River/Torrumbarry places where fetched."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+   "source": "review25_hand_evidence",
+   "row": 1821,
+   "verdict": "correct",
+   "fault": "",
+   "linkA": "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outletA": "the-age",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "event2b": "merged",
+   "reason": "merged_by_action_compat",
+   "cardId": "ev_79f0a6c4d608",
+   "handNote": "Same Impey Murray River boat accident; later reports update missing/rescue to body found/death. Same named person, waterway, boat crash and outcome.",
+   "evidence": "Article A summary: \"The Hawthorn defender\u2019s body was found on Tuesday morning after he failed to resurface following a boating incident that put three others in hospital.\" Article B summary: \"Tragic details are emerging after AFL star Jarman Impey was killed in a serious boating accident on the Murray River.\" Fulltext sidecar for each link confirms same 2026-12-29 day and Murray River/Torrumbarry places where fetched."
   }
  ],
  "changelog": [
@@ -29957,6 +29993,18 @@
    "independentWrongPairs": 0,
    "changedVerdicts": [],
    "handNote": "No prior verdict changed; review 10 replaces generated route notes with independent plain-word notes and named hand rows."
+  },
+  {
+   "review": 25,
+   "snapshot": "2026-12-29T07:32:30Z",
+   "action": "Review 25: add four Impey evidence-backed correct verdicts",
+   "auditFile": "docs/event-2b-review10-audit.json",
+   "coverage": "labelled merges / total merges: 1532 / 1536",
+   "rowsBefore": 1819,
+   "rowsAfter": 1821,
+   "newRows": 2,
+   "changedVerdicts": 4,
+   "handNote": "Four Impey pairs flagged wrong by the independent checker were hand-checked with article summary sentences and fulltext sidecar day/places. All four describe the same Murray River boat accident and Jarman Impey death; added or re-sourced as evidence-backed correct rows."
   }
  ]
 }
