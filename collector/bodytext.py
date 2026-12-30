@@ -137,7 +137,10 @@ NINE_SKIP_ATTR_RE = re.compile(
     re.I,
 )
 
+NINE_SKIP_TAGS = SKIP_TAGS - {'header'}
+
 NINE_DROP_PREFIXES = (
+    'updated ',
     'save you have reached',
     'remove items from your saved list',
     'gift icon',
@@ -332,7 +335,7 @@ class _NineBodyParser(HTMLParser):
         parent = self.stack[-1] if self.stack else None
         attr_text = f"{ad.get('class', '')} {ad.get('id', '')}"
         skip_here = (
-            tag in SKIP_TAGS
+            tag in NINE_SKIP_TAGS
             or bool(NINE_SKIP_ATTR_RE.search(attr_text))
             or ('hidden' in ad)
         )
