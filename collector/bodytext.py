@@ -83,6 +83,12 @@ JSONLD_SCRIPT_RE = re.compile(
     r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
     re.I | re.S,
 )
+TITLE_RE = re.compile(r'<title[^>]*>(.*?)</title>', re.I | re.S)
+OG_TITLE_RE = re.compile(
+    r'<meta[^>]+(?:property|name)=["\']og:title["\'][^>]*>', re.I
+)
+TITLE_ATTR_RE = re.compile(r'content=["\']([^"\']*)["\']', re.I)
+H1_RE = re.compile(r'<h1[^>]*>(.*?)</h1>', re.I | re.S)
 
 # Elements that never hold readable article body text.
 SKIP_TAGS = frozenset({
@@ -252,6 +258,27 @@ class _BodyParser(HTMLParser):
         raw = ''.join(self.content_parts)
         lines = [clean_text(line) for line in raw.splitlines()]
         return '\n'.join(line for line in lines if line)
+
+
+def extract_title(page_html: str) -> str:
+    """Return the page title, preferring og:title, then <title>."""
+    for meta in OG_TITLE_RE.finditer(page_html or ''):
+        match = TITLE_ATTR_RE.search(meta.group(0))
+        if match:
+            title = clean_text(re.sub(r'<[^>]+>', ' ', match.group(1)))
+            if title:
+                return title
+    match = TITLE_RE.search(page_html or '')
+    if match:
+        title = clean_text(re.sub(r'<[^>]+>', ' ', match.group(1)))
+        if title:
+            return title
+    match = H1_RE.search(page_html or '')
+    if match:
+        title = clean_text(re.sub(r'<[^>]+>', ' ', match.group(1)))
+        if title:
+            return title
+    return ''
 
 
 def _jsonld_article_bodies(page_html: str) -> list[str]:
@@ -440,6 +467,7 @@ def make_record(
     text: str = '',
     error: str | None = None,
     outlet: str | None = None,
+    title: str = '',
 ) -> dict:
     if status not in STATUSES:
         raise ValueError(f'unknown body text status: {status}')
@@ -456,6 +484,7 @@ def make_record(
         'fetched_at': fetched_at,
         'chars': int(chars),
         'text': text,
+        'title': title,
     }
     if outlet:
         record['outlet'] = outlet
@@ -582,7 +611,8 @@ class BodyTextFetcher:
                 text = body[:self.max_chars]
                 record = make_record(url, 'ok', http_status=http_status, final_url=final_url,
                                      content_type=content_type, fetched_at=fetched_at,
-                                     chars=len(text), text=text, outlet=outlet)
+                                     chars=len(text), text=text, outlet=outlet,
+                                     title=extract_title(page_html))
         self._records[url] = record
         return record
 
@@ -653,6 +683,54 @@ def write_jsonl_gz(records: list[dict], path: str | Path) -> int:
     return len(ordered)
 
 
+SIDECAR_STATUS = {
+    'ok': 'ok',
+    'paywall': 'paywall',
+    'blocked_bot': 'blocked',
+    'empty': 'error',
+    'error': 'error',
+    'not_attempted': 'error',
+}
+
+
+def sidecar_row(record: dict) -> dict:
+    """Convert a fetcher record to the stored sidecar row schema."""
+    status = SIDECAR_STATUS.get(str(record.get('status') or 'error'), 'error')
+    text = record.get('text') or ''
+    if status != 'ok':
+        text = ''
+    reason = str(record.get('error') or record.get('status') or '')
+    return {
+        'link': str(record.get('url') or ''),
+        'outlet': record.get('outlet'),
+        'status': status,
+        'reason': reason,
+        'httpStatus': record.get('http_status'),
+        'fetchedAt': record.get('fetched_at'),
+        'title': record.get('title') or '',
+        'text': text,
+        'textChars': len(text),
+    }
+
+
+def write_sidecar(records: list[dict], path: str | Path) -> int:
+    """Write sidecar rows as gzipped JSONL in the input order; return row count."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = [sidecar_row(record) for record in records]
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix='.bodytext-', suffix='.gz')
+    os.close(fd)
+    try:
+        with gzip.open(tmp_name, 'wt', encoding='utf-8') as handle:
+            for row in rows:
+                handle.write(json.dumps(row, ensure_ascii=False) + '\n')
+        os.replace(tmp_name, path)
+    finally:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+    return len(rows)
+
+
 def default_output_path(day: str | None = None) -> Path:
     day = day or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
     return DEFAULT_OUT_DIR / f'{day}.jsonl.gz'
@@ -665,8 +743,10 @@ def summarize(records: list[dict]) -> dict:
         status = str(record.get('status') or 'error')
         by_status[status] = by_status.get(status, 0) + 1
         outlet = str(record.get('outlet') or 'unknown')
-        row = by_outlet.setdefault(outlet, {'total': 0, 'ok': 0})
+        row = by_outlet.setdefault(
+            outlet, {'total': 0, 'ok': 0, 'blocked': 0, 'paywall': 0, 'error': 0}
+        )
         row['total'] += 1
-        if status == 'ok':
-            row['ok'] += 1
+        mapped = SIDECAR_STATUS.get(status, 'error')
+        row[mapped] = row.get(mapped, 0) + 1
     return {'total': len(records), 'by_status': by_status, 'by_outlet': by_outlet}
