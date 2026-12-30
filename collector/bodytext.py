@@ -89,6 +89,9 @@ OG_TITLE_RE = re.compile(
 )
 TITLE_ATTR_RE = re.compile(r'content=["\']([^"\']*)["\']', re.I)
 H1_RE = re.compile(r'<h1[^>]*>(.*?)</h1>', re.I | re.S)
+DESCRIPTION_RE = re.compile(
+    r'<meta[^>]+(?:name|property)=["\'](?:description|og:description)["\'][^>]*>', re.I
+)
 
 # Elements that never hold readable article body text.
 SKIP_TAGS = frozenset({
@@ -320,6 +323,34 @@ def is_nine_host(host: str) -> bool:
     return any(host == domain or host.endswith('.' + domain) for domain in NINE_HOSTS)
 
 
+def _normalize_match(value: str) -> str:
+    return clean_text(value or '').lower()
+
+
+def extract_descriptions(page_html: str) -> list[str]:
+    """Return standfirst/description strings from meta tags and JSON-LD."""
+    out: list[str] = []
+    for meta in DESCRIPTION_RE.finditer(page_html or ''):
+        match = TITLE_ATTR_RE.search(meta.group(0))
+        if match:
+            text = clean_text(match.group(1))
+            if text:
+                out.append(text)
+    for body in _jsonld_descriptions(page_html):
+        text = clean_text(body)
+        if text:
+            out.append(text)
+    return out
+
+
+def matches_description(body_text: str, page_html: str) -> bool:
+    """True when the extracted text is the page standfirst or description."""
+    body = _normalize_match(body_text)
+    if not body or len(body) > PAYWALL_SHORT_CHARS:
+        return False
+    return any(_normalize_match(desc) == body for desc in extract_descriptions(page_html))
+
+
 class _NineBodyParser(HTMLParser):
     """Collect <p> text inside <main>, keeping the Nine article wrapper."""
 
@@ -327,7 +358,9 @@ class _NineBodyParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.stack: list[dict] = []
         self.paragraphs: list[str] = []
+        self.details: list[dict] = []
         self._p_buffer: list[str] | None = None
+        self._p_in_header = False
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
@@ -343,22 +376,28 @@ class _NineBodyParser(HTMLParser):
             'tag': tag,
             'skip': bool(parent and parent['skip']) or skip_here,
             'in_main': (parent['in_main'] if parent else False) or tag == 'main',
+            'in_header': (parent['in_header'] if parent else False) or tag == 'header',
         }
         self.stack.append(entry)
         if not entry['skip'] and entry['in_main'] and tag == 'p':
             self._p_buffer = []
+            self._p_in_header = entry['in_header']
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
         self.handle_endtag(tag)
 
+    def _finish_p(self):
+        text = clean_text(''.join(self._p_buffer or []))
+        if text:
+            self.paragraphs.append(text)
+            self.details.append({'text': text, 'in_header': self._p_in_header})
+        self._p_buffer = None
+
     def handle_endtag(self, tag):
         tag = tag.lower()
         if tag == 'p' and self._p_buffer is not None:
-            text = clean_text(''.join(self._p_buffer))
-            if text:
-                self.paragraphs.append(text)
-            self._p_buffer = None
+            self._finish_p()
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index]['tag'] == tag:
                 del self.stack[index:]
@@ -371,10 +410,7 @@ class _NineBodyParser(HTMLParser):
     def close(self):
         super().close()
         if self._p_buffer is not None:
-            text = clean_text(''.join(self._p_buffer))
-            if text:
-                self.paragraphs.append(text)
-            self._p_buffer = None
+            self._finish_p()
 
 
 def _nine_drop_line(text: str) -> bool:
@@ -384,28 +420,42 @@ def _nine_drop_line(text: str) -> bool:
     return any(low.startswith(prefix) for prefix in NINE_DROP_PREFIXES)
 
 
-def extract_nine_body(page_html: str, max_chars: int = MAX_CHARS) -> str:
-    """Extract Nine article body from JSON-LD articleBody or body markup."""
+def extract_nine_body_info(page_html: str, max_chars: int = MAX_CHARS) -> tuple[str, bool]:
+    """Return (body text, standfirst_only) for a Nine template page."""
     parser = _NineBodyParser()
     try:
         parser.feed(page_html or '')
         parser.close()
     except Exception:
         pass
-    paragraphs = [
-        text for text in parser.paragraphs
-        if len(text) >= MIN_PARAGRAPH_CHARS and not _nine_drop_line(text)
+    details = [
+        item for item in parser.details
+        if len(item['text']) >= MIN_PARAGRAPH_CHARS and not _nine_drop_line(item['text'])
     ]
-    markup_text = '\n\n'.join(paragraphs)
+    markup_text = '\n\n'.join(item['text'] for item in details)
+    markup_intro_only = bool(details) and not any(not item['in_header'] for item in details)
     bodies = _jsonld_article_bodies(page_html)
     jsonld_text = max(bodies, key=len) if bodies else ''
-    text = jsonld_text if len(jsonld_text) > len(markup_text) else markup_text
+    if len(jsonld_text) > len(markup_text):
+        text = jsonld_text
+        standfirst_only = False
+    else:
+        text = markup_text
+        standfirst_only = markup_intro_only
     if not text.strip():
         text = extract_body(page_html, max_chars=max_chars)
+        standfirst_only = False
     text = text.strip()
     if len(text) > max_chars:
         text = text[:max_chars]
-    return text
+    if standfirst_only and len(text) > PAYWALL_SHORT_CHARS:
+        standfirst_only = False
+    return text, standfirst_only
+
+
+def extract_nine_body(page_html: str, max_chars: int = MAX_CHARS) -> str:
+    """Extract Nine article body from JSON-LD articleBody or body markup."""
+    return extract_nine_body_info(page_html, max_chars=max_chars)[0]
 
 
 def _jsonld_article_bodies(page_html: str) -> list[str]:
@@ -434,6 +484,30 @@ def _jsonld_article_bodies(page_html: str) -> list[str]:
             continue
         walk(obj)
     return bodies
+
+
+def _jsonld_descriptions(page_html: str) -> list[str]:
+    """Return description strings found in JSON-LD script blocks."""
+    out: list[str] = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key.lower() == 'description' and isinstance(value, str):
+                    out.append(value)
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    for match in JSONLD_SCRIPT_RE.finditer(page_html or ''):
+        try:
+            obj = json.loads(match.group(1).strip())
+        except Exception:
+            continue
+        walk(obj)
+    return out
 
 
 def _drop_line(text: str) -> bool:
@@ -596,13 +670,19 @@ def make_record(
     outlet: str | None = None,
     title: str = '',
     teaser_chars: int = 0,
+    text_kind: str = 'full',
 ) -> dict:
     if status not in STATUSES:
         raise ValueError(f'unknown body text status: {status}')
-    # Never store text unless the page was read as ok.
-    if status != 'ok':
+    if text_kind not in ('full', 'standfirst'):
+        raise ValueError(f'unknown text kind: {text_kind}')
+    # Keep text for ok rows and for standfirst-only paywall rows. Never store
+    # text for other paywall, blocked or error rows.
+    if status != 'ok' and text_kind != 'standfirst':
         text = ''
         chars = 0
+    if text and not chars:
+        chars = len(text)
     record = {
         'url': str(url or ''),
         'status': status,
@@ -614,6 +694,7 @@ def make_record(
         'text': text,
         'title': title,
         'teaser_chars': int(teaser_chars),
+        'text_kind': text_kind,
     }
     if outlet:
         record['outlet'] = outlet
@@ -727,11 +808,25 @@ class BodyTextFetcher:
                                  error=f'not_html:{content_type}', outlet=outlet)
         else:
             page_html = resp.text or ''
+            nine_standfirst = False
             if is_nine_host(host_of(url)):
-                body = extract_nine_body(page_html, max_chars=self.max_chars)
+                body, nine_standfirst = extract_nine_body_info(page_html, max_chars=self.max_chars)
             else:
                 body = extract_body(page_html, max_chars=self.max_chars)
-            if is_paywall(body, page_visible_text(page_html)):
+            paywall_prompt = is_paywall(body, page_visible_text(page_html))
+            standfirst = bool(body) and (
+                nine_standfirst
+                or matches_description(body, page_html)
+                or (paywall_prompt and len(body) <= PAYWALL_SHORT_CHARS)
+            )
+            if standfirst:
+                text = body[:self.max_chars]
+                record = make_record(url, 'paywall', http_status=http_status, final_url=final_url,
+                                     content_type=content_type, fetched_at=fetched_at,
+                                     outlet=outlet, text=text, chars=len(text),
+                                     error='standfirst_only', text_kind='standfirst',
+                                     title=extract_title(page_html))
+            elif paywall_prompt:
                 record = make_record(url, 'paywall', http_status=http_status, final_url=final_url,
                                      content_type=content_type, fetched_at=fetched_at,
                                      outlet=outlet, teaser_chars=len(body))
@@ -744,7 +839,7 @@ class BodyTextFetcher:
                 record = make_record(url, 'ok', http_status=http_status, final_url=final_url,
                                      content_type=content_type, fetched_at=fetched_at,
                                      chars=len(text), text=text, outlet=outlet,
-                                     title=extract_title(page_html))
+                                     title=extract_title(page_html), text_kind='full')
         self._records[url] = record
         return record
 
@@ -828,11 +923,16 @@ SIDECAR_STATUS = {
 def sidecar_row(record: dict) -> dict:
     """Convert a fetcher record to the stored sidecar row schema."""
     status = SIDECAR_STATUS.get(str(record.get('status') or 'error'), 'error')
+    text_kind = record.get('text_kind') or ('standfirst' if status == 'paywall' else 'full')
+    if text_kind not in ('full', 'standfirst'):
+        text_kind = 'full'
     text = record.get('text') or ''
-    if status != 'ok':
+    if status != 'ok' and text_kind != 'standfirst':
         text = ''
     reason = str(record.get('error') or record.get('status') or '')
-    if status == 'paywall' and record.get('teaser_chars'):
+    if status == 'paywall' and text_kind == 'standfirst' and text:
+        reason = 'standfirst_only'
+    elif status == 'paywall' and record.get('teaser_chars'):
         reason = f'paywall:teaser_chars={int(record["teaser_chars"])}'
     return {
         'link': str(record.get('url') or ''),
@@ -842,6 +942,7 @@ def sidecar_row(record: dict) -> dict:
         'httpStatus': record.get('http_status'),
         'fetchedAt': record.get('fetched_at'),
         'title': record.get('title') or '',
+        'textKind': text_kind,
         'text': text,
         'textChars': len(text),
     }
