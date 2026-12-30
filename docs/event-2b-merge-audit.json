@@ -3,25 +3,37 @@
  "review": 11,
  "checker": "tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)",
  "handPass": "existing named hand rows from docs/event-2b-pair-truth.json",
- "totalMergedPairs": 1997,
- "labelledMergedPairs": 1997,
+ "totalMergedPairs": 2029,
+ "labelledMergedPairs": 2029,
  "coverage": 1.0,
- "handRows": 385,
+ "handRows": 391,
  "handWrongPairs": 0,
- "independentRows": 663,
- "independentWrongPairs": 26,
- "independentUnlabelled": 541,
- "wrongMergedPairs": 26,
- "unlabelledMergedPairs": 541,
+ "independentRows": 689,
+ "independentWrongPairs": 24,
+ "independentUnlabelled": 569,
+ "wrongMergedPairs": 24,
+ "unlabelledMergedPairs": 569,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.14479638009049778,
+ "pairPrecisionIndependent": 0.1393323657474601,
  "cards": 453,
  "cardsSingleEvent": 350,
  "cardPrecision": 0.7726269315673289,
+ "cardsSingleEventNew": 452,
+ "cardPrecisionNew": 0.9977924944812362,
+ "cardDayWindowDays": 2,
+ "confirmedBadCardsOld": 133,
+ "confirmedBadCardsNew": 1,
+ "badCardsNewAll": 1,
+ "cardsUnknownNew": 39,
+ "cardsLiveNew": 3,
+ "cardsPairWrongNew": 10,
+ "cardsSingleEventHighConfidenceNew": 414,
+ "cardPrecisionConfirmedOld": 0.703125,
+ "cardPrecisionConfirmedNew": 0.9977678571428571,
  "sameHeadlinePairs": 949,
- "confirmedPairs": 1456,
- "confirmedWrong": 26,
- "confirmedPrecision": 0.9821428571428571,
+ "confirmedPairs": 1460,
+ "confirmedWrong": 24,
+ "confirmedPrecision": 0.9835616438356164,
  "cardPrecisionConfirmed": 0.703125,
  "cardsAllSameHeadline": 397,
  "recallReal84": 25,
@@ -32,12 +44,12 @@
   "field_missing_one_side": 10,
   "field_absent_both": 10,
   "no_candidate:time_window": 4,
-  "field_conflict:action": 11,
-  "vetoed:victim_count": 3,
+  "field_conflict:action": 12,
   "vetoed:piece_live_blog": 7,
   "no_candidate:no_shared_identity": 2,
   "vetoed:piece_opinion": 6,
   "no_record": 1,
+  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  },
  "pairs": [
@@ -60335,7 +60347,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60382,7 +60394,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60429,7 +60441,7 @@
    "outletA": "courier-mail",
    "titleB": "Search launched for AFL star Jarman Impey player after Murray River boat crash",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60478,7 +60490,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60525,7 +60537,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60572,7 +60584,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "advertiser",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60619,7 +60631,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60666,7 +60678,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60713,7 +60725,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60760,7 +60772,7 @@
    "outletA": "courier-mail",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60809,7 +60821,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60856,7 +60868,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60903,7 +60915,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60948,7 +60960,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -60996,7 +61008,7 @@
    "outletA": "courier-mail",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61044,7 +61056,7 @@
    "outletA": "courier-mail",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61092,7 +61104,7 @@
    "outletA": "courier-mail",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61139,7 +61151,7 @@
    "outletA": "courier-mail",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -61187,7 +61199,7 @@
    "outletA": "courier-mail",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -61226,6 +61238,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.couriermail.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.couriermail.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star feared missing after boat horror in Murray River",
+   "outletA": "courier-mail",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.couriermail.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.couriermail.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star feared missing after boat horror in Murray River",
+   "outletA": "courier-mail",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77', 'https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
    "linkA": "https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -61233,7 +61336,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61280,7 +61383,7 @@
    "outletA": "the-australian",
    "titleB": "Search launched for AFL star Jarman Impey player after Murray River boat crash",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61329,7 +61432,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61376,7 +61479,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61423,7 +61526,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "advertiser",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61470,7 +61573,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61517,7 +61620,7 @@
    "outletA": "the-australian",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61564,7 +61667,7 @@
    "outletA": "the-australian",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61611,7 +61714,7 @@
    "outletA": "the-australian",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61660,7 +61763,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61707,7 +61810,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61754,7 +61857,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61799,7 +61902,7 @@
    "outletA": "the-australian",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61847,7 +61950,7 @@
    "outletA": "the-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61895,7 +61998,7 @@
    "outletA": "the-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61943,7 +62046,7 @@
    "outletA": "the-australian",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -61990,7 +62093,7 @@
    "outletA": "the-australian",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -62038,7 +62141,7 @@
    "outletA": "the-australian",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -62077,6 +62180,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star feared missing after boat horror in Murray River",
+   "outletA": "the-australian",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star feared missing after boat horror in Murray River",
+   "outletA": "the-australian",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77', 'https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72')",
    "linkA": "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72",
@@ -62084,7 +62278,7 @@
    "outletA": "herald-sun",
    "titleB": "Search launched for AFL star Jarman Impey player after Murray River boat crash",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62133,7 +62327,7 @@
    "outletA": "herald-sun",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62180,7 +62374,7 @@
    "outletA": "herald-sun",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62227,7 +62421,7 @@
    "outletA": "herald-sun",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "advertiser",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62274,7 +62468,7 @@
    "outletA": "herald-sun",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62321,7 +62515,7 @@
    "outletA": "herald-sun",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62368,7 +62562,7 @@
    "outletA": "herald-sun",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62415,7 +62609,7 @@
    "outletA": "herald-sun",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62464,7 +62658,7 @@
    "outletA": "herald-sun",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62511,7 +62705,7 @@
    "outletA": "herald-sun",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62558,7 +62752,7 @@
    "outletA": "herald-sun",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62603,7 +62797,7 @@
    "outletA": "herald-sun",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62651,7 +62845,7 @@
    "outletA": "herald-sun",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62699,7 +62893,7 @@
    "outletA": "herald-sun",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62747,7 +62941,7 @@
    "outletA": "herald-sun",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62794,7 +62988,7 @@
    "outletA": "herald-sun",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -62842,7 +63036,7 @@
    "outletA": "herald-sun",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -62881,6 +63075,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star feared missing after boat horror in Murray River",
+   "outletA": "herald-sun",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star feared missing after boat horror in Murray River",
+   "outletA": "herald-sun",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77', 'https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72')",
    "linkA": "https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72",
    "linkB": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -62888,7 +63173,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62937,7 +63222,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -62986,7 +63271,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "advertiser",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63035,7 +63320,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63084,7 +63369,7 @@
    "outletA": "the-australian",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63133,7 +63418,7 @@
    "outletA": "the-australian",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63182,7 +63467,7 @@
    "outletA": "the-australian",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63235,7 +63520,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63284,7 +63569,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63333,7 +63618,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63380,7 +63665,7 @@
    "outletA": "the-australian",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63430,7 +63715,7 @@
    "outletA": "the-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63480,7 +63765,7 @@
    "outletA": "the-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63530,7 +63815,7 @@
    "outletA": "the-australian",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63579,7 +63864,7 @@
    "outletA": "the-australian",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -63629,7 +63914,7 @@
    "outletA": "the-australian",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -63670,6 +63955,101 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72')",
+   "linkA": "https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Search launched for AFL star Jarman Impey player after Murray River boat crash",
+   "outletA": "the-australian",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72')",
+   "linkA": "https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Search launched for AFL star Jarman Impey player after Murray River boat crash",
+   "outletA": "the-australian",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
    "pairId": "('https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77', 'https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
    "linkA": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -63677,7 +64057,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63724,7 +64104,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "advertiser",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63771,7 +64151,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63818,7 +64198,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63865,7 +64245,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63912,7 +64292,7 @@
    "outletA": "courier-mail",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -63961,7 +64341,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64008,7 +64388,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64055,7 +64435,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64100,7 +64480,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64148,7 +64528,7 @@
    "outletA": "courier-mail",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64196,7 +64576,7 @@
    "outletA": "courier-mail",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64244,7 +64624,7 @@
    "outletA": "courier-mail",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64291,7 +64671,7 @@
    "outletA": "courier-mail",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -64339,7 +64719,7 @@
    "outletA": "courier-mail",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -64378,6 +64758,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
+   "outletA": "courier-mail",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
+   "outletA": "courier-mail",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa', 'https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
    "linkA": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
@@ -64385,7 +64856,7 @@
    "outletA": "mercury",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "advertiser",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64432,7 +64903,7 @@
    "outletA": "mercury",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64479,7 +64950,7 @@
    "outletA": "mercury",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64526,7 +64997,7 @@
    "outletA": "mercury",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64573,7 +65044,7 @@
    "outletA": "mercury",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64622,7 +65093,7 @@
    "outletA": "mercury",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64669,7 +65140,7 @@
    "outletA": "mercury",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64716,7 +65187,7 @@
    "outletA": "mercury",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64761,7 +65232,7 @@
    "outletA": "mercury",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64809,7 +65280,7 @@
    "outletA": "mercury",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64857,7 +65328,7 @@
    "outletA": "mercury",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64905,7 +65376,7 @@
    "outletA": "mercury",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -64952,7 +65423,7 @@
    "outletA": "mercury",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -65000,7 +65471,7 @@
    "outletA": "mercury",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -65039,6 +65510,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
+   "outletA": "mercury",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star feared missing after man \u2018failed to resurface\u2019 in boat horror on Murray River",
+   "outletA": "mercury",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa', 'https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
    "linkA": "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
@@ -65046,7 +65608,7 @@
    "outletA": "advertiser",
    "titleB": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
    "outletB": "courier-mail",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65093,7 +65655,7 @@
    "outletA": "advertiser",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65140,7 +65702,7 @@
    "outletA": "advertiser",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65187,7 +65749,7 @@
    "outletA": "advertiser",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65236,7 +65798,7 @@
    "outletA": "advertiser",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65283,7 +65845,7 @@
    "outletA": "advertiser",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65330,7 +65892,7 @@
    "outletA": "advertiser",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65375,7 +65937,7 @@
    "outletA": "advertiser",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65423,7 +65985,7 @@
    "outletA": "advertiser",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65471,7 +66033,7 @@
    "outletA": "advertiser",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65519,7 +66081,7 @@
    "outletA": "advertiser",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65566,7 +66128,7 @@
    "outletA": "advertiser",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -65614,7 +66176,7 @@
    "outletA": "advertiser",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -65653,6 +66215,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
+   "linkA": "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
+   "outletA": "advertiser",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
+   "linkA": "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
+   "outletA": "advertiser",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa', 'https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
    "linkA": "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
@@ -65660,7 +66313,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "herald-sun",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65707,7 +66360,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65754,7 +66407,7 @@
    "outletA": "courier-mail",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65803,7 +66456,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65850,7 +66503,7 @@
    "outletA": "courier-mail",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65897,7 +66550,7 @@
    "outletA": "courier-mail",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65942,7 +66595,7 @@
    "outletA": "courier-mail",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -65990,7 +66643,7 @@
    "outletA": "courier-mail",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66038,7 +66691,7 @@
    "outletA": "courier-mail",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66086,7 +66739,7 @@
    "outletA": "courier-mail",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66133,7 +66786,7 @@
    "outletA": "courier-mail",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -66181,7 +66834,7 @@
    "outletA": "courier-mail",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -66220,6 +66873,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
+   "linkA": "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
+   "outletA": "courier-mail",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
+   "linkA": "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
+   "outletA": "courier-mail",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa', 'https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
    "linkA": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
@@ -66227,7 +66971,7 @@
    "outletA": "herald-sun",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66274,7 +67018,7 @@
    "outletA": "herald-sun",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66323,7 +67067,7 @@
    "outletA": "herald-sun",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66370,7 +67114,7 @@
    "outletA": "herald-sun",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66417,7 +67161,7 @@
    "outletA": "herald-sun",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66462,7 +67206,7 @@
    "outletA": "herald-sun",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66510,7 +67254,7 @@
    "outletA": "herald-sun",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66558,7 +67302,7 @@
    "outletA": "herald-sun",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66606,7 +67350,7 @@
    "outletA": "herald-sun",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66653,7 +67397,7 @@
    "outletA": "herald-sun",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -66701,7 +67445,7 @@
    "outletA": "herald-sun",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -66740,6 +67484,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
+   "linkA": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "outletA": "herald-sun",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
+   "linkA": "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "outletA": "herald-sun",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417', 'https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
    "linkA": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
@@ -66747,7 +67582,7 @@
    "outletA": "the-australian",
    "titleB": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66796,7 +67631,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66843,7 +67678,7 @@
    "outletA": "the-australian",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66890,7 +67725,7 @@
    "outletA": "the-australian",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66935,7 +67770,7 @@
    "outletA": "the-australian",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -66983,7 +67818,7 @@
    "outletA": "the-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67031,7 +67866,7 @@
    "outletA": "the-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67079,7 +67914,7 @@
    "outletA": "the-australian",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67126,7 +67961,7 @@
    "outletA": "the-australian",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -67174,7 +68009,7 @@
    "outletA": "the-australian",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -67213,6 +68048,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "outletA": "the-australian",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "outletA": "the-australian",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417', 'https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
    "linkA": "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
    "linkB": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -67220,7 +68146,7 @@
    "outletA": "the-west-australian",
    "titleB": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67269,7 +68195,7 @@
    "outletA": "the-west-australian",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67318,7 +68244,7 @@
    "outletA": "the-west-australian",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67365,7 +68291,7 @@
    "outletA": "the-west-australian",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67415,7 +68341,7 @@
    "outletA": "the-west-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67465,7 +68391,7 @@
    "outletA": "the-west-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67515,7 +68441,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67564,7 +68490,7 @@
    "outletA": "the-west-australian",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -67614,7 +68540,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -67655,6 +68581,101 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
+   "linkA": "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
+   "outletA": "the-west-australian",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [
+     "torrumbarry"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417')",
+   "linkA": "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "High-profile AFL player believed missing after boat capsizes on Murray River near Torrumbarry",
+   "outletA": "the-west-australian",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [
+     "torrumbarry"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77', 'https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -67662,7 +68683,7 @@
    "outletA": "daily-telegraph",
    "titleB": "\u2018Failed to resurface\u2019: Fears for AFL star",
    "outletB": "daily-telegraph",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67709,7 +68730,7 @@
    "outletA": "daily-telegraph",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67754,7 +68775,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67802,7 +68823,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67850,7 +68871,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67898,7 +68919,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -67945,7 +68966,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -67993,7 +69014,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -68032,6 +69053,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
+   "outletA": "daily-telegraph",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star feared missing is named after man \u2018failed to resurface\u2019 in boat horror on Murray River",
+   "outletA": "daily-telegraph",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77', 'https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
    "linkA": "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
@@ -68039,7 +69151,7 @@
    "outletA": "daily-telegraph",
    "titleB": "AFL star feared missing after boat horror in Murray River",
    "outletB": "mercury",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68084,7 +69196,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68132,7 +69244,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68180,7 +69292,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68228,7 +69340,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68275,7 +69387,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -68323,7 +69435,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -68362,6 +69474,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "\u2018Failed to resurface\u2019: Fears for AFL star",
+   "outletA": "daily-telegraph",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "\u2018Failed to resurface\u2019: Fears for AFL star",
+   "outletA": "daily-telegraph",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098', 'https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
    "linkA": "https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
    "linkB": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
@@ -68369,7 +69572,7 @@
    "outletA": "mercury",
    "titleB": "Three in hospital and man believed to be AFL star missing after boat capsizes",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68415,7 +69618,7 @@
    "outletA": "mercury",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68461,7 +69664,7 @@
    "outletA": "mercury",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68507,7 +69710,7 @@
    "outletA": "mercury",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68552,7 +69755,7 @@
    "outletA": "mercury",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -68598,7 +69801,7 @@
    "outletA": "mercury",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -68635,6 +69838,93 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "AFL star feared missing after boat horror in Murray River",
+   "outletA": "mercury",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77')",
+   "linkA": "https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "AFL star feared missing after boat horror in Murray River",
+   "outletA": "mercury",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098', 'https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
    "linkA": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
    "linkB": "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
@@ -68642,7 +69932,7 @@
    "outletA": "the-west-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "smh",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68691,7 +69981,7 @@
    "outletA": "the-west-australian",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68740,7 +70030,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68788,7 +70078,7 @@
    "outletA": "the-west-australian",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -68837,7 +70127,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -68877,6 +70167,99 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
+   "linkA": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "outletA": "the-west-australian",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized",
+     "collided"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098', 'https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953')",
+   "linkA": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "outletA": "the-west-australian",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized",
+     "collided"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
    "linkA": "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
    "linkB": "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
@@ -68884,7 +70267,7 @@
    "outletA": "smh",
    "titleB": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
    "outletB": "the-age",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68933,7 +70316,7 @@
    "outletA": "smh",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -68981,7 +70364,7 @@
    "outletA": "smh",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -69030,7 +70413,7 @@
    "outletA": "smh",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -69070,6 +70453,99 @@
    "note": "Unlabelled: no positive same event fact for place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+   "linkA": "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outletA": "smh",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "body_found",
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+   "linkA": "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outletA": "smh",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "body_found",
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
    "pairId": "('https://thewest.com.au/sport/afl/jarman-impey-afl-players-heartbreaking-final-post-after-he-was-killed-in-boat-capsize-c-23348171', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
    "linkA": "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
    "linkB": "https://thewest.com.au/sport/afl/jarman-impey-afl-players-heartbreaking-final-post-after-he-was-killed-in-boat-capsize-c-23348171",
@@ -69077,7 +70553,7 @@
    "outletA": "the-age",
    "titleB": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -69125,7 +70601,7 @@
    "outletA": "the-age",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -69174,7 +70650,7 @@
    "outletA": "the-age",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -69214,6 +70690,99 @@
    "note": "Unlabelled: no positive same event fact for place, day; no conflict found."
   },
   {
+   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+   "linkA": "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outletA": "the-age",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "body_found",
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+   "linkA": "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outletA": "the-age",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "body_found",
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
    "pairId": "('https://thewest.com.au/sport/afl/jarman-impey-afl-players-heartbreaking-final-post-after-he-was-killed-in-boat-capsize-c-23348171', 'https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590')",
    "linkA": "https://thewest.com.au/sport/afl/jarman-impey-afl-players-heartbreaking-final-post-after-he-was-killed-in-boat-capsize-c-23348171",
    "linkB": "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
@@ -69221,7 +70790,7 @@
    "outletA": "the-west-australian",
    "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -69269,7 +70838,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -69308,6 +70877,97 @@
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
   },
   {
+   "pairId": "('https://thewest.com.au/sport/afl/jarman-impey-afl-players-heartbreaking-final-post-after-he-was-killed-in-boat-capsize-c-23348171', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
+   "linkA": "https://thewest.com.au/sport/afl/jarman-impey-afl-players-heartbreaking-final-post-after-he-was-killed-in-boat-capsize-c-23348171",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
+   "outletA": "the-west-australian",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://thewest.com.au/sport/afl/jarman-impey-afl-players-heartbreaking-final-post-after-he-was-killed-in-boat-capsize-c-23348171')",
+   "linkA": "https://thewest.com.au/sport/afl/jarman-impey-afl-players-heartbreaking-final-post-after-he-was-killed-in-boat-capsize-c-23348171",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Jarman Impey: AFL player\u2019s heartbreaking post before going missing in boat capsize",
+   "outletA": "the-west-australian",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "missing_person"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-28",
+    "state": [
+     "capsized"
+    ],
+    "outcome": [
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590', 'https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635')",
    "linkA": "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
    "linkB": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635",
@@ -69315,7 +70975,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
    "outletB": "the-west-australian",
-   "cardId": "ev_b5238fbbad13",
+   "cardId": "ev_79f0a6c4d608",
    "dayA": "2026-12-29",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -69353,6 +71013,232 @@
    "verdict": "wrong",
    "verdictSource": "independent",
    "note": "Wrong: action differs (death vs rescue)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
+   "linkA": "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
+   "outletA": "the-west-australian",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-29",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "killed",
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590')",
+   "linkA": "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
+   "outletA": "the-west-australian",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-29",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "death"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [
+     "collided"
+    ],
+    "outcome": [
+     "killed",
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
+   "linkA": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635",
+   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "titleA": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
+   "outletA": "the-west-australian",
+   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletB": "advertiser",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-29",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found",
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for place; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635')",
+   "linkA": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
+   "outletA": "the-west-australian",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-29",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found",
+     "missing"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
+   "linkA": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
+   "titleA": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
+   "outletA": "advertiser",
+   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
+   "outletB": "the-west-australian",
+   "cardId": "ev_79f0a6c4d608",
+   "dayA": "2026-12-29",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "rescue"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "body_found"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury"
+    ],
+    "object": [
+     "boat"
+    ],
+    "place": [],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "verdict": "wrong",
+   "verdictSource": "independent",
+   "note": "Wrong: action differs (rescue vs death,injury)."
   },
   {
    "pairId": "('https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html', 'https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html')",
@@ -74218,7 +76104,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
    "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
+   "cardId": "ev_daddd89d1349",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -74262,7 +76148,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Jarman Impey missing: Speedboat videos Hawthorn AFL star shared days before Murray River boating accident",
    "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
+   "cardId": "ev_daddd89d1349",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -74300,95 +76186,6 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
-   "pairId": "('https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437', 'https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
-   "linkA": "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
-   "titleA": "Body found in Murray River during search for missing AFL star Jarman Impey",
-   "outletA": "daily-telegraph",
-   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
-   "outletB": "advertiser",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "rescue"
-    ],
-    "object": [
-     "remains"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": [
-     "body_found",
-     "missing"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "rescue"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "body_found"
-    ]
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
-   "linkA": "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
-   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
-   "titleA": "Body found in Murray River during search for missing AFL star Jarman Impey",
-   "outletA": "daily-telegraph",
-   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "rescue"
-    ],
-    "object": [
-     "remains"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": [
-     "body_found",
-     "missing"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "death",
-     "injury"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739', 'https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa')",
    "linkA": "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
    "linkB": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739",
@@ -74396,7 +76193,7 @@
    "outletA": "daily-telegraph",
    "titleB": "Jarman Impey: AFL star\u2019s emotional interview about dad\u2019s death resurfaces after Murray River boat accident",
    "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
+   "cardId": "ev_daddd89d1349",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -74440,7 +76237,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey missing: Speedboat videos Hawthorn AFL star shared days before Murray River boating accident",
    "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
+   "cardId": "ev_daddd89d1349",
    "dayA": "2026-12-28",
    "dayB": "2026-12-28",
    "fieldsA": {
@@ -74477,93 +76274,6 @@
    "note": "Unlabelled: no positive same event fact for action, object, place; no conflict found."
   },
   {
-   "pairId": "('https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
-   "linkA": "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
-   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
-   "titleA": "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
-   "outletA": "the-west-australian",
-   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
-   "outletB": "advertiser",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "missing_person"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": [
-     "missing"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "rescue"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "body_found"
-    ]
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312')",
-   "linkA": "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
-   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
-   "titleA": "Jarman Impey: Hawthorn and AFL confirm Hawks star as missing man after boat accident",
-   "outletA": "the-west-australian",
-   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "missing_person"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": [
-     "missing"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "death",
-     "injury"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312', 'https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739')",
    "linkA": "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
    "linkB": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739",
@@ -74571,7 +76281,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey: AFL star\u2019s emotional interview about dad\u2019s death resurfaces after Murray River boat accident",
    "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
+   "cardId": "ev_daddd89d1349",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -74605,95 +76315,6 @@
    "verdict": "unlabelled",
    "verdictSource": "independent",
    "note": "Unlabelled: no positive same event fact for action, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
-   "linkA": "https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378",
-   "linkB": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
-   "titleA": "Jarman Impey missing: Speedboat videos Hawthorn AFL star shared days before Murray River boating accident",
-   "outletA": "the-west-australian",
-   "titleB": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
-   "outletB": "advertiser",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "death"
-    ],
-    "object": [
-     "eerie"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": [
-     "killed",
-     "missing"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "rescue"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "body_found"
-    ]
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: action differs (death vs rescue)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378')",
-   "linkA": "https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378",
-   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
-   "titleA": "Jarman Impey missing: Speedboat videos Hawthorn AFL star shared days before Murray River boating accident",
-   "outletA": "the-west-australian",
-   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "death"
-    ],
-    "object": [
-     "eerie"
-    ],
-    "place": [],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": [
-     "killed",
-     "missing"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "death",
-     "injury"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
   },
   {
    "pairId": "('https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378', 'https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739')",
@@ -74703,7 +76324,7 @@
    "outletA": "the-west-australian",
    "titleB": "Jarman Impey: AFL star\u2019s emotional interview about dad\u2019s death resurfaces after Murray River boat accident",
    "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
+   "cardId": "ev_daddd89d1349",
    "dayA": "2026-12-28",
    "dayB": "2026-12-29",
    "fieldsA": {
@@ -74738,137 +76359,6 @@
    "verdict": "unlabelled",
    "verdictSource": "independent",
    "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
-   "linkA": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
-   "linkB": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
-   "titleA": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
-   "outletA": "advertiser",
-   "titleB": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "rescue"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "body_found"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "death",
-     "injury"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: action differs (rescue vs death,injury)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739', 'https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437')",
-   "linkA": "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
-   "linkB": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739",
-   "titleA": "Footy fans devastated as ex-Port star Jarman Impey\u2019s body found",
-   "outletA": "advertiser",
-   "titleB": "Jarman Impey: AFL star\u2019s emotional interview about dad\u2019s death resurfaces after Murray River boat accident",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "rescue"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "body_found"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "death"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "verdict": "wrong",
-   "verdictSource": "independent",
-   "note": "Wrong: action differs (rescue vs death)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953', 'https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739')",
-   "linkA": "https://thewest.com.au/sport/afl/afl-star-jarman-impey-death-hawthorn-draftee-mathew-walker-injured-in-fatal-boat-accident-days-before-wedding-c-23348953",
-   "linkB": "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739",
-   "titleA": "AFL star Jarman Impey death: Hawthorn draftee Mathew Walker injured in fatal boat accident days before wedding",
-   "outletA": "the-west-australian",
-   "titleB": "Jarman Impey: AFL star\u2019s emotional interview about dad\u2019s death resurfaces after Murray River boat accident",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1af7581fe856",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "death",
-     "injury"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "death"
-    ],
-    "object": [
-     "boat"
-    ],
-    "place": [],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place; no conflict found."
   },
   {
    "pairId": "('https://www.heraldsun.com.au/sport/afl-star-jarman-impey-dies-in-boat-crash-months-after-welcoming-baby-boy/news-story/e977e395bdbc869a7dd91cb66c4c8aac', 'https://www.themercury.com.au/news/national/afl-star-jarman-impey-dies-in-boat-crash-months-after-welcoming-baby-boy/news-story/e977e395bdbc869a7dd91cb66c4c8aac')",

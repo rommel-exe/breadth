@@ -12,7 +12,11 @@
    ],
    "expectedSharedFields": [
     [],
-    []
+    [
+     "appears",
+     "santa",
+     "attempting"
+    ]
    ],
    "links": 7
   },
@@ -26,14 +30,14 @@
    ],
    "expectedSharedFields": [
     [
-     "department",
-     "store",
-     "giant"
-    ],
-    [
      "david",
      "jones",
      "close"
+    ],
+    [
+     "department",
+     "store",
+     "giant"
     ]
    ],
    "links": 2
@@ -49,15 +53,11 @@
     "Sam Wood\u2019s stepdaughter shares family update after ex-Bachelor star\u2019s domestic violence plea"
    ],
    "expectedSharedFields": [
+    [],
     [
      "stepdaughter",
      "disgraced",
      "bachelor"
-    ],
-    [
-     "markoski",
-     "finally",
-     "broken"
     ]
    ],
    "links": 3
@@ -73,7 +73,11 @@
     "Retailers tip 3.6pc rise in Boxing Day sales"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "nation",
+     "economy",
+     "teetering"
+    ],
     [
      "retailers",
      "increasingly",
@@ -127,7 +131,7 @@
     [
      "chariot",
      "resources",
-     "eyeing"
+     "closer"
     ]
    ],
    "links": 4
@@ -167,11 +171,11 @@
    ],
    "expectedSharedFields": [
     [
-     "bat"
-    ],
-    [
      "bat",
      "strike"
+    ],
+    [
+     "bat"
     ]
    ],
    "links": 4
@@ -201,7 +205,7 @@
    "group": 10,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_count",
+   "diagnosis": "field_conflict:action",
    "headlines": [
     "Man in custody after victim allegedly stabbed in chest with spear gun at Wallsend, Newcastle",
     "Man stabbed in chest with spear gun, cops",
@@ -211,12 +215,14 @@
     [
      "spear_gun",
      "gun",
-     "knife"
+     "knife",
+     "jeep"
     ],
     [
      "spear_gun",
      "gun",
-     "knife"
+     "knife",
+     "strike"
     ]
    ],
    "links": 8
@@ -235,14 +241,14 @@
    ],
    "expectedSharedFields": [
     [
-     "thousands",
-     "protests",
-     "clashes"
+     "supporters",
+     "israeli",
+     "former"
     ],
     [
-     "israeli",
-     "prime",
-     "minister"
+     "thousands",
+     "government",
+     "opponents"
     ]
    ],
    "links": 5
@@ -381,8 +387,8 @@
     [],
     [
      "customers",
-     "business",
-     "undergoing"
+     "camper",
+     "trailer"
     ]
    ],
    "links": 4
@@ -401,9 +407,9 @@
    ],
    "expectedSharedFields": [
     [
-     "millions",
-     "spent",
-     "excitement"
+     "bigger",
+     "better",
+     "films"
     ],
     [
      "story",
@@ -490,9 +496,9 @@
      "linkedin"
     ],
     [
-     "fined",
-     "bizarre",
-     "stunt"
+     "photo",
+     "posted",
+     "linkedin"
     ]
    ],
    "links": 4
@@ -549,8 +555,9 @@
    ],
    "expectedSharedFields": [
     [
-     "boat",
-     "remains"
+     "warning",
+     "aboriginal",
+     "torres"
     ],
     [
      "boat",
@@ -570,14 +577,14 @@
    ],
    "expectedSharedFields": [
     [
-     "covid",
-     "notifications",
-     "november"
-    ],
-    [
      "tasmanian",
      "warning",
      "public"
+    ],
+    [
+     "covid",
+     "notifications",
+     "november"
     ]
    ],
    "links": 2
@@ -623,14 +630,14 @@
    ],
    "expectedSharedFields": [
     [
-     "decision",
-     "football",
-     "australia"
+     "great",
+     "surprise",
+     "socceroos"
     ],
     [
-     "kevin",
-     "muscat",
-     "aloisi"
+     "socceroos",
+     "coach",
+     "popovic"
     ]
    ],
    "links": 19
@@ -648,14 +655,12 @@
    ],
    "expectedSharedFields": [
     [
-     "australian",
-     "prime",
-     "minister"
+     "maxwell",
+     "known",
+     "voice"
     ],
     [
-     "hailed",
-     "great",
-     "australian"
+     "quite"
     ]
    ],
    "links": 6
@@ -671,14 +676,14 @@
    ],
    "expectedSharedFields": [
     [
-     "nationalist",
-     "views",
-     "president"
-    ],
-    [
      "serbia",
      "radomir",
      "saicic"
+    ],
+    [
+     "nationalist",
+     "views",
+     "president"
     ]
    ],
    "links": 2
@@ -722,11 +727,7 @@
      "households",
      "remain"
     ],
-    [
-     "thousands",
-     "households",
-     "remain"
-    ]
+    []
    ],
    "links": 4
   },
@@ -809,11 +810,15 @@
    ],
    "expectedSharedFields": [
     [
-     "fears",
-     "mounting",
+     "monday",
+     "marks",
      "david"
     ],
-    []
+    [
+     "everything",
+     "kitchen",
+     "shoppers"
+    ]
    ],
    "links": 13
   },
@@ -836,9 +841,9 @@
      "first"
     ],
     [
-     "manchester",
-     "united",
-     "moved"
+     "premier",
+     "league",
+     "updates"
     ]
    ],
    "links": 6
@@ -863,11 +868,9 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
      "strike"
     ],
     [
-     "missile",
      "strike"
     ]
    ],
@@ -884,7 +887,9 @@
    ],
    "expectedSharedFields": [
     [
-     "gun"
+     "mitchell",
+     "starc",
+     "striking"
     ],
     [
      "gun"
@@ -904,13 +909,14 @@
    ],
    "expectedSharedFields": [
     [
+     "president",
+     "vance",
+     "treasury"
+    ],
+    [
      "dismissed",
      "diplomatic",
      "effort"
-    ],
-    [
-     "strike",
-     "data_breach"
     ]
    ],
    "links": 3
@@ -929,11 +935,15 @@
    ],
    "expectedSharedFields": [
     [
-     "prime",
-     "minister",
-     "anthony"
+     "labor",
+     "haemorrhaging",
+     "support"
     ],
-    []
+    [
+     "fresh",
+     "analysis",
+     "revealed"
+    ]
    ],
    "links": 7
   },
@@ -989,7 +999,11 @@
      "sunday",
      "evening"
     ],
-    []
+    [
+     "underway",
+     "sunday",
+     "evening"
+    ]
    ],
    "links": 7
   },
@@ -1031,14 +1045,14 @@
    ],
    "expectedSharedFields": [
     [
-     "updates",
-     "centurion",
-     "start"
+     "robinson",
+     "hosts",
+     "dismissed"
     ],
     [
-     "south",
-     "africa",
-     "reach"
+     "second",
+     "updates",
+     "email"
     ]
    ],
    "links": 7
@@ -1054,14 +1068,14 @@
    ],
    "expectedSharedFields": [
     [
-     "operation",
-     "dubbed",
-     "tiana"
-    ],
-    [
      "multi",
      "agency",
      "operation"
+    ],
+    [
+     "operation",
+     "dubbed",
+     "tiana"
     ]
    ],
    "links": 2
@@ -1098,8 +1112,11 @@
     "Supr\u00e9 cyber attack exposes credit card details of more than 32,000 shoppers"
    ],
    "expectedSharedFields": [
-    [],
     [
+     "data_breach"
+    ],
+    [
+     "strike",
      "data_breach"
     ]
    ],
@@ -1117,7 +1134,6 @@
    ],
    "expectedSharedFields": [
     [
-     "strike",
      "data_breach"
     ],
     [
@@ -1130,7 +1146,7 @@
    "group": 53,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_count",
+   "diagnosis": "vetoed:victim_type",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1153,6 +1169,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1169,9 +1186,9 @@
    ],
    "expectedSharedFields": [
     [
-     "sydney",
-     "roosters",
-     "landed"
+     "reigning",
+     "premiers",
+     "fullback"
     ],
     [
      "sydney",
@@ -1205,7 +1222,11 @@
      "collins",
      "analyse"
     ],
-    []
+    [
+     "season",
+     "greetings",
+     "welcome"
+    ]
    ],
    "links": 14
   },
@@ -1241,12 +1262,12 @@
     "\u2018Got into bed with Labor\u2019: One Nation sinks Jess Wilson\u2019s bail bill on Christmas Eve"
    ],
    "expectedSharedFields": [
-    [],
     [
      "adult",
      "crime",
      "legislation"
-    ]
+    ],
+    []
    ],
    "links": 5
   },
@@ -1266,9 +1287,9 @@
      "approval"
     ],
     [
-     "selling",
+     "normally",
      "author",
-     "slams"
+     "approval"
     ]
    ],
    "links": 3
@@ -1284,14 +1305,14 @@
    ],
    "expectedSharedFields": [
     [
-     "initial",
-     "trailer",
-     "action"
-    ],
-    [
      "neill",
      "final",
      "rhoam"
+    ],
+    [
+     "initial",
+     "trailer",
+     "action"
     ]
    ],
    "links": 2
@@ -1337,7 +1358,9 @@
    ],
    "expectedSharedFields": [
     [
-     "ceasefire"
+     "president",
+     "trump",
+     "plans"
     ],
     [
      "president",
@@ -1363,11 +1386,7 @@
      "chiefs",
      "approved"
     ],
-    [
-     "international",
-     "chiefs",
-     "approved"
-    ]
+    []
    ],
    "links": 4
   },
@@ -1416,9 +1435,7 @@
      "strike"
     ],
     [
-     "canel",
-     "armed",
-     "forces"
+     "strike"
     ]
    ],
    "links": 46
@@ -1434,14 +1451,14 @@
    ],
    "expectedSharedFields": [
     [
-     "mounting",
-     "speculation",
-     "australia"
-    ],
-    [
      "smith",
      "taken",
      "series"
+    ],
+    [
+     "mounting",
+     "speculation",
+     "australia"
     ]
    ],
    "links": 3
@@ -1481,14 +1498,14 @@
    ],
    "expectedSharedFields": [
     [
+     "festivalgoers",
+     "outraged",
+     "pocket"
+    ],
+    [
      "australian",
      "music",
      "festival"
-    ],
-    [
-     "beyond",
-     "valley",
-     "festivalgoers"
     ]
    ],
    "links": 8
@@ -1504,13 +1521,13 @@
    "expectedSharedFields": [
     [
      "covid",
-     "gutted",
-     "cinema"
+     "devastated",
+     "cinemas"
     ],
     [
      "covid",
-     "devastated",
-     "cinemas"
+     "gutted",
+     "cinema"
     ]
    ],
    "links": 2
@@ -1526,14 +1543,14 @@
    ],
    "expectedSharedFields": [
     [
-     "three",
-     "missing",
-     "german"
-    ],
-    [
      "rescue",
      "workers",
      "attempting"
+    ],
+    [
+     "three",
+     "missing",
+     "german"
     ]
    ],
    "links": 2
@@ -1576,7 +1593,9 @@
    ],
    "expectedSharedFields": [
     [
-     "ceasefire"
+     "missile",
+     "ceasefire",
+     "strike"
     ],
     [
      "ceasefire"
@@ -1678,15 +1697,11 @@
     "OUT COLD! Jake Paul v Cedric Doumbe: Highlights"
    ],
    "expectedSharedFields": [
+    [],
     [
      "frenchman",
      "flattens",
      "second"
-    ],
-    [
-     "suffered",
-     "stunning",
-     "knockout"
     ]
    ],
    "links": 4
@@ -1724,14 +1739,14 @@
    ],
    "expectedSharedFields": [
     [
-     "windy",
-     "christmas",
-     "australia"
-    ],
-    [
      "australians",
      "experiencing",
      "coldest"
+    ],
+    [
+     "windy",
+     "christmas",
+     "australia"
     ]
    ],
    "links": 2
@@ -1817,11 +1832,9 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
      "strike"
     ],
     [
-     "missile",
      "strike"
     ]
    ],
@@ -1831,7 +1844,7 @@
    "group": 81,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:victim_count",
+   "diagnosis": "vetoed:victim_type",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1854,6 +1867,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1879,11 +1893,15 @@
    ],
    "expectedSharedFields": [
     [
-     "fears",
-     "mounting",
+     "monday",
+     "marks",
      "david"
     ],
-    []
+    [
+     "everything",
+     "kitchen",
+     "shoppers"
+    ]
    ],
    "links": 15
   },
@@ -1920,8 +1938,9 @@
    ],
    "expectedSharedFields": [
     [
-     "boat",
-     "remains"
+     "warning",
+     "aboriginal",
+     "torres"
     ],
     [
      "boat",
@@ -1943,10 +1962,10 @@
    ],
    "expectedSharedFields": [
     [
-     "plane"
+     "flight"
     ],
     [
-     "flight"
+     "plane"
     ]
    ],
    "links": 5
@@ -1971,7 +1990,9 @@
      "ceasefire"
     ],
     [
-     "ceasefire"
+     "missile",
+     "ceasefire",
+     "strike"
     ]
    ],
    "links": 10
@@ -1988,7 +2009,6 @@
    ],
    "expectedSharedFields": [
     [
-     "strike",
      "data_breach"
     ],
     [
@@ -2006,12 +2026,12 @@
   "field_missing_one_side": 10,
   "field_absent_both": 10,
   "no_candidate:time_window": 4,
-  "field_conflict:action": 11,
-  "vetoed:victim_count": 3,
+  "field_conflict:action": 12,
   "vetoed:piece_live_blog": 7,
   "no_candidate:no_shared_identity": 2,
   "vetoed:piece_opinion": 6,
   "no_record": 1,
+  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  }
 }

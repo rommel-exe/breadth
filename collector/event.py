@@ -1643,6 +1643,55 @@ def action_compat_pair(a: dict, b: dict) -> bool:
     return _compat_place_or_day_agree(a, b)
 
 
+# Review 25 narrow action-stage aftermath table.  Keys are sorted pairs, so the
+# rule is two-way: either record order is accepted, and the later report must
+# be the aftermath stage of the earlier one.  One comment per allowed pair.
+STAGE_AFTERMATH_PAIRS = {
+    ('arrest', 'assault_attack'): 'incident: assault_attack -> arrest response',
+    ('assault_attack', 'charge'): 'incident: assault_attack -> charge',
+    ('death', 'injury'): 'injury report -> death update',
+    ('death', 'missing_person'): 'missing person -> death or body found',
+    ('fire', 'rescue'): 'fire -> rescue response',
+    ('fire', 'injury'): 'fire -> injury update',
+    ('fire', 'death'): 'fire -> death update',
+    ('crash', 'rescue'): 'crash -> rescue response',
+    ('crash', 'injury'): 'crash -> injury update',
+    ('crash', 'death'): 'crash -> death update',
+    ('arrest', 'court_ruling'): 'arrest -> court appearance or ruling',
+    ('charge', 'court_ruling'): 'charge -> court appearance or ruling',
+    ('announcement', 'cyber_breach'): 'cyber breach -> apology or announcement',
+    ('announcement', 'missing_person'): 'missing person -> tributes or announcement',
+}
+
+
+def stage_aftermath_pair(a: dict, b: dict) -> bool:
+    """True only for a listed stage pair with matching subject, place, day and victim count."""
+    aa, bb = a.get('action') or '', b.get('action') or ''
+    if not aa or not bb or aa in ('none', 'other') or bb in ('none', 'other') or aa == bb:
+        return False
+    if tuple(sorted((aa, bb))) not in STAGE_AFTERMATH_PAIRS:
+        return False
+    if (a.get('pieceType') or 'straight_news') != 'straight_news' or (b.get('pieceType') or 'straight_news') != 'straight_news':
+        return False
+    if _is_statement_or_opinion_record(a) or _is_statement_or_opinion_record(b):
+        return False
+    if not _same_typed_subject(a, b):
+        return False
+    pa, pb = a.get('place') or {}, b.get('place') or {}
+    if not pa.get('key') or pa.get('key') != pb.get('key'):
+        return False
+    da, db = (a.get('day') or {}).get('iso') or '', (b.get('day') or {}).get('iso') or ''
+    if not da or da != db:
+        return False
+    if victim_profile(a).get('count') != victim_profile(b).get('count'):
+        return False
+    if not within_event_window(a, b):
+        return False
+    if hard_veto(a, b):
+        return False
+    return True
+
+
 STAGE_LADDERS = {
     'justice': ['arrested', 'charged', 'appeared_in_court', 'convicted', 'sentenced'],
     'injury': ['injured', 'hospitalised', 'died'],
@@ -3119,6 +3168,12 @@ def pair_identity_proof(a: dict, b: dict):
     if wv:
         return {'ok': False, 'reason': wv['reason'], 'hardVeto': wv['type'],
                 'actionVeto': 'allowed', 'stageVeto': 'allowed'}
+    if stage_aftermath_pair(a, b):
+        sa = a.get('subject') or {}
+        return {'ok': True, 'sharedEntity': {'type': 'subject', 'key': sa.get('key')},
+                'confirmation': {'type': 'place', 'value': (a.get('place') or {}).get('key')},
+                'actionVeto': 'allowed', 'stageVeto': 'allowed',
+                'windowHours': event_window_hours(a, b), 'route': 'action_stage_aftermath'}
     veto = action_veto(a, b)
     if veto:
         return {'ok': False, 'reason': 'action_veto:' + '_vs_'.join(veto), 'actionVeto': 'vetoed'}

@@ -345,6 +345,20 @@ def actions_compatible(actions) -> bool:
     for pair in STAGE_PAIRS:
         if vals <= pair:
             return True
+    # Mirror the engine's explicit two-way stage-aftermath table so the card
+    # split step does not undo a card that the engine now merges.
+    if len(vals) == 2:
+        try:
+            import sys
+            collector_dir = str(ROOT / 'collector')
+            if collector_dir not in sys.path:
+                sys.path.insert(0, collector_dir)
+            from event import STAGE_AFTERMATH_PAIRS
+            raw_vals = sorted(str(a or '').strip().lower() for a in actions or [] if str(a or '').strip())
+            if len(raw_vals) == 2 and tuple(sorted(raw_vals)) in STAGE_AFTERMATH_PAIRS:
+                return True
+        except Exception:
+            pass
     return False
 
 
