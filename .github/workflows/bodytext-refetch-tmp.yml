@@ -1,5 +1,6 @@
 name: Refetch failed bodytext rows
 
+# v2: also keeps the Nine article header intro paragraph.
 on:
   push:
     branches: [fetch/bodytext]
@@ -29,6 +30,6 @@ jobs:
           git config user.name "breadth-bot"
           git config user.email "breadth-bot@users.noreply.github.com"
           git add docs/data/bodytext/2026-12-29.jsonl.gz
-          git commit -m "Review 25: refetch failed Nine rows into sidecar"
+          git commit -m "Review 25: refetch remaining failed Nine rows into sidecar"
           git pull --rebase origin fetch/bodytext
           git push origin HEAD:fetch/bodytext

@@ -33,6 +33,7 @@ def main() -> int:
         'Nine extractor reads server-rendered body inside paywall wrapper',
         'The first paragraph of the Nine article body' in body
         and 'The second paragraph of the Nine article body' in body
+        and 'Updated December 28' not in body
         and 'Save You have reached' not in body
         and 'Subscribe to continue' not in body
         and 'All rights reserved' not in body
