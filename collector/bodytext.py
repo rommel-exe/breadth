@@ -118,6 +118,37 @@ CONTENT_ATTR_RE = re.compile(
 
 ARTICLE_TAGS = frozenset({'article'})
 
+# Nine metro mastheads share the same server-rendered article template.
+NINE_HOSTS = (
+    'smh.com.au',
+    'theage.com.au',
+    'brisbanetimes.com.au',
+    'watoday.com.au',
+)
+
+# Chrome and prompt fragments to drop inside the Nine article container.
+NINE_SKIP_ATTR_RE = re.compile(
+    r'(?:\b|[-_])(?:share|sharing|social|comment|comments|related|recommend|'
+    r'promo|promotion|newsletter|subscribe|subscription|advert|advertisement|'
+    r'sponsor|sidebar|cookie|consent|popup|modal|nav|navbar|menu|footer|header|'
+    r'toolbar|breadcrumb|pagination|skip-link|outbrain|taboola|most-viewed|'
+    r'most-read|read-more|signup|noprint|prompt|piano|meter|toaster|'
+    r'reg-wall|register-wall|gift)(?:\b|[-_])',
+    re.I,
+)
+
+NINE_DROP_PREFIXES = (
+    'save you have reached',
+    'remove items from your saved list',
+    'gift icon',
+    'gift ',
+    "you've used all of your gift articles",
+    '3 more will become available',
+    'share a a a',
+    'advertisement',
+    'brought to you by',
+)
+
 DROP_LINE_PATTERNS = (
     re.compile(r'^(?:share|share this|share on|share via|follow us|follow @)\b', re.I),
     re.compile(r'^(?:advertisement|advertising|sponsored|promoted)\b', re.I),
@@ -279,6 +310,99 @@ def extract_title(page_html: str) -> str:
         if title:
             return title
     return ''
+
+
+def is_nine_host(host: str) -> bool:
+    host = str(host or '').lower().strip('.')
+    return any(host == domain or host.endswith('.' + domain) for domain in NINE_HOSTS)
+
+
+class _NineBodyParser(HTMLParser):
+    """Collect <p> text inside <main>, keeping the Nine article wrapper."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack: list[dict] = []
+        self.paragraphs: list[str] = []
+        self._p_buffer: list[str] | None = None
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        ad = {str(k).lower(): str(v or '') for k, v in attrs}
+        parent = self.stack[-1] if self.stack else None
+        attr_text = f"{ad.get('class', '')} {ad.get('id', '')}"
+        skip_here = (
+            tag in SKIP_TAGS
+            or bool(NINE_SKIP_ATTR_RE.search(attr_text))
+            or ('hidden' in ad)
+        )
+        entry = {
+            'tag': tag,
+            'skip': bool(parent and parent['skip']) or skip_here,
+            'in_main': (parent['in_main'] if parent else False) or tag == 'main',
+        }
+        self.stack.append(entry)
+        if not entry['skip'] and entry['in_main'] and tag == 'p':
+            self._p_buffer = []
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag == 'p' and self._p_buffer is not None:
+            text = clean_text(''.join(self._p_buffer))
+            if text:
+                self.paragraphs.append(text)
+            self._p_buffer = None
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index]['tag'] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        if self._p_buffer is not None and data:
+            self._p_buffer.append(data)
+
+    def close(self):
+        super().close()
+        if self._p_buffer is not None:
+            text = clean_text(''.join(self._p_buffer))
+            if text:
+                self.paragraphs.append(text)
+            self._p_buffer = None
+
+
+def _nine_drop_line(text: str) -> bool:
+    low = text.strip().lower()
+    if _drop_line(low):
+        return True
+    return any(low.startswith(prefix) for prefix in NINE_DROP_PREFIXES)
+
+
+def extract_nine_body(page_html: str, max_chars: int = MAX_CHARS) -> str:
+    """Extract Nine article body from JSON-LD articleBody or body markup."""
+    parser = _NineBodyParser()
+    try:
+        parser.feed(page_html or '')
+        parser.close()
+    except Exception:
+        pass
+    paragraphs = [
+        text for text in parser.paragraphs
+        if len(text) >= MIN_PARAGRAPH_CHARS and not _nine_drop_line(text)
+    ]
+    markup_text = '\n\n'.join(paragraphs)
+    bodies = _jsonld_article_bodies(page_html)
+    jsonld_text = max(bodies, key=len) if bodies else ''
+    text = jsonld_text if len(jsonld_text) > len(markup_text) else markup_text
+    if not text.strip():
+        text = extract_body(page_html, max_chars=max_chars)
+    text = text.strip()
+    if len(text) > max_chars:
+        text = text[:max_chars]
+    return text
 
 
 def _jsonld_article_bodies(page_html: str) -> list[str]:
@@ -468,6 +592,7 @@ def make_record(
     error: str | None = None,
     outlet: str | None = None,
     title: str = '',
+    teaser_chars: int = 0,
 ) -> dict:
     if status not in STATUSES:
         raise ValueError(f'unknown body text status: {status}')
@@ -485,6 +610,7 @@ def make_record(
         'chars': int(chars),
         'text': text,
         'title': title,
+        'teaser_chars': int(teaser_chars),
     }
     if outlet:
         record['outlet'] = outlet
@@ -598,11 +724,14 @@ class BodyTextFetcher:
                                  error=f'not_html:{content_type}', outlet=outlet)
         else:
             page_html = resp.text or ''
-            body = extract_body(page_html, max_chars=self.max_chars)
+            if is_nine_host(host_of(url)):
+                body = extract_nine_body(page_html, max_chars=self.max_chars)
+            else:
+                body = extract_body(page_html, max_chars=self.max_chars)
             if is_paywall(body, page_visible_text(page_html)):
                 record = make_record(url, 'paywall', http_status=http_status, final_url=final_url,
                                      content_type=content_type, fetched_at=fetched_at,
-                                     outlet=outlet)
+                                     outlet=outlet, teaser_chars=len(body))
             elif len(body) < MIN_BODY_CHARS:
                 record = make_record(url, 'empty', http_status=http_status, final_url=final_url,
                                      content_type=content_type, fetched_at=fetched_at,
@@ -700,6 +829,8 @@ def sidecar_row(record: dict) -> dict:
     if status != 'ok':
         text = ''
     reason = str(record.get('error') or record.get('status') or '')
+    if status == 'paywall' and record.get('teaser_chars'):
+        reason = f'paywall:teaser_chars={int(record["teaser_chars"])}'
     return {
         'link': str(record.get('url') or ''),
         'outlet': record.get('outlet'),
