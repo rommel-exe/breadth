@@ -1,0 +1,68 @@
+name: Wire body text pipeline into main
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/bodytext-wire-tmp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  wire:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bring body text code, tests and workflow changes
+        run: |
+          git fetch origin tmp/bodytext-wire fetch/bodytext
+          mkdir -p docs/data/bodytext
+          touch docs/data/bodytext/.gitkeep
+          git checkout origin/tmp/bodytext-wire -- collector/bodytext_pipeline.py tests/bodytext_pipeline_test.py .github/workflows/collect.yml .github/workflows/tests.yml
+          git checkout origin/fetch/bodytext -- collector/bodytext.py tests/fetch_bodytext.py tests/bodytext_sidecar.py tests/nine_bodytext.py tests/fixtures/bodytext_sample.html tests/fixtures/nine_article_sample.html tests/fixtures/nine_paywall_sample.html tests/fixtures/nine_standfirst_sample.html
+          sed -i '/^DEFAULT_MAX_SECONDS = 210.0$/a DEFAULT_MAX_AGE_HOURS = 48' collector/bodytext.py
+          git show origin/tmp/bodytext-wire:tools/bodytext_wire.patch > /tmp/bodytext_wire.patch
+          git apply /tmp/bodytext_wire.patch
+      - name: Write body text dry-run summary
+        run: python collector/bodytext_pipeline.py --dry-run > /tmp/bodytext_dryrun.out
+      - name: Run body text tests
+        run: |
+          python tests/fetch_bodytext.py
+          python tests/bodytext_sidecar.py
+          python tests/nine_bodytext.py
+          python tests/bodytext_pipeline_test.py
+      - name: Commit and push to main
+        run: |
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          git rm -q .github/workflows/bodytext-wire-tmp.yml
+          git add -A docs/data/bodytext docs/review25-bodytext-pipeline.md collector/bodytext.py collector/bodytext_pipeline.py tests .github/workflows/collect.yml .github/workflows/tests.yml
+          git commit -m "Wire body text pipeline into collect run"
+          attempt=1
+          max_attempts=3
+          while [ "$attempt" -le "$max_attempts" ]; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt of $max_attempts."
+              exit 0
+            fi
+            if [ "$attempt" -eq "$max_attempts" ]; then
+              echo "Push failed after $max_attempts attempts."
+              exit 1
+            fi
+            echo "Push rejected; pulling and retrying (attempt $((attempt + 1)) of $max_attempts)."
+            sleep "${PUSH_RETRY_SLEEP:-2}"
+            attempt=$((attempt + 1))
+          done
