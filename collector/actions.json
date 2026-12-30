@@ -1101,9 +1101,16 @@
     "calls for",
     "urges",
     "plans",
-    "confirms"
+    "confirms",
+    "apologises",
+    "apologised",
+    "apologized",
+    "accuses",
+    "accused",
+    "reveals",
+    "revealed"
    ],
-   "actionRegex": "\\b(?:announc(?:e|ed|es|ement)|launch(?:es|ed)?|unveil(?:s|ed)?|confirm(?:s|ed)?|warn(?:s|ed|ing)?|call(?:s|ed)? for|urge(?:s|d)?|plan(?:s|ned)?)\\b",
+   "actionRegex": "\\b(?:announc(?:e|ed|es|ement)|launch(?:es|ed)?|unveil(?:s|ed)?|confirm(?:s|ed)?|warn(?:s|ed|ing)?|call(?:s|ed)? for|urge(?:s|d)?|plan(?:s|ned)?|apologi[sz](?:e|es|ed)|accus(?:e|es|ed)|reveal(?:s|ed)?)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:announces?|announced|launches?|launched|unveils?|unveiled|warns?|warned|confirms?|confirmed|calls? for|urges?|plans?)",
     "(?:announces?|launches?|unveils?|warns?|confirms?)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})",
@@ -1116,7 +1123,7 @@
    ],
    "placeRegex": "\\b(?:in|at|near|outside|off|on|across)\\s+(?P<place>[A-Z][A-Za-z'’-]*(?:\\s+[A-Z][A-Za-z'’-]*){0,3})",
    "dayRegex": "\\b(?:Christmas Day|Boxing Day|New Year'?s Eve|(?:on\\s+)?(?:\\d{1,2}\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}))\\b",
-   "cueRegex": "\\b(?:announces|announced|launches|launched|unveils|warns|warning|calls\\ for|urges|plans|confirms)\\b",
+   "cueRegex": "\\b(?:announces|announced|launches|launched|unveils|warns|warning|calls\\ for|urges|plans|confirms|apologise|apologises|apologised|apologize|apologizes|apologized|accuse|accuses|accused|reveal|reveals|revealed)\\b",
    "corpusCueArticles": 200,
    "labelledGroups": 38,
    "factTemplates": {
