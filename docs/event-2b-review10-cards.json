@@ -8,11 +8,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "hotel",
-    "prestigious",
-    "world"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-16",
@@ -28,11 +24,7 @@
    "distinctActions": [
     "charge"
    ],
-   "distinctObjects": [
-    "appeal",
-    "blake",
-    "shinn"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-18",
@@ -48,12 +40,10 @@
    "distinctActions": [
     "strike_dispute"
    ],
-   "distinctObjects": [
-    "flight",
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "melbourne"
+    "melbourne",
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-22",
@@ -67,9 +57,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-22",
@@ -88,7 +76,9 @@
    "distinctObjects": [
     "boat"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "tasmania"
+   ],
    "distinctDays": [
     "2026-12-23",
     "2026-12-24"
@@ -103,12 +93,10 @@
    "distinctActions": [
     "assault_attack"
    ],
-   "distinctObjects": [
-    "considering",
-    "donald",
-    "trump"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "iran"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-23",
     "2026-12-24"
@@ -124,10 +112,11 @@
     "military_strike"
    ],
    "distinctObjects": [
-    "missile",
-    "strike"
+    "missile"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "kyiv"
+   ],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
@@ -142,12 +131,7 @@
    "distinctActions": [
     "injury"
    ],
-   "distinctObjects": [
-    "early",
-    "received",
-    "train",
-    "weatherald"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -162,12 +146,10 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "plane"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "brisbane",
-    "qantas"
+    "queensland"
    ],
    "distinctDays": [
     "2026-12-24",
@@ -184,14 +166,9 @@
     "ceasefire"
    ],
    "distinctObjects": [
-    "ceasefire",
-    "missile",
-    "strike"
+    "ceasefire"
    ],
-   "distinctPlaces": [
-    "ukraine",
-    "zaporizhzhia"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
@@ -204,10 +181,11 @@
    "recordCount": 5,
    "outlets": 5,
    "distinctActions": [],
-   "distinctObjects": [
-    "strike"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "france",
+    "paris"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
@@ -224,9 +202,7 @@
    "distinctObjects": [
     "boat"
    ],
-   "distinctPlaces": [
-    "bicheno"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
@@ -239,10 +215,11 @@
    "outlets": 3,
    "distinctActions": [],
    "distinctObjects": [
-    "boat",
-    "data_breach"
+    "boat"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "new south wales"
+   ],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
@@ -274,11 +251,7 @@
    "distinctActions": [
     "sentence"
    ],
-   "distinctObjects": [
-    "australians",
-    "behind",
-    "facing"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -293,13 +266,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "australia",
-    "india",
-    "leaves"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "melbourne"
+    "melbourne",
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-24"
@@ -308,51 +278,37 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_547dbc6c5249",
-   "recordCount": 3,
+   "cardId": "ev_f888df82a374",
+   "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "accused",
-    "bicycle",
-    "executing",
-    "teenager"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "canley hotel",
-    "jason buhach"
+    "new south wales"
    ],
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_a3dfa2b6968a",
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [
-    "match_result",
-    "protest"
+    "match_result"
    ],
-   "distinctObjects": [
-    "adelaide",
-    "bryce",
-    "cotton",
-    "players",
-    "score",
-    "superstar"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "christmas eve"
+    "south australia"
    ],
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": false
   },
   {
@@ -360,11 +316,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "arrives",
-    "christmas",
-    "creators"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -379,11 +331,7 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctObjects": [
-    "cross",
-    "recipient",
-    "victoria"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -396,11 +344,7 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "brutally",
-    "knocked",
-    "mocked"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -409,42 +353,16 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_e81854d65bbd",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctObjects": [
-    "africa",
-    "aiming",
-    "dismissed",
-    "hosts",
-    "robinson",
-    "south"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-26"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
    "cardId": "ev_9937ed4066a5",
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [
     "rescue"
    ],
-   "distinctObjects": [
-    "jumping",
-    "santa",
-    "wannabe"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "diggers rest"
+    "diggers rest",
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-24"
@@ -474,12 +392,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "cricket",
-    "melbourne",
-    "warned"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
@@ -494,9 +410,7 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [
-    "renegades"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
@@ -510,7 +424,10 @@
    "outlets": 4,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "geelong",
+    "victoria"
+   ],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
@@ -525,10 +442,10 @@
    "distinctActions": [
     "charge"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
+    "gold coast",
+    "queensland",
     "westfield coomera"
    ],
    "distinctDays": [
@@ -542,12 +459,10 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "breakneck",
-    "hurtling",
-    "speed"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "south australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
@@ -561,11 +476,7 @@
    "distinctActions": [
     "sentence"
    ],
-   "distinctObjects": [
-    "convicted",
-    "murderer",
-    "triple"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -578,13 +489,10 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "christmas",
-    "eastern",
-    "lunch"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "geelong"
+    "geelong",
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-24"
@@ -597,11 +505,7 @@
    "recordCount": 5,
    "outlets": 5,
    "distinctActions": [],
-   "distinctObjects": [
-    "dustin",
-    "legendary",
-    "poirier"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -616,11 +520,7 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "emerged",
-    "footage",
-    "moment"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "new south wales"
    ],
@@ -632,32 +532,20 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_783fe50b337f",
-   "recordCount": 8,
-   "outlets": 8,
+   "cardId": "ev_e8c507b88bbf",
+   "recordCount": 7,
+   "outlets": 7,
    "distinctActions": [
     "announcement",
-    "closure",
     "transfer"
    ],
-   "distinctObjects": [
-    "crossover",
-    "fullback",
-    "landed",
-    "premiers",
-    "reigning",
-    "rober",
-    "roosters",
-    "successful",
-    "sydney"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "tv"
+    "new south wales"
    ],
    "distinctDays": [
     "2026-12-24",
-    "2026-12-25",
-    "2026-12-26"
+    "2026-12-25"
    ],
    "singleEvent": false,
    "allSameHeadline": false
@@ -667,41 +555,13 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "organised",
-    "retail",
-    "shoplifters"
-   ],
-   "distinctPlaces": [
-    "christmas"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
    "singleEvent": true,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_87cbb1aaca50",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement",
-    "assault_attack"
-   ],
-   "distinctObjects": [
-    "marco",
-    "secretary",
-    "state",
-    "strike"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-26"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_273c7949ef06",
@@ -710,14 +570,8 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "braved",
-    "sydneysiders",
-    "thousands"
-   ],
-   "distinctPlaces": [
-    "ashfield"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
@@ -729,11 +583,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "delays",
-    "drivers",
-    "minute"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -748,11 +598,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "australia",
-    "christmas",
-    "windy"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24",
@@ -766,14 +612,8 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "enjoy",
-    "festivities",
-    "taste"
-   ],
-   "distinctPlaces": [
-    "christmas"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
@@ -787,10 +627,7 @@
    "distinctActions": [
     "business_result"
    ],
-   "distinctObjects": [
-    "christmas",
-    "sales"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -803,11 +640,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "cruise",
-    "itinerary",
-    "river"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -822,11 +655,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "living",
-    "outdoor",
-    "showers"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -842,14 +671,11 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [
-    "christmas stakes",
-    "sandown"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -857,11 +683,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "annual",
-    "first",
-    "staff"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -874,11 +696,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "anger",
-    "anxiety",
-    "discontent"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -891,11 +709,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "dazzling",
-    "displays",
-    "visual"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -908,11 +722,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "masters",
-    "oliver",
-    "rordorf"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -925,11 +735,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "loves",
-    "ollett",
-    "virginia"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -944,16 +750,8 @@
    "distinctActions": [
     "approval_licence"
    ],
-   "distinctObjects": [
-    "approved",
-    "chiefs",
-    "emergency",
-    "funding",
-    "international"
-   ],
-   "distinctPlaces": [
-    "australia"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
    ],
@@ -961,29 +759,21 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_59125446591c",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_882ada8d18b9",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
-    "assault_attack",
     "closure"
    ],
-   "distinctObjects": [
-    "disgraced",
-    "former",
-    "hospitality",
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "bondi",
     "bondi dior"
    ],
    "distinctDays": [
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_b92fa6b93fa5",
@@ -993,10 +783,11 @@
     "charge"
    ],
    "distinctObjects": [
-    "car",
-    "data_breach"
+    "car"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "western australia"
+   ],
    "distinctDays": [
     "2026-12-24"
    ],
@@ -1008,12 +799,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "emerged",
-    "footage",
-    "moment"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "sydney"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25"
@@ -1044,11 +834,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "archivists",
-    "industrious",
-    "uncovered"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -1063,12 +849,9 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "earlier",
-    "heatwave",
-    "sweating"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
@@ -1078,42 +861,11 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_50d63767d7d8",
-   "recordCount": 3,
-   "outlets": 2,
-   "distinctActions": [
-    "announcement",
-    "arrest"
-   ],
-   "distinctObjects": [
-    "attempt",
-    "awami",
-    "bangladesh",
-    "border",
-    "deployed",
-    "enter",
-    "hasina",
-    "leader",
-    "league"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-24",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
    "cardId": "ev_7a6c9347796c",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "garage",
-    "scared",
-    "world"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -1126,11 +878,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "changes",
-    "michael",
-    "phipps"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -1145,11 +893,7 @@
    "distinctActions": [
     "outbreak"
    ],
-   "distinctObjects": [
-    "attend",
-    "camilla",
-    "queen"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24"
@@ -1180,23 +924,8 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "concussion",
-    "defeat",
-    "doumb",
-    "flattens",
-    "france",
-    "frenchman",
-    "knocked",
-    "knockout",
-    "protocol",
-    "second",
-    "stunning",
-    "suffered"
-   ],
-   "distinctPlaces": [
-    "dubai"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-24",
     "2026-12-25",
@@ -1212,18 +941,9 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "already",
-    "aussies",
-    "become",
-    "confirmed",
-    "first",
-    "locked",
-    "murphy",
-    "offspinner"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "australia"
+    "new zealand"
    ],
    "distinctDays": [
     "2026-12-24",
@@ -1233,39 +953,26 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_b237afbe7f3c",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_486168c75783",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
-    "arrest",
     "resignation_appointment"
    ],
-   "distinctObjects": [
-    "agency",
-    "guided",
-    "popovic",
-    "september",
-    "stopped",
-    "unannounced"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-25",
     "2026-12-27"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_6e6c7967069d",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "analyse",
-    "brettig",
-    "collins"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1278,11 +985,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "enjoy",
-    "exercise",
-    "going"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1297,12 +1000,9 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "further",
-    "weather",
-    "wreak"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
@@ -1318,11 +1018,7 @@
    "distinctActions": [
     "fire"
    ],
-   "distinctObjects": [
-    "almost",
-    "craig",
-    "richards"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1337,11 +1033,7 @@
    "distinctActions": [
     "resignation_appointment"
    ],
-   "distinctObjects": [
-    "julie",
-    "pipped",
-    "talty"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1356,13 +1048,9 @@
    "distinctActions": [
     "rescue"
    ],
-   "distinctObjects": [
-    "across",
-    "families",
-    "gathered"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "santa paws"
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-25"
@@ -1377,13 +1065,11 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "melbourne",
-    "shehbaz",
-    "singh"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "gunnamatta beach"
+    "gunnamatta beach",
+    "melbourne",
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-25"
@@ -1398,9 +1084,7 @@
    "distinctActions": [
     "cyber_breach"
    ],
-   "distinctObjects": [
-    "data_breach"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1415,11 +1099,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "biggest",
-    "movie",
-    "releases"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1432,11 +1112,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "blowing",
-    "record",
-    "space"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1466,9 +1142,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "data_breach"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1481,11 +1155,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "albanese",
-    "anthony",
-    "labor"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1498,11 +1168,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "employee",
-    "giant",
-    "modified"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1536,9 +1202,7 @@
    "distinctActions": [
     "cyber_breach"
    ],
-   "distinctObjects": [
-    "data_breach"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1551,11 +1215,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "brace",
-    "optimists",
-    "right"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1570,12 +1230,10 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "bodies",
-    "children",
-    "three"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "tasmania"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
    ],
@@ -1589,11 +1247,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "confident",
-    "schofield",
-    "takes"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1606,12 +1260,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "alarm",
-    "bells",
-    "financial"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "france",
+    "paris"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
    ],
@@ -1623,11 +1276,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "charities",
-    "driven",
-    "sacred"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1642,11 +1291,7 @@
    "distinctActions": [
     "court_ruling"
    ],
-   "distinctObjects": [
-    "british",
-    "emotional",
-    "explorer"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1661,12 +1306,10 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "christmas",
-    "fuelled",
-    "supermoon"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
    ],
@@ -1684,7 +1327,8 @@
     "fire"
    ],
    "distinctPlaces": [
-    "perth"
+    "perth",
+    "western australia"
    ],
    "distinctDays": [
     "2026-12-25"
@@ -1699,11 +1343,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "award",
-    "photos",
-    "winning"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1716,11 +1356,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "christmas",
-    "tucked",
-    "victorians"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1735,11 +1371,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "getting",
-    "swimming",
-    "trouble"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "phillip island"
    ],
@@ -1756,10 +1388,11 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "ute"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "melbourne",
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
    ],
@@ -1771,11 +1404,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "given",
-    "story",
-    "wizard"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1788,11 +1417,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "celebrates",
-    "christmas",
-    "country"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1807,19 +1432,15 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctObjects": [
-    "beaches",
-    "popular",
-    "sydney"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "christmas day",
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
     "2026-12-25"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -1827,12 +1448,9 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "impact",
-    "seismic",
-    "tightening"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
@@ -1846,11 +1464,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "advised",
-    "doctors",
-    "prioritise"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-25"
@@ -1866,16 +1480,10 @@
     "crash",
     "injury"
    ],
-   "distinctObjects": [
-    "confirmed",
-    "english",
-    "import",
-    "scans",
-    "sixers",
-    "sydney"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "scg"
+    "new south wales",
+    "queensland"
    ],
    "distinctDays": [
     "2026-12-25",
@@ -1892,12 +1500,9 @@
    "distinctActions": [
     "cyber_breach"
    ],
-   "distinctObjects": [
-    "data_breach",
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "electrolux"
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-25",
@@ -1914,9 +1519,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "lake chad"
    ],
@@ -1931,11 +1534,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "clinton",
-    "drysdale",
-    "member"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
@@ -1950,13 +1549,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "australia",
-    "australian",
-    "biggest",
-    "power",
-    "sporting"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
@@ -1972,9 +1565,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "smart_glasses"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
@@ -1990,11 +1581,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "chain",
-    "events",
-    "queensland"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
@@ -2002,29 +1589,6 @@
    ],
    "singleEvent": false,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_532dbdc16c36",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "protest",
-    "resignation_appointment"
-   ],
-   "distinctObjects": [
-    "bicycle",
-    "bus",
-    "coach",
-    "contracted",
-    "until"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_e8bce24b4c20",
@@ -2036,7 +1600,9 @@
    "distinctObjects": [
     "car"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "queensland"
+   ],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
@@ -2051,14 +1617,8 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "dilmi",
-    "nacim",
-    "trainer"
-   ],
-   "distinctPlaces": [
-    "gosford"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
    ],
@@ -2078,7 +1638,8 @@
     "fire"
    ],
    "distinctPlaces": [
-    "logan"
+    "logan",
+    "queensland"
    ],
    "distinctDays": [
     "2026-12-26",
@@ -2094,12 +1655,11 @@
    "distinctActions": [
     "arrest"
    ],
-   "distinctObjects": [
-    "gun",
-    "knife",
-    "spear_gun"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "newcastle"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
@@ -2115,12 +1675,9 @@
     "military_strike"
    ],
    "distinctObjects": [
-    "missile",
-    "strike"
+    "missile"
    ],
-   "distinctPlaces": [
-    "riyadh"
-   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
    ],
@@ -2134,10 +1691,10 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctObjects": [
-    "flight"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "cuba"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
    ],
@@ -2151,9 +1708,7 @@
    "distinctActions": [
     "assault_attack"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
@@ -2169,9 +1724,7 @@
    "distinctActions": [
     "sentence"
    ],
-   "distinctObjects": [
-    "bicycle"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
@@ -2184,11 +1737,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "champion",
-    "nathan",
-    "penrith"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
@@ -2203,11 +1752,7 @@
    "distinctActions": [
     "resignation_appointment"
    ],
-   "distinctObjects": [
-    "hobart",
-    "sydney",
-    "turned"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
@@ -2224,13 +1769,7 @@
     "death"
    ],
    "distinctObjects": [
-    "captain",
-    "car",
-    "chargers",
-    "chorus",
-    "community",
-    "football",
-    "oakleigh"
+    "car"
    ],
    "distinctPlaces": [
     "south trayning"
@@ -2249,19 +1788,10 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "aussie",
-    "australia",
-    "australian",
-    "favourite",
-    "former",
-    "jelena",
-    "known",
-    "revealed",
-    "special",
-    "tennis"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27",
@@ -2277,37 +1807,8 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "albanese",
-    "chalmers",
-    "gallagher"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_ae74aef66e98",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctObjects": [
-    "car",
-    "children",
-    "hospitalised",
-    "injuries"
-   ],
-   "distinctPlaces": [
-    "nsw south coast",
-    "snowy mountains highway",
-    "stony creek"
-   ],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
@@ -2322,11 +1823,7 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctObjects": [
-    "apart",
-    "australia",
-    "ripped"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
@@ -2342,19 +1839,16 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "inudated",
-    "lying",
-    "tides"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "budds beach",
-    "gold coast"
+    "gold coast",
+    "queensland"
    ],
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -2374,7 +1868,7 @@
    "distinctDays": [
     "2026-12-26"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": false
   },
   {
@@ -2384,12 +1878,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "claimed",
-    "hobart",
-    "sydney"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
    ],
@@ -2401,11 +1893,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "hobart",
-    "overall",
-    "sydney"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
@@ -2420,12 +1908,11 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "online",
-    "popularised",
-    "trend"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "adelaide",
+    "south australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
    ],
@@ -2437,11 +1924,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "insists",
-    "kushner",
-    "witkoff"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
@@ -2457,17 +1940,9 @@
     "death",
     "missing_person"
    ],
-   "distinctObjects": [
-    "father",
-    "missing",
-    "search",
-    "tragic",
-    "update",
-    "young"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "kangaroo lake",
-    "mystic park"
+    "kangaroo lake"
    ],
    "distinctDays": [
     "2026-12-26",
@@ -2484,40 +1959,11 @@
     "military_strike"
    ],
    "distinctObjects": [
-    "ceasefire",
-    "missile",
-    "strike"
+    "missile"
    ],
    "distinctPlaces": [
     "kyiv",
-    "ukraine",
-    "ukrainians"
-   ],
-   "distinctDays": [
-    "2026-12-26",
-    "2026-12-27"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_522accc32f30",
-   "recordCount": 8,
-   "outlets": 6,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [
-    "fire",
-    "missile",
-    "strike"
-   ],
-   "distinctPlaces": [
-    "beirut",
-    "havana",
-    "israel",
-    "lebanon",
-    "nabi chit"
+    "ukraine"
    ],
    "distinctDays": [
     "2026-12-26",
@@ -2533,11 +1979,7 @@
    "distinctActions": [
     "election_vote"
    ],
-   "distinctObjects": [
-    "anthony",
-    "minister",
-    "prime"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
@@ -2550,12 +1992,11 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "dramatic",
-    "motorcyclist",
-    "vision"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "brisbane",
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27"
@@ -2571,12 +2012,11 @@
     "injury"
    ],
    "distinctObjects": [
-    "boat",
-    "boat_fire",
-    "fire"
+    "boat"
    ],
    "distinctPlaces": [
-    "mulwala"
+    "mulwala",
+    "new south wales"
    ],
    "distinctDays": [
     "2026-12-26"
@@ -2589,11 +2029,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "famous",
-    "reclusive",
-    "world"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
@@ -2608,16 +2044,11 @@
    "distinctActions": [
     "resignation_appointment"
    ],
-   "distinctObjects": [
-    "bancroft",
-    "cameron",
-    "decision",
-    "gutsy",
-    "receiving",
-    "retire",
-    "retired"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
     "2026-12-27",
@@ -2633,17 +2064,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "captain",
-    "great",
-    "league",
-    "matildas",
-    "nathan",
-    "penrith",
-    "rugby",
-    "shares",
-    "wintry"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26"
@@ -2658,16 +2079,7 @@
    "distinctActions": [
     "protest"
    ],
-   "distinctObjects": [
-    "former",
-    "government",
-    "israeli",
-    "minister",
-    "opponents",
-    "prime",
-    "supporters",
-    "thousands"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "tel aviv"
    ],
@@ -2685,11 +2097,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "australian",
-    "cricket",
-    "raging"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-26",
@@ -2705,12 +2113,10 @@
    "distinctActions": [
     "crash"
    ],
-   "distinctObjects": [
-    "bowler",
-    "sixers",
-    "sydney"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -2724,11 +2130,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "caregiver",
-    "charged",
-    "texas"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -2743,11 +2145,11 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "concert",
-    "stampede"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new york",
+    "united states"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -2772,11 +2174,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "cleary",
-    "engagement",
-    "nathan"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -2791,16 +2189,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "bat",
-    "cummins",
-    "field",
-    "finally",
-    "melbourne",
-    "strike",
-    "wicket"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28"
@@ -2826,11 +2218,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "bicycle",
-    "data_breach",
-    "remains"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -2843,11 +2231,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "bleak",
-    "merciless",
-    "werwulf"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -2862,9 +2246,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "remains"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -2877,11 +2259,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "federal",
-    "government",
-    "thought"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -2924,11 +2302,7 @@
    "distinctActions": [
     "assault_attack"
    ],
-   "distinctObjects": [
-    "gun",
-    "knife",
-    "spear_gun"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -2941,11 +2315,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "become",
-    "collapses",
-    "natural"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -2990,14 +2360,8 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "australia",
-    "everything",
-    "great"
-   ],
-   "distinctPlaces": [
-    "australia"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3009,11 +2373,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "appeal",
-    "australia",
-    "hazlewood"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3041,12 +2401,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "cancelled",
-    "christmas",
-    "dinner"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3058,11 +2416,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "decades",
-    "skulls",
-    "unearthed"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3077,11 +2431,7 @@
    "distinctActions": [
     "approval_licence"
    ],
-   "distinctObjects": [
-    "approval",
-    "author",
-    "normally"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3122,12 +2472,10 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "adrian",
-    "andrew",
-    "slater"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "tasmania"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3135,16 +2483,33 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_b0b3e22edc6c",
+   "recordCount": 3,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "beirut",
+    "israel"
+   ],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_a944b9c9a84b",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "complex",
-    "likened",
-    "operation"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "sydney"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3158,9 +2523,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "ute"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3173,9 +2536,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3206,12 +2567,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "light",
-    "slowed",
-    "winds"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3238,11 +2597,7 @@
    "distinctActions": [
     "injury"
    ],
-   "distinctObjects": [
-    "australian",
-    "murphy",
-    "spinner"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3257,16 +2612,8 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "century",
-    "cummins",
-    "fighting",
-    "knock",
-    "reached"
-   ],
-   "distinctPlaces": [
-    "mcg"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3280,11 +2627,7 @@
    "distinctActions": [
     "election_vote"
    ],
-   "distinctObjects": [
-    "commission",
-    "electoral",
-    "state"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3312,11 +2655,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "batting",
-    "having",
-    "often"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3329,11 +2668,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "carey",
-    "comes",
-    "stumps"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3348,10 +2683,11 @@
    "distinctActions": [
     "resignation_appointment"
    ],
-   "distinctObjects": [
-    "strike"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "sydney"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3380,11 +2716,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "hader",
-    "loved",
-    "playing"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3399,12 +2731,9 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "injured",
-    "killed",
-    "others"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
+    "bega",
     "new south wales"
    ],
    "distinctDays": [
@@ -3448,10 +2777,23 @@
    "distinctActions": [
     "death"
    ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c568be631b42",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "ceasefire"
+   ],
    "distinctObjects": [
-    "blaming",
-    "demerit",
-    "dodgers"
+    "ceasefire"
    ],
    "distinctPlaces": [],
    "distinctDays": [
@@ -3461,36 +2803,13 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_754d01f4b4b4",
-   "recordCount": 4,
-   "outlets": 2,
-   "distinctActions": [
-    "ceasefire"
-   ],
-   "distinctObjects": [
-    "ceasefire",
-    "strike"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
    "cardId": "ev_18eeef4456ab",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "cleary",
-    "fowler",
-    "nathan"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3503,9 +2822,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3518,11 +2835,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "crackdown",
-    "fraud",
-    "major"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3537,11 +2850,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "death",
-    "returned",
-    "scene"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3554,9 +2863,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3574,7 +2881,10 @@
    "distinctObjects": [
     "fire"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "logan",
+    "queensland"
+   ],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3588,12 +2898,9 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "annual",
-    "delivered",
-    "yacht"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
@@ -3607,11 +2914,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "interactive",
-    "school",
-    "search"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3640,7 +2943,9 @@
    "outlets": 4,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "queensland"
+   ],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3652,11 +2957,7 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "first",
-    "place",
-    "proper"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3684,11 +2985,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "first",
-    "minds",
-    "popped"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3701,12 +2998,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "hardest",
-    "premierships",
-    "rugby"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3720,11 +3015,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "falling",
-    "series",
-    "short"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3737,11 +3028,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "ballina",
-    "father",
-    "prolific"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3756,11 +3043,10 @@
    "distinctActions": [
     "assault_attack"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "neutral bay",
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
@@ -3770,24 +3056,18 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_e0a1a2aadc1d",
-   "recordCount": 2,
-   "outlets": 2,
+   "cardId": "ev_ef6cdba25371",
+   "recordCount": 8,
+   "outlets": 4,
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "australia",
-    "batters",
-    "generation",
-    "itself",
-    "shock"
-   ],
-   "distinctPlaces": [
-    "australia"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
    ],
    "singleEvent": false,
    "allSameHeadline": false
@@ -3799,11 +3079,7 @@
    "distinctActions": [
     "missing_person"
    ],
-   "distinctObjects": [
-    "backpacker",
-    "exclusive",
-    "german"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3816,11 +3092,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "artists",
-    "interpreted",
-    "talented"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3833,12 +3105,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "cameras",
-    "traffic",
-    "weeks"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "western australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3869,11 +3139,7 @@
    "distinctActions": [
     "award"
    ],
-   "distinctObjects": [
-    "actress",
-    "corden",
-    "james"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3888,12 +3154,11 @@
    "distinctActions": [
     "approval_licence"
    ],
-   "distinctObjects": [
-    "moment",
-    "newly",
-    "released"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "france",
+    "paris"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3907,11 +3172,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "buffs",
-    "knowledge",
-    "trivia"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3924,11 +3185,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "beaches",
-    "bustling",
-    "japan"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -3960,14 +3217,8 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctObjects": [
-    "department",
-    "giant",
-    "store"
-   ],
-   "distinctPlaces": [
-    "australia"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -3981,12 +3232,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "claimed",
-    "loyal",
-    "tribeca"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4000,10 +3249,7 @@
    "distinctActions": [
     "cyber_breach"
    ],
-   "distinctObjects": [
-    "data_breach",
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4018,11 +3264,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "bat"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "centurion"
+    "centurion",
+    "south africa"
    ],
    "distinctDays": [
     "2026-12-27"
@@ -4037,11 +3282,7 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctObjects": [
-    "consulting",
-    "december",
-    "every"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4055,11 +3296,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "caulfield",
-    "grease",
-    "maxwell"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4074,11 +3311,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "mitchell",
-    "starc",
-    "striking"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4092,11 +3325,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "actress",
-    "hudson",
-    "raised"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4109,11 +3338,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "highlight",
-    "point",
-    "roadknight"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4129,11 +3354,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "newgate",
-    "originally",
-    "published"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4142,20 +3363,20 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_53bdd5b5fc46",
-   "recordCount": 10,
-   "outlets": 6,
+   "cardId": "ev_447106c1042f",
+   "recordCount": 9,
+   "outlets": 5,
    "distinctActions": [
     "arrest",
     "charge",
     "death"
    ],
    "distinctObjects": [
-    "freezer",
-    "remains"
+    "freezer"
    ],
    "distinctPlaces": [
     "cooma",
+    "new south wales",
     "nsw snowy mountains"
    ],
    "distinctDays": [
@@ -4171,9 +3392,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4189,11 +3408,7 @@
    "distinctActions": [
     "business_result"
    ],
-   "distinctObjects": [
-    "business",
-    "customers",
-    "undergoing"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4209,11 +3424,7 @@
    "distinctActions": [
     "charge"
    ],
-   "distinctObjects": [
-    "apprentice",
-    "champion",
-    "reigning"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "royal randwick"
    ],
@@ -4231,11 +3442,11 @@
     "rescue"
    ],
    "distinctObjects": [
-    "jet_ski",
-    "jetski",
-    "plane"
+    "jet_ski"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "northern territory"
+   ],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28"
@@ -4250,12 +3461,30 @@
    "distinctActions": [
     "sentence"
    ],
-   "distinctObjects": [
-    "coast",
-    "nursing",
-    "student"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "gold coast",
+    "queensland"
    ],
-   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-27"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1b8c504a738e",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "nabi chit"
+   ],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4269,12 +3498,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "david",
-    "marks",
-    "monday"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "south australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4286,11 +3513,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "david",
-    "fears",
-    "mounting"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4305,14 +3528,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "africa",
-    "atkinson",
-    "contribution",
-    "reach",
-    "south",
-    "swashbuckling"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "centurion"
    ],
@@ -4330,12 +3546,9 @@
    "distinctActions": [
     "injury"
    ],
-   "distinctObjects": [
-    "jeep"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "riverland",
-    "south australia"
+    "riverland"
    ],
    "distinctDays": [
     "2026-12-27",
@@ -4351,45 +3564,13 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "affairs",
-    "former",
-    "pezzullo"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
    "singleEvent": true,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_851de570913e",
-   "recordCount": 28,
-   "outlets": 10,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctObjects": [
-    "jet_ski",
-    "jetski",
-    "plane",
-    "strike"
-   ],
-   "distinctPlaces": [
-    "altona",
-    "altona pier",
-    "melbourne",
-    "melbourne altona pier",
-    "victoria"
-   ],
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_a2346d5b0599",
@@ -4409,11 +3590,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "labor",
-    "seeking",
-    "strengthen"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4426,11 +3603,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "overhaul",
-    "roster",
-    "significant"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4445,11 +3618,7 @@
    "distinctActions": [
     "election_vote"
    ],
-   "distinctObjects": [
-    "anger",
-    "community",
-    "government"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4462,11 +3631,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "architect",
-    "designed",
-    "homes"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4481,12 +3646,10 @@
    "distinctActions": [
     "election_vote"
    ],
-   "distinctObjects": [
-    "counterstrike",
-    "launched",
-    "unions"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4498,11 +3661,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "celebrities",
-    "hearts",
-    "opened"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4517,10 +3676,11 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctObjects": [
-    "flight"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "sydney"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4532,12 +3692,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "introducing",
-    "summer",
-    "survival"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4551,14 +3709,8 @@
    "distinctActions": [
     "election_vote"
    ],
-   "distinctObjects": [
-    "albanese",
-    "anthony",
-    "crucial"
-   ],
-   "distinctPlaces": [
-    "coalition"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4570,13 +3722,9 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "heartbreaker",
-    "known",
-    "melbourne"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "heartbreaker"
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-27"
@@ -4589,12 +3737,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "exclusive",
-    "fashion",
-    "store"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "london",
+    "united kingdom"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4606,12 +3753,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "canjun",
-    "china",
-    "factories"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "china"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4623,11 +3768,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "blood",
-    "controlling",
-    "glucose"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4642,13 +3783,10 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "become",
-    "death",
-    "tragic"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "cottesloe"
+    "cottesloe",
+    "western australia"
    ],
    "distinctDays": [
     "2026-12-27"
@@ -4663,11 +3801,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "rises",
-    "smashed",
-    "soaring"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4683,14 +3817,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "first",
-    "manchester",
-    "marcus",
-    "moved",
-    "rashford",
-    "united"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4703,11 +3830,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "australia",
-    "exclusive",
-    "frontline"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4720,12 +3843,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "profiled",
-    "suburbs",
-    "widely"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4756,16 +3877,32 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "concert",
-    "stampede"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
    "singleEvent": true,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f19d3d2e4732",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "cuba",
+    "havana"
+   ],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_f4f18a67bf40",
@@ -4790,11 +3927,7 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctObjects": [
-    "along",
-    "follow",
-    "leave"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4809,11 +3942,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "bizarre",
-    "fined",
-    "stunt"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4827,12 +3956,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "matty",
-    "media",
-    "personality"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "hobart",
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
    ],
@@ -4844,11 +3972,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "annual",
-    "christmas",
-    "jenner"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27"
@@ -4866,7 +3990,9 @@
    "distinctObjects": [
     "car"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "south australia"
+   ],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28"
@@ -4881,11 +4007,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "players",
-    "union",
-    "warned"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4895,17 +4017,36 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_3265129b107c",
+   "recordCount": 19,
+   "outlets": 9,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "jet_ski"
+   ],
+   "distinctPlaces": [
+    "altona",
+    "melbourne",
+    "victoria"
+   ],
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_95551ed96ecf",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "bracing",
-    "brutal",
-    "queensland"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "queensland"
    ],
@@ -4916,23 +4057,21 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_431c45bfc370",
-   "recordCount": 5,
-   "outlets": 5,
+   "cardId": "ev_234fd1b122ed",
+   "recordCount": 4,
+   "outlets": 4,
    "distinctActions": [
     "military_strike"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "cuba"
    ],
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_98348c005e00",
@@ -4941,11 +4080,7 @@
    "distinctActions": [
     "resignation_appointment"
    ],
-   "distinctObjects": [
-    "series",
-    "smith",
-    "taken"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "kayo sports"
    ],
@@ -4956,21 +4091,13 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_923d5df16c29",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_962ba1145ced",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
-    "match_result",
     "transfer"
    ],
-   "distinctObjects": [
-    "allow",
-    "donald",
-    "misguided",
-    "president",
-    "strike",
-    "trump"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
@@ -4990,6 +4117,7 @@
     "drug"
    ],
    "distinctPlaces": [
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
@@ -5000,30 +4128,14 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_b44c7ebed1a6",
-   "recordCount": 9,
+   "cardId": "ev_674ec75a24e0",
+   "recordCount": 8,
    "outlets": 7,
    "distinctActions": [
-    "announcement",
     "resignation_appointment"
    ],
-   "distinctObjects": [
-    "australia",
-    "chief",
-    "decision",
-    "departed",
-    "deputy",
-    "executive",
-    "football",
-    "great",
-    "having",
-    "popovic",
-    "socceroos",
-    "surprise"
-   ],
-   "distinctPlaces": [
-    "socceroos"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-27",
     "2026-12-28"
@@ -5038,37 +4150,15 @@
    "distinctActions": [
     "missing_person"
    ],
-   "distinctObjects": [
-    "editorial",
-    "ellis",
-    "fergus"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "murray river"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
    "singleEvent": true,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_fc0065ec5314",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "military_strike",
-    "resignation_appointment"
-   ],
-   "distinctObjects": [
-    "strike"
-   ],
-   "distinctPlaces": [
-    "miami"
-   ],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_143d99f5a2c0",
@@ -5078,35 +4168,11 @@
     "military_strike"
    ],
    "distinctObjects": [
-    "missile",
-    "remains",
-    "strike"
+    "missile"
    ],
    "distinctPlaces": [
     "cuba",
-    "cuba two",
-    "cuba two months ago",
-    "trump"
-   ],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_c82e592a1e7f",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [
-    "missile",
-    "strike"
-   ],
-   "distinctPlaces": [
-    "donald trump"
+    "havana"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -5121,11 +4187,7 @@
    "distinctActions": [
     "cyber_breach"
    ],
-   "distinctObjects": [
-    "data_breach",
-    "fire",
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5140,12 +4202,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "biting",
-    "brisbane",
-    "composure"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5153,60 +4213,14 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_1970b9ac6a60",
-   "recordCount": 29,
-   "outlets": 6,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [
-    "flight",
-    "missile",
-    "plane",
-    "strike"
-   ],
-   "distinctPlaces": [
-    "cuba",
-    "havana",
-    "united states"
-   ],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_3cadebd2d218",
-   "recordCount": 4,
-   "outlets": 4,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [
-    "missile",
-    "strike"
-   ],
-   "distinctPlaces": [
-    "russia"
-   ],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
    "cardId": "ev_f2a9873f87e9",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "divide",
-    "growing",
-    "shows"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5220,11 +4234,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "bring",
-    "revellers",
-    "staying"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5237,14 +4247,8 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "emotions",
-    "mixed",
-    "shoppers"
-   ],
-   "distinctPlaces": [
-    "warringah mall"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5256,11 +4260,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "fixing",
-    "problems",
-    "report"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5288,10 +4288,10 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "remains"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5303,12 +4303,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "compiled",
-    "herald",
-    "places"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "sydney"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5320,12 +4319,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "entered",
-    "scarborough",
-    "water"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "perth",
+    "western australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5337,9 +4335,7 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "jeep"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5348,15 +4344,30 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_802ac0a7da1d",
+   "recordCount": 6,
+   "outlets": 4,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "havana"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_4a01b51860ba",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "chief",
-    "executive",
-    "village"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5397,12 +4408,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "coast",
-    "known",
-    "seawall"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "gold coast",
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5427,11 +4437,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "forward",
-    "matildas",
-    "penrith"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5444,11 +4450,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "donald",
-    "perceived",
-    "trump"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5463,9 +4465,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5478,11 +4478,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "designed",
-    "specially",
-    "tactile"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5508,12 +4504,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "berthed",
-    "severely",
-    "waverton"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "western australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5527,11 +4521,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "altman",
-    "billionaire",
-    "previously"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5546,10 +4536,10 @@
    "distinctActions": [
     "cyber_breach"
    ],
-   "distinctObjects": [
-    "data_breach"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5561,32 +4551,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "crowd",
-    "flocked",
-    "large"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": true,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_8bac3e5a17de",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctObjects": [
-    "claire",
-    "jones",
-    "simpson"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "japan"
+    "new south wales",
+    "sydney"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -5599,11 +4567,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "create",
-    "hilarious",
-    "zealand"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5616,11 +4580,7 @@
    "recordCount": 5,
    "outlets": 5,
    "distinctActions": [],
-   "distinctObjects": [
-    "criminologist",
-    "hurley",
-    "vince"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5635,9 +4595,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "remains"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5654,48 +4612,17 @@
     "missing_person"
    ],
    "distinctObjects": [
-    "boat",
-    "boat_capsize",
-    "remains"
+    "boat"
    ],
    "distinctPlaces": [
-    "torrumbarry"
+    "murray river",
+    "new south wales",
+    "torrumbarry",
+    "victoria"
    ],
    "distinctDays": [
     "2026-12-28",
     "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_4c19ba2eb695",
-   "recordCount": 4,
-   "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctObjects": [
-    "attempts",
-    "bangladesh",
-    "deadly",
-    "former",
-    "hasina",
-    "india",
-    "killed",
-    "leader",
-    "least",
-    "ousted",
-    "prime",
-    "seven"
-   ],
-   "distinctPlaces": [
-    "bangladesh",
-    "bangladesh bangladesh",
-    "india"
-   ],
-   "distinctDays": [
-    "2026-12-28"
    ],
    "singleEvent": false,
    "allSameHeadline": false
@@ -5718,24 +4645,18 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_8f8d01d929bf",
-   "recordCount": 2,
-   "outlets": 2,
+   "cardId": "ev_d8b48f167bf2",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
-    "match_result"
+    "military_strike"
    ],
-   "distinctObjects": [
-    "australia",
-    "blundell",
-    "hundred",
-    "wiped",
-    "zealand"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "allSameHeadline": false
   },
   {
@@ -5758,9 +4679,7 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "havana"
    ],
@@ -5777,11 +4696,7 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctObjects": [
-    "australia",
-    "brand",
-    "fashion"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5794,11 +4709,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "denis",
-    "director",
-    "villeneuve"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5816,7 +4727,9 @@
    "distinctObjects": [
     "fire"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "victoria"
+   ],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5830,9 +4743,7 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5875,11 +4786,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "around",
-    "couple",
-    "following"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5894,12 +4801,9 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "australia",
-    "mounting",
-    "speculation"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
@@ -5915,18 +4819,10 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "edition",
-    "event",
-    "favourite",
-    "holds",
-    "hours",
-    "loyal",
-    "sydney",
-    "tribeca",
-    "winning"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -5940,11 +4836,7 @@
    "distinctActions": [
     "arrest"
    ],
-   "distinctObjects": [
-    "increasingly",
-    "judge",
-    "warned"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5957,11 +4849,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "aspiring",
-    "taylor",
-    "writer"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -5989,11 +4877,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "catch",
-    "dropped",
-    "travis"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6006,12 +4890,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "bradman",
-    "reason",
-    "reveals"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "newcastle"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6023,11 +4906,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "australia",
-    "chance",
-    "saloon"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6042,11 +4921,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "flowing",
-    "senior",
-    "tributes"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6061,12 +4936,10 @@
    "distinctActions": [
     "price_rate"
    ],
-   "distinctObjects": [
-    "price",
-    "supply",
-    "surges"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "iran"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6078,9 +4951,7 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "bicycle"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6095,14 +4966,27 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "dodged",
-    "north",
-    "tropical"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "queensland"
    ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b1b4cc18e8d9",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [
+    "jet_ski"
+   ],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6116,9 +5000,7 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "cuba"
    ],
@@ -6136,10 +5018,11 @@
     "military_strike"
    ],
    "distinctObjects": [
-    "missile",
-    "strike"
+    "missile"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "havana"
+   ],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6153,11 +5036,7 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "australia",
-    "hosted",
-    "season"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6172,12 +5051,10 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "early",
-    "melbourne",
-    "woman"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6189,12 +5066,27 @@
    "recordCount": 5,
    "outlets": 5,
    "distinctActions": [],
-   "distinctObjects": [
-    "backing",
-    "british",
-    "introduction"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c609b7df3192",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "cuba"
+   ],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6206,9 +5098,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "flight"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6221,12 +5111,10 @@
    "recordCount": 5,
    "outlets": 5,
    "distinctActions": [],
-   "distinctObjects": [
-    "doesn",
-    "power",
-    "rebuild"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "south australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6238,11 +5126,7 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "cleary",
-    "fowler",
-    "nathan"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6255,12 +5139,11 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "embarking",
-    "pivotal",
-    "titans"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "gold coast",
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6272,10 +5155,23 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_05090468ce42",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
    "distinctObjects": [
-    "dietitian",
-    "originally",
-    "published"
+    "jet_ski"
    ],
    "distinctPlaces": [],
    "distinctDays": [
@@ -6304,11 +5200,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "artists",
-    "interpreted",
-    "talented"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6323,9 +5215,7 @@
    "distinctActions": [
     "rescue"
    ],
-   "distinctObjects": [
-    "ute"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6338,11 +5228,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "australia",
-    "journalists",
-    "mining"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6387,12 +5273,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "ahead",
-    "blazing",
-    "marmota"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "south australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6437,11 +5321,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "everyone",
-    "morning",
-    "welcome"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6456,11 +5336,7 @@
    "distinctActions": [
     "resignation_appointment"
    ],
-   "distinctObjects": [
-    "american",
-    "singer",
-    "songwriter"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6475,11 +5351,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "buffs",
-    "knowledge",
-    "trivia"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6492,12 +5364,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "already",
-    "coasters",
-    "registered"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "gold coast",
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6511,11 +5382,7 @@
    "distinctActions": [
     "business_result"
    ],
-   "distinctObjects": [
-    "alone",
-    "contract",
-    "worth"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "florida medicaid"
    ],
@@ -6533,8 +5400,7 @@
     "death"
    ],
    "distinctObjects": [
-    "boat",
-    "drug"
+    "boat"
    ],
    "distinctPlaces": [],
    "distinctDays": [
@@ -6548,11 +5414,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "australian",
-    "curriculum",
-    "forget"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6567,11 +5429,7 @@
    "distinctActions": [
     "missing_person"
    ],
-   "distinctObjects": [
-    "circle",
-    "dates",
-    "knowing"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6586,11 +5444,11 @@
    "distinctActions": [
     "fire"
    ],
-   "distinctObjects": [
-    "fire",
-    "ute"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales",
+    "sydney"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
     "2026-12-29"
@@ -6606,8 +5464,7 @@
     "rescue"
    ],
    "distinctObjects": [
-    "car",
-    "roof"
+    "car"
    ],
    "distinctPlaces": [
     "townsville ross creek"
@@ -6627,13 +5484,11 @@
     "missing_person"
    ],
    "distinctObjects": [
-    "boat",
-    "eerie",
-    "footage",
-    "remains",
-    "speedboat"
+    "boat"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "murray river"
+   ],
    "distinctDays": [
     "2026-12-28",
     "2026-12-29"
@@ -6642,17 +5497,31 @@
    "allSameHeadline": false
   },
   {
+   "cardId": "ev_df79637dd60d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "torrumbarry",
+    "victoria"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
    "cardId": "ev_707bb9ce0e0b",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "hawthorn",
-    "impey",
-    "jarman"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6667,11 +5536,7 @@
    "distinctActions": [
     "business_result"
    ],
-   "distinctObjects": [
-    "cinemas",
-    "covid",
-    "devastated"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
@@ -6698,11 +5563,7 @@
    "recordCount": 5,
    "outlets": 5,
    "distinctActions": [],
-   "distinctObjects": [
-    "allegedly",
-    "excuse",
-    "queensland"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
@@ -6716,31 +5577,8 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "impey",
-    "jarman",
-    "powerful"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": true,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_df79637dd60d",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctObjects": [
-    "remains"
-   ],
-   "distinctPlaces": [
-    "torrumbarry"
-   ],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6754,11 +5592,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "buyers",
-    "first",
-    "renters"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
@@ -6772,11 +5606,7 @@
    "recordCount": 5,
    "outlets": 5,
    "distinctActions": [],
-   "distinctObjects": [
-    "baker",
-    "edward",
-    "james"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6789,11 +5619,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "shirtless",
-    "spotted",
-    "wahlberg"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -6809,11 +5635,11 @@
     "injury"
    ],
    "distinctObjects": [
-    "car",
-    "strike"
+    "car"
    ],
    "distinctPlaces": [
-    "bentley"
+    "bentley",
+    "western australia"
    ],
    "distinctDays": [
     "2026-12-28",
@@ -6827,11 +5653,7 @@
    "recordCount": 3,
    "outlets": 3,
    "distinctActions": [],
-   "distinctObjects": [
-    "michelle",
-    "nader",
-    "terrible"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
@@ -6864,12 +5686,10 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "aboriginal",
-    "torres",
-    "warning"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "murray river"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6883,12 +5703,11 @@
    "distinctActions": [
     "injury"
    ],
-   "distinctObjects": [
-    "built",
-    "queensland",
-    "slightly"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "brisbane",
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -6904,7 +5723,7 @@
     "missile"
    ],
    "distinctPlaces": [
-    "oaky creek"
+    "new south wales"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -6913,17 +5732,15 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_37f99fe0ba29",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_ac48e2032d36",
+   "recordCount": 7,
+   "outlets": 6,
    "distinctActions": [
-    "military_strike"
+    "resignation_appointment"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "congress"
+    "new south wales"
    ],
    "distinctDays": [
     "2026-12-28",
@@ -6933,27 +5750,16 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_ac48e2032d36",
-   "recordCount": 7,
-   "outlets": 6,
+   "cardId": "ev_c72a0a459e86",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
-    "resignation_appointment"
+    "military_strike"
    ],
-   "distinctObjects": [
-    "australian",
-    "great",
-    "hailed",
-    "known",
-    "maxwell",
-    "minister",
-    "prime",
-    "quite",
-    "voice"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
    "singleEvent": false,
    "allSameHeadline": false
@@ -6965,11 +5771,7 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "across",
-    "country",
-    "temperatures"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
@@ -6983,12 +5785,12 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "business",
-    "chaitman",
-    "darren"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "adelaide",
+    "south australia",
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -7002,11 +5804,7 @@
    "distinctActions": [
     "price_rate"
    ],
-   "distinctObjects": [
-    "factors",
-    "global",
-    "three"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7019,12 +5817,11 @@
    "recordCount": 4,
    "outlets": 4,
    "distinctActions": [],
-   "distinctObjects": [
-    "expert",
-    "nutritional",
-    "psychiatry"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "geelong",
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
     "2026-12-29"
@@ -7039,12 +5836,10 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "aboriginal",
-    "torres",
-    "warning"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -7058,14 +5853,8 @@
    "distinctActions": [
     "assault_attack"
    ],
-   "distinctObjects": [
-    "lacerations",
-    "person",
-    "slashed"
-   ],
-   "distinctPlaces": [
-    "orange"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
     "2026-12-29"
@@ -7080,11 +5869,7 @@
    "distinctActions": [
     "protest"
    ],
-   "distinctObjects": [
-    "continues",
-    "fairly",
-    "unconvincing"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7097,11 +5882,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "initiation",
-    "portuguese",
-    "rough"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7116,12 +5897,10 @@
    "distinctActions": [
     "court_ruling"
    ],
-   "distinctObjects": [
-    "melbourne",
-    "stoush",
-    "valuable"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -7133,11 +5912,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "australians",
-    "heartbreak",
-    "triumph"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7150,12 +5925,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "endoscopy",
-    "patients",
-    "westmead"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -7167,11 +5940,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "david",
-    "maintaining",
-    "standards"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7184,12 +5953,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "forced",
-    "patients",
-    "situation"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -7201,11 +5968,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "forget",
-    "packet",
-    "soggy"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7220,11 +5983,7 @@
    "distinctActions": [
     "approval_licence"
    ],
-   "distinctObjects": [
-    "annual",
-    "little",
-    "planning"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7237,11 +5996,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "australian",
-    "estate",
-    "halves"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7254,11 +6009,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "approvals",
-    "cancelled",
-    "local"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7271,12 +6022,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "competition",
+   "distinctObjects": [],
+   "distinctPlaces": [
     "london",
-    "route"
+    "united kingdom"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -7288,11 +6038,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "probably",
-    "protective",
-    "rated"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7305,11 +6051,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "fighting",
-    "government",
-    "greenland"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7322,11 +6064,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "contracts",
-    "lucrative",
-    "twenty"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7341,11 +6079,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "believe",
-    "party",
-    "republicans"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7360,13 +6094,10 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "aboriginal",
-    "torres",
-    "warning"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "port adelaide"
+    "port adelaide",
+    "south australia"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -7395,11 +6126,7 @@
    "distinctActions": [
     "fire"
    ],
-   "distinctObjects": [
-    "approved",
-    "despite",
-    "state"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7428,11 +6155,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "flight"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "adelaide airport"
+    "adelaide",
+    "south australia"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -7441,33 +6167,11 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_5f282b0f1f6b",
-   "recordCount": 3,
-   "outlets": 3,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "nsw central coast"
-   ],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_8ea5fec0455f",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "following",
-    "maiden",
-    "resource"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
@@ -7481,11 +6185,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "noodles",
-    "steak",
-    "think"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7500,9 +6200,7 @@
    "distinctActions": [
     "military_strike"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "cuba"
    ],
@@ -7520,9 +6218,7 @@
     "military_strike"
    ],
    "distinctObjects": [
-    "missile",
-    "plane",
-    "strike"
+    "missile"
    ],
    "distinctPlaces": [],
    "distinctDays": [
@@ -7559,13 +6255,28 @@
    "distinctActions": [
     "fire"
    ],
-   "distinctObjects": [
-    "parts",
-    "state",
-    "warned"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "victoria"
+   ],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_68e56546b435",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "cuba"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -7612,12 +6323,25 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "beyond",
-    "festivalgoers",
-    "valley"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f0b2361a88ec",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "cuba"
+   ],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -7650,9 +6374,7 @@
    "distinctActions": [
     "business_result"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "united states"
    ],
@@ -7670,11 +6392,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "australian",
-    "cricket",
-    "theory"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28",
@@ -7684,42 +6402,16 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_58df5e9241c6",
-   "recordCount": 4,
-   "outlets": 3,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctObjects": [
-    "anytime",
-    "australia",
-    "batting",
-    "opening",
-    "running",
-    "series",
-    "understating"
-   ],
-   "distinctPlaces": [
-    "mcg"
-   ],
-   "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
-  },
-  {
    "cardId": "ev_5917488bf3fd",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "arrest"
    ],
-   "distinctObjects": [
-    "strike"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "western australia"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
    ],
@@ -7731,11 +6423,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "analyse",
-    "brettig",
-    "collins"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7750,11 +6438,24 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "flight"
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
    ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_a4adaa275a73",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
    "distinctPlaces": [
-    "australia"
+    "united states"
    ],
    "distinctDays": [
     "2026-12-28"
@@ -7769,11 +6470,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "billion",
-    "pairs",
-    "power"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-28"
@@ -7786,36 +6483,13 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "data_breach"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
    ],
    "singleEvent": true,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_e7895fa1271c",
-   "recordCount": 12,
-   "outlets": 5,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [
-    "missile",
-    "strike"
-   ],
-   "distinctPlaces": [
-    "cuba",
-    "havana"
-   ],
-   "distinctDays": [
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_bd927e869309",
@@ -7852,11 +6526,7 @@
    "distinctActions": [
     "announcement"
    ],
-   "distinctObjects": [
-    "dearly",
-    "leader",
-    "president"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -7871,11 +6541,7 @@
    "distinctActions": [
     "closure"
    ],
-   "distinctObjects": [
-    "close",
-    "minister",
-    "prime"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -7893,7 +6559,9 @@
    "distinctObjects": [
     "boat"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "murray river"
+   ],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -7905,12 +6573,11 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "clements",
-    "kirstie",
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "france",
     "paris"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -7922,11 +6589,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "crashing",
-    "lorikeets",
-    "parramatta"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -7939,11 +6602,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "hayden",
-    "hugely",
-    "successful"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -7952,22 +6611,23 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_7480bcf2108a",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_4d432eacf43c",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "death"
    ],
    "distinctObjects": [
-    "boat",
-    "remains"
+    "boat"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "murray river"
+   ],
    "distinctDays": [
     "2026-12-29"
    ],
-   "singleEvent": false,
-   "allSameHeadline": false
+   "singleEvent": true,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_dfd82027534e",
@@ -7989,11 +6649,7 @@
    "distinctActions": [
     "transfer"
    ],
-   "distinctObjects": [
-    "chariot",
-    "closer",
-    "resources"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8008,11 +6664,7 @@
    "distinctActions": [
     "match_result"
    ],
-   "distinctObjects": [
-    "appease",
-    "jinping",
-    "whether"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8034,6 +6686,38 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_aef1f2cc2f8d",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "cuba"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_afd03b791102",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
    "cardId": "ev_52d78642ed75",
    "recordCount": 2,
    "outlets": 2,
@@ -8041,7 +6725,9 @@
    "distinctObjects": [
     "fire"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "south australia"
+   ],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -8055,11 +6741,7 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "across",
-    "extremes",
-    "queensland"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "queensland"
    ],
@@ -8068,6 +6750,23 @@
    ],
    "singleEvent": true,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_ecc2e213ad3b",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "havana"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_58f918b25f9d",
@@ -8089,11 +6788,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "jamieson",
-    "prized",
-    "scalp"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8106,12 +6801,25 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "disrespected",
-    "musician",
-    "single"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_1a1c0dd0f120",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "cuba"
+   ],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -8140,12 +6848,11 @@
    "distinctActions": [
     "protest"
    ],
-   "distinctObjects": [
-    "april",
-    "masthead",
-    "spoke"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "geelong",
+    "victoria"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -8157,11 +6864,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "raided",
-    "rivals",
-    "shares"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8176,13 +6879,11 @@
    "distinctActions": [
     "charge"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
     "crown casino",
-    "perth",
-    "perth si paradiso"
+    "perth si paradiso",
+    "western australia"
    ],
    "distinctDays": [
     "2026-12-29"
@@ -8198,9 +6899,7 @@
     "charge"
    ],
    "distinctObjects": [
-    "jet_ski",
-    "jetski",
-    "plane"
+    "jet_ski"
    ],
    "distinctPlaces": [],
    "distinctDays": [
@@ -8214,12 +6913,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "entangle",
-    "hundreds",
-    "shark"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -8231,11 +6928,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "coaches",
-    "socceroos",
-    "three"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8248,11 +6941,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "donald",
-    "trump",
-    "twice"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8267,11 +6956,7 @@
    "distinctActions": [
     "weather_event"
    ],
-   "distinctObjects": [
-    "doomsday",
-    "fantasies",
-    "involved"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8286,11 +6971,7 @@
    "distinctActions": [
     "death"
    ],
-   "distinctObjects": [
-    "hands",
-    "suspicious",
-    "townsville"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8305,12 +6986,8 @@
    "distinctActions": [
     "court_ruling"
    ],
-   "distinctObjects": [
-    "strike"
-   ],
-   "distinctPlaces": [
-    "bondi"
-   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -8322,12 +6999,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "around",
-    "expected",
-    "million"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -8355,7 +7030,9 @@
    "outlets": 4,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "new south wales"
+   ],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -8378,34 +7055,11 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_d5f15243c6f0",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctObjects": [
-    "australian",
-    "cricket",
-    "shane"
-   ],
-   "distinctPlaces": [],
-   "distinctDays": [
-    "2026-12-29"
-   ],
-   "singleEvent": true,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_5706feb30970",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "cameron",
-    "fails",
-    "green"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8418,11 +7072,7 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "football",
-    "impact",
-    "impey"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
@@ -8448,17 +7098,34 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_e847e4f1c1bc",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "cuba"
+   ],
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "allSameHeadline": true
+  },
+  {
    "cardId": "ev_616ec9669791",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "fire"
    ],
-   "distinctObjects": [
-    "fire",
-    "ute"
-   ],
+   "distinctObjects": [],
    "distinctPlaces": [
+    "new south wales",
     "sydney"
    ],
    "distinctDays": [
@@ -8472,12 +7139,10 @@
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [],
-   "distinctObjects": [
-    "extremely",
-    "issue",
-    "seriously"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "queensland"
    ],
-   "distinctPlaces": [],
    "distinctDays": [
     "2026-12-29"
    ],
@@ -8485,5 +7150,5 @@
    "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.7342047930283224
+ "cardPrecision": 0.7838427947598253
 }

@@ -1097,6 +1097,73 @@ def _choose_place_entity(title: str, summary: str, action: str, aliases: AliasBo
     return None
 
 
+_PLACE_FALLBACK_PERSON_NOUNS = {
+    'rapper', 'singer', 'actor', 'actress', 'star', 'player', 'coach', 'captain',
+    'president', 'minister', 'leader', 'official', 'officials', 'police', 'forces',
+    'team', 'side', 'government', 'people', 'residents', 'fans', 'crowd', 'crowds',
+    'man', 'woman', 'boy', 'girl', 'child', 'children', 'worker', 'workers',
+    'driver', 'pilot', 'soldier', 'soldiers', 'tourist', 'tourists', 'visitor',
+}
+_PLACE_FALLBACK_ADJECTIVALS = {
+    'french', 'german', 'australian', 'american', 'british', 'english', 'irish',
+    'italian', 'spanish', 'chinese', 'japanese', 'indian', 'canadian', 'russian',
+    'ukrainian', 'israeli', 'iranian', 'lebanese', 'cuban', 'brazilian',
+    'cameroonian', 'nigerian', 'pakistani', 'afghan', 'turkish', 'greek',
+    'polish', 'dutch', 'swedish', 'norwegian', 'danish', 'finnish', 'scottish',
+    'welsh', 'kiwi', 'aussie',
+}
+
+
+_PLACE_LOCATIVE_PREP_RE = re.compile(
+    r'\b(?:in|at|near|outside|off|on|across|from|into|around|within)\s+(?:the\s+)?$', re.I)
+_PLACE_FOLLOW_NOUNS = {
+    'home', 'house', 'building', 'stadium', 'arena', 'ground', 'city', 'town',
+    'village', 'beach', 'coast', 'river', 'lake', 'park', 'road', 'street',
+    'highway', 'airport', 'port', 'harbour', 'harbor', 'island', 'valley',
+    'mountain', 'forest', 'farm', 'school', 'hospital', 'university', 'court',
+    'station', 'border', 'suburb', 'region', 'province', 'county',
+    'retirement', 'hotel', 'resort', 'mall', 'shop', 'store', 'office',
+    'factory', 'church', 'mosque', 'temple', 'base', 'camp', 'prison', 'zoo',
+    'museum', 'theatre', 'theater', 'market',
+}
+
+
+def _fallback_place_from_aliases(title: str, summary: str, aliases: AliasBook):
+    """Read a missing place field from an explicit place alias in title or summary.
+
+    Only a known place/country alias in a location context is accepted: after a
+    locative preposition, before a location noun ("Brazil retirement home"), or
+    a named locality/venue.  A nationality adjective before a person noun
+    ("French rapper") or a country used as an actor/team ("South Africa
+    apologise") is not a place.  If neither text names a place, the field stays None.
+    """
+    for scope in (title, summary):
+        if not scope:
+            continue
+        for m in aliases.scan(scope):
+            if m.get('type') not in ('place', 'country'):
+                continue
+            canon = m.get('canonical')
+            surface = str(m.get('surface') or '')
+            if not canon or canon in TEMPORAL_NON_ENTITIES or not surface:
+                continue
+            start, end = m.get('start', 0), m.get('end', 0)
+            before = scope[:start]
+            after = scope[end:]
+            if surface.lower() in _PLACE_FALLBACK_ADJECTIVALS:
+                nxt = re.match(r"(?:’s|'s)?\s*([A-Za-z]+)", after.lstrip())
+                if nxt and nxt.group(1).lower() in _PLACE_FALLBACK_PERSON_NOUNS:
+                    continue
+            locative = bool(_PLACE_LOCATIVE_PREP_RE.search(before))
+            following = {w.lower() for w in re.findall(r'[A-Za-z]+', after)[:3]}
+            before_loc_noun = bool(following & _PLACE_FOLLOW_NOUNS)
+            broad = canon in BROAD_PLACES or canon in METRO_PLACES or m.get('type') == 'country'
+            if broad and not (locative or before_loc_noun):
+                continue
+            return {'text': surface, 'key': canon, 'type': m.get('type')}
+    return None
+
+
 def _choose_headline_single(title: str, action: str, aliases: AliasBook):
     """Single-token headline subject for team/organisation when no longer name exists."""
     allowed = ACTION_ALLOWED.get(action) or SUBJECT_TYPES
@@ -1390,6 +1457,31 @@ DOC_RULES = [
 ]
 
 
+RACE_TITLE_RE = re.compile(
+    r'\b(?:stakes|handicap|plate|guineas|derby|oaks|sprint|trotters?|pacers?|race\s*\d+)\b', re.I)
+RACE_VENUES = {
+    'sandown', 'flemington', 'randwick', 'rosehill', 'moonee valley', 'caulfield',
+    'morphettville', 'eagle farm', 'doomben', 'ascot', 'belmont', 'gawler',
+    'ballarat', 'bendigo', 'geelong', 'warrnambool', 'moe', 'sale', 'pakenham',
+    'cranbourne', 'kyneton', 'kilmore', 'stawell', 'ararat', 'hamilton', 'colac',
+    'terang', 'donald', 'horsham', 'swan hill', 'mildura', 'echuca', 'wangaratta',
+    'albury', 'wagga', 'dubbo', 'tamworth', 'goulburn', 'launceston', 'hobart',
+    'devonport', 'albion park', 'menangle', 'newcastle', 'northam',
+}
+
+
+def is_race_title(title: str) -> bool:
+    """A race name or race meeting is not a locality."""
+    text = str(title or '')
+    if RACE_TITLE_RE.search(text):
+        return True
+    low = text.lower()
+    if any(re.search(r'\b' + re.escape(v) + r'\b', low) for v in RACE_VENUES) and re.search(
+            r'\b(?:wins?|won|eyes?|back-to-back|backs?|takes?|claims?|lands?|salutes?|victory|placings?)\b', text, re.I):
+        return True
+    return False
+
+
 def extract_event_fields(title: str, summary: str, published: str = ''):
     text = str(title or '') + ' ' + str(summary or '')
     low = text.lower()
@@ -1431,13 +1523,20 @@ def extract_event_fields(title: str, summary: str, published: str = ''):
     GAZ = {'altona':'victoria','cooma':'new_south_wales','torrumbarry':'victoria','mulwala':'new_south_wales','logan':'queensland','wallsend':'new_south_wales','melbourne':'victoria','sydney':'new_south_wales','brisbane':'queensland','perth':'western_australia','adelaide':'south_australia','hobart':'tasmania','darwin':'northern_territory','canberra':'australian_capital_territory','myalup':'western_australia','jurien bay':'western_australia','hill river':'western_australia','bendigo':'victoria','geelong':'victoria','newcastle':'new_south_wales','wollongong':'new_south_wales','gold coast':'queensland','cairns':'queensland','toowoomba':'queensland','launceston':'tasmania','alice springs':'northern_territory','wollongong':'new_south_wales','london':'united_kingdom','paris':'france','washington':'united_states','new york':'united_states','beijing':'china','tokyo':'japan','delhi':'india','auckland':'new_zealand'}
     place_loc=''; place_reg=''
     raw_place=''
-    m=re.match(r'^\s*([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,3}),\s*(?:[A-Z]{2,3})\s*:', str(title))
-    if m: raw_place=m.group(1)
-    if not raw_place:
-        m=re.search(r'\b(?:at|near|in|off|outside)\s+(?:Melbourne\'s\s+)?([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,3})', str(title)+'. '+str(summary))
+    if is_race_title(title):
+        # A race name (Christmas Stakes) or race meeting venue (Sandown) is
+        # not a locality for a news event card.
+        raw_place=''
+    else:
+        m=re.match(r'^\s*([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,3}),\s*(?:[A-Z]{2,3})\s*:', str(title))
         if m: raw_place=m.group(1)
+        if not raw_place:
+            m=re.search(r'\b(?:at|near|in|off|outside)\s+(?:Melbourne\'s\s+)?([A-Z][A-Za-z\'’.-]+(?:\s+[A-Z][A-Za-z\'’.-]+){0,3})', str(title)+'. '+str(summary))
+            if m: raw_place=m.group(1)
     rp=re.sub(r'\s+(?:Pier|Beach|River|Street|Road|Highway|Park|Bay|Lake|Station|Airport)$','',str(raw_place).strip(),flags=re.I).lower().strip()
-    if rp in GAZ:
+    if is_race_title(title):
+        pass
+    elif rp in GAZ:
         place_loc=rp; place_reg=GAZ[rp]
     else:
         for g in sorted(GAZ, key=len, reverse=True):
@@ -1467,6 +1566,12 @@ def event_fields(rec: dict):
     if isinstance(cached, dict):
         return cached
     f = extract_event_fields(rec.get('title') or '', rec.get('summary') or '', rec.get('published') or '')
+    p = rec.get('place') or {}
+    if isinstance(p, dict) and p.get('key') and not (f.get('placeLocality') or f.get('placeRegion')):
+        if p.get('type') == 'country':
+            f['placeRegion'] = p['key']
+        else:
+            f['placeLocality'] = p['key']
     rec['_eventFields'] = f
     return f
 
@@ -1503,6 +1608,10 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         'documentTypes': [], 'competingOrg': [],
     }
     base.update(extract_event_fields(title, summary, article.get('published')))
+    # Read a missing place from the title/summary for every record, including
+    # records that later stop on a blocked reason (subject/action extraction).
+    if not is_race_title(title):
+        base['place'] = _fallback_place_from_aliases(title, summary, aliases)
     ft = fulltext if isinstance(fulltext, dict) else (article.get('fullText') if isinstance(article.get('fullText'), dict) else {})
     if isinstance(ft, dict):
         places_raw = ft.get('places') if isinstance(ft.get('places'), list) else []
@@ -1528,6 +1637,10 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
             if re.search(act['actionRegex'], action_text, re.I):
                 action = act
                 break
+    if action is not None and action.get('id') == 'protest' and re.search(
+            r'\bleads?\b[^.]{0,80}\bpast\b', title, re.I):
+        # "X leads A past B" is a match result, not a street protest.
+        action = next((a for a in actions if a['id'] == 'match_result'), action)
     if action is not None and action.get('id') == 'match_result' and re.search(
             r'\b(?:court|tribunal|ruling|magistrate|judge|verdict)\b', text, re.I):
         # A court/tribunal "win" is a court_ruling, not a sports result.
@@ -1717,8 +1830,8 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
         if gd.get('number'):
             unit = gd.get('unit')
             base['number'] = {'value': gd.get('number'), 'unit': unit, 'raw': nm.group(0)}
-    # Place
-    pm = re.search(action['placeRegex'], text)
+    # Place (a race name or race meeting venue is not a locality)
+    pm = None if is_race_title(title) else re.search(action['placeRegex'], text)
     if pm:
         p = (pm.groupdict().get('place') or '').strip(" ,.;:'’")
         p_toks = p.split()
@@ -1738,6 +1851,8 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
                     base['place'] = None
             else:
                 base['place'] = {'text': p, 'key': pc, 'type': ptype}
+    if base.get('place') is None and not is_race_title(title):
+        base['place'] = _fallback_place_from_aliases(title, summary, aliases)
     day, day_src = parse_day(text, article.get('published'))
     base['day'] = {'iso': day, 'source': day_src} if day else None
     # Full-text article-page fields are optional inputs. Only extracted fields
@@ -2892,6 +3007,11 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
 def pick_chip(card: dict):
     """Pick one chip from the typed subject; it must appear in the headline or first detail line."""
     recs = card['records']
+    # A same-event statement never supplies the chip subject when the card
+    # has direct event records.  If every record is a statement, use them.
+    direct = [r for r in recs if not r.get('statementOf')]
+    if direct:
+        recs = direct
     # Prefer the subject surface that appears in the earliest title, then the earliest sentence.
     titles = [str(r.get('title') or '') for r in recs]
     for r in recs:
@@ -3041,7 +3161,8 @@ def pick_agreed_facts(card: dict, actions_by_id: dict):
     the shared subject and action, plus its article link. An outlet does not
     need its own proof line. A fact with no such sentence is not emitted.
     """
-    recs = card['records']
+    # A statement record never sets an agreed fact on the card.
+    recs = [r for r in card['records'] if not r.get('statementOf')]
     action_entry = actions_by_id.get(card['action']) or {}
     slot_map = _shared_slot_values(recs)
     subject_entries = list((slot_map.get('subject') or {}).values())

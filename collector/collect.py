@@ -10536,7 +10536,8 @@ _ROUND43_EXTRA_VERB = re.compile(
     r"affect(?:s|ed)?|forc(?:e|es|ed)|reach(?:es|ed)?|play(?:s|ed)?|run(?:s|ning)?|ran|"
     r"walk(?:s|ed)?|start(?:s|ed)?|open(?:s|ed)?|clos(?:e|es|ed)|buy(?:s|ing)?|bought|"
     r"sell(?:s|ing)?|sold|identif(?:y|ies|ied)|suspect(?:s|ed)?|seek(?:s|ing)?|sought|"
-    r"dismiss(?:es|ed)?|collaps(?:e|es|ed)|seal(?:s|ed)?|flow(?:s|ed)?|pour(?:s|ed)?)\b",
+    r"dismiss(?:es|ed)?|collaps(?:e|es|ed)|seal(?:s|ed)?|flow(?:s|ed)?|pour(?:s|ed)?|"
+    r"rul(?:e|es|ed|ing))\b",
     re.I,
 )
 _ROUND43_TOKEN_RE = re.compile(r"[A-Za-z0-9$]+(?:[-'][A-Za-z0-9]+)*")
@@ -10632,6 +10633,24 @@ def _round43_chip_role_ok(line: str, proof_key: str, qualifier: str | None = Non
                     start = k
                     break
         possessive = raw_tokens[end - 1].endswith("'s")
+        low_el = _round39_key(element) if element else ""
+        team_keys = {str(k).lower() for k in _ROUND42_TEAM_TABLE} | {
+            str(v).lower() for v in _ROUND42_TEAM_TABLE.values()
+        } | {str(x).lower() for x in _ROUND41_FULL_TEAM_ALLOW}
+        is_team = bool(low_el) and low_el in team_keys
+        # "Havana reportedly bombed" / "Renshaw has been ruled out": the chip is
+        # the subject of a verb after an adverb or auxiliary.
+        later_verb_near = False
+        for j in range(end, min(len(bases), end + 5)):
+            if _round43_is_verb(bases[j]):
+                between = bases[end:j]
+                if all(t in {"reportedly", "allegedly", "apparently", "also", "has", "have",
+                             "had", "was", "were", "is", "are", "will", "would", "may",
+                             "might", "could", "not", "been", "be", "still", "now"} for t in between):
+                    later_verb_near = True
+                break
+        if is_team and any(_round43_is_verb(t) for t in raw_tokens):
+            return True
         # A preposition shortly before the chip (with no verb in between) makes
         # it a prepositional object, not a verb subject/object. Allow quantifier
         # phrases such as "at least" and "more than".
@@ -10671,18 +10690,21 @@ def _round43_chip_role_ok(line: str, proof_key: str, qualifier: str | None = Non
                 return True
             if prev_base in {"partner", "wife", "husband", "fiance", "fiancee", "girlfriend", "boyfriend"} and has_prior_verb:
                 return True
-        if prep_found and not immediate_role_prefix:
+        if prep_found and not immediate_role_prefix and not later_verb_near:
             if not (start > 0 and bases[start - 1] in _ROUND45_OPPONENT_PREPS):
                 continue
         # A chip directly modifying a following noun (AFL player, Trump banners)
         # is a noun-phrase modifier, unless the possessive marks the whole NP as
         # the clause subject/object.
-        if not possessive and end < len(bases):
+        if not possessive and end < len(bases) and not later_verb_near:
             nxt = bases[end]
             if nxt not in _ROUND45_NAME_CONTINUATION and not (
                     _round43_is_verb(nxt) or nxt in _ROUND43_PREPS or nxt in _ROUND43_DETERMINERS
-                    or nxt in {"and", "or", "but", "as", "while", "after", "before", "when", "that", "which", "who", "to"}):
+                    or nxt in {"and", "or", "but", "as", "while", "after", "before", "when", "that", "which", "who", "to"
+                               "has", "have", "had", "was", "were", "is", "are", "will", "would", "may", "might", "could"}):
                 continue
+        if later_verb_near:
+            return True
         verb_indices = [i for i, tok in enumerate(raw_tokens) if _round43_is_verb(tok) and not (start <= i < end)]
         # Subject: a finite verb follows the chip, with no prepositional phrase
         # between the chip and that verb.
@@ -11060,13 +11082,54 @@ def _round45_first_detail_text(story: dict) -> str:
     return ""
 
 
+def _round45_story_is_strike(story: dict) -> bool:
+    hay = _round45_norm(str(story.get("headline") or "") + " " + _round45_first_detail_text(story))
+    return bool(re.search(r"\b(?:strikes?|air\s*strikes?|airstrikes?|bombed|bombing|missile\s+attack)\b", hay))
+
+
+def _round45_full_person_name(story: dict, name: str) -> str:
+    """Find a full person name (First Last) matching a bare extracted name."""
+    needle = _round45_norm(name)
+    if not needle or " " in needle:
+        return ""
+    sources = [str(story.get("headline") or ""), _round45_first_detail_text(story)]
+    for outlet in story.get("outlets") or []:
+        if isinstance(outlet, dict):
+            sources.extend(_round40_active_components(outlet))
+    stop = {"the", "this", "that", "his", "her", "their", "mr", "mrs", "ms", "dr", "prime",
+            "president", "minister", "senator", "coach", "captain", "former", "say", "says", "said"}
+    for src in sources:
+        for m in re.finditer(r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+" + re.escape(name) + r"\b", str(src)):
+            cand = re.sub(r"\s+", " ", m.group(0)).strip()
+            if cand.lower() == needle:
+                continue
+            toks = cand.split()
+            if len(toks) > 1 and toks[0].lower() not in stop:
+                return cand
+    return ""
+
+
 def _round45_subject_ok(story: dict, element: str, proof_key: str) -> bool:
     hay = _round45_norm(str(story.get("headline") or "") + " || " + _round45_first_detail_text(story))
     if _round45_contains(hay, element) or (_round45_contains(hay, proof_key) if proof_key else False):
         return True
+    key = _round39_key(element)
+    place_subject = _round44_place_like(element) or key in _ROUND45_VENUE_ALLOW or key in _ROUND45_CONTEXT_SINGLE_ALLOW
+    # If the card is the strike, the place struck (Havana) belongs on the chip
+    # even when the shared headline names only the country (Cuba).
+    if _round45_story_is_strike(story) and place_subject:
+        for outlet in story.get("outlets") or []:
+            if not isinstance(outlet, dict):
+                continue
+            if any(_round45_contains(_round45_norm(text), element) for text in _round40_active_components(outlet)):
+                return True
     # A subject chip must appear when the subject is on two or more outlets of
     # the card and each outlet has a clean proof line, even when the shared card
-    # headline does not name it (for example Altona Pier).
+    # headline does not name it.  This fallback is for places/landmarks
+    # (Altona Pier, MCG), not for a person named only in article bodies
+    # (Todd Murphy is not the subject of the MCG card).
+    if not place_subject:
+        return False
     owner_groups: dict[str, list[str]] = {}
     for outlet in story.get("outlets") or []:
         if not isinstance(outlet, dict):
@@ -11094,7 +11157,7 @@ def _round45_context_candidate(element: str, kind: str, state: dict | None = Non
     key = _round39_key(element)
     if not key or _round43_is_umbrella(element) or key in _ROUND45_BROAD_NAME_BLOCK:
         return False
-    if key in _ROUND45_VENUE_ALLOW or _round44_place_like(element) or _round44_place_like(key):
+    if key in _ROUND45_VENUE_ALLOW or key in _ROUND45_CONTEXT_SINGLE_ALLOW or _round44_place_like(element) or _round44_place_like(key):
         return True
     if key == "qantas":
         return False
@@ -11360,7 +11423,16 @@ def _round40_name_ok(element: str, mid_sentence_evidence: int = 0) -> bool:
 
 
 def _round40_active_components(outlet: dict) -> list[str]:
-    return [t for t in _round39_outlet_components(outlet) if not t.strip().lower().startswith("earlier:")]
+    out = []
+    for t in _round39_outlet_components(outlet):
+        if t.strip().lower().startswith("earlier:"):
+            continue
+        # Strip trailing site chrome glued onto a snippet/headline.
+        t = re.sub(r"\s+(?:Get our breaking news\b.*|As in cities around the\b.*)$", "", t).strip()
+        t = re.sub(r"\s+[A-Z][^.!?]{0,80}\s+[–—-]\s+latest updates\b.*$", "", t).strip()
+        if t:
+            out.append(t)
+    return out
 
 
 def _round40_active_text(outlet: dict) -> str:
@@ -11962,6 +12034,10 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
                     proof_key = info["proofKey"]
                     qualifier = info["qualifier"]
                     team_nickname = info["teamNickname"]
+                    team_clean = _round45_team_display(norm_display)
+                    if team_clean and team_clean != norm_display:
+                        norm_display = team_clean
+                        proof_key = _round39_key(team_clean)
                     if _round40_blocked(display, kind, state) or _round40_blocked(norm_display, kind, state):
                         if not (_round45_context_candidate(norm_display, kind, state)
                                 or _round45_context_candidate(display, kind, state)):
@@ -12051,14 +12127,37 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
         display = rec["display"]
         kind = rec["kind"]
         support_now = [str(ln) for _o, ln in rec["outlet_rows"].values()]
+        # Promote a bare surname chip to the full name named in the card's
+        # headline, detail or outlet text ("Trump" -> "Donald Trump").
+        if kind == "name" and len(str(display).split()) == 1 and _round39_key(display) in _ROUND44_BARE_SURNAMES:
+            full = _round45_full_person_name(story, str(display))
+            if full:
+                display = full
+                rec["display"] = full
         context_now = kind == "name" and _round45_context_name_allowed(display, rec["proofKey"], support_now, state)
         if not context_now and not _round40_element_rare(state, rec["proofKey"], kind):
             continue
         df = _round39_document_frequency(state, rec["proofKey"])
         candidates.append((display, kind, df, rec))
     kind_order = {"score": 0, "number": 1, "date": 2, "name": 3}
+    def _candidate_priority(display: str, rec: dict) -> tuple:
+        head = _round45_norm(str(story.get("headline") or ""))
+        detail = _round45_norm(_round45_first_detail_text(story))
+        for label, text in (("head", head), ("detail", detail)):
+            for needle in (display, rec.get("proofKey") or ""):
+                n = _round45_norm(needle)
+                if n and _round45_contains(text, n):
+                    return (0 if label == "head" else 1, text.find(n))
+        key = _round39_key(display)
+        if _round45_story_is_strike(story):
+            if _round45_is_struck_place(display, rec):
+                return (1, 4000)
+            if _round44_place_like(display) or key in _ROUND45_VENUE_ALLOW or key in _ROUND45_CONTEXT_SINGLE_ALLOW:
+                return (1, 5000)
+        return (2, 9000)
     candidates.sort(key=lambda row: (
         kind_order.get(row[1], 9),
+        *_candidate_priority(row[0], row[3]),
         -max(len(row[0].split()), int(row[3].get("rankWords") or 0)),
         row[2],
         row[0],
@@ -12137,6 +12236,48 @@ def _round40_build_agreements(story: dict, state: dict) -> list[dict]:
         used.append(key)
         used_dedupe.add(dedupe_key)
     return agreements
+
+
+def _round45_is_struck_place(element: str, rec: dict) -> bool:
+    """True when the proof lines name this place as the target that was struck."""
+    key = _round39_key(element)
+    if not key:
+        return False
+    pat = re.escape(key)
+    hits = [
+        r"\b(?:strikes?|struck|attacks?|attacked|bombed|bombing|targeting|hits?|hit)\s+(?:on|against|at|in|near)?\s*(?:[a-z][a-z'’-]*\s+){0,2}" + pat + r"\b",
+        r"\b" + pat + r"\b\s+(?:reportedly|allegedly|apparently|was|were|has|have|had|is|are)?\s*(?:bombed|struck|hit|attacked|targeted)\b",
+        r"\b(?:port|city|capital|port of)\s+" + pat + r"\b",
+    ]
+    for _oid, (_outlet, line) in (rec.get("outlet_rows") or {}).items():
+        low = _round45_norm(line)
+        if any(re.search(p, low) for p in hits):
+            return True
+    return False
+
+
+def _round45_team_display(element: str) -> str:
+    """Strip a competition prefix from a team chip (Asian Cup Socceroos -> Socceroos)."""
+    raw = re.sub(r"\s+", " ", str(element or "")).strip()
+    if not raw or len(raw.split()) < 2:
+        return raw
+    team_map = {}
+    for k, v in _ROUND42_TEAM_TABLE.items():
+        team_map[str(k).lower()] = str(k)
+        team_map[str(v).lower()] = str(v)
+    for t in _ROUND41_FULL_TEAM_ALLOW:
+        team_map.setdefault(str(t).lower(), str(t))
+    for t in ("Socceroos", "Matildas", "Wallabies", "Wallaroos", "Kookaburras", "Hockeyroos"):
+        team_map.setdefault(t.lower(), t)
+    low = raw.lower()
+    if low in team_map:
+        return team_map[low]
+    toks = raw.split()
+    for size in range(min(3, len(toks) - 1), 0, -1):
+        tail = " ".join(toks[-size:]).lower()
+        if tail in team_map:
+            return team_map[tail]
+    return raw
 
 
 def _round45_rejected_candidate_audit(story: dict, state: dict) -> list[dict]:

@@ -58,11 +58,7 @@
      "disgraced",
      "bachelor"
     ],
-    [
-     "markoski",
-     "finally",
-     "broken"
-    ]
+    []
    ],
    "links": 3
   },
@@ -77,12 +73,12 @@
     "Retailers tip 3.6pc rise in Boxing Day sales"
    ],
    "expectedSharedFields": [
-    [],
     [
-     "retailers",
-     "increasingly",
-     "forced"
-    ]
+     "nation",
+     "economy",
+     "teetering"
+    ],
+    []
    ],
    "links": 4
   },
@@ -103,7 +99,6 @@
    ],
    "expectedSharedFields": [
     [
-     "freezer",
      "remains"
     ],
     [
@@ -126,12 +121,12 @@
     [
      "chariot",
      "resources",
-     "eyeing"
+     "closer"
     ],
     [
      "chariot",
      "resources",
-     "closer"
+     "eyeing"
     ]
    ],
    "links": 4
@@ -214,13 +209,13 @@
     [
      "spear_gun",
      "gun",
-     "knife",
-     "strike"
+     "knife"
     ],
     [
      "spear_gun",
      "gun",
-     "knife"
+     "knife",
+     "jeep"
     ]
    ],
    "links": 8
@@ -239,14 +234,14 @@
    ],
    "expectedSharedFields": [
     [
+     "supporters",
+     "israeli",
+     "former"
+    ],
+    [
      "israeli",
      "prime",
      "minister"
-    ],
-    [
-     "thousands",
-     "protests",
-     "clashes"
     ]
    ],
    "links": 5
@@ -255,7 +250,7 @@
    "group": 13,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
     "Dutch court orders Meta to halt sales of smart glasses"
@@ -382,12 +377,12 @@
     "Customers thrown lifeline after $11m blunder"
    ],
    "expectedSharedFields": [
-    [],
     [
      "customers",
      "camper",
      "trailer"
-    ]
+    ],
+    []
    ],
    "links": 4
   },
@@ -405,9 +400,9 @@
    ],
    "expectedSharedFields": [
     [
-     "bigger",
-     "better",
-     "films"
+     "christmas",
+     "miracle",
+     "harry"
     ],
     [
      "story",
@@ -489,9 +484,9 @@
    ],
    "expectedSharedFields": [
     [
-     "photo",
-     "posted",
-     "linkedin"
+     "fined",
+     "bizarre",
+     "stunt"
     ],
     [
      "photo",
@@ -505,7 +500,7 @@
    "group": 27,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Christmas Day retirement home fire kills 14 in Brazil",
     "\u2018Extremely hot\u2019: Deadly Christmas fire razes Brazil retirement home"
@@ -553,7 +548,8 @@
    ],
    "expectedSharedFields": [
     [
-     "remains"
+     "boat",
+     "boat_capsize"
     ],
     [
      "boat",
@@ -566,7 +562,7 @@
    "group": 29,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Covid cases double in Tasmania in three weeks as doctors issue health warning",
     "Covid cases surge in lead-up to Christmas as new variant spreads in Australia"
@@ -589,7 +585,7 @@
    "group": 30,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Mother killed as tree falls on holiday home",
     "Mother of two crushed by falling tree while on holiday with family in regional Victoria",
@@ -626,12 +622,12 @@
     "\u2018We\u2019re going to take our time\u2019: FA boss reveals Popovic replacement plan"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "popovic",
-     "having",
-     "departed"
-    ],
-    []
+     "coach",
+     "expected",
+     "return"
+    ]
    ],
    "links": 19
   },
@@ -653,9 +649,9 @@
      "voice"
     ],
     [
-     "australian",
-     "prime",
-     "minister"
+     "hailed",
+     "great",
+     "australian"
     ]
    ],
    "links": 6
@@ -687,20 +683,20 @@
    "group": 34,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_missing_one_side",
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "On Havana\u2019s decaying streets, Cubans pray this is just the start",
     "Thousands of Cubans march in Havana to oppose US attack"
    ],
    "expectedSharedFields": [
     [
-     "missile",
-     "strike"
-    ],
-    [
      "certainly",
      "scepticism",
      "american"
+    ],
+    [
+     "missile",
+     "strike"
     ]
    ],
    "links": 2
@@ -709,7 +705,7 @@
    "group": 35,
    "cardId": "",
    "merged": false,
-   "diagnosis": "no_candidate:time_window",
+   "diagnosis": "vetoed:locality",
    "headlines": [
     "Christmas chaos: Wild weather and king tides swamp NSW",
     "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day",
@@ -717,7 +713,11 @@
     "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "thousands",
+     "households",
+     "remain"
+    ],
     [
      "thousands",
      "households",
@@ -735,8 +735,16 @@
     "Dog slashed with machete during wild brawl in Orange, NSW"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "lacerations",
+     "teenage",
+     "allegedly"
+    ],
+    [
+     "lacerations",
+     "slashed",
+     "person"
+    ]
    ],
    "links": 4
   },
@@ -772,12 +780,12 @@
    ],
    "expectedSharedFields": [
     [
-     "car"
-    ],
-    [
      "football",
      "community",
      "chorus"
+    ],
+    [
+     "car"
     ]
    ],
    "links": 4
@@ -832,9 +840,9 @@
      "first"
     ],
     [
-     "marcus",
-     "rashford",
-     "first"
+     "premier",
+     "league",
+     "updates"
     ]
    ],
    "links": 6
@@ -905,9 +913,9 @@
      "data_breach"
     ],
     [
-     "dismissed",
-     "diplomatic",
-     "effort"
+     "president",
+     "vance",
+     "treasury"
     ]
    ],
    "links": 3
@@ -926,14 +934,14 @@
    ],
    "expectedSharedFields": [
     [
-     "labor",
-     "haemorrhaging",
-     "support"
+     "prime",
+     "minister",
+     "anthony"
     ],
     [
-     "labor",
-     "popularity",
-     "bottom"
+     "prime",
+     "minister",
+     "anthony"
     ]
    ],
    "links": 7
@@ -985,7 +993,11 @@
    ],
    "expectedSharedFields": [
     [],
-    []
+    [
+     "underway",
+     "sunday",
+     "evening"
+    ]
    ],
    "links": 7
   },
@@ -1048,14 +1060,14 @@
    ],
    "expectedSharedFields": [
     [
-     "operation",
-     "dubbed",
-     "tiana"
-    ],
-    [
      "multi",
      "agency",
      "operation"
+    ],
+    [
+     "operation",
+     "dubbed",
+     "tiana"
     ]
    ],
    "links": 2
@@ -1092,7 +1104,9 @@
     "Supr\u00e9 cyber attack exposes credit card details of more than 32,000 shoppers"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "data_breach"
+    ],
     [
      "data_breach"
     ]
@@ -1123,7 +1137,7 @@
    "group": 53,
    "cardId": "",
    "merged": false,
-   "diagnosis": "no_candidate:time_window",
+   "diagnosis": "vetoed:victim_type",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1146,6 +1160,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1153,7 +1168,7 @@
   },
   {
    "group": 54,
-   "cardId": "ev_783fe50b337f",
+   "cardId": "ev_e8c507b88bbf",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -1193,13 +1208,11 @@
     "Renshaw to miss Boxing Day Test, replacement locked in"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "train"
-    ],
-    [
-     "australia",
-     "changes",
-     "boxing"
+     "aussies",
+     "already",
+     "confirmed"
     ]
    ],
    "links": 14
@@ -1237,12 +1250,14 @@
    ],
    "expectedSharedFields": [
     [
+     "adult",
+     "crime",
+     "legislation"
+    ],
+    [
      "attorney",
      "general",
      "accuses"
-    ],
-    [
-     "strike"
     ]
    ],
    "links": 5
@@ -1258,14 +1273,14 @@
    ],
    "expectedSharedFields": [
     [
-     "selling",
-     "author",
-     "slams"
-    ],
-    [
      "normally",
      "author",
      "approval"
+    ],
+    [
+     "selling",
+     "author",
+     "slams"
     ]
    ],
    "links": 3
@@ -1306,14 +1321,14 @@
    ],
    "expectedSharedFields": [
     [
-     "favourite",
-     "revealed",
-     "special"
+     "aussie",
+     "tennis",
+     "favourite"
     ],
     [
-     "australia",
-     "known",
-     "former"
+     "australian",
+     "tennis",
+     "jelena"
     ]
    ],
    "links": 8
@@ -1334,14 +1349,14 @@
    ],
    "expectedSharedFields": [
     [
+     "president",
+     "trump",
+     "plans"
+    ],
+    [
      "beijing",
      "threatens",
      "retaliation"
-    ],
-    [
-     "president",
-     "donald",
-     "trump"
     ]
    ],
    "links": 7
@@ -1357,7 +1372,11 @@
     "KPMG global chiefs back bailout of scandal-hit Australian offshoot"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "international",
+     "chiefs",
+     "approved"
+    ],
     [
      "approved",
      "emergency",
@@ -1408,11 +1427,12 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
-     "strike"
+     "military",
+     "conducting",
+     "amphibious"
     ],
     [
-     "missile",
+     "plane",
      "strike"
     ]
    ],
@@ -1434,9 +1454,9 @@
      "series"
     ],
     [
-     "mounting",
-     "speculation",
-     "australia"
+     "smith",
+     "taken",
+     "series"
     ]
    ],
    "links": 3
@@ -1476,12 +1496,14 @@
    ],
    "expectedSharedFields": [
     [
-     "festivalgoers",
-     "outraged",
-     "pocket"
+     "severe",
+     "weather",
+     "cancellation"
     ],
     [
-     "fire"
+     "beyond",
+     "valley",
+     "festivalgoers"
     ]
    ],
    "links": 8
@@ -1497,13 +1519,13 @@
    "expectedSharedFields": [
     [
      "covid",
-     "gutted",
-     "cinema"
+     "devastated",
+     "cinemas"
     ],
     [
      "covid",
-     "devastated",
-     "cinemas"
+     "gutted",
+     "cinema"
     ]
    ],
    "links": 2
@@ -1519,14 +1541,14 @@
    ],
    "expectedSharedFields": [
     [
-     "rescue",
-     "workers",
-     "attempting"
-    ],
-    [
      "three",
      "missing",
      "german"
+    ],
+    [
+     "rescue",
+     "workers",
+     "attempting"
     ]
    ],
    "links": 2
@@ -1569,7 +1591,8 @@
    ],
    "expectedSharedFields": [
     [
-     "ceasefire"
+     "ceasefire",
+     "strike"
     ],
     [
      "ceasefire"
@@ -1599,21 +1622,21 @@
    "group": 72,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
     "Trump trade watchdog urges new tariff hit to Australian lamb"
    ],
    "expectedSharedFields": [
     [
-     "australian",
-     "sheep",
-     "producers"
-    ],
-    [
      "international",
      "trade",
      "commission"
+    ],
+    [
+     "australian",
+     "sheep",
+     "producers"
     ]
    ],
    "links": 2
@@ -1622,7 +1645,7 @@
    "group": 73,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Australia faces spin crisis ahead of India tour after another batting collapse",
     "In a spin: Aussies\u2019 issue again exposed"
@@ -1633,8 +1656,9 @@
      "doctor"
     ],
     [
-     "aussies",
-     "doctor"
+     "australia",
+     "ripped",
+     "apart"
     ]
    ],
    "links": 5
@@ -1672,9 +1696,9 @@
    "expectedSharedFields": [
     [],
     [
-     "frenchman",
-     "flattens",
-     "second"
+     "suffered",
+     "stunning",
+     "knockout"
     ]
    ],
    "links": 4
@@ -1712,14 +1736,14 @@
    ],
    "expectedSharedFields": [
     [
-     "windy",
-     "christmas",
-     "australia"
-    ],
-    [
      "australians",
      "experiencing",
      "coldest"
+    ],
+    [
+     "windy",
+     "christmas",
+     "australia"
     ]
    ],
    "links": 2
@@ -1805,7 +1829,6 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
      "strike"
     ],
     [
@@ -1818,7 +1841,7 @@
    "group": 81,
    "cardId": "",
    "merged": false,
-   "diagnosis": "no_candidate:time_window",
+   "diagnosis": "vetoed:victim_type",
    "headlines": [
     "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
     "Man and child killed after jetski hits swimmers near Melbourne\u2019s Altona Pier",
@@ -1841,6 +1864,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1911,7 +1935,8 @@
    ],
    "expectedSharedFields": [
     [
-     "remains"
+     "boat",
+     "boat_capsize"
     ],
     [
      "boat",
@@ -1933,7 +1958,7 @@
    ],
    "expectedSharedFields": [
     [
-     "plane"
+     "flight"
     ],
     [
      "plane"
@@ -1958,7 +1983,8 @@
    ],
    "expectedSharedFields": [
     [
-     "ceasefire"
+     "ceasefire",
+     "strike"
     ],
     [
      "ceasefire"
@@ -1989,16 +2015,20 @@
  ],
  "recallReal84": 24,
  "realGroups": 81,
+ "recall68": 22,
+ "realGroups68": 68,
  "diagnosisCounts": {
-  "field_missing_one_side": 8,
-  "field_absent_both": 18,
-  "no_candidate:time_window": 6,
+  "field_missing_one_side": 11,
+  "field_absent_both": 12,
+  "no_candidate:time_window": 3,
   "field_conflict:action": 8,
   "vetoed:victim_count": 1,
   "vetoed:piece_live_blog": 7,
-  "vetoed:locality": 2,
+  "no_candidate:no_shared_identity": 3,
+  "vetoed:locality": 3,
   "vetoed:piece_opinion": 4,
   "no_record": 1,
+  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  }
 }
