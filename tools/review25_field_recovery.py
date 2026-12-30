@@ -319,6 +319,15 @@ def main():
             'fullAgreeGroups': sorted(r['group'] for r in rows if r['fullGroupAgree']),
         }
 
+    sidecar_note = (
+        f"Backfill now writes {len(doc_sidecar_files := [p.name for p in sorted(R.B.sidecar_files())])} "
+        f"per-day sidecar files with {len(sidecar)} rows: "
+        f"{sum(1 for r in sidecar.values() if str(r.get('status') or 'ok') == 'ok' and str(r.get('text') or '').strip())} "
+        f"ok with text and "
+        f"{sum(1 for r in sidecar.values() if not (str(r.get('status') or 'ok') == 'ok' and str(r.get('text') or '').strip()))} "
+        f"empty/no text. Links with no sidecar row or an empty row have no text; "
+        f"retry with another fetch route or parser, or use a new source.")
+
     data40 = summarize(lambda r: r['dataBlocked'])
     missing_place7 = summarize(lambda r: r['cause'] == 'missing place')
     field47 = summarize(lambda r: r['fixability'] != 'rule' or r['cause'] == 'missing place')
@@ -329,7 +338,7 @@ def main():
         'branch': 'review25/best-combo',
         'baseCommit': 'b6e93ba',
         'sidecarFile': 'docs/data/bodytext/*.jsonl.gz',
-        'sidecarFiles': [p.name for p in sorted(R.B.sidecar_files())],
+        'sidecarFiles': doc_sidecar_files,
         'sidecarRows': len(sidecar),
         'sidecarStatusCounts': dict(collections.Counter(
             str(r.get('status')) for r in sidecar.values())),
@@ -359,7 +368,7 @@ def main():
             'News Corp outlets (advertiser, courier-mail, daily-telegraph, herald-sun, mercury, the-australian) returned 403 blocked_bot on normal, AMP and host-toggle routes in the body-text fetch. Need a new readable source or licensed feed/API; no free fetch route worked.',
             'AFR bodies were paywalled. Need a subscription/API source or another outlet copy.',
             'Some SMH and The Age pages returned empty HTML to the fetcher. Need a different fetch route or parser/layout change for those page templates.',
-            'Backfill now writes 15 per-day sidecar files with 446 rows: 376 ok with text and 70 empty with no text. Links with no sidecar row or an empty row have no text; retry with another fetch route or parser, or use a new source.',
+            sidecar_note,
             'The extractor reads subject from the lead sentence, action from the first three sentences, place from the earliest specific place, and day from explicit date patterns matching a headline token. A field not stated in those spans needs a layout change or a new source; it must not be invented.',
         ],
         'rows': result_rows,
@@ -418,7 +427,7 @@ def main():
         '',
         f"- Sidecar rows: {doc['sidecarRows']}. Status counts: {doc['sidecarStatusCounts']}. "
         f"Reason counts: {doc['sidecarReasonCounts']}. `textKind` counts: {doc['sidecarTextKindCounts']}.",
-        '- The sidecar stores only successful rows. Cards with no sidecar row are listed per group below.',
+        '- Sidecar rows with status empty/http_404 store no text; cards with no readable text are marked below.',
         '- News Corp outlets (`advertiser`, `courier-mail`, `daily-telegraph`, `herald-sun`, '
         '`mercury`, `the-australian`) were `blocked_bot` (HTTP 403) on normal, AMP and '
         'host-toggle routes in the earlier fetch. No free route worked.',

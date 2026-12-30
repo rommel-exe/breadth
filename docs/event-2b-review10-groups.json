@@ -11,8 +11,16 @@
     "Alleged Xmas intruder rescued after chase"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "appears",
+     "santa",
+     "attempting"
+    ],
+    [
+     "appears",
+     "santa",
+     "attempting"
+    ]
    ],
    "links": 7
   },
@@ -95,7 +103,6 @@
      "remains"
     ],
     [
-     "freezer",
      "remains"
     ]
    ],
@@ -119,7 +126,7 @@
     [
      "chariot",
      "resources",
-     "closer"
+     "cleared"
     ]
    ],
    "links": 4
@@ -159,11 +166,11 @@
    ],
    "expectedSharedFields": [
     [
-     "bat"
-    ],
-    [
      "bat",
      "strike"
+    ],
+    [
+     "bat"
     ]
    ],
    "links": 4
@@ -208,8 +215,7 @@
     [
      "spear_gun",
      "gun",
-     "knife",
-     "jeep"
+     "knife"
     ]
    ],
    "links": 8
@@ -350,13 +356,13 @@
    "expectedSharedFields": [
     [
      "convicted",
-     "triple",
-     "murderer"
+     "mushroom",
+     "killer"
     ],
     [
      "convicted",
-     "mushroom",
-     "killer"
+     "triple",
+     "murderer"
     ]
    ],
    "links": 3
@@ -371,12 +377,12 @@
     "Customers thrown lifeline after $11m blunder"
    ],
    "expectedSharedFields": [
+    [],
     [
      "customers",
      "camper",
      "trailer"
-    ],
-    []
+    ]
    ],
    "links": 4
   },
@@ -393,15 +399,11 @@
     "Loved the first Harry Potter film? The new show does it better"
    ],
    "expectedSharedFields": [
+    [],
     [
      "bigger",
      "better",
      "films"
-    ],
-    [
-     "story",
-     "wizard",
-     "given"
     ]
    ],
    "links": 6
@@ -492,9 +494,9 @@
   },
   {
    "group": 27,
-   "cardId": "ev_2920588a919a",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Christmas Day retirement home fire kills 14 in Brazil",
     "\u2018Extremely hot\u2019: Deadly Christmas fire razes Brazil retirement home"
@@ -513,7 +515,7 @@
    "group": 28,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:waterway_conflict",
+   "diagnosis": "vetoed:piece_opinion",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -542,8 +544,7 @@
    ],
    "expectedSharedFields": [
     [
-     "boat",
-     "remains"
+     "boat"
     ],
     [
      "boat",
@@ -615,11 +616,15 @@
     "\u2018We\u2019re going to take our time\u2019: FA boss reveals Popovic replacement plan"
    ],
    "expectedSharedFields": [
-    [],
     [
-     "deputy",
-     "chief",
-     "executive"
+     "coach",
+     "contracted",
+     "until"
+    ],
+    [
+     "coach",
+     "expected",
+     "return"
     ]
    ],
    "links": 19
@@ -637,14 +642,12 @@
    ],
    "expectedSharedFields": [
     [
-     "maxwell",
-     "known",
-     "voice"
-    ],
-    [
      "australian",
      "prime",
      "minister"
+    ],
+    [
+     "quite"
     ]
    ],
    "links": 6
@@ -706,12 +709,12 @@
     "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve"
    ],
    "expectedSharedFields": [
-    [],
     [
      "thousands",
      "households",
      "remain"
-    ]
+    ],
+    []
    ],
    "links": 4
   },
@@ -724,12 +727,12 @@
     "Dog slashed with machete during wild brawl in Orange, NSW"
    ],
    "expectedSharedFields": [
+    [],
     [
      "lacerations",
      "teenage",
      "allegedly"
-    ],
-    []
+    ]
    ],
    "links": 4
   },
@@ -770,9 +773,7 @@
      "chorus"
     ],
     [
-     "oakleigh",
-     "chargers",
-     "captain"
+     "car"
     ]
    ],
    "links": 4
@@ -796,14 +797,14 @@
    ],
    "expectedSharedFields": [
     [
-     "retailer",
-     "entered",
-     "voluntary"
+     "running",
+     "buyer",
+     "collapsed"
     ],
     [
-     "everything",
-     "kitchen",
-     "shoppers"
+     "fears",
+     "mounting",
+     "david"
     ]
    ],
    "links": 13
@@ -827,9 +828,9 @@
      "first"
     ],
     [
-     "manchester",
-     "united",
-     "moved"
+     "marcus",
+     "rashford",
+     "first"
     ]
    ],
    "links": 6
@@ -854,11 +855,12 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
      "strike"
     ],
     [
-     "strike"
+     "evidence",
+     "emerged",
+     "donald"
     ]
    ],
    "links": 15
@@ -874,12 +876,12 @@
    ],
    "expectedSharedFields": [
     [
+     "gun"
+    ],
+    [
      "mitchell",
      "starc",
      "striking"
-    ],
-    [
-     "gun"
     ]
    ],
    "links": 3
@@ -896,9 +898,9 @@
    ],
    "expectedSharedFields": [
     [
-     "president",
-     "vance",
-     "treasury"
+     "dismissed",
+     "diplomatic",
+     "effort"
     ],
     [
      "strike",
@@ -920,11 +922,15 @@
     "Women and young voters desert Labor as Newspoll exposes deep Anthony Albanese slide"
    ],
    "expectedSharedFields": [
-    [],
     [
-     "labor",
-     "popularity",
-     "bottom"
+     "fresh",
+     "analysis",
+     "revealed"
+    ],
+    [
+     "prime",
+     "minister",
+     "anthony"
     ]
    ],
    "links": 7
@@ -975,12 +981,12 @@
     "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "underway",
-     "sunday",
-     "evening"
-    ],
-    []
+     "motorcyclist",
+     "dramatic",
+     "vision"
+    ]
    ],
    "links": 7
   },
@@ -1022,35 +1028,37 @@
    ],
    "expectedSharedFields": [
     [
-     "robinson",
-     "hosts",
-     "dismissed"
+     "captain",
+     "temba",
+     "bavuma"
     ],
     [
-     "bat"
+     "south",
+     "africa",
+     "ended"
     ]
    ],
    "links": 7
   },
   {
    "group": 49,
-   "cardId": "ev_8e3521a428f9",
-   "merged": true,
-   "diagnosis": "merged",
+   "cardId": "",
+   "merged": false,
+   "diagnosis": "field_absent_both",
    "headlines": [
     "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
     "Tobacco crackdown busts hundreds of black market stores"
    ],
    "expectedSharedFields": [
     [
-     "multi",
-     "agency",
-     "operation"
-    ],
-    [
      "operation",
      "dubbed",
      "tiana"
+    ],
+    [
+     "multi",
+     "agency",
+     "operation"
     ]
    ],
    "links": 2
@@ -1191,9 +1199,9 @@
    ],
    "expectedSharedFields": [
     [
-     "brettig",
-     "collins",
-     "analyse"
+     "season",
+     "greetings",
+     "welcome"
     ],
     [
      "aussies",
@@ -1236,12 +1244,14 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
-    ],
-    [
      "adult",
      "crime",
      "legislation"
+    ],
+    [
+     "attorney",
+     "general",
+     "accuses"
     ]
    ],
    "links": 5
@@ -1257,9 +1267,9 @@
    ],
    "expectedSharedFields": [
     [
-     "normally",
+     "selling",
      "author",
-     "approval"
+     "slams"
     ],
     [
      "normally",
@@ -1280,14 +1290,14 @@
    ],
    "expectedSharedFields": [
     [
-     "initial",
-     "trailer",
-     "action"
-    ],
-    [
      "neill",
      "final",
      "rhoam"
+    ],
+    [
+     "initial",
+     "trailer",
+     "action"
     ]
    ],
    "links": 2
@@ -1305,14 +1315,14 @@
    ],
    "expectedSharedFields": [
     [
-     "australian",
+     "aussie",
      "tennis",
-     "jelena"
+     "favourite"
     ],
     [
-     "favourite",
-     "revealed",
-     "special"
+     "jelena",
+     "dokic",
+     "announced"
     ]
    ],
    "links": 8
@@ -1333,12 +1343,14 @@
    ],
    "expectedSharedFields": [
     [
-     "president",
-     "congress",
-     "approved"
+     "beijing",
+     "threatens",
+     "retaliation"
     ],
     [
-     "ceasefire"
+     "president",
+     "donald",
+     "trump"
     ]
    ],
    "links": 7
@@ -1354,11 +1366,15 @@
     "KPMG global chiefs back bailout of scandal-hit Australian offshoot"
    ],
    "expectedSharedFields": [
-    [],
     [
      "international",
      "chiefs",
      "approved"
+    ],
+    [
+     "approved",
+     "emergency",
+     "funding"
     ]
    ],
    "links": 4
@@ -1405,10 +1421,12 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
+     "aggression",
+     "choice",
+     "justification"
     ],
     [
-     "strike"
+     "missile"
     ]
    ],
    "links": 46
@@ -1424,14 +1442,14 @@
    ],
    "expectedSharedFields": [
     [
-     "mounting",
-     "speculation",
-     "australia"
-    ],
-    [
      "smith",
      "taken",
      "series"
+    ],
+    [
+     "mounting",
+     "speculation",
+     "australia"
     ]
    ],
    "links": 3
@@ -1471,14 +1489,14 @@
    ],
    "expectedSharedFields": [
     [
-     "severe",
-     "weather",
-     "cancellation"
+     "thousands",
+     "aussies",
+     "stranded"
     ],
     [
-     "beyond",
-     "valley",
-     "festivalgoers"
+     "festivalgoers",
+     "outraged",
+     "pocket"
     ]
    ],
    "links": 8
@@ -1544,6 +1562,7 @@
      "fire"
     ],
     [
+     "ute",
      "fire"
     ]
    ],
@@ -1627,9 +1646,8 @@
    ],
    "expectedSharedFields": [
     [
-     "australia",
-     "ripped",
-     "apart"
+     "aussies",
+     "doctor"
     ],
     [
      "aussies",
@@ -1670,15 +1688,11 @@
    ],
    "expectedSharedFields": [
     [
-     "frenchman",
-     "flattens",
-     "second"
+     "suffered",
+     "stunning",
+     "knockout"
     ],
-    [
-     "concussion",
-     "protocol",
-     "defeat"
-    ]
+    []
    ],
    "links": 4
   },
@@ -1811,7 +1825,6 @@
      "strike"
     ],
     [
-     "missile",
      "strike"
     ]
    ],
@@ -1870,14 +1883,14 @@
    ],
    "expectedSharedFields": [
     [
-     "retailer",
-     "entered",
-     "voluntary"
+     "running",
+     "buyer",
+     "collapsed"
     ],
     [
-     "everything",
-     "kitchen",
-     "shoppers"
+     "fears",
+     "mounting",
+     "david"
     ]
    ],
    "links": 15
@@ -1886,7 +1899,7 @@
    "group": 83,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:waterway_conflict",
+   "diagnosis": "vetoed:piece_opinion",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -1915,8 +1928,7 @@
    ],
    "expectedSharedFields": [
     [
-     "boat",
-     "remains"
+     "boat"
     ],
     [
      "boat",
@@ -1995,20 +2007,19 @@
    "links": 3
   }
  ],
- "recallReal84": 31,
+ "recallReal84": 29,
  "realGroups": 81,
- "recall68": 28,
+ "recall68": 26,
  "realGroups68": 68,
  "diagnosisCounts": {
   "field_missing_one_side": 8,
-  "field_absent_both": 8,
+  "field_absent_both": 9,
   "no_candidate:time_window": 4,
   "field_conflict:action": 7,
   "vetoed:place_conflict": 8,
   "vetoed:piece_live_blog": 6,
-  "vetoed:waterway_conflict": 2,
-  "no_candidate:no_shared_identity": 1,
-  "vetoed:piece_opinion": 3,
+  "no_candidate:no_shared_identity": 2,
+  "vetoed:piece_opinion": 5,
   "no_record": 1,
   "vetoed:event_kind": 2
  }

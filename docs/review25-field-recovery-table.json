@@ -20,22 +20,24 @@
   "2026-12-28.jsonl.gz",
   "2026-12-29.jsonl.gz"
  ],
- "sidecarRows": 446,
+ "sidecarRows": 1487,
  "sidecarStatusCounts": {
-  "ok": 376,
-  "empty": 70
+  "ok": 1070,
+  "empty": 411,
+  "error": 6
  },
  "sidecarReasonCounts": {
-  "ok": 376,
-  "empty": 70
+  "ok": 1070,
+  "empty": 411,
+  "http_404": 6
  },
  "sidecarTextKindCounts": {
-  "full": 181,
-  "none": 70,
-  "standfirst": 1,
+  "full": 868,
+  "none": 417,
+  "standfirst": 8,
   "None": 194
  },
- "sidecarWeakRows": 102,
+ "sidecarWeakRows": 456,
  "dataBlockedScope": {
   "note": "The prior table has 40 data-blocked groups: 27 missing subject, 5 subject disagree, 3 missing action, 5 place veto. The 7 missing-place groups are rule-fixable; they are also listed here because body text can supply place.",
   "causes": [
@@ -151,12 +153,12 @@
   }
  },
  "blockedOutletsKnown": {
-  "daily-telegraph": "blocked_bot on every free route",
-  "courier-mail": "blocked_bot on every free route",
   "the-australian": "blocked_bot on every free route",
-  "advertiser": "blocked_bot on every free route",
-  "herald-sun": "blocked_bot on every free route",
   "mercury": "blocked_bot on every free route",
+  "courier-mail": "blocked_bot on every free route",
+  "advertiser": "blocked_bot on every free route",
+  "daily-telegraph": "blocked_bot on every free route",
+  "herald-sun": "blocked_bot on every free route",
   "afr": "paywall",
   "smh": "empty in body-text fetch probe",
   "the-age": "empty in body-text fetch probe"
@@ -165,7 +167,7 @@
   "News Corp outlets (advertiser, courier-mail, daily-telegraph, herald-sun, mercury, the-australian) returned 403 blocked_bot on normal, AMP and host-toggle routes in the body-text fetch. Need a new readable source or licensed feed/API; no free fetch route worked.",
   "AFR bodies were paywalled. Need a subscription/API source or another outlet copy.",
   "Some SMH and The Age pages returned empty HTML to the fetcher. Need a different fetch route or parser/layout change for those page templates.",
-  "The sidecar stores only successful ok rows (194 rows). Links with no sidecar row cannot be recovered from this sidecar; a new fetch run must store blocked rows and retry with another route.",
+  "Backfill now writes 15 per-day sidecar files with 1487 rows: 1070 ok with text and 417 empty/no text. Links with no sidecar row or an empty row have no text; retry with another fetch route or parser, or use a new source.",
   "The extractor reads subject from the lead sentence, action from the first three sentences, place from the earliest specific place, and day from explicit date patterns matching a headline token. A field not stated in those spans needs a layout change or a new source; it must not be invented."
  ],
  "rows": [

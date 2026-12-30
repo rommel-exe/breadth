@@ -1,6 +1,6 @@
 # Review 25 field recovery table
 
-Branch `review25/best-combo`. Sidecar files: `docs/data/bodytext/*.jsonl.gz` (15 files, 446 rows). Status counts: {'ok': 376, 'empty': 70}. Weak standfirst rows: 102.
+Branch `review25/best-combo`. Sidecar files: `docs/data/bodytext/*.jsonl.gz` (15 files, 1487 rows). Status counts: {'ok': 1070, 'empty': 411, 'error': 6}. Weak standfirst rows: 456.
 
 The prior blocking table has **40 data-blocked groups**: 27 missing subject, 5 subject disagree, 3 missing action and 5 place veto. The 7 missing-place groups are rule-fixable, but body text can supply place, so all 51 blocked groups are listed below.
 
@@ -21,8 +21,8 @@ Recovery rule: fill only a field that the record lacks from the sidecar `text` f
 
 ## Where body text is missing or blocked
 
-- Sidecar rows: 446. Status counts: {'ok': 376, 'empty': 70}. Reason counts: {'ok': 376, 'empty': 70}. `textKind` counts: {'full': 181, 'none': 70, 'standfirst': 1, 'None': 194}.
-- Sidecar rows with status empty store no text; cards with no readable text are marked below.
+- Sidecar rows: 1487. Status counts: {'ok': 1070, 'empty': 411, 'error': 6}. Reason counts: {'ok': 1070, 'empty': 411, 'http_404': 6}. `textKind` counts: {'full': 868, 'none': 417, 'standfirst': 8, 'None': 194}.
+- The sidecar stores only successful rows. Cards with no sidecar row are listed per group below.
 - News Corp outlets (`advertiser`, `courier-mail`, `daily-telegraph`, `herald-sun`, `mercury`, `the-australian`) were `blocked_bot` (HTTP 403) on normal, AMP and host-toggle routes in the earlier fetch. No free route worked.
 - `afr` pages were `paywall`; some `smh` and `the-age` pages returned `empty` HTML.
 
@@ -31,7 +31,7 @@ Recovery rule: fill only a field that the record lacks from the sidecar `text` f
 - News Corp outlets (advertiser, courier-mail, daily-telegraph, herald-sun, mercury, the-australian) returned 403 blocked_bot on normal, AMP and host-toggle routes in the body-text fetch. Need a new readable source or licensed feed/API; no free fetch route worked.
 - AFR bodies were paywalled. Need a subscription/API source or another outlet copy.
 - Some SMH and The Age pages returned empty HTML to the fetcher. Need a different fetch route or parser/layout change for those page templates.
-- Backfill now writes 15 per-day sidecar files with 446 rows: 376 ok with text and 70 empty with no text. Links with no sidecar row or an empty row have no text; retry with another fetch route or parser, or use a new source.
+- Backfill now writes 15 per-day sidecar files with 1487 rows: 1070 ok with text and 417 empty/no text. Links with no sidecar row or an empty row have no text; retry with another fetch route or parser, or use a new source.
 - The extractor reads subject from the lead sentence, action from the first three sentences, place from the earliest specific place, and day from explicit date patterns matching a headline token. A field not stated in those spans needs a layout change or a new source; it must not be invented.
 
 ## One row per blocked group

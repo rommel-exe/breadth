@@ -1,0 +1,56 @@
+{
+ "review": 25,
+ "branch": "review25/best-combo",
+ "fallbackSource": {
+  "exists": true,
+  "file": "collector/collect.py",
+  "lines": "15029-15030",
+  "articleField": "summary",
+  "sourceField": "summarySource=feed",
+  "description": "RSS <description> is trimmed into the article summary and saved with summarySource=feed in fixture articles and docs/data/stories/*.json"
+ },
+ "newsCorpSummaryAvailability": {
+  "advertiser": "113/225",
+  "courier-mail": "135/256",
+  "daily-telegraph": "120/237",
+  "herald-sun": "161/295",
+  "mercury": "121/185",
+  "the-australian": "233/340",
+  "total": "883/1538"
+ },
+ "fallbackRows": 883,
+ "rowSourceField": "summary",
+ "rowTextKind": "feed_summary",
+ "test": "tests/review25_feed_summary_fallback.py PASS",
+ "baselineCurrent": {
+  "recall": "29/81",
+  "recall68": "26/68",
+  "wrongCorrected": 4,
+  "wrongRaw": 14,
+  "largestComponent": 22,
+  "maxOutlet": 7,
+  "cards": 455,
+  "cardGate": "PASS cards=455 bad=0"
+ },
+ "variant": {
+  "recall": "28/81",
+  "recall68": "26/68",
+  "wrongCorrected": 4,
+  "wrongRaw": 14,
+  "largestComponent": 22,
+  "maxOutlet": 6,
+  "cards": 458,
+  "mergedPairs": 1922,
+  "cardGate": "PASS cards=458 bad=0",
+  "verifyNewBadCards": 1,
+  "verifyNewBadCardsReason": "day"
+ },
+ "guard": {
+  "wrongAtOrBelow4": true,
+  "largestAtOrBelow40": true,
+  "maxOutletAtOrBelow8": true,
+  "cardGatePass": true
+ },
+ "decision": "Not adopted. All numeric guard limits pass, but recall /81 falls from 29 to 28 and recall /68 is unchanged. No new wrong pairs are removed and no recall gain appears.",
+ "refusedBy": "No hard guard limit failed; refused because recall /81 fell by 1 and the fallback gives no gain."
+}

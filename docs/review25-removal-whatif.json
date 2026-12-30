@@ -1,0 +1,3054 @@
+{
+ "review": 25,
+ "branch": "review25/best-combo",
+ "whatIf": "For each blocked group, drop cards from unreadable outlets (News Corp and AFR ids) from pairing and keep them as single cards. This is a measured what-if only; default grouping is unchanged.",
+ "unreadableOutletIds": [
+  "advertiser",
+  "afr",
+  "courier-mail",
+  "daily-telegraph",
+  "herald-sun",
+  "mercury",
+  "the-australian"
+ ],
+ "newsCorpOutletIds": [
+  "advertiser",
+  "courier-mail",
+  "daily-telegraph",
+  "herald-sun",
+  "mercury",
+  "the-australian"
+ ],
+ "afrOutletId": "afr",
+ "fieldSourceForOutcome": "recovered",
+ "groups": 51,
+ "mergedGroupsCurrentFields": [],
+ "mergedCountCurrentFields": 0,
+ "mergedGroupsRecoveredFields": [
+  6
+ ],
+ "mergedCountRecoveredFields": 1,
+ "outcomeCountsCurrentFields": {
+  "still blocked": 29,
+  "unresolved": 22
+ },
+ "outcomeCountsRecoveredFields": {
+  "still blocked": 28,
+  "unresolved": 22,
+  "merged": 1
+ },
+ "baselineMetrics": {
+  "recall": "29/81",
+  "recall81": 29,
+  "groups81": 81,
+  "recall68": 26,
+  "groups68": 68,
+  "wrongCorrected": 4,
+  "wrongRaw": 14,
+  "cards": 455,
+  "cardGateBad": 0,
+  "largestComponent": 22,
+  "maxOutlet": 7,
+  "note": "Full sidecar current default. Earlier committed docs measured 31/81 and 28/68; the existing A4 tie rule reads the sidecar."
+ },
+ "whatIfMetrics": {
+  "recall": "29/81",
+  "recall81": 29,
+  "groups81": 81,
+  "recall68": 26,
+  "groups68": 68,
+  "wrongCorrected": 4,
+  "wrongRaw": 14,
+  "cards": 455,
+  "cardGateBad": 0,
+  "largestComponent": 22,
+  "maxOutlet": 7,
+  "stdoutTail": [
+   "handRows=370 handWrong=0 handPrecision=1.0000",
+   "wrong_pairs_raw=14 wrong_pairs_corrected=4",
+   "independentRows=681 independentWrong=14 independentUnlabelled=598 independentPrecision=0.1013",
+   "sameHeadlinePairs=938 confirmedPairs=1391 confirmedWrong=14 confirmedPrecision=0.9899 cardsAllSameHeadline=387",
+   "OLD carPrecision=0.7473 cardPrecisionConfirmed=0.6433 cardsSingleEvent=340 confirmedBadCards=158 badCards=['ev_6a38b6921c5d', 'ev_4002b4b3a533', 'ev_33cbd05a014b', 'ev_e1ea45c554e9', 'ev_9e820bbc5b01', 'ev_fea53bdf7e50', 'ev_c90dadfaab89', 'ev_1e2afe4c8d04']",
+   "NEW cardPrecision=0.9868 cardPrecisionConfirmed=0.9910 cardsSingleEvent=449 confirmedBadCards=4 badCardsAll=6 unknownCards=55 livePages=3 pairWrongCards=5 highConfidenceSingle=400 dayWindowDays=2",
+   "NEW badCards=['ev_c90dadfaab89', 'ev_1e2afe4c8d04', 'ev_040ce812d25f', 'ev_c9bc818703e1', 'ev_c2cae34a7cf0', 'ev_2374b53ff2c6'] reasons=[('ev_c90dadfaab89', ['day']), ('ev_1e2afe4c8d04', ['day']), ('ev_040ce812d25f', ['day']), ('ev_c9bc818703e1', ['day']), ('ev_c2cae34a7cf0', ['day']), ('ev_2374b53ff2c6', ['day'])]",
+   "NEW unknownCards=['ev_040ce812d25f', 'ev_10144f95c29a', 'ev_11abff1afb42', 'ev_156b2922ea20', 'ev_169b81b69360', 'ev_1a0988da2c70', 'ev_1d33f1e6e94c', 'ev_1e2afe4c8d04', 'ev_233446b5f329', 'ev_2374b53ff2c6', 'ev_3265129b107c', 'ev_33f5e76809ee', 'ev_3f5da7d65eee', 'ev_4305a43732c9', 'ev_447106c1042f', 'ev_4e8fdf55f5e8', 'ev_5f1ab8206bf0', 'ev_5f3114388762', 'ev_63e0549fd403', 'ev_68a6b774ad34', 'ev_6c2b37237439', 'ev_6c9433b268ae', 'ev_6d07564830cc', 'ev_6f7bfd888d7b', 'ev_71a319c23f47', 'ev_7480bcf2108a', 'ev_7723bdeaae89', 'ev_79f0a6c4d608', 'ev_7ef8ccee2967', 'ev_7f3328095dd1', 'ev_9311067744ff', 'ev_9abe36d4b03d', 'ev_9f7a0ccfb6c5', 'ev_a4f9c2f4e97b', 'ev_ac48e2032d36', 'ev_b3f12cd4ce45', 'ev_baab56591b55', 'ev_bd5f5552c2f4', 'ev_c0b4d2f5980c', 'ev_c2cae34a7cf0', 'ev_c5a91ba63330', 'ev_c5b1e4049cbe', 'ev_c90dadfaab89', 'ev_c9bc818703e1', 'ev_d3252d89be62', 'ev_daddd89d1349', 'ev_e349acea360d', 'ev_e7d74f766f03', 'ev_eb49fa16972d', 'ev_f028711ac68a', 'ev_f0b9c7db8325', 'ev_f41116a97c56', 'ev_f574ebea1e69', 'ev_f6cff96bceea', 'ev_fff559603d84']",
+   "judgedCards=443 cards=455 oldConfirmedBadCards=158 newConfirmedBadCards=4",
+   "mergedPairsSameHeadline=938 mergedPairsCrossHeadline=1051 crossShare=0.5284",
+   "recall=29/81 recall68=26/68 passMark=40 diagnosis={'field_missing_one_side': 8, 'field_absent_both': 9, 'vetoed:place_conflict': 8, 'field_conflict:action': 7, 'vetoed:piece_live_blog': 7, 'no_candidate:no_shared_identity': 2, 'vetoed:piece_opinion': 5, 'no_record': 1, 'no_candidate:time_window': 3, 'vetoed:event_kind': 2}",
+   "REVIEW11_FAIL"
+  ]
+ },
+ "guardCheck": {
+  "wrongAtOrBelow4": true,
+  "largestAtOrBelow40": true,
+  "maxOutletAtOrBelow8": true,
+  "cardGatePass": true
+ },
+ "rows": [
+  {
+   "group": 28,
+   "cause": "missing place",
+   "blockedFieldOriginal": "missing place",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/messenger/port-fans-at-alberton-react-to-jarman-impeys-tragic-death/video/98db9731aa0fb3f9be2a62eb66940a34",
+    "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+    "https://www.adelaidenow.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
+    "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.adelaidenow.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be",
+    "https://www.couriermail.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.dailytelegraph.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
+    "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
+    "https://www.heraldsun.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
+    "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.heraldsun.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be",
+    "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72",
+    "https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.theaustralian.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be",
+    "https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
+    "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.themercury.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/disaster-and-emergency/man-missing-after-murray-river-boat-capsize-c-23347807",
+    "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
+    "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
+    "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
+    "https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378",
+    "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
+    "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739",
+    "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635",
+    "https://www.smh.com.au/national/body-found-in-search-for-jarman-impey-20261229-p61p6s.html",
+    "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+    "https://www.smh.com.au/national/videos-show-jarman-impey-enjoying-murray-river-before-boat-crash-20261229-p61p6k.html",
+    "https://www.theage.com.au/national/body-found-in-search-for-jarman-impey-20261229-p61p6s.html",
+    "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+    "https://www.theage.com.au/national/videos-show-jarman-impey-enjoying-murray-river-before-boat-crash-20261229-p61p6k.html",
+    "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 40,
+   "readableCardCount": 15,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject",
+    "action"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": false,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 39,
+   "cause": "missing place",
+   "blockedFieldOriginal": "missing place",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
+    "https://www.couriermail.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
+    "https://www.couriermail.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
+    "https://www.couriermail.com.au/news/queensland/sunshine-coast/david-jones-sunshine-plaza-closes-permanently-as-voluntary-administration-shuts-23-stores/news-story/e6c6f8a86f9fb693bb4e48ea9172b854",
+    "https://www.dailytelegraph.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
+    "https://www.dailytelegraph.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
+    "https://www.dailytelegraph.com.au/news/nsw/first-wave-of-nsw-store-closures-for-david-jones-amid-national-closures/news-story/a2f5a45e35e7ee0faca7dbb74276f895"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/david-jones-closures-nine-shops-including-hay-street-mall-perth-to-close-on-december-28-as-2000-lose-jobs-c-23345332",
+    "https://thewest.com.au/business/economy/end-of-an-era-shoppers-mourn-david-jones-closures-c-23346367",
+    "https://thewest.com.au/business/retail/david-jones-collapse-time-running-out-to-find-buyer-for-failed-department-store-chain-c-23347109",
+    "https://thewest.com.au/business/retail/david-jones-ends-century-long-presence-of-department-stores-in-hay-street-mall-c-23335598",
+    "https://www.smh.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html",
+    "https://www.theage.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html"
+   ],
+   "readableOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 13,
+   "readableCardCount": 6,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "action"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": true,
+    "action": false,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 66,
+   "cause": "missing place",
+   "blockedFieldOriginal": "missing place",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/entertainment/music/music-festivals/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria/news-story/c7a95f1bc3ab0b08047c17b07972c66d",
+    "https://www.couriermail.com.au/entertainment/music/music-festivals/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria/news-story/c7a95f1bc3ab0b08047c17b07972c66d",
+    "https://www.heraldsun.com.au/entertainment/music/music-festivals/grim-announcement-as-beyond-the-valley-music-festival-cancels-events/news-story/afb54a420f124883ef117a98616714a8"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818",
+    "https://thewest.com.au/news/australia/beyond-the-valley-music-festival-cancels-its-first-two-days-due-to-extreme-weather--c-23345063",
+    "https://thewest.com.au/news/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria-c-23345241",
+    "https://www.smh.com.au/national/beyond-the-valley-festivalgoers-stranded-as-severe-weather-cancels-day-2-20261229-p61p4w.html",
+    "https://www.theage.com.au/national/beyond-the-valley-festivalgoers-stranded-as-severe-weather-cancels-day-2-20261229-p61p4w.html"
+   ],
+   "readableOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 8,
+   "readableCardCount": 5,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 82,
+   "cause": "missing place",
+   "blockedFieldOriginal": "missing place",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "mercury"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
+    "https://www.couriermail.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
+    "https://www.couriermail.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
+    "https://www.couriermail.com.au/news/queensland/sunshine-coast/david-jones-sunshine-plaza-closes-permanently-as-voluntary-administration-shuts-23-stores/news-story/e6c6f8a86f9fb693bb4e48ea9172b854",
+    "https://www.dailytelegraph.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
+    "https://www.dailytelegraph.com.au/business/fears-mount-for-david-jones-survival-as-major-lender-hilco-targets-debt-recovery/news-story/9a948264479c2a58d2616533ce87078a",
+    "https://www.dailytelegraph.com.au/news/nsw/first-wave-of-nsw-store-closures-for-david-jones-amid-national-closures/news-story/a2f5a45e35e7ee0faca7dbb74276f895",
+    "https://www.themercury.com.au/business/economy/retail/david-jones-shuts-nine-stores-across-australia-after-entering-voluntary-administration/news-story/c32a73a431c172bf7d05f00347af7907"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/david-jones-closures-nine-shops-including-hay-street-mall-perth-to-close-on-december-28-as-2000-lose-jobs-c-23345332",
+    "https://thewest.com.au/business/david-jones-shuts-nine-stores-across-australia-after-entering-voluntary-administration-c-23345280",
+    "https://thewest.com.au/business/economy/end-of-an-era-shoppers-mourn-david-jones-closures-c-23346367",
+    "https://thewest.com.au/business/retail/david-jones-collapse-time-running-out-to-find-buyer-for-failed-department-store-chain-c-23347109",
+    "https://thewest.com.au/business/retail/david-jones-ends-century-long-presence-of-department-stores-in-hay-street-mall-c-23335598",
+    "https://www.smh.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html",
+    "https://www.theage.com.au/national/nine-david-jones-shops-close-for-the-last-time-20261228-p61p35.html"
+   ],
+   "readableOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 15,
+   "readableCardCount": 7,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "action"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": true,
+    "action": false,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 83,
+   "cause": "missing place",
+   "blockedFieldOriginal": "missing place",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/messenger/port-fans-at-alberton-react-to-jarman-impeys-tragic-death/video/98db9731aa0fb3f9be2a62eb66940a34",
+    "https://www.adelaidenow.com.au/news/south-australia/afl-community-rallies-as-hawthorn-star-former-power-player-jarman-impey-goes-missing-on-murray-river/news-story/68ce7c92e2a1b41c3522bc2b90255437",
+    "https://www.adelaidenow.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
+    "https://www.adelaidenow.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.adelaidenow.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be",
+    "https://www.couriermail.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.couriermail.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.couriermail.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.dailytelegraph.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.dailytelegraph.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
+    "https://www.dailytelegraph.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.dailytelegraph.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.heraldsun.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
+    "https://www.heraldsun.com.au/news/victoria/tributes-flow-across-australian-football-after-body-of-jarman-impey-found-near-torrumbarry/news-story/fa43d0b4c5598b6613521bac9036c4c4",
+    "https://www.heraldsun.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.heraldsun.com.au/sport/afl/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.heraldsun.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be",
+    "https://www.theaustralian.com.au/breaking-news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes/news-story/dfb740d51e00e97bbf66cd05eac9fcfa",
+    "https://www.theaustralian.com.au/nation/search-launched-for-afl-star-jarman-impey-player-after-murray-river-boat-crash/news-story/e0f6aa95e6ab8d6832ed1455614f0d72",
+    "https://www.theaustralian.com.au/news/latest-news/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.theaustralian.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be",
+    "https://www.themercury.com.au/news/national/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.themercury.com.au/news/victoria/desperate-search-on-the-murray-river-for-missing-man-believed-to-be-wellknown-afl-player/news-story/803c9ef2145c23e42901e8233f8e5ec5",
+    "https://www.themercury.com.au/sport/afl/afl-star-feared-missing-after-boat-horror-in-murray-river/news-story/e240e476cf9df49168b6383ec22bdf77",
+    "https://www.themercury.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/disaster-and-emergency/man-missing-after-murray-river-boat-capsize-c-23347807",
+    "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
+    "https://thewest.com.au/sport/afl/high-profile-afl-player-believed-missing-after-boat-capsizes-on-murray-river-near-torrumbarry-c-23347417",
+    "https://thewest.com.au/sport/afl/jarman-impey-hawthorn-and-afl-confirm-hawks-star-as-missing-man-after-boat-accident--c-23348312",
+    "https://thewest.com.au/sport/afl/jarman-impey-missing-speedboat-videos-hawthorn-afl-star-shared-days-before-murray-river-boating-accident-c-23348378",
+    "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
+    "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-afl-stars-emotional-interview-about-dads-death-resurfaces-after-murray-river-boat-accident-c-23349739",
+    "https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635",
+    "https://www.smh.com.au/national/body-found-in-search-for-jarman-impey-20261229-p61p6s.html",
+    "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+    "https://www.smh.com.au/national/videos-show-jarman-impey-enjoying-murray-river-before-boat-crash-20261229-p61p6k.html",
+    "https://www.theage.com.au/national/body-found-in-search-for-jarman-impey-20261229-p61p6s.html",
+    "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+    "https://www.theage.com.au/national/videos-show-jarman-impey-enjoying-murray-river-before-boat-crash-20261229-p61p6k.html",
+    "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 40,
+   "readableCardCount": 15,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject",
+    "action"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": false,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 63,
+   "cause": "missing place",
+   "blockedFieldOriginal": "missing place",
+   "allOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/havana-warns-of-war-after-us-air-strikes-destroy-naval-base-uscuba-conflict-explained/news-story/1d1a37b37d024d3eb4e72ee3a37177c2",
+    "https://www.adelaidenow.com.au/news/world/north-america/us-military-repositions-19-tanker-planes-to-florida-amid-rising-cuba-invasion-fears/news-story/5bf6bd0e1da50658fccd48fcb6ace762",
+    "https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f",
+    "https://www.afr.com/world/central-america/us-hits-military-targets-in-cuba-says-trump-20261228-p61p31",
+    "https://www.couriermail.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d",
+    "https://www.couriermail.com.au/news/world/north-america/us-military-repositions-19-tanker-planes-to-florida-amid-rising-cuba-invasion-fears/news-story/5bf6bd0e1da50658fccd48fcb6ace762",
+    "https://www.dailytelegraph.com.au/news/havana-warns-of-war-after-us-air-strikes-destroy-naval-base-uscuba-conflict-explained/news-story/1d1a37b37d024d3eb4e72ee3a37177c2",
+    "https://www.dailytelegraph.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d",
+    "https://www.dailytelegraph.com.au/news/world/north-america/us-military-repositions-19-tanker-planes-to-florida-amid-rising-cuba-invasion-fears/news-story/5bf6bd0e1da50658fccd48fcb6ace762",
+    "https://www.heraldsun.com.au/news/havana-warns-of-war-after-us-air-strikes-destroy-naval-base-uscuba-conflict-explained/news-story/1d1a37b37d024d3eb4e72ee3a37177c2",
+    "https://www.heraldsun.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d",
+    "https://www.theaustralian.com.au/business/the-wall-street-journal/trumps-rationale-that-cuba-posed-drone-threat-to-us-draws-scrutiny/news-story/a157794aab93d43c79d5fa2bfde18941",
+    "https://www.theaustralian.com.au/inquirer/china-america-russia-iran-could-we-be-looking-at-the-start-of-world-war-iii/news-story/90f913ffd30b154d1080991cda06f00c",
+    "https://www.theaustralian.com.au/news/cubas-president-denies-trumps-weapons-claim/video/7f1b81de1e123b571d14c5b59084a4af",
+    "https://www.theaustralian.com.au/news/latest-news/seen-and-heard-in-havana-after-us-strikes-on-cuba/news-story/22c1c5ad80b6b26bbb340f808c3ebd2e",
+    "https://www.theaustralian.com.au/news/latest-news/top-us-diplomat-rubio-a-central-figure-in-cuba-strikes/news-story/ec8dc0154af618b761300a06b2d8ef24",
+    "https://www.theaustralian.com.au/news/latest-news/trump-gives-shifting-justifications-for-cuba-strikes/news-story/b7d78c4fd819e96709f5ca2ecab5c952",
+    "https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0",
+    "https://www.theaustralian.com.au/news/us-has-no-plan-b-if-cuba-does-not-surrender-after-strikes-says-analyst/video/e73cdb8ad564fc7e606932ceae5d7e15",
+    "https://www.theaustralian.com.au/news/wsj-opinion-calling-it-phase-one-donald-trump-orders-a-military-strike-on-cuba/video/9611e017b78dc61893c7fe6c9fbd02f0",
+    "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a",
+    "https://www.theaustralian.com.au/world/donald-trumps-cuba-rumble-as-us-jets-strike-havana-shipyard/news-story/0bc4ce256ee4bdaf94bdc0e988fb4658",
+    "https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e",
+    "https://www.themercury.com.au/news/havana-warns-of-war-after-us-air-strikes-destroy-naval-base-uscuba-conflict-explained/news-story/1d1a37b37d024d3eb4e72ee3a37177c2",
+    "https://www.themercury.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/conflict/trump-defiant-as-protests-against-cuba-strike-grow-c-23348197",
+    "https://thewest.com.au/news/crime/dominican-diesel-seizure-fuels-cuba-invasion-theories-c-23343853",
+    "https://thewest.com.au/news/world/united-states-destroys-cuban-military-facility-in-precision-strike-us-president-donald-trump-announces-c-23347001",
+    "https://www.smh.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+    "https://www.smh.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html",
+    "https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html",
+    "https://www.smh.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html",
+    "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
+    "https://www.theage.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+    "https://www.theage.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html",
+    "https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html",
+    "https://www.theage.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html",
+    "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
+    "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
+    "https://www.theguardian.com/commentisfree/2026/dec/28/donald-trump-cuba-us-president-venezuela-takeover",
+    "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-trump-and-cuba-this-president-is-normalising-rogue-state-behaviour",
+    "https://www.theguardian.com/commentisfree/2026/dec/28/trump-cuba-war",
+    "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+    "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates",
+    "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+    "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 46,
+   "readableCardCount": 21,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "action"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 80,
+   "cause": "missing place",
+   "blockedFieldOriginal": "missing place",
+   "allOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/havana-warns-of-war-after-us-air-strikes-destroy-naval-base-uscuba-conflict-explained/news-story/1d1a37b37d024d3eb4e72ee3a37177c2",
+    "https://www.adelaidenow.com.au/news/world/north-america/us-military-repositions-19-tanker-planes-to-florida-amid-rising-cuba-invasion-fears/news-story/5bf6bd0e1da50658fccd48fcb6ace762",
+    "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
+    "https://www.afr.com/world/central-america/a-history-of-us-cuba-tensions-from-revolution-to-trump-energy-blockade-20261228-p61p3f",
+    "https://www.afr.com/world/central-america/the-cuban-drones-that-trump-claims-threatened-the-us-20261229-p61p3t",
+    "https://www.afr.com/world/central-america/us-hits-military-targets-in-cuba-says-trump-20261228-p61p31",
+    "https://www.couriermail.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+    "https://www.couriermail.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d",
+    "https://www.couriermail.com.au/news/world/north-america/us-military-repositions-19-tanker-planes-to-florida-amid-rising-cuba-invasion-fears/news-story/5bf6bd0e1da50658fccd48fcb6ace762",
+    "https://www.dailytelegraph.com.au/news/havana-warns-of-war-after-us-air-strikes-destroy-naval-base-uscuba-conflict-explained/news-story/1d1a37b37d024d3eb4e72ee3a37177c2",
+    "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
+    "https://www.dailytelegraph.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d",
+    "https://www.dailytelegraph.com.au/news/world/north-america/us-military-repositions-19-tanker-planes-to-florida-amid-rising-cuba-invasion-fears/news-story/5bf6bd0e1da50658fccd48fcb6ace762",
+    "https://www.heraldsun.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+    "https://www.heraldsun.com.au/news/havana-warns-of-war-after-us-air-strikes-destroy-naval-base-uscuba-conflict-explained/news-story/1d1a37b37d024d3eb4e72ee3a37177c2",
+    "https://www.heraldsun.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d",
+    "https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+    "https://www.theaustralian.com.au/business/the-wall-street-journal/trumps-rationale-that-cuba-posed-drone-threat-to-us-draws-scrutiny/news-story/a157794aab93d43c79d5fa2bfde18941",
+    "https://www.theaustralian.com.au/inquirer/china-america-russia-iran-could-we-be-looking-at-the-start-of-world-war-iii/news-story/90f913ffd30b154d1080991cda06f00c",
+    "https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74",
+    "https://www.theaustralian.com.au/nation/trump-targets-fall-of-cuban-communist-regime/news-story/7468749a2cef35094862bcfe01a96f6f",
+    "https://www.theaustralian.com.au/news/cubas-president-denies-trumps-weapons-claim/video/7f1b81de1e123b571d14c5b59084a4af",
+    "https://www.theaustralian.com.au/news/hegseth-compares-cuba-strike-to-iran/video/b896017d6bedb4bbd906a9de7c630c30",
+    "https://www.theaustralian.com.au/news/latest-news/seen-and-heard-in-havana-after-us-strikes-on-cuba/news-story/22c1c5ad80b6b26bbb340f808c3ebd2e",
+    "https://www.theaustralian.com.au/news/latest-news/top-us-diplomat-rubio-a-central-figure-in-cuba-strikes/news-story/ec8dc0154af618b761300a06b2d8ef24",
+    "https://www.theaustralian.com.au/news/latest-news/trump-gives-shifting-justifications-for-cuba-strikes/news-story/b7d78c4fd819e96709f5ca2ecab5c952",
+    "https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26",
+    "https://www.theaustralian.com.au/news/rubio-praises-trump-for-strike-on-cuba/video/124312853584a7b99feb62869bfe5c4c",
+    "https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7",
+    "https://www.theaustralian.com.au/news/trump-declares-us-military-strike-in-cuba-a-complete-success/video/6754119ddccc90a248073ebffe0e0589",
+    "https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815",
+    "https://www.theaustralian.com.au/news/trump-has-threads-of-logic-that-go-through-his-actions-after-us-strikes-hit-cuba/video/dace53edb003c70921695d9fd7d190b0",
+    "https://www.theaustralian.com.au/news/trump-says-the-us-wont-be-finished-with-cuba-if-talks-dont-go-well/video/213e0db4be838d45f91753535cf05097",
+    "https://www.theaustralian.com.au/news/us-has-no-plan-b-if-cuba-does-not-surrender-after-strikes-says-analyst/video/e73cdb8ad564fc7e606932ceae5d7e15",
+    "https://www.theaustralian.com.au/news/us-launches-strikes-on-cuba-days-after-warship-spotted-off-island/video/3e88a26bbe1af2b37662f2407f98786f",
+    "https://www.theaustralian.com.au/news/wsj-opinion-calling-it-phase-one-donald-trump-orders-a-military-strike-on-cuba/video/9611e017b78dc61893c7fe6c9fbd02f0",
+    "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a",
+    "https://www.theaustralian.com.au/world/donald-trumps-cuba-rumble-as-us-jets-strike-havana-shipyard/news-story/0bc4ce256ee4bdaf94bdc0e988fb4658",
+    "https://www.theaustralian.com.au/world/how-the-us-precision-attack-on-cuba-unfolded/news-story/43af712997c747d4f1dcb897be5c1da5",
+    "https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e",
+    "https://www.themercury.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+    "https://www.themercury.com.au/news/havana-warns-of-war-after-us-air-strikes-destroy-naval-base-uscuba-conflict-explained/news-story/1d1a37b37d024d3eb4e72ee3a37177c2",
+    "https://www.themercury.com.au/news/tasmania/federal-mp-andrew-wilkie-slams-us-strikes-on-cuba-ahead-of-hobart-protest/news-story/ee325fcbf74724aff3cd1851221f97bf",
+    "https://www.themercury.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/markets/wall-st-drops-on-china-bill-jitters-cuba-strikes-c-23347795",
+    "https://thewest.com.au/news/conflict/experts-question-trumps-claim-of-cuban-deadly-threat-c-23348903",
+    "https://thewest.com.au/news/conflict/trump-defiant-as-protests-against-cuba-strike-grow-c-23348197",
+    "https://thewest.com.au/news/crime/dominican-diesel-seizure-fuels-cuba-invasion-theories-c-23343853",
+    "https://thewest.com.au/news/we-do-not-want-to-see-another-war-anthony-albanese-breaks-with-donald-trump-on-cuba-strikes-c-23348259",
+    "https://thewest.com.au/news/world/united-states-destroys-cuban-military-facility-in-precision-strike-us-president-donald-trump-announces-c-23347001",
+    "https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522",
+    "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+    "https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html",
+    "https://www.smh.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html",
+    "https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html",
+    "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html",
+    "https://www.smh.com.au/world/north-america/just-a-flying-grenade-visual-analysis-undermines-trump-s-claim-that-cuban-drones-were-a-threat-to-us-20261229-p61p49.html",
+    "https://www.smh.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+    "https://www.smh.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html",
+    "https://www.smh.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
+    "https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html",
+    "https://www.smh.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html",
+    "https://www.smh.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html",
+    "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
+    "https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html",
+    "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
+    "https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html",
+    "https://www.theage.com.au/national/australian-councillor-says-us-strikes-justified-20261229-p61p4f.html",
+    "https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html",
+    "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html",
+    "https://www.theage.com.au/world/north-america/just-a-flying-grenade-visual-analysis-undermines-trump-s-claim-that-cuban-drones-were-a-threat-to-us-20261229-p61p49.html",
+    "https://www.theage.com.au/world/north-america/the-eight-countries-where-trump-has-ordered-military-strikes-this-year-20261229-p61p5l.html",
+    "https://www.theage.com.au/world/north-america/trump-can-t-bomb-cuba-into-becoming-a-democracy-20261228-p61p3l.html",
+    "https://www.theage.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
+    "https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html",
+    "https://www.theage.com.au/world/north-america/we-re-not-finished-trump-warns-cuba-against-retaliating-after-us-attack-20261229-p61p5v.html",
+    "https://www.theage.com.au/world/north-america/what-we-know-about-the-us-strikes-on-cuba-20261228-p61p3g.html",
+    "https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
+    "https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html",
+    "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
+    "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
+    "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+    "https://www.theguardian.com/australia-news/audio/2026/dec/29/us-launches-unprovoked-attack-on-cuba-what-happens-next-full-story-podcast",
+    "https://www.theguardian.com/commentisfree/2026/dec/28/donald-trump-cuba-us-president-venezuela-takeover",
+    "https://www.theguardian.com/commentisfree/2026/dec/28/the-guardian-view-on-trump-and-cuba-this-president-is-normalising-rogue-state-behaviour",
+    "https://www.theguardian.com/commentisfree/2026/dec/28/trump-cuba-war",
+    "https://www.theguardian.com/commentisfree/2026/dec/29/trump-cuba-attack-test-australia-united-states-relations",
+    "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+    "https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction",
+    "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates",
+    "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+    "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
+    "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+    "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+    "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis",
+    "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next",
+    "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 97,
+   "readableCardCount": 53,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "action"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 84,
+   "cause": "day outside the window",
+   "blockedFieldOriginal": "day outside the window",
+   "allOutlets": [
+    "afr",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "afr"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9"
+   ],
+   "otherNoTextOutlets": [
+    "smh",
+    "the-age"
+   ],
+   "readableLinks": [
+    "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
+    "https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564",
+    "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+    "https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html"
+   ],
+   "readableOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 5,
+   "readableCardCount": 4,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "day"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "day"
+   ],
+   "detailCurrentFields": {
+    "complete": true,
+    "strong": true,
+    "subject": true,
+    "action": true,
+    "place": true,
+    "day": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": true,
+    "action": true,
+    "place": true,
+    "day": false
+   }
+  },
+  {
+   "group": 35,
+   "cause": "place veto",
+   "blockedFieldOriginal": "place veto",
+   "allOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/nsw/thousands-of-homes-without-power-as-heavy-rain-damaging-winds-and-flash-flooding-threaten-sydney-and-nsw-coast-on-christmas-day/news-story/fd1c5eca8fee3122a0356229141c47ad",
+    "https://www.dailytelegraph.com.au/news/nsw/thousands-of-homes-without-power-as-heavy-rain-damaging-winds-and-flash-flooding-threaten-sydney-and-nsw-coast-on-christmas-day/news-story/fd1c5eca8fee3122a0356229141c47ad",
+    "https://www.heraldsun.com.au/news/nsw/thousands-of-homes-without-power-as-heavy-rain-damaging-winds-and-flash-flooding-threaten-sydney-and-nsw-coast-on-christmas-day/news-story/fd1c5eca8fee3122a0356229141c47ad"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/thousands-without-power-as-wild-weather-smashes-nsw-victoria-on-christmas-eve-c-23338367"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 4,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 41,
+   "cause": "place veto",
+   "blockedFieldOriginal": "place veto",
+   "allOutlets": [
+    "afr",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "afr",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/world/central-america/the-cuban-drones-that-trump-claims-threatened-the-us-20261229-p61p3t",
+    "https://www.theaustralian.com.au/nation/trump-targets-fall-of-cuban-communist-regime/news-story/7468749a2cef35094862bcfe01a96f6f",
+    "https://www.theaustralian.com.au/news/timelapse-shows-cuban-airspace-emptying-after-us-strike/video/6576d66c8e0683eaeff367264f88bcf7",
+    "https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/conflict/experts-question-trumps-claim-of-cuban-deadly-threat-c-23348903",
+    "https://www.smh.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html",
+    "https://www.smh.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html",
+    "https://www.smh.com.au/world/north-america/just-a-flying-grenade-visual-analysis-undermines-trump-s-claim-that-cuban-drones-were-a-threat-to-us-20261229-p61p49.html",
+    "https://www.smh.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
+    "https://www.theage.com.au/world/cuban-americans-celebrate-us-strikes-20261229-p61p4x.html",
+    "https://www.theage.com.au/world/new-video-shows-moment-of-us-strikes-20261229-p61p8k.html",
+    "https://www.theage.com.au/world/north-america/just-a-flying-grenade-visual-analysis-undermines-trump-s-claim-that-cuban-drones-were-a-threat-to-us-20261229-p61p49.html",
+    "https://www.theage.com.au/world/trump-claiming-drones-could-reach-us-in-a-matter-of-minutes-20261229-p61p4l.html",
+    "https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction",
+    "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 15,
+   "readableCardCount": 11,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject",
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": true,
+    "place": false,
+    "day": true
+   }
+  },
+  {
+   "group": 45,
+   "cause": "place veto",
+   "blockedFieldOriginal": "place veto",
+   "allOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
+    "https://www.couriermail.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+    "https://www.dailytelegraph.com.au/news/nsw/deeply-concerned-pm-anthony-albanese-calls-on-donald-trump-to-explain-cuba-missile-attack/news-story/e54564c29a8de2afa556c087abf313c0",
+    "https://www.heraldsun.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+    "https://www.theaustralian.com.au/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+    "https://www.theaustralian.com.au/nation/eight-australian-activists-among-those-in-cuba-following-us-strikes/news-story/1cef91071a8a444c664aad3975c77a74",
+    "https://www.theaustralian.com.au/news/protests-erupt-across-europe-following-us-strikes-on-cuba/video/7cfa071da67ab1c52787434807eb8e26",
+    "https://www.theaustralian.com.au/news/trump-declares-us-military-strike-in-cuba-a-complete-success/video/6754119ddccc90a248073ebffe0e0589",
+    "https://www.themercury.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+    "https://www.themercury.com.au/news/tasmania/federal-mp-andrew-wilkie-slams-us-strikes-on-cuba-ahead-of-hobart-protest/news-story/ee325fcbf74724aff3cd1851221f97bf"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/markets/wall-st-drops-on-china-bill-jitters-cuba-strikes-c-23347795",
+    "https://thewest.com.au/news/we-do-not-want-to-see-another-war-anthony-albanese-breaks-with-donald-trump-on-cuba-strikes-c-23348259",
+    "https://thewest.com.au/politics/us-strike-on-cuba-met-with-global-protest-condemnation-c-23348522",
+    "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+    "https://www.smh.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html",
+    "https://www.smh.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
+    "https://www.smh.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html",
+    "https://www.smh.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html",
+    "https://www.theage.com.au/business/markets/asx-to-open-higher-wall-street-slips-as-us-strikes-cuba-big-tech-pulls-back-20261229-p61p5f.html",
+    "https://www.theage.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
+    "https://www.theage.com.au/world/north-america/us-launches-strikes-on-cuba-in-a-major-escalation-20261228-p61p37.html",
+    "https://www.theage.com.au/world/us-launches-strikes-on-cuba-20261229-p61p3z.html",
+    "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+    "https://www.theguardian.com/commentisfree/2026/dec/29/trump-cuba-attack-test-australia-united-states-relations",
+    "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
+    "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 26,
+   "readableCardCount": 16,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject",
+    "action",
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": false,
+    "place": false,
+    "day": true
+   }
+  },
+  {
+   "group": 48,
+   "cause": "place veto",
+   "blockedFieldOriginal": "place veto",
+   "allOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [],
+   "unreadableLinks": [],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/sport/cricket/bowlers-shine-to-put-england-on-top-in-south-africa-c-23343047",
+    "https://thewest.com.au/sport/cricket/england-face-record-chase-after-bedingham-brilliance-c-23347870",
+    "https://www.theguardian.com/sport/2026/dec/26/england-seize-upper-hand-against-south-africa-in-second-test-despite-bavuma-defiance",
+    "https://www.theguardian.com/sport/2026/dec/27/south-africa-england-second-test-day-two-match-report-cricket",
+    "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
+    "https://www.theguardian.com/sport/live/2026/dec/27/south-africa-v-england-second-test-day-two-live",
+    "https://www.theguardian.com/sport/live/2026/dec/28/south-africa-v-england-second-mens-cricket-test-day-three-live"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "cardCount": 7,
+   "readableCardCount": 7,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject",
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": true,
+    "place": false,
+    "day": true
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": true,
+    "place": false,
+    "day": true
+   }
+  },
+  {
+   "group": 61,
+   "cause": "place veto",
+   "blockedFieldOriginal": "place veto",
+   "allOutlets": [
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "afr",
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/politics/federal/australia-news-live-updates-russia-ukraine-hold-christmas-truce-as-kremlin-plays-down-longer-pause-20261225-p61oqr",
+    "https://www.dailytelegraph.com.au/news/world/north-america/donald-trump-to-host-israel-pm-gadi-eisenkot-in-florida/news-story/f475432b6a3805b94d603b06d230c253",
+    "https://www.theaustralian.com.au/news/trump-says-he-plans-to-read-chip-export-bill-and-sign-it-into-law/video/8d6a00d48cc17e7ac9b4e2ed30c83254",
+    "https://www.theaustralian.com.au/world/trump-wont-veto-us-chip-export-control-bill-despite-problems/news-story/9cc5f0c443a121d8d2e86c8436d9bbae"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/us-and-china-announce-six-month-trade-truce-extension-c-23339853",
+    "https://thewest.com.au/politics/trump-to-sign-china-ai-chip-bill-despite-misgivings-c-23340064",
+    "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "cardCount": 7,
+   "readableCardCount": 3,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "action"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject",
+    "action"
+   ],
+   "detailCurrentFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": false,
+    "place": true,
+    "day": true
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": false,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 55,
+   "cause": "action pair not in the table",
+   "blockedFieldOriginal": "action pair not in the table",
+   "allOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.couriermail.com.au/sport/cricket/australia-make-four-changes-for-boxing-day-test-as-pat-cummins-josh-hazlewood-return/news-story/34f1341047fa0781591cf68be941e180",
+    "https://www.heraldsun.com.au/sport/cricket/alex-carey-tracks-for-boxing-day-test-but-matt-renshaw-faces-fitness-race/news-story/bdb640106864bf440a0185e9f1c55586",
+    "https://www.theaustralian.com.au/sport/cricket-crack-on-and-make-four-changes/news-story/e7fc1a5f270668be6c346acd635a242f",
+    "https://www.theaustralian.com.au/sport/cricket/injury-cloud-looms-over-aus-test-side-ahead-of-boxing-day/video/eeb5a05840775c6af6758cac232aebcb",
+    "https://www.themercury.com.au/sport/cricket/alex-carey-tracks-for-boxing-day-test-but-matt-renshaw-faces-fitness-race/news-story/bdb640106864bf440a0185e9f1c55586"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+    "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+    "https://thewest.com.au/sport/cricket/clues-dropped-as-pat-cummins-and-josh-hazlewood-firm-for-boxing-day-return-c-23339010",
+    "https://www.smh.com.au/sport/cricket/four-changes-as-australia-try-to-prevent-40-year-first-20261225-p61orp.html",
+    "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+    "https://www.theage.com.au/sport/cricket/four-changes-as-australia-try-to-prevent-40-year-first-20261225-p61orp.html",
+    "https://www.theage.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+    "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+    "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 14,
+   "readableCardCount": 9,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "action"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 12,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "afr",
+    "guardian-au",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "afr",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/world/middle-east/eisenkot-stands-ground-as-israel-protests-turns-violent-again-20261227-p61ow4",
+    "https://www.theaustralian.com.au/news/water-cannon-is-fired-at-pronetanyahu-protesters-amid-clashes-with-police/video/13069b5b77c6beca3981942637f13164",
+    "https://www.theaustralian.com.au/world/protest-against-new-israeli-government-turns-violent/news-story/931f8a2abf02bf2e070bf1a1ebbed08d"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
+    "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "cardCount": 5,
+   "readableCardCount": 2,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": true,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 30,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "daily-telegraph"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+    "https://www.dailytelegraph.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria-c-23348470",
+    "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+    "https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html"
+   ],
+   "readableOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 5,
+   "readableCardCount": 3,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 53,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.dailytelegraph.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1",
+    "https://www.heraldsun.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1",
+    "https://www.heraldsun.com.au/news/victoria/young-mum-lisa-amberntsson-killed-when-trees-fell-on-the-sailors-falls-holiday-shack-she-and-her-family-were-staying-in/news-story/d5bcb310166d63c65425955bbf705728",
+    "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
+    "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
+    "https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9",
+    "https://www.themercury.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
+    "https://www.smh.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html",
+    "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+    "https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html",
+    "https://www.theage.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html",
+    "https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+    "https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html",
+    "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
+    "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 16,
+   "readableCardCount": 9,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": true,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 76,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.theaustralian.com.au/news/witnesses-describe-chaos-before-cameroon-concert-crush/video/70814d8c75c7f33706fd8625c2c370b6"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/disaster-and-emergency/several-die-in-stampede-before-rap-concert-in-cameroon-c-23344688",
+    "https://www.smh.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html",
+    "https://www.theage.com.au/world/africa/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon-authorities-say-20261228-p61oxx.html",
+    "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 5,
+   "readableCardCount": 4,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 81,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.dailytelegraph.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1",
+    "https://www.heraldsun.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1",
+    "https://www.heraldsun.com.au/news/victoria/young-mum-lisa-amberntsson-killed-when-trees-fell-on-the-sailors-falls-holiday-shack-she-and-her-family-were-staying-in/news-story/d5bcb310166d63c65425955bbf705728",
+    "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c",
+    "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db",
+    "https://www.theaustralian.com.au/news/two-dead-after-jet-ski-strikes-group-of-swimmers-in-victoria/video/55e4893c17a50d658528ebcbd85659a9",
+    "https://www.themercury.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282",
+    "https://www.smh.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html",
+    "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+    "https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html",
+    "https://www.theage.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html",
+    "https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+    "https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html",
+    "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
+    "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 16,
+   "readableCardCount": 9,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": true,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 10,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.couriermail.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.dailytelegraph.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.dailytelegraph.com.au/news/nsw/man-in-custody-after-victim-allegedly-stabbed-in-chest-with-spear-gun-at-wallsend-newcastle/news-story/6705210cb59e8c91b041af67a15eaba8",
+    "https://www.heraldsun.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.theaustralian.com.au/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.themercury.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun-c-23343901"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 8,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 69,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableOutlets": [
+    "afr",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/companies/transport/ev-company-janus-pulls-trucks-off-the-road-after-thermal-event-20261229-p61p89",
+    "https://www.couriermail.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+    "https://www.dailytelegraph.com.au/business/new-south-wales/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+    "https://www.heraldsun.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+    "https://www.theaustralian.com.au/business/technology/ev-firm-janus-electric-grounds-aussie-fleet-after-truck-battery-fire-and-securing-up-to-261m-from-taxpayers/news-story/81e627298d2e82de2aa46a0ee80867ea",
+    "https://www.themercury.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [],
+   "readableOutlets": [],
+   "cardCount": 6,
+   "readableCardCount": 0,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 0,
+    "outlets": []
+   },
+   "detailRecoveredFields": {
+    "cards": 0,
+    "outlets": []
+   }
+  },
+  {
+   "group": 1,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+    "https://www.couriermail.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+    "https://www.dailytelegraph.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+    "https://www.heraldsun.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+    "https://www.theaustralian.com.au/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9",
+    "https://www.themercury.com.au/news/breaking-news/accused-christmas-eve-intruder-rescued-in-diggers-rest/news-story/1eb2bf793ccfd0a3c11559aa114a30b9"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/accused-christmas-eve-intruder-rescued-in-diggers-rest-c-23340171"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 7,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 4,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "afr",
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "afr",
+    "daily-telegraph",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+    "https://www.afr.com/companies/retail/flat-boxing-day-sales-an-ominous-sign-says-gerry-harvey-20261229-p61p0t",
+    "https://www.dailytelegraph.com.au/business/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984",
+    "https://www.theaustralian.com.au/business/retail/retailers-tip-36pc-rise-in-boxing-day-sales/news-story/c407d31823b188f24db160ad2c5dd984"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [],
+   "readableOutlets": [],
+   "cardCount": 4,
+   "readableCardCount": 0,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 0,
+    "outlets": []
+   },
+   "detailRecoveredFields": {
+    "cards": 0,
+    "outlets": []
+   }
+  },
+  {
+   "group": 5,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "canberra-times",
+    "daily-telegraph",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "daily-telegraph"
+   ],
+   "unreadableLinks": [
+    "https://www.dailytelegraph.com.au/newslocal/thesouthcoastnews/cloudy-in-the-head-cooma-freezer-murder-accused-sent-for-mental-health-assessment/news-story/8cca53677415061fe082e99ed0377761",
+    "https://www.dailytelegraph.com.au/newslocal/thesouthcoastnews/hospital-arrest-after-remains-of-elderly-man-found-in-cooma-home/news-story/25f3a0f074961ad7d0ec960f9135af1d"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/crime/murder-charge-after-elderly-mans-body-found-in-freezer-c-23348113",
+    "https://thewest.com.au/news/man-charged-after-body-of-man-92-allegedly-found-inside-freezer-at-cooma-home-c-23348008",
+    "https://thewest.com.au/news/nsw/cooma-nsw-murder-charge-laid-after-elderly-mans-body-found-in-chest-freezer-c-23348106",
+    "https://www.canberratimes.com.au/story/9414850/steven-rogers-irvine-faces-court-charged-with-cooma-murder?src=rss",
+    "https://www.smh.com.au/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html",
+    "https://www.theage.com.au/national/arrest-made-after-body-found-in-home-20261228-p61p2l.html",
+    "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb"
+   ],
+   "readableOutlets": [
+    "canberra-times",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 9,
+   "readableCardCount": 7,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 38,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "herald-sun",
+    "mercury"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/sport/afl/young-footy-player-boyden-george-tragically-dies-in-car-crash-aged-18/news-story/358e151b0d5650e69dab42fe29d21782",
+    "https://www.heraldsun.com.au/leader/competitions/oakleigh-chargers-captain-and-caulfield-grammar-footballer-boyden-george-dies-at-age-18/news-story/4ed3e14fff43348537bb764c1c058e04",
+    "https://www.themercury.com.au/sport/afl/young-footy-player-boyden-george-tragically-dies-in-car-crash-aged-18/news-story/358e151b0d5650e69dab42fe29d21782"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/wa/boyden-george-tributes-flow-for-18yo-who-died-in-devastating-crash-in-south-trayning-that-also-killed-14yo-c-23343814"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 4,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 51,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "afr",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "afr",
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/technology/card-details-stolen-in-major-hack-on-popular-label-20261225-p61os7",
+    "https://www.dailytelegraph.com.au/business/economy/retail/supre-issues-apology-payment-details-of-up-to-32k-customers-breached/news-story/cb8432af226b09e3eb7f7b0efeb1f680",
+    "https://www.heraldsun.com.au/business/economy/retail/supre-issues-apology-payment-details-of-up-to-32k-customers-breached/news-story/cb8432af226b09e3eb7f7b0efeb1f680",
+    "https://www.heraldsun.com.au/news/victoria/supr-cyber-attack-exposes-credit-card-details-of-more-than-32000-shoppers/news-story/32a4ada034963a00bb3065dd576c5ec5"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/card-details-stolen-in-major-hack-on-popular-label-c-23340441",
+    "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+    "https://www.theage.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+    "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 8,
+   "readableCardCount": 4,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 57,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "afr",
+    "guardian-au",
+    "herald-sun",
+    "the-australian"
+   ],
+   "unreadableOutlets": [
+    "afr",
+    "herald-sun",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/politics/the-first-law-of-the-new-wilson-government-passes-parliament-20261224-p61oo5",
+    "https://www.heraldsun.com.au/news/victoria/wilson-government-passes-adult-crime-adult-time-youth-justice-laws-on-christmas-eve/news-story/36975552b7e62315c588085dfa70db99",
+    "https://www.theaustralian.com.au/nation/christmas-eve-setback-a-lesson-in-humility-for-the-wilson-government/news-story/5f77dfe465581747b075efa93e4fd1ec",
+    "https://www.theaustralian.com.au/nation/premier-jess-wilson-suffers-major-blow-as-one-nation-delays-signature-bail-laws/news-story/0c00b36bf574fa52a9b6ca9745972ffb"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb"
+   ],
+   "readableOutlets": [
+    "guardian-au"
+   ],
+   "cardCount": 5,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "guardian-au"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "guardian-au"
+    ]
+   }
+  },
+  {
+   "group": 21,
+   "cause": "missing action",
+   "blockedFieldOriginal": "missing action",
+   "allOutlets": [
+    "courier-mail",
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "courier-mail"
+   ],
+   "unreadableLinks": [
+    "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292",
+    "https://thewest.com.au/entertainment/tv/hbo-delivers-a-christmas-miracle-with-two-perfect-episodes-of-the-new-harry-potter-tv-adaptation-c-23334532",
+    "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+    "https://www.theage.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html",
+    "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 6,
+   "readableCardCount": 5,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "action",
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 31,
+   "cause": "missing action",
+   "blockedFieldOriginal": "missing action",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "guardian-au",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
+    "https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2",
+    "https://www.adelaidenow.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
+    "https://www.couriermail.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
+    "https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
+    "https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3",
+    "https://www.heraldsun.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
+    "https://www.themercury.com.au/sport/football/robbie-slater-replacement-candidates-for-tony-popovics-socceroos-job-and-why-fa-must-act-fast/news-story/6971131ca362a1e2998314f53b4493b2",
+    "https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+    "https://thewest.com.au/sport/soccer/socceroos-greats-among-potential-popovic-successors-c-23345966",
+    "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266",
+    "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537",
+    "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
+    "https://www.smh.com.au/sport/soccer/why-history-will-be-kinder-to-tony-popovic-than-socceroos-fans-have-been-20261229-p61ozs.html",
+    "https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html",
+    "https://www.theage.com.au/sport/soccer/why-history-will-be-kinder-to-tony-popovic-than-socceroos-fans-have-been-20261229-p61ozs.html",
+    "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football",
+    "https://www.theguardian.com/football/blog/2026/dec/29/socceroos-tony-popovic-exit-football-australia-uncertainty"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 19,
+   "readableCardCount": 10,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "action",
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": true,
+    "action": false,
+    "place": false,
+    "day": true
+   }
+  },
+  {
+   "group": 3,
+   "cause": "missing action",
+   "blockedFieldOriginal": "missing action",
+   "allOutlets": [
+    "courier-mail",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "courier-mail",
+    "herald-sun"
+   ],
+   "unreadableLinks": [
+    "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+    "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 3,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 59,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [],
+   "unreadableLinks": [],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+    "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "cardCount": 2,
+   "readableCardCount": 2,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 17,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+    "https://www.couriermail.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+    "https://www.couriermail.com.au/news/queensland/copy-of-2024-cm-vertical-video-no-titlecaptions-21/video/96f4e83116686b58b46793c33b756e37",
+    "https://www.heraldsun.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+    "https://www.theaustralian.com.au/news/latest-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14",
+    "https://www.themercury.com.au/news/breaking-news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan/news-story/52b2606b2c4b1d43b534227851f7fa14"
+   ],
+   "otherNoTextOutlets": [
+    "smh",
+    "the-age"
+   ],
+   "readableLinks": [
+    "https://thewest.com.au/news/elderly-woman-fighting-for-life-after-pair-pulled-from-house-fire-in-logan-c-23343789",
+    "https://www.smh.com.au/national/mum-dead-son-fighting-for-life-after-house-fire-south-of-brisbane-20261227-p61oxq.html",
+    "https://www.theage.com.au/national/mum-dead-son-fighting-for-life-after-house-fire-south-of-brisbane-20261227-p61oxq.html"
+   ],
+   "readableOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 9,
+   "readableCardCount": 3,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 68,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.theaustralian.com.au/news/rescuers-race-to-find-survivors-after-deadly-building-collapse-in-germany/video/b8bba1eb7b657b35f69fa8a1871810fe"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/disaster-and-emergency/search-for-survivors-after-german-building-collapse-c-23347918"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 2,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 29,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "guardian-au",
+    "mercury"
+   ],
+   "unreadableOutlets": [
+    "mercury"
+   ],
+   "unreadableLinks": [
+    "https://www.themercury.com.au/news/tasmania/covid-cases-double-in-tasmania-in-three-weeks-as-doctors-issue-health-warning/news-story/f491fc4f2d25fe4e0432427b7d780af3"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://www.theguardian.com/australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb"
+   ],
+   "readableOutlets": [
+    "guardian-au"
+   ],
+   "cardCount": 2,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "guardian-au"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "guardian-au"
+    ]
+   }
+  },
+  {
+   "group": 46,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.couriermail.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.dailytelegraph.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.theaustralian.com.au/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape-c-23344543"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 7,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 20,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+    "https://www.couriermail.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
+    "https://www.heraldsun.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group-c-23346239"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 4,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 42,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "herald-sun",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/sport/cricket/rising-aussie-star-joel-davies-builds-firstover-wicket-reputation-to-rival-mitchell-starc/news-story/060d1d348662ae5250d1eef430071138",
+    "https://www.heraldsun.com.au/sport/cricket/rising-aussie-star-joel-davies-builds-firstover-wicket-reputation-to-rival-mitchell-starc/news-story/060d1d348662ae5250d1eef430071138"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/rising-aussie-star-joel-davies-builds-first-over-wicket-reputation-to-rival-mitchell-starc-c-23345948"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 3,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 56,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+    "https://www.couriermail.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+    "https://www.dailytelegraph.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+    "https://www.heraldsun.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+    "https://www.theaustralian.com.au/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+    "https://www.themercury.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region-c-23346361"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 7,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 73,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+    "https://www.couriermail.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+    "https://www.heraldsun.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+    "https://www.theaustralian.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse-c-23344243"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 5,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 72,
+   "cause": "subject disagree",
+   "blockedFieldOriginal": "subject disagree",
+   "allOutlets": [
+    "afr",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "afr"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/world/north-america/trump-trade-watchdog-urges-new-tariff-hit-to-australian-lamb-20261224-p61ol2"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 2,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 75,
+   "cause": "subject disagree",
+   "blockedFieldOriginal": "subject disagree",
+   "allOutlets": [
+    "advertiser",
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+    "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement",
+    "https://www.theguardian.com/sport/2026/dec/25/jake-paul-retirement-cedric-doumbe-knockout-ksi-boxing"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "the-west-australian"
+   ],
+   "cardCount": 4,
+   "readableCardCount": 3,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": true,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 7,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [],
+   "unreadableLinks": [],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/sport/basketball/hawks-beat-pathetic-breakers-sweat-on-stars-injury-c-23344235",
+    "https://www.theage.com.au/sport/basketball/breakers-coach-unloads-on-pathetic-effort-20261228-p61p1d.html"
+   ],
+   "readableOutlets": [
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 2,
+   "readableCardCount": 2,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "subject",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject",
+    "action",
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": false,
+    "place": false,
+    "day": true
+   }
+  },
+  {
+   "group": 18,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "daily-telegraph",
+    "herald-sun",
+    "mercury"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+    "https://www.couriermail.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+    "https://www.dailytelegraph.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+    "https://www.heraldsun.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+    "https://www.themercury.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 6,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 44,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "courier-mail",
+    "herald-sun",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e",
+    "https://www.couriermail.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e",
+    "https://www.heraldsun.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e",
+    "https://www.theaustralian.com.au/commentary/editorials/so-much-for-labors-political-realignment/news-story/caa34a212031dcd6bce0ea4bc6595860",
+    "https://www.theaustralian.com.au/nation/politics/newspoll-women-youth-and-parttimers-abandon-anthony-albanese-in-new-quarterly-analysis-of-polls/news-story/50656f027ea090ef56540a7fdea0d53b"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/news/support-for-labor-plunges-nationwide-as-australians-abandon-anthony-albanese-c-23345444",
+    "https://thewest.com.au/politics/federal-politics/newspoll-labor-vote-hits-record-low-25-per-cent-as-anthony-albanese-trails-angus-taylor-as-preferred-pm-c-23344651"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 7,
+   "readableCardCount": 2,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 2,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 2,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 58,
+   "cause": "subject disagree",
+   "blockedFieldOriginal": "subject disagree",
+   "allOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [],
+   "unreadableLinks": [],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/entertainment/jk-rowling-backs-harry-potter-shows-snape-casting-c-23343139",
+    "https://www.smh.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html",
+    "https://www.theage.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html"
+   ],
+   "readableOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 3,
+   "readableCardCount": 3,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "action",
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "subject"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": false,
+    "action": true,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 6,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "smh",
+    "the-age",
+    "the-australian",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.theaustralian.com.au/business/stockhead/content/ministerial-approval-has-chariot-on-the-path-to-maiden-lithium-drilling/news-story/145cf5ce980d449463d2a4b4a0168627"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/business/bulls-n-bears/chariot-eyes-african-lithium-big-league-with-nigerian-nod-c-23348810",
+    "https://www.smh.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html",
+    "https://www.theage.com.au/business/companies/chariot-eyes-african-lithium-big-league-with-nigerian-nod-20261229-p61p6z.html"
+   ],
+   "readableOutlets": [
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 4,
+   "readableCardCount": 3,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "place"
+   ],
+   "outcomeRecoveredFields": "merged",
+   "blockingFieldRecoveredFields": [],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": true,
+    "strong": true,
+    "subject": true,
+    "action": true,
+    "place": true,
+    "day": true
+   }
+  },
+  {
+   "group": 43,
+   "cause": "action pair not in the table",
+   "blockedFieldOriginal": "action pair not in the table",
+   "allOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "unreadableOutlets": [
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.theaustralian.com.au/world/iran-rejects-us-move-for-direct-negotiations-over-war/news-story/bba0329f1f5096cd7da4a00bc465b5e0",
+    "https://www.theaustralian.com.au/world/no-more-mediators-us-seeks-direct-talks-with-iran/news-story/e4adf896c0c6d88630726ce8d5fe9128"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks"
+   ],
+   "readableOutlets": [
+    "guardian-au"
+   ],
+   "cardCount": 3,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "guardian-au"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "guardian-au"
+    ]
+   }
+  },
+  {
+   "group": 34,
+   "cause": "subject disagree",
+   "blockedFieldOriginal": "subject disagree",
+   "allOutlets": [
+    "afr",
+    "the-australian"
+   ],
+   "unreadableOutlets": [
+    "afr",
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.afr.com/world/central-america/on-havana-s-decaying-streets-cubans-pray-this-is-just-the-start-20261229-p61p4m",
+    "https://www.theaustralian.com.au/news/thousands-of-cubans-march-in-havana-to-oppose-us-attack/video/cd0f940741f568edf86f13d4139d59e5"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [],
+   "readableOutlets": [],
+   "cardCount": 2,
+   "readableCardCount": 0,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 0,
+    "outlets": []
+   },
+   "detailRecoveredFields": {
+    "cards": 0,
+    "outlets": []
+   }
+  },
+  {
+   "group": 64,
+   "cause": "action pair not in the table",
+   "blockedFieldOriginal": "action pair not in the table",
+   "allOutlets": [
+    "advertiser",
+    "daily-telegraph",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [
+    "advertiser",
+    "daily-telegraph"
+   ],
+   "unreadableLinks": [
+    "https://www.adelaidenow.com.au/sport/cricket/steve-smith-retirement-rumour-swirls-as-struggling-aussies-fuel-end-of-an-era-claim/news-story/f872412c7258cf292968943ebd5c4fdf",
+    "https://www.dailytelegraph.com.au/sport/cricket/steve-smith-retirement-rumour-swirls-as-struggling-aussies-fuel-end-of-an-era-claim/news-story/f872412c7258cf292968943ebd5c4fdf"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://thewest.com.au/sport/australian-cricket-team/speculation-surround-australian-superstar-steve-smith-retiring-in-sydney-mounting-c-23347071"
+   ],
+   "readableOutlets": [
+    "the-west-australian"
+   ],
+   "cardCount": 3,
+   "readableCardCount": 1,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 1,
+    "outlets": [
+     "the-west-australian"
+    ]
+   }
+  },
+  {
+   "group": 40,
+   "cause": "subject disagree",
+   "blockedFieldOriginal": "subject disagree",
+   "allOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "unreadableOutlets": [],
+   "unreadableLinks": [],
+   "otherNoTextOutlets": [
+    "smh",
+    "the-age"
+   ],
+   "readableLinks": [
+    "https://thewest.com.au/sport/soccer/man-utd-off-the-bottom-as-rashford-ends-goal-drought-c-23344939",
+    "https://www.smh.com.au/sport/soccer/rashford-snaps-goal-drought-to-lift-man-united-20261228-p61oy2.html",
+    "https://www.theage.com.au/sport/soccer/rashford-snaps-goal-drought-to-lift-man-united-20261228-p61oy2.html",
+    "https://www.theguardian.com/football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack",
+    "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report",
+    "https://www.theguardian.com/football/live/2026/dec/27/manchester-united-v-nottingham-forest-premier-league-live"
+   ],
+   "readableOutlets": [
+    "guardian-au",
+    "smh",
+    "the-age",
+    "the-west-australian"
+   ],
+   "cardCount": 6,
+   "readableCardCount": 6,
+   "outcomeCurrentFields": "still blocked",
+   "blockingFieldCurrentFields": [
+    "place"
+   ],
+   "outcomeRecoveredFields": "still blocked",
+   "blockingFieldRecoveredFields": [
+    "place"
+   ],
+   "detailCurrentFields": {
+    "complete": false
+   },
+   "detailRecoveredFields": {
+    "complete": false
+   }
+  },
+  {
+   "group": 23,
+   "cause": "missing subject",
+   "blockedFieldOriginal": "missing subject",
+   "allOutlets": [
+    "guardian-au",
+    "the-australian"
+   ],
+   "unreadableOutlets": [
+    "the-australian"
+   ],
+   "unreadableLinks": [
+    "https://www.theaustralian.com.au/world/how-the-us-precision-attack-on-cuba-unfolded/news-story/43af712997c747d4f1dcb897be5c1da5"
+   ],
+   "otherNoTextOutlets": [],
+   "readableLinks": [
+    "https://www.theguardian.com/australia-news/audio/2026/dec/29/us-launches-unprovoked-attack-on-cuba-what-happens-next-full-story-podcast",
+    "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next"
+   ],
+   "readableOutlets": [
+    "guardian-au"
+   ],
+   "cardCount": 3,
+   "readableCardCount": 2,
+   "outcomeCurrentFields": "unresolved",
+   "blockingFieldCurrentFields": [
+    "too_few_readable_cards"
+   ],
+   "outcomeRecoveredFields": "unresolved",
+   "blockingFieldRecoveredFields": [
+    "too_few_readable_cards"
+   ],
+   "detailCurrentFields": {
+    "cards": 2,
+    "outlets": [
+     "guardian-au"
+    ]
+   },
+   "detailRecoveredFields": {
+    "cards": 2,
+    "outlets": [
+     "guardian-au"
+    ]
+   }
+  }
+ ],
+ "whatIfResolutionNote": "G6 readable subset (smh, the-age, the-west-australian) agrees with recovered fields. Strict recall stays 29/81 and 26/68 because the-australian card remains single. If G6 counts as resolved while that card stays single: 30/81 and 27/68."
+}

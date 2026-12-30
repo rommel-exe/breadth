@@ -329,6 +329,7 @@ def run_backfill(links: list[dict], start: str, end: str, out_dir: str | Path, f
         reported_known[outlet][reason] = count
     report = {
         'tool': 'tools/bodytext_backfill.py',
+        'sidecarFiles': [p.name for p in sorted(out_dir.glob('*.jsonl.gz'))],
         'start': start,
         'end': end,
         'auditDates': sorted({a['date'] for a in unique_links}),
@@ -370,11 +371,79 @@ def run_backfill(links: list[dict], start: str, end: str, out_dir: str | Path, f
             'none': sum(d['none'] for d in summary['perDay']),
         },
     }
+    empty_links = []
+    for article in unique_links:
+        link = article['link']
+        row = rows_after.get(link)
+        outlet = article.get('outlet') or 'unknown'
+        if row and row.get('status') == 'ok' and str(row.get('text') or '').strip():
+            continue
+        if row:
+            reason = str(row.get('reason') or row.get('status') or 'no_text')
+            status = row.get('status')
+            http_status = row.get('httpStatus')
+            source = 'fetched'
+        elif outlet in (skip_outlets or {}):
+            reason = skip_outlets[outlet]
+            status = 'not_attempted'
+            http_status = None
+            source = 'permanently_blocked_skipped'
+        else:
+            reason = 'not_attempted'
+            status = 'not_attempted'
+            http_status = None
+            source = 'not_attempted'
+        empty_links.append({
+            'link': link, 'outlet': outlet, 'date': article['date'],
+            'reason': reason, 'status': status, 'httpStatus': http_status,
+            'source': source,
+        })
+    report['emptyLinkCount'] = len(empty_links)
+    report['emptyLinks'] = empty_links
     if report_prefix:
         prefix = Path(report_prefix)
         prefix.parent.mkdir(parents=True, exist_ok=True)
-        Path(str(prefix) + '.json').write_text(
-            json.dumps(report, indent=1, ensure_ascii=False) + '\n')
+        json_path = Path(str(prefix) + '.json')
+        if json_path.exists():
+            try:
+                prior = json.loads(json_path.read_text())
+            except Exception:
+                prior = {}
+            if prior.get('start') == start and prior.get('end') == end:
+                runs = list(prior.get('runs') or [])
+                if not runs and prior.get('cap'):
+                    runs.append({
+                        'run': 1, 'cap': prior.get('cap'),
+                        'thisRun': {k: (prior.get('thisRun') or {}).get(k) for k in
+                                    ('fetchesAttempted', 'rowsWritten', 'byStatus', 'byTextKind', 'byReason')},
+                    })
+                runs.append({
+                    'run': len(runs) + 1, 'cap': report['cap'],
+                    'thisRun': {k: report['thisRun'][k] for k in
+                                ('fetchesAttempted', 'rowsWritten', 'byStatus', 'byTextKind', 'byReason')},
+                })
+                report['runs'] = runs
+                report['allRunsFetchesAttempted'] = sum(
+                    int((r.get('cap') or {}).get('fetchesAttempted') or 0) for r in runs)
+                report['allRunsRowsWritten'] = sum(
+                    int((r.get('thisRun') or {}).get('rowsWritten') or 0) for r in runs)
+            else:
+                report['runs'] = [{
+                    'run': 1, 'cap': report['cap'],
+                    'thisRun': {k: report['thisRun'][k] for k in
+                                ('fetchesAttempted', 'rowsWritten', 'byStatus', 'byTextKind', 'byReason')},
+                }]
+                report['allRunsFetchesAttempted'] = fetches_done
+                report['allRunsRowsWritten'] = len(attempted_rows)
+        else:
+            report['runs'] = [{
+                'run': 1, 'cap': report['cap'],
+                'thisRun': {k: report['thisRun'][k] for k in
+                            ('fetchesAttempted', 'rowsWritten', 'byStatus', 'byTextKind', 'byReason')},
+            }]
+            report['allRunsFetchesAttempted'] = fetches_done
+            report['allRunsRowsWritten'] = len(attempted_rows)
+        json_path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + '\n')
         write_markdown_report(report, Path(str(prefix) + '.md'))
     return report
 
@@ -389,11 +458,12 @@ def write_markdown_report(report: dict, path: Path) -> None:
         f"({len(report['auditDates'])} days). Input links: {report['inputLinks']} "
         f"(unique {report['uniqueLinks']}).",
         '',
-        f"**Cap this run:** max **{cap['maxFetchesPerRun']}** fetches and "
-        f"**{cap['maxSecondsPerRun']:.0f}** seconds. Fetches attempted: "
-        f"**{cap['fetchesAttempted']}**. Elapsed: {cap['elapsedSeconds']}s. "
-        f"Stopped reason: `{cap['stoppedReason']}`. Remaining eligible: "
-        f"{cap['remainingEligible']}.",
+        f"**Cap per run:** max **{cap['maxFetchesPerRun']}** fetches and "
+        f"**{cap['maxSecondsPerRun']:.0f}** seconds. **All runs fetches attempted: "
+        f"{report.get('allRunsFetchesAttempted', cap['fetchesAttempted'])}**; "
+        f"rows written: **{report.get('allRunsRowsWritten', report['thisRun']['rowsWritten'])}**. "
+        f"This run: {cap['fetchesAttempted']} fetches, {cap['elapsedSeconds']}s, "
+        f"stopped `{cap['stoppedReason']}`, remaining eligible {cap['remainingEligible']}.",
         '',
         'Resumable rule: skip every link already in any sidecar file. Links from '
         'News Corp outlets and AFR are recorded as permanently unknown and are not '
@@ -408,6 +478,23 @@ def write_markdown_report(report: dict, path: Path) -> None:
         f"- This run statuses: {report['thisRun']['byStatus']}",
         f"- This run textKind: {report['thisRun']['byTextKind']}",
         f"- This run reasons: {report['thisRun']['byReason']}",
+        f"- Files in sidecar directory: {len(report.get('sidecarFiles') or []) if report.get('sidecarFiles') else 'all per-day files'}",
+        f"- All runs fetches attempted: {report.get('allRunsFetchesAttempted', cap['fetchesAttempted'])}; rows written: {report.get('allRunsRowsWritten', report['thisRun']['rowsWritten'])}",
+        '',
+        '## Runs',
+        '',
+        '| Run | Fetches | Stop | Elapsed s | Rows | Status | textKind |',
+        '|---:|---:|---|---:|---:|---|---|',
+    ]
+    for item in report.get('runs') or []:
+        item_cap = item.get('cap') or {}
+        item_run = item.get('thisRun') or {}
+        lines.append(
+            f"| {item.get('run')} | {item_cap.get('fetchesAttempted', 0)} | "
+            f"{item_cap.get('stoppedReason')} | {item_cap.get('elapsedSeconds')} | "
+            f"{item_run.get('rowsWritten', 0)} | {item_run.get('byStatus')} | "
+            f"{item_run.get('byTextKind')} |")
+    lines += [
         '',
         '## Per-day coverage after run',
         '',
@@ -421,7 +508,9 @@ def write_markdown_report(report: dict, path: Path) -> None:
             f"{d['paywall']} | {d['empty']} | {d['error']} | {d['attemptedThisRun']} |")
     lines += [
         '',
-        f"Coverage totals: full **{report['coverageAfterRun']['full']}**, "
+        f"Coverage totals: sidecar files **{len(report.get('sidecarFiles') or [])}**, "
+        f"rows **{report['coverageAfterRun'].get('sidecarRowsInAuditWindow', report['coverageAfterRun']['full'] + report['coverageAfterRun']['standfirst'] + report['coverageAfterRun']['none'])}**, "
+        f"full **{report['coverageAfterRun']['full']}**, "
         f"standfirst **{report['coverageAfterRun']['standfirst']}**, "
         f"none **{report['coverageAfterRun']['none']}**.",
         '',
@@ -443,6 +532,10 @@ def write_markdown_report(report: dict, path: Path) -> None:
         lines += ['', 'Known permanently blocked outlets (not fetched this round):', '']
         for outlet, reasons in known.items():
             lines.append(f"- {outlet}: {reasons}")
+    lines += ['', f"## Every link still empty ({report.get('emptyLinkCount', 0)})", '',
+              '| Date | Outlet | Reason | Status | Link |', '|---|---|---|---|---|']
+    for item in report.get('emptyLinks') or []:
+        lines.append(f"| {item['date']} | {item['outlet']} | {item['reason']} | {item['status']} | {item['link']} |")
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
