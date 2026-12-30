@@ -3,26 +3,26 @@
  "review": 11,
  "checker": "tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)",
  "handPass": "existing named hand rows from docs/event-2b-pair-truth.json",
- "totalMergedPairs": 1996,
- "labelledMergedPairs": 1996,
+ "totalMergedPairs": 1997,
+ "labelledMergedPairs": 1997,
  "coverage": 1.0,
  "handRows": 385,
  "handWrongPairs": 0,
- "independentRows": 662,
+ "independentRows": 663,
  "independentWrongPairs": 26,
- "independentUnlabelled": 540,
+ "independentUnlabelled": 541,
  "wrongMergedPairs": 26,
- "unlabelledMergedPairs": 540,
+ "unlabelledMergedPairs": 541,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.14501510574018128,
- "cards": 452,
+ "pairPrecisionIndependent": 0.14479638009049778,
+ "cards": 453,
  "cardsSingleEvent": 350,
- "cardPrecision": 0.7743362831858407,
+ "cardPrecision": 0.7726269315673289,
  "sameHeadlinePairs": 949,
  "confirmedPairs": 1456,
  "confirmedWrong": 26,
  "confirmedPrecision": 0.9821428571428571,
- "cardPrecisionConfirmed": 0.7008928571428572,
+ "cardPrecisionConfirmed": 0.703125,
  "cardsAllSameHeadline": 397,
  "recallReal84": 25,
  "realGroups": 81,
@@ -33,13 +33,11 @@
   "field_absent_both": 10,
   "no_candidate:time_window": 4,
   "field_conflict:action": 11,
-  "vetoed:victim_count": 1,
+  "vetoed:victim_count": 3,
   "vetoed:piece_live_blog": 7,
   "no_candidate:no_shared_identity": 2,
-  "vetoed:object_state": 2,
-  "vetoed:piece_opinion": 4,
+  "vetoed:piece_opinion": 6,
   "no_record": 1,
-  "vetoed:victim_type": 2,
   "vetoed:event_kind": 2
  },
  "pairs": [
@@ -5621,49 +5619,6 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
-   "pairId": "('https://www.dailytelegraph.com.au/truecrimeaustralia/police-courts-nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d', 'https://www.heraldsun.com.au/news/nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d')",
-   "linkA": "https://www.dailytelegraph.com.au/truecrimeaustralia/police-courts-nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d",
-   "linkB": "https://www.heraldsun.com.au/news/nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d",
-   "titleA": "Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene",
-   "outletA": "daily-telegraph",
-   "titleB": "Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene",
-   "outletB": "herald-sun",
-   "cardId": "ev_f888df82a374",
-   "dayA": "2026-12-24",
-   "dayB": "2026-12-24",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "teenager"
-    ],
-    "place": [
-     "jason buhach"
-    ],
-    "day": "2026-12-24",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "teenager"
-    ],
-    "place": [
-     "jason buhach"
-    ],
-    "day": "2026-12-24",
-    "state": [],
-    "outcome": []
-   },
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
    "pairId": "('https://thewest.com.au/sport/basketball/composed-cotton-leads-revived-36ers-past-wildcats-c-23339745', 'https://www.smh.com.au/national/western-australia/composed-cotton-leads-revived-36ers-past-wildcats-in-christmas-eve-clash-20261225-p61ori.html')",
    "linkA": "https://thewest.com.au/sport/basketball/composed-cotton-leads-revived-36ers-past-wildcats-c-23339745",
    "linkB": "https://www.smh.com.au/national/western-australia/composed-cotton-leads-revived-36ers-past-wildcats-in-christmas-eve-clash-20261225-p61ori.html",
@@ -10288,6 +10243,49 @@
     ],
     "place": [],
     "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/truecrimeaustralia/police-courts-nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d', 'https://www.heraldsun.com.au/news/nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d')",
+   "linkA": "https://www.dailytelegraph.com.au/truecrimeaustralia/police-courts-nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d",
+   "linkB": "https://www.heraldsun.com.au/news/nsw/accused-canley-hotel-hitman-samuela-veitamani-arrested-just-170m-from-jason-buhach-murder-scene/news-story/6965e01649de6efb0ac59b7baa995c8d",
+   "titleA": "Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene",
+   "outletA": "daily-telegraph",
+   "titleB": "Accused Canley Hotel hitman Samuela Veitamani arrested just 170m from Jason Buhach murder scene",
+   "outletB": "herald-sun",
+   "cardId": "ev_f888df82a374",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-24",
+   "fieldsA": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "teenager"
+    ],
+    "place": [
+     "jason buhach"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "teenager"
+    ],
+    "place": [
+     "jason buhach"
+    ],
+    "day": "2026-12-24",
     "state": [],
     "outcome": []
    },
@@ -25054,8 +25052,7 @@
      "killed"
     ],
     "place": [
-     "bega",
-     "new south wales"
+     "bega"
     ],
     "day": "2026-12-27",
     "state": [
@@ -25074,8 +25071,7 @@
      "killed"
     ],
     "place": [
-     "bega",
-     "new south wales"
+     "bega"
     ],
     "day": "2026-12-27",
     "state": [
@@ -31238,7 +31234,8 @@
      "freezer"
     ],
     "place": [
-     "new south wales"
+     "new south wales",
+     "nsw snowy mountains"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -31248,7 +31245,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cooma vs new south wales)."
+   "note": "Wrong: named place differs (cooma vs new south wales,nsw snowy mountains)."
   },
   {
    "pairId": "('https://www.dailytelegraph.com.au/newslocal/thesouthcoastnews/hospital-arrest-after-remains-of-elderly-man-found-in-cooma-home/news-story/25f3a0f074961ad7d0ec960f9135af1d', 'https://www.theaustralian.com.au/breaking-news/man-charged-after-body-of-man-92-allegedly-found-inside-freezer-at-cooma-home/news-story/1916f90733a78b2aa11a1cf89f6700b5')",
@@ -31536,7 +31533,8 @@
      "freezer"
     ],
     "place": [
-     "new south wales"
+     "new south wales",
+     "nsw snowy mountains"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -31790,7 +31788,8 @@
      "freezer"
     ],
     "place": [
-     "new south wales"
+     "new south wales",
+     "nsw snowy mountains"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -32011,7 +32010,8 @@
      "freezer"
     ],
     "place": [
-     "new south wales"
+     "new south wales",
+     "nsw snowy mountains"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -32021,7 +32021,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cooma vs new south wales)."
+   "note": "Wrong: named place differs (cooma vs new south wales,nsw snowy mountains)."
   },
   {
    "pairId": "('https://www.dailytelegraph.com.au/newslocal/thesouthcoastnews/cloudy-in-the-head-cooma-freezer-murder-accused-sent-for-mental-health-assessment/news-story/8cca53677415061fe082e99ed0377761', 'https://www.theaustralian.com.au/breaking-news/man-charged-after-body-of-man-92-allegedly-found-inside-freezer-at-cooma-home/news-story/1916f90733a78b2aa11a1cf89f6700b5')",
@@ -32197,7 +32197,8 @@
      "freezer"
     ],
     "place": [
-     "new south wales"
+     "new south wales",
+     "nsw snowy mountains"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -32335,7 +32336,8 @@
      "freezer"
     ],
     "place": [
-     "new south wales"
+     "new south wales",
+     "nsw snowy mountains"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -32426,7 +32428,8 @@
      "freezer"
     ],
     "place": [
-     "new south wales"
+     "new south wales",
+     "nsw snowy mountains"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -32436,7 +32439,7 @@
    },
    "verdict": "wrong",
    "verdictSource": "independent",
-   "note": "Wrong: named place differs (cooma vs new south wales)."
+   "note": "Wrong: named place differs (cooma vs new south wales,nsw snowy mountains)."
   },
   {
    "pairId": "('https://thewest.com.au/news/nsw/cooma-nsw-murder-charge-laid-after-elderly-mans-body-found-in-chest-freezer-c-23348106', 'https://www.theaustralian.com.au/breaking-news/man-charged-after-body-of-man-92-allegedly-found-inside-freezer-at-cooma-home/news-story/1916f90733a78b2aa11a1cf89f6700b5')",
@@ -32502,7 +32505,8 @@
      "freezer"
     ],
     "place": [
-     "new south wales"
+     "new south wales",
+     "nsw snowy mountains"
     ],
     "day": "2026-12-28",
     "state": [],
@@ -69396,6 +69400,49 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/cricket/bugger-heads-dropped-catch-looms-as-key-test-moment-c-23347178', 'https://www.theguardian.com/sport/2026/dec/28/australia-new-zealand-third-test-boxing-day-three-report')",
+   "linkA": "https://www.theguardian.com/sport/2026/dec/28/australia-new-zealand-third-test-boxing-day-three-report",
+   "linkB": "https://thewest.com.au/sport/cricket/bugger-heads-dropped-catch-looms-as-key-test-moment-c-23347178",
+   "titleA": "Century-maker Tom Blundell puts New Zealand in driving seat as Australia wilt in heat",
+   "outletA": "guardian-au",
+   "titleB": "'Bugger': Head's dropped catch looms as key Test moment",
+   "outletB": "the-west-australian",
+   "cardId": "ev_10144f95c29a",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "blundell"
+    ],
+    "place": [
+     "mcg"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "nearing"
+    ],
+    "place": [
+     "mcg"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
   },
   {
    "pairId": "('https://www.theaustralian.com.au/sport/cricket/absolutely-carey-ready-for-aussie-fight-back/video/00bd3c3e2c2320cbe42aa48147fcfd28', 'https://www.themercury.com.au/sport/cricket/absolutely-carey-ready-for-aussie-fight-back/video/00bd3c3e2c2320cbe42aa48147fcfd28')",

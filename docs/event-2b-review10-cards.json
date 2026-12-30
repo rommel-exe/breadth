@@ -289,23 +289,6 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_f888df82a374",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "new south wales"
-   ],
-   "distinctDays": [
-    "2026-12-24"
-   ],
-   "singleEvent": true,
-   "allSameHeadline": true
-  },
-  {
    "cardId": "ev_a3dfa2b6968a",
    "recordCount": 3,
    "outlets": 3,
@@ -817,6 +800,23 @@
     "2026-12-25"
    ],
    "singleEvent": false,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_f888df82a374",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "death"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
+   ],
+   "distinctDays": [
+    "2026-12-24"
+   ],
+   "singleEvent": true,
    "allSameHeadline": true
   },
   {
@@ -2736,8 +2736,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "bega",
-    "new south wales"
+    "bega"
    ],
    "distinctDays": [
     "2026-12-27"
@@ -3415,7 +3414,8 @@
    ],
    "distinctPlaces": [
     "cooma",
-    "new south wales"
+    "new south wales",
+    "nsw snowy mountains"
    ],
    "distinctDays": [
     "2026-12-27",
@@ -4678,6 +4678,21 @@
    ],
    "singleEvent": true,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_10144f95c29a",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "match_result"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [],
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_c9ed9bb959bc",
@@ -7026,5 +7041,5 @@
    "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.7743362831858407
+ "cardPrecision": 0.7726269315673289
 }
