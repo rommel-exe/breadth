@@ -19,6 +19,15 @@ import os
 import re
 from pathlib import Path
 
+from place_hierarchy import (
+    PLACE_PARENT as _PLACE_HIERARCHY_PARENT,
+    normalize_place_key,
+    place_chain,
+    place_known,
+    places_conflict,
+    places_compatible,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 ACTIONS_PATH = ROOT / 'collector' / 'actions.json'
 ALIASES_PATH = ROOT / 'collector' / 'subject_aliases.json'
@@ -1618,9 +1627,9 @@ def _compat_subject_agree(a: dict, b: dict) -> bool:
 
 
 def _compat_place_or_day_agree(a: dict, b: dict) -> bool:
-    pa = (a.get('place') or {}).get('key') or ''
-    pb = (b.get('place') or {}).get('key') or ''
-    if pa and pb and pa == pb:
+    pa = normalize_place_key((a.get('place') or {}).get('key') or (a.get('place') or {}).get('text') or '')
+    pb = normalize_place_key((b.get('place') or {}).get('key') or (b.get('place') or {}).get('text') or '')
+    if pa and pb and not places_conflict(pa, pb):
         return True
     da = (a.get('day') or {}).get('iso') or ''
     db = (b.get('day') or {}).get('iso') or ''
@@ -1678,13 +1687,17 @@ def stage_aftermath_pair(a: dict, b: dict) -> bool:
     if not _same_typed_subject(a, b):
         return False
     pa, pb = a.get('place') or {}, b.get('place') or {}
-    if not pa.get('key') and not pb.get('key'):
+    pa_k = normalize_place_key(pa.get('key') or pa.get('text') or '')
+    pb_k = normalize_place_key(pb.get('key') or pb.get('text') or '')
+    if not pa_k and not pb_k:
         # Both records have no place: allow only when the action pair is not
         # in the action/place veto table. Subject, day and victim count are
         # still checked below.
         if tuple(sorted((aa, bb))) in ACTION_VETO_PAIRS:
             return False
-    elif not pa.get('key') or pa.get('key') != pb.get('key'):
+    elif not pa_k or not pb_k:
+        return False
+    elif places_conflict(pa_k, pb_k):
         return False
     da, db = (a.get('day') or {}).get('iso') or '', (b.get('day') or {}).get('iso') or ''
     if not da or not db or day_distance(da, db) > 2:
@@ -2675,15 +2688,50 @@ def victim_profile(rec: dict):
 def localities_overlap(la: set, lb: set):
     for x in la:
         for y in lb:
-            if x == y or x in y or y in x:
+            if x == y:
+                return True
+            if not (place_known(x) and place_known(y)):
+                return True
+            if not places_conflict(x, y):
                 return True
     return False
+
+
+def _record_conflict_place_keys(rec: dict) -> set[str]:
+    out = set()
+    place = rec.get('place') or {}
+    if isinstance(place, dict):
+        k = normalize_place_key(place.get('key') or place.get('text') or '')
+        if k:
+            out.add(k)
+    subj = rec.get('subject') or {}
+    if isinstance(subj, dict) and subj.get('type') in ('place', 'country'):
+        k = normalize_place_key(subj.get('key') or subj.get('surface') or '')
+        if k:
+            out.add(k)
+    return out
+
+
+def _place_conflict_veto(a: dict, b: dict):
+    pa, pb = _record_conflict_place_keys(a), _record_conflict_place_keys(b)
+    if not pa or not pb:
+        return None
+    for x in sorted(pa):
+        for y in sorted(pb):
+            if not (place_known(x) and place_known(y)):
+                continue
+            if places_conflict(x, y):
+                return {'reason': 'place_conflict:' + x + '_vs_' + y, 'type': 'place_conflict'}
+    return None
 
 
 def hard_veto(a: dict, b: dict):
     wv = _waterway_veto(a, b)
     if wv:
         return wv
+    pc = _place_conflict_veto(a, b)
+    if pc:
+        return pc
     aa, bb = a.get('action') or '', b.get('action') or ''
     pa_piece = a.get('pieceType') or 'straight_news'
     pb_piece = b.get('pieceType') or 'straight_news'
@@ -3144,10 +3192,10 @@ def pair_confirmation(a: dict, b: dict):
                 or b.get('action') in ('death', 'injury', 'fire', 'crash', 'rescue', 'assault_attack', 'missing_person')):
             return None
     aliases = _default_aliases()
-    pa = (a.get('place') or {}).get('key') or ''
-    pb = (b.get('place') or {}).get('key') or ''
-    if pa and pb and pa == pb:
-        return {'type': 'place', 'value': pa}
+    pa = normalize_place_key((a.get('place') or {}).get('key') or (a.get('place') or {}).get('text') or '')
+    pb = normalize_place_key((b.get('place') or {}).get('key') or (b.get('place') or {}).get('text') or '')
+    if pa and pb and not places_conflict(pa, pb):
+        return {'type': 'place', 'value': pa if pa == pb else sorted(set(place_chain(pa)) & set(place_chain(pb)) or {pa})[0]}
     fa, fb = a.get('fullText') or {}, b.get('fullText') or {}
     if isinstance(fa, dict) and isinstance(fb, dict):
         fpa = {str(x) for x in (fa.get('places') or []) if x}
@@ -3674,6 +3722,126 @@ def _fill_group_proofs(g: dict, actions_by_id: dict, aliases):
             break
 
 
+_FALLBACK_BAD_WORDS = frozenset({
+    'alleged', 'accused', 'flat', 'retailers', 'customers', 'police', 'arrest', 'murder',
+    'holiday', 'battery', 'search', 'first', 'loved', 'why', 'no', 'next', 'heat',
+    'injury', 'crack', 'four', 'out', 'cold', 'crime', 'court', 'council', 'government',
+    'labor', 'coalition', 'company', 'business', 'market', 'sales', 'storm', 'storms',
+    'fire', 'crash', 'death', 'dies', 'dead', 'killed', 'injured', 'missing', 'woman',
+    'man', 'mother', 'mum', 'son', 'family', 'teen', 'star', 'icon', 'coach', 'players',
+    'shoppers', 'driver', 'intruder', 'rider', 'survivors', 'workers', 'residents',
+})
+
+
+def _fallback_subject_from_headline(title: str, action_id: str, aliases: AliasBook):
+    """Pick the strongest proper noun phrase in the headline and type it."""
+    candidates = []
+    for pos, phrase in _proper_phrases(title):
+        low = phrase.lower().strip()
+        tokens = [t.lower().strip(".,'’") for t in phrase.split()]
+        if not tokens or any(t in _FALLBACK_BAD_WORDS for t in tokens if t not in ('wood',)):
+            continue
+        if low in TEMPORAL_NON_ENTITIES or (len(tokens) == 1 and tokens[0] in COMMON_SENTENCE_START):
+            continue
+        if _is_generic_surface(phrase) or phrase in GENERIC_SUBJECTS:
+            continue
+        if all(t in ('christmas', 'eve', 'xmas', 'boxing', 'day', 'new', 'year',
+                     'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
+                     'january', 'february', 'march', 'april', 'may', 'june', 'july',
+                     'august', 'september', 'october', 'november', 'december') for t in tokens):
+            continue
+        alias_type = aliases.surface_type.get(low)
+        typ = alias_type or classify_phrase(phrase, action_id, aliases)
+        if typ in ('other', 'role') or typ not in SUBJECT_TYPES:
+            continue
+        if typ in ('place', 'country') and not place_known(phrase):
+            continue
+        if typ == 'person' and _looks_like_place_phrase(phrase, title, '', aliases):
+            continue
+        clean = _clean_and_validate_subject(phrase, typ, action_id, aliases)
+        if not clean:
+            continue
+        canon, normtyp = aliases.normalize(clean, typ, action_id, title)
+        if normtyp in SUBJECT_TYPES:
+            typ = normtyp
+        if typ in ('place', 'country') and not place_known(canon):
+            continue
+        if not canon or typ == 'role' or canon in GENERIC_SUBJECTS or canon in TEMPORAL_NON_ENTITIES:
+            continue
+        if action_id and not _allowed_subject(typ, action_id, clean, canon):
+            continue
+        candidates.append((1 if alias_type else 0, len(phrase.split()), len(phrase), pos, clean, typ, canon))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda x: (-x[0], -x[1], -x[2], x[3]))
+    _, _, _, _, surface, typ, canon = candidates[0]
+    return {'surface': surface, 'type': typ, 'canonical': canon, 'key': canon, 'source': 'headline'}
+
+
+def _fallback_place_from_headline(title: str, summary: str, action_id: str, aliases: AliasBook):
+    """Return a known place named in the headline, with source tag headline."""
+    if is_race_title(title):
+        return None
+    found = []
+    for m in aliases.scan(title):
+        typ = m.get('type')
+        if typ in ('place', 'country', 'waterway') and m.get('surface') and m.get('canonical'):
+            key = normalize_place_key(m['canonical'])
+            if not place_known(key):
+                continue
+            found.append((len(m.get('surface') or ''), m.get('start') or 0, m['surface'], key, typ))
+    if found:
+        found.sort(key=lambda x: (-x[0], x[1]))
+        _, _, surface, canon, typ = found[0]
+        return {'text': surface, 'key': canon, 'type': 'place' if typ != 'country' else 'country', 'source': 'headline'}
+    place = _extract_record_place(title, summary, action_id, aliases, allow_unknown=True)
+    if isinstance(place, dict) and place.get('key'):
+        key = normalize_place_key(place.get('key'))
+        if place_known(key):
+            place = dict(place)
+            place['key'] = key
+            place['source'] = 'headline'
+            return place
+    return None
+
+
+def apply_empty_field_fallback(rec: dict, actions_by_id: dict, aliases: AliasBook) -> dict:
+    """Fill missing subject, place and day from headline or publish date."""
+    action_id = str(rec.get('action') or '')
+    title = str(rec.get('title') or '')
+    summary = str(rec.get('summary') or '')
+    sources = rec.get('fieldSources')
+    if not isinstance(sources, dict):
+        sources = {}
+        rec['fieldSources'] = sources
+    if not rec.get('subject'):
+        subject = _fallback_subject_from_headline(title, action_id, aliases)
+        if subject:
+            rec['subject'] = subject
+            sources['subject'] = 'headline'
+    if not rec.get('place'):
+        place = _fallback_place_from_headline(title, summary, action_id, aliases)
+        if place:
+            rec['place'] = place
+            sources['place'] = 'headline'
+    if not rec.get('day'):
+        pub_day = str(rec.get('published') or '')[:10]
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', pub_day):
+            rec['day'] = {'iso': pub_day, 'source': 'publish_day'}
+            sources['day'] = 'publish_day'
+    if (action_id and action_id not in ('none', 'other') and action_id in actions_by_id
+            and not rec.get('groupable') and rec.get('subject') and (rec.get('subject') or {}).get('key')):
+        subject = rec.get('subject') or {}
+        typ = subject.get('type') or ''
+        surface = subject.get('surface') or ''
+        key = subject.get('key') or ''
+        if (typ in SUBJECT_TYPES and _allowed_subject(typ, action_id, surface, key)
+                and typ != 'role' and not (typ in ('place', 'country') and key in REGION_ONLY_KEYS)):
+            rec['groupable'] = True
+            rec['reasonCode'] = None
+    return rec
+
+
 def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=None, enforce_piece_type: bool = True, fulltext=None, require_proof: bool = True, anchor: bool = True):
     """Full engine pipeline: extract records, group, chip, facts, proofs, reason codes.
 
@@ -3688,6 +3856,7 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
     for art in articles:
         ft = fulltext.get(art.get('link')) if isinstance(fulltext, dict) else None
         rec = extract_record(art, actions, aliases, ft)
+        apply_empty_field_fallback(rec, actions_by_id, aliases)
         if outlet_groups and art.get('outlet') in outlet_groups:
             rec['ownerGroup'] = outlet_groups[art['outlet']]
         records.append(rec)

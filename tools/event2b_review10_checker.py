@@ -29,27 +29,23 @@ STATES = [("burning", r"\b(?:burning|on fire|boat fire|fire|blaze|flames?)\b"), 
 OUTCOMES = [("burned", r"\b(?:burns?|burnt|burned)\b"), ("missing", r"\b(?:missing|failed to resurface|not resurfaced|feared)\b"),
             ("body_found", r"\b(?:body|remains)\b[^.]{0,80}\b(?:found|discovered)\b"), ("killed", r"\b(?:died|dead|death|killed|fatal)\b")]
 PLACE_RE = re.compile(r"\b(?:near|at|in|outside|from)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)")
-PLACE_PARENT = {"havana":"cuba", "altona":"melbourne", "melbourne":"victoria", "victoria":"australia",
-                "myalup":"western_australia", "jurien bay":"western_australia", "hill river":"western_australia",
-                "cooma":"new_south_wales", "mulwala":"new_south_wales", "logan":"queensland", "wallsend":"new_south_wales",
-                "torrumbarry":"victoria", "sydney":"new_south_wales", "brisbane":"queensland", "perth":"western_australia",
-                "adelaide":"south_australia", "hobart":"tasmania", "darwin":"northern_territory", "canberra":"australian_capital_territory",
-                "london":"united_kingdom", "paris":"france", "washington":"united_states", "new york":"united_states",
-                "beijing":"china", "tokyo":"japan", "delhi":"india", "auckland":"new_zealand"}
-PLACE_REJECT = set("january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday australian american cuban european europe asian african british english french german chinese japanese indian russian ukrainian israeli iranian".split())
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "collector"))
+from place_hierarchy import normalize_place_key as _hier_key, place_chain as _hier_chain, place_known as _hier_known
+PLACE_REJECT = set("january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday australian american cuban european europe asian african british french chinese japanese indian israeli iranian".split())
 def _place_chain(x):
-    x = re.sub(r"\s+", " ", str(x or "").strip().lower())
-    x = re.sub(r"\s+(?:pier|beach|river|street|road|highway|park|bay|lake|station|airport)$", "", x)
-    out=[]
-    seen=set()
-    while x and x not in seen and x not in PLACE_REJECT:
-        out.append(x); seen.add(x); x=PLACE_PARENT.get(x, "")
-    return out
+    x = _hier_key(x)
+    if not x or x in PLACE_REJECT or not _hier_known(x):
+        return []
+    return list(_hier_chain(x))
 def _places_match(a, b):
     ca, cb = _place_chain(a), _place_chain(b)
-    if not ca or not cb: return []
-    shared = [x for x in ca if x in cb]
-    return shared
+    if not ca or not cb:
+        return []
+    if ca[0] in cb or cb[0] in ca:
+        return [x for x in ca if x in cb] or [ca[0]]
+    return []
 
 def _first(lst, pats, low):
     return sorted({name for name, pat in pats if re.search(pat, low, re.I)})
@@ -74,6 +70,7 @@ def signals(rec: dict) -> dict:
     if isinstance(pl, dict) and pl.get("key") and not str(pl["key"]).endswith("_river"):
         pv=str(pl["key"]).replace("_", " ")
         if pv not in PLACE_REJECT: places.add(pv)
+    places = {p for p in places if _place_chain(p)}
     live = bool(re.search(r"\blive\s*$|\bmatchday live\b|\bpremier league\s*[-\u2013]\s*live\b|\blive (?:blog|updates|coverage)\b", low))
     fixtures = len(re.findall(r"\b[A-Z][A-Za-z.]+(?:\s+(?:United|City|Town|Forest))?\s+(?:v|vs|host|face)\s+[A-Z][A-Za-z.]+", rec.get("title") or ""))
     if fixtures >= 2:

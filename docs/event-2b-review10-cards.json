@@ -9,7 +9,9 @@
     "announcement"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 11,
    "distinctDays": [
     "2026-12-16",
@@ -124,7 +126,9 @@
     "assault_attack"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "iran"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-23",
@@ -148,7 +152,9 @@
    "distinctObjects": [
     "missile"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "ukraine"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-24",
@@ -192,6 +198,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "australia",
     "brisbane",
     "queensland"
    ],
@@ -218,7 +225,9 @@
    "distinctObjects": [
     "ceasefire"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "ukraine"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-24",
@@ -231,28 +240,6 @@
    "livePageNew": false,
    "unknownPairs": 4,
    "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_3535b0ed6592",
-   "recordCount": 5,
-   "outlets": 5,
-   "distinctActions": [],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "france",
-    "paris"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-24"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
   },
   {
    "cardId": "ev_f0b9c7db8325",
@@ -285,7 +272,9 @@
    "distinctObjects": [
     "boat"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "bicheno"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-24"
@@ -307,7 +296,8 @@
     "boat"
    ],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 1,
    "distinctDays": [
@@ -332,7 +322,9 @@
    "distinctObjects": [
     "gun"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "bondi"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-24"
@@ -526,6 +518,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "mcg",
     "victoria"
    ],
    "daySpanDays": 0,
@@ -682,7 +675,9 @@
     "announcement"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australian capital territory"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-24"
@@ -771,7 +766,9 @@
     "weather_event"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "ashfield"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-24"
@@ -811,7 +808,9 @@
     "announcement"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-24",
@@ -1029,7 +1028,9 @@
     "approval_licence"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-24"
@@ -1050,7 +1051,9 @@
     "closure"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "bondi"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-24"
@@ -1073,7 +1076,9 @@
    "distinctObjects": [
     "car"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "western australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-24"
@@ -1093,7 +1098,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 1,
    "distinctDays": [
@@ -1303,15 +1309,15 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_d705c9c95663",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_7ef8ccee2967",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "match_result"
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new zealand"
+    "australia"
    ],
    "daySpanDays": 1,
    "distinctDays": [
@@ -1321,7 +1327,7 @@
    "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
-   "pairWrongNew": true,
+   "pairWrongNew": false,
    "livePageNew": false,
    "unknownPairs": 2,
    "allSameHeadline": false
@@ -1332,7 +1338,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-25"
@@ -1801,6 +1809,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "brisbane",
     "queensland"
    ],
    "daySpanDays": 0,
@@ -1952,7 +1961,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-25"
@@ -2031,17 +2042,16 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_ff145838c5c0",
-   "recordCount": 5,
-   "outlets": 5,
+   "cardId": "ev_11abff1afb42",
+   "recordCount": 4,
+   "outlets": 4,
    "distinctActions": [
-    "crash",
     "injury"
    ],
    "distinctObjects": [],
    "distinctPlaces": [
     "new south wales",
-    "queensland"
+    "scg"
    ],
    "daySpanDays": 2,
    "distinctDays": [
@@ -2054,7 +2064,7 @@
    "badReasonsNew": [],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 5,
+   "unknownPairs": 2,
    "allSameHeadline": false
   },
   {
@@ -2066,6 +2076,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "melbourne",
     "victoria"
    ],
    "daySpanDays": 3,
@@ -2092,7 +2103,9 @@
     "death"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "chad"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-26"
@@ -2292,27 +2305,31 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_484bb848c5f1",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_156b2922ea20",
+   "recordCount": 5,
+   "outlets": 5,
    "distinctActions": [
     "military_strike"
    ],
    "distinctObjects": [
     "missile"
    ],
-   "distinctPlaces": [],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-26"
+   "distinctPlaces": [
+    "riyadh",
+    "saudi"
    ],
-   "singleEvent": true,
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
+   "unknownPairs": 4,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_daffede9560d",
@@ -2322,7 +2339,9 @@
     "military_strike"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "cuba"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-26"
@@ -2365,7 +2384,9 @@
     "sentence"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "new south wales"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-26"
@@ -2478,6 +2499,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "melbourne",
     "victoria"
    ],
    "daySpanDays": 2,
@@ -2517,6 +2539,30 @@
    "allSameHeadline": false
   },
   {
+   "cardId": "ev_1d33f1e6e94c",
+   "recordCount": 4,
+   "outlets": 4,
+   "distinctActions": [
+    "election_vote"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "new south wales"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 5,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_99192ba722ef",
    "recordCount": 4,
    "outlets": 4,
@@ -2524,7 +2570,9 @@
     "closure"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-26",
@@ -2564,32 +2612,6 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_6eb61128c423",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "death"
-   ],
-   "distinctObjects": [
-    "boat"
-   ],
-   "distinctPlaces": [
-    "hervey bay",
-    "kgari"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-26"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": false
-  },
-  {
    "cardId": "ev_059ac14b194b",
    "recordCount": 4,
    "outlets": 4,
@@ -2598,7 +2620,8 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -2640,6 +2663,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "adelaide",
     "south australia"
    ],
    "daySpanDays": 0,
@@ -2660,7 +2684,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "ukraine"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-26"
@@ -2726,25 +2752,28 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_f13d82055510",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_5f1ab8206bf0",
+   "recordCount": 5,
+   "outlets": 5,
    "distinctActions": [
     "election_vote"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-26"
+   "distinctPlaces": [
+    "anthony albanese"
    ],
-   "singleEvent": true,
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
+   "unknownPairs": 7,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_e7e598fbd224",
@@ -2870,6 +2899,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "israel",
     "tel aviv"
    ],
    "daySpanDays": 1,
@@ -2893,7 +2923,9 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-26",
@@ -3000,7 +3032,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3021,7 +3055,9 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-27",
@@ -3060,7 +3096,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "victoria"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3161,7 +3199,9 @@
    "distinctObjects": [
     "car"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "carrara"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3264,7 +3304,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3324,7 +3366,8 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -3438,25 +3481,24 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_b0b3e22edc6c",
-   "recordCount": 3,
+   "cardId": "ev_8d97a143b44c",
+   "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
     "military_strike"
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "beirut",
     "israel"
    ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "singleEventNew": true,
    "badReasonsNew": [],
-   "pairWrongNew": true,
+   "pairWrongNew": false,
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": false
@@ -3468,7 +3510,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -3509,7 +3552,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3530,7 +3575,9 @@
     "assault_attack"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "japan"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-27",
@@ -3553,7 +3600,8 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -3573,7 +3621,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3615,7 +3665,9 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3627,27 +3679,6 @@
    "livePageNew": false,
    "unknownPairs": 4,
    "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_0de3b3dbacc3",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "election_vote"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-27"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
   },
   {
    "cardId": "ev_a00c53f43577",
@@ -3676,7 +3707,9 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3717,7 +3750,8 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -3844,7 +3878,9 @@
     "death"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "new south wales"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3867,7 +3903,9 @@
    "distinctObjects": [
     "ceasefire"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "ukraine"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3907,7 +3945,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3947,7 +3987,9 @@
     "death"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "south australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -3990,6 +4032,7 @@
     "fire"
    ],
    "distinctPlaces": [
+    "brisbane",
     "queensland"
    ],
    "daySpanDays": 0,
@@ -4116,7 +4159,9 @@
     "business_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -4196,7 +4241,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "jordan"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -4235,14 +4282,16 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_ef6cdba25371",
-   "recordCount": 6,
+   "cardId": "ev_bd5f5552c2f4",
+   "recordCount": 4,
    "outlets": 4,
    "distinctActions": [
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 2,
    "distinctDays": [
     "2026-12-27",
@@ -4254,7 +4303,7 @@
    "badReasonsNew": [],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 14,
+   "unknownPairs": 5,
    "allSameHeadline": false
   },
   {
@@ -4265,7 +4314,9 @@
     "missing_person"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -4304,6 +4355,7 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
+    "perth",
     "western australia"
    ],
    "daySpanDays": 0,
@@ -4450,25 +4502,29 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_2469ddb23415",
-   "recordCount": 2,
-   "outlets": 2,
+   "cardId": "ev_c5a91ba63330",
+   "recordCount": 3,
+   "outlets": 3,
    "distinctActions": [
     "closure"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-27"
+   "distinctPlaces": [
+    "australia",
+    "new south wales"
    ],
-   "singleEvent": true,
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
+   "unknownPairs": 2,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_0933036fed88",
@@ -4479,7 +4535,8 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -4589,7 +4646,9 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "scg",
+    "sydney"
    ],
    "daySpanDays": 1,
    "distinctDays": [
@@ -4643,9 +4702,9 @@
    "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
-   "pairWrongNew": true,
+   "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 27,
+   "unknownPairs": 30,
    "allSameHeadline": false
   },
   {
@@ -4736,9 +4795,9 @@
    "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
-   "pairWrongNew": true,
+   "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 28,
+   "unknownPairs": 29,
    "allSameHeadline": false
   },
   {
@@ -4924,30 +4983,6 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_dfff854335a7",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "match_result"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "centurion"
-   ],
-   "daySpanDays": 1,
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": false
-  },
-  {
    "cardId": "ev_ea9212e7f64d",
    "recordCount": 3,
    "outlets": 3,
@@ -5076,7 +5111,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -5161,7 +5198,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -5203,6 +5241,7 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
+    "melbourne",
     "victoria"
    ],
    "daySpanDays": 0,
@@ -5372,6 +5411,7 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
+    "brisbane",
     "queensland"
    ],
    "daySpanDays": 0,
@@ -5396,7 +5436,9 @@
    "distinctObjects": [
     "fire"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "united states"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -5417,7 +5459,9 @@
     "death"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "cameroon"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -5429,31 +5473,6 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_f19d3d2e4732",
-   "recordCount": 3,
-   "outlets": 3,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "cuba",
-    "havana"
-   ],
-   "daySpanDays": 1,
-   "distinctDays": [
-    "2026-12-27",
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 2,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_f4f18a67bf40",
@@ -5485,7 +5504,9 @@
     "closure"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-27"
@@ -5506,7 +5527,9 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-27",
@@ -5607,6 +5630,30 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_baab56591b55",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "election_vote"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "serbia"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-27",
+    "2026-12-28"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 1,
+   "allSameHeadline": false
   },
   {
    "cardId": "ev_3265129b107c",
@@ -5714,7 +5761,9 @@
     "transfer"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "china"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-27",
@@ -5802,8 +5851,8 @@
    "allSameHeadline": false
   },
   {
-   "cardId": "ev_143d99f5a2c0",
-   "recordCount": 22,
+   "cardId": "ev_4305a43732c9",
+   "recordCount": 21,
    "outlets": 10,
    "distinctActions": [
     "military_strike"
@@ -5812,7 +5861,8 @@
     "missile"
    ],
    "distinctPlaces": [
-    "cuba"
+    "cuba",
+    "havana"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -5823,7 +5873,7 @@
    "badReasonsNew": [],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 22,
+   "unknownPairs": 11,
    "allSameHeadline": false
   },
   {
@@ -5856,6 +5906,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "brisbane",
     "queensland"
    ],
    "daySpanDays": 0,
@@ -5877,7 +5928,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -5937,7 +5989,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "china"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6054,32 +6108,6 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_a589fc5f37f7",
-   "recordCount": 14,
-   "outlets": 4,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [
-    "missile"
-   ],
-   "distinctPlaces": [
-    "cuba",
-    "havana"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 62,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_4a01b51860ba",
@@ -6206,7 +6234,9 @@
    "outlets": 3,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "taiwan"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6350,7 +6380,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -6389,7 +6420,9 @@
    "outlets": 5,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "bondi"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6462,7 +6495,9 @@
    "distinctObjects": [
     "tree"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "daylesford"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6476,6 +6511,29 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_d492db105835",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "united states"
+   ],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 0,
+   "allSameHeadline": false
+  },
+  {
    "cardId": "ev_10144f95c29a",
    "recordCount": 2,
    "outlets": 2,
@@ -6483,7 +6541,9 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6494,6 +6554,30 @@
    "pairWrongNew": false,
    "livePageNew": false,
    "unknownPairs": 1,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_169b81b69360",
+   "recordCount": 3,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "united states"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 2,
    "allSameHeadline": false
   },
   {
@@ -6611,7 +6695,9 @@
     "military_strike"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "beirut"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6672,7 +6758,9 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6796,7 +6884,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6815,7 +6905,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "mcg"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -6970,7 +7062,9 @@
    "distinctObjects": [
     "missile"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "havana"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -7033,7 +7127,34 @@
    "outlets": 5,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "united kingdom"
+   ],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 0,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_c609b7df3192",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "cuba"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -7072,6 +7193,7 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
+    "adelaide",
     "south australia"
    ],
    "daySpanDays": 0,
@@ -7217,7 +7339,9 @@
     "rescue"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "queensland"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -7259,7 +7383,9 @@
    "distinctObjects": [
     "missile"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "cuba"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -7647,7 +7773,9 @@
    "outlets": 5,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "queensland"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-28",
@@ -7821,7 +7949,9 @@
    "distinctObjects": [
     "tree"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "victoria"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -7889,7 +8019,8 @@
     "missile"
    ],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "oaky creek"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -7956,7 +8087,9 @@
     "price_rate"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -8025,7 +8158,9 @@
     "assault_attack"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "orange"
+   ],
    "daySpanDays": 1,
    "distinctDays": [
     "2026-12-28",
@@ -8085,7 +8220,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "western australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -8105,7 +8242,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -8225,28 +8363,6 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-28"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_3d36a323d5b6",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "london",
-    "united kingdom"
-   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -8455,6 +8571,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "new south wales",
     "nsw central coast"
    ],
    "daySpanDays": 1,
@@ -8533,28 +8650,50 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_4508d65e38c7",
-   "recordCount": 4,
-   "outlets": 4,
+   "cardId": "ev_5a835b41fa5f",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "military_strike"
    ],
-   "distinctObjects": [
-    "missile"
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "cuba"
    ],
-   "distinctPlaces": [],
-   "daySpanDays": 1,
+   "daySpanDays": 0,
    "distinctDays": [
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
    ],
-   "singleEvent": false,
+   "singleEvent": true,
    "singleEventNew": true,
    "badReasonsNew": [],
    "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 4,
-   "allSameHeadline": false
+   "unknownPairs": 0,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_b3f8b296783c",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "havana"
+   ],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 0,
+   "allSameHeadline": true
   },
   {
    "cardId": "ev_1d2dc8746a7d",
@@ -8606,6 +8745,57 @@
    "allSameHeadline": true
   },
   {
+   "cardId": "ev_b3f12cd4ce45",
+   "recordCount": 5,
+   "outlets": 3,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "russia"
+   ],
+   "daySpanDays": 1,
+   "distinctDays": [
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "singleEvent": false,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 8,
+   "allSameHeadline": false
+  },
+  {
+   "cardId": "ev_68e56546b435",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [
+    "missile"
+   ],
+   "distinctPlaces": [
+    "cuba"
+   ],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-28"
+   ],
+   "singleEvent": true,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 0,
+   "allSameHeadline": true
+  },
+  {
    "cardId": "ev_cddfe101cea1",
    "recordCount": 2,
    "outlets": 2,
@@ -8613,7 +8803,9 @@
    "distinctObjects": [
     "missile"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "united states"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -8750,6 +8942,7 @@
    ],
    "distinctObjects": [],
    "distinctPlaces": [
+    "perth",
     "western australia"
    ],
    "daySpanDays": 0,
@@ -8770,7 +8963,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -8791,7 +8986,9 @@
     "announcement"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -8835,7 +9032,9 @@
     "announcement"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "northern territory"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-28"
@@ -8854,7 +9053,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "australia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-29"
@@ -8866,31 +9067,6 @@
    "livePageNew": false,
    "unknownPairs": 0,
    "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_05ab4e27a6c1",
-   "recordCount": 6,
-   "outlets": 3,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [
-    "missile"
-   ],
-   "distinctPlaces": [
-    "cuba"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-29"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": false
   },
   {
    "cardId": "ev_bd927e869309",
@@ -8986,28 +9162,6 @@
    ],
    "distinctPlaces": [
     "murray river"
-   ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-29"
-   ],
-   "singleEvent": true,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 0,
-   "allSameHeadline": true
-  },
-  {
-   "cardId": "ev_1bfae4f14426",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [],
-   "distinctObjects": [],
-   "distinctPlaces": [
-    "france",
-    "paris"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -9132,7 +9286,9 @@
     "match_result"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "taiwan"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-29"
@@ -9165,9 +9321,9 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_b731e6084cb4",
-   "recordCount": 3,
-   "outlets": 3,
+   "cardId": "ev_aef1f2cc2f8d",
+   "recordCount": 2,
+   "outlets": 2,
    "distinctActions": [
     "military_strike"
    ],
@@ -9175,27 +9331,6 @@
    "distinctPlaces": [
     "cuba"
    ],
-   "daySpanDays": 0,
-   "distinctDays": [
-    "2026-12-29"
-   ],
-   "singleEvent": false,
-   "singleEventNew": true,
-   "badReasonsNew": [],
-   "pairWrongNew": false,
-   "livePageNew": false,
-   "unknownPairs": 2,
-   "allSameHeadline": false
-  },
-  {
-   "cardId": "ev_afd03b791102",
-   "recordCount": 2,
-   "outlets": 2,
-   "distinctActions": [
-    "military_strike"
-   ],
-   "distinctObjects": [],
-   "distinctPlaces": [],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-29"
@@ -9241,6 +9376,29 @@
    "distinctObjects": [],
    "distinctPlaces": [
     "queensland"
+   ],
+   "daySpanDays": 0,
+   "distinctDays": [
+    "2026-12-29"
+   ],
+   "singleEvent": true,
+   "singleEventNew": true,
+   "badReasonsNew": [],
+   "pairWrongNew": false,
+   "livePageNew": false,
+   "unknownPairs": 0,
+   "allSameHeadline": true
+  },
+  {
+   "cardId": "ev_5c7d14a47308",
+   "recordCount": 2,
+   "outlets": 2,
+   "distinctActions": [
+    "military_strike"
+   ],
+   "distinctObjects": [],
+   "distinctPlaces": [
+    "havana"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -9420,9 +9578,9 @@
    "singleEvent": false,
    "singleEventNew": true,
    "badReasonsNew": [],
-   "pairWrongNew": true,
+   "pairWrongNew": false,
    "livePageNew": false,
-   "unknownPairs": 0,
+   "unknownPairs": 2,
    "allSameHeadline": false
   },
   {
@@ -9455,7 +9613,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -9494,7 +9653,9 @@
    "outlets": 2,
    "distinctActions": [],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "taiwan"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-29"
@@ -9557,7 +9718,9 @@
     "court_ruling"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "bondi"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-29"
@@ -9577,7 +9740,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -9599,7 +9763,9 @@
     "transfer"
    ],
    "distinctObjects": [],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "croatia"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-29"
@@ -9619,7 +9785,8 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
-    "new south wales"
+    "new south wales",
+    "sydney"
    ],
    "daySpanDays": 0,
    "distinctDays": [
@@ -9693,7 +9860,7 @@
    "allSameHeadline": true
   },
   {
-   "cardId": "ev_23128d7f1f35",
+   "cardId": "ev_e847e4f1c1bc",
    "recordCount": 2,
    "outlets": 2,
    "distinctActions": [
@@ -9702,7 +9869,9 @@
    "distinctObjects": [
     "missile"
    ],
-   "distinctPlaces": [],
+   "distinctPlaces": [
+    "cuba"
+   ],
    "daySpanDays": 0,
    "distinctDays": [
     "2026-12-29"
@@ -9746,6 +9915,7 @@
    "distinctActions": [],
    "distinctObjects": [],
    "distinctPlaces": [
+    "brisbane",
     "queensland"
    ],
    "daySpanDays": 0,
@@ -9761,5 +9931,5 @@
    "allSameHeadline": true
   }
  ],
- "cardPrecision": 0.7726269315673289
+ "cardPrecision": 0.7699115044247787
 }

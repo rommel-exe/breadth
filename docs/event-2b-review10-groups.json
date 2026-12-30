@@ -11,18 +11,18 @@
     "Alleged Xmas intruder rescued after chase"
    ],
    "expectedSharedFields": [
+    [],
     [
+     "appears",
      "santa",
-     "wannabe",
-     "jumping"
-    ],
-    []
+     "attempting"
+    ]
    ],
    "links": 7
   },
   {
    "group": 2,
-   "cardId": "ev_2469ddb23415",
+   "cardId": "ev_c5a91ba63330",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -54,9 +54,9 @@
    ],
    "expectedSharedFields": [
     [
-     "markoski",
-     "finally",
-     "broken"
+     "stepdaughter",
+     "disgraced",
+     "bachelor"
     ],
     []
    ],
@@ -99,10 +99,10 @@
    ],
    "expectedSharedFields": [
     [
-     "freezer",
      "remains"
     ],
     [
+     "freezer",
      "remains"
     ]
    ],
@@ -121,7 +121,7 @@
     [
      "chariot",
      "resources",
-     "closer"
+     "cleared"
     ],
     [
      "chariot",
@@ -169,7 +169,8 @@
      "bat"
     ],
     [
-     "bat"
+     "bat",
+     "strike"
     ]
    ],
    "links": 4
@@ -209,14 +210,13 @@
     [
      "spear_gun",
      "gun",
-     "knife",
-     "jeep"
+     "knife"
     ],
     [
      "spear_gun",
      "gun",
      "knife",
-     "jeep"
+     "strike"
     ]
    ],
    "links": 8
@@ -235,14 +235,14 @@
    ],
    "expectedSharedFields": [
     [
-     "supporters",
-     "israeli",
-     "former"
-    ],
-    [
      "thousands",
      "government",
      "opponents"
+    ],
+    [
+     "supporters",
+     "israeli",
+     "former"
     ]
    ],
    "links": 5
@@ -306,7 +306,7 @@
    "group": 17,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_conflict:action",
+   "diagnosis": "vetoed:place_conflict",
    "headlines": [
     "Elderly woman dies after man pulled from house fire in Logan",
     "Elderly woman fighting for life after pair pulled from house fire in Logan",
@@ -339,9 +339,9 @@
      "poirier"
     ],
     [
-     "legendary",
-     "dustin",
-     "poirier"
+     "retired",
+     "former",
+     "interim"
     ]
    ],
    "links": 6
@@ -357,13 +357,13 @@
    "expectedSharedFields": [
     [
      "convicted",
-     "triple",
-     "murderer"
+     "mushroom",
+     "killer"
     ],
     [
      "convicted",
-     "mushroom",
-     "killer"
+     "triple",
+     "murderer"
     ]
    ],
    "links": 3
@@ -379,11 +379,7 @@
    ],
    "expectedSharedFields": [
     [],
-    [
-     "customers",
-     "business",
-     "undergoing"
-    ]
+    []
    ],
    "links": 4
   },
@@ -406,9 +402,9 @@
      "given"
     ],
     [
-     "bigger",
-     "better",
-     "films"
+     "millions",
+     "spent",
+     "excitement"
     ]
    ],
    "links": 6
@@ -423,14 +419,14 @@
    ],
    "expectedSharedFields": [
     [
-     "officer",
-     "chasing",
-     "allegedly"
-    ],
-    [
      "queensland",
      "chain",
      "events"
+    ],
+    [
+     "officer",
+     "chasing",
+     "allegedly"
     ]
    ],
    "links": 5
@@ -485,14 +481,14 @@
    ],
    "expectedSharedFields": [
     [
-     "fined",
-     "bizarre",
-     "stunt"
-    ],
-    [
      "photo",
      "posted",
      "linkedin"
+    ],
+    [
+     "fined",
+     "bizarre",
+     "stunt"
     ]
    ],
    "links": 4
@@ -553,9 +549,7 @@
      "boat_capsize"
     ],
     [
-     "eerie",
-     "footage",
-     "speedboat"
+     "boat"
     ]
    ],
    "links": 40
@@ -629,9 +623,7 @@
      "guided"
     ],
     [
-     "popovic",
-     "having",
-     "departed"
+     "remains"
     ]
    ],
    "links": 19
@@ -663,23 +655,23 @@
   },
   {
    "group": 33,
-   "cardId": "",
-   "merged": false,
-   "diagnosis": "field_missing_one_side",
+   "cardId": "ev_baab56591b55",
+   "merged": true,
+   "diagnosis": "merged",
    "headlines": [
     "Serbia's Saicic tipped to win presidential vote",
     "Serbia\u2019s student movement faces ideological reckoning after presidential election"
    ],
    "expectedSharedFields": [
     [
-     "serbia",
-     "radomir",
-     "saicic"
-    ],
-    [
      "nationalist",
      "views",
      "president"
+    ],
+    [
+     "serbia",
+     "radomir",
+     "saicic"
     ]
    ],
    "links": 2
@@ -688,7 +680,7 @@
    "group": 34,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_missing_one_side",
+   "diagnosis": "vetoed:place_conflict",
    "headlines": [
     "On Havana\u2019s decaying streets, Cubans pray this is just the start",
     "Thousands of Cubans march in Havana to oppose US attack"
@@ -710,7 +702,7 @@
    "group": 35,
    "cardId": "",
    "merged": false,
-   "diagnosis": "no_candidate:time_window",
+   "diagnosis": "vetoed:place_conflict",
    "headlines": [
     "Christmas chaos: Wild weather and king tides swamp NSW",
     "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day",
@@ -719,9 +711,9 @@
    ],
    "expectedSharedFields": [
     [
-     "destructive",
-     "winds",
-     "major"
+     "thousands",
+     "households",
+     "remain"
     ],
     [
      "thousands",
@@ -781,12 +773,12 @@
    ],
    "expectedSharedFields": [
     [
+     "car"
+    ],
+    [
      "football",
      "community",
      "chorus"
-    ],
-    [
-     "car"
     ]
    ],
    "links": 4
@@ -795,7 +787,7 @@
    "group": 39,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_conflict:action",
+   "diagnosis": "vetoed:place_conflict",
    "headlines": [
     "'End of an era': shoppers mourn David Jones closures",
     "D-Day for David Jones: Nine stores lost as mass closures begin",
@@ -810,9 +802,9 @@
    ],
    "expectedSharedFields": [
     [
-     "david",
-     "jones",
-     "closed"
+     "monday",
+     "marks",
+     "david"
     ],
     [
      "monday",
@@ -836,12 +828,14 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
+     "marcus",
+     "rashford",
+     "first"
     ],
     [
-     "manchester",
-     "united",
-     "moved"
+     "premier",
+     "league",
+     "updates"
     ]
    ],
    "links": 6
@@ -866,11 +860,12 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
      "strike"
     ],
     [
-     "strike"
+     "evidence",
+     "emerged",
+     "donald"
     ]
    ],
    "links": 15
@@ -886,12 +881,12 @@
    ],
    "expectedSharedFields": [
     [
+     "gun"
+    ],
+    [
      "mitchell",
      "starc",
      "striking"
-    ],
-    [
-     "gun"
     ]
    ],
    "links": 3
@@ -908,13 +903,14 @@
    ],
    "expectedSharedFields": [
     [
+     "president",
+     "vance",
+     "treasury"
+    ],
+    [
      "dismissed",
      "diplomatic",
      "effort"
-    ],
-    [
-     "strike",
-     "data_breach"
     ]
    ],
    "links": 3
@@ -933,9 +929,9 @@
    ],
    "expectedSharedFields": [
     [
-     "labor",
-     "popularity",
-     "bottom"
+     "prime",
+     "minister",
+     "anthony"
     ],
     [
      "prime",
@@ -949,7 +945,7 @@
    "group": 45,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:piece_opinion",
+   "diagnosis": "vetoed:place_conflict",
    "headlines": [
     "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
     "ASX to open higher; Wall Street slips as US strikes Cuba; Big Tech pulls back",
@@ -991,11 +987,7 @@
     "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape"
    ],
    "expectedSharedFields": [
-    [
-     "underway",
-     "sunday",
-     "evening"
-    ],
+    [],
     []
    ],
    "links": 7
@@ -1041,9 +1033,9 @@
      "bat"
     ],
     [
-     "second",
      "updates",
-     "email"
+     "centurion",
+     "start"
     ]
    ],
    "links": 7
@@ -1059,14 +1051,14 @@
    ],
    "expectedSharedFields": [
     [
-     "operation",
-     "dubbed",
-     "tiana"
-    ],
-    [
      "multi",
      "agency",
      "operation"
+    ],
+    [
+     "operation",
+     "dubbed",
+     "tiana"
     ]
    ],
    "links": 2
@@ -1104,10 +1096,11 @@
    ],
    "expectedSharedFields": [
     [
-     "strike",
      "data_breach"
     ],
-    []
+    [
+     "data_breach"
+    ]
    ],
    "links": 8
   },
@@ -1123,10 +1116,10 @@
    ],
    "expectedSharedFields": [
     [
+     "strike",
      "data_breach"
     ],
     [
-     "strike",
      "data_breach"
     ]
    ],
@@ -1159,7 +1152,6 @@
     ],
     [
      "jet_ski",
-     "plane",
      "jetski"
     ]
    ],
@@ -1207,12 +1199,12 @@
     "Renshaw to miss Boxing Day Test, replacement locked in"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "brettig",
-     "collins",
-     "analyse"
-    ],
-    []
+     "aussies",
+     "already",
+     "confirmed"
+    ]
    ],
    "links": 14
   },
@@ -1249,13 +1241,11 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
+     "adult",
+     "crime",
+     "legislation"
     ],
-    [
-     "attorney",
-     "general",
-     "accuses"
-    ]
+    []
    ],
    "links": 5
   },
@@ -1270,14 +1260,14 @@
    ],
    "expectedSharedFields": [
     [
-     "normally",
-     "author",
-     "approval"
-    ],
-    [
      "selling",
      "author",
      "slams"
+    ],
+    [
+     "normally",
+     "author",
+     "approval"
     ]
    ],
    "links": 3
@@ -1323,9 +1313,9 @@
      "announced"
     ],
     [
-     "favourite",
-     "revealed",
-     "special"
+     "australian",
+     "tennis",
+     "jelena"
     ]
    ],
    "links": 8
@@ -1334,7 +1324,7 @@
    "group": 61,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_conflict:action",
+   "diagnosis": "vetoed:place_conflict",
    "headlines": [
     "China threatens retaliation after Trump signs bill restricting chips",
     "Trump says he plans to read chip export bill and sign it into law",
@@ -1346,14 +1336,12 @@
    ],
    "expectedSharedFields": [
     [
-     "beijing",
-     "threatens",
-     "retaliation"
+     "president",
+     "trump",
+     "plans"
     ],
     [
-     "president",
-     "congress",
-     "approved"
+     "ceasefire"
     ]
    ],
    "links": 7
@@ -1374,11 +1362,7 @@
      "emergency",
      "funding"
     ],
-    [
-     "international",
-     "chiefs",
-     "approved"
-    ]
+    []
    ],
    "links": 4
   },
@@ -1424,7 +1408,7 @@
    ],
    "expectedSharedFields": [
     [
-     "missile"
+     "strike"
     ],
     [
      "strike"
@@ -1448,9 +1432,9 @@
      "series"
     ],
     [
-     "mounting",
-     "speculation",
-     "australia"
+     "smith",
+     "taken",
+     "series"
     ]
    ],
    "links": 3
@@ -1490,14 +1474,12 @@
    ],
    "expectedSharedFields": [
     [
-     "australian",
-     "music",
-     "festival"
+     "festivalgoers",
+     "outraged",
+     "pocket"
     ],
     [
-     "beyond",
-     "valley",
-     "festivalgoers"
+     "fire"
     ]
    ],
    "links": 8
@@ -1563,6 +1545,7 @@
      "fire"
     ],
     [
+     "ute",
      "fire"
     ]
    ],
@@ -1614,21 +1597,21 @@
    "group": 72,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
     "Trump trade watchdog urges new tariff hit to Australian lamb"
    ],
    "expectedSharedFields": [
     [
-     "international",
-     "trade",
-     "commission"
-    ],
-    [
      "australian",
      "sheep",
      "producers"
+    ],
+    [
+     "international",
+     "trade",
+     "commission"
     ]
    ],
    "links": 2
@@ -1648,9 +1631,8 @@
      "doctor"
     ],
     [
-     "australia",
-     "ripped",
-     "apart"
+     "aussies",
+     "doctor"
     ]
    ],
    "links": 5
@@ -1687,14 +1669,14 @@
    ],
    "expectedSharedFields": [
     [
+     "concussion",
+     "protocol",
+     "defeat"
+    ],
+    [
      "frenchman",
      "flattens",
      "second"
-    ],
-    [
-     "suffered",
-     "stunning",
-     "knockout"
     ]
    ],
    "links": 4
@@ -1732,14 +1714,14 @@
    ],
    "expectedSharedFields": [
     [
-     "windy",
-     "christmas",
-     "australia"
-    ],
-    [
      "australians",
      "experiencing",
      "coldest"
+    ],
+    [
+     "windy",
+     "christmas",
+     "australia"
     ]
    ],
    "links": 2
@@ -1828,7 +1810,7 @@
      "strike"
     ],
     [
-     "missile"
+     "strike"
     ]
    ],
    "links": 97
@@ -1860,7 +1842,6 @@
     ],
     [
      "jet_ski",
-     "plane",
      "jetski"
     ]
    ],
@@ -1870,7 +1851,7 @@
    "group": 82,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_conflict:action",
+   "diagnosis": "vetoed:place_conflict",
    "headlines": [
     "'End of an era': shoppers mourn David Jones closures",
     "D-Day for David Jones: Nine stores lost as mass closures begin",
@@ -1886,9 +1867,9 @@
    ],
    "expectedSharedFields": [
     [
-     "david",
-     "jones",
-     "closed"
+     "monday",
+     "marks",
+     "david"
     ],
     [
      "monday",
@@ -1935,9 +1916,7 @@
      "boat_capsize"
     ],
     [
-     "eerie",
-     "footage",
-     "speedboat"
+     "boat"
     ]
    ],
    "links": 40
@@ -1955,10 +1934,10 @@
    ],
    "expectedSharedFields": [
     [
-     "flight"
+     "plane"
     ],
     [
-     "flight"
+     "plane"
     ]
    ],
    "links": 5
@@ -2000,29 +1979,30 @@
    ],
    "expectedSharedFields": [
     [
+     "strike",
      "data_breach"
     ],
     [
-     "strike",
      "data_breach"
     ]
    ],
    "links": 3
   }
  ],
- "recallReal84": 25,
+ "recallReal84": 26,
  "realGroups": 81,
- "recall68": 23,
+ "recall68": 24,
  "realGroups68": 68,
  "diagnosisCounts": {
-  "field_missing_one_side": 10,
-  "field_absent_both": 10,
-  "no_candidate:time_window": 6,
-  "field_conflict:action": 12,
+  "field_missing_one_side": 9,
+  "field_absent_both": 9,
+  "no_candidate:time_window": 5,
+  "field_conflict:action": 8,
+  "vetoed:place_conflict": 7,
   "vetoed:piece_live_blog": 7,
   "no_candidate:no_shared_identity": 2,
   "vetoed:waterway_conflict": 2,
-  "vetoed:piece_opinion": 4,
+  "vetoed:piece_opinion": 3,
   "no_record": 1,
   "vetoed:event_kind": 2
  }

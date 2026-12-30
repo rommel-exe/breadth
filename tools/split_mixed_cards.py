@@ -123,6 +123,18 @@ PLACE_PARENT = {
     'mediterranean': 'sea', 'caribbean': 'sea',
 }
 PLACE_PARENT = {str(k).lower().replace('_', ' '): str(v).lower().replace('_', ' ') for k, v in PLACE_PARENT.items()}
+try:
+    import sys as _sys
+    _collector_dir = str(ROOT / 'collector')
+    if _collector_dir not in _sys.path:
+        _sys.path.insert(0, _collector_dir)
+    from place_hierarchy import PLACE_PARENT as _CENTRAL_PLACE_PARENT
+    for _k, _v in _CENTRAL_PLACE_PARENT.items():
+        _ks = str(_k).lower().replace('_', ' ')
+        if _ks:
+            PLACE_PARENT[_ks] = str(_v or '').lower().replace('_', ' ')
+except Exception:
+    pass
 
 _PLACE_REJECT_WORDS = frozenset({
     'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
