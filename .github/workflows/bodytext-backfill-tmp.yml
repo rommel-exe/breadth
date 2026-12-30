@@ -32,55 +32,55 @@ jobs:
           git fetch origin fetch/bodytext
           git show origin/fetch/bodytext:docs/data/bodytext/2026-12-29.jsonl.gz > /tmp/branch_1229.jsonl.gz
           python3 - <<'PY'
-import gzip,json,sys
-from pathlib import Path
-sys.path.insert(0,'collector')
-import bodytext as B
-rows=[]; seen=set()
-def add(r):
-    link=str(r.get('link') or '').strip()
-    if link and link in seen:
-        return
-    if link:
-        seen.add(link)
-    rows.append(B.normalize_sidecar_row(r))
-for p in ['/tmp/branch_1229.jsonl.gz','docs/data/bodytext/2026-12-30.jsonl.gz','/tmp/group_rows.jsonl.gz']:
-    with gzip.open(p,'rt',encoding='utf-8') as f:
-        for line in f:
-            if line.strip():
-                add(json.loads(line))
-Path('/tmp/backfill_sidecar').mkdir(exist_ok=True)
-with gzip.open('/tmp/backfill_sidecar/2026-12-30.jsonl.gz','wt',encoding='utf-8') as f:
-    for r in rows:
-        f.write(json.dumps(r,ensure_ascii=False)+'\n')
-Path('/tmp/baseline_links.txt').write_text('\n'.join(sorted(seen)),encoding='utf-8')
-print('baseline rows',len(rows))
-PY
+          import gzip,json,sys
+          from pathlib import Path
+          sys.path.insert(0,'collector')
+          import bodytext as B
+          rows=[]; seen=set()
+          def add(r):
+              link=str(r.get('link') or '').strip()
+              if link and link in seen:
+                  return
+              if link:
+                  seen.add(link)
+              rows.append(B.normalize_sidecar_row(r))
+          for p in ['/tmp/branch_1229.jsonl.gz','docs/data/bodytext/2026-12-30.jsonl.gz','/tmp/group_rows.jsonl.gz']:
+              with gzip.open(p,'rt',encoding='utf-8') as f:
+                  for line in f:
+                      if line.strip():
+                          add(json.loads(line))
+          Path('/tmp/backfill_sidecar').mkdir(exist_ok=True)
+          with gzip.open('/tmp/backfill_sidecar/2026-12-30.jsonl.gz','wt',encoding='utf-8') as f:
+              for r in rows:
+                  f.write(json.dumps(r,ensure_ascii=False)+'\n')
+          Path('/tmp/baseline_links.txt').write_text('\n'.join(sorted(seen)),encoding='utf-8')
+          print('baseline rows',len(rows))
+          PY
           python3 collector/bodytext_pipeline.py --backfill --limit 400 --max-seconds 170 --sidecar-dir /tmp/backfill_sidecar --report /tmp/backfill_report.md
           python3 - <<'PY'
-import gzip,json,sys
-from pathlib import Path
-sys.path.insert(0,'collector')
-import bodytext as B
-base=set(Path('/tmp/baseline_links.txt').read_text(encoding='utf-8').splitlines())
-new=[]; seen=set()
-with gzip.open('/tmp/group_rows.jsonl.gz','rt',encoding='utf-8') as f:
-    for line in f:
-        if line.strip():
-            r=B.normalize_sidecar_row(json.loads(line))
-            if r.get('link') and r['link'] not in seen:
-                seen.add(r['link']); new.append(r)
-with gzip.open('/tmp/backfill_sidecar/2026-12-30.jsonl.gz','rt',encoding='utf-8') as f:
-    for line in f:
-        if line.strip():
-            r=B.normalize_sidecar_row(json.loads(line))
-            if r.get('link') and r['link'] not in base and r['link'] not in seen:
-                seen.add(r['link']); new.append(r)
-with gzip.open('/tmp/new_task_rows.jsonl.gz','wt',encoding='utf-8') as f:
-    for r in new:
-        f.write(json.dumps(r,ensure_ascii=False)+'\n')
-print('new task rows',len(new))
-PY
+          import gzip,json,sys
+          from pathlib import Path
+          sys.path.insert(0,'collector')
+          import bodytext as B
+          base=set(Path('/tmp/baseline_links.txt').read_text(encoding='utf-8').splitlines())
+          new=[]; seen=set()
+          with gzip.open('/tmp/group_rows.jsonl.gz','rt',encoding='utf-8') as f:
+              for line in f:
+                  if line.strip():
+                      r=B.normalize_sidecar_row(json.loads(line))
+                      if r.get('link') and r['link'] not in seen:
+                          seen.add(r['link']); new.append(r)
+          with gzip.open('/tmp/backfill_sidecar/2026-12-30.jsonl.gz','rt',encoding='utf-8') as f:
+              for line in f:
+                  if line.strip():
+                      r=B.normalize_sidecar_row(json.loads(line))
+                      if r.get('link') and r['link'] not in base and r['link'] not in seen:
+                          seen.add(r['link']); new.append(r)
+          with gzip.open('/tmp/new_task_rows.jsonl.gz','wt',encoding='utf-8') as f:
+              for r in new:
+                  f.write(json.dumps(r,ensure_ascii=False)+'\n')
+          print('new task rows',len(new))
+          PY
           git checkout -B fetch/bodytext origin/fetch/bodytext
           cp /tmp/new_task_rows.jsonl.gz docs/data/bodytext/2026-12-30.jsonl.gz
           git add docs/data/bodytext/2026-12-30.jsonl.gz
