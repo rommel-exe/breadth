@@ -23,9 +23,15 @@ class FakeClient:
         return B.Response(self.status, {'content-type': 'text/html; charset=utf-8'}, self.body, self.url)
 
 
+def fetch_row(html_body: str, url: str) -> dict:
+    record = B.BodyTextFetcher(client=FakeClient(200, html_body, url)).fetch(url)
+    return B.sidecar_row(record)
+
+
 def main() -> int:
     article_html = (ROOT / 'tests' / 'fixtures' / 'nine_article_sample.html').read_text(encoding='utf-8')
     paywall_html = (ROOT / 'tests' / 'fixtures' / 'nine_paywall_sample.html').read_text(encoding='utf-8')
+    standfirst_html = (ROOT / 'tests' / 'fixtures' / 'nine_standfirst_sample.html').read_text(encoding='utf-8')
     checks = []
 
     body = B.extract_nine_body(article_html)
@@ -52,30 +58,38 @@ def main() -> int:
         'JSON-LD paragraph one' in json_body and 'JSON-LD paragraph two' in json_body,
     ))
 
-    url = 'https://www.smh.com.au/national/sample-nine-article-20261228-p61p2l.html'
-    ok_client = FakeClient(200, article_html, url)
-    ok_record = B.BodyTextFetcher(client=ok_client).fetch(url)
+    ok_url = 'https://www.smh.com.au/national/sample-nine-article-20261228-p61p2l.html'
+    ok_record = B.BodyTextFetcher(client=FakeClient(200, article_html, ok_url)).fetch(ok_url)
+    ok_row = B.sidecar_row(ok_record)
     checks.append((
-        'Nine ok page returns text and title',
-        ok_record['status'] == 'ok'
-        and 'first paragraph of the Nine article body' in ok_record['text']
-        and ok_record['title'] == 'Sample Nine article',
+        'Real Nine article comes back full with textKind=full',
+        ok_row['status'] == 'ok'
+        and ok_row['textKind'] == 'full'
+        and 'first paragraph of the Nine article body' in ok_row['text']
+        and ok_row['title'] == 'Sample Nine article',
     ))
 
     paywall_url = 'https://www.theage.com.au/national/sample-nine-paywall-20261228-p61p2l.html'
-    paywall_client = FakeClient(200, paywall_html, paywall_url)
-    paywall_record = B.BodyTextFetcher(client=paywall_client).fetch(paywall_url)
-    paywall_row = B.sidecar_row(paywall_record)
+    paywall_row = fetch_row(paywall_html, paywall_url)
     checks.append((
-        'Nine paywall page returns paywall with no text and offered chars',
-        paywall_record['status'] == 'paywall'
-        and paywall_record['text'] == ''
-        and paywall_record['chars'] == 0
-        and paywall_record['teaser_chars'] > 0
-        and paywall_row['status'] == 'paywall'
-        and paywall_row['text'] == ''
-        and paywall_row['textChars'] == 0
-        and 'teaser_chars=' in paywall_row['reason'],
+        'Nine teaser plus subscribe prompt comes back paywall with textKind=standfirst and text kept',
+        paywall_row['status'] == 'paywall'
+        and paywall_row['textKind'] == 'standfirst'
+        and paywall_row['reason'] == 'standfirst_only'
+        and 'body was found in a home' in paywall_row['text']
+        and paywall_row['textChars'] == len(paywall_row['text'])
+        and paywall_row['textChars'] > 0,
+    ))
+
+    standfirst_url = 'https://www.smh.com.au/national/sample-nine-standfirst-20261228-p61p2l.html'
+    standfirst_row = fetch_row(standfirst_html, standfirst_url)
+    checks.append((
+        'Standfirst-only page comes back paywall with textKind=standfirst and text kept',
+        standfirst_row['status'] == 'paywall'
+        and standfirst_row['textKind'] == 'standfirst'
+        and standfirst_row['reason'] == 'standfirst_only'
+        and 'boat crash on the Murray River' in standfirst_row['text']
+        and standfirst_row['textChars'] == len(standfirst_row['text']),
     ))
 
     checks.append((

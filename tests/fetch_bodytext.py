@@ -61,7 +61,7 @@ def main() -> int:
         f'chars={len(body)}',
     )
 
-    # 2. Paywall detection: short body plus a subscription string.
+    # 2. Paywall detection: short body plus a subscription string is standfirst only.
     paywall_html = page(
         '<article><p>This story is available to subscribers only.</p>'
         '<p>Subscribe to continue reading this article.</p></article>'
@@ -69,10 +69,14 @@ def main() -> int:
     paywall_body = B.extract_body(paywall_html)
     client = FakeClient([(200, paywall_html, {'content-type': 'text/html'}, 'https://example.test/paywalled')])
     record = B.BodyTextFetcher(client=client).fetch('https://example.test/paywalled')
+    paywall_row = B.sidecar_row(record)
     check(
         'paywall detection',
         B.is_paywall(paywall_body, paywall_html) and record['status'] == 'paywall'
-        and record['text'] == '' and record['chars'] == 0,
+        and paywall_row['status'] == 'paywall'
+        and paywall_row['textKind'] == 'standfirst'
+        and 'subscribers only' in paywall_row['text']
+        and paywall_row['textChars'] == len(paywall_row['text']),
         f"status={record['status']}",
     )
 

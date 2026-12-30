@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Refetch only non-ok rows in an existing body-text sidecar and merge them.
 
-Reads the gzipped JSONL sidecar, selects rows whose status is not "ok",
-fetches those links again with the existing fetcher, and writes the merged
-rows back with the same schema and order. ok rows are not requested again.
+Reads the gzipped JSONL sidecar, selects rows whose status is not "ok" and
+that are not standfirst-only paywall rows, fetches those links again with the
+existing fetcher, and writes the merged rows back with the same schema and
+order. ok rows are not requested again.
 """
 from __future__ import annotations
 
@@ -56,7 +57,10 @@ def main(argv: list[str] | None = None) -> int:
 
     path = Path(args.sidecar)
     rows = load_rows(path)
-    failed = [row for row in rows if row.get('status') != 'ok']
+    failed = [
+        row for row in rows
+        if row.get('status') != 'ok' and row.get('textKind') != 'standfirst'
+    ]
     articles = [{'link': row.get('link'), 'outlet': row.get('outlet')} for row in failed]
     fetcher = B.BodyTextFetcher(
         max_seconds=args.max_seconds,

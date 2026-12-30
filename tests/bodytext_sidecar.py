@@ -19,7 +19,7 @@ def main() -> int:
         B.make_record(
             'https://example.test/ok', 'ok', http_status=200,
             fetched_at='2026-12-29T00:00:00Z', chars=5, text='hello',
-            outlet='guardian-au', title='An OK story',
+            outlet='guardian-au', title='An OK story', text_kind='full',
         ),
         B.make_record(
             'https://example.test/blocked', 'blocked_bot', http_status=403,
@@ -41,11 +41,13 @@ def main() -> int:
         with gzip.open(path, 'rt', encoding='utf-8') as handle:
             lines = [json.loads(line) for line in handle if line.strip()]
         by_link = {row['link']: row for row in lines}
-        required = {'link', 'outlet', 'status', 'httpStatus', 'fetchedAt', 'title', 'text', 'textChars'}
+        required = {'link', 'outlet', 'status', 'httpStatus', 'fetchedAt', 'title', 'textKind', 'text', 'textChars'}
         checks = [
             ('row count', rows == 4 and len(lines) == 4),
             ('required keys on every row', all(required <= set(row) for row in lines)),
+            ('textKind is full or standfirst on every row', all(row['textKind'] in ('full', 'standfirst') for row in lines)),
             ('ok row keeps title and text', by_link['https://example.test/ok']['status'] == 'ok'
+             and by_link['https://example.test/ok']['textKind'] == 'full'
              and by_link['https://example.test/ok']['title'] == 'An OK story'
              and by_link['https://example.test/ok']['text'] == 'hello'
              and by_link['https://example.test/ok']['textChars'] == 5),
