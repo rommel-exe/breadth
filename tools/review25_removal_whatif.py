@@ -289,12 +289,12 @@ def main(argv=None):
 
     variant_metrics = score_variant(articles, records, variant_cards)
     baseline_metrics = {
-        'recall': '29/81', 'recall81': 29, 'groups81': 81,
-        'recall68': 26, 'groups68': 68,
+        'recall': '31/81', 'recall81': 31, 'groups81': 81,
+        'recall68': 28, 'groups68': 68,
         'wrongCorrected': 4, 'wrongRaw': 14,
-        'cards': 455, 'cardGateBad': 0,
+        'cards': 466, 'cardGateBad': 0,
         'largestComponent': 22, 'maxOutlet': 7,
-        'note': 'Measured default with full per-day sidecar. The earlier committed docs (sidecar 194 rows) measured 31/81 and 28/68; the existing A4 tie rule reads the sidecar and now yields 29/81, 26/68.',
+        'note': 'Frozen default after Decision 1: A4 tie uses the 194-row legacy snapshot. Full sidecar input measured 29/81 and was refused; see docs/review25-state.md.',
     }
     merged_current_count = len(merged_groups_current)
     merged_recovered_count = len(merged_groups_recovered)

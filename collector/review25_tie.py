@@ -617,7 +617,14 @@ def merge_cards_with_tie(cards: list[dict], articles: list[dict] | None = None,
         sys.path.insert(0, tools_dir)
     try:
         import bodytext_fields as B
-        rows = B.load_sidecar() if sidecar_rows is None else sidecar_rows
+        if sidecar_rows is None:
+            # Freeze A4 tie evidence to the 194-row legacy sidecar snapshot.
+            # The full per-day sidecar scored 29/81 under the guard and was
+            # refused; see docs/review25-state.md.
+            frozen = root / 'docs' / 'data' / 'legacy_tie_sidecar_194.jsonl.gz'
+            rows = B.load_sidecar(frozen) if frozen.exists() else {}
+        else:
+            rows = sidecar_rows
     except Exception:
         B = None
         rows = {}

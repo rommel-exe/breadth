@@ -1,0 +1,1379 @@
+{
+ "review": 25,
+ "branch": "review25/best-combo",
+ "defaultFrozenBaseline": {
+  "note": "A4 tie input frozen to legacy 194-row snapshot; see docs/review25-state.md",
+  "recall": "31/81",
+  "recall68": "28/68",
+  "wrongCorrected": 4,
+  "wrongRaw": 14,
+  "largestComponent": 22,
+  "maxOutlet": 7,
+  "cards": 466,
+  "cardGateBad": 0
+ },
+ "method": {
+  "model": "collector/text_similarity.py TF-IDF over headline + stored summary; stdlib only",
+  "normalisation": "outlet name and id, live/updated/exclusive, common feed tails, date words, stop words",
+  "pairPopulation": "cross-outlet baseline card pairs with anchor-record published times within 72h and E.within_event_window; field rules refuse when E.merge_predicate decision is not merge",
+  "variantRule": "refused pair may merge if similarity >= threshold, field constraint passes (subject/action/place agree where both present), and day is within window; all accepted pairs are unioned and the existing guard/card gate are checked"
+ },
+ "distribution": {
+  "sameWindowPairScanFloor": 0.35,
+  "pairsInCrossOutlet72hWindow": 1582910,
+  "pairsGeDiscoveryFloor": 869,
+  "refusedPairsGeDiscoveryFloor": 547,
+  "refusedAbove": {
+   "0.5": 80,
+   "0.6": 47,
+   "0.7": 27,
+   "0.8": 19
+  }
+ },
+ "thresholdSweep": [
+  {
+   "threshold": 0.5,
+   "acceptedPairs": 36,
+   "mergedCards": 68,
+   "recall": "33/81",
+   "recall81": 33,
+   "recall68": 30,
+   "groups68": 68,
+   "wrongCorrected": 21,
+   "wrongRaw": 35,
+   "largestComponent": 25,
+   "maxOutlet": 6,
+   "cards": 467,
+   "cardGateBad": 0,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4"
+   ]
+  },
+  {
+   "threshold": 0.6,
+   "acceptedPairs": 14,
+   "mergedCards": 28,
+   "recall": "32/81",
+   "recall81": 32,
+   "recall68": 29,
+   "groups68": 68,
+   "wrongCorrected": 4,
+   "wrongRaw": 14,
+   "largestComponent": 7,
+   "maxOutlet": 1,
+   "cards": 467,
+   "cardGateBad": 0,
+   "guardPass": true,
+   "failedLimits": []
+  },
+  {
+   "threshold": 0.7,
+   "acceptedPairs": 8,
+   "mergedCards": 16,
+   "recall": "32/81",
+   "recall81": 32,
+   "recall68": 29,
+   "groups68": 68,
+   "wrongCorrected": 4,
+   "wrongRaw": 14,
+   "largestComponent": 7,
+   "maxOutlet": 1,
+   "cards": 469,
+   "cardGateBad": 0,
+   "guardPass": true,
+   "failedLimits": []
+  },
+  {
+   "threshold": 0.8,
+   "acceptedPairs": 6,
+   "mergedCards": 12,
+   "recall": "31/81",
+   "recall81": 31,
+   "recall68": 28,
+   "groups68": 68,
+   "wrongCorrected": 4,
+   "wrongRaw": 14,
+   "largestComponent": 3,
+   "maxOutlet": 1,
+   "cards": 469,
+   "cardGateBad": 0,
+   "guardPass": true,
+   "failedLimits": []
+  }
+ ],
+ "top50RefusedPairs": [
+  {
+   "similarity": 1.0,
+   "cards": [
+    1568,
+    1569
+   ],
+   "links": [
+    "https://www.smh.com.au/national/nsw/bittersweet-news-for-sydney-family-after-mother-s-shock-death-in-japan-20261228-p61p16.html",
+    "https://www.theage.com.au/national/nsw/bittersweet-news-for-sydney-family-after-mother-s-shock-death-in-japan-20261228-p61p16.html"
+   ],
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "headlines": [
+    "\u2018Bittersweet\u2019 news for Sydney family after mother\u2019s shock death in Japan",
+    "\u2018Bittersweet\u2019 news for Sydney family after mother\u2019s shock death in Japan"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    1940,
+    1941
+   ],
+   "links": [
+    "https://www.smh.com.au/national/victoria/envy-of-the-golf-fraternity-how-a-club-s-fight-for-survival-landed-it-in-the-supreme-court-20261229-p61o9l.html",
+    "https://www.theage.com.au/national/victoria/envy-of-the-golf-fraternity-how-a-club-s-fight-for-survival-landed-it-in-the-supreme-court-20261229-p61o9l.html"
+   ],
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "headlines": [
+    "\u2018Envy of the golf fraternity\u2019: How a club\u2019s fight for survival landed it in the Supreme Court",
+    "\u2018Envy of the golf fraternity\u2019: How a club\u2019s fight for survival landed it in the Supreme Court"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "veto": "piece_opinion_veto:opinion_vs_opinion"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    1930,
+    1931
+   ],
+   "links": [
+    "https://www.smh.com.au/traveller/reviews-and-advice/egyptair-wants-to-fly-to-australia-the-airline-s-not-as-bad-as-its-reputation-20261229-p61oyx.html",
+    "https://www.theage.com.au/traveller/reviews-and-advice/egyptair-wants-to-fly-to-australia-the-airline-s-not-as-bad-as-its-reputation-20261229-p61oyx.html"
+   ],
+   "outlets": [
+    "smh",
+    "the-age"
+   ],
+   "headlines": [
+    "EgyptAir wants to fly to Australia. The airline\u2019s not as bad as its reputation",
+    "EgyptAir wants to fly to Australia. The airline\u2019s not as bad as its reputation"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    154,
+    155
+   ],
+   "links": [
+    "https://www.adelaidenow.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.couriermail.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "advertiser",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    154,
+    156
+   ],
+   "links": [
+    "https://www.adelaidenow.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.dailytelegraph.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "advertiser",
+    "daily-telegraph"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    154,
+    157
+   ],
+   "links": [
+    "https://www.adelaidenow.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.heraldsun.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    155,
+    156
+   ],
+   "links": [
+    "https://www.couriermail.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.dailytelegraph.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "courier-mail",
+    "daily-telegraph"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    155,
+    157
+   ],
+   "links": [
+    "https://www.couriermail.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.heraldsun.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "courier-mail",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    156,
+    157
+   ],
+   "links": [
+    "https://www.dailytelegraph.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.heraldsun.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    153,
+    154
+   ],
+   "links": [
+    "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.adelaidenow.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "mercury",
+    "advertiser"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    153,
+    155
+   ],
+   "links": [
+    "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.couriermail.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "mercury",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    153,
+    156
+   ],
+   "links": [
+    "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.dailytelegraph.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "mercury",
+    "daily-telegraph"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 1.0,
+   "cards": [
+    153,
+    157
+   ],
+   "links": [
+    "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+    "https://www.heraldsun.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "mercury",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 0.876658,
+   "cards": [
+    733,
+    936
+   ],
+   "links": [
+    "https://www.couriermail.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d",
+    "https://www.dailytelegraph.com.au/news/nsw/nsw-ebike-retailers-face-825000-fines-and-jail-in-summer-battery-safety-crackdown/news-story/c885ac26938316198e83c72b18cd755d"
+   ],
+   "outlets": [
+    "courier-mail",
+    "daily-telegraph"
+   ],
+   "headlines": [
+    "NSW e-bike retailers face $825,000 fines and jail in summer battery safety crackdown",
+    "Dodgy e-bike sellers face $825k fines or two years jail"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": "",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 0.867124,
+   "cards": [
+    2153,
+    2165
+   ],
+   "links": [
+    "https://www.dailytelegraph.com.au/news/south-australia/simply-irresistible-penfolds-magill-estates-marron-carrot-kumquat-starter-tops-michelin-guide-best-dishes-list-for-2026/news-story/8c7da2cfdf30473393c6c7018a3415ac",
+    "https://www.adelaidenow.com.au/lifestyle/simply-irresistible-penfolds-magill-estates-marron-carrot-kumquat-starter-tops-michelin-guide-best-dishes-list-for-2026/news-story/8c7da2cfdf30473393c6c7018a3415ac"
+   ],
+   "outlets": [
+    "daily-telegraph",
+    "advertiser"
+   ],
+   "headlines": [
+    "The Aussie restaurant dish named best in the world",
+    "The Adelaide restaurant dish named best in the world"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": "",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 0.849512,
+   "cards": [
+    134,
+    555
+   ],
+   "links": [
+    "https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd",
+    "https://www.couriermail.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd"
+   ],
+   "outlets": [
+    "mercury",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+    "\u2018Dunesday\u2019 smashes \u2018Barbenheimer\u2019 record"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": "",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 0.839031,
+   "cards": [
+    1328,
+    1563
+   ],
+   "links": [
+    "https://www.heraldsun.com.au/business/working-until-i-die-first-guardian-collapse-victims-plead-for-federal-government-rescue/news-story/34b493e89783031a30ca2df3fb15400a",
+    "https://www.theaustralian.com.au/business/working-until-i-die-first-guardian-collapse-victims-plead-for-federal-government-rescue/news-story/34b493e89783031a30ca2df3fb15400a"
+   ],
+   "outlets": [
+    "herald-sun",
+    "the-australian"
+   ],
+   "headlines": [
+    "\u2018Working until I die\u2019: First Guardian collapse victims plead for federal government rescue",
+    "\u2018Working until I die\u2019: Super collapse ruins thousands"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_rare_entity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": "",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 0.835715,
+   "cards": [
+    334,
+    532
+   ],
+   "links": [
+    "https://www.couriermail.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6",
+    "https://www.dailytelegraph.com.au/news/nsw/thousands-brave-wild-weather-for-free-bill-crews-christmas-lunch-in-ashfield/news-story/f951e7363076bd872833b5a162b5cda6"
+   ],
+   "outlets": [
+    "courier-mail",
+    "daily-telegraph"
+   ],
+   "headlines": [
+    "Thousands brave wild weather for free Bill Crews Christmas lunch in Ashfield",
+    "\u2018Institution of kindness\u2019: Bill Crews serves up Christmas cheer"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": "",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 0.826089,
+   "cards": [
+    1531,
+    1551
+   ],
+   "links": [
+    "https://www.afr.com/world/north-america/sam-altman-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyp",
+    "https://www.smh.com.au/world/north-america/open-ai-s-boss-is-adding-prepper-amenities-to-his-house-should-we-be-worried-20261228-p61oyc.html"
+   ],
+   "outlets": [
+    "afr",
+    "smh"
+   ],
+   "headlines": [
+    "Sam Altman is adding prepper amenities to his house. Should we be worried?",
+    "Open AI\u2019s boss is adding prepper amenities to his house. Should we be worried?"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": "",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 0.795933,
+   "cards": [
+    233,
+    234
+   ],
+   "links": [
+    "https://www.adelaidenow.com.au/news/nsw/thousands-of-homes-without-power-as-heavy-rain-damaging-winds-and-flash-flooding-threaten-sydney-and-nsw-coast-on-christmas-day/news-story/fd1c5eca8fee3122a0356229141c47ad",
+    "https://www.heraldsun.com.au/news/nsw/thousands-of-homes-without-power-as-heavy-rain-damaging-winds-and-flash-flooding-threaten-sydney-and-nsw-coast-on-christmas-day/news-story/fd1c5eca8fee3122a0356229141c47ad"
+   ],
+   "outlets": [
+    "advertiser",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Thousands without power as storms batter NSW; Thredbo gets a snowy white Christmas",
+    "Thousands without power as storms batter NSW, with parts of the state colder than London on Christmas Day"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place",
+   "handVerdict": "same event"
+  },
+  {
+   "similarity": 0.795637,
+   "cards": [
+    1778,
+    1777
+   ],
+   "links": [
+    "https://www.dailytelegraph.com.au/newslocal/central-sydney/hyperlocal/everybody-appearing-at-nsw-local-and-environment-court-tuesday-december-29/news-story/a61c7457c1055bd09fe5afff9464db13",
+    "https://www.themercury.com.au/news/north-west-coast/hyperlocal/everybody-appearing-at-burnie-magistrates-court-tuesday-december-29/news-story/bfccc74392535b7bc5b9ba34ecda3ddb"
+   ],
+   "outlets": [
+    "daily-telegraph",
+    "mercury"
+   ],
+   "headlines": [
+    "Everybody appearing at NSW Local and Environment Court, Tuesday, December 29",
+    "Everybody appearing at Burnie Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.787334,
+   "cards": [
+    2046,
+    2106
+   ],
+   "links": [
+    "https://www.couriermail.com.au/news/queensland/mackay/hyperlocal/everybody-appearing-at-mackay-magistrates-court-tuesday-december-29/news-story/7b99c0756da8c5f20bfa64c79209c503",
+    "https://www.themercury.com.au/news/tasmania/hyperlocal/everybody-appearing-at-hobart-magistrates-court-tuesday-december-29/news-story/e233c56ac4c3780179e23550e2d69574"
+   ],
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "headlines": [
+    "Everybody appearing at Mackay Magistrates Court, Tuesday, December 29",
+    "Everybody appearing at Hobart Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.787334,
+   "cards": [
+    1660,
+    2046
+   ],
+   "links": [
+    "https://www.themercury.com.au/news/tasmania/hyperlocal/everybody-appearing-at-hobart-magistrates-court-monday-december-28/news-story/542e2461bc2298da6fa40a4f7bf2e52d",
+    "https://www.couriermail.com.au/news/queensland/mackay/hyperlocal/everybody-appearing-at-mackay-magistrates-court-tuesday-december-29/news-story/7b99c0756da8c5f20bfa64c79209c503"
+   ],
+   "outlets": [
+    "mercury",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Everybody appearing at Hobart Magistrates Court, Monday, December 28",
+    "Everybody appearing at Mackay Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.743031,
+   "cards": [
+    2046,
+    2114
+   ],
+   "links": [
+    "https://www.couriermail.com.au/news/queensland/mackay/hyperlocal/everybody-appearing-at-mackay-magistrates-court-tuesday-december-29/news-story/7b99c0756da8c5f20bfa64c79209c503",
+    "https://www.themercury.com.au/news/tasmania/hyperlocal/everybody-appearing-at-launceston-magistrates-court-tuesday-december-29/news-story/195616db9ea0960d82f74756bcb88997"
+   ],
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "headlines": [
+    "Everybody appearing at Mackay Magistrates Court, Tuesday, December 29",
+    "Everybody appearing at Launceston Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.743031,
+   "cards": [
+    1663,
+    2046
+   ],
+   "links": [
+    "https://www.themercury.com.au/news/tasmania/hyperlocal/everybody-appearing-at-launceston-magistrates-court-monday-december-28/news-story/8105858b53c088d272cc777180ac7967",
+    "https://www.couriermail.com.au/news/queensland/mackay/hyperlocal/everybody-appearing-at-mackay-magistrates-court-tuesday-december-29/news-story/7b99c0756da8c5f20bfa64c79209c503"
+   ],
+   "outlets": [
+    "mercury",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Everybody appearing at Launceston Magistrates Court, Monday, December 28",
+    "Everybody appearing at Mackay Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.735975,
+   "cards": [
+    1836,
+    1993
+   ],
+   "links": [
+    "https://www.theaustralian.com.au/news/afl-star-missing-after-a-boating-incident/video/66f499f0e6775e4e200e821e9f79fbac",
+    "https://www.couriermail.com.au/sport/afl/afl-player-missing-after-a-boating-incident/video/e1984adc7e5cb2778db9e808b5005917"
+   ],
+   "outlets": [
+    "the-australian",
+    "courier-mail"
+   ],
+   "headlines": [
+    "AFL star missing after a boating incident",
+    "AFL player missing after a boating incident"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_rare_entity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.711301,
+   "cards": [
+    835,
+    1063
+   ],
+   "links": [
+    "https://www.themercury.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+    "https://www.adelaidenow.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61"
+   ],
+   "outlets": [
+    "mercury",
+    "advertiser"
+   ],
+   "headlines": [
+    "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape",
+    "Police hunt rider after tunnel escape"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.698164,
+   "cards": [
+    29,
+    154
+   ],
+   "links": [
+    "https://www.dailytelegraph.com.au/business/work/leaders-companies/finance-cybersecurity-live-smarttraveller-warns-travellers-may-lose-access-to-money/live-coverage/8798c3a9c97d3b42770b03db3720011d",
+    "https://www.adelaidenow.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "daily-telegraph",
+    "advertiser"
+   ],
+   "headlines": [
+    "Finance, cybersecurity live: Iran fury as France accuses Tehran of massive hack",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "veto": "place_conflict:france_vs_iran"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place"
+  },
+  {
+   "similarity": 0.698164,
+   "cards": [
+    29,
+    155
+   ],
+   "links": [
+    "https://www.dailytelegraph.com.au/business/work/leaders-companies/finance-cybersecurity-live-smarttraveller-warns-travellers-may-lose-access-to-money/live-coverage/8798c3a9c97d3b42770b03db3720011d",
+    "https://www.couriermail.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "daily-telegraph",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Finance, cybersecurity live: Iran fury as France accuses Tehran of massive hack",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "veto": "place_conflict:france_vs_iran"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place"
+  },
+  {
+   "similarity": 0.698164,
+   "cards": [
+    29,
+    157
+   ],
+   "links": [
+    "https://www.dailytelegraph.com.au/business/work/leaders-companies/finance-cybersecurity-live-smarttraveller-warns-travellers-may-lose-access-to-money/live-coverage/8798c3a9c97d3b42770b03db3720011d",
+    "https://www.heraldsun.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "daily-telegraph",
+    "herald-sun"
+   ],
+   "headlines": [
+    "Finance, cybersecurity live: Iran fury as France accuses Tehran of massive hack",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "veto": "place_conflict:france_vs_iran"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place"
+  },
+  {
+   "similarity": 0.698164,
+   "cards": [
+    29,
+    153
+   ],
+   "links": [
+    "https://www.dailytelegraph.com.au/business/work/leaders-companies/finance-cybersecurity-live-smarttraveller-warns-travellers-may-lose-access-to-money/live-coverage/8798c3a9c97d3b42770b03db3720011d",
+    "https://www.themercury.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952"
+   ],
+   "outlets": [
+    "daily-telegraph",
+    "mercury"
+   ],
+   "headlines": [
+    "Finance, cybersecurity live: Iran fury as France accuses Tehran of massive hack",
+    "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "veto": "place_conflict:france_vs_iran"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "place"
+  },
+  {
+   "similarity": 0.694719,
+   "cards": [
+    2009,
+    2036
+   ],
+   "links": [
+    "https://www.adelaidenow.com.au/messenger/city/hyperlocal/everybody-appearing-at-adelaide-magistrates-court-tuesday-december-29/news-story/fc5d493fc10e1946a5207f082a18c660",
+    "https://www.couriermail.com.au/news/queensland/bundaberg/hyperlocal/everybody-appearing-at-bundaberg-magistrates-court-tuesday-december-29/news-story/c4db350383563de44cddd2fcc95d2146"
+   ],
+   "outlets": [
+    "advertiser",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Adelaide Magistrates Court list, Tuesday, December 29 | The Advertiser",
+    "Bundaberg Magistrates Court list"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "veto": "piece_opinion_veto:opinion_vs_straight_news"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.68449,
+   "cards": [
+    1666,
+    2009
+   ],
+   "links": [
+    "https://www.themercury.com.au/news/north-west-coast/hyperlocal/everybody-appearing-at-devonport-magistrates-court-monday-december-28/news-story/ebed2592da04aeb55990932240d040d5",
+    "https://www.adelaidenow.com.au/messenger/city/hyperlocal/everybody-appearing-at-adelaide-magistrates-court-tuesday-december-29/news-story/fc5d493fc10e1946a5207f082a18c660"
+   ],
+   "outlets": [
+    "mercury",
+    "advertiser"
+   ],
+   "headlines": [
+    "Devonport Magistrates Court list, Monday, December 28",
+    "Adelaide Magistrates Court list, Tuesday, December 29 | The Advertiser"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "veto": "piece_opinion_veto:straight_news_vs_opinion"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.679088,
+   "cards": [
+    2047,
+    2106
+   ],
+   "links": [
+    "https://www.couriermail.com.au/questnews/redlands/hyperlocal/everybody-appearing-at-pine-rivers-magistrates-court-tuesday-december-29/news-story/ecfc59b1e8f877039f95a16e1735f5fc",
+    "https://www.themercury.com.au/news/tasmania/hyperlocal/everybody-appearing-at-hobart-magistrates-court-tuesday-december-29/news-story/e233c56ac4c3780179e23550e2d69574"
+   ],
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "headlines": [
+    "Everybody appearing at Pine Rivers Magistrates Court, Tuesday, December 29",
+    "Everybody appearing at Hobart Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.679088,
+   "cards": [
+    1660,
+    2047
+   ],
+   "links": [
+    "https://www.themercury.com.au/news/tasmania/hyperlocal/everybody-appearing-at-hobart-magistrates-court-monday-december-28/news-story/542e2461bc2298da6fa40a4f7bf2e52d",
+    "https://www.couriermail.com.au/questnews/redlands/hyperlocal/everybody-appearing-at-pine-rivers-magistrates-court-tuesday-december-29/news-story/ecfc59b1e8f877039f95a16e1735f5fc"
+   ],
+   "outlets": [
+    "mercury",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Everybody appearing at Hobart Magistrates Court, Monday, December 28",
+    "Everybody appearing at Pine Rivers Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.648659,
+   "cards": [
+    1072,
+    1306
+   ],
+   "links": [
+    "https://www.themercury.com.au/business/agribusiness/revealed-the-300m-deal-topping-australias-biggest-farm-sales/news-story/d28228ea3b1798dd043af441730666b9",
+    "https://www.dailytelegraph.com.au/business/agribusiness/revealed-the-300m-deal-topping-australias-biggest-farm-sales/news-story/d28228ea3b1798dd043af441730666b9"
+   ],
+   "outlets": [
+    "mercury",
+    "daily-telegraph"
+   ],
+   "headlines": [
+    "Revealed: The $300m deal topping Australia\u2019s biggest farm sales",
+    "Revealed: The $300m NSW deal topping Australia\u2019s farm sales"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.642067,
+   "cards": [
+    683,
+    1107
+   ],
+   "links": [
+    "https://thewest.com.au/politics/state-politics/ai-safety-cameras-on-mitchell-freeway-catch-more-than-2600-wa-drivers-in-first-two-weeks-of-fines-c-23341716",
+    "https://www.smh.com.au/national/ai-cameras-catch-2000-perth-drivers-in-two-weeks-20261227-p61oxs.html"
+   ],
+   "outlets": [
+    "the-west-australian",
+    "smh"
+   ],
+   "headlines": [
+    "AI safety cameras on Mitchell Freeway catch more than 2600 WA drivers in first two weeks of fines",
+    "AI cameras catch 2000 Perth drivers in two weeks"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.640876,
+   "cards": [
+    2047,
+    2114
+   ],
+   "links": [
+    "https://www.couriermail.com.au/questnews/redlands/hyperlocal/everybody-appearing-at-pine-rivers-magistrates-court-tuesday-december-29/news-story/ecfc59b1e8f877039f95a16e1735f5fc",
+    "https://www.themercury.com.au/news/tasmania/hyperlocal/everybody-appearing-at-launceston-magistrates-court-tuesday-december-29/news-story/195616db9ea0960d82f74756bcb88997"
+   ],
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "headlines": [
+    "Everybody appearing at Pine Rivers Magistrates Court, Tuesday, December 29",
+    "Everybody appearing at Launceston Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.640876,
+   "cards": [
+    1663,
+    2047
+   ],
+   "links": [
+    "https://www.themercury.com.au/news/tasmania/hyperlocal/everybody-appearing-at-launceston-magistrates-court-monday-december-28/news-story/8105858b53c088d272cc777180ac7967",
+    "https://www.couriermail.com.au/questnews/redlands/hyperlocal/everybody-appearing-at-pine-rivers-magistrates-court-tuesday-december-29/news-story/ecfc59b1e8f877039f95a16e1735f5fc"
+   ],
+   "outlets": [
+    "mercury",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Everybody appearing at Launceston Magistrates Court, Monday, December 28",
+    "Everybody appearing at Pine Rivers Magistrates Court, Tuesday, December 29"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.62913,
+   "cards": [
+    302,
+    1198
+   ],
+   "links": [
+    "https://www.heraldsun.com.au/news/victoria/supr-cyber-attack-exposes-credit-card-details-of-more-than-32000-shoppers/news-story/32a4ada034963a00bb3065dd576c5ec5",
+    "https://www.adelaidenow.com.au/technology/online/credit-card-details-of-more-than-18000-electrolux-customers-stolen/news-story/4bb952e2a4b09505c5778c7227a2603c"
+   ],
+   "outlets": [
+    "herald-sun",
+    "advertiser"
+   ],
+   "headlines": [
+    "Supr\u00e9 cyber attack exposes credit card details of more than 32,000 shoppers",
+    "Credit card details of more than 18,000 Electrolux customers stolen"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.628995,
+   "cards": [
+    1997,
+    2139
+   ],
+   "links": [
+    "https://www.theaustralian.com.au/business/australian-gas-buyers-face-surprise-geopolitical-risk-after-cuba-strikes-by-trump/news-story/4981eece426963b683eebbe6cc6473cb",
+    "https://www.couriermail.com.au/business/australian-gas-buyers-face-surprise-geopolitical-risk-after-cuba-strikes-by-trump/news-story/4981eece426963b683eebbe6cc6473cb"
+   ],
+   "outlets": [
+    "the-australian",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Australian gas buyers face surprise geopolitical risk after Cuba strikes by Trump",
+    "Australian gas buyers face new geopolitical risk after Cuba strikes"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "veto": "place_conflict:united_states_vs_cuba"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.624949,
+   "cards": [
+    1404,
+    1419
+   ],
+   "links": [
+    "https://thewest.com.au/politics/trump-to-allow-china-ai-chip-export-bill-to-become-law-c-23345458",
+    "https://www.theaustralian.com.au/news/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law/video/e5c7d61b25f6b683d90d86160717f282"
+   ],
+   "outlets": [
+    "the-west-australian",
+    "the-australian"
+   ],
+   "headlines": [
+    "Trump to allow China AI chip export bill to become law",
+    "Trump will not sign China AI chip bill but will let it become law"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_rare_entity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.622319,
+   "cards": [
+    1391,
+    1596
+   ],
+   "links": [
+    "https://www.heraldsun.com.au/news/south-australia/from-sandboards-to-charity-clay-bertrams-community-spirit-earns-port-lincolns-top-youth-honour/news-story/9d05b972afa1ee971162a4fa049696ba",
+    "https://www.adelaidenow.com.au/news/south-australia/from-sandboards-to-charity-clay-bertrams-community-spirit-earns-port-lincolns-top-youth-honour/news-story/9d05b972afa1ee971162a4fa049696ba"
+   ],
+   "outlets": [
+    "herald-sun",
+    "advertiser"
+   ],
+   "headlines": [
+    "From sandboards to charity: Clay Bertram\u2019s community spirit earns Port Lincoln\u2019s top youth honour",
+    "He started a business at 10 \u2014 now his sales help save lives"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "action"
+  },
+  {
+   "similarity": 0.619683,
+   "cards": [
+    1802,
+    2096
+   ],
+   "links": [
+    "https://www.couriermail.com.au/business/battery-blaze-grounds-ev-truck-fleet-28m-wiped-off-shares/news-story/b703b17f229459f07620501dcaa841d2",
+    "https://www.theaustralian.com.au/business/technology/ev-firm-janus-electric-grounds-aussie-fleet-after-truck-battery-fire-and-securing-up-to-261m-from-taxpayers/news-story/81e627298d2e82de2aa46a0ee80867ea"
+   ],
+   "outlets": [
+    "courier-mail",
+    "the-australian"
+   ],
+   "headlines": [
+    "Battery blaze grounds EV truck fleet, $28m wiped off shares",
+    "EV company grounds entire fleet after truck battery fire"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.615406,
+   "cards": [
+    1666,
+    2036
+   ],
+   "links": [
+    "https://www.themercury.com.au/news/north-west-coast/hyperlocal/everybody-appearing-at-devonport-magistrates-court-monday-december-28/news-story/ebed2592da04aeb55990932240d040d5",
+    "https://www.couriermail.com.au/news/queensland/bundaberg/hyperlocal/everybody-appearing-at-bundaberg-magistrates-court-tuesday-december-29/news-story/c4db350383563de44cddd2fcc95d2146"
+   ],
+   "outlets": [
+    "mercury",
+    "courier-mail"
+   ],
+   "headlines": [
+    "Devonport Magistrates Court list, Monday, December 28",
+    "Bundaberg Magistrates Court list"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  },
+  {
+   "similarity": 0.61282,
+   "cards": [
+    1791,
+    1828
+   ],
+   "links": [
+    "https://www.couriermail.com.au/news/national/afl-star-jarman-impey-dies-in-boat-crash-months-after-welcoming-baby-boy/news-story/e977e395bdbc869a7dd91cb66c4c8aac",
+    "https://www.heraldsun.com.au/sport/afl-star-jarman-impey-dies-in-boat-crash-months-after-welcoming-baby-boy/news-story/e977e395bdbc869a7dd91cb66c4c8aac"
+   ],
+   "outlets": [
+    "courier-mail",
+    "herald-sun"
+   ],
+   "headlines": [
+    "AFL star Jarman Impey dies in boat crash months after welcoming baby boy",
+    "AFL star Jarman Impey final social media post after welcoming baby boy months before he died"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_rare_entity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.612145,
+   "cards": [
+    699,
+    1036
+   ],
+   "links": [
+    "https://www.adelaidenow.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb",
+    "https://www.smh.com.au/national/australian-sport-s-biggest-power-couple-announce-engagement-20261227-p61oxi.html"
+   ],
+   "outlets": [
+    "advertiser",
+    "smh"
+   ],
+   "headlines": [
+    "\u2018Hi, this is my fiance\u2019: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+    "Australian sport\u2019s biggest power couple announce engagement"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_rare_entity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.598007,
+   "cards": [
+    720,
+    921
+   ],
+   "links": [
+    "https://www.couriermail.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846",
+    "https://www.themercury.com.au/news/breaking-news/police-arrest-driver-after-man-allegedly-stabbed-in-chest-with-spear-gun/news-story/8df6fdb002c7cc04fff332eae80dd846"
+   ],
+   "outlets": [
+    "courier-mail",
+    "mercury"
+   ],
+   "headlines": [
+    "Police arrest driver after man allegedly stabbed in chest with spear gun",
+    "Man stabbed in chest with spear gun, cops"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.594813,
+   "cards": [
+    1795,
+    2018
+   ],
+   "links": [
+    "https://www.heraldsun.com.au/news/opinion/morrow-bad-guys-dont-play-by-the-rules-so-spare-me-your-international-law/news-story/ab9f0d94381a21f967210ceaa159011e",
+    "https://www.dailytelegraph.com.au/news/opinion/morrow-bad-guys-dont-play-by-the-rules-so-spare-me-your-international-law/news-story/ab9f0d94381a21f967210ceaa159011e"
+   ],
+   "outlets": [
+    "herald-sun",
+    "daily-telegraph"
+   ],
+   "headlines": [
+    "Morrow: Bad guys don\u2019t play by the rules, so spare me your \u2018international law\u2019",
+    "James Morrow: Bad guys don\u2019t play by the rules, so spare me your \u2018international law\u2019"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_identity"
+   },
+   "fieldConstraintPass": true,
+   "fieldConstraintFail": ""
+  },
+  {
+   "similarity": 0.588794,
+   "cards": [
+    699,
+    851
+   ],
+   "links": [
+    "https://www.adelaidenow.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb",
+    "https://thewest.com.au/sport/soccer/sports-royalty-cleary-and-fowler-announce-engagement-c-23343461"
+   ],
+   "outlets": [
+    "advertiser",
+    "the-west-australian"
+   ],
+   "headlines": [
+    "\u2018Hi, this is my fiance\u2019: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+    "Sports royalty Cleary and Fowler announce engagement"
+   ],
+   "mergePredicate": {
+    "decision": "no_merge",
+    "reason": "no_shared_rare_entity"
+   },
+   "fieldConstraintPass": false,
+   "fieldConstraintFail": "subject"
+  }
+ ],
+ "selectedThreshold": 0.6,
+ "selectedThresholdReason": "Lowest swept threshold that passes the unchanged guard with recall 32/81 and 29/68, wrong 4/14, largest 7, max outlet 1, card gate PASS. Threshold 0.5 fails wrong corrected > 4; 0.8 gives no recall gain."
+}

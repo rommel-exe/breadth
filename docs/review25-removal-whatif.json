@@ -3050,5 +3050,6 @@
    }
   }
  ],
- "whatIfResolutionNote": "G6 readable subset (smh, the-age, the-west-australian) agrees with recovered fields. Strict recall stays 29/81 and 26/68 because the-australian card remains single. If G6 counts as resolved while that card stays single: 30/81 and 27/68."
+ "whatIfResolutionNote": "G6 readable subset (smh, the-age, the-west-australian) agrees with recovered fields. Strict recall stays 29/81 and 26/68 because the-australian card remains single. If G6 counts as resolved while that card stays single: 30/81 and 27/68.",
+ "measuredBeforeFreezeNote": "This what-if was measured before Decision 1 froze the A4 tie input; the frozen default is 31/81 and 28/68. The what-if stays report-only and must not enter the default path."
 }

@@ -80,3 +80,5 @@ Baseline note: the earlier committed docs measured 31/81 and 28/68. With the ful
 | G23 | the-australian | none | 2/3 | unresolved | too_few_readable_cards | unresolved | too_few_readable_cards |
 
 The JSON file has the exact per-group link lists, outlet sets and field details.
+
+Note: measured before Decision 1 froze the A4 tie input. The frozen default is 31/81 and 28/68. This what-if stays report-only and must not enter the default path.
