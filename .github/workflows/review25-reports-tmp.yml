@@ -1,0 +1,35 @@
+name: Review 25 reports temp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish reports to main and fetch/bodytext
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cat .github/bp/report.* | tr -d '\n' | base64 -d > /tmp/reports_bundle.tgz
+          rm -rf /tmp/reports && mkdir -p /tmp/reports
+          tar xzf /tmp/reports_bundle.tgz -C /tmp/reports
+          ls -l /tmp/reports
+          git checkout -B main origin/main
+          cp /tmp/reports/review25-* docs/
+          git add docs/review25-six-group-fetch-counts.md docs/review25-six-group-fetch-counts.json docs/review25-text-fields-table.md docs/review25-text-fields-table.json
+          git commit -m "Add Review 25 six-group fetch counts and 18-group text-field table"
+          for i in 1 2 3 4 5; do git push origin HEAD:main && break; git pull --rebase origin main || true; done
+          rm -rf .github/bp .github/workflows/review25-reports-tmp.yml
+          git add -A .github/bp .github/workflows/review25-reports-tmp.yml
+          git commit -m "Remove temporary Review 25 reports workflow files"
+          for i in 1 2 3 4 5; do git push origin HEAD:main && break; git pull --rebase origin main || true; done
+          git checkout -B fetch/bodytext origin/fetch/bodytext
+          cp /tmp/reports/review25-* docs/
+          git add docs/review25-six-group-fetch-counts.md docs/review25-six-group-fetch-counts.json docs/review25-text-fields-table.md docs/review25-text-fields-table.json
+          git commit -m "Add Review 25 six-group fetch counts and 18-group text-field table"
+          for i in 1 2 3 4 5; do git push origin HEAD:fetch/bodytext && break; git pull --rebase origin fetch/bodytext || true; done
