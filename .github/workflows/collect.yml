@@ -25,7 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    timeout-minutes: 10
+    # A run was killed at the old 10 minute limit before it could commit, so
+    # the site stopped updating. 25 minutes is a safety net; the collector
+    # itself must stay well under it (see docs/collect-timing.md).
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
