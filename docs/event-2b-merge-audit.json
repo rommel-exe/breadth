@@ -3,58 +3,57 @@
  "review": 11,
  "checker": "tools/event2b_review10_checker.py (default unlabelled; positive same action/object/place/day required)",
  "handPass": "existing named hand rows from docs/event-2b-pair-truth.json",
- "totalMergedPairs": 1916,
- "labelledMergedPairs": 1916,
+ "totalMergedPairs": 2000,
+ "labelledMergedPairs": 2000,
  "coverage": 1.0,
  "handRows": 370,
  "handWrongPairs": 0,
- "independentRows": 609,
+ "independentRows": 692,
  "independentWrongPairs": 14,
- "independentUnlabelled": 526,
+ "independentUnlabelled": 609,
  "wrongMergedPairs": 4,
  "wrongMergedPairsRaw": 14,
  "wrongMergedPairsCorrected": 4,
- "unlabelledMergedPairs": 526,
+ "unlabelledMergedPairs": 609,
  "pairPrecisionHand": 1.0,
- "pairPrecisionIndependent": 0.11330049261083741,
- "cards": 467,
- "cardsSingleEvent": 347,
- "cardPrecision": 0.7430406852248393,
- "cardsSingleEventNew": 466,
- "cardPrecisionNew": 0.9978586723768736,
+ "pairPrecisionIndependent": 0.0997109826589595,
+ "cards": 466,
+ "cardsSingleEvent": 340,
+ "cardPrecision": 0.7296137339055794,
+ "cardsSingleEventNew": 460,
+ "cardPrecisionNew": 0.9871244635193133,
  "cardDayWindowDays": 2,
- "confirmedBadCardsOld": 155,
- "confirmedBadCardsNew": 1,
- "badCardsNewAll": 1,
- "cardsUnknownNew": 58,
+ "confirmedBadCardsOld": 158,
+ "confirmedBadCardsNew": 4,
+ "badCardsNewAll": 6,
+ "cardsUnknownNew": 66,
  "cardsLiveNew": 3,
  "cardsPairWrongNew": 5,
- "cardsSingleEventHighConfidenceNew": 409,
- "cardPrecisionConfirmedOld": 0.6524663677130045,
- "cardPrecisionConfirmedNew": 0.9977578475336323,
- "sameHeadlinePairs": 937,
- "confirmedPairs": 1390,
+ "cardsSingleEventHighConfidenceNew": 400,
+ "cardPrecisionConfirmedOld": 0.6433408577878104,
+ "cardPrecisionConfirmedNew": 0.9909706546275395,
+ "sameHeadlinePairs": 938,
+ "confirmedPairs": 1391,
  "confirmedWrong": 14,
- "confirmedPrecision": 0.9899280575539569,
- "cardPrecisionConfirmed": 0.6524663677130045,
- "cardsAllSameHeadline": 395,
- "recallReal84": 30,
+ "confirmedPrecision": 0.9899352983465133,
+ "cardPrecisionConfirmed": 0.6433408577878104,
+ "cardsAllSameHeadline": 387,
+ "recallReal84": 31,
  "realGroups": 81,
  "recall68": 28,
  "realGroups68": 68,
  "diagnosisCounts": {
   "field_missing_one_side": 8,
   "field_absent_both": 8,
-  "vetoed:place_conflict": 8,
+  "no_candidate:time_window": 4,
   "field_conflict:action": 7,
+  "vetoed:place_conflict": 7,
   "vetoed:piece_live_blog": 7,
   "vetoed:waterway_conflict": 2,
   "no_candidate:no_shared_identity": 1,
   "vetoed:piece_opinion": 3,
   "no_record": 1,
-  "vetoed:victim_type": 2,
-  "vetoed:event_kind": 2,
-  "no_candidate:time_window": 2
+  "vetoed:event_kind": 2
  },
  "pairs": [
   {
@@ -1007,7 +1006,7 @@
    "outletA": "the-west-australian",
    "titleB": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
    "outletB": "smh",
-   "cardId": "ev_310e303bdb3d",
+   "cardId": "ev_c90dadfaab89",
    "dayA": "2026-12-24",
    "dayB": "2026-12-25",
    "fieldsA": {
@@ -1057,7 +1056,7 @@
    "outletA": "the-west-australian",
    "titleB": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
    "outletB": "the-age",
-   "cardId": "ev_310e303bdb3d",
+   "cardId": "ev_c90dadfaab89",
    "dayA": "2026-12-24",
    "dayB": "2026-12-25",
    "fieldsA": {
@@ -1100,6 +1099,199 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
+   "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241')",
+   "linkA": "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
+   "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+   "outletA": "the-west-australian",
+   "titleB": "Russia and Ukraine launch mutual attacks post-ceasefire",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-26",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine",
+     "hierarchy:europe,ukraine"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "kyiv",
+     "hierarchy:europe,ukraine"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
+   "linkA": "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387",
+   "linkB": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
+   "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+   "outletA": "the-west-australian",
+   "titleB": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
+   "outletB": "guardian-au",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6')",
+   "linkA": "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387",
+   "linkB": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
+   "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+   "outletA": "the-west-australian",
+   "titleB": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
+   "outletB": "the-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772')",
+   "linkA": "https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
+   "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+   "outletA": "the-west-australian",
+   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html', 'https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html')",
    "linkA": "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
    "linkB": "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
@@ -1107,7 +1299,7 @@
    "outletA": "smh",
    "titleB": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
    "outletB": "the-age",
-   "cardId": "ev_310e303bdb3d",
+   "cardId": "ev_c90dadfaab89",
    "dayA": "2026-12-25",
    "dayB": "2026-12-25",
    "fieldsA": {
@@ -1148,6 +1340,667 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241', 'https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html')",
+   "linkA": "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
+   "titleA": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
+   "outletA": "smh",
+   "titleB": "Russia and Ukraine launch mutual attacks post-ceasefire",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-26",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine",
+     "hierarchy:europe,ukraine"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "kyiv",
+     "hierarchy:europe,ukraine"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
+   "linkA": "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "linkB": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
+   "titleA": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
+   "outletA": "smh",
+   "titleB": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
+   "outletB": "guardian-au",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html', 'https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6')",
+   "linkA": "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "linkB": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
+   "titleA": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
+   "outletA": "smh",
+   "titleB": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
+   "outletB": "the-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772', 'https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html')",
+   "linkA": "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
+   "titleA": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
+   "outletA": "smh",
+   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241', 'https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html')",
+   "linkA": "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
+   "titleA": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
+   "outletA": "the-age",
+   "titleB": "Russia and Ukraine launch mutual attacks post-ceasefire",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-26",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine",
+     "hierarchy:europe,ukraine"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "kyiv",
+     "hierarchy:europe,ukraine"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
+   "linkA": "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "linkB": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
+   "titleA": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
+   "outletA": "the-age",
+   "titleB": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
+   "outletB": "guardian-au",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html', 'https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6')",
+   "linkA": "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "linkB": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
+   "titleA": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
+   "outletA": "the-age",
+   "titleB": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
+   "outletB": "the-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772', 'https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html')",
+   "linkA": "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
+   "titleA": "The theatre was bombed, but Ukraine\u2019s Christmas show will go on",
+   "outletA": "the-age",
+   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
+   "linkA": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
+   "linkB": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
+   "titleA": "Russia and Ukraine launch mutual attacks post-ceasefire",
+   "outletA": "the-west-australian",
+   "titleB": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
+   "outletB": "guardian-au",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "kyiv"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241', 'https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6')",
+   "linkA": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
+   "linkB": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
+   "titleA": "Russia and Ukraine launch mutual attacks post-ceasefire",
+   "outletA": "the-west-australian",
+   "titleB": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
+   "outletB": "the-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "kyiv",
+     "hierarchy:europe,ukraine"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "ukraine",
+     "hierarchy:europe,ukraine"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772', 'https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241')",
+   "linkA": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
+   "titleA": "Russia and Ukraine launch mutual attacks post-ceasefire",
+   "outletA": "the-west-australian",
+   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "kyiv"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
+   "linkA": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
+   "linkB": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
+   "titleA": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
+   "outletA": "guardian-au",
+   "titleB": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
+   "outletB": "the-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "death",
+     "injury",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
+   "linkA": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
+   "titleA": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
+   "outletA": "guardian-au",
+   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772', 'https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6')",
+   "linkA": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
+   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
+   "titleA": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
+   "outletA": "the-australian",
+   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c90dadfaab89",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "death",
+     "injury",
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "ukraine"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": [
+     "killed"
+    ]
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "hand",
+   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
    "pairId": "('https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256', 'https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket')",
@@ -1235,7 +2088,7 @@
    "outletA": "afr",
    "titleB": "Vietjet lands first plane in Brisbane as new domestic carrier eyes 2027 launch to rival Qantas",
    "outletB": "the-west-australian",
-   "cardId": "ev_f482bbaa4a3a",
+   "cardId": "ev_1e2afe4c8d04",
    "dayA": "2026-12-24",
    "dayB": "2026-12-24",
    "fieldsA": {
@@ -1277,7 +2130,7 @@
    "outletA": "afr",
    "titleB": "Vietjet Australia to chase Qantas and Virgin\u2019s corporate customers with plans for at least 10 jets",
    "outletB": "the-west-australian",
-   "cardId": "ev_f482bbaa4a3a",
+   "cardId": "ev_1e2afe4c8d04",
    "dayA": "2026-12-24",
    "dayB": "2026-12-25",
    "fieldsA": {
@@ -1312,6 +2165,90 @@
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
   },
   {
+   "pairId": "('https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9', 'https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html')",
+   "linkA": "https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9",
+   "linkB": "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "titleA": "VietJet Australia\u2019s first plane arrives to take on Qantas and Virgin",
+   "outletA": "afr",
+   "titleB": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outletB": "smh",
+   "cardId": "ev_1e2afe4c8d04",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "plane"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9', 'https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html')",
+   "linkA": "https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9",
+   "linkB": "https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "titleA": "VietJet Australia\u2019s first plane arrives to take on Qantas and Virgin",
+   "outletA": "afr",
+   "titleB": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outletB": "the-age",
+   "cardId": "ev_1e2afe4c8d04",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "plane"
+    ],
+    "place": [],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, place, day; no conflict found."
+  },
+  {
    "pairId": "('https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675', 'https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564')",
    "linkA": "https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564",
    "linkB": "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
@@ -1319,7 +2256,7 @@
    "outletA": "the-west-australian",
    "titleB": "Vietjet Australia to chase Qantas and Virgin\u2019s corporate customers with plans for at least 10 jets",
    "outletB": "the-west-australian",
-   "cardId": "ev_f482bbaa4a3a",
+   "cardId": "ev_1e2afe4c8d04",
    "dayA": "2026-12-24",
    "dayB": "2026-12-25",
    "fieldsA": {
@@ -1356,6 +2293,230 @@
    "verdict": "unlabelled",
    "verdictSource": "independent",
    "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564', 'https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html')",
+   "linkA": "https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564",
+   "linkB": "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "titleA": "Vietjet lands first plane in Brisbane as new domestic carrier eyes 2027 launch to rival Qantas",
+   "outletA": "the-west-australian",
+   "titleB": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outletB": "smh",
+   "cardId": "ev_1e2afe4c8d04",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "plane"
+    ],
+    "place": [
+     "brisbane",
+     "hierarchy:australia,oceania"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia",
+     "hierarchy:australia,oceania"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564', 'https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html')",
+   "linkA": "https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564",
+   "linkB": "https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "titleA": "Vietjet lands first plane in Brisbane as new domestic carrier eyes 2027 launch to rival Qantas",
+   "outletA": "the-west-australian",
+   "titleB": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outletB": "the-age",
+   "cardId": "ev_1e2afe4c8d04",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "plane"
+    ],
+    "place": [
+     "brisbane",
+     "hierarchy:australia,oceania"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia",
+     "hierarchy:australia,oceania"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675', 'https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html')",
+   "linkA": "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
+   "linkB": "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "titleA": "Vietjet Australia to chase Qantas and Virgin\u2019s corporate customers with plans for at least 10 jets",
+   "outletA": "the-west-australian",
+   "titleB": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outletB": "smh",
+   "cardId": "ev_1e2afe4c8d04",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "plane"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675', 'https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html')",
+   "linkA": "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
+   "linkB": "https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "titleA": "Vietjet Australia to chase Qantas and Virgin\u2019s corporate customers with plans for at least 10 jets",
+   "outletA": "the-west-australian",
+   "titleB": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outletB": "the-age",
+   "cardId": "ev_1e2afe4c8d04",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "plane"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html', 'https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html')",
+   "linkA": "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "linkB": "https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outletA": "smh",
+   "titleB": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "outletB": "the-age",
+   "cardId": "ev_1e2afe4c8d04",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "announcement"
+    ],
+    "object": [
+     "flight"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
    "pairId": "('https://www.adelaidenow.com.au/news/world/europe/ukraine-and-russia-hold-delicate-christmas-ceasefire-as-both-sides-exchange-war-dead/news-story/634c887ba149d34bc256bb9e7f0ab896', 'https://www.heraldsun.com.au/news/world/europe/ukraine-and-russia-hold-delicate-christmas-ceasefire-as-both-sides-exchange-war-dead/news-story/634c887ba149d34bc256bb9e7f0ab896')",
@@ -9533,6 +10694,136 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925', 'https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486')",
+   "linkA": "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+   "linkB": "https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486",
+   "titleA": "Australia make four changes for Boxing Day Test",
+   "outletA": "the-west-australian",
+   "titleB": "How Australia won the Pacific Islands contest \u2013 for now",
+   "outletB": "the-australian",
+   "cardId": "ev_040ce812d25f",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-24",
+   "fieldsA": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "australia"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "match"
+    ],
+    "object": [],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925', 'https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4')",
+   "linkA": "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+   "linkB": "https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4",
+   "titleA": "Australia make four changes for Boxing Day Test",
+   "outletA": "the-west-australian",
+   "titleB": "The postcode lottery behind Australia\u2019s summer power bills",
+   "outletB": "afr",
+   "cardId": "ev_040ce812d25f",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "match_result"
+    ],
+    "object": [
+     "australia"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "charge",
+     "match"
+    ],
+    "object": [
+     "running"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4', 'https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486')",
+   "linkA": "https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486",
+   "linkB": "https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4",
+   "titleA": "How Australia won the Pacific Islands contest \u2013 for now",
+   "outletA": "the-australian",
+   "titleB": "The postcode lottery behind Australia\u2019s summer power bills",
+   "outletB": "afr",
+   "cardId": "ev_040ce812d25f",
+   "dayA": "2026-12-24",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "match"
+    ],
+    "object": [],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-24",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "charge",
+     "match"
+    ],
+    "object": [
+     "running"
+    ],
+    "place": [
+     "australia"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
    "pairId": "('https://thewest.com.au/news/christmas/messages-of-hope-abound-amid-christmas-unease-c-23339937', 'https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx')",
    "linkA": "https://thewest.com.au/news/christmas/messages-of-hope-abound-amid-christmas-unease-c-23339937",
    "linkB": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
@@ -12854,6 +14145,1968 @@
      "sydney"
     ],
     "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223', 'https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletB": "courier-mail",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-26",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-26",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3', 'https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletB": "courier-mail",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "courier-mail",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "mercury",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338', 'https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338', 'https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338', 'https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/king-tides-swamp-qld-coastal-roads-as-cyclone-threat-eases-heatwave-looms/news-story/32e1be8799d1046e4a773fa9a5a31338",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Cyclone threat ramps up as Qld cops weather triple-whammy",
+   "outletA": "courier-mail",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-25",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-25",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "linkB": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "titleA": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletA": "courier-mail",
+   "titleB": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletB": "the-west-australian",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-26",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3', 'https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "linkB": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "titleA": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletA": "courier-mail",
+   "titleB": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletB": "courier-mail",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "linkB": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletA": "courier-mail",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "courier-mail",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "linkB": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletA": "courier-mail",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "mercury",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223', 'https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "linkB": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletA": "courier-mail",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223', 'https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "linkB": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletA": "courier-mail",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223', 'https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "linkB": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletA": "courier-mail",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-queensland-braces-for-category-2-cyclone-destructive-winds-and-flash-flooding/news-story/444fe3e9d15b13790c570db38b2b2223",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Far North Queensland braces for Category 1 cyclone, damaging winds and flash flooding",
+   "outletA": "courier-mail",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queenslanders"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3')",
+   "linkA": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "linkB": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "titleA": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletA": "the-west-australian",
+   "titleB": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletB": "courier-mail",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "linkB": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletA": "the-west-australian",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "courier-mail",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "linkB": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletA": "the-west-australian",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "mercury",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "linkB": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletA": "the-west-australian",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "linkB": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletA": "the-west-australian",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "linkB": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletA": "the-west-australian",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Far North Queensland braces for possible first cyclone of the season as heatwave drives fire danger in southeast",
+   "outletA": "the-west-australian",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-26",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "linkB": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletA": "courier-mail",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "courier-mail",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "linkB": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletA": "courier-mail",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "mercury",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3', 'https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "linkB": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletA": "courier-mail",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3', 'https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "linkB": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletA": "courier-mail",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3', 'https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "linkB": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletA": "courier-mail",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/weather/far-north-qld-on-alert-as-cyclone-owen-threatens-flash-flooding/news-story/067d5dfea2b517db4b55bab946bdfca3",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Qld braces for impact as cyclone set to form before making landfall",
+   "outletA": "courier-mail",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "courier-mail",
+   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletB": "mercury",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-27",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "courier-mail",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "courier-mail",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "courier-mail",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "courier-mail",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "mercury",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "mercury",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "mercury",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
+   "linkA": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
+   "outletA": "mercury",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "queensland"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html', 'https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "linkB": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "titleA": "Queensland dodges cyclone but rain on the way",
+   "outletA": "smh",
+   "titleB": "Queensland dodges cyclone but rain on the way",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html', 'https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "linkB": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Queensland dodges cyclone but rain on the way",
+   "outletA": "smh",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Queensland dodges cyclone but rain on the way",
+   "outletA": "smh",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html', 'https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
+   "linkA": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "linkB": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Queensland dodges cyclone but rain on the way",
+   "outletA": "the-age",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "smh",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Queensland dodges cyclone but rain on the way",
+   "outletA": "the-age",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "tropical"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
+   "linkA": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
+   "titleA": "Wild weather sweeping Queensland",
+   "outletA": "smh",
+   "titleB": "Wild weather sweeping Queensland",
+   "outletB": "the-age",
+   "cardId": "ev_c9bc818703e1",
+   "dayA": "2026-12-29",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "extremes"
+    ],
+    "place": [
+     "queensland"
+    ],
+    "day": "2026-12-29",
     "state": [],
     "outcome": []
    },
@@ -20713,281 +23966,6 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
-   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
-   "linkA": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
-   "linkB": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
-   "titleA": "Russia and Ukraine launch mutual attacks post-ceasefire",
-   "outletA": "the-west-australian",
-   "titleB": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
-   "outletB": "guardian-au",
-   "cardId": "ev_467f86005bb2",
-   "dayA": "2026-12-26",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [
-     "death",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "kyiv"
-    ],
-    "day": "2026-12-26",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241', 'https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6')",
-   "linkA": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
-   "linkB": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
-   "titleA": "Russia and Ukraine launch mutual attacks post-ceasefire",
-   "outletA": "the-west-australian",
-   "titleB": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
-   "outletB": "the-australian",
-   "cardId": "ev_467f86005bb2",
-   "dayA": "2026-12-26",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [
-     "death",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "kyiv",
-     "hierarchy:europe,ukraine"
-    ],
-    "day": "2026-12-26",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "death",
-     "injury",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "ukraine",
-     "hierarchy:europe,ukraine"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772', 'https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241')",
-   "linkA": "https://thewest.com.au/news/conflict/russia-and-ukraine-launch-mutual-attacks-post-ceasefire-c-23343241",
-   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
-   "titleA": "Russia and Ukraine launch mutual attacks post-ceasefire",
-   "outletA": "the-west-australian",
-   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
-   "outletB": "the-west-australian",
-   "cardId": "ev_467f86005bb2",
-   "dayA": "2026-12-26",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [
-     "death",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "kyiv"
-    ],
-    "day": "2026-12-26",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "unlabelled",
-   "verdictSource": "independent",
-   "note": "Unlabelled: no positive same event fact for place, day; no conflict found."
-  },
-  {
-   "pairId": "('https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
-   "linkA": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
-   "linkB": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
-   "titleA": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
-   "outletA": "guardian-au",
-   "titleB": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
-   "outletB": "the-australian",
-   "cardId": "ev_467f86005bb2",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "death",
-     "injury",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "ukraine"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772', 'https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks')",
-   "linkA": "https://www.theguardian.com/world/2026/dec/27/ukraine-war-briefing-zelenskyy-warns-russia-planning-massive-attacks",
-   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
-   "titleA": "Ukraine war briefing: Zelenskyy warns Russia planning \u2018massive\u2019 attacks before next ceasefire",
-   "outletA": "guardian-au",
-   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
-   "outletB": "the-west-australian",
-   "cardId": "ev_467f86005bb2",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772', 'https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6')",
-   "linkA": "https://www.theaustralian.com.au/news/russia-resumes-attacks-on-ukraine-after-christmas-truce-killing-one-in-apartment-strike/video/90667c185846dd7b7517e50b315588f6",
-   "linkB": "https://thewest.com.au/news/conflict/russia-and-ukraine-exchange-strikes-as-ceasefire-ends-c-23344772",
-   "titleA": "Russia resumes attacks on Ukraine after Christmas truce, killing one in apartment strike",
-   "outletA": "the-australian",
-   "titleB": "Russia and Ukraine exchange strikes as ceasefire ends",
-   "outletB": "the-west-australian",
-   "cardId": "ev_467f86005bb2",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [
-     "death",
-     "injury",
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [
-     "ukraine"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": [
-     "killed"
-    ]
-   },
-   "fieldsB": {
-    "action": [
-     "strike"
-    ],
-    "object": [
-     "strike"
-    ],
-    "place": [],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "hand",
-   "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
-  },
-  {
    "pairId": "('https://www.adelaidenow.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e', 'https://www.couriermail.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e')",
    "linkA": "https://www.couriermail.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e",
    "linkB": "https://www.adelaidenow.com.au/news/national/women-and-young-voters-desert-labor-as-newspoll-exposes-deep-anthony-albanese-slide/news-story/e5118575f5f9ab53385a31a88ae5a85e",
@@ -23033,6 +26011,270 @@
    "verdict": "correct",
    "verdictSource": "hand",
    "note": "Named hand truth row: both headlines describe the same event; no conflicting action, object state, outcome, place or live-blog page."
+  },
+  {
+   "pairId": "('https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e', 'https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers')",
+   "linkA": "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+   "linkB": "https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e",
+   "titleA": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+   "outletA": "guardian-au",
+   "titleB": "Trump says Cuba was \u2018direct threat,\u2019 attack on military history was \u2018phase one\u2019",
+   "outletB": "the-australian",
+   "cardId": "ev_2374b53ff2c6",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theaustralian.com.au/business/the-wall-street-journal/trumps-rationale-that-cuba-posed-drone-threat-to-us-draws-scrutiny/news-story/a157794aab93d43c79d5fa2bfde18941', 'https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers')",
+   "linkA": "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+   "linkB": "https://www.theaustralian.com.au/business/the-wall-street-journal/trumps-rationale-that-cuba-posed-drone-threat-to-us-draws-scrutiny/news-story/a157794aab93d43c79d5fa2bfde18941",
+   "titleA": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+   "outletA": "guardian-au",
+   "titleB": "Trump\u2019s rationale that Cuba posed drone threat to US draws scrutiny",
+   "outletB": "the-australian",
+   "cardId": "ev_2374b53ff2c6",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/world/none-of-your-business-trump-upgrades-florida-resort-before-shocking-attack-on-cuba-military-base/news-story/aaefd2e6ce960f504c3f434394982671', 'https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers')",
+   "linkA": "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+   "linkB": "https://www.dailytelegraph.com.au/news/world/none-of-your-business-trump-upgrades-florida-resort-before-shocking-attack-on-cuba-military-base/news-story/aaefd2e6ce960f504c3f434394982671",
+   "titleA": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+   "outletA": "guardian-au",
+   "titleB": "\u2018None of your business\u2019: Trump upgrades Florida resort before shocking attack on Cuba military base",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_2374b53ff2c6",
+   "dayA": "2026-12-26",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-26",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theaustralian.com.au/business/the-wall-street-journal/trumps-rationale-that-cuba-posed-drone-threat-to-us-draws-scrutiny/news-story/a157794aab93d43c79d5fa2bfde18941', 'https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e')",
+   "linkA": "https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e",
+   "linkB": "https://www.theaustralian.com.au/business/the-wall-street-journal/trumps-rationale-that-cuba-posed-drone-threat-to-us-draws-scrutiny/news-story/a157794aab93d43c79d5fa2bfde18941",
+   "titleA": "Trump says Cuba was \u2018direct threat,\u2019 attack on military history was \u2018phase one\u2019",
+   "outletA": "the-australian",
+   "titleB": "Trump\u2019s rationale that Cuba posed drone threat to US draws scrutiny",
+   "outletB": "the-australian",
+   "cardId": "ev_2374b53ff2c6",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object; no conflict found."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/world/none-of-your-business-trump-upgrades-florida-resort-before-shocking-attack-on-cuba-military-base/news-story/aaefd2e6ce960f504c3f434394982671', 'https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e')",
+   "linkA": "https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e",
+   "linkB": "https://www.dailytelegraph.com.au/news/world/none-of-your-business-trump-upgrades-florida-resort-before-shocking-attack-on-cuba-military-base/news-story/aaefd2e6ce960f504c3f434394982671",
+   "titleA": "Trump says Cuba was \u2018direct threat,\u2019 attack on military history was \u2018phase one\u2019",
+   "outletA": "the-australian",
+   "titleB": "\u2018None of your business\u2019: Trump upgrades Florida resort before shocking attack on Cuba military base",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_2374b53ff2c6",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/news/world/none-of-your-business-trump-upgrades-florida-resort-before-shocking-attack-on-cuba-military-base/news-story/aaefd2e6ce960f504c3f434394982671', 'https://www.theaustralian.com.au/business/the-wall-street-journal/trumps-rationale-that-cuba-posed-drone-threat-to-us-draws-scrutiny/news-story/a157794aab93d43c79d5fa2bfde18941')",
+   "linkA": "https://www.theaustralian.com.au/business/the-wall-street-journal/trumps-rationale-that-cuba-posed-drone-threat-to-us-draws-scrutiny/news-story/a157794aab93d43c79d5fa2bfde18941",
+   "linkB": "https://www.dailytelegraph.com.au/news/world/none-of-your-business-trump-upgrades-florida-resort-before-shocking-attack-on-cuba-military-base/news-story/aaefd2e6ce960f504c3f434394982671",
+   "titleA": "Trump\u2019s rationale that Cuba posed drone threat to US draws scrutiny",
+   "outletA": "the-australian",
+   "titleB": "\u2018None of your business\u2019: Trump upgrades Florida resort before shocking attack on Cuba military base",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_2374b53ff2c6",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "missile"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "strike"
+    ],
+    "object": [
+     "strike"
+    ],
+    "place": [
+     "cuba"
+    ],
+    "day": "2026-12-29",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for object, day; no conflict found."
   },
   {
    "pairId": "('https://www.adelaidenow.com.au/sport/cricket/lost-our-minds-australian-cricket-fans-rage-as-new-418-fine-comes-to-light/news-story/23d008c008078c5ac2df4cfe2631f336', 'https://www.heraldsun.com.au/sport/cricket/lost-our-minds-australian-cricket-fans-rage-as-new-418-fine-comes-to-light/news-story/23d008c008078c5ac2df4cfe2631f336')",
@@ -25494,6 +28736,294 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665', 'https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger')",
+   "linkA": "https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger",
+   "linkB": "https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
+   "titleA": "First cyclone of the season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger",
+   "outletA": "guardian-au",
+   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletB": "courier-mail",
+   "cardId": "ev_6c9433b268ae",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665', 'https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger')",
+   "linkA": "https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger",
+   "linkB": "https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
+   "titleA": "First cyclone of the season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger",
+   "outletA": "guardian-au",
+   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletB": "herald-sun",
+   "cardId": "ev_6c9433b268ae",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078', 'https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger')",
+   "linkA": "https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger",
+   "linkB": "https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078",
+   "titleA": "First cyclone of the season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger",
+   "outletA": "guardian-au",
+   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletB": "the-west-australian",
+   "cardId": "ev_6c9433b268ae",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665', 'https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665')",
+   "linkA": "https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
+   "linkB": "https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
+   "titleA": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletA": "courier-mail",
+   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletB": "herald-sun",
+   "cardId": "ev_6c9433b268ae",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078', 'https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665')",
+   "linkA": "https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
+   "linkB": "https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078",
+   "titleA": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletA": "courier-mail",
+   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletB": "the-west-australian",
+   "cardId": "ev_6c9433b268ae",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078', 'https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665')",
+   "linkA": "https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
+   "linkB": "https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078",
+   "titleA": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletA": "herald-sun",
+   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
+   "outletB": "the-west-australian",
+   "cardId": "ev_6c9433b268ae",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "south australia"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
    "pairId": "('https://www.adelaidenow.com.au/sport/football/sydney-fc-star-takahiro-sekine-opens-up-on-adapting-to-physical-aleague-style/news-story/5e13c2248adc398fab8e2a3ba0433e09', 'https://www.themercury.com.au/sport/football/sydney-fc-star-takahiro-sekine-opens-up-on-adapting-to-physical-aleague-style/news-story/5e13c2248adc398fab8e2a3ba0433e09')",
    "linkA": "https://www.themercury.com.au/sport/football/sydney-fc-star-takahiro-sekine-opens-up-on-adapting-to-physical-aleague-style/news-story/5e13c2248adc398fab8e2a3ba0433e09",
    "linkB": "https://www.adelaidenow.com.au/sport/football/sydney-fc-star-takahiro-sekine-opens-up-on-adapting-to-physical-aleague-style/news-story/5e13c2248adc398fab8e2a3ba0433e09",
@@ -25956,6 +29486,130 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/heres-what-you-can-expect-with-todays-melbourne-weather/news-story/2a2931ce83914ec2c1ff6b8b7e5cb683', 'https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/heres-what-you-can-expect-with-todays-melbourne-weather/news-story/431d65ec8bfd23adbf450fef09720131')",
+   "linkA": "https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/heres-what-you-can-expect-with-todays-melbourne-weather/news-story/2a2931ce83914ec2c1ff6b8b7e5cb683",
+   "linkB": "https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/heres-what-you-can-expect-with-todays-melbourne-weather/news-story/431d65ec8bfd23adbf450fef09720131",
+   "titleA": "Weather report for Melbourne",
+   "outletA": "herald-sun",
+   "titleB": "Weather report for Melbourne",
+   "outletB": "herald-sun",
+   "cardId": "ev_7f3328095dd1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "melbourne"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "melbourne"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818', 'https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/heres-what-you-can-expect-with-todays-melbourne-weather/news-story/2a2931ce83914ec2c1ff6b8b7e5cb683')",
+   "linkA": "https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/heres-what-you-can-expect-with-todays-melbourne-weather/news-story/2a2931ce83914ec2c1ff6b8b7e5cb683",
+   "linkB": "https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818",
+   "titleA": "Weather report for Melbourne",
+   "outletA": "herald-sun",
+   "titleB": "Beyond The Valley: Perth partyers \u2018stranded\u2019 in Melbourne after popular NYE festival cancels first two days",
+   "outletB": "the-west-australian",
+   "cardId": "ev_7f3328095dd1",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "melbourne"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "thousands"
+    ],
+    "place": [
+     "melbourne"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818', 'https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/heres-what-you-can-expect-with-todays-melbourne-weather/news-story/431d65ec8bfd23adbf450fef09720131')",
+   "linkA": "https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/heres-what-you-can-expect-with-todays-melbourne-weather/news-story/431d65ec8bfd23adbf450fef09720131",
+   "linkB": "https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818",
+   "titleA": "Weather report for Melbourne",
+   "outletA": "herald-sun",
+   "titleB": "Beyond The Valley: Perth partyers \u2018stranded\u2019 in Melbourne after popular NYE festival cancels first two days",
+   "outletB": "the-west-australian",
+   "cardId": "ev_7f3328095dd1",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "melbourne"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "thousands"
+    ],
+    "place": [
+     "melbourne"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/sport/cricket/pat-cummins-shows-his-batters-the-way-but-needs-to-find-it-with-the-ball-20261227-p61ow1.html', 'https://www.theage.com.au/sport/cricket/pat-cummins-shows-his-batters-the-way-but-needs-to-find-it-with-the-ball-20261227-p61ow1.html')",
@@ -26645,7 +30299,7 @@
    "outletA": "smh",
    "titleB": "Unpredictable conditions in 'brutal' Sydney-Hobart",
    "outletB": "the-age",
-   "cardId": "ev_7b72d3085d51",
+   "cardId": "ev_e7d74f766f03",
    "dayA": "2026-12-27",
    "dayB": "2026-12-27",
    "fieldsA": {
@@ -26680,6 +30334,90 @@
    "verdict": "correct",
    "verdictSource": "same_headline",
    "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/newslocal/central-sydney/hyperlocal/heres-what-you-can-expect-with-todays-central-sydney-weather/news-story/17a7d718581e5cf60b4706b1a6af8a25', 'https://www.smh.com.au/sport/unpredictable-conditions-in-brutal-sydney-hobart-20261227-p61oxp.html')",
+   "linkA": "https://www.smh.com.au/sport/unpredictable-conditions-in-brutal-sydney-hobart-20261227-p61oxp.html",
+   "linkB": "https://www.dailytelegraph.com.au/newslocal/central-sydney/hyperlocal/heres-what-you-can-expect-with-todays-central-sydney-weather/news-story/17a7d718581e5cf60b4706b1a6af8a25",
+   "titleA": "Unpredictable conditions in 'brutal' Sydney-Hobart",
+   "outletA": "smh",
+   "titleB": "Weather report for Central Sydney",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_e7d74f766f03",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "annual"
+    ],
+    "place": [
+     "sydney"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "sydney"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.dailytelegraph.com.au/newslocal/central-sydney/hyperlocal/heres-what-you-can-expect-with-todays-central-sydney-weather/news-story/17a7d718581e5cf60b4706b1a6af8a25', 'https://www.theage.com.au/sport/unpredictable-conditions-in-brutal-sydney-hobart-20261227-p61oxp.html')",
+   "linkA": "https://www.theage.com.au/sport/unpredictable-conditions-in-brutal-sydney-hobart-20261227-p61oxp.html",
+   "linkB": "https://www.dailytelegraph.com.au/newslocal/central-sydney/hyperlocal/heres-what-you-can-expect-with-todays-central-sydney-weather/news-story/17a7d718581e5cf60b4706b1a6af8a25",
+   "titleA": "Unpredictable conditions in 'brutal' Sydney-Hobart",
+   "outletA": "the-age",
+   "titleB": "Weather report for Central Sydney",
+   "outletB": "daily-telegraph",
+   "cardId": "ev_e7d74f766f03",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [
+     "annual"
+    ],
+    "place": [
+     "sydney"
+    ],
+    "day": "2026-12-27",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "weather_event"
+    ],
+    "object": [],
+    "place": [
+     "sydney"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
   },
   {
    "pairId": "('https://www.smh.com.au/national/victoria/how-this-school-held-on-to-its-selective-program-and-senior-enrolments-are-soaring-20261227-p61jx3.html', 'https://www.theage.com.au/national/victoria/how-this-school-held-on-to-its-selective-program-and-senior-enrolments-are-soaring-20261227-p61jx3.html')",
@@ -34864,6 +38602,276 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
+   "pairId": "('https://www.heraldsun.com.au/news/victoria/victorians-warned-of-catastrophic-fire-danger-as-state-set-to-sizzle-in-extreme-heat/news-story/a96b0980b51d9c3ffab6045ed4203004', 'https://www.smh.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html')",
+   "linkA": "https://www.heraldsun.com.au/news/victoria/victorians-warned-of-catastrophic-fire-danger-as-state-set-to-sizzle-in-extreme-heat/news-story/a96b0980b51d9c3ffab6045ed4203004",
+   "linkB": "https://www.smh.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html",
+   "titleA": "Victorians warned of catastrophic fire danger as state set to sizzle in extreme heat",
+   "outletA": "herald-sun",
+   "titleB": "Victoria braces for 'catastophic' bushfire conditions",
+   "outletB": "smh",
+   "cardId": "ev_6d07564830cc",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "parts"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.heraldsun.com.au/news/victoria/victorians-warned-of-catastrophic-fire-danger-as-state-set-to-sizzle-in-extreme-heat/news-story/a96b0980b51d9c3ffab6045ed4203004', 'https://www.theage.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html')",
+   "linkA": "https://www.heraldsun.com.au/news/victoria/victorians-warned-of-catastrophic-fire-danger-as-state-set-to-sizzle-in-extreme-heat/news-story/a96b0980b51d9c3ffab6045ed4203004",
+   "linkB": "https://www.theage.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html",
+   "titleA": "Victorians warned of catastrophic fire danger as state set to sizzle in extreme heat",
+   "outletA": "herald-sun",
+   "titleB": "Victoria braces for 'catastophic' bushfire conditions",
+   "outletB": "the-age",
+   "cardId": "ev_6d07564830cc",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "parts"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.heraldsun.com.au/news/victoria/victorians-warned-of-catastrophic-fire-danger-as-state-set-to-sizzle-in-extreme-heat/news-story/a96b0980b51d9c3ffab6045ed4203004', 'https://www.theaustralian.com.au/nation/four-emergency-warnings-issued-in-victoria-as-locals-told-to-act-now/news-story/eb6a8576627f839acdce8eaa83cf12b8')",
+   "linkA": "https://www.heraldsun.com.au/news/victoria/victorians-warned-of-catastrophic-fire-danger-as-state-set-to-sizzle-in-extreme-heat/news-story/a96b0980b51d9c3ffab6045ed4203004",
+   "linkB": "https://www.theaustralian.com.au/nation/four-emergency-warnings-issued-in-victoria-as-locals-told-to-act-now/news-story/eb6a8576627f839acdce8eaa83cf12b8",
+   "titleA": "Victorians warned of catastrophic fire danger as state set to sizzle in extreme heat",
+   "outletA": "herald-sun",
+   "titleB": "Four emergency warnings issued in Victoria as locals told to \u2018act now\u2019",
+   "outletB": "the-australian",
+   "cardId": "ev_6d07564830cc",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "separate"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object, day; no conflict found."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html', 'https://www.theage.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html')",
+   "linkA": "https://www.smh.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html",
+   "linkB": "https://www.theage.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html",
+   "titleA": "Victoria braces for 'catastophic' bushfire conditions",
+   "outletA": "smh",
+   "titleB": "Victoria braces for 'catastophic' bushfire conditions",
+   "outletB": "the-age",
+   "cardId": "ev_6d07564830cc",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "parts"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "parts"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.smh.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html', 'https://www.theaustralian.com.au/nation/four-emergency-warnings-issued-in-victoria-as-locals-told-to-act-now/news-story/eb6a8576627f839acdce8eaa83cf12b8')",
+   "linkA": "https://www.smh.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html",
+   "linkB": "https://www.theaustralian.com.au/nation/four-emergency-warnings-issued-in-victoria-as-locals-told-to-act-now/news-story/eb6a8576627f839acdce8eaa83cf12b8",
+   "titleA": "Victoria braces for 'catastophic' bushfire conditions",
+   "outletA": "smh",
+   "titleB": "Four emergency warnings issued in Victoria as locals told to \u2018act now\u2019",
+   "outletB": "the-australian",
+   "cardId": "ev_6d07564830cc",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "parts"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "separate"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
+  },
+  {
+   "pairId": "('https://www.theage.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html', 'https://www.theaustralian.com.au/nation/four-emergency-warnings-issued-in-victoria-as-locals-told-to-act-now/news-story/eb6a8576627f839acdce8eaa83cf12b8')",
+   "linkA": "https://www.theage.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html",
+   "linkB": "https://www.theaustralian.com.au/nation/four-emergency-warnings-issued-in-victoria-as-locals-told-to-act-now/news-story/eb6a8576627f839acdce8eaa83cf12b8",
+   "titleA": "Victoria braces for 'catastophic' bushfire conditions",
+   "outletA": "the-age",
+   "titleB": "Four emergency warnings issued in Victoria as locals told to \u2018act now\u2019",
+   "outletB": "the-australian",
+   "cardId": "ev_6d07564830cc",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "parts"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "separate"
+    ],
+    "place": [
+     "victoria"
+    ],
+    "day": "2026-12-28",
+    "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, object; no conflict found."
+  },
+  {
    "pairId": "('https://www.adelaidenow.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8', 'https://www.couriermail.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8')",
    "linkA": "https://www.adelaidenow.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
    "linkB": "https://www.couriermail.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
@@ -35270,6 +39278,150 @@
     "place": [],
     "day": "2026-12-27",
     "state": [],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "correct",
+   "verdictSource": "same_headline",
+   "note": "Confirmed: same_headline (identical normalised headline)."
+  },
+  {
+   "pairId": "('https://www.theaustralian.com.au/breaking-news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban/news-story/471d014075409e97c6aa9fc334b5156b', 'https://www.themercury.com.au/news/tasmania/fire-authorities-urge-extreme-caution-across-tasmania-ahead-of-100kmh-winds-and-storms/news-story/40dee91bd0a3b92a2212a0453804f4b5')",
+   "linkA": "https://www.themercury.com.au/news/tasmania/fire-authorities-urge-extreme-caution-across-tasmania-ahead-of-100kmh-winds-and-storms/news-story/40dee91bd0a3b92a2212a0453804f4b5",
+   "linkB": "https://www.theaustralian.com.au/breaking-news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban/news-story/471d014075409e97c6aa9fc334b5156b",
+   "titleA": "Fire authorities urge extreme caution across Tasmania ahead of 100km/h winds and storms",
+   "outletA": "mercury",
+   "titleB": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
+   "outletB": "the-australian",
+   "cardId": "ev_e349acea360d",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-28",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "tasmania"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "tasmania"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban-c-23349882', 'https://www.themercury.com.au/news/tasmania/fire-authorities-urge-extreme-caution-across-tasmania-ahead-of-100kmh-winds-and-storms/news-story/40dee91bd0a3b92a2212a0453804f4b5')",
+   "linkA": "https://www.themercury.com.au/news/tasmania/fire-authorities-urge-extreme-caution-across-tasmania-ahead-of-100kmh-winds-and-storms/news-story/40dee91bd0a3b92a2212a0453804f4b5",
+   "linkB": "https://thewest.com.au/news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban-c-23349882",
+   "titleA": "Fire authorities urge extreme caution across Tasmania ahead of 100km/h winds and storms",
+   "outletA": "mercury",
+   "titleB": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
+   "outletB": "the-west-australian",
+   "cardId": "ev_e349acea360d",
+   "dayA": "2026-12-27",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "fire"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "tasmania"
+    ],
+    "day": "2026-12-27",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "tasmania"
+    ],
+    "day": "2026-12-29",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "checkerVerdict": "unlabelled",
+   "verdict": "unlabelled",
+   "verdictSource": "independent",
+   "note": "Unlabelled: no positive same event fact for action, day; no conflict found."
+  },
+  {
+   "pairId": "('https://thewest.com.au/news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban-c-23349882', 'https://www.theaustralian.com.au/breaking-news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban/news-story/471d014075409e97c6aa9fc334b5156b')",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban/news-story/471d014075409e97c6aa9fc334b5156b",
+   "linkB": "https://thewest.com.au/news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban-c-23349882",
+   "titleA": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
+   "outletA": "the-australian",
+   "titleB": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
+   "outletB": "the-west-australian",
+   "cardId": "ev_e349acea360d",
+   "dayA": "2026-12-28",
+   "dayB": "2026-12-29",
+   "fieldsA": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "tasmania"
+    ],
+    "day": "2026-12-28",
+    "state": [
+     "burning"
+    ],
+    "outcome": []
+   },
+   "fieldsB": {
+    "action": [
+     "charge"
+    ],
+    "object": [
+     "fire"
+    ],
+    "place": [
+     "tasmania"
+    ],
+    "day": "2026-12-29",
+    "state": [
+     "burning"
+    ],
     "outcome": []
    },
    "checkerVerdict": "unlabelled",
@@ -45828,50 +49980,6 @@
    "verdict": "correct",
    "verdictSource": "independent",
    "note": "Correct: same action=death; same object=jet_ski; same place=australia,melbourne,oceania,victoria; same day=2026-12-29."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c', 'https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c')",
-   "linkA": "https://www.couriermail.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
-   "linkB": "https://www.themercury.com.au/news/queensland/queensland-braces-for-heatwave-temperatures-to-hit-47c/news-story/41e7c7e131b6f09fc959d0afe16de32c",
-   "titleA": "Queensland braces for heatwave, temperatures to hit 47C",
-   "outletA": "courier-mail",
-   "titleB": "Queensland braces for heatwave, temperatures to hit 47C",
-   "outletB": "mercury",
-   "cardId": "ev_95551ed96ecf",
-   "dayA": "2026-12-27",
-   "dayB": "2026-12-27",
-   "fieldsA": {
-    "action": [
-     "weather_event"
-    ],
-    "object": [
-     "queensland"
-    ],
-    "place": [
-     "queensland"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "weather_event"
-    ],
-    "object": [
-     "queensland"
-    ],
-    "place": [
-     "queensland"
-    ],
-    "day": "2026-12-27",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
    "pairId": "('https://www.couriermail.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d', 'https://www.heraldsun.com.au/news/world/north-america/donald-trump-confirms-us-military-launched-precision-strike-on-cuba/live-coverage/beb6e9c78dc3aa5007ac0f7658e61a6d')",
@@ -70542,50 +74650,6 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
-   "pairId": "('https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html', 'https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html')",
-   "linkA": "https://www.smh.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
-   "linkB": "https://www.theage.com.au/national/queensland-dodges-cyclone-but-rain-on-the-way-20261228-p61p3i.html",
-   "titleA": "Queensland dodges cyclone but rain on the way",
-   "outletA": "smh",
-   "titleB": "Queensland dodges cyclone but rain on the way",
-   "outletB": "the-age",
-   "cardId": "ev_93f053e2a6bd",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "weather_event"
-    ],
-    "object": [
-     "tropical"
-    ],
-    "place": [
-     "queensland"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "weather_event"
-    ],
-    "object": [
-     "tropical"
-    ],
-    "place": [
-     "queensland"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
    "pairId": "('https://www.couriermail.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1', 'https://www.themercury.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1')",
    "linkA": "https://www.couriermail.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1",
    "linkB": "https://www.themercury.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1",
@@ -73314,150 +77378,6 @@
     "place": [],
     "day": "2026-12-29",
     "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665', 'https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665')",
-   "linkA": "https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
-   "linkB": "https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
-   "titleA": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
-   "outletA": "courier-mail",
-   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
-   "outletB": "herald-sun",
-   "cardId": "ev_a9337ae89eea",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "fire"
-    ],
-    "object": [
-     "fire"
-    ],
-    "place": [
-     "south australia"
-    ],
-    "day": "2026-12-28",
-    "state": [
-     "burning"
-    ],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "fire"
-    ],
-    "object": [
-     "fire"
-    ],
-    "place": [
-     "south australia"
-    ],
-    "day": "2026-12-28",
-    "state": [
-     "burning"
-    ],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078', 'https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665')",
-   "linkA": "https://www.couriermail.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
-   "linkB": "https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078",
-   "titleA": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
-   "outletA": "courier-mail",
-   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
-   "outletB": "the-west-australian",
-   "cardId": "ev_a9337ae89eea",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "fire"
-    ],
-    "object": [
-     "fire"
-    ],
-    "place": [
-     "south australia"
-    ],
-    "day": "2026-12-28",
-    "state": [
-     "burning"
-    ],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "fire"
-    ],
-    "object": [
-     "fire"
-    ],
-    "place": [
-     "south australia"
-    ],
-    "day": "2026-12-28",
-    "state": [
-     "burning"
-    ],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078', 'https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665')",
-   "linkA": "https://www.heraldsun.com.au/technology/environment/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c/news-story/6de07823d122f7c8daf7b459a4df5665",
-   "linkB": "https://thewest.com.au/news/victoria-and-south-australia-brace-for-catastrophic-fire-danger-as-temperatures-top-40c-c-23348078",
-   "titleA": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
-   "outletA": "herald-sun",
-   "titleB": "Victoria and South Australia brace for catastrophic fire danger as temperatures top 40C",
-   "outletB": "the-west-australian",
-   "cardId": "ev_a9337ae89eea",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "fire"
-    ],
-    "object": [
-     "fire"
-    ],
-    "place": [
-     "south australia"
-    ],
-    "day": "2026-12-28",
-    "state": [
-     "burning"
-    ],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "fire"
-    ],
-    "object": [
-     "fire"
-    ],
-    "place": [
-     "south australia"
-    ],
-    "day": "2026-12-28",
-    "state": [
-     "burning"
-    ],
     "outcome": []
    },
    "checkerVerdict": "unlabelled",
@@ -79430,98 +83350,6 @@
    "note": "Confirmed: same_headline (identical normalised headline)."
   },
   {
-   "pairId": "('https://thewest.com.au/news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban-c-23349882', 'https://www.theaustralian.com.au/breaking-news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban/news-story/471d014075409e97c6aa9fc334b5156b')",
-   "linkA": "https://www.theaustralian.com.au/breaking-news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban/news-story/471d014075409e97c6aa9fc334b5156b",
-   "linkB": "https://thewest.com.au/news/man-charged-after-allegedly-lighting-six-bushfires-in-tasmania-during-total-fire-ban-c-23349882",
-   "titleA": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
-   "outletA": "the-australian",
-   "titleB": "Man charged after allegedly lighting six bushfires in Tasmania during total fire ban",
-   "outletB": "the-west-australian",
-   "cardId": "ev_1d2dc8746a7d",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "fire"
-    ],
-    "place": [
-     "tasmania"
-    ],
-    "day": "2026-12-28",
-    "state": [
-     "burning"
-    ],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "charge"
-    ],
-    "object": [
-     "fire"
-    ],
-    "place": [
-     "tasmania"
-    ],
-    "day": "2026-12-29",
-    "state": [
-     "burning"
-    ],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.smh.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html', 'https://www.theage.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html')",
-   "linkA": "https://www.smh.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html",
-   "linkB": "https://www.theage.com.au/national/victoria-braces-for-catastophic-bushfire-conditions-20261229-p61p4a.html",
-   "titleA": "Victoria braces for 'catastophic' bushfire conditions",
-   "outletA": "smh",
-   "titleB": "Victoria braces for 'catastophic' bushfire conditions",
-   "outletB": "the-age",
-   "cardId": "ev_2f943a518af0",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "fire"
-    ],
-    "object": [
-     "parts"
-    ],
-    "place": [
-     "victoria"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "fire"
-    ],
-    "object": [
-     "parts"
-    ],
-    "place": [
-     "victoria"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
    "pairId": "('https://www.smh.com.au/world/europe/putin-admits-russian-missile-crossed-into-finland-says-it-was-unintentional-20261229-p61p5c.html', 'https://www.theaustralian.com.au/news/putin-expresses-regret-over-russian-missile-entering-finnish-airspace/video/6beaab30d0a88fae486ae18060bb18cf')",
    "linkA": "https://www.theaustralian.com.au/news/putin-expresses-regret-over-russian-missile-entering-finnish-airspace/video/6beaab30d0a88fae486ae18060bb18cf",
    "linkB": "https://www.smh.com.au/world/europe/putin-admits-russian-missile-crossed-into-finland-says-it-was-unintentional-20261229-p61p5c.html",
@@ -80334,50 +84162,6 @@
     "action": [],
     "object": [
      "brettig"
-    ],
-    "place": [
-     "australia"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html', 'https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html')",
-   "linkA": "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
-   "linkB": "https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
-   "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
-   "outletA": "smh",
-   "titleB": "Qantas launches first non-stop Las Vegas flight from Australia",
-   "outletB": "the-age",
-   "cardId": "ev_c9e5af2d2bb4",
-   "dayA": "2026-12-28",
-   "dayB": "2026-12-28",
-   "fieldsA": {
-    "action": [
-     "announcement"
-    ],
-    "object": [
-     "flight"
-    ],
-    "place": [
-     "australia"
-    ],
-    "day": "2026-12-28",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "announcement"
-    ],
-    "object": [
-     "flight"
     ],
     "place": [
      "australia"
@@ -81320,50 +85104,6 @@
     "state": [
      "burning"
     ],
-    "outcome": []
-   },
-   "checkerVerdict": "unlabelled",
-   "verdict": "correct",
-   "verdictSource": "same_headline",
-   "note": "Confirmed: same_headline (identical normalised headline)."
-  },
-  {
-   "pairId": "('https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html', 'https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html')",
-   "linkA": "https://www.smh.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
-   "linkB": "https://www.theage.com.au/national/wild-weather-sweeping-queensland-20261229-p61p7r.html",
-   "titleA": "Wild weather sweeping Queensland",
-   "outletA": "smh",
-   "titleB": "Wild weather sweeping Queensland",
-   "outletB": "the-age",
-   "cardId": "ev_690802755054",
-   "dayA": "2026-12-29",
-   "dayB": "2026-12-29",
-   "fieldsA": {
-    "action": [
-     "weather_event"
-    ],
-    "object": [
-     "extremes"
-    ],
-    "place": [
-     "queensland"
-    ],
-    "day": "2026-12-29",
-    "state": [],
-    "outcome": []
-   },
-   "fieldsB": {
-    "action": [
-     "weather_event"
-    ],
-    "object": [
-     "extremes"
-    ],
-    "place": [
-     "queensland"
-    ],
-    "day": "2026-12-29",
-    "state": [],
     "outcome": []
    },
    "checkerVerdict": "unlabelled",

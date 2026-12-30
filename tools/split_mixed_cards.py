@@ -729,6 +729,16 @@ def split_cards(cards: list[dict]):
         out = R25H.merge_cards_exact_headline(out)
     except Exception:
         pass
+    # Review 25 attempt: day window +1 day when subject, action and place agree.
+    try:
+        import sys
+        cdir = str(ROOT / 'collector')
+        if cdir not in sys.path:
+            sys.path.insert(0, cdir)
+        import review25_day_window as R25D
+        out = R25D.merge_cards_day_window(out)
+    except Exception:
+        pass
     return out, splits
 
 
