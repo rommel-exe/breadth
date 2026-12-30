@@ -2,7 +2,7 @@
 
 Branch: `fetch/bodytext`
 Input: `fixtures/event_2b_fulltext_2026-12-29T06_04_36Z.json` (194 links)
-Output: `docs/data/bodytext/2026-12-29.jsonl.gz` (194 rows, 172,393 bytes gzipped)
+Output: `docs/data/bodytext/2026-12-29.jsonl.gz` (194 rows, 172,378 bytes gzipped)
 
 ## Result
 
