@@ -46,8 +46,6 @@ jobs:
         run: python tests/round29_no_id_tables.py
       - name: Stage 2B event engine alias, per-action, no-empty-key and hand-read merge tests
         run: python tests/event_2b_test.py
-      - name: Stage 2B frozen-fixture measurement and gate
-        run: python tools/event_2b_measure.py --fetch --write-report --check
       - name: Stage 2B full-text fetcher rules and News Corp block test
         run: python tests/event_2b_fulltext_test.py
       - name: Data budget growth test at twice current daily rate over retention
@@ -58,6 +56,8 @@ jobs:
         run: python tests/round46_health_freshness.py
       - name: Stage 2B frozen fixture stability, piece type and full-text veto test
         run: python tests/event_2b_fixture_stability.py
+      - name: Stage 2B frozen-fixture measurement and gate
+        run: python tools/event_2b_measure.py --fetch --write-report --check
 
   live-data-checks:
     name: Live collected data checks (docs/data and deployed site)
