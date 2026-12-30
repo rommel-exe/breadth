@@ -80,10 +80,14 @@ def main() -> int:
             cards_two_shared += 1
         if len(shared) + len(details) >= 2:
             two_any += 1
-        if len(shared) + len(details) == 0:
+        agreements = [
+            a for a in story.get("agreements") or []
+            if isinstance(a, dict) and str(a.get("element") or "").strip() and len(a.get("outlets") or []) >= 2
+        ]
+        if len(shared) + len(details) == 0 and not agreements:
             zero_lines += 1
             if sid not in approved:
-                failures.append(f"{sid}: clean card has no detail line")
+                failures.append(f"{sid}: clean card has no detail line, agreement element, or approved headline-only exception")
         if shared and (story.get("sameOwnerCopy") or story.get("syndicated") or story.get("followUpGroup")):
             failures.append(f"{sid}: shared line on a same-owner, syndicated or follow-up card")
         for line in shared:

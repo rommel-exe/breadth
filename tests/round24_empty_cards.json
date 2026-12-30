@@ -1,16 +1,12 @@
 {
-  "round": 44,
+  "round": 45,
   "rule": "Round 29: no clean card may remain empty; every audited empty card must carry a shared fact or an attributed outlet detail. Only listed exceptions (at most two) may remain empty.",
   "cards": [
     {
-      "id": "s_b80f76399bdb",
+      "id": "s_677be4f9d9c7",
       "expected_empty": true,
-      "reason": "Refreshed Qantas Las Vegas story: outlets share only the headline; snippets fail the Round 36 verbatim/detail gate, so the card stays honestly headline-only."
-    },
-    {
-      "id": "s_3f3cb0a82098",
-      "expected_empty": true,
-      "reason": "Refreshed Closing Bell ASX story: five outlets (four News Corp plus Nine) share only the headline; snippets fail the verbatim/detail gate, so the card stays honestly headline-only."
+      "reason": "New Brisbane author AI-allegations card has 3 outlets and 2 report snippets, but no shared fact, no detail line and no agreement element after the Round 36 verbatim/detail and Round 38 agreement gates. The card is honestly headline-only, with headlineOnly=true and visible badge."
     }
-  ]
+  ],
+  "rules_note": "Round 45: cards that render an agreement element are not empty; empty means no shared fact, no detail, and no agreement element."
 }

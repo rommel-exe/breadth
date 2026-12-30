@@ -77,7 +77,13 @@ def main() -> int:
         facts = [str(f) for f in (story.get("sharedFacts") or []) if str(f).strip()]
         detail = story.get("detail") if isinstance(story.get("detail"), dict) else None
         detail_text = str(detail.get("text") or "").strip() if detail else ""
-        if facts or detail_text:
+        agreements = [
+            item for item in story.get("agreements") or []
+            if isinstance(item, dict)
+            and str(item.get("element") or "").strip()
+            and len(item.get("outlets") or []) >= 2
+        ]
+        if facts or detail_text or agreements:
             continue
         empty_ids.append(sid)
         check("empty card is approved headline-only " + sid, sid in allowed, sid)
@@ -93,13 +99,13 @@ def main() -> int:
         story = next((s for s in clean if str(s.get("id")) == sid), None)
         if story is None:
             continue
-        if story is not None and not (story.get("sharedFacts") or story.get("detail")):
+        if story is not None and not (story.get("sharedFacts") or story.get("detail") or story.get("agreements")):
             continue
         check("approved headline-only card exists " + sid, story is not None)
         if story is not None:
             check(
-                "approved headline-only card has no fact and no detail " + sid,
-                not story.get("sharedFacts") and not story.get("detail"),
+                "approved headline-only card has no fact, detail or agreement " + sid,
+                not story.get("sharedFacts") and not story.get("detail") and not story.get("agreements"),
                 str(story.get("sharedFacts"))[:120],
             )
     if failures:

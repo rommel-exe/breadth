@@ -30,11 +30,18 @@ def main() -> int:
     check("before count recorded as 29 on restored data", int(baseline.get("zeroSharedCleanBefore") or 0) == 29, str(baseline.get("zeroSharedCleanBefore")))
     approved_doc = json.loads((ROOT / "tests" / "round24_empty_cards.json").read_text(encoding="utf-8"))
     approved = {str(c.get("id")) for c in approved_doc.get("cards") or [] if c.get("expected_empty")}
-    empty_both = [s for s in zero if not isinstance(s.get("detail"), dict)]
-    check("zero-shared clean multi-outlet cards show a detail line", all(isinstance(s.get("detail"), dict) for s in zero if not s.get("singleReport") and str(s.get("id")) not in approved), str([s["id"] for s in empty_both if not s.get("singleReport") and str(s.get("id")) not in approved]))
-    check("Round 36: every clean multi-outlet card has a detail line", all(s.get("singleReport") or str(s.get("id")) in approved for s in empty_both), str([s["id"] for s in empty_both if not s.get("singleReport") and str(s.get("id")) not in approved]))
+    # A card with an agreement element renders that element instead of a detail line.
+    empty_both = [
+        s for s in zero
+        if not isinstance(s.get("detail"), dict)
+        and not s.get("details")
+        and not s.get("agreements")
+    ]
+    check("zero-shared clean multi-outlet cards show a detail line or agreement element", all(isinstance(s.get("detail"), dict) or bool(s.get("agreements")) for s in zero if not s.get("singleReport") and str(s.get("id")) not in approved), str([s["id"] for s in zero if not s.get("singleReport") and not isinstance(s.get("detail"), dict) and not s.get("agreements") and str(s.get("id")) not in approved]))
+    check("Round 36: every clean multi-outlet card has a detail line, agreement element, or approved headline-only exception", all(s.get("singleReport") or str(s.get("id")) in approved for s in empty_both), str([s["id"] for s in empty_both if not s.get("singleReport") and str(s.get("id")) not in approved]))
     for s in clean:
-        check("headlineOnly flag matches facts " + s["id"], bool(s.get("headlineOnly")) == (not bool(s.get("sharedFacts")) and not bool(s.get("details"))), str(s.get("headlineOnly")))
+        expected_headline_only = not bool(s.get("sharedFacts")) and not bool(s.get("details")) and not bool(s.get("detail")) and not bool(s.get("agreements"))
+        check("headlineOnly flag matches facts, detail and agreements " + s["id"], bool(s.get("headlineOnly")) == expected_headline_only, str(s.get("headlineOnly")))
     check("kayaker card keeps death stage in headline or detail", "dies" in str((by.get("s_85c49d0c5536") or {}).get("headline") or "").lower() or bool((by.get("s_85c49d0c5536") or {}).get("detail")), str((by.get("s_85c49d0c5536") or {}).get("headline")))
     elderly = by.get("s_765100dc1ab3") or {}
     check("elderly woman card is filled in Round 29", bool(elderly.get("sharedFacts")) or isinstance(elderly.get("detail"), dict), str(elderly)[:160])

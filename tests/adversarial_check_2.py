@@ -6011,10 +6011,21 @@ print(json.dumps({"rc": rc, "total": idx.get("total"), "links": [a.get("link") f
     r10_cli_buf = io.StringIO()
     try:
         with tempfile.TemporaryDirectory() as r10_cli_tmp:
-            c.HEALTH_PATH = Path(r10_cli_tmp) / "health.json"
+            r10_cli_health = Path(r10_cli_tmp) / "health.json"
+            r10_cli_index = Path(r10_cli_tmp) / "index.json"
+            c.HEALTH_PATH = r10_cli_health
             c.write_health(r10_all_health)
+            r10_cli_index.write_text(json.dumps({
+                "updated": "2026-12-25T06:00:00Z",
+                "total": 36,
+                "storyCount": 36,
+            }), encoding="utf-8")
             with contextlib.redirect_stdout(r10_cli_buf):
-                r10_cli_rc = c.check_health_cli()
+                r10_cli_rc = c.check_health_cli(
+                    health_path=r10_cli_health,
+                    data_path=r10_cli_index,
+                    now=datetime(2026, 12, 25, 6, 10, tzinfo=timezone.utc),
+                )
     finally:
         c.HEALTH_PATH = r10_old_health_path
     r10_cli_text = r10_cli_buf.getvalue()
