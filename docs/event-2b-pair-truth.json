@@ -1,10 +1,10 @@
 {
  "snapshot": "2026-12-29T07:32:30Z",
  "summary": {
-  "totalRows": 1821,
+  "totalRows": 1825,
   "hand150Rows": 150,
-  "mergedPairs": 1703,
-  "mergedCorrect": 1701,
+  "mergedPairs": 1707,
+  "mergedCorrect": 1705,
   "mergedWrong": 2,
   "mergedPairPrecision": 0.9988
  },
@@ -29963,6 +29963,78 @@
    "cardId": "ev_79f0a6c4d608",
    "handNote": "Same Impey Murray River boat accident; later reports update missing/rescue to body found/death. Same named person, waterway, boat crash and outcome.",
    "evidence": "Article A summary: \"The Hawthorn defender\u2019s body was found on Tuesday morning after he failed to resurface following a boating incident that put three others in hospital.\" Article B summary: \"Tragic details are emerging after AFL star Jarman Impey was killed in a serious boating accident on the Murray River.\" Fulltext sidecar for each link confirms same 2026-12-29 day and Murray River/Torrumbarry places where fetched."
+  },
+  {
+   "pairId": "('https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+   "source": "review25_hand_evidence",
+   "row": 1822,
+   "verdict": "correct",
+   "fault": "",
+   "linkA": "https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+   "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+   "outletA": "the-australian",
+   "titleB": "South Africa apologise after Aiden Markram\u2019s bat hits fan in \u2018freakish accident\u2019",
+   "outletB": "guardian-au",
+   "event2b": "merged",
+   "reason": "merged_by_action_compat",
+   "cardId": "ev_f6cff96bceea",
+   "handNote": "Both reports describe the same Aiden Markram thrown-bat incident that hit an England fan at Centurion; one is the sanction report and the other is South Africa's apology for that incident.",
+   "evidence": "headline_summary_fulltext"
+  },
+  {
+   "pairId": "('https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+   "source": "review25_hand_evidence",
+   "row": 1823,
+   "verdict": "correct",
+   "fault": "",
+   "linkA": "https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+   "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+   "outletA": "courier-mail",
+   "titleB": "South Africa apologise after Aiden Markram\u2019s bat hits fan in \u2018freakish accident\u2019",
+   "outletB": "guardian-au",
+   "event2b": "merged",
+   "reason": "merged_by_action_compat",
+   "cardId": "ev_f6cff96bceea",
+   "handNote": "Both reports describe the same Aiden Markram thrown-bat incident that hit an England fan at Centurion; one is the sanction report and the other is South Africa's apology for that incident.",
+   "evidence": "headline_summary_fulltext"
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590', 'https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+   "source": "review25_hand_evidence",
+   "row": 1824,
+   "verdict": "correct",
+   "fault": "",
+   "linkA": "https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "linkB": "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
+   "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outletA": "smh",
+   "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
+   "outletB": "the-west-australian",
+   "event2b": "merged",
+   "reason": "merged_by_action_compat",
+   "cardId": "ev_79f0a6c4d608",
+   "handNote": "Both reports describe the same Jarman Impey Murray River boat crash; the missing/rescue report and the later body-found report are updates on the same event.",
+   "evidence": "headline_summary_fulltext"
+  },
+  {
+   "pairId": "('https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+   "source": "review25_hand_evidence",
+   "row": 1825,
+   "verdict": "correct",
+   "fault": "",
+   "linkA": "https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html",
+   "linkB": "https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590",
+   "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+   "outletA": "the-age",
+   "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River",
+   "outletB": "the-west-australian",
+   "event2b": "merged",
+   "reason": "merged_by_action_compat",
+   "cardId": "ev_79f0a6c4d608",
+   "handNote": "Both reports describe the same Jarman Impey Murray River boat crash; the missing/rescue report and the later body-found report are updates on the same event.",
+   "evidence": "headline_summary_fulltext"
   }
  ],
  "changelog": [
@@ -30005,6 +30077,17 @@
    "newRows": 2,
    "changedVerdicts": 4,
    "handNote": "Four Impey pairs flagged wrong by the independent checker were hand-checked with article summary sentences and fulltext sidecar day/places. All four describe the same Murray River boat accident and Jarman Impey death; added or re-sourced as evidence-backed correct rows."
+  },
+  {
+   "review": 25,
+   "snapshot": "2026-12-29T07:32:30Z",
+   "action": "Review 25: hand-label four merged pairs not covered by truth",
+   "auditFile": "docs/event-2b-review10-audit.json",
+   "rowsBefore": 1821,
+   "rowsAfter": 1825,
+   "newRows": 4,
+   "changedVerdicts": [],
+   "handNote": "All four are same_event: two Aiden Markram thrown-bat reports and two Jarman Impey Murray River boat-crash reports. Added correct truth rows with one-line reasons from headlines and visible article text."
   }
  ]
 }

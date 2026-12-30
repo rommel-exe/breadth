@@ -1,69 +1,28 @@
 #!/usr/bin/env python3
-"""Recount merged wrong pairs from the fixed pair truth file and verify output.
-
-Policy: the pair truth file is authoritative where it has a row.  If truth says
-wrong, the merged pair is wrong.  If truth says correct, it is not wrong even
-when the independent checker says wrong.  If truth has no row, the verify
-checker verdict is used.  Only pairs present in the verify output can be wrong
-merged pairs.
-"""
+"""Compatibility wrapper for the one truth-first counter in the verify tool."""
 from __future__ import annotations
 import argparse
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_TRUTH = ROOT / 'docs' / 'event-2b-pair-truth.json'
-DEFAULT_VERIFY = ROOT / 'docs' / 'event-2b-review10-audit.json'
-
-
-def recount(truth_doc: dict, verify_doc: dict) -> dict:
-    truth = {p['pairId']: p for p in truth_doc.get('pairs') or []}
-    verify_wrong = []
-    corrected_wrong = []
-    truth_wrong = []
-    missing_truth = []
-    overridden = []
-    for pair in verify_doc.get('pairs') or []:
-        pid = pair.get('pairId')
-        raw_wrong = pair.get('verdict') == 'wrong'
-        if raw_wrong:
-            verify_wrong.append(pid)
-        row = truth.get(pid)
-        if row is not None:
-            if row.get('verdict') == 'wrong':
-                truth_wrong.append(pid)
-                corrected_wrong.append(pid)
-            elif raw_wrong:
-                overridden.append(pid)
-        elif raw_wrong:
-            missing_truth.append(pid)
-            corrected_wrong.append(pid)
-    return {
-        'corrected_wrong': len(corrected_wrong),
-        'truth_wrong': len(truth_wrong),
-        'verify_wrong_not_in_truth': len(missing_truth),
-        'verify_wrong_overridden_by_truth_correct': len(overridden),
-        'verify_wrong_raw': len(verify_wrong),
-        'merged_pairs': len(verify_doc.get('pairs') or []),
-        'ids': sorted(corrected_wrong),
-    }
+sys.path.insert(0, str(ROOT / 'tools'))
+from event2b_review10_verify import count_wrong_pairs, load_truth_verdicts
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument('--truth', default=str(DEFAULT_TRUTH))
-    ap.add_argument('--verify', default=str(DEFAULT_VERIFY))
+    ap.add_argument('--truth', default=str(ROOT / 'docs' / 'event-2b-pair-truth.json'))
+    ap.add_argument('--verify', default=str(ROOT / 'docs' / 'event-2b-review10-audit.json'))
     args = ap.parse_args(argv)
-    truth_doc = json.loads(Path(args.truth).read_text(encoding='utf-8'))
-    verify_doc = json.loads(Path(args.verify).read_text(encoding='utf-8'))
-    r = recount(truth_doc, verify_doc)
-    print(
-        'wrong_pairs={corrected_wrong} truth_wrong={truth_wrong} '
-        'verify_wrong_not_in_truth={verify_wrong_not_in_truth} '
-        'verify_wrong_overridden_by_truth_correct={verify_wrong_overridden_by_truth_correct} '
-        'verify_wrong_raw={verify_wrong_raw} merged_pairs={merged_pairs}'.format(**r)
-    )
+    truth = load_truth_verdicts(args.truth)
+    verify = json.loads(Path(args.verify).read_text(encoding='utf-8'))
+    rows = verify.get('pairs') or []
+    raw, corrected = count_wrong_pairs(rows, truth)
+    print(f'wrong_pairs_raw={raw} wrong_pairs_corrected={corrected} '
+          f'verify_wrong_not_in_truth={sum(1 for r in rows if r.get("verdict") == "wrong" and r.get("pairId") not in truth)} '
+          f'merged_pairs={len(rows)}')
     return 0
 
 

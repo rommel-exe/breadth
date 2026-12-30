@@ -11,12 +11,12 @@
     "Alleged Xmas intruder rescued after chase"
    ],
    "expectedSharedFields": [
-    [],
     [
      "appears",
      "santa",
      "attempting"
-    ]
+    ],
+    []
    ],
    "links": 7
   },
@@ -30,14 +30,14 @@
    ],
    "expectedSharedFields": [
     [
-     "department",
-     "store",
-     "giant"
-    ],
-    [
      "david",
      "jones",
      "close"
+    ],
+    [
+     "department",
+     "store",
+     "giant"
     ]
    ],
    "links": 2
@@ -54,11 +54,15 @@
    ],
    "expectedSharedFields": [
     [
+     "markoski",
+     "finally",
+     "broken"
+    ],
+    [
      "stepdaughter",
      "disgraced",
      "bachelor"
-    ],
-    []
+    ]
    ],
    "links": 3
   },
@@ -75,9 +79,9 @@
    "expectedSharedFields": [
     [],
     [
-     "retailers",
-     "increasingly",
-     "forced"
+     "nation",
+     "economy",
+     "teetering"
     ]
    ],
    "links": 4
@@ -121,7 +125,7 @@
     [
      "chariot",
      "resources",
-     "cleared"
+     "closer"
     ],
     [
      "chariot",
@@ -210,13 +214,13 @@
     [
      "spear_gun",
      "gun",
-     "knife"
+     "knife",
+     "jeep"
     ],
     [
      "spear_gun",
      "gun",
-     "knife",
-     "strike"
+     "knife"
     ]
    ],
    "links": 8
@@ -236,8 +240,8 @@
    "expectedSharedFields": [
     [
      "thousands",
-     "government",
-     "opponents"
+     "protests",
+     "clashes"
     ],
     [
      "supporters",
@@ -339,9 +343,9 @@
      "poirier"
     ],
     [
-     "retired",
-     "former",
-     "interim"
+     "legendary",
+     "dustin",
+     "poirier"
     ]
    ],
    "links": 6
@@ -362,8 +366,8 @@
     ],
     [
      "convicted",
-     "triple",
-     "murderer"
+     "mushroom",
+     "killer"
     ]
    ],
    "links": 3
@@ -379,7 +383,11 @@
    ],
    "expectedSharedFields": [
     [],
-    []
+    [
+     "customers",
+     "business",
+     "undergoing"
+    ]
    ],
    "links": 4
   },
@@ -401,11 +409,7 @@
      "wizard",
      "given"
     ],
-    [
-     "millions",
-     "spent",
-     "excitement"
-    ]
+    []
    ],
    "links": 6
   },
@@ -419,14 +423,14 @@
    ],
    "expectedSharedFields": [
     [
-     "queensland",
-     "chain",
-     "events"
-    ],
-    [
      "officer",
      "chasing",
      "allegedly"
+    ],
+    [
+     "queensland",
+     "chain",
+     "events"
     ]
    ],
    "links": 5
@@ -486,9 +490,9 @@
      "linkedin"
     ],
     [
-     "fined",
-     "bizarre",
-     "stunt"
+     "photo",
+     "posted",
+     "linkedin"
     ]
    ],
    "links": 4
@@ -544,12 +548,10 @@
     "\u2018Failed to resurface\u2019: Fears for AFL star"
    ],
    "expectedSharedFields": [
+    [],
     [
      "boat",
      "boat_capsize"
-    ],
-    [
-     "boat"
     ]
    ],
    "links": 40
@@ -618,12 +620,14 @@
    ],
    "expectedSharedFields": [
     [
-     "popovic",
-     "september",
-     "guided"
+     "three",
+     "socceroos",
+     "coaches"
     ],
     [
-     "remains"
+     "kevin",
+     "muscat",
+     "aloisi"
     ]
    ],
    "links": 19
@@ -646,9 +650,9 @@
      "voice"
     ],
     [
-     "australian",
-     "prime",
-     "minister"
+     "hailed",
+     "great",
+     "australian"
     ]
    ],
    "links": 6
@@ -664,14 +668,14 @@
    ],
    "expectedSharedFields": [
     [
-     "nationalist",
-     "views",
-     "president"
-    ],
-    [
      "serbia",
      "radomir",
      "saicic"
+    ],
+    [
+     "nationalist",
+     "views",
+     "president"
     ]
    ],
    "links": 2
@@ -802,14 +806,14 @@
    ],
    "expectedSharedFields": [
     [
-     "monday",
-     "marks",
-     "david"
+     "darren",
+     "chaitman",
+     "business"
     ],
     [
-     "monday",
-     "marks",
-     "david"
+     "brand",
+     "australia",
+     "fashion"
     ]
    ],
    "links": 13
@@ -828,14 +832,14 @@
    ],
    "expectedSharedFields": [
     [
+     "manchester",
+     "united",
+     "moved"
+    ],
+    [
      "marcus",
      "rashford",
      "first"
-    ],
-    [
-     "premier",
-     "league",
-     "updates"
     ]
    ],
    "links": 6
@@ -863,9 +867,7 @@
      "strike"
     ],
     [
-     "evidence",
-     "emerged",
-     "donald"
+     "strike"
     ]
    ],
    "links": 15
@@ -884,9 +886,7 @@
      "gun"
     ],
     [
-     "mitchell",
-     "starc",
-     "striking"
+     "gun"
     ]
    ],
    "links": 3
@@ -903,14 +903,13 @@
    ],
    "expectedSharedFields": [
     [
-     "president",
-     "vance",
-     "treasury"
-    ],
-    [
      "dismissed",
      "diplomatic",
      "effort"
+    ],
+    [
+     "strike",
+     "data_breach"
     ]
    ],
    "links": 3
@@ -969,9 +968,11 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
+     "strike",
+     "remains"
     ],
     [
+     "missile",
      "strike"
     ]
    ],
@@ -988,7 +989,11 @@
    ],
    "expectedSharedFields": [
     [],
-    []
+    [
+     "underway",
+     "sunday",
+     "evening"
+    ]
    ],
    "links": 7
   },
@@ -1018,7 +1023,7 @@
    "group": 48,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:piece_live_blog",
+   "diagnosis": "vetoed:place_conflict",
    "headlines": [
     "Bedingham\u2019s brilliant 182 leaves England facing record run chase to beat South Africa",
     "Bowlers shine to put England on top in South Africa",
@@ -1030,12 +1035,12 @@
    ],
    "expectedSharedFields": [
     [
-     "bat"
+     "captain",
+     "temba",
+     "bavuma"
     ],
     [
-     "updates",
-     "centurion",
-     "start"
+     "bat"
     ]
    ],
    "links": 7
@@ -1051,14 +1056,14 @@
    ],
    "expectedSharedFields": [
     [
-     "multi",
-     "agency",
-     "operation"
-    ],
-    [
      "operation",
      "dubbed",
      "tiana"
+    ],
+    [
+     "multi",
+     "agency",
+     "operation"
     ]
    ],
    "links": 2
@@ -1098,9 +1103,7 @@
     [
      "data_breach"
     ],
-    [
-     "data_breach"
-    ]
+    []
    ],
    "links": 8
   },
@@ -1152,6 +1155,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1168,14 +1172,14 @@
    ],
    "expectedSharedFields": [
     [
-     "reigning",
-     "premiers",
-     "fullback"
-    ],
-    [
      "sydney",
      "roosters",
      "landed"
+    ],
+    [
+     "reigning",
+     "premiers",
+     "fullback"
     ]
    ],
    "links": 7
@@ -1199,12 +1203,12 @@
     "Renshaw to miss Boxing Day Test, replacement locked in"
    ],
    "expectedSharedFields": [
-    [],
     [
-     "aussies",
-     "already",
-     "confirmed"
-    ]
+     "australia",
+     "changes",
+     "boxing"
+    ],
+    []
    ],
    "links": 14
   },
@@ -1241,9 +1245,7 @@
    ],
    "expectedSharedFields": [
     [
-     "adult",
-     "crime",
-     "legislation"
+     "strike"
     ],
     []
    ],
@@ -1260,14 +1262,14 @@
    ],
    "expectedSharedFields": [
     [
-     "selling",
-     "author",
-     "slams"
-    ],
-    [
      "normally",
      "author",
      "approval"
+    ],
+    [
+     "selling",
+     "author",
+     "slams"
     ]
    ],
    "links": 3
@@ -1308,14 +1310,14 @@
    ],
    "expectedSharedFields": [
     [
+     "aussie",
+     "tennis",
+     "favourite"
+    ],
+    [
      "jelena",
      "dokic",
      "announced"
-    ],
-    [
-     "australian",
-     "tennis",
-     "jelena"
     ]
    ],
    "links": 8
@@ -1337,8 +1339,8 @@
    "expectedSharedFields": [
     [
      "president",
-     "trump",
-     "plans"
+     "donald",
+     "trump"
     ],
     [
      "ceasefire"
@@ -1357,12 +1359,12 @@
     "KPMG global chiefs back bailout of scandal-hit Australian offshoot"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "approved",
-     "emergency",
-     "funding"
-    ],
-    []
+     "international",
+     "chiefs",
+     "approved"
+    ]
    ],
    "links": 4
   },
@@ -1408,6 +1410,7 @@
    ],
    "expectedSharedFields": [
     [
+     "missile",
      "strike"
     ],
     [
@@ -1479,7 +1482,9 @@
      "pocket"
     ],
     [
-     "fire"
+     "severe",
+     "weather",
+     "cancellation"
     ]
    ],
    "links": 8
@@ -1495,13 +1500,13 @@
    "expectedSharedFields": [
     [
      "covid",
-     "gutted",
-     "cinema"
+     "devastated",
+     "cinemas"
     ],
     [
      "covid",
-     "devastated",
-     "cinemas"
+     "gutted",
+     "cinema"
     ]
    ],
    "links": 2
@@ -1517,14 +1522,14 @@
    ],
    "expectedSharedFields": [
     [
-     "three",
-     "missing",
-     "german"
-    ],
-    [
      "rescue",
      "workers",
      "attempting"
+    ],
+    [
+     "three",
+     "missing",
+     "german"
     ]
    ],
    "links": 2
@@ -1567,7 +1572,9 @@
    ],
    "expectedSharedFields": [
     [
-     "ceasefire"
+     "missile",
+     "ceasefire",
+     "strike"
     ],
     [
      "ceasefire"
@@ -1669,14 +1676,14 @@
    ],
    "expectedSharedFields": [
     [
-     "concussion",
-     "protocol",
-     "defeat"
-    ],
-    [
      "frenchman",
      "flattens",
      "second"
+    ],
+    [
+     "concussion",
+     "protocol",
+     "defeat"
     ]
    ],
    "links": 4
@@ -1807,7 +1814,8 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
+     "strike",
+     "remains"
     ],
     [
      "strike"
@@ -1842,6 +1850,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1867,14 +1876,14 @@
    ],
    "expectedSharedFields": [
     [
-     "monday",
-     "marks",
-     "david"
+     "david",
+     "jones",
+     "close"
     ],
     [
-     "monday",
-     "marks",
-     "david"
+     "darren",
+     "chaitman",
+     "business"
     ]
    ],
    "links": 15
@@ -1911,12 +1920,10 @@
     "\u2018Failed to resurface\u2019: Fears for AFL star"
    ],
    "expectedSharedFields": [
+    [],
     [
      "boat",
      "boat_capsize"
-    ],
-    [
-     "boat"
     ]
    ],
    "links": 40
@@ -1937,7 +1944,7 @@
      "plane"
     ],
     [
-     "plane"
+     "flight"
     ]
    ],
    "links": 5
@@ -1959,7 +1966,9 @@
    ],
    "expectedSharedFields": [
     [
-     "ceasefire"
+     "missile",
+     "ceasefire",
+     "strike"
     ],
     [
      "ceasefire"
@@ -1998,8 +2007,8 @@
   "field_absent_both": 9,
   "no_candidate:time_window": 5,
   "field_conflict:action": 8,
-  "vetoed:place_conflict": 7,
-  "vetoed:piece_live_blog": 7,
+  "vetoed:place_conflict": 8,
+  "vetoed:piece_live_blog": 6,
   "no_candidate:no_shared_identity": 2,
   "vetoed:waterway_conflict": 2,
   "vetoed:piece_opinion": 3,
