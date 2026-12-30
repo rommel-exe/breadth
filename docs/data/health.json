@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T10:01:15Z",
+      "lastNewAt": "2026-12-30T10:30:51Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T10:01:15Z",
+      "lastNewAt": "2026-12-30T10:30:51Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,9 +112,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T10:01:15Z",
+      "lastNewAt": "2026-12-30T10:30:51Z",
       "noNew24h": false,
-      "backup429": 29,
+      "backup429": 30,
       "backup429Day": "2026-12-30"
     },
     {
@@ -130,7 +130,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T09:30:56Z",
       "noNew24h": false,
-      "backup429": 29,
+      "backup429": 30,
       "backup429Day": "2026-12-30"
     },
     {
@@ -149,7 +149,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T09:30:56Z",
       "noNew24h": false,
-      "backup429": 31,
+      "backup429": 32,
       "backup429Day": "2026-12-30"
     },
     {
@@ -166,9 +166,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T08:31:58Z",
+      "lastNewAt": "2026-12-30T10:30:51Z",
       "noNew24h": false,
-      "backup429": 31,
+      "backup429": 32,
       "backup429Day": "2026-12-30"
     },
     {
@@ -185,9 +185,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T10:01:15Z",
+      "lastNewAt": "2026-12-30T10:30:51Z",
       "noNew24h": false,
-      "backup429": 33,
+      "backup429": 34,
       "backup429Day": "2026-12-30"
     },
     {
@@ -206,7 +206,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T09:01:46Z",
       "noNew24h": false,
-      "backup429": 34,
+      "backup429": 35,
       "backup429Day": "2026-12-30"
     }
   ]
