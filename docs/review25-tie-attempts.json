@@ -1,0 +1,3918 @@
+{
+ "probe": "review25 tightened evidence-tie attempts",
+ "corpus_articles": 3115,
+ "attempts": [
+  {
+   "attempt": "A1 old rule (previous report: truth-row wrong metric)",
+   "merged_pairs": 28960,
+   "frozen_wrong": 6,
+   "unlabelled": 27800,
+   "largest_component": 218,
+   "max_outlet": 108,
+   "guard_verdict": "FAIL",
+   "guard_reasons": [
+    "wrong_pairs=6>4",
+    "largest_component=218>40",
+    "max_outlet_in_component=108>8"
+   ],
+   "candidate_pairs": 2847,
+   "accepted_links": 333,
+   "rejected_links": 0
+  },
+  {
+   "attempt": "A2 corpus rarity <=20 + strict person/company categories + work-title/headline/shared-subject exclusions, chaining allowed",
+   "merged_pairs": 17576,
+   "frozen_wrong": 3713,
+   "unlabelled": 11940,
+   "correct": 1923,
+   "largest_component": 163,
+   "max_outlet": 28,
+   "guard_verdict": "FAIL",
+   "guard_reasons": [
+    "wrong_pairs=3713>4",
+    "largest_component=163>40",
+    "max_outlet_in_component=28>8"
+   ],
+   "candidate_pairs": 2170,
+   "accepted_links": 816,
+   "rejected_links": 0,
+   "wrong_examples": [
+    {
+     "pairId": "('https://thewest.com.au/politics/federal-politics/angus-taylors-christmas-message-opposition-leader-calls-2026-a-difficult-year-spruiks-christian-values-c-23338192', 'https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction')",
+     "titleA": "Angus Taylor’s Christmas message: Opposition leader calls 2026 a ‘difficult year’, spruiks ‘Christian values’",
+     "titleB": "The year in Australian politics: one moment made sure inflation would drive Labor to distraction"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Victorian Coalition fury as One Nation joins with Greens and Labor to thwart bid to rush new bail laws"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theaustralian.com.au/news/trump-says-marco-rubio-has-been-speaking-with-cuba-a-lot/video/0c13cb83d5d7fba958a315454e7059c0')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Trump says Marco Rubio has been speaking with Cuba ‘a lot’"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://thewest.com.au/politics/state-politics/basil-zempilas-eyes-one-nation-preference-deal-and-coalition-with-nationals-to-topple-wa-labor-in-2029-c-23306865')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Basil Zempilas eyes One Nation preference deal and Coalition with Nationals to topple WA Labor in 2029"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://thewest.com.au/news/wa/2026-wrapped-part-2-cometti-farewell-socceroos-heartbreak-and-the-stories-that-defined-was-year-c-23341220')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "2026 wrapped part 2: Cometti farewell, Socceroos heartbreak and the stories that defined WA’s year"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.afr.com/world/central-america/trump-aide-says-cuba-is-shaky-isolated-as-pressure-grows-20261227-p61ovl')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Trump aide says Cuba is shaky, isolated as pressure grows"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.dailytelegraph.com.au/sport/cricket/australian-broadcasting-icon-jim-maxwell-announces-retirement-after-53year-career/news-story/30f87e1a7915941ae265f7190c264d11')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Australian broadcasting icon Jim Maxwell announces retirement after 53-year career"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.heraldsun.com.au/sport/cricket/australian-broadcasting-icon-jim-maxwell-announces-retirement-after-53year-career/news-story/30f87e1a7915941ae265f7190c264d11')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Australian broadcasting icon Jim Maxwell announces retirement after 53-year career"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.heraldsun.com.au/sport/australian-broadcasting-icon-jim-maxwell-announces-retirement-after-53year-career/news-story/30f87e1a7915941ae265f7190c264d11')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Australian broadcasting icon Jim Maxwell announces retirement after 53-year career"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.smh.com.au/sport/cricket/jim-maxwell-to-retire-from-commentary-after-sydney-test-20261229-p61p7e.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Jim Maxwell to retire from commentary after Sydney Test"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theage.com.au/sport/cricket/jim-maxwell-to-retire-from-commentary-after-sydney-test-20261229-p61p7e.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Jim Maxwell to retire from commentary after Sydney Test"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theguardian.com/sport/2026/dec/29/jim-maxwell-retire-abc-radio-cricket-commentator-voice-of-the-summer')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Jim Maxwell, ‘voice of the summer’, to retire from lead commentary role with ABC radio"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://thewest.com.au/sport/cricket/tributes-flow-as-much-loved-cricket-presenter-jim-maxwell-makes-retirement-announcement-c-23349406')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Tributes flow as much-loved cricket presenter Jim Maxwell makes retirement announcement"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.smh.com.au/politics/nsw/diabolical-situation-unions-fight-back-against-surging-one-nation-in-tight-nsw-election-race-20261228-p61n91.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "‘Diabolical situation’: Unions fight back against surging One Nation in tight NSW election race"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theage.com.au/politics/nsw/diabolical-situation-unions-fight-back-against-surging-one-nation-in-tight-nsw-election-race-20261228-p61n91.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "‘Diabolical situation’: Unions fight back against surging One Nation in tight NSW election race"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://thewest.com.au/politics/election/serbias-saicic-tipped-to-win-presidential-vote-c-23345051')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Serbia's Saicic tipped to win presidential vote"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theguardian.com/world/2026/dec/28/serbia-student-movement-president-radomir-saicic-election')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Serbia’s student movement faces ideological reckoning after presidential election"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.heraldsun.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.couriermail.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Two swimmers killed after being hit by a jet ski next to Altona Pier"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Two killed when struck by jet-ski at Altona Pier"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Two killed when struck by jet-ski at Altona Pier"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.smh.com.au/national/two-killed-in-jetski-crash-20261229-p61p40.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Two killed in jetski crash"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.theage.com.au/national/two-killed-in-jetski-crash-20261229-p61p40.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "Two killed in jetski crash"
+    },
+    {
+     "pairId": "('https://thewest.com.au/entertainment/ukraines-christmas-eve-ballet-at-theatre-hit-by-drone-c-23338387', 'https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html')",
+     "titleA": "Ukraine's Christmas Eve ballet at theatre hit by drone",
+     "titleB": "‘He is loved by everyone’: Altona jet-ski victim remembered as humble and down-to-earth"
+    }
+   ],
+   "accepted_details": [
+    {
+     "a": 22,
+     "b": 135,
+     "links": [
+      "https://www.theguardian.com/film/2026/dec/22/dune-part-three-death-discuss-with-spoilers",
+      "https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd"
+     ],
+     "titleA": "Dune: Part Three: death, shapeshifting and a sandworm heist – discuss with spoilers",
+     "titleB": "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+     "conditions": [
+      "tie:tie_shared_full_person_name:part three",
+      "action:tie:death+business_result",
+      "day:tie_window:2026-12-22..2026-12-24",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "part three",
+       "corpus_articles": 4,
+       "tie_records": 4,
+       "fanout_pairs": 6
+      }
+     ]
+    },
+    {
+     "a": 24,
+     "b": 294,
+     "links": [
+      "https://www.theguardian.com/technology/2026/dec/23/mathias-habib-death-chatgpt-openai",
+      "https://www.theaustralian.com.au/business/technology/urgent-moment-for-ai-openai-founder-sam-altman-calls-for-federal-government-intervention/news-story/f9786dbdf84da787f8818bd6478a5db8"
+     ],
+     "titleA": "‘We were careful about his safety, but ChatGPT came from nowhere’: why I am determined to talk about my son’s death",
+     "titleB": "‘Urgent moment for AI’: OpenAI founder Sam Altman calls for federal government intervention",
+     "conditions": [
+      "tie:tie_shared_full_person_name:sam altman",
+      "action:tie:death+announcement",
+      "day:tie_window:2026-12-22..2026-12-24",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "sam altman",
+       "corpus_articles": 6,
+       "tie_records": 6,
+       "fanout_pairs": 15
+      }
+     ]
+    },
+    {
+     "a": 24,
+     "b": 485,
+     "links": [
+      "https://www.theguardian.com/technology/2026/dec/23/mathias-habib-death-chatgpt-openai",
+      "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military"
+     ],
+     "titleA": "‘We were careful about his safety, but ChatGPT came from nowhere’: why I am determined to talk about my son’s death",
+     "titleB": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
+     "conditions": [
+      "tie:tie_shared_full_person_name:sam altman",
+      "action:tie:death+approval_licence",
+      "day:tie_window:2026-12-22..2026-12-23",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "sam altman",
+       "corpus_articles": 6,
+       "tie_records": 6,
+       "fanout_pairs": 15
+      }
+     ]
+    },
+    {
+     "a": 56,
+     "b": 142,
+     "links": [
+      "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+      "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140"
+     ],
+     "titleA": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
+     "titleB": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+     "conditions": [
+      "tie:tie_shared_full_person_name:eve markoski",
+      "action:tested_table:charge+sentence",
+      "day:tie_window:2026-12-23..2026-12-24",
+      "subject:same:person:sam_wood",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "eve markoski",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 71,
+     "b": 299,
+     "links": [
+      "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+      "https://www.adelaidenow.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e"
+     ],
+     "titleA": "Former UFC star says he has 'irreversible' brain damage",
+     "titleB": "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
+     "conditions": [
+      "tie:tie_shared_full_person_name:dustin poirier",
+      "action:tie:resignation_appointment+announcement",
+      "day:tie_window:2026-12-23..2026-12-24",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "dustin poirier",
+       "corpus_articles": 6,
+       "tie_records": 6,
+       "fanout_pairs": 15
+      }
+     ]
+    },
+    {
+     "a": 71,
+     "b": 299,
+     "links": [
+      "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+      "https://www.couriermail.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e"
+     ],
+     "titleA": "Former UFC star says he has 'irreversible' brain damage",
+     "titleB": "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
+     "conditions": [
+      "tie:tie_shared_full_person_name:dustin poirier",
+      "action:tie:resignation_appointment+announcement",
+      "day:tie_window:2026-12-23..2026-12-24",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "dustin poirier",
+       "corpus_articles": 6,
+       "tie_records": 6,
+       "fanout_pairs": 15
+      }
+     ]
+    },
+    {
+     "a": 71,
+     "b": 299,
+     "links": [
+      "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+      "https://www.dailytelegraph.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e"
+     ],
+     "titleA": "Former UFC star says he has 'irreversible' brain damage",
+     "titleB": "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
+     "conditions": [
+      "tie:tie_shared_full_person_name:dustin poirier",
+      "action:tie:resignation_appointment+announcement",
+      "day:tie_window:2026-12-23..2026-12-24",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "dustin poirier",
+       "corpus_articles": 6,
+       "tie_records": 6,
+       "fanout_pairs": 15
+      }
+     ]
+    },
+    {
+     "a": 71,
+     "b": 299,
+     "links": [
+      "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+      "https://www.heraldsun.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e"
+     ],
+     "titleA": "Former UFC star says he has 'irreversible' brain damage",
+     "titleB": "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
+     "conditions": [
+      "tie:tie_shared_full_person_name:dustin poirier",
+      "action:tie:resignation_appointment+announcement",
+      "day:tie_window:2026-12-23..2026-12-24",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "dustin poirier",
+       "corpus_articles": 6,
+       "tie_records": 6,
+       "fanout_pairs": 15
+      }
+     ]
+    },
+    {
+     "a": 71,
+     "b": 299,
+     "links": [
+      "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+      "https://www.themercury.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e"
+     ],
+     "titleA": "Former UFC star says he has 'irreversible' brain damage",
+     "titleB": "UFC icon suffers ‘irreversible’ brain damage and reveals illegal act to blame for condition",
+     "conditions": [
+      "tie:tie_shared_full_person_name:dustin poirier",
+      "action:tie:resignation_appointment+announcement",
+      "day:tie_window:2026-12-23..2026-12-24",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "dustin poirier",
+       "corpus_articles": 6,
+       "tie_records": 6,
+       "fanout_pairs": 15
+      }
+     ]
+    },
+    {
+     "a": 83,
+     "b": 446,
+     "links": [
+      "https://thewest.com.au/news/conflict/spacex-slowed-starlink-in-ukraine-over-unauthorised-use-c-23338264",
+      "https://www.adelaidenow.com.au/entertainment/celebrity-life/elon-musks-bitter-custody-battle-takes-unexpected-turn-ashley-st-clair-shares-pointed-lyrics/video/09c161edea93f35a535d6cc0242d2b22"
+     ],
+     "titleA": "SpaceX slowed Starlink in Ukraine over unauthorised use",
+     "titleB": "Elon Musk's bitter custody battle takes unexpected turn, Ashley St. Clair shares pointed lyrics",
+     "conditions": [
+      "tie:tie_shared_full_person_name:elon musk",
+      "action:missing_with_tie:none+none",
+      "day:same_or_missing",
+      "subject:tied:country:ukraine+person:ashley_st_clair",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "elon musk",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      }
+     ]
+    },
+    {
+     "a": 84,
+     "b": 114,
+     "links": [
+      "https://thewest.com.au/business/mergers-and-acquisitions/middle-east-energy-giant-returns-with-615-million-deal-for-piece-of-browse-gas-project-c-23338043",
+      "https://www.afr.com/companies/energy/abu-dhabi-s-xrg-adds-woodside-s-30b-browse-to-australian-gas-plans-20261224-p61oo0"
+     ],
+     "titleA": "Middle East energy giant returns with $615 million deal for piece of Browse gas project",
+     "titleB": "Abu Dhabi’s XRG adds Woodside’s $30b Browse to Australian gas plans",
+     "conditions": [
+      "tie:tie_shared_full_person_name:abu dhabi",
+      "action:missing_with_tie:none+announcement",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "abu dhabi",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      }
+     ]
+    },
+    {
+     "a": 84,
+     "b": 503,
+     "links": [
+      "https://thewest.com.au/business/mergers-and-acquisitions/middle-east-energy-giant-returns-with-615-million-deal-for-piece-of-browse-gas-project-c-23338043",
+      "https://www.heraldsun.com.au/business/woodside-sells-1067pc-stake-in-australian-gas-project-browse-to-abu-dhabis-xrg-for-400m/news-story/51e033d6636df8b3d6cc0aa75d3285c5"
+     ],
+     "titleA": "Middle East energy giant returns with $615 million deal for piece of Browse gas project",
+     "titleB": "Woodside sells stake in Browse gas project to Abu Dhabi giant",
+     "conditions": [
+      "tie:tie_shared_full_person_name:abu dhabi",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-24..2026-12-25",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "abu dhabi",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      }
+     ]
+    },
+    {
+     "a": 90,
+     "b": 168,
+     "links": [
+      "https://thewest.com.au/politics/federal-politics/angus-taylors-christmas-message-opposition-leader-calls-2026-a-difficult-year-spruiks-christian-values-c-23338192",
+      "https://thewest.com.au/news/anthony-albanese-angus-taylor-thank-first-responders-defence-personnel-in-annual-christmas-messages-to-australians-c-23339319"
+     ],
+     "titleA": "Angus Taylor’s Christmas message: Opposition leader calls 2026 a ‘difficult year’, spruiks ‘Christian values’",
+     "titleB": "Anthony Albanese, Angus Taylor thank first responders, defence personnel in annual Christmas messages to Australians",
+     "conditions": [
+      "tie:tie_shared_full_person_name:angus taylor",
+      "action:missing_with_tie:none+announcement",
+      "day:tie_window:2026-12-24..2026-12-25",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "angus taylor",
+       "corpus_articles": 4,
+       "tie_records": 4,
+       "fanout_pairs": 6
+      }
+     ]
+    },
+    {
+     "a": 93,
+     "b": 260,
+     "links": [
+      "https://thewest.com.au/news/thousands-without-power-as-wild-weather-smashes-nsw-victoria-on-christmas-eve-c-23338367",
+      "https://www.dailytelegraph.com.au/news/nsw/father-dies-and-7yearold-daughter-rescued-after-kayak-capsizes-on-central-coast-lake/news-story/3ebf3f51e2995fc7a6a8f8c9f715a5e2"
+     ],
+     "titleA": "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve",
+     "titleB": "Father dies and 7-year-old daughter rescued after kayak capsizes on Central Coast lake",
+     "conditions": [
+      "tie:tie_shared_full_person_name:central coast",
+      "action:tested_table:death+fire",
+      "day:tie_window:2026-12-25..2026-12-24",
+      "subject:tied:place:victoria+place:central_coast",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "central coast",
+       "corpus_articles": 9,
+       "tie_records": 9,
+       "fanout_pairs": 36
+      }
+     ]
+    },
+    {
+     "a": 94,
+     "b": 148,
+     "links": [
+      "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+      "https://thewest.com.au/news/crime/geography-determines-opera-house-pro-palestine-case-c-23339183"
+     ],
+     "titleA": "The theatre was bombed, but Ukraine’s Christmas show will go on",
+     "titleB": "Geography determines Opera House pro-Palestine case",
+     "conditions": [
+      "tie:tie_shared_full_person_name:opera house",
+      "action:tie:military_strike+court_ruling",
+      "day:tie_window:2026-12-25..2026-12-24",
+      "subject:tied:country:ukraine+person:opera_house",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "opera house",
+       "corpus_articles": 4,
+       "tie_records": 4,
+       "fanout_pairs": 6
+      }
+     ]
+    },
+    {
+     "a": 94,
+     "b": 756,
+     "links": [
+      "https://www.smh.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+      "https://www.theguardian.com/us-news/2026/dec/26/democrats-doj-epstein-documents"
+     ],
+     "titleA": "The theatre was bombed, but Ukraine’s Christmas show will go on",
+     "titleB": "Democrats ramp up pressure on DoJ to release additional Epstein documents",
+     "conditions": [
+      "tie:tie_shared_full_person_name:white house",
+      "action:tie:military_strike+approval_licence",
+      "day:tie_window:2026-12-25..2026-12-26",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "white house",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 94,
+     "b": 148,
+     "links": [
+      "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+      "https://thewest.com.au/news/crime/geography-determines-opera-house-pro-palestine-case-c-23339183"
+     ],
+     "titleA": "The theatre was bombed, but Ukraine’s Christmas show will go on",
+     "titleB": "Geography determines Opera House pro-Palestine case",
+     "conditions": [
+      "tie:tie_shared_full_person_name:opera house",
+      "action:tie:military_strike+court_ruling",
+      "day:tie_window:2026-12-25..2026-12-24",
+      "subject:tied:country:ukraine+person:opera_house",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "opera house",
+       "corpus_articles": 4,
+       "tie_records": 4,
+       "fanout_pairs": 6
+      }
+     ]
+    },
+    {
+     "a": 94,
+     "b": 756,
+     "links": [
+      "https://www.theage.com.au/world/europe/the-theatre-was-bombed-but-ukraine-s-christmas-show-will-go-on-20261225-p61ore.html",
+      "https://www.theguardian.com/us-news/2026/dec/26/democrats-doj-epstein-documents"
+     ],
+     "titleA": "The theatre was bombed, but Ukraine’s Christmas show will go on",
+     "titleB": "Democrats ramp up pressure on DoJ to release additional Epstein documents",
+     "conditions": [
+      "tie:tie_shared_full_person_name:white house",
+      "action:tie:military_strike+approval_licence",
+      "day:tie_window:2026-12-25..2026-12-26",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "white house",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 132,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://thewest.com.au/sport/cricket/clues-dropped-as-pat-cummins-and-josh-hazlewood-firm-for-boxing-day-return-c-23339010"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return",
+     "conditions": [
+      "tie:tie_shared_full_person_name:brendan doggett",
+      "tie:tie_shared_full_person_name:jack clayton",
+      "tie:tie_shared_full_person_name:jake weatherald",
+      "tie:tie_shared_full_person_name:josh hazlewood",
+      "tie:tie_shared_full_person_name:matt renshaw",
+      "tie:tie_shared_full_person_name:sam konstas",
+      "tie:tie_shared_full_person_name:scott boland",
+      "tie:tie_shared_full_person_name:travis head",
+      "action:tie:injury+announcement",
+      "day:same_or_missing",
+      "subject:tied:person:matt_renshaw+person:pat_cummins",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "brendan doggett",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "jack clayton",
+       "corpus_articles": 5,
+       "tie_records": 5,
+       "fanout_pairs": 10
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "jake weatherald",
+       "corpus_articles": 9,
+       "tie_records": 9,
+       "fanout_pairs": 36
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "josh hazlewood",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "matt renshaw",
+       "corpus_articles": 8,
+       "tie_records": 8,
+       "fanout_pairs": 28
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "sam konstas",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "travis head",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 946,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://www.smh.com.au/national/aussies-make-possible-drs-blunder-20261227-p61owu.html"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Aussies make possible DRS blunder",
+     "conditions": [
+      "tie:tie_shared_full_person_name:josh hazlewood",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+organisation:drs",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "josh hazlewood",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 946,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://www.theage.com.au/national/aussies-make-possible-drs-blunder-20261227-p61owu.html"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Aussies make possible DRS blunder",
+     "conditions": [
+      "tie:tie_shared_full_person_name:josh hazlewood",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+organisation:drs",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "josh hazlewood",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1025,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://www.smh.com.au/national/carey-takes-epic-catch-with-broken-finger-20261227-p61oxf.html"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Carey takes epic catch with broken finger",
+     "conditions": [
+      "tie:tie_shared_full_person_name:alex carey",
+      "tie:tie_shared_full_person_name:scott boland",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:alex_carey",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "alex carey",
+       "corpus_articles": 17,
+       "tie_records": 17,
+       "fanout_pairs": 136
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1025,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://www.theage.com.au/national/carey-takes-epic-catch-with-broken-finger-20261227-p61oxf.html"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Carey takes epic catch with broken finger",
+     "conditions": [
+      "tie:tie_shared_full_person_name:alex carey",
+      "tie:tie_shared_full_person_name:scott boland",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:alex_carey",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "alex carey",
+       "corpus_articles": 17,
+       "tie_records": 17,
+       "fanout_pairs": 136
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1051,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://www.smh.com.au/sport/cricket/the-courageous-alex-carey-act-that-has-given-australia-hope-to-break-down-black-caps-20261227-p61owx.html"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "The courageous Carey act that has given Australia hope to break down Black Caps",
+     "conditions": [
+      "tie:tie_shared_full_person_name:scott boland",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:alex_carey",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1051,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://www.theage.com.au/sport/cricket/the-courageous-alex-carey-act-that-has-given-australia-hope-to-break-down-black-caps-20261227-p61owx.html"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "The courageous Carey act that has given Australia hope to break down Black Caps",
+     "conditions": [
+      "tie:tie_shared_full_person_name:scott boland",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:alex_carey",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1055,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://thewest.com.au/sport/australian-cricket-team/australia-off-spinner-todd-murphy-praises-bravery-of-alex-carey-after-another-catch-up-to-the-stumps-c-23344352"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Australia off-spinner Todd Murphy praises bravery of Alex Carey after another catch up to the stumps",
+     "conditions": [
+      "tie:tie_shared_full_person_name:alex carey",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:todd_murphy",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "alex carey",
+       "corpus_articles": 17,
+       "tie_records": 17,
+       "fanout_pairs": 136
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1522,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://thewest.com.au/sport/australian-cricket-team/daryl-mitchell-winds-up-australians-after-travis-head-is-denied-chance-to-come-in-off-the-long-run-c-23346252"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Daryl Mitchell winds up Australians after Travis Head is denied chance to come in off the long run",
+     "conditions": [
+      "tie:tie_shared_full_person_name:travis head",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-28",
+      "subject:tied:person:matt_renshaw+person:daryl_mitchell",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "travis head",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1563,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://thewest.com.au/sport/cricket/players-boss-warns-of-big-money-challenge-for-cricket-c-23346530"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Players' boss warns of big money challenge for cricket",
+     "conditions": [
+      "tie:tie_shared_full_person_name:travis head",
+      "action:tie:injury+announcement",
+      "day:tie_window:2026-12-26..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "travis head",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1619,
+     "links": [
+      "https://www.theguardian.com/sport/2026/dec/24/cummins-hazlewood-return-australia-boxing-day-test-cricket",
+      "https://thewest.com.au/sport/cricket/australian-opener-travis-head-drops-a-sitter-after-another-long-day-in-the-field--c-23346773"
+     ],
+     "titleA": "Matt Renshaw ruled out of Boxing Day Test as Cummins and Hazlewood near return",
+     "titleB": "Australian opener Travis Head drops a sitter after another long day in the field",
+     "conditions": [
+      "tie:tie_shared_full_person_name:travis head",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-28",
+      "subject:tied:person:matt_renshaw+person:travis_head",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "travis head",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 132,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://thewest.com.au/sport/cricket/clues-dropped-as-pat-cummins-and-josh-hazlewood-firm-for-boxing-day-return-c-23339010"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return",
+     "conditions": [
+      "tie:tie_shared_full_person_name:brendan doggett",
+      "tie:tie_shared_full_person_name:cameron green",
+      "tie:tie_shared_full_person_name:jack clayton",
+      "tie:tie_shared_full_person_name:jake weatherald",
+      "tie:tie_shared_full_person_name:josh hazlewood",
+      "tie:tie_shared_full_person_name:matt renshaw",
+      "tie:tie_shared_full_person_name:mitchell swepson",
+      "tie:tie_shared_full_person_name:sam konstas",
+      "tie:tie_shared_full_person_name:scott boland",
+      "tie:tie_shared_full_person_name:steve smith",
+      "tie:tie_shared_full_person_name:todd murphy",
+      "action:tie:injury+announcement",
+      "day:same_or_missing",
+      "subject:tied:person:matt_renshaw+person:pat_cummins",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "brendan doggett",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "cameron green",
+       "corpus_articles": 11,
+       "tie_records": 11,
+       "fanout_pairs": 55
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "jack clayton",
+       "corpus_articles": 5,
+       "tie_records": 5,
+       "fanout_pairs": 10
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "jake weatherald",
+       "corpus_articles": 9,
+       "tie_records": 9,
+       "fanout_pairs": 36
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "josh hazlewood",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "matt renshaw",
+       "corpus_articles": 8,
+       "tie_records": 8,
+       "fanout_pairs": 28
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "mitchell swepson",
+       "corpus_articles": 4,
+       "tie_records": 4,
+       "fanout_pairs": 6
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "sam konstas",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "steve smith",
+       "corpus_articles": 12,
+       "tie_records": 12,
+       "fanout_pairs": 66
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "todd murphy",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 872,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.theaustralian.com.au/sport/cricket/stunning-catch-sends-steve-smith-on-his-way/video/74e9d425b54bdf171a0f781cec34847f"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Stunning catch sends Steve Smith on his way",
+     "conditions": [
+      "tie:tie_shared_full_person_name:steve smith",
+      "action:missing_with_tie:injury+none",
+      "day:same_or_missing",
+      "subject:tied:person:matt_renshaw+person:steve_smith",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "steve smith",
+       "corpus_articles": 12,
+       "tie_records": 12,
+       "fanout_pairs": 66
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 928,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.theaustralian.com.au/sport/cricket/todd-murphy-knocked-over-with-one-that-keeps-low/video/0465a3cfb950cfa064b2080045d8f255"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Todd Murphy knocked over with one that keeps low",
+     "conditions": [
+      "tie:tie_shared_full_person_name:todd murphy",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:todd_murphy",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "todd murphy",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 935,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.smh.com.au/sport/cricket/the-uncomfortable-question-we-now-need-to-ask-of-cameron-green-20261227-p61owi.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "The uncomfortable question we now need to ask of Cameron Green",
+     "conditions": [
+      "tie:tie_shared_full_person_name:cameron green",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:cameron_green",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "cameron green",
+       "corpus_articles": 11,
+       "tie_records": 11,
+       "fanout_pairs": 55
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 935,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.theage.com.au/sport/cricket/the-uncomfortable-question-we-now-need-to-ask-of-cameron-green-20261227-p61owi.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "The uncomfortable question we now need to ask of Cameron Green",
+     "conditions": [
+      "tie:tie_shared_full_person_name:cameron green",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:cameron_green",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "cameron green",
+       "corpus_articles": 11,
+       "tie_records": 11,
+       "fanout_pairs": 55
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 946,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.smh.com.au/national/aussies-make-possible-drs-blunder-20261227-p61owu.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Aussies make possible DRS blunder",
+     "conditions": [
+      "tie:tie_shared_full_person_name:josh hazlewood",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+organisation:drs",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "josh hazlewood",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 946,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.theage.com.au/national/aussies-make-possible-drs-blunder-20261227-p61owu.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Aussies make possible DRS blunder",
+     "conditions": [
+      "tie:tie_shared_full_person_name:josh hazlewood",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+organisation:drs",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "josh hazlewood",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 996,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.smh.com.au/national/murphy-claims-first-wicket-on-home-soil-20261227-p61ox8.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Murphy claims first wicket on home soil",
+     "conditions": [
+      "tie:tie_shared_full_person_name:todd murphy",
+      "action:same:injury",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "todd murphy",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 996,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.theage.com.au/national/murphy-claims-first-wicket-on-home-soil-20261227-p61ox8.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Murphy claims first wicket on home soil",
+     "conditions": [
+      "tie:tie_shared_full_person_name:todd murphy",
+      "action:same:injury",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "todd murphy",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1025,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.smh.com.au/national/carey-takes-epic-catch-with-broken-finger-20261227-p61oxf.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Carey takes epic catch with broken finger",
+     "conditions": [
+      "tie:tie_shared_full_person_name:alex carey",
+      "tie:tie_shared_full_person_name:scott boland",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:alex_carey",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "alex carey",
+       "corpus_articles": 17,
+       "tie_records": 17,
+       "fanout_pairs": 136
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1025,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.theage.com.au/national/carey-takes-epic-catch-with-broken-finger-20261227-p61oxf.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Carey takes epic catch with broken finger",
+     "conditions": [
+      "tie:tie_shared_full_person_name:alex carey",
+      "tie:tie_shared_full_person_name:scott boland",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:alex_carey",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "alex carey",
+       "corpus_articles": 17,
+       "tie_records": 17,
+       "fanout_pairs": 136
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1051,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.smh.com.au/sport/cricket/the-courageous-alex-carey-act-that-has-given-australia-hope-to-break-down-black-caps-20261227-p61owx.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "The courageous Carey act that has given Australia hope to break down Black Caps",
+     "conditions": [
+      "tie:tie_shared_full_person_name:scott boland",
+      "tie:tie_shared_full_person_name:todd murphy",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:alex_carey",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "todd murphy",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1051,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://www.theage.com.au/sport/cricket/the-courageous-alex-carey-act-that-has-given-australia-hope-to-break-down-black-caps-20261227-p61owx.html"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "The courageous Carey act that has given Australia hope to break down Black Caps",
+     "conditions": [
+      "tie:tie_shared_full_person_name:scott boland",
+      "tie:tie_shared_full_person_name:todd murphy",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:alex_carey",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "todd murphy",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 95,
+     "b": 1055,
+     "links": [
+      "https://thewest.com.au/news/jake-weatherald-to-make-test-return-on-boxing-day-after-injured-matt-renshaw-ruled-out-c-23338256",
+      "https://thewest.com.au/sport/australian-cricket-team/australia-off-spinner-todd-murphy-praises-bravery-of-alex-carey-after-another-catch-up-to-the-stumps-c-23344352"
+     ],
+     "titleA": "Jake Weatherald to make Test return on Boxing Day after injured Matt Renshaw ruled out",
+     "titleB": "Australia off-spinner Todd Murphy praises bravery of Alex Carey after another catch up to the stumps",
+     "conditions": [
+      "tie:tie_shared_full_person_name:alex carey",
+      "tie:tie_shared_full_person_name:todd murphy",
+      "action:missing_with_tie:injury+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:matt_renshaw+person:todd_murphy",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "alex carey",
+       "corpus_articles": 17,
+       "tie_records": 17,
+       "fanout_pairs": 136
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "todd murphy",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    },
+    {
+     "a": 99,
+     "b": 125,
+     "links": [
+      "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+      "https://www.theaustralian.com.au/business/agribusiness/anthony-albanese-urged-to-intervene-with-trump-as-us-trade-body-recommends-lamb-tariffs/news-story/3c5acba19c912339683f4d46108a09f5"
+     ],
+     "titleA": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+     "titleB": "‘You can’t find another America’: $1.67bn sheep meat trade faces 30pc US tariff by Easter",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 67bn",
+      "action:missing_with_tie:none+none",
+      "day:same_or_missing",
+      "subject:tied:person:anthony_albanese+country:united_states",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 67bn",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 99,
+     "b": 315,
+     "links": [
+      "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+      "https://www.theaustralian.com.au/world/trump-wont-veto-us-chip-export-control-bill-despite-problems/news-story/9cc5f0c443a121d8d2e86c8436d9bbae"
+     ],
+     "titleA": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+     "titleB": "Trump won’t veto US chip export control bill despite ‘problems’",
+     "conditions": [
+      "tie:tie_shared_full_person_name:president trump",
+      "action:missing_with_tie:none+match_result",
+      "day:same_or_missing",
+      "subject:tied:person:anthony_albanese+person:donald_trump",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "president trump",
+       "corpus_articles": 9,
+       "tie_records": 9,
+       "fanout_pairs": 36
+      }
+     ]
+    },
+    {
+     "a": 99,
+     "b": 669,
+     "links": [
+      "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+      "https://www.couriermail.com.au/business/opinion-analysis/blunt-reality-check-dont-bank-on-2027-rate-cuts-do-this-instead/news-story/6a20908dd09f529aa4f4f678eff75c2b"
+     ],
+     "titleA": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+     "titleB": "Blunt reality check: Don’t bank on 2027 rate cuts – do this instead",
+     "conditions": [
+      "tie:tie_shared_unusual_number:73 per cent",
+      "action:missing_with_tie:none+approval_licence",
+      "day:tie_window:2026-12-24..2026-12-26",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "73 per cent",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 114,
+     "b": 503,
+     "links": [
+      "https://www.afr.com/companies/energy/abu-dhabi-s-xrg-adds-woodside-s-30b-browse-to-australian-gas-plans-20261224-p61oo0",
+      "https://www.heraldsun.com.au/business/woodside-sells-1067pc-stake-in-australian-gas-project-browse-to-abu-dhabis-xrg-for-400m/news-story/51e033d6636df8b3d6cc0aa75d3285c5"
+     ],
+     "titleA": "Abu Dhabi’s XRG adds Woodside’s $30b Browse to Australian gas plans",
+     "titleB": "Woodside sells stake in Browse gas project to Abu Dhabi giant",
+     "conditions": [
+      "tie:tie_shared_full_person_name:abu dhabi",
+      "action:missing_with_tie:announcement+none",
+      "day:tie_window:2026-12-24..2026-12-25",
+      "subject:tied:person:abu_dhabi_xrg+person:abu_dhabi",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "abu dhabi",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      }
+     ]
+    },
+    {
+     "a": 129,
+     "b": 143,
+     "links": [
+      "https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564",
+      "https://thewest.com.au/business/first-jet-lands-for-new-aussie-airline-as-launch-nears-c-23339152"
+     ],
+     "titleA": "Vietjet lands first plane in Brisbane as new domestic carrier eyes 2027 launch to rival Qantas",
+     "titleB": "First jet lands for new Aussie airline as launch nears",
+     "conditions": [
+      "tie:tie_shared_full_person_name:cherrie aviation",
+      "action:same:announcement",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "cherrie aviation",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      }
+     ]
+    },
+    {
+     "a": 129,
+     "b": 143,
+     "links": [
+      "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
+      "https://thewest.com.au/business/first-jet-lands-for-new-aussie-airline-as-launch-nears-c-23339152"
+     ],
+     "titleA": "Vietjet Australia to chase Qantas and Virgin’s corporate customers with plans for at least 10 jets",
+     "titleB": "First jet lands for new Aussie airline as launch nears",
+     "conditions": [
+      "tie:tie_shared_full_person_name:cherrie aviation",
+      "action:same:announcement",
+      "day:tie_window:2026-12-25..2026-12-24",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "cherrie aviation",
+       "corpus_articles": 3,
+       "tie_records": 3,
+       "fanout_pairs": 3
+      }
+     ]
+    },
+    {
+     "a": 132,
+     "b": 343,
+     "links": [
+      "https://thewest.com.au/sport/cricket/clues-dropped-as-pat-cummins-and-josh-hazlewood-firm-for-boxing-day-return-c-23339010",
+      "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925"
+     ],
+     "titleA": "Clues dropped as Pat Cummins and Josh Hazlewood firm for Boxing Day return",
+     "titleB": "Australia make four changes for Boxing Day Test",
+     "conditions": [
+      "tie:tie_shared_full_person_name:cameron green",
+      "tie:tie_shared_full_person_name:jack clayton",
+      "tie:tie_shared_full_person_name:jake weatherald",
+      "tie:tie_shared_full_person_name:josh hazlewood",
+      "tie:tie_shared_full_person_name:michael neser",
+      "tie:tie_shared_full_person_name:scott boland",
+      "tie:tie_shared_full_person_name:steve smith",
+      "tie:tie_shared_full_person_name:todd murphy",
+      "tie:tie_shared_full_person_name:travis head",
+      "action:tie:announcement+match_result",
+      "day:same_or_missing",
+      "subject:tied:person:pat_cummins+country:australia",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "cameron green",
+       "corpus_articles": 11,
+       "tie_records": 11,
+       "fanout_pairs": 55
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "jack clayton",
+       "corpus_articles": 5,
+       "tie_records": 5,
+       "fanout_pairs": 10
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "jake weatherald",
+       "corpus_articles": 9,
+       "tie_records": 9,
+       "fanout_pairs": 36
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "josh hazlewood",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "michael neser",
+       "corpus_articles": 5,
+       "tie_records": 5,
+       "fanout_pairs": 10
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "scott boland",
+       "corpus_articles": 10,
+       "tie_records": 10,
+       "fanout_pairs": 45
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "steve smith",
+       "corpus_articles": 12,
+       "tie_records": 12,
+       "fanout_pairs": 66
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "todd murphy",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "travis head",
+       "corpus_articles": 15,
+       "tie_records": 15,
+       "fanout_pairs": 105
+      }
+     ]
+    }
+   ],
+   "rejected_details": [],
+   "guard": {
+    "verdict": "FAIL",
+    "merged_pairs": 17576,
+    "wrong_pairs": 3713,
+    "unlabelled_pairs": 11940,
+    "largest_component_records": 163,
+    "max_outlet_in_component": 28,
+    "thresholds": {
+     "max_wrong": 4,
+     "max_component_records": 40,
+     "max_outlet_in_component": 8
+    },
+    "reasons": [
+     "wrong_pairs=3713>4",
+     "largest_component=163>40",
+     "max_outlet_in_component=28>8"
+    ]
+   }
+  },
+  {
+   "attempt": "A3 add fan-out cap <=2 records, chaining allowed",
+   "merged_pairs": 1987,
+   "frozen_wrong": 4,
+   "unlabelled": 218,
+   "correct": 1765,
+   "largest_component": 22,
+   "max_outlet": 7,
+   "guard_verdict": "PASS",
+   "guard_reasons": [],
+   "candidate_pairs": 99,
+   "accepted_links": 42,
+   "rejected_links": 0,
+   "wrong_examples": [
+    {
+     "pairId": "('https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+     "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+     "titleB": "South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’"
+    },
+    {
+     "pairId": "('https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+     "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+     "titleB": "South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’"
+    },
+    {
+     "pairId": "('https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590', 'https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+     "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+     "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River"
+    },
+    {
+     "pairId": "('https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+     "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+     "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River"
+    }
+   ],
+   "accepted_details": [
+    {
+     "a": 56,
+     "b": 142,
+     "links": [
+      "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+      "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140"
+     ],
+     "titleA": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
+     "titleB": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+     "conditions": [
+      "tie:tie_shared_full_person_name:eve markoski",
+      "action:tested_table:charge+sentence",
+      "day:tie_window:2026-12-23..2026-12-24",
+      "subject:same:person:sam_wood",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "eve markoski",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 99,
+     "b": 125,
+     "links": [
+      "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+      "https://www.theaustralian.com.au/business/agribusiness/anthony-albanese-urged-to-intervene-with-trump-as-us-trade-body-recommends-lamb-tariffs/news-story/3c5acba19c912339683f4d46108a09f5"
+     ],
+     "titleA": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+     "titleB": "‘You can’t find another America’: $1.67bn sheep meat trade faces 30pc US tariff by Easter",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 67bn",
+      "action:missing_with_tie:none+none",
+      "day:same_or_missing",
+      "subject:tied:person:anthony_albanese+country:united_states",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 67bn",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 99,
+     "b": 669,
+     "links": [
+      "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+      "https://www.couriermail.com.au/business/opinion-analysis/blunt-reality-check-dont-bank-on-2027-rate-cuts-do-this-instead/news-story/6a20908dd09f529aa4f4f678eff75c2b"
+     ],
+     "titleA": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+     "titleB": "Blunt reality check: Don’t bank on 2027 rate cuts – do this instead",
+     "conditions": [
+      "tie:tie_shared_unusual_number:73 per cent",
+      "action:missing_with_tie:none+approval_licence",
+      "day:tie_window:2026-12-24..2026-12-26",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "73 per cent",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 190,
+     "b": 468,
+     "links": [
+      "https://www.theguardian.com/football/ng-interactive/2026/dec/21/100-best-male-footballers-in-the-world-2026",
+      "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement"
+     ],
+     "titleA": "The 100 best male footballers in the world 2026",
+     "titleB": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
+     "conditions": [
+      "tie:tie_shared_full_person_name:lamine yamal",
+      "action:same:match_result",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "lamine yamal",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 308,
+     "b": 575,
+     "links": [
+      "https://www.theguardian.com/commentisfree/picture/2026/dec/24/ella-baron-christmas-donald-trump-cartoon",
+      "https://www.theguardian.com/commentisfree/2026/dec/25/2026-year-political-cartoons-nigel-farage-rise-ai"
+     ],
+     "titleA": "Ella Baron on Christmas with Donald Trump – cartoon",
+     "titleB": "2026: a year in political cartoons – from a slithering Nigel Farage to the rise of AI | Martin Rowson, Ella Baron, Ben Jennings and Nicola Jennings",
+     "conditions": [
+      "tie:tie_shared_full_person_name:ella baron",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-24..2026-12-25",
+      "subject:tied:person:donald_trump+person:nicola_jennings",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "ella baron",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 317,
+     "b": 443,
+     "links": [
+      "https://www.dailytelegraph.com.au/newslocal/sydney-to-hobart-latest-weather-and-news-ahead-of-boxing-day-with-new-favourite-installed/news-story/e8f80d6309385582426e9b8db1b38e23",
+      "https://www.theaustralian.com.au/nation/sailing-veteran-grant-wharington-tackles-sydney-hobart-alongside-daughter/news-story/915f669059f888b2b73a9518920ba77e"
+     ],
+     "titleA": "Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start",
+     "titleB": "Sailing veteran Grant Wharington tackles Sydney Hobart alongside daughter",
+     "conditions": [
+      "tie:tie_shared_full_person_name:grant wharington",
+      "action:missing_with_tie:match_result+none",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "grant wharington",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 343,
+     "b": 472,
+     "links": [
+      "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+      "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain"
+     ],
+     "titleA": "Australia make four changes for Boxing Day Test",
+     "titleB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+     "conditions": [
+      "tie:tie_shared_full_person_name:offspinner todd murphy",
+      "action:same:match_result",
+      "day:same_or_missing",
+      "subject:tied:country:australia+person:pat_cummins",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "offspinner todd murphy",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 387,
+     "b": 427,
+     "links": [
+      "https://thewest.com.au/sport/tennis/british-ace-to-skip-australian-open-to-protect-comeback-c-23340012",
+      "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury"
+     ],
+     "titleA": "British ace to skip Australian Open to protect comeback",
+     "titleB": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+     "conditions": [
+      "tie:tie_shared_full_person_name:jack draper",
+      "action:same:injury",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "jack draper",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 410,
+     "b": 468,
+     "links": [
+      "https://www.adelaidenow.com.au/sport/boxing-mma/skye-nicolson-v-narymane-berche-highlights/video/1c43ee5be1cc6fe546dd1a53f57f3677",
+      "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement"
+     ],
+     "titleA": "Skye Nicolson v Narymane Berche: Highlights",
+     "titleB": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
+     "conditions": [
+      "tie:tie_shared_full_person_name:skye nicolson",
+      "action:missing_with_tie:none+match_result",
+      "day:same_or_missing",
+      "subject:tied:person:narymane_berche+person:jake_paul",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "skye nicolson",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 448,
+     "b": 871,
+     "links": [
+      "https://www.adelaidenow.com.au/entertainment/celebrity-life/kate-middletons-christmas-outfits-through-the-years/video/e5c40a01a67423fe7c1d96ca8dab7562",
+      "https://www.couriermail.com.au/entertainment/celebrity-life/royals/kate-middleton-sparks-speculation-with-awkward-exchange/video/2b3409860bbb978e40f9398471e50987"
+     ],
+     "titleA": "Kate Middleton’s Christmas outfits through the years",
+     "titleB": "Kate Middleton sparks speculation with awkward exchange on Christmas Day",
+     "conditions": [
+      "tie:tie_shared_full_person_name:kate middleton",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-24..2026-12-26",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "kate middleton",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 467,
+     "b": 613,
+     "links": [
+      "https://www.themercury.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0",
+      "https://www.couriermail.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0"
+     ],
+     "titleA": "Chris Hemsworth and Elsa Pataky surprise sick children at Gold Coast University Hospital",
+     "titleB": "Chris Hemsworth surprises sick kids in Christmas Day hospital stop",
+     "conditions": [
+      "tie:tie_shared_full_person_name:chris hemsworth",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-24..2026-12-25",
+      "subject:tied:organisation:gold_coast_university_hospital+person:chris_hemsworth",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "chris hemsworth",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 468,
+     "b": 475,
+     "links": [
+      "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+      "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e"
+     ],
+     "titleA": "Ex-social media star Paul suffers another brutal defeat",
+     "titleB": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
+     "conditions": [
+      "tie:tie_shared_full_person_name:cedric doumbe",
+      "action:missing_with_tie:match_result+none",
+      "day:same_or_missing",
+      "subject:tied:person:paul+person:cedric_doumbe",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "cedric doumbe",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 536,
+     "b": 607,
+     "links": [
+      "https://thewest.com.au/lifestyle/boxing-day-sales-forecast-to-hit-164-billion-as-retailers-urge-shoppers-out-retailers-call-for-shoppers-to-turn-out-in-droves-c-23340645",
+      "https://thewest.com.au/business/retail/boxing-day-sales-perth-shops-brace-for-bumper-crowds-as-retailers-slash-prices-by-up-to-70-per-cent-c-23338652"
+     ],
+     "titleA": "Boxing Day sales forecast to hit $1.64 billion as retailers urge shoppers out, retailers call for shoppers to ‘turn out in droves’",
+     "titleB": "Boxing Day sales: Perth shops brace for bumper crowds as retailers slash prices by up to 70 per cent",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 64 billion",
+      "action:same:business_result",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 64 billion",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 698,
+     "b": 728,
+     "links": [
+      "https://thewest.com.au/sport/perth-scorchers/big-bash-league-finn-allen-half-century-leads-melbourne-stars-to-9-179-c-23342431",
+      "https://thewest.com.au/sport/cricket/stars-recruit-finn-allen-gets-last-laugh-over-scorchers-c-23342969"
+     ],
+     "titleA": "Big Bash League: Finn Allen half century leads Melbourne Stars to drought-breaking win over Perth Scorchers",
+     "titleB": "Stars recruit Finn Allen gets last laugh over Scorchers",
+     "conditions": [
+      "tie:tie_shared_full_person_name:finn allen",
+      "action:tie:match_result+business_result",
+      "day:same_or_missing",
+      "subject:tied:team:perth_scorchers+person:finn_allen",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "finn allen",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 698,
+     "b": 699,
+     "links": [
+      "https://thewest.com.au/sport/perth-scorchers/aaron-kirby-lance-morris-control-combined-with-raw-pace-shows-hes-ready-for-baggy-green-call-c-23342430",
+      "https://thewest.com.au/sport/perth-scorchers/perth-scorchers-quick-jhye-richardson-hails-lance-morris-taking-on-more-responsibility-c-23343903"
+     ],
+     "titleA": "Aaron Kirby: Lance Morris’ control combined with raw pace shows he’s ready for baggy green call",
+     "titleB": "Perth Scorchers quick Jhye Richardson hails Lance Morris taking on more responsibility",
+     "conditions": [
+      "tie:tie_shared_full_person_name:lance morris",
+      "action:tie:match_result+assault_attack",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:aaron_kirby+person:jhye_richardson",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "lance morris",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 698,
+     "b": 1036,
+     "links": [
+      "https://thewest.com.au/sport/perth-scorchers/aaron-kirby-lance-morris-control-combined-with-raw-pace-shows-hes-ready-for-baggy-green-call-c-23342430",
+      "https://thewest.com.au/sport/perth-scorchers/aaron-kirby-perth-scorchers-imports-aneurin-donald-zak-crawley-calvin-harrison-approaching-fork-in-the-road-c-23344127"
+     ],
+     "titleA": "Aaron Kirby: Lance Morris’ control combined with raw pace shows he’s ready for baggy green call",
+     "titleB": "Aaron Kirby: Perth Scorchers imports Aneurin Donald, Zak Crawley, Calvin Harrison approaching fork in the road",
+     "conditions": [
+      "tie:tie_shared_full_person_name:aaron kirby",
+      "action:missing_with_tie:match_result+none",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:tied:person:aaron_kirby+person:calvin_harrison",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "aaron kirby",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 717,
+     "b": 892,
+     "links": [
+      "https://www.heraldsun.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879",
+      "https://www.adelaidenow.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879"
+     ],
+     "titleA": "Lonsdale caterer Emmanuel Mahramas jailed over $1.4m arson attack on rival bakery Down South Bakery",
+     "titleB": "Snack attack: ‘Jealous’ rival jailed for $1.4m bakery fire",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 4m",
+      "action:same:fire",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 4m",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 741,
+     "b": 965,
+     "links": [
+      "https://thewest.com.au/news/disaster-and-emergency/christmas-day-retirement-home-fire-kills-14-in-brazil-c-23342993",
+      "https://www.theaustralian.com.au/news/extremely-hot-deadly-christmas-fire-razes-brazil-retirement-home/video/ba1b9f2758589d2b90cffdb50aa5b427"
+     ],
+     "titleA": "Christmas Day retirement home fire kills 14 in Brazil",
+     "titleB": "‘Extremely hot’: Deadly Christmas fire razes Brazil retirement home",
+     "conditions": [
+      "tie:tie_shared_unusual_number:14 people",
+      "action:same:death",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "14 people",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 760,
+     "b": 1983,
+     "links": [
+      "https://www.themercury.com.au/news/tasmania/minister-defends-12year-secrecy-clause-as-12bn-hobart-stadium-contract-released/news-story/8d293d63eb490c0959cdaada28d5de1c",
+      "https://www.themercury.com.au/news/tasmania/corporate-pandering-tasmanian-government-under-fire-over-heavily-redacted-stadium-contract/news-story/4ae9dda56aa228001bac2cc980f30d36"
+     ],
+     "titleA": "Minister defends 12-year secrecy clause as $1.2bn Hobart stadium contract released",
+     "titleB": "‘Gobsmacked’: MPs slam secret $1.2bn stadium deal",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 2bn",
+      "action:missing_with_tie:none+announcement",
+      "day:tie_window:2026-12-26..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 2bn",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 766,
+     "b": 1280,
+     "links": [
+      "https://www.themercury.com.au/news/townsville-major-events-deliver-estimated-100m-visitor-spending-windfall-in-2026/news-story/e1688a0330d315e6b66b9c19f9a47b66",
+      "https://thewest.com.au/news/wa/wa-road-toll-number-of-teens-who-died-on-roads-doubles-in-2026-after-deaths-of-boyden-george-sayle-milne-c-23346780"
+     ],
+     "titleA": "Townsville major events deliver estimated $100m visitor spending windfall in 2026",
+     "titleB": "WA road toll: Number of teens who died on roads doubles in 2026 after deaths of Boyden George, Sayle Milne",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$100m",
+      "action:missing_with_tie:none+death",
+      "day:tie_window:2026-12-26..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$100m",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 843,
+     "b": 1702,
+     "links": [
+      "https://thewest.com.au/politics/federal-politics/newspoll-labor-vote-hits-record-low-25-per-cent-as-anthony-albanese-trails-angus-taylor-as-preferred-pm-c-23344651",
+      "https://www.theaustralian.com.au/commentary/editorials/so-much-for-labors-political-realignment/news-story/caa34a212031dcd6bce0ea4bc6595860"
+     ],
+     "titleA": "Newspoll: Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM",
+     "titleB": "Newspoll reveals Labor’s support among women has plunged 10 points to just 25 per cent since May",
+     "conditions": [
+      "tie:tie_shared_unusual_number:25 per cent",
+      "action:tie:election_vote+announcement",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "25 per cent",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 865,
+     "b": 1909,
+     "links": [
+      "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+      "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+     ],
+     "titleA": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+     "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+     "conditions": [
+      "tie:tie_shared_full_person_name:ruben gallego",
+      "action:tie:assault_attack+military_strike",
+      "day:tie_window:2026-12-26..2026-12-28",
+      "subject:tied:person:donald_trump+country:cuba",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "ruben gallego",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1079,
+     "b": 1534,
+     "links": [
+      "https://thewest.com.au/sport/soccer/socceroos-shine-as-city-beat-injury-ravaged-auckland-c-23344517",
+      "https://thewest.com.au/sport/soccer/city-star-takes-positives-from-six-week-sideline-stint-c-23346399"
+     ],
+     "titleA": "Socceroos shine as City beat injury-ravaged Auckland",
+     "titleB": "City star takes positives from six-week sideline stint",
+     "conditions": [
+      "tie:tie_shared_full_person_name:awer mabil",
+      "action:tested_table:fire+injury",
+      "day:stage_window:fire+injury:2026-12-27..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "awer mabil",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1083,
+     "b": 1505,
+     "links": [
+      "https://thewest.com.au/sport/rugby-union/wallabies-world-cup-hopefuls-suffer-japan-setbacks-c-23344562",
+      "https://thewest.com.au/sport/rugby-union/wallabies-pair-suffer-first-loss-in-japan-campaign-c-23346140"
+     ],
+     "titleA": "Wallabies World Cup hopefuls suffer Japan setbacks",
+     "titleB": "Wallabies pair suffer first loss in Japan campaign",
+     "conditions": [
+      "tie:tie_shared_full_person_name:hunter paisami",
+      "action:same:match_result",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:same:country:japan",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "hunter paisami",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1103,
+     "b": 1441,
+     "links": [
+      "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/massive-victoria-police-crackdown-shuts-211-black-market-tobacco-stores-across-50-suburbs/news-story/044721aabcc548e4b1651144ffce5a90",
+      "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585"
+     ],
+     "titleA": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
+     "titleB": "Tobacco crackdown busts hundreds of black market stores",
+     "conditions": [
+      "tie:tie_shared_unusual_number:50 suburbs",
+      "action:same:closure",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "50 suburbs",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1106,
+     "b": 2126,
+     "links": [
+      "https://www.couriermail.com.au/sport/football/a-league/tackle-wanderers-excaptain-lawrence-thomas-faces-tough-fight-to-reclaim-his-spot/news-story/4fb7f1446b51061145a192daacebc98a",
+      "https://thewest.com.au/sport/soccer/earned-it-wanderers-keeper-on-battle-for-no1-spot-c-23348947"
+     ],
+     "titleA": "Tackle: Wanderers ex-captain Lawrence Thomas faces tough fight to reclaim his spot",
+     "titleB": "'Earned it': Wanderers keeper on battle for No.1 spot",
+     "conditions": [
+      "tie:tie_shared_full_person_name:lawrence thomas",
+      "action:tie:match_result+assault_attack",
+      "day:tie_window:2026-12-27..2026-12-29",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "lawrence thomas",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1178,
+     "b": 1407,
+     "links": [
+      "https://thewest.com.au/news/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria-c-23345241",
+      "https://thewest.com.au/news/australia/beyond-the-valley-music-festival-cancels-its-first-two-days-due-to-extreme-weather--c-23345063"
+     ],
+     "titleA": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+     "titleB": "Beyond The Valley music festival cancels its first two days due to extreme weather",
+     "conditions": [
+      "tie:tie_shared_full_person_name:barunah plains",
+      "action:same:weather_event",
+      "day:same_or_missing",
+      "subject:same:organisation:beyond_the_valley",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "barunah plains",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1178,
+     "b": 1697,
+     "links": [
+      "https://thewest.com.au/news/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria-c-23345241",
+      "https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818"
+     ],
+     "titleA": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+     "titleB": "Beyond The Valley: Perth partyers ‘stranded’ in Melbourne after popular NYE festival cancels first two days",
+     "conditions": [
+      "tie:tie_shared_full_person_name:black eyed peas",
+      "tie:tie_shared_full_person_name:ocean alley",
+      "action:same:weather_event",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:tied:organisation:beyond_the_valley+place:melbourne",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "black eyed peas",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      },
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "ocean alley",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1191,
+     "b": 1235,
+     "links": [
+      "https://www.couriermail.com.au/business/queensland/fresh-hope-but-no-guarantees-after-11m-caravan-collapse/news-story/2b2a3ba11eea42948a16df972ff9fb2d",
+      "https://thewest.com.au/business/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group-c-23346239"
+     ],
+     "titleA": "Fresh hope but no guarantees after $11m caravan collapse",
+     "titleB": "Customers of liquidated camper trailer business thrown major lifeline by investor group",
+     "conditions": [
+      "tie:tie_shared_full_person_name:lifestyle camper trailers",
+      "action:tie:closure+business_result",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "lifestyle camper trailers",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1198,
+     "b": 1848,
+     "links": [
+      "https://www.theguardian.com/australia-news/audio/2026/dec/28/why-woke-20-is-taking-on-trump-and-establishment-politics-nesrine-malik-radical-thinking-with-aditya-chakrabortty-full-story-podcast",
+      "https://www.theguardian.com/australia-news/audio/2026/dec/29/gaza-is-a-moral-tear-in-the-universe-naomi-klein-and-astra-taylor-radical-thinking-with-aditya-chakrabortty-full-story-podcast"
+     ],
+     "titleA": "Why Woke 2.0 is taking on Trump and establishment politics | Nesrine Malik | Radical Thinking with Aditya Chakrabortty – podcast",
+     "titleB": "‘Gaza is a moral tear in the universe’: Naomi Klein and Astra Taylor | Radical Thinking with Aditya Chakrabortty – podcast",
+     "conditions": [
+      "tie:tie_shared_full_person_name:aditya chakrabortty",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:tied:person:donald_trump+person:aditya_chakrabortty",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "aditya chakrabortty",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1255,
+     "b": 1934,
+     "links": [
+      "https://www.dailytelegraph.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
+      "https://www.adelaidenow.com.au/business/victoria/rats-all-folks-why-popular-melb-cafe-fired-head-chef/news-story/5e3b592ee9eca27335f32405fc50042f"
+     ],
+     "titleA": "D-Day for David Jones: Nine stores lost as mass closures begin",
+     "titleB": "Rat’s all, folks: Why popular Melb cafe fired head chef",
+     "conditions": [
+      "tie:tie_shared_full_person_name:darren chaitman",
+      "action:missing_with_tie:match_result+none",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "darren chaitman",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1285,
+     "b": 1764,
+     "links": [
+      "https://thewest.com.au/sport/tennis/united-cup-ben-shelton-coco-gauff-flavio-cobolli-and-the-matches-to-watch-in-perth-c-23343858",
+      "https://thewest.com.au/sport/tennis/united-cup-coco-gauff-lands-in-perth-with-tournament-win-and-australian-open-preparation-on-her-mind-c-23344370"
+     ],
+     "titleA": "United Cup: Ben Shelton, Coco Gauff, Flavio Cobolli and the matches to watch in Perth",
+     "titleB": "United Cup: Coco Gauff lands in Perth with tournament win and Australian Open preparation on her mind",
+     "conditions": [
+      "tie:tie_shared_full_person_name:coco gauff",
+      "action:missing_with_tie:none+match_result",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:tied:person:flavio_cobolli+person:coco_gauff",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "coco gauff",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1287,
+     "b": 1462,
+     "links": [
+      "https://www.afr.com/companies/sport/greg-chappell-s-blueprint-for-focus-business-and-bouncing-back-20261228-p61dz8",
+      "https://www.afr.com/markets/equity-markets/the-p-in-kpmg-now-stands-for-prison-bathla-plots-a-comeback-greg-chappell-on-wealth-regret-and-starting-over-at-45-20261228-p61p0a"
+     ],
+     "titleA": "Greg Chappell on wealth, regret and starting over at 45",
+     "titleB": "‘The P in KPMG now stands for prison’; Bathla plots a comeback; Greg Chappell on wealth, regret and starting over at 45",
+     "conditions": [
+      "tie:tie_shared_full_person_name:greg chappell",
+      "action:missing_with_tie:none+sentence",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:tied:person:greg_chappell+organisation:kpmg",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "greg chappell",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1343,
+     "b": 1785,
+     "links": [
+      "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report",
+      "https://www.theguardian.com/football/2026/dec/28/marcus-rashford-manchester-united-redemption-arc"
+     ],
+     "titleA": "Manchester United off the bottom after Tielemans and Rashford floor Nottingham Forest",
+     "titleB": "Rashford raising United from the depths would be a fine redemption arc",
+     "conditions": [
+      "tie:tie_shared_full_person_name:mauricio pochettino",
+      "action:missing_with_tie:match_result+none",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:same:person:marcus_rashford",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "mauricio pochettino",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1424,
+     "b": 2186,
+     "links": [
+      "https://thewest.com.au/lifestyle/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid-c-23347043",
+      "https://thewest.com.au/news/crime/warnings-over-powerful-new-happy-water-drug-cocktail-c-23349964"
+     ],
+     "titleA": "Urgent warning issued by federal police after deadly ‘Happy Water’ party drug seized in Sydney raid",
+     "titleB": "Warnings over powerful new 'Happy Water' drug cocktail",
+     "conditions": [
+      "tie:tie_shared_full_person_name:samantha barton jones",
+      "action:same:announcement",
+      "day:tie_window:2026-12-28..2026-12-29",
+      "subject:tied:organisation:afp+person:happy_water",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "samantha barton jones",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1424,
+     "b": 2188,
+     "links": [
+      "https://thewest.com.au/lifestyle/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid-c-23347043",
+      "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb"
+     ],
+     "titleA": "Urgent warning issued by federal police after deadly ‘Happy Water’ party drug seized in Sydney raid",
+     "titleB": "‘Extremely dangerous’ drug cocktail known as Happy Water seized for first time in Australia",
+     "conditions": [
+      "tie:tie_shared_full_person_name:dr hester wilson",
+      "action:tie:announcement+death",
+      "day:tie_window:2026-12-28..2026-12-29",
+      "subject:tied:organisation:afp+person:happy_water",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "dr hester wilson",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1454,
+     "b": 2062,
+     "links": [
+      "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+      "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289"
+     ],
+     "titleA": "‘We do not want to see another war’: Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba",
+     "titleB": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+     "conditions": [
+      "tie:tie_shared_full_person_name:pat conroy",
+      "action:same:military_strike",
+      "day:same_or_missing",
+      "subject:tied:person:donald_trump+person:anthony_albanese",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "pat conroy",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1711,
+     "b": 1982,
+     "links": [
+      "https://www.adelaidenow.com.au/truecrimeaustralia/billionaire-underworld-figure-linked-to-string-of-firebombings-fighting-to-survive-behind-bars-overseas/news-story/a84acd1e63d5881de8024d472d8ca19a",
+      "https://www.heraldsun.com.au/truecrimeaustralia/billionaire-underworld-figure-linked-to-string-of-firebombings-fighting-to-survive-behind-bars-overseas/news-story/a84acd1e63d5881de8024d472d8ca19a"
+     ],
+     "titleA": "Billionaire underworld figure linked to string of firebombings fighting to survive behind bars overseas",
+     "titleB": "Billionaire crime boss rotting in jail after Aussie police tip-off",
+     "conditions": [
+      "tie:tie_shared_full_person_name:kazem hamad",
+      "action:same:sentence",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "kazem hamad",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1837,
+     "b": 2042,
+     "links": [
+      "https://www.themercury.com.au/entertainment/celebrity-life/hook-ups-break-ups/marilee-fiebig-breaks-silence-on-andrew-shue-marriage-after-their-famous-exes-romance-scandal/news-story/41edd442d32fb74d260356fe4dc381b4",
+      "https://www.adelaidenow.com.au/entertainment/celebrity-life/james-taylor-reveals-likely-cause-of-house-fire-marilee-fiebig-breaks-silence-headlines/video/04d8329f531cdc27a0175b974a5f1af3"
+     ],
+     "titleA": "Marilee Fiebig breaks silence on Andrew Shue marriage after their famous exes’ romance scandal",
+     "titleB": "James Taylor reveals likely cause of house fire, Marilee Fiebig breaks silence | Headlines",
+     "conditions": [
+      "tie:tie_shared_full_person_name:marilee fiebig",
+      "action:missing_with_tie:none+fire",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "marilee fiebig",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 1884,
+     "b": 2088,
+     "links": [
+      "https://www.couriermail.com.au/news/queensland/superstars-aryna-sabalenka-and-iga-swiatek-arrive-ahead-of-brisbane-international/news-story/f201b409bd2d3f42e8bf04a04e5a7b85",
+      "https://www.couriermail.com.au/news/queensland/aryna-sabalenka-arrives-at-brisbane-international-airport/video/8dd7b53df560fe1f61dc5b9711bf1e69"
+     ],
+     "titleA": "Superstars Aryna Sabalenka and Iga Swiatek arrive ahead of Brisbane International",
+     "titleB": "Aryna Sabalenka arrives at Brisbane International Airport",
+     "conditions": [
+      "tie:tie_shared_full_person_name:aryna sabalenka",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-28..2026-12-29",
+      "subject:tied:person:superstars_aryna_sabalenka+person:aryna_sabalenka",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "aryna sabalenka",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 2011,
+     "b": 2012,
+     "links": [
+      "https://thewest.com.au/business/personal-finance/another-record-year-for-aussie-exchange-traded-funds-c-23347932",
+      "https://thewest.com.au/business/your-money/another-record-year-for-aussie-exchange-traded-funds-c-23347932"
+     ],
+     "titleA": "Another record year for Aussie exchange-traded funds",
+     "titleB": "Another record year for $500b-bound Aussie exchange-traded funds",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$400 billion",
+      "tie:tie_shared_unusual_number:$500 billion",
+      "action:missing_with_tie:none+none",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$400 billion",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      },
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$500 billion",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    },
+    {
+     "a": 2103,
+     "b": 2104,
+     "links": [
+      "https://www.smh.com.au/national/nsw/i-d-been-punched-in-the-face-enough-australia-s-answer-to-anna-wintour-on-the-upsides-of-getting-sacked-20261229-p61igf.html",
+      "https://www.theage.com.au/national/nsw/i-d-been-punched-in-the-face-enough-australia-s-answer-to-anna-wintour-on-the-upsides-of-getting-sacked-20261229-p61igf.html"
+     ],
+     "titleA": "‘I’d been punched in the face enough’: Australia’s answer to Anna Wintour on the upsides of getting sacked",
+     "titleB": "‘I’d been punched in the face enough’: Australia’s answer to Anna Wintour on the upsides of getting sacked",
+     "conditions": [
+      "tie:tie_shared_full_person_name:kirstie clements",
+      "action:missing_with_tie:none+none",
+      "day:same_or_missing",
+      "subject:same:person:anna_wintour",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "kirstie clements",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ]
+    }
+   ],
+   "rejected_details": [],
+   "guard": {
+    "verdict": "PASS",
+    "merged_pairs": 1987,
+    "wrong_pairs": 4,
+    "unlabelled_pairs": 218,
+    "largest_component_records": 22,
+    "max_outlet_in_component": 7,
+    "thresholds": {
+     "max_wrong": 4,
+     "max_component_records": 40,
+     "max_outlet_in_component": 8
+    },
+    "reasons": []
+   }
+  },
+  {
+   "attempt": "A4 add one-link no-chaining, max tie component 2 records",
+   "merged_pairs": 1911,
+   "frozen_wrong": 4,
+   "unlabelled": 161,
+   "correct": 1746,
+   "largest_component": 22,
+   "max_outlet": 7,
+   "guard_verdict": "PASS",
+   "guard_reasons": [],
+   "candidate_pairs": 99,
+   "accepted_links": 24,
+   "rejected_links": 18,
+   "wrong_examples": [
+    {
+     "pairId": "('https://www.theaustralian.com.au/breaking-news/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+     "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+     "titleB": "South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’"
+    },
+    {
+     "pairId": "('https://www.couriermail.com.au/sport/cricket/aiden-markram-faces-sanction-after-thrown-bat-hits-england-fan-in-centurion-crowd/news-story/a2a14d61b80133cb248953db83f2d3c9', 'https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket')",
+     "titleA": "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
+     "titleB": "South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’"
+    },
+    {
+     "pairId": "('https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590', 'https://www.smh.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+     "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+     "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River"
+    },
+    {
+     "pairId": "('https://thewest.com.au/sport/afl/who-is-jarman-impey-everything-to-know-about-the-hawthorn-afl-player-who-is-missing-in-the-murray-river-c-23348590', 'https://www.theage.com.au/national/victoria/grave-fears-for-man-missing-after-boat-crash-on-murray-river-20261229-p61p3m.html')",
+     "titleA": "Grave fears for Hawk Impey who is missing after boat crash on Murray River",
+     "titleB": "Who is Jarman Impey: Everything to know about the Hawthorn AFL player feared dead in the Murray River"
+    }
+   ],
+   "accepted_details": [
+    {
+     "a": 56,
+     "b": 142,
+     "links": [
+      "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72",
+      "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140"
+     ],
+     "titleA": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
+     "titleB": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
+     "conditions": [
+      "tie:tie_shared_full_person_name:eve markoski",
+      "action:tested_table:charge+sentence",
+      "day:tie_window:2026-12-23..2026-12-24",
+      "subject:same:person:sam_wood",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "eve markoski",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 99,
+     "b": 125,
+     "links": [
+      "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+      "https://www.theaustralian.com.au/business/agribusiness/anthony-albanese-urged-to-intervene-with-trump-as-us-trade-body-recommends-lamb-tariffs/news-story/3c5acba19c912339683f4d46108a09f5"
+     ],
+     "titleA": "Australian sheep farmers plead for Anthony Albanese to intervene over looming US lamb tariffs",
+     "titleB": "‘You can’t find another America’: $1.67bn sheep meat trade faces 30pc US tariff by Easter",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 67bn",
+      "action:missing_with_tie:none+none",
+      "day:same_or_missing",
+      "subject:tied:person:anthony_albanese+country:united_states",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 67bn",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 308,
+     "b": 575,
+     "links": [
+      "https://www.theguardian.com/commentisfree/picture/2026/dec/24/ella-baron-christmas-donald-trump-cartoon",
+      "https://www.theguardian.com/commentisfree/2026/dec/25/2026-year-political-cartoons-nigel-farage-rise-ai"
+     ],
+     "titleA": "Ella Baron on Christmas with Donald Trump – cartoon",
+     "titleB": "2026: a year in political cartoons – from a slithering Nigel Farage to the rise of AI | Martin Rowson, Ella Baron, Ben Jennings and Nicola Jennings",
+     "conditions": [
+      "tie:tie_shared_full_person_name:ella baron",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-24..2026-12-25",
+      "subject:tied:person:donald_trump+person:nicola_jennings",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "ella baron",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 317,
+     "b": 443,
+     "links": [
+      "https://www.dailytelegraph.com.au/newslocal/sydney-to-hobart-latest-weather-and-news-ahead-of-boxing-day-with-new-favourite-installed/news-story/e8f80d6309385582426e9b8db1b38e23",
+      "https://www.theaustralian.com.au/nation/sailing-veteran-grant-wharington-tackles-sydney-hobart-alongside-daughter/news-story/915f669059f888b2b73a9518920ba77e"
+     ],
+     "titleA": "Sydney to Hobart latest weather and news ahead of Boxing Day with new favourite, rugged start",
+     "titleB": "Sailing veteran Grant Wharington tackles Sydney Hobart alongside daughter",
+     "conditions": [
+      "tie:tie_shared_full_person_name:grant wharington",
+      "action:missing_with_tie:match_result+none",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "grant wharington",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 387,
+     "b": 427,
+     "links": [
+      "https://thewest.com.au/sport/tennis/british-ace-to-skip-australian-open-to-protect-comeback-c-23340012",
+      "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury"
+     ],
+     "titleA": "British ace to skip Australian Open to protect comeback",
+     "titleB": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+     "conditions": [
+      "tie:tie_shared_full_person_name:jack draper",
+      "action:same:injury",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "jack draper",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 448,
+     "b": 871,
+     "links": [
+      "https://www.adelaidenow.com.au/entertainment/celebrity-life/kate-middletons-christmas-outfits-through-the-years/video/e5c40a01a67423fe7c1d96ca8dab7562",
+      "https://www.couriermail.com.au/entertainment/celebrity-life/royals/kate-middleton-sparks-speculation-with-awkward-exchange/video/2b3409860bbb978e40f9398471e50987"
+     ],
+     "titleA": "Kate Middleton’s Christmas outfits through the years",
+     "titleB": "Kate Middleton sparks speculation with awkward exchange on Christmas Day",
+     "conditions": [
+      "tie:tie_shared_full_person_name:kate middleton",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-24..2026-12-26",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "kate middleton",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 467,
+     "b": 613,
+     "links": [
+      "https://www.themercury.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0",
+      "https://www.couriermail.com.au/news/queensland/chris-hemsworth-and-elsa-pataky-surprise-sick-children-at-gold-coast-university-hospital/news-story/848d47b26bd1d05540afc236f5dab1c0"
+     ],
+     "titleA": "Chris Hemsworth and Elsa Pataky surprise sick children at Gold Coast University Hospital",
+     "titleB": "Chris Hemsworth surprises sick kids in Christmas Day hospital stop",
+     "conditions": [
+      "tie:tie_shared_full_person_name:chris hemsworth",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-24..2026-12-25",
+      "subject:tied:organisation:gold_coast_university_hospital+person:chris_hemsworth",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "chris hemsworth",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 536,
+     "b": 607,
+     "links": [
+      "https://thewest.com.au/lifestyle/boxing-day-sales-forecast-to-hit-164-billion-as-retailers-urge-shoppers-out-retailers-call-for-shoppers-to-turn-out-in-droves-c-23340645",
+      "https://thewest.com.au/business/retail/boxing-day-sales-perth-shops-brace-for-bumper-crowds-as-retailers-slash-prices-by-up-to-70-per-cent-c-23338652"
+     ],
+     "titleA": "Boxing Day sales forecast to hit $1.64 billion as retailers urge shoppers out, retailers call for shoppers to ‘turn out in droves’",
+     "titleB": "Boxing Day sales: Perth shops brace for bumper crowds as retailers slash prices by up to 70 per cent",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 64 billion",
+      "action:same:business_result",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 64 billion",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 717,
+     "b": 892,
+     "links": [
+      "https://www.heraldsun.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879",
+      "https://www.adelaidenow.com.au/news/south-australia/lonsdale-caterer-emmanuel-mahramas-jailed-over-14m-arson-attack-on-rival-bakery-down-south-bakery/news-story/c661dafdc29b8c624a62351ea7b61879"
+     ],
+     "titleA": "Lonsdale caterer Emmanuel Mahramas jailed over $1.4m arson attack on rival bakery Down South Bakery",
+     "titleB": "Snack attack: ‘Jealous’ rival jailed for $1.4m bakery fire",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 4m",
+      "action:same:fire",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 4m",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 741,
+     "b": 965,
+     "links": [
+      "https://thewest.com.au/news/disaster-and-emergency/christmas-day-retirement-home-fire-kills-14-in-brazil-c-23342993",
+      "https://www.theaustralian.com.au/news/extremely-hot-deadly-christmas-fire-razes-brazil-retirement-home/video/ba1b9f2758589d2b90cffdb50aa5b427"
+     ],
+     "titleA": "Christmas Day retirement home fire kills 14 in Brazil",
+     "titleB": "‘Extremely hot’: Deadly Christmas fire razes Brazil retirement home",
+     "conditions": [
+      "tie:tie_shared_unusual_number:14 people",
+      "action:same:death",
+      "day:tie_window:2026-12-26..2026-12-27",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "14 people",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 760,
+     "b": 1983,
+     "links": [
+      "https://www.themercury.com.au/news/tasmania/minister-defends-12year-secrecy-clause-as-12bn-hobart-stadium-contract-released/news-story/8d293d63eb490c0959cdaada28d5de1c",
+      "https://www.themercury.com.au/news/tasmania/corporate-pandering-tasmanian-government-under-fire-over-heavily-redacted-stadium-contract/news-story/4ae9dda56aa228001bac2cc980f30d36"
+     ],
+     "titleA": "Minister defends 12-year secrecy clause as $1.2bn Hobart stadium contract released",
+     "titleB": "‘Gobsmacked’: MPs slam secret $1.2bn stadium deal",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$1 2bn",
+      "action:missing_with_tie:none+announcement",
+      "day:tie_window:2026-12-26..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$1 2bn",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 865,
+     "b": 1909,
+     "links": [
+      "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+      "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+     ],
+     "titleA": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+     "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+     "conditions": [
+      "tie:tie_shared_full_person_name:ruben gallego",
+      "action:tie:assault_attack+military_strike",
+      "day:tie_window:2026-12-26..2026-12-28",
+      "subject:tied:person:donald_trump+country:cuba",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "ruben gallego",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1079,
+     "b": 1534,
+     "links": [
+      "https://thewest.com.au/sport/soccer/socceroos-shine-as-city-beat-injury-ravaged-auckland-c-23344517",
+      "https://thewest.com.au/sport/soccer/city-star-takes-positives-from-six-week-sideline-stint-c-23346399"
+     ],
+     "titleA": "Socceroos shine as City beat injury-ravaged Auckland",
+     "titleB": "City star takes positives from six-week sideline stint",
+     "conditions": [
+      "tie:tie_shared_full_person_name:awer mabil",
+      "action:tested_table:fire+injury",
+      "day:stage_window:fire+injury:2026-12-27..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "awer mabil",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1083,
+     "b": 1505,
+     "links": [
+      "https://thewest.com.au/sport/rugby-union/wallabies-world-cup-hopefuls-suffer-japan-setbacks-c-23344562",
+      "https://thewest.com.au/sport/rugby-union/wallabies-pair-suffer-first-loss-in-japan-campaign-c-23346140"
+     ],
+     "titleA": "Wallabies World Cup hopefuls suffer Japan setbacks",
+     "titleB": "Wallabies pair suffer first loss in Japan campaign",
+     "conditions": [
+      "tie:tie_shared_full_person_name:hunter paisami",
+      "action:same:match_result",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:same:country:japan",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "hunter paisami",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1103,
+     "b": 1441,
+     "links": [
+      "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/massive-victoria-police-crackdown-shuts-211-black-market-tobacco-stores-across-50-suburbs/news-story/044721aabcc548e4b1651144ffce5a90",
+      "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585"
+     ],
+     "titleA": "Massive Victoria Police crackdown shuts 211 black market tobacco stores across 50 suburbs",
+     "titleB": "Tobacco crackdown busts hundreds of black market stores",
+     "conditions": [
+      "tie:tie_shared_unusual_number:50 suburbs",
+      "action:same:closure",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "50 suburbs",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1106,
+     "b": 2126,
+     "links": [
+      "https://www.couriermail.com.au/sport/football/a-league/tackle-wanderers-excaptain-lawrence-thomas-faces-tough-fight-to-reclaim-his-spot/news-story/4fb7f1446b51061145a192daacebc98a",
+      "https://thewest.com.au/sport/soccer/earned-it-wanderers-keeper-on-battle-for-no1-spot-c-23348947"
+     ],
+     "titleA": "Tackle: Wanderers ex-captain Lawrence Thomas faces tough fight to reclaim his spot",
+     "titleB": "'Earned it': Wanderers keeper on battle for No.1 spot",
+     "conditions": [
+      "tie:tie_shared_full_person_name:lawrence thomas",
+      "action:tie:match_result+assault_attack",
+      "day:tie_window:2026-12-27..2026-12-29",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "lawrence thomas",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1198,
+     "b": 1848,
+     "links": [
+      "https://www.theguardian.com/australia-news/audio/2026/dec/28/why-woke-20-is-taking-on-trump-and-establishment-politics-nesrine-malik-radical-thinking-with-aditya-chakrabortty-full-story-podcast",
+      "https://www.theguardian.com/australia-news/audio/2026/dec/29/gaza-is-a-moral-tear-in-the-universe-naomi-klein-and-astra-taylor-radical-thinking-with-aditya-chakrabortty-full-story-podcast"
+     ],
+     "titleA": "Why Woke 2.0 is taking on Trump and establishment politics | Nesrine Malik | Radical Thinking with Aditya Chakrabortty – podcast",
+     "titleB": "‘Gaza is a moral tear in the universe’: Naomi Klein and Astra Taylor | Radical Thinking with Aditya Chakrabortty – podcast",
+     "conditions": [
+      "tie:tie_shared_full_person_name:aditya chakrabortty",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:tied:person:donald_trump+person:aditya_chakrabortty",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "aditya chakrabortty",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1285,
+     "b": 1764,
+     "links": [
+      "https://thewest.com.au/sport/tennis/united-cup-ben-shelton-coco-gauff-flavio-cobolli-and-the-matches-to-watch-in-perth-c-23343858",
+      "https://thewest.com.au/sport/tennis/united-cup-coco-gauff-lands-in-perth-with-tournament-win-and-australian-open-preparation-on-her-mind-c-23344370"
+     ],
+     "titleA": "United Cup: Ben Shelton, Coco Gauff, Flavio Cobolli and the matches to watch in Perth",
+     "titleB": "United Cup: Coco Gauff lands in Perth with tournament win and Australian Open preparation on her mind",
+     "conditions": [
+      "tie:tie_shared_full_person_name:coco gauff",
+      "action:missing_with_tie:none+match_result",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:tied:person:flavio_cobolli+person:coco_gauff",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "coco gauff",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1287,
+     "b": 1462,
+     "links": [
+      "https://www.afr.com/companies/sport/greg-chappell-s-blueprint-for-focus-business-and-bouncing-back-20261228-p61dz8",
+      "https://www.afr.com/markets/equity-markets/the-p-in-kpmg-now-stands-for-prison-bathla-plots-a-comeback-greg-chappell-on-wealth-regret-and-starting-over-at-45-20261228-p61p0a"
+     ],
+     "titleA": "Greg Chappell on wealth, regret and starting over at 45",
+     "titleB": "‘The P in KPMG now stands for prison’; Bathla plots a comeback; Greg Chappell on wealth, regret and starting over at 45",
+     "conditions": [
+      "tie:tie_shared_full_person_name:greg chappell",
+      "action:missing_with_tie:none+sentence",
+      "day:tie_window:2026-12-27..2026-12-28",
+      "subject:tied:person:greg_chappell+organisation:kpmg",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "greg chappell",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1711,
+     "b": 1982,
+     "links": [
+      "https://www.adelaidenow.com.au/truecrimeaustralia/billionaire-underworld-figure-linked-to-string-of-firebombings-fighting-to-survive-behind-bars-overseas/news-story/a84acd1e63d5881de8024d472d8ca19a",
+      "https://www.heraldsun.com.au/truecrimeaustralia/billionaire-underworld-figure-linked-to-string-of-firebombings-fighting-to-survive-behind-bars-overseas/news-story/a84acd1e63d5881de8024d472d8ca19a"
+     ],
+     "titleA": "Billionaire underworld figure linked to string of firebombings fighting to survive behind bars overseas",
+     "titleB": "Billionaire crime boss rotting in jail after Aussie police tip-off",
+     "conditions": [
+      "tie:tie_shared_full_person_name:kazem hamad",
+      "action:same:sentence",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "kazem hamad",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1837,
+     "b": 2042,
+     "links": [
+      "https://www.themercury.com.au/entertainment/celebrity-life/hook-ups-break-ups/marilee-fiebig-breaks-silence-on-andrew-shue-marriage-after-their-famous-exes-romance-scandal/news-story/41edd442d32fb74d260356fe4dc381b4",
+      "https://www.adelaidenow.com.au/entertainment/celebrity-life/james-taylor-reveals-likely-cause-of-house-fire-marilee-fiebig-breaks-silence-headlines/video/04d8329f531cdc27a0175b974a5f1af3"
+     ],
+     "titleA": "Marilee Fiebig breaks silence on Andrew Shue marriage after their famous exes’ romance scandal",
+     "titleB": "James Taylor reveals likely cause of house fire, Marilee Fiebig breaks silence | Headlines",
+     "conditions": [
+      "tie:tie_shared_full_person_name:marilee fiebig",
+      "action:missing_with_tie:none+fire",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "marilee fiebig",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 1884,
+     "b": 2088,
+     "links": [
+      "https://www.couriermail.com.au/news/queensland/superstars-aryna-sabalenka-and-iga-swiatek-arrive-ahead-of-brisbane-international/news-story/f201b409bd2d3f42e8bf04a04e5a7b85",
+      "https://www.couriermail.com.au/news/queensland/aryna-sabalenka-arrives-at-brisbane-international-airport/video/8dd7b53df560fe1f61dc5b9711bf1e69"
+     ],
+     "titleA": "Superstars Aryna Sabalenka and Iga Swiatek arrive ahead of Brisbane International",
+     "titleB": "Aryna Sabalenka arrives at Brisbane International Airport",
+     "conditions": [
+      "tie:tie_shared_full_person_name:aryna sabalenka",
+      "action:missing_with_tie:none+none",
+      "day:tie_window:2026-12-28..2026-12-29",
+      "subject:tied:person:superstars_aryna_sabalenka+person:aryna_sabalenka",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "aryna sabalenka",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 2011,
+     "b": 2012,
+     "links": [
+      "https://thewest.com.au/business/personal-finance/another-record-year-for-aussie-exchange-traded-funds-c-23347932",
+      "https://thewest.com.au/business/your-money/another-record-year-for-aussie-exchange-traded-funds-c-23347932"
+     ],
+     "titleA": "Another record year for Aussie exchange-traded funds",
+     "titleB": "Another record year for $500b-bound Aussie exchange-traded funds",
+     "conditions": [
+      "tie:tie_shared_unusual_number:$400 billion",
+      "tie:tie_shared_unusual_number:$500 billion",
+      "action:missing_with_tie:none+none",
+      "day:same_or_missing",
+      "subject:missing_with_tie",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$400 billion",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      },
+      {
+       "condition": "tie_shared_unusual_number",
+       "kind": "unusual_number",
+       "value": "$500 billion",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    },
+    {
+     "a": 2103,
+     "b": 2104,
+     "links": [
+      "https://www.smh.com.au/national/nsw/i-d-been-punched-in-the-face-enough-australia-s-answer-to-anna-wintour-on-the-upsides-of-getting-sacked-20261229-p61igf.html",
+      "https://www.theage.com.au/national/nsw/i-d-been-punched-in-the-face-enough-australia-s-answer-to-anna-wintour-on-the-upsides-of-getting-sacked-20261229-p61igf.html"
+     ],
+     "titleA": "‘I’d been punched in the face enough’: Australia’s answer to Anna Wintour on the upsides of getting sacked",
+     "titleB": "‘I’d been punched in the face enough’: Australia’s answer to Anna Wintour on the upsides of getting sacked",
+     "conditions": [
+      "tie:tie_shared_full_person_name:kirstie clements",
+      "action:missing_with_tie:none+none",
+      "day:same_or_missing",
+      "subject:same:person:anna_wintour",
+      "hard_veto:none"
+     ],
+     "ties": [
+      {
+       "condition": "tie_shared_full_person_name",
+       "kind": "full_person_name",
+       "value": "kirstie clements",
+       "corpus_articles": 2,
+       "tie_records": 2,
+       "fanout_pairs": 1
+      }
+     ],
+     "result_records": 2
+    }
+   ],
+   "rejected_details": [
+    {
+     "links": [
+      "https://thewest.com.au/business/australian-sheep-farmers-plead-for-anthony-albanese-to-intervene-over-looming-us-lamb-tariffs-c-23338488",
+      "https://www.couriermail.com.au/business/opinion-analysis/blunt-reality-check-dont-bank-on-2027-rate-cuts-do-this-instead/news-story/6a20908dd09f529aa4f4f678eff75c2b"
+     ],
+     "reject_reason": "chain_tie_component"
+    },
+    {
+     "links": [
+      "https://www.theguardian.com/football/ng-interactive/2026/dec/21/100-best-male-footballers-in-the-world-2026",
+      "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement"
+     ],
+     "reject_reason": "component_records=5>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+      "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain"
+     ],
+     "reject_reason": "component_records=4>2"
+    },
+    {
+     "links": [
+      "https://www.adelaidenow.com.au/sport/boxing-mma/skye-nicolson-v-narymane-berche-highlights/video/1c43ee5be1cc6fe546dd1a53f57f3677",
+      "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement"
+     ],
+     "reject_reason": "component_records=5>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+      "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e"
+     ],
+     "reject_reason": "component_records=5>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/sport/perth-scorchers/big-bash-league-finn-allen-half-century-leads-melbourne-stars-to-9-179-c-23342431",
+      "https://thewest.com.au/sport/cricket/stars-recruit-finn-allen-gets-last-laugh-over-scorchers-c-23342969"
+     ],
+     "reject_reason": "component_records=4>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/sport/perth-scorchers/aaron-kirby-lance-morris-control-combined-with-raw-pace-shows-hes-ready-for-baggy-green-call-c-23342430",
+      "https://thewest.com.au/sport/perth-scorchers/perth-scorchers-quick-jhye-richardson-hails-lance-morris-taking-on-more-responsibility-c-23343903"
+     ],
+     "reject_reason": "component_records=4>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/sport/perth-scorchers/aaron-kirby-lance-morris-control-combined-with-raw-pace-shows-hes-ready-for-baggy-green-call-c-23342430",
+      "https://thewest.com.au/sport/perth-scorchers/aaron-kirby-perth-scorchers-imports-aneurin-donald-zak-crawley-calvin-harrison-approaching-fork-in-the-road-c-23344127"
+     ],
+     "reject_reason": "component_records=4>2"
+    },
+    {
+     "links": [
+      "https://www.themercury.com.au/news/townsville-major-events-deliver-estimated-100m-visitor-spending-windfall-in-2026/news-story/e1688a0330d315e6b66b9c19f9a47b66",
+      "https://thewest.com.au/news/wa/wa-road-toll-number-of-teens-who-died-on-roads-doubles-in-2026-after-deaths-of-boyden-george-sayle-milne-c-23346780"
+     ],
+     "reject_reason": "component_records=4>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/politics/federal-politics/newspoll-labor-vote-hits-record-low-25-per-cent-as-anthony-albanese-trails-angus-taylor-as-preferred-pm-c-23344651",
+      "https://www.theaustralian.com.au/commentary/editorials/so-much-for-labors-political-realignment/news-story/caa34a212031dcd6bce0ea4bc6595860"
+     ],
+     "reject_reason": "component_records=6>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/news/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria-c-23345241",
+      "https://thewest.com.au/news/australia/beyond-the-valley-music-festival-cancels-its-first-two-days-due-to-extreme-weather--c-23345063"
+     ],
+     "reject_reason": "component_records=4>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/news/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria-c-23345241",
+      "https://thewest.com.au/lifestyle/beyond-the-valley-perth-partyers-stranded-in-melbourne-after-popular-nye-festival-cancels-first-two-days-c-23346818"
+     ],
+     "reject_reason": "component_records=4>2"
+    },
+    {
+     "links": [
+      "https://www.couriermail.com.au/business/queensland/fresh-hope-but-no-guarantees-after-11m-caravan-collapse/news-story/2b2a3ba11eea42948a16df972ff9fb2d",
+      "https://thewest.com.au/business/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group-c-23346239"
+     ],
+     "reject_reason": "component_records=3>2"
+    },
+    {
+     "links": [
+      "https://www.dailytelegraph.com.au/business/economy/retail/dday-for-david-jones-nine-stores-lost-as-mass-closures-begin/news-story/f23b57f6960cf4820467d1e3a77af8d8",
+      "https://www.adelaidenow.com.au/business/victoria/rats-all-folks-why-popular-melb-cafe-fired-head-chef/news-story/5e3b592ee9eca27335f32405fc50042f"
+     ],
+     "reject_reason": "component_records=5>2"
+    },
+    {
+     "links": [
+      "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report",
+      "https://www.theguardian.com/football/2026/dec/28/marcus-rashford-manchester-united-redemption-arc"
+     ],
+     "reject_reason": "component_records=5>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/lifestyle/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid-c-23347043",
+      "https://thewest.com.au/news/crime/warnings-over-powerful-new-happy-water-drug-cocktail-c-23349964"
+     ],
+     "reject_reason": "component_records=3>2"
+    },
+    {
+     "links": [
+      "https://thewest.com.au/lifestyle/urgent-warning-issued-by-federal-police-after-deadly-happy-water-party-drug-seized-in-sydney-raid-c-23347043",
+      "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb"
+     ],
+     "reject_reason": "component_records=3>2"
+    },
+    {
+     "links": [
+      "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+      "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289"
+     ],
+     "reject_reason": "component_records=22>2"
+    }
+   ],
+   "guard": {
+    "verdict": "PASS",
+    "merged_pairs": 1911,
+    "wrong_pairs": 4,
+    "unlabelled_pairs": 161,
+    "largest_component_records": 22,
+    "max_outlet_in_component": 7,
+    "thresholds": {
+     "max_wrong": 4,
+     "max_component_records": 40,
+     "max_outlet_in_component": 8
+    },
+    "reasons": []
+   }
+  }
+ ]
+}

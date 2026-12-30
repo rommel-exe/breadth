@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Review 25 read-only probe for the named evidence-tie merge rule.
+"""Review 25 tightened evidence-tie probe over the 18 blocked groups.
 
-Loads the 18 blocked target groups, fills empty base fields from stored body
-text (same data as docs/review25-text-fill-probe.md), applies the named
-conditions in collector/review25_tie.py, and reports every new pair, its
-printed conditions, wrong pairs against the frozen truth, unlabelled pairs,
-and the blast-radius guard numbers.  No engine merge rule is changed.
+Every tie candidate prints its corpus article count (out of 3,115), fan-out
+record-pair count, and drop reason.  No-chaining is applied per group: a tie
+may join two records only and cannot chain a third record into a component.
+Read-only; no engine merge rule is changed.
 """
 from __future__ import annotations
 
@@ -27,6 +26,9 @@ import place_hierarchy as H  # noqa: E402
 import review25_tie as T  # noqa: E402
 from event2b_review10_verify import count_wrong_pairs  # noqa: E402
 from snapshot_fixture import load_fixture  # noqa: E402
+
+RARE_MAX_ARTICLES = 20
+MAX_TIE_RECORDS = 2
 
 
 def norm_rec(rec):
@@ -58,18 +60,13 @@ def main():
     acts_by = {a['id']: a for a in acts}
     target = json.loads((ROOT / 'docs' / 'review25-target-groups.json').read_text())
     rows_bt = B.load_sidecar()
+    corpus = T.CorpusIndex(articles, rows_bt)
     truth_doc = json.loads((ROOT / 'docs' / 'event-2b-pair-truth-frozen-2026-12-31.json').read_text())
     truth = {tuple(sorted((p['linkA'], p['linkB']))): p.get('verdict') for p in truth_doc['pairs']}
     head_audit = json.loads((ROOT / 'docs' / 'event-2b-review10-audit.json').read_text())
     _raw, baseline_wrong = count_wrong_pairs(head_audit.get('pairs') or [], truth)
     gl = json.loads((ROOT / 'docs' / 'event-2b-review10-groups.json').read_text())
     bucket = {str(x['group']): x['diagnosis'] for x in gl['groups']}
-
-    # Rarity counts over all fixture records' title/summary/body text.
-    corpus_recs = [{'title': a.get('title') or '', 'summary': a.get('summary') or '',
-                    'bodyText': (rows_bt.get(a.get('link')) or {}).get('text') or ''}
-                   for a in articles]
-    tie_counts = T.candidate_tie_counts(corpus_recs, al)
 
     def verdict(a, b):
         k = tuple(sorted((a['articleLink'], b['articleLink'])))
@@ -82,6 +79,8 @@ def main():
 
     res = {}
     tot_new = tot_wrong = tot_unlab = 0
+    max_comp_any = 0
+    max_outlet_any = 0
     for gs in sorted(target, key=int):
         recs = target[gs]['records']
         links = [r['link'] for r in recs]
@@ -110,19 +109,20 @@ def main():
             final = copy.deepcopy(rec)
             E.apply_empty_field_fallback(final, acts_by, al)
             E.event_fields(final)
-            # Rule sees text-filled fields (before publish-day fallback) and text.
             rule_rec = copy.deepcopy(final)
             for k in ('subject', 'place', 'day', 'action'):
                 rule_rec[k] = copy.deepcopy(textfilled.get(k))
             rule_rec['bodyText'] = textfilled.get('bodyText')
             rule_rec.pop('_eventFields', None)
             E.event_fields(rule_rec)
-            # Victim count from text fill when base missing.
             if ex and ex.get('victim_count') and not E.victim_profile(final).get('count'):
                 rule_rec['_textVictimCount'] = ex['victim_count']['value']
             data[link] = {'filled': ff, 'final': final, 'rule': rule_rec,
                           'hastext': bool(row), 'weak': bool(row and B.is_weak(row))}
         card_of = {l: next(r['cardId'] for r in recs if r['link'] == l) for l in links}
+        card_size = {}
+        for l in links:
+            card_size[card_of[l]] = card_size.get(card_of[l], 0) + 1
         parent = {l: l for l in links}
 
         def find(x):
@@ -140,19 +140,62 @@ def main():
             if card_of[a] == card_of[b]:
                 union(a, b)
 
-        link_conditions = []
+        raw_links = []
+        dropped_by_key = {}
+        fired_by_key = {}
         for a, b in itertools.combinations(links, 2):
-            if find(a) == find(b):
+            if card_of[a] == card_of[b]:
                 continue
-            dec = T.tie_pair_decision(data[a]['rule'], data[b]['rule'], tie_counts, al)
-            if dec:
-                union(a, b)
-                link_conditions.append({
-                    'pair': [a, b],
-                    'titleA': data[a]['final'].get('title'),
-                    'titleB': data[b]['final'].get('title'),
-                    'conditions': dec['conditions'],
+            audit = []
+            dec = T.tie_pair_decision(
+                data[a]['rule'], data[b]['rule'], corpus_index=corpus,
+                rare_max_articles=RARE_MAX_ARTICLES, max_tie_records=MAX_TIE_RECORDS,
+                exclude_titles=True, exclude_shared_subject=True, tie_audit=audit)
+            for row in audit:
+                if row.get('dropped_reason'):
+                    key = (row.get('condition'), row.get('value'), row.get('dropped_reason'))
+                    dropped_by_key.setdefault(key, {
+                        'condition': row.get('condition'), 'value': row.get('value'),
+                        'corpus_articles': row.get('corpus_articles'),
+                        'tie_records': row.get('tie_records'),
+                        'fanout_pairs': row.get('fanout_pairs'),
+                        'dropped_reason': row.get('dropped_reason'),
+                        'source': row.get('source'),
+                        'pairs_seen': 0,
+                    })
+                    dropped_by_key[key]['pairs_seen'] += 1
+            if not dec:
+                continue
+            for tie in dec.get('ties') or []:
+                key = (tie.get('condition'), tie.get('value') or tie.get('full'))
+                fired_by_key.setdefault(key, {
+                    'condition': tie.get('condition'),
+                    'value': tie.get('value') or tie.get('full'),
+                    'corpus_articles': tie.get('corpus_articles'),
+                    'tie_records': tie.get('tie_records'),
+                    'fanout_pairs': tie.get('fanout_pairs'),
+                    'sentence': tie.get('sentence'),
                 })
+            raw_links.append({
+                'a': card_of[a], 'b': card_of[b],
+                'pair': [a, b],
+                'titleA': data[a]['final'].get('title'),
+                'titleB': data[b]['final'].get('title'),
+                'conditions': dec['conditions'],
+            })
+        accepted, rejected = T.filter_no_chain(
+            card_size, raw_links, max_component_records=2, one_tie_per_component=True)
+        for link in accepted:
+            union(link['pair'][0], link['pair'][1])
+        link_conditions = [{
+            'pair': link['pair'], 'titleA': link['titleA'], 'titleB': link['titleB'],
+            'conditions': link['conditions'], 'result_records': link.get('result_records'),
+        } for link in accepted]
+        chain_rejected = [{
+            'pair': link['pair'], 'titleA': link['titleA'], 'titleB': link['titleB'],
+            'conditions': link['conditions'], 'reject_reason': link['reject_reason'],
+        } for link in rejected]
+
         all_connected = len({find(l) for l in links}) == 1
         nonblank = all(any(filled(v) for v in data[l]['filled'].values()) for l in links)
         won = all_connected
@@ -180,24 +223,28 @@ def main():
         for members in comps.values():
             outlets = {}
             for l in members:
-                out = str(data[l]['final'].get('ownerGroup') or data[l]['final'].get('outlet') or '')
+                out = str(data[l]['final'].get('outlet') or '')
                 outlets[out] = outlets.get(out, 0) + 1
             max_outlet = max(max_outlet, max(outlets.values() or [0]))
+        comp_sizes = [len(m) for m in comps.values()]
+        max_comp_any = max(max_comp_any, max(comp_sizes or [0]))
+        max_outlet_any = max(max_outlet_any, max_outlet)
         guard = T.guard_verdict(
             merged_pairs=sum(len(list(itertools.combinations(m, 2))) for m in comps.values()),
             wrong_pairs=baseline_wrong + len(wnew), unlabelled_pairs=len(unew),
-            components=[{'records': len(m), 'max_outlet': len(m)} for m in comps.values()])
+            components=[{'records': len(m), 'max_outlet': max_outlet} for m in comps.values()])
         res[gs] = {
             'bucket': bucket[gs], 'won': won, 'won_with_fields': won_with_fields,
-            'all_connected': all_connected,
-            'nonblank': nonblank, 'links': len(links),
+            'all_connected': all_connected, 'nonblank': nonblank, 'links': len(links),
             'with_text': sum(1 for l in links if data[l]['hastext']),
-            'cards_before': len(set(card_of.values())),
-            'cards_after': len(comps), 'new_pairs': len(newpairs),
-            'new_wrong': len(wnew), 'new_unlabelled': len(unew),
+            'cards_before': len(set(card_of.values())), 'cards_after': len(comps),
+            'new_pairs': len(newpairs), 'new_wrong': len(wnew), 'new_unlabelled': len(unew),
             'max_outlet_in_component': max_outlet,
             'guard': guard,
             'conditions': link_conditions,
+            'chain_rejected': chain_rejected,
+            'ties_fired': list(fired_by_key.values()),
+            'ties_dropped': list(dropped_by_key.values()),
             'added_wrong': [{'pairId': str(tuple(sorted((x[0], x[1])))),
                              'titleA': x[2], 'titleB': x[3]} for x in wnew],
         }
@@ -205,30 +252,39 @@ def main():
               f"cards {res[gs]['cards_before']}->{res[gs]['cards_after']} "
               f"newpairs={len(newpairs)} newwrong={len(wnew)} newunlab={len(unew)} "
               f"guard={guard['verdict']}")
-        for c in link_conditions:
-            print('  LINK', c['conditions'], '|', str(c['titleA'])[:45], '||', str(c['titleB'])[:45])
+        for tie in fired_by_key.values():
+            print(f"  FIRED {tie['condition']}:{tie['value']} corpus_articles={tie['corpus_articles']} "
+                  f"tie_records={tie['tie_records']} fanout_pairs={tie['fanout_pairs']}")
+        for tie in dropped_by_key.values():
+            print(f"  DROPPED {tie['condition']}:{tie['value']} corpus_articles={tie['corpus_articles']} "
+                  f"tie_records={tie['tie_records']} fanout_pairs={tie['fanout_pairs']} "
+                  f"reason={tie['dropped_reason']}")
+        for c in chain_rejected:
+            print(f"  CHAIN_REJECT {c['reject_reason']} | {c['conditions']}")
         for w in res[gs]['added_wrong']:
             print('  WRONG', w['titleA'], '||', w['titleB'])
+    run_guard = T.guard_verdict(
+        merged_pairs=tot_new,
+        wrong_pairs=baseline_wrong + tot_wrong, unlabelled_pairs=tot_unlab,
+        components=[{'records': max_comp_any, 'max_outlet': max_outlet_any}])
     out = {
-        'probe': 'review25_evidence_tie (bucket-scoped, read-only)',
+        'probe': 'review25 tightened evidence-tie (bucket-scoped, read-only)',
         'sidecar': 'docs/data/bodytext/2026-12-29.jsonl.gz',
         'truth': 'docs/event-2b-pair-truth-frozen-2026-12-31.json',
         'rule': 'collector/review25_tie.py',
+        'corpus_articles': len(articles),
         'baseline_wrong_at_head': baseline_wrong,
         'groups': res,
         'won': [int(g) for g, r in res.items() if r['won']],
         'won_count': sum(1 for r in res.values() if r['won']),
-        'new_pairs': tot_new,
-        'new_wrong': tot_wrong,
-        'new_unlabelled': tot_unlab,
-        'run_guard': T.guard_verdict(
-            merged_pairs=tot_new,
-            wrong_pairs=baseline_wrong + tot_wrong, unlabelled_pairs=tot_unlab,
-            components=[{'records': 7, 'max_outlet': 7}]),
+        'new_pairs': tot_new, 'new_wrong': tot_wrong, 'new_unlabelled': tot_unlab,
+        'run_guard': run_guard,
     }
-    (ROOT / 'docs' / 'review25-tie-probe.json').write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
+    (ROOT / 'docs' / 'review25-tie-probe.json').write_text(
+        json.dumps(out, indent=1, ensure_ascii=False) + '\n')
     print(f"TOTAL won={out['won_count']}/18 won_groups={out['won']} "
-          f"newpairs={tot_new} newwrong={tot_wrong} newunlab={tot_unlab}")
+          f"newpairs={tot_new} newwrong={tot_wrong} newunlab={tot_unlab} "
+          f"run_guard={run_guard['verdict']}")
     return 0
 
 

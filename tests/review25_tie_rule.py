@@ -77,14 +77,17 @@ def main():
                         'expected None')
 
     # 5. Stage action pair with day difference inside the stage window is named.
-    a5 = rec('charge', 'person', 'john_smith', 'John Smith charged, court date set', '2026-12-27')
-    b5 = rec('court_ruling', 'person', 'john_smith', 'John Smith faces court ruling', '2026-12-29')
+    # The shared subject field alone is excluded, so the pair also needs the
+    # rare number+unit tie "31 officers".
+    a5 = rec('charge', 'person', 'john_smith',
+             'John Smith charged after 31 officers wounded, court date set', '2026-12-27')
+    b5 = rec('court_ruling', 'person', 'john_smith',
+             'John Smith faces court ruling after 31 officers wounded', '2026-12-29')
     d5 = T.tie_pair_decision(a5, b5)
-    # They agree on subject/action pair is stage table; check the day condition is allowed.
-    ok = bool(d5 and any(c.startswith('day:') and ('stage_window' in c or 'same_or_missing' in c)
-                         for c in d5['conditions']) and
-              any('stop' not in c for c in d5['conditions']))
-    failed += not check('stage day window', ok, str(d5['conditions'] if d5 else None))
+    ok = bool(d5 and any('tie_shared_unusual_number:31 officers' in c for c in d5['conditions'])
+              and any(c.startswith('day:stage_window') for c in d5['conditions']))
+    failed += not check('stage day window with number tie', ok,
+                        str(d5['conditions'] if d5 else None))
 
     # 6. Rarity gate: a string carried by >20 records is not rare.
     counts = {('full_person_name', 'harry potter'): 21}
@@ -103,6 +106,61 @@ def main():
     ]:
         g = T.guard_verdict(*args)
         failed += not check(name, g['verdict'] == 'FAIL', str(g['reasons']))
+
+    # 8. Corpus rarity: three fixture articles carrying JK Rowling is above fan-out 2.
+    arts = [
+        {'link': 'https://example.test/a1', 'title': 'JK Rowling backs film', 'summary': ''},
+        {'link': 'https://example.test/a2', 'title': 'JK Rowling loves film', 'summary': ''},
+        {'link': 'https://example.test/a3', 'title': 'JK Rowling film news', 'summary': ''},
+    ]
+    ci = T.CorpusIndex(arts, {})
+    c8a = rec('announcement', 'person', 'alice', 'JK Rowling backs film', '2026-12-24')
+    c8b = rec('announcement', 'person', 'bob', 'JK Rowling loves film', '2026-12-24')
+    audit8 = []
+    d8 = T.tie_pair_decision(c8a, c8b, corpus_index=ci, rare_max_articles=20,
+                             max_tie_records=2, tie_audit=audit8)
+    ok = d8 is None and any(x.get('corpus_articles') == 3 and x.get('fanout_pairs') == 3
+                            for x in audit8)
+    failed += not check('corpus rarity/fan-out gate', ok, str(audit8))
+
+    # 9. Work-title start is excluded even when its corpus count is small.
+    arts9 = [
+        {'link': 'https://example.test/b1', 'title': 'Harry Potter show one', 'summary': ''},
+        {'link': 'https://example.test/b2', 'title': 'Harry Potter review two', 'summary': ''},
+    ]
+    ci9 = T.CorpusIndex(arts9, {})
+    c9a = rec('announcement', 'person', 'alice', 'Harry Potter show one', '2026-12-24')
+    c9b = rec('announcement', 'person', 'bob', 'Harry Potter review two', '2026-12-24')
+    audit9 = []
+    d9 = T.tie_pair_decision(c9a, c9b, corpus_index=ci9, rare_max_articles=20,
+                             max_tie_records=2, tie_audit=audit9)
+    ok = d9 is None and any(str(x.get('dropped_reason', '')).startswith('work_title_start')
+                            for x in audit9)
+    failed += not check('work-title start excluded by name', ok, str(audit9))
+
+    # 10. A shared subject field used alone is not a tie.
+    arts10 = [
+        {'link': 'https://example.test/c1', 'title': 'John Smith news one', 'summary': ''},
+        {'link': 'https://example.test/c2', 'title': 'John Smith news two', 'summary': ''},
+    ]
+    ci10 = T.CorpusIndex(arts10, {})
+    c10a = rec('announcement', 'person', 'john_smith', 'John Smith news one', '2026-12-24')
+    c10b = rec('announcement', 'person', 'john_smith', 'John Smith news two', '2026-12-24')
+    audit10 = []
+    d10 = T.tie_pair_decision(c10a, c10b, corpus_index=ci10, rare_max_articles=20,
+                              max_tie_records=2, tie_audit=audit10)
+    ok = d10 is None and any(x.get('dropped_reason') == 'shared_subject_field_alone'
+                             for x in audit10)
+    failed += not check('shared subject alone excluded', ok, str(audit10))
+
+    # 11. No chaining: a star tie can join only one pair, not a giant component.
+    base = {i: 1 for i in range(60)}
+    star = [{'a': 0, 'b': i, 'links': ['0', str(i)]} for i in range(1, 60)]
+    acc, rej = T.filter_no_chain(base, star, max_component_records=2,
+                                 one_tie_per_component=True)
+    ok = len(acc) == 1 and len(rej) == 58 and all(x['result_records'] <= 2 for x in acc)
+    failed += not check('no-chain star cannot form giant', ok,
+                        f'accepted={len(acc)} rejected={len(rej)}')
 
     if failed:
         print(f'REVIEW25_TIE_RULE_FAIL {failed}')

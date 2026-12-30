@@ -1,8 +1,9 @@
 {
- "probe": "review25_evidence_tie (bucket-scoped, read-only)",
+ "probe": "review25 tightened evidence-tie (bucket-scoped, read-only)",
  "sidecar": "docs/data/bodytext/2026-12-29.jsonl.gz",
  "truth": "docs/event-2b-pair-truth-frozen-2026-12-31.json",
  "rule": "collector/review25_tie.py",
+ "corpus_articles": 3115,
  "baseline_wrong_at_head": 4,
  "groups": {
   "1": {
@@ -18,14 +19,14 @@
    "new_pairs": 0,
    "new_wrong": 0,
    "new_unlabelled": 0,
-   "max_outlet_in_component": 4,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
     "merged_pairs": 9,
     "wrong_pairs": 4,
     "unlabelled_pairs": 0,
     "largest_component_records": 4,
-    "max_outlet_in_component": 4,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -34,29 +35,32 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "3": {
    "bucket": "field_absent_both",
-   "won": true,
+   "won": false,
    "won_with_fields": false,
-   "all_connected": true,
+   "all_connected": false,
    "nonblank": false,
    "links": 3,
    "with_text": 1,
    "cards_before": 3,
-   "cards_after": 1,
-   "new_pairs": 3,
+   "cards_after": 3,
+   "new_pairs": 0,
    "new_wrong": 0,
-   "new_unlabelled": 3,
-   "max_outlet_in_component": 2,
+   "new_unlabelled": 0,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
-    "merged_pairs": 3,
+    "merged_pairs": 0,
     "wrong_pairs": 4,
-    "unlabelled_pairs": 3,
-    "largest_component_records": 3,
-    "max_outlet_in_component": 3,
+    "unlabelled_pairs": 0,
+    "largest_component_records": 1,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -64,36 +68,19 @@
     },
     "reasons": []
    },
-   "conditions": [
+   "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [
     {
-     "pair": [
-      "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
-      "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3"
-     ],
-     "titleA": "Eve Markoski-Wood breaks silence after stepfather Sam Wood confesses to domestic violence against Snezana",
-     "titleB": "Sam Wood’s stepdaughter breaks social media silence, sharing family update",
-     "conditions": [
-      "tie:tie_shared_full_person_name:sam wood",
-      "action:missing_with_tie:sentence+none",
-      "day:same_or_missing",
-      "subject:missing_with_tie",
-      "hard_veto:none"
-     ]
-    },
-    {
-     "pair": [
-      "https://www.heraldsun.com.au/entertainment/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/9110b52bfb48700dd11062a3f45142d3",
-      "https://www.couriermail.com.au/news/queensland/sam-woods-stepdaughter-shares-family-update-after-exbachelor-stars-domestic-violence-plea/news-story/0c5b2489daf0b223c90baab6ee6a7e72"
-     ],
-     "titleA": "Sam Wood’s stepdaughter breaks social media silence, sharing family update",
-     "titleB": "Sam Wood’s stepdaughter shares family update after ex-Bachelor star’s domestic violence plea",
-     "conditions": [
-      "tie:tie_shared_full_person_name:sam wood",
-      "action:missing_with_tie:none+charge",
-      "day:same_or_missing",
-      "subject:missing_with_tie",
-      "hard_veto:none"
-     ]
+     "condition": "tie_shared_full_person_name",
+     "value": "sam wood",
+     "corpus_articles": 4,
+     "tie_records": 4,
+     "fanout_pairs": 6,
+     "dropped_reason": "tie_records=4>2",
+     "source": "rare_string",
+     "pairs_seen": 3
     }
    ],
    "added_wrong": []
@@ -111,14 +98,14 @@
    "new_pairs": 0,
    "new_wrong": 0,
    "new_unlabelled": 0,
-   "max_outlet_in_component": 2,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
     "merged_pairs": 1,
     "wrong_pairs": 4,
     "unlabelled_pairs": 0,
     "largest_component_records": 2,
-    "max_outlet_in_component": 2,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -127,6 +114,9 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "12": {
@@ -138,18 +128,18 @@
    "links": 5,
    "with_text": 2,
    "cards_before": 3,
-   "cards_after": 2,
-   "new_pairs": 1,
+   "cards_after": 3,
+   "new_pairs": 0,
    "new_wrong": 0,
-   "new_unlabelled": 1,
+   "new_unlabelled": 0,
    "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
-    "merged_pairs": 4,
+    "merged_pairs": 3,
     "wrong_pairs": 4,
-    "unlabelled_pairs": 1,
+    "unlabelled_pairs": 0,
     "largest_component_records": 3,
-    "max_outlet_in_component": 3,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -157,21 +147,29 @@
     },
     "reasons": []
    },
-   "conditions": [
+   "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [
     {
-     "pair": [
-      "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent",
-      "https://www.theaustralian.com.au/world/protest-against-new-israeli-government-turns-violent/news-story/931f8a2abf02bf2e070bf1a1ebbed08d"
-     ],
-     "titleA": "Large protest against new government in Israel erupts into ‘severe violence’",
-     "titleB": "Protest against new Israeli government turns violent",
-     "conditions": [
-      "tie:tie_shared_full_person_name:benjamin netanyahu",
-      "action:same:protest",
-      "day:same_or_missing",
-      "subject:missing_with_tie",
-      "hard_veto:none"
-     ]
+     "condition": "tie_shared_unusual_number",
+     "value": "100 people",
+     "corpus_articles": 4,
+     "tie_records": 4,
+     "fanout_pairs": 6,
+     "dropped_reason": "tie_records=4>2",
+     "source": "rare_string",
+     "pairs_seen": 1
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "benjamin netanyahu",
+     "corpus_articles": 6,
+     "tie_records": 6,
+     "fanout_pairs": 15,
+     "dropped_reason": "tie_records=6>2",
+     "source": "rare_string",
+     "pairs_seen": 1
     }
    ],
    "added_wrong": []
@@ -205,29 +203,32 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "20": {
    "bucket": "field_absent_both",
-   "won": true,
+   "won": false,
    "won_with_fields": false,
-   "all_connected": true,
+   "all_connected": false,
    "nonblank": false,
    "links": 4,
    "with_text": 1,
    "cards_before": 2,
-   "cards_after": 1,
-   "new_pairs": 4,
+   "cards_after": 2,
+   "new_pairs": 0,
    "new_wrong": 0,
-   "new_unlabelled": 4,
-   "max_outlet_in_component": 3,
+   "new_unlabelled": 0,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
-    "merged_pairs": 6,
+    "merged_pairs": 2,
     "wrong_pairs": 4,
-    "unlabelled_pairs": 4,
-    "largest_component_records": 4,
-    "max_outlet_in_component": 4,
+    "unlabelled_pairs": 0,
+    "largest_component_records": 2,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -235,124 +236,187 @@
     },
     "reasons": []
    },
-   "conditions": [
+   "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [
     {
-     "pair": [
-      "https://www.adelaidenow.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556",
-      "https://www.couriermail.com.au/motoring/on-the-road/customers-of-liquidated-camper-trailer-business-thrown-major-lifeline-by-investor-group/news-story/33387faddc8e467d065839fdde326556"
-     ],
-     "titleA": "Customers of liquidated camper trailer business thrown major lifeline by investor group",
-     "titleB": "Customers thrown lifeline after $11m blunder",
-     "conditions": [
-      "tie:tie_shared_unusual_number:$11m",
-      "action:missing_with_tie:none+none",
-      "day:same_or_missing",
-      "subject:missing_with_tie",
-      "hard_veto:none"
-     ]
+     "condition": "tie_shared_unusual_number",
+     "value": "$11m",
+     "corpus_articles": 5,
+     "tie_records": 5,
+     "fanout_pairs": 10,
+     "dropped_reason": "tie_records=5>2",
+     "source": "rare_string",
+     "pairs_seen": 4
     }
    ],
    "added_wrong": []
   },
   "21": {
    "bucket": "field_absent_both",
-   "won": true,
+   "won": false,
    "won_with_fields": false,
-   "all_connected": true,
+   "all_connected": false,
    "nonblank": false,
    "links": 6,
    "with_text": 5,
    "cards_before": 5,
-   "cards_after": 1,
-   "new_pairs": 14,
-   "new_wrong": 1,
-   "new_unlabelled": 13,
-   "max_outlet_in_component": 2,
+   "cards_after": 5,
+   "new_pairs": 0,
+   "new_wrong": 0,
+   "new_unlabelled": 0,
+   "max_outlet_in_component": 1,
    "guard": {
-    "verdict": "FAIL",
-    "merged_pairs": 15,
-    "wrong_pairs": 5,
-    "unlabelled_pairs": 13,
-    "largest_component_records": 6,
-    "max_outlet_in_component": 6,
+    "verdict": "PASS",
+    "merged_pairs": 1,
+    "wrong_pairs": 4,
+    "unlabelled_pairs": 0,
+    "largest_component_records": 2,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
      "max_outlet_in_component": 8
     },
-    "reasons": [
-     "wrong_pairs=5>4"
-    ]
+    "reasons": []
    },
-   "conditions": [
+   "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [
     {
-     "pair": [
-      "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a",
-      "https://thewest.com.au/entertainment/tv/hbo-delivers-a-christmas-miracle-with-two-perfect-episodes-of-the-new-harry-potter-tv-adaptation-c-23334532"
-     ],
-     "titleA": "First impressions of the new Harry Potter show",
-     "titleB": "HBO delivers a Christmas miracle with two perfect episodes of the new Harry Potter TV adaptation",
-     "conditions": [
-      "tie:tie_shared_full_person_name:harry potter",
-      "action:missing_with_tie:none+none",
-      "day:same_or_missing",
-      "subject:missing_with_tie",
-      "hard_veto:none"
-     ]
+     "condition": "tie_shared_full_person_name",
+     "value": "harry potter",
+     "corpus_articles": 13,
+     "tie_records": 13,
+     "fanout_pairs": 78,
+     "dropped_reason": "work_title_start:harry potter and the philosophers stone",
+     "source": "rare_string",
+     "pairs_seen": 14
     },
     {
-     "pair": [
-      "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a",
-      "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292"
-     ],
-     "titleA": "First impressions of the new Harry Potter show",
-     "titleB": "Harry Potter and the Philosopher’s Stone HBO TV series remake captures the magic of wizarding world",
-     "conditions": [
-      "tie:tie_shared_full_person_name:harry potter",
-      "action:missing_with_tie:none+court_ruling",
-      "day:same_or_missing",
-      "subject:missing_with_tie",
-      "hard_veto:none"
-     ]
+     "condition": "tie_shared_full_person_name",
+     "value": "alastair stout",
+     "corpus_articles": 5,
+     "tie_records": 5,
+     "fanout_pairs": 10,
+     "dropped_reason": "tie_records=5>2",
+     "source": "rare_string",
+     "pairs_seen": 9
     },
     {
-     "pair": [
-      "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a",
-      "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review"
-     ],
-     "titleA": "First impressions of the new Harry Potter show",
-     "titleB": "Harry Potter and the Philosopher’s Stone review – the most magical TV imaginable",
-     "conditions": [
-      "tie:tie_shared_full_person_name:harry potter",
-      "action:missing_with_tie:none+none",
-      "day:same_or_missing",
-      "subject:missing_with_tie",
-      "hard_veto:none"
-     ]
+     "condition": "tie_shared_full_person_name",
+     "value": "arabella stanton",
+     "corpus_articles": 5,
+     "tie_records": 5,
+     "fanout_pairs": 10,
+     "dropped_reason": "tie_records=5>2",
+     "source": "rare_string",
+     "pairs_seen": 9
     },
     {
-     "pair": [
-      "https://www.couriermail.com.au/entertainment/television/the-new-harry-potter-tv-show-has-landed-here-are-our-initial-impressions/news-story/bcfcddf1fcaced8ccfc44b593745ad4a",
-      "https://www.smh.com.au/culture/tv-and-radio/harry-potter-hbo-series-review-philosophers-stone-live-up-to-hype-20261225-p61odo.html"
-     ],
-     "titleA": "First impressions of the new Harry Potter show",
-     "titleB": "Loved the first Harry Potter film? The new show does it better",
-     "conditions": [
-      "tie:tie_shared_full_person_name:harry potter",
-      "action:missing_with_tie:none+none",
-      "day:same_or_missing",
-      "subject:missing_with_tie",
-      "hard_veto:none"
-     ]
+     "condition": "tie_shared_full_person_name",
+     "value": "daniel radcliffe",
+     "corpus_articles": 5,
+     "tie_records": 5,
+     "fanout_pairs": 10,
+     "dropped_reason": "tie_records=5>2",
+     "source": "rare_string",
+     "pairs_seen": 3
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "bel powley",
+     "corpus_articles": 4,
+     "tie_records": 4,
+     "fanout_pairs": 6,
+     "dropped_reason": "tie_records=4>2",
+     "source": "rare_string",
+     "pairs_seen": 5
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "daniel rigby",
+     "corpus_articles": 4,
+     "tie_records": 4,
+     "fanout_pairs": 6,
+     "dropped_reason": "tie_records=4>2",
+     "source": "rare_string",
+     "pairs_seen": 5
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "francesca gardiner",
+     "corpus_articles": 6,
+     "tie_records": 6,
+     "fanout_pairs": 15,
+     "dropped_reason": "tie_records=6>2",
+     "source": "rare_string",
+     "pairs_seen": 1
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "john lithgow",
+     "corpus_articles": 4,
+     "tie_records": 4,
+     "fanout_pairs": 6,
+     "dropped_reason": "tie_records=4>2",
+     "source": "rare_string",
+     "pairs_seen": 5
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "mark mylod",
+     "corpus_articles": 4,
+     "tie_records": 4,
+     "fanout_pairs": 6,
+     "dropped_reason": "tie_records=4>2",
+     "source": "rare_string",
+     "pairs_seen": 5
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "nick frost",
+     "corpus_articles": 5,
+     "tie_records": 5,
+     "fanout_pairs": 10,
+     "dropped_reason": "tie_records=5>2",
+     "source": "rare_string",
+     "pairs_seen": 5
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "paapa essiedu",
+     "corpus_articles": 7,
+     "tie_records": 7,
+     "fanout_pairs": 21,
+     "dropped_reason": "tie_records=7>2",
+     "source": "rare_string",
+     "pairs_seen": 5
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "professor dumbledore",
+     "corpus_articles": 3,
+     "tie_records": 3,
+     "fanout_pairs": 3,
+     "dropped_reason": "tie_records=3>2",
+     "source": "rare_string",
+     "pairs_seen": 2
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "hbo max",
+     "corpus_articles": 5,
+     "tie_records": 5,
+     "fanout_pairs": 10,
+     "dropped_reason": "tie_records=5>2",
+     "source": "rare_string",
+     "pairs_seen": 2
     }
    ],
-   "added_wrong": [
-    {
-     "pairId": "('https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292', 'https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review')",
-     "titleA": "Harry Potter and the Philosopher’s Stone HBO TV series remake captures the magic of wizarding world",
-     "titleB": "Harry Potter and the Philosopher’s Stone review – the most magical TV imaginable"
-    }
-   ]
+   "added_wrong": []
   },
   "30": {
    "bucket": "field_missing_one_side",
@@ -367,14 +431,14 @@
    "new_pairs": 0,
    "new_wrong": 0,
    "new_unlabelled": 0,
-   "max_outlet_in_component": 2,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
     "merged_pairs": 2,
     "wrong_pairs": 4,
     "unlabelled_pairs": 0,
     "largest_component_records": 2,
-    "max_outlet_in_component": 2,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -383,6 +447,9 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "38": {
@@ -398,14 +465,14 @@
    "new_pairs": 0,
    "new_wrong": 0,
    "new_unlabelled": 0,
-   "max_outlet_in_component": 2,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
     "merged_pairs": 3,
     "wrong_pairs": 4,
     "unlabelled_pairs": 0,
     "largest_component_records": 3,
-    "max_outlet_in_component": 3,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -414,6 +481,9 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "42": {
@@ -436,7 +506,7 @@
     "wrong_pairs": 4,
     "unlabelled_pairs": 0,
     "largest_component_records": 2,
-    "max_outlet_in_component": 2,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -445,6 +515,9 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "49": {
@@ -467,7 +540,7 @@
     "wrong_pairs": 4,
     "unlabelled_pairs": 1,
     "largest_component_records": 2,
-    "max_outlet_in_component": 2,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -489,9 +562,22 @@
       "day:same_or_missing",
       "subject:missing_with_tie",
       "hard_veto:none"
-     ]
+     ],
+     "result_records": 2
     }
    ],
+   "chain_rejected": [],
+   "ties_fired": [
+    {
+     "condition": "tie_shared_unusual_number",
+     "value": "50 suburbs",
+     "corpus_articles": 2,
+     "tie_records": 2,
+     "fanout_pairs": 1,
+     "sentence": null
+    }
+   ],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "56": {
@@ -507,14 +593,14 @@
    "new_pairs": 0,
    "new_wrong": 0,
    "new_unlabelled": 0,
-   "max_outlet_in_component": 4,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
     "merged_pairs": 9,
     "wrong_pairs": 4,
     "unlabelled_pairs": 0,
     "largest_component_records": 4,
-    "max_outlet_in_component": 4,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -523,29 +609,32 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "58": {
    "bucket": "field_absent_both",
-   "won": true,
-   "won_with_fields": true,
-   "all_connected": true,
+   "won": false,
+   "won_with_fields": false,
+   "all_connected": false,
    "nonblank": true,
    "links": 3,
    "with_text": 3,
    "cards_before": 2,
-   "cards_after": 1,
-   "new_pairs": 2,
+   "cards_after": 2,
+   "new_pairs": 0,
    "new_wrong": 0,
-   "new_unlabelled": 2,
-   "max_outlet_in_component": 2,
+   "new_unlabelled": 0,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
-    "merged_pairs": 3,
+    "merged_pairs": 1,
     "wrong_pairs": 4,
-    "unlabelled_pairs": 2,
-    "largest_component_records": 3,
-    "max_outlet_in_component": 3,
+    "unlabelled_pairs": 0,
+    "largest_component_records": 2,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -553,24 +642,49 @@
     },
     "reasons": []
    },
-   "conditions": [
+   "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [
     {
-     "pair": [
-      "https://thewest.com.au/entertainment/jk-rowling-backs-harry-potter-shows-snape-casting-c-23343139",
-      "https://www.theage.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html"
-     ],
-     "titleA": "JK Rowling backs Harry Potter show's Snape casting",
-     "titleB": "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?",
-     "conditions": [
-      "tie:tie_shared_full_person_name:alan rickman",
-      "tie:tie_shared_full_person_name:harry potter",
-      "tie:tie_shared_full_person_name:jk rowling",
-      "tie:tie_shared_full_person_name:paapa essiedu",
-      "action:tested_table:announcement+approval_licence",
-      "day:same_or_missing",
-      "subject:tied:person:paapa_essiedu+person:jk_rowling",
-      "hard_veto:none"
-     ]
+     "condition": "tie_shared_full_person_name",
+     "value": "alan rickman",
+     "corpus_articles": 4,
+     "tie_records": 4,
+     "fanout_pairs": 6,
+     "dropped_reason": "tie_records=4>2",
+     "source": "rare_string",
+     "pairs_seen": 2
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "harry potter",
+     "corpus_articles": 13,
+     "tie_records": 13,
+     "fanout_pairs": 78,
+     "dropped_reason": "work_title_start:harry potter and the philosophers stone",
+     "source": "rare_string",
+     "pairs_seen": 2
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "jk rowling",
+     "corpus_articles": 6,
+     "tie_records": 6,
+     "fanout_pairs": 15,
+     "dropped_reason": "tie_records=6>2",
+     "source": "rare_string",
+     "pairs_seen": 2
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "paapa essiedu",
+     "corpus_articles": 7,
+     "tie_records": 7,
+     "fanout_pairs": 21,
+     "dropped_reason": "tie_records=7>2",
+     "source": "rare_string",
+     "pairs_seen": 2
     }
    ],
    "added_wrong": []
@@ -595,7 +709,7 @@
     "wrong_pairs": 4,
     "unlabelled_pairs": 1,
     "largest_component_records": 2,
-    "max_outlet_in_component": 2,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -621,9 +735,54 @@
       "day:same_or_missing",
       "subject:tied:person:uli_latukefu+person:sam_neill",
       "hard_veto:none"
-     ]
+     ],
+     "result_records": 2
     }
    ],
+   "chain_rejected": [],
+   "ties_fired": [
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "bo bragason",
+     "corpus_articles": 2,
+     "tie_records": 2,
+     "fanout_pairs": 1,
+     "sentence": null
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "king rhoam",
+     "corpus_articles": 2,
+     "tie_records": 2,
+     "fanout_pairs": 1,
+     "sentence": null
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "princess zelda",
+     "corpus_articles": 2,
+     "tie_records": 2,
+     "fanout_pairs": 1,
+     "sentence": null
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "sam neill",
+     "corpus_articles": 2,
+     "tie_records": 2,
+     "fanout_pairs": 1,
+     "sentence": null
+    },
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "uli latukefu",
+     "corpus_articles": 2,
+     "tie_records": 2,
+     "fanout_pairs": 1,
+     "sentence": null
+    }
+   ],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "69": {
@@ -639,14 +798,14 @@
    "new_pairs": 0,
    "new_wrong": 0,
    "new_unlabelled": 0,
-   "max_outlet_in_component": 4,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
     "merged_pairs": 6,
     "wrong_pairs": 4,
     "unlabelled_pairs": 0,
     "largest_component_records": 4,
-    "max_outlet_in_component": 4,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -655,6 +814,9 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "72": {
@@ -686,6 +848,9 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "73": {
@@ -701,14 +866,14 @@
    "new_pairs": 0,
    "new_wrong": 0,
    "new_unlabelled": 0,
-   "max_outlet_in_component": 3,
+   "max_outlet_in_component": 1,
    "guard": {
     "verdict": "PASS",
     "merged_pairs": 6,
     "wrong_pairs": 4,
     "unlabelled_pairs": 0,
     "largest_component_records": 4,
-    "max_outlet_in_component": 4,
+    "max_outlet_in_component": 1,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -717,29 +882,32 @@
     "reasons": []
    },
    "conditions": [],
+   "chain_rejected": [],
+   "ties_fired": [],
+   "ties_dropped": [],
    "added_wrong": []
   },
   "75": {
    "bucket": "field_absent_both",
-   "won": true,
+   "won": false,
    "won_with_fields": false,
-   "all_connected": true,
+   "all_connected": false,
    "nonblank": false,
    "links": 4,
    "with_text": 3,
    "cards_before": 2,
-   "cards_after": 1,
-   "new_pairs": 3,
+   "cards_after": 2,
+   "new_pairs": 0,
    "new_wrong": 0,
-   "new_unlabelled": 3,
+   "new_unlabelled": 0,
    "max_outlet_in_component": 2,
    "guard": {
     "verdict": "PASS",
-    "merged_pairs": 6,
+    "merged_pairs": 3,
     "wrong_pairs": 4,
-    "unlabelled_pairs": 3,
-    "largest_component_records": 4,
-    "max_outlet_in_component": 4,
+    "unlabelled_pairs": 0,
+    "largest_component_records": 3,
+    "max_outlet_in_component": 2,
     "thresholds": {
      "max_wrong": 4,
      "max_component_records": 40,
@@ -747,7 +915,8 @@
     },
     "reasons": []
    },
-   "conditions": [
+   "conditions": [],
+   "chain_rejected": [
     {
      "pair": [
       "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
@@ -757,44 +926,59 @@
      "titleB": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
      "conditions": [
       "tie:tie_shared_full_person_name:cedric doumbe",
-      "tie:tie_shared_full_person_name:jake paul",
       "action:missing_with_tie:match_result+none",
       "day:same_or_missing",
       "subject:missing_with_tie",
       "hard_veto:none"
-     ]
+     ],
+     "reject_reason": "component_records=4>2"
+    }
+   ],
+   "ties_fired": [
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "cedric doumbe",
+     "corpus_articles": 2,
+     "tie_records": 2,
+     "fanout_pairs": 1,
+     "sentence": null
+    }
+   ],
+   "ties_dropped": [
+    {
+     "condition": "tie_shared_full_person_name",
+     "value": "jake paul",
+     "corpus_articles": 9,
+     "tie_records": 9,
+     "fanout_pairs": 36,
+     "dropped_reason": "tie_records=9>2",
+     "source": "rare_string",
+     "pairs_seen": 3
     }
    ],
    "added_wrong": []
   }
  },
  "won": [
-  3,
-  20,
-  21,
   49,
-  58,
-  59,
-  75
+  59
  ],
- "won_count": 7,
- "new_pairs": 29,
- "new_wrong": 1,
- "new_unlabelled": 28,
+ "won_count": 2,
+ "new_pairs": 2,
+ "new_wrong": 0,
+ "new_unlabelled": 2,
  "run_guard": {
-  "verdict": "FAIL",
-  "merged_pairs": 29,
-  "wrong_pairs": 5,
-  "unlabelled_pairs": 28,
-  "largest_component_records": 7,
-  "max_outlet_in_component": 7,
+  "verdict": "PASS",
+  "merged_pairs": 2,
+  "wrong_pairs": 4,
+  "unlabelled_pairs": 2,
+  "largest_component_records": 4,
+  "max_outlet_in_component": 2,
   "thresholds": {
    "max_wrong": 4,
    "max_component_records": 40,
    "max_outlet_in_component": 8
   },
-  "reasons": [
-   "wrong_pairs=5>4"
-  ]
+  "reasons": []
  }
 }

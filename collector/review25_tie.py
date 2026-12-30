@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Review 25 evidence-tie merge rule and blast-radius guard.
+"""Review 25 evidence-tie rule and blast-radius guard.
 
-The rule is deliberately a list of named, printable conditions, not a score.
+Tightened rule: every tie string is counted on the 3,115-article fixture corpus,
+must be a named rare entity/number type, is dropped when its corpus fan-out is
+above two records, and is rejected when it is a work-title start, a whole
+article title/headline fragment, or the whole of a shared subject field alone.
+
 A pair may merge on disagreeing fields only when a tie is printed:
-
   T1 tie_shared_full_person_name / tie_shared_org_name
   T2 tie_shared_venue_or_address / tie_shared_unusual_number
   T3 tie_text_subject_alias_sentence (both forms in one stored body sentence)
-
 Action disagreement is allowed only for a tested action-compat or stage pair,
-or when the tie fires.  Day disagreement is allowed only inside the tested
-stage window, or inside a two-day window when the tie fires.  The rule never
-overrides a hard veto (place/object/victim/waterway/piece veto).
+or when the tie fires. Day disagreement is allowed inside the tested stage
+window, or inside a two-day tie window when the tie fires. Hard vetoes stay hard.
 """
 from __future__ import annotations
 
+import itertools
 import re
 
 RARE_STRING_MAX_RECORDS = 20
+RARE_CORPUS_MAX_ARTICLES = 2
+MAX_TIE_RECORDS = 2
 DAY_STAGE_WINDOW = 2
 
 PERSON_STOP = {
@@ -35,12 +39,63 @@ PERSON_STOP = {
     'corporation', 'university', 'institute', 'association', 'party',
 }
 
+# Explicit named exclusions.  A string that is or starts one of these work
+# titles is never a tie, no matter how often it occurs.
+WORK_TITLE_STARTS = {
+    'harry potter',
+    'harry potter and the philosopher s stone',
+    'harry potter and the philosophers stone',
+    'philosopher s stone',
+    'philosophers stone',
+    'legend of zelda',
+    'the legend of zelda',
+    'the legend of zelda movie',
+    'grand theft auto',
+    'gta vi',
+    'my close encounters',
+    'dolphins my close encounters',
+    'ceo pulse',
+    'victorian county crime',
+    'black snow',
+    'river derwent',
+    'young citizen',
+    'radical thinking',
+}
+HEADLINE_FRAGMENT_EXCLUSIONS = {
+    'holiday horror',
+    'first impressions',
+    'customers thrown lifeline',
+    'trade commission',
+    'young citizen',
+    'radical thinking',
+}
+
+# Tokens that show a candidate is a place, team, work, company or generic
+# phrase rather than a person's full name.  This is a named exclusion list.
+NON_PERSON_NAME_TOKENS = {
+    'grand', 'theft', 'auto', 'gta', 'vi', 'close', 'encounters', 'my',
+    'sky', 'blues', 'aston', 'villa', 'tweed', 'heads', 'eyre', 'peninsula',
+    'breakwater', 'road', 'street', 'avenue', 'lane', 'drive', 'highway',
+    'parade', 'place', 'court', 'county', 'crime', 'victorian', 'appeals',
+    'security', 'advisor', 'pulse', 'ceo', 'nbc', 'news', 'afl', 'all',
+    'team', 'club', 'fc', 'united', 'city', 'bulls', 'roos', 'lions',
+    'tigers', 'swans', 'magpies', 'eagles', 'dockers', 'saints', 'cats',
+    'dogs', 'hawks', 'crows', 'power', 'giants', 'storm', 'broncos',
+    'raiders', 'eels', 'sharks', 'titans', 'knights', 'cowboys',
+    'rabbitohs', 'panthers', 'bulldogs', 'dragons', 'dolphins', 'show',
+    'review', 'reviews', 'sport', 'sports', 'game', 'games', 'series',
+    'film', 'movie', 'festival', 'award', 'awards', 'cup', 'open', 'final',
+    'finals', 'station', 'airport', 'hospital', 'university', 'school',
+    'college', 'institute', 'association', 'company', 'group', 'police',
+    'commission', 'council', 'government', 'ministry', 'party', 'bank',
+    'fund', 'trust', 'limited', 'ltd', 'pty', 'inc', 'corp', 'corporation',
+}
+
 _NAME_TOKEN = r"(?:[A-Z][a-z]+|[A-Z]{2,3})"
 _FULL_NAME_RE = re.compile(r"\b" + _NAME_TOKEN + r"(?:\s+" + _NAME_TOKEN + r"){1,2}\b")
 _ORG_RE = re.compile(
-    r"\b(?:[A-Z][A-Za-z&.'’-]+\s+){0,4}(?:Police|Council|Court|Commission|"
-    r"University|Institute|Association|Party|Ministry|Government|Group|"
-    r"Company|Corporation)\b")
+    r"\b(?:[A-Z][A-Za-z&.'’-]+\s+){0,4}(?:Ltd|Limited|Pty|Inc|Corp|"
+    r"Corporation|Company|University|Institute|Association|Bank|Fund)\b")
 _ADDRESS_RE = re.compile(
     r"\b\d{1,5}\s+[A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+){0,3}\s+"
     r"(?:Street|St|Road|Rd|Avenue|Ave|Lane|Drive|Tce|Terrace|Close|Court|"
@@ -55,8 +110,74 @@ _NUMBER_RE = re.compile(
     re.I)
 
 
-def _norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9$%]+", " ", str(s or "").lower()).strip()
+def normalize_tie_text(s: str) -> str:
+    s = str(s or '').replace('’', "'").lower()
+    s = re.sub(r"[^a-z0-9$%]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+_norm = normalize_tie_text
+
+
+class CorpusIndex:
+    """Counts fixture articles that contain a normalized tie string."""
+
+    def __init__(self, articles: list[dict], sidecar_rows: dict | None = None):
+        rows = sidecar_rows or {}
+        self.texts = []
+        for a in articles:
+            parts = [str(a.get('title') or ''), str(a.get('summary') or '')]
+            row = rows.get(a.get('link'))
+            if row and row.get('text'):
+                parts.append(str(row.get('text')))
+            self.texts.append(normalize_tie_text(' '.join(parts)))
+        self._cache = {}
+
+    def article_count(self, value: str) -> int:
+        key = normalize_tie_text(value)
+        if not key:
+            return 0
+        if key in self._cache:
+            return self._cache[key]
+        rx = re.compile(r'(?<![a-z0-9])' + re.escape(key) + r'(?![a-z0-9])')
+        n = sum(1 for t in self.texts if rx.search(t))
+        self._cache[key] = n
+        return n
+
+
+def _norm_title_text(rec: dict) -> str:
+    return normalize_tie_text(rec.get('title') or '')
+
+
+def _title_exclusion_reason(value: str, a: dict, b: dict) -> str | None:
+    nv = normalize_tie_text(value)
+    if not nv:
+        return 'empty'
+    if nv in HEADLINE_FRAGMENT_EXCLUSIONS:
+        return 'headline_fragment_name'
+    if nv == _norm_title_text(a) or nv == _norm_title_text(b):
+        return 'whole_article_title'
+    for w in WORK_TITLE_STARTS:
+        if nv == w or nv.startswith(w + ' ') or (w.startswith(nv + ' ') and len(nv) >= 4):
+            return 'work_title_start:' + w
+    return None
+
+
+def _shared_subject_strings(a: dict, b: dict) -> set[str]:
+    sa, sb = a.get('subject') or {}, b.get('subject') or {}
+    if not sa.get('key') or not sb.get('key'):
+        return set()
+    if (sa.get('type'), sa.get('key')) != (sb.get('type'), sb.get('key')):
+        return set()
+    vals = set()
+    for v in (sa.get('surface'), sa.get('key')):
+        if v:
+            vals.add(normalize_tie_text(str(v).replace('_', ' ')))
+    return {v for v in vals if v}
+
+
+def _is_shared_subject_alone(a: dict, b: dict, value: str) -> bool:
+    return normalize_tie_text(value) in _shared_subject_strings(a, b)
 
 
 def record_corpus(rec: dict) -> str:
@@ -91,12 +212,12 @@ def _tie_candidates(rec: dict, aliases=None) -> dict[str, set[str]]:
         toks = [t.lower().strip(".,'’") for t in surface.split()]
         if not toks or any(t in PERSON_STOP for t in toks):
             continue
-        key = _norm(surface)
+        key = normalize_tie_text(surface)
         if not key or place_known(normalize_place_key(surface)):
             continue
-        if any(t in {'commission', 'court', 'council', 'government', 'ministry',
-                     'group', 'company', 'corporation', 'university', 'institute',
-                     'association', 'party', 'police'} for t in toks):
+        if any(t in NON_PERSON_NAME_TOKENS for t in toks):
+            continue
+        if any(place_known(normalize_place_key(t)) for t in toks if len(t) >= 3):
             continue
         if len(key) < 5:
             continue
@@ -106,7 +227,7 @@ def _tie_candidates(rec: dict, aliases=None) -> dict[str, set[str]]:
         toks = [t.lower().strip(".,'’") for t in surface.split()]
         if len(toks) < 2 or any(t in {'the', 'a', 'an'} for t in toks):
             continue
-        key = _norm(surface)
+        key = normalize_tie_text(surface)
         if key and len(key) >= 8:
             out['org_name'].add(key)
     for rx in (_ADDRESS_RE, _VENUE_RE):
@@ -114,7 +235,7 @@ def _tie_candidates(rec: dict, aliases=None) -> dict[str, set[str]]:
             surface = m.group(0).strip()
             toks = [t.lower() for t in surface.split()]
             if len(toks) >= 2:
-                out['venue_or_address'].add(_norm(surface))
+                out['venue_or_address'].add(normalize_tie_text(surface))
     for m in _NUMBER_RE.finditer(text):
         raw = m.group(0).strip()
         nums = re.findall(r'\d[\d,]*(?:\.\d+)?', raw)
@@ -122,15 +243,14 @@ def _tie_candidates(rec: dict, aliases=None) -> dict[str, set[str]]:
             val = float(nums[0].replace(',', '')) if nums else 0
         except ValueError:
             val = 0
-        # A bare one- or two-digit count is too common unless it has a unit/currency.
         if val < (3 if not re.search(r'[$%]|million|billion|bn|per cent', raw, re.I) else 1):
             continue
-        out['unusual_number'].add(_norm(raw))
+        out['unusual_number'].add(normalize_tie_text(raw))
     return out
 
 
 def candidate_tie_counts(records: list[dict], aliases=None) -> dict[tuple[str, str], int]:
-    """Count how many records carry each candidate tie string (rarity gate)."""
+    """Count how many records carry each candidate tie string (legacy helper)."""
     counts = {}
     for rec in records:
         for kind, vals in _tie_candidates(rec, aliases).items():
@@ -139,13 +259,68 @@ def candidate_tie_counts(records: list[dict], aliases=None) -> dict[tuple[str, s
     return counts
 
 
+def candidate_tie_stats(a: dict, b: dict, corpus_index: CorpusIndex | None = None,
+                        rare_max_articles: int | None = None,
+                        max_tie_records: int | None = MAX_TIE_RECORDS,
+                        exclude_titles: bool = True,
+                        exclude_shared_subject: bool = True) -> list[dict]:
+    """Return every shared candidate tie with corpus count, fan-out and drop reason."""
+    ca = _tie_candidates(a)
+    cb = _tie_candidates(b)
+    found = []
+    seen = set()
+    for kind in ('full_person_name', 'org_name', 'venue_or_address', 'unusual_number'):
+        for val in sorted(ca[kind] & cb[kind]):
+            if (kind, val) in seen:
+                continue
+            seen.add((kind, val))
+            corpus_n = corpus_index.article_count(val) if corpus_index is not None else None
+            tie_records = corpus_n
+            fanout_pairs = (tie_records * (tie_records - 1) // 2) if tie_records is not None else None
+            reason = None
+            if exclude_titles:
+                reason = _title_exclusion_reason(val, a, b)
+            if reason is None and exclude_shared_subject and _is_shared_subject_alone(a, b, val):
+                reason = 'shared_subject_field_alone'
+            if reason is None and corpus_n is not None and rare_max_articles is not None \
+                    and corpus_n > rare_max_articles:
+                reason = f'corpus_articles={corpus_n}>{rare_max_articles}'
+            if reason is None and max_tie_records is not None and tie_records is not None \
+                    and tie_records > max_tie_records:
+                reason = f'tie_records={tie_records}>{max_tie_records}'
+            found.append({
+                'condition': 'tie_shared_' + kind,
+                'kind': kind,
+                'value': val,
+                'corpus_articles': corpus_n,
+                'tie_records': tie_records,
+                'fanout_pairs': fanout_pairs,
+                'dropped_reason': reason,
+            })
+    return found
+
+
 def rare_string_ties(a: dict, b: dict, tie_counts=None, aliases=None,
-                     max_records: int = RARE_STRING_MAX_RECORDS) -> list[dict]:
+                     max_records: int = RARE_STRING_MAX_RECORDS,
+                     corpus_index: CorpusIndex | None = None,
+                     rare_max_articles: int | None = None,
+                     max_tie_records: int | None = None,
+                     exclude_titles: bool = True,
+                     exclude_shared_subject: bool = True) -> list[dict]:
+    if corpus_index is not None or rare_max_articles is not None or max_tie_records is not None:
+        stats = candidate_tie_stats(a, b, corpus_index, rare_max_articles,
+                                    max_tie_records, exclude_titles, exclude_shared_subject)
+        return [s for s in stats if not s['dropped_reason']]
+    # Backward-compatible path when no corpus index is supplied.
     ca = _tie_candidates(a, aliases)
     cb = _tie_candidates(b, aliases)
     found = []
     for kind in ('full_person_name', 'org_name', 'venue_or_address', 'unusual_number'):
         for val in sorted(ca[kind] & cb[kind]):
+            if exclude_titles and _title_exclusion_reason(val, a, b):
+                continue
+            if exclude_shared_subject and _is_shared_subject_alone(a, b, val):
+                continue
             if tie_counts is not None:
                 cnt = tie_counts.get((kind, val), 0)
                 if cnt <= 0 or cnt > max_records:
@@ -185,8 +360,6 @@ def text_subject_alias_ties(a: dict, b: dict) -> list[dict]:
         full_toks = full.split()
         if len(short) < 3 or short.lower() not in {t.lower().strip(".,'’") for t in full_toks}:
             continue
-        surf_to_key = {t.lower().strip(".,'’"): k for t, k in zip(full_toks, [full] * len(full_toks))}
-        # Prefer the surname (last token) of the full name.
         if short.lower() != full_toks[-1].lower().strip(".,'’"):
             continue
         body = record_body(holder)
@@ -220,11 +393,17 @@ def _action_compat_table() -> set[tuple[str, str]]:
 
 
 def tie_pair_decision(a: dict, b: dict, tie_counts=None, aliases=None,
-                      max_records: int = RARE_STRING_MAX_RECORDS):
+                      max_records: int = RARE_STRING_MAX_RECORDS,
+                      corpus_index: CorpusIndex | None = None,
+                      rare_max_articles: int | None = None,
+                      max_tie_records: int | None = MAX_TIE_RECORDS,
+                      exclude_titles: bool = True,
+                      exclude_shared_subject: bool = True,
+                      tie_audit: list | None = None):
     """Return {'ok': True, 'route': ..., 'conditions': [...]} or None.
 
-    The new rule is only invoked on blocked pairs; it requires a printed tie.
-    It allows missing action/subject only when the tie itself is present.
+    With a corpus_index, all ties carry corpus article counts and fan-out counts;
+    dropped ties are recorded in tie_audit when supplied.
     """
     import event as E
     if not a or not b:
@@ -235,15 +414,61 @@ def tie_pair_decision(a: dict, b: dict, tie_counts=None, aliases=None,
     if a.get('pieceType') and b.get('pieceType') and a.get('pieceType') != b.get('pieceType'):
         return None
 
-    ties = rare_string_ties(a, b, tie_counts, aliases, max_records)
-    ties += text_subject_alias_ties(a, b)
+    tie_records_audit = []
+    strict = corpus_index is not None or rare_max_articles is not None
+    if strict:
+        stats = candidate_tie_stats(a, b, corpus_index, rare_max_articles,
+                                    max_tie_records, exclude_titles,
+                                    exclude_shared_subject)
+        ties = []
+        for s in stats:
+            if s['dropped_reason']:
+                tie_records_audit.append({**s, 'source': 'rare_string'})
+            else:
+                ties.append({'condition': s['condition'], 'kind': s['kind'],
+                             'value': s['value'], 'corpus_articles': s['corpus_articles'],
+                             'tie_records': s['tie_records'],
+                             'fanout_pairs': s['fanout_pairs']})
+    else:
+        ties = rare_string_ties(a, b, tie_counts, aliases, max_records,
+                                None, None, None, exclude_titles, exclude_shared_subject)
+
+    # Text alias tie also needs the same corpus rarity and fan-out gate.
+    for at in text_subject_alias_ties(a, b):
+        full = at['full']
+        reason = None
+        if exclude_titles:
+            reason = _title_exclusion_reason(full, a, b)
+        corpus_n = corpus_index.article_count(full) if corpus_index is not None else None
+        tie_records = corpus_n
+        fanout_pairs = (tie_records * (tie_records - 1) // 2) if tie_records is not None else None
+        if reason is None and corpus_n is not None and rare_max_articles is not None \
+                and corpus_n > rare_max_articles:
+            reason = f'corpus_articles={corpus_n}>{rare_max_articles}'
+        if reason is None and max_tie_records is not None and tie_records is not None \
+                and tie_records > max_tie_records:
+            reason = f'tie_records={tie_records}>{max_tie_records}'
+        audit_row = {'condition': at['condition'], 'kind': 'subject_alias',
+                     'value': full, 'short': at['short'], 'sentence': at['sentence'],
+                     'corpus_articles': corpus_n, 'tie_records': tie_records,
+                     'fanout_pairs': fanout_pairs, 'dropped_reason': reason,
+                     'source': 'text_alias'}
+        if reason:
+            tie_records_audit.append(audit_row)
+        else:
+            at.update({'kind': 'subject_alias', 'value': full,
+                       'corpus_articles': corpus_n, 'tie_records': tie_records,
+                       'fanout_pairs': fanout_pairs})
+            ties.append(at)
+    if tie_audit is not None:
+        tie_audit.extend(tie_records_audit)
+
     if not ties:
         return None
 
     conditions = [f"tie:{t['condition']}:{t.get('value') or (t.get('short', '') + '=' + t.get('full', ''))}"
                   for t in ties]
 
-    # Action condition.
     aa, bb = a.get('action') or '', b.get('action') or ''
     pair = tuple(sorted((aa, bb))) if aa and bb else None
     if aa and bb and aa == bb:
@@ -253,10 +478,8 @@ def tie_pair_decision(a: dict, b: dict, tie_counts=None, aliases=None,
     elif aa and bb and ties:
         conditions.append(f'action:tie:{aa}+{bb}')
     else:
-        # Missing action on one or both sides is allowed only with the tie.
         conditions.append(f'action:missing_with_tie:{aa or "none"}+{bb or "none"}')
 
-    # Day condition.
     da, db = _day_iso(a), _day_iso(b)
     if not da or not db or da == db:
         conditions.append('day:same_or_missing')
@@ -270,7 +493,6 @@ def tie_pair_decision(a: dict, b: dict, tie_counts=None, aliases=None,
         else:
             return None
 
-    # Subject condition.
     sa, sb = a.get('subject') or {}, b.get('subject') or {}
     ka, kb = sa.get('key'), sb.get('key')
     if not ka or not kb:
@@ -280,7 +502,6 @@ def tie_pair_decision(a: dict, b: dict, tie_counts=None, aliases=None,
     else:
         conditions.append(f'subject:tied:{sa.get("type")}:{ka}+{sb.get("type")}:{kb}')
 
-    # Hard veto stays hard (place, locality, waterway, victim, piece, object).
     hv = E.hard_veto(a, b)
     if hv:
         return None
@@ -288,6 +509,46 @@ def tie_pair_decision(a: dict, b: dict, tie_counts=None, aliases=None,
     return {'ok': True, 'route': 'review25_evidence_tie',
             'conditions': conditions, 'ties': ties,
             'actionPair': list(pair) if pair else None}
+
+
+def filter_no_chain(base_sizes: dict, links: list[dict],
+                    max_component_records: int = 2,
+                    one_tie_per_component: bool = True) -> tuple[list[dict], list[dict]]:
+    """Apply one-link-at-a-time no-chaining.
+
+    base_sizes maps card/root id -> record count before ties.  A tie link joins
+    two roots only when neither root was already joined by a tie and the new
+    component does not exceed max_component_records.  This makes a third record
+    unable to enter on a tie alone.
+    """
+    parent = {k: k for k in base_sizes}
+    sizes = dict(base_sizes)
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    touched = set()
+    accepted, rejected = [], []
+    for link in links:
+        ra, rb = find(link['a']), find(link['b'])
+        reason = None
+        if ra == rb:
+            reason = 'same_component'
+        elif one_tie_per_component and (ra in touched or rb in touched):
+            reason = 'chain_tie_component'
+        elif sizes[ra] + sizes[rb] > max_component_records:
+            reason = f"component_records={sizes[ra] + sizes[rb]}>{max_component_records}"
+        if reason:
+            rejected.append({**link, 'reject_reason': reason})
+            continue
+        parent[rb] = ra
+        sizes[ra] += sizes[rb]
+        touched.add(ra)
+        accepted.append({**link, 'result_records': sizes[ra]})
+    return accepted, rejected
 
 
 def guard_verdict(merged_pairs: int, wrong_pairs: int, unlabelled_pairs: int,
