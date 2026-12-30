@@ -12,11 +12,7 @@
    ],
    "expectedSharedFields": [
     [],
-    [
-     "appears",
-     "santa",
-     "attempting"
-    ]
+    []
    ],
    "links": 7
   },
@@ -54,15 +50,11 @@
    ],
    "expectedSharedFields": [
     [
-     "stepdaughter",
-     "disgraced",
-     "bachelor"
-    ],
-    [
      "markoski",
      "finally",
      "broken"
-    ]
+    ],
+    []
    ],
    "links": 3
   },
@@ -131,7 +123,7 @@
     [
      "chariot",
      "resources",
-     "closer"
+     "eyeing"
     ]
    ],
    "links": 4
@@ -163,7 +155,7 @@
    "group": 8,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_missing_one_side",
+   "diagnosis": "field_conflict:action",
    "headlines": [
     "Aiden Markram faces sanction after thrown bat hits England fan in Centurion crowd",
     "South Africa apologise after Aiden Markram\u2019s bat hits fan in \u2018freakish accident\u2019",
@@ -214,8 +206,7 @@
     [
      "spear_gun",
      "gun",
-     "knife",
-     "strike"
+     "knife"
     ],
     [
      "spear_gun",
@@ -245,8 +236,8 @@
     ],
     [
      "thousands",
-     "protests",
-     "clashes"
+     "government",
+     "opponents"
     ]
    ],
    "links": 5
@@ -255,7 +246,7 @@
    "group": 13,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
     "Dutch court orders Meta to halt sales of smart glasses"
@@ -331,7 +322,7 @@
    "group": 18,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_conflict:action",
    "headlines": [
     "Former UFC star says he has 'irreversible' brain damage",
     "UFC icon suffers \u2018irreversible\u2019 brain damage and reveals illegal act to blame for condition"
@@ -366,8 +357,8 @@
     ],
     [
      "convicted",
-     "triple",
-     "murderer"
+     "mushroom",
+     "killer"
     ]
    ],
    "links": 3
@@ -382,12 +373,12 @@
     "Customers thrown lifeline after $11m blunder"
    ],
    "expectedSharedFields": [
-    [],
     [
      "customers",
-     "camper",
-     "trailer"
-    ]
+     "business",
+     "undergoing"
+    ],
+    []
    ],
    "links": 4
   },
@@ -404,15 +395,11 @@
     "Loved the first Harry Potter film? The new show does it better"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "bigger",
-     "better",
-     "films"
-    ],
-    [
-     "story",
-     "wizard",
-     "given"
+     "christmas",
+     "miracle",
+     "harry"
     ]
    ],
    "links": 6
@@ -432,9 +419,9 @@
      "allegedly"
     ],
     [
-     "officer",
-     "chasing",
-     "allegedly"
+     "queensland",
+     "chain",
+     "events"
     ]
    ],
    "links": 5
@@ -505,7 +492,7 @@
    "group": 27,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Christmas Day retirement home fire kills 14 in Brazil",
     "\u2018Extremely hot\u2019: Deadly Christmas fire razes Brazil retirement home"
@@ -524,7 +511,7 @@
    "group": 28,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:locality",
+   "diagnosis": "vetoed:waterway_conflict",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -553,11 +540,10 @@
    ],
    "expectedSharedFields": [
     [
-     "remains"
+     "boat"
     ],
     [
-     "boat",
-     "boat_capsize"
+     "remains"
     ]
    ],
    "links": 40
@@ -566,7 +552,7 @@
    "group": 29,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "no_candidate:no_shared_identity",
    "headlines": [
     "Covid cases double in Tasmania in three weeks as doctors issue health warning",
     "Covid cases surge in lead-up to Christmas as new variant spreads in Australia"
@@ -589,7 +575,7 @@
    "group": 30,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Mother killed as tree falls on holiday home",
     "Mother of two crushed by falling tree while on holiday with family in regional Victoria",
@@ -626,12 +612,12 @@
     "\u2018We\u2019re going to take our time\u2019: FA boss reveals Popovic replacement plan"
    ],
    "expectedSharedFields": [
+    [],
     [
      "popovic",
-     "having",
-     "departed"
-    ],
-    []
+     "september",
+     "guided"
+    ]
    ],
    "links": 19
   },
@@ -648,14 +634,14 @@
    ],
    "expectedSharedFields": [
     [
-     "maxwell",
-     "known",
-     "voice"
-    ],
-    [
      "australian",
      "prime",
      "minister"
+    ],
+    [
+     "hailed",
+     "great",
+     "australian"
     ]
    ],
    "links": 6
@@ -671,14 +657,14 @@
    ],
    "expectedSharedFields": [
     [
-     "serbia",
-     "radomir",
-     "saicic"
-    ],
-    [
      "nationalist",
      "views",
      "president"
+    ],
+    [
+     "serbia",
+     "radomir",
+     "saicic"
     ]
    ],
    "links": 2
@@ -694,13 +680,13 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
-     "strike"
-    ],
-    [
      "certainly",
      "scepticism",
      "american"
+    ],
+    [
+     "missile",
+     "strike"
     ]
    ],
    "links": 2
@@ -717,7 +703,11 @@
     "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "destructive",
+     "winds",
+     "major"
+    ],
     [
      "thousands",
      "households",
@@ -735,8 +725,16 @@
     "Dog slashed with machete during wild brawl in Orange, NSW"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "lacerations",
+     "teenage",
+     "allegedly"
+    ],
+    [
+     "lacerations",
+     "slashed",
+     "person"
+    ]
    ],
    "links": 4
   },
@@ -775,9 +773,7 @@
      "car"
     ],
     [
-     "football",
-     "community",
-     "chorus"
+     "car"
     ]
    ],
    "links": 4
@@ -801,9 +797,9 @@
    ],
    "expectedSharedFields": [
     [
-     "running",
-     "buyer",
-     "collapsed"
+     "retailer",
+     "entered",
+     "voluntary"
     ],
     [
      "sunshine",
@@ -827,14 +823,14 @@
    ],
    "expectedSharedFields": [
     [
-     "marcus",
-     "rashford",
-     "first"
+     "manchester",
+     "united",
+     "moved"
     ],
     [
-     "marcus",
-     "rashford",
-     "first"
+     "premier",
+     "league",
+     "updates"
     ]
    ],
    "links": 6
@@ -859,10 +855,10 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
-     "strike"
+     "missile"
     ],
     [
+     "missile",
      "strike"
     ]
    ],
@@ -901,13 +897,13 @@
    ],
    "expectedSharedFields": [
     [
-     "strike",
-     "data_breach"
-    ],
-    [
      "dismissed",
      "diplomatic",
      "effort"
+    ],
+    [
+     "strike",
+     "data_breach"
     ]
    ],
    "links": 3
@@ -926,14 +922,14 @@
    ],
    "expectedSharedFields": [
     [
-     "labor",
-     "haemorrhaging",
-     "support"
+     "prime",
+     "minister",
+     "anthony"
     ],
     [
-     "labor",
-     "popularity",
-     "bottom"
+     "fresh",
+     "analysis",
+     "revealed"
     ]
    ],
    "links": 7
@@ -942,7 +938,7 @@
    "group": 45,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:piece_opinion",
+   "diagnosis": "vetoed:locality",
    "headlines": [
     "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
     "ASX to open higher; Wall Street slips as US strikes Cuba; Big Tech pulls back",
@@ -984,8 +980,16 @@
     "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape"
    ],
    "expectedSharedFields": [
-    [],
-    []
+    [
+     "underway",
+     "sunday",
+     "evening"
+    ],
+    [
+     "underway",
+     "sunday",
+     "evening"
+    ]
    ],
    "links": 7
   },
@@ -1030,9 +1034,9 @@
      "bat"
     ],
     [
-     "captain",
-     "temba",
-     "bavuma"
+     "second",
+     "updates",
+     "email"
     ]
    ],
    "links": 7
@@ -1082,7 +1086,7 @@
    "group": 51,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_conflict:action",
    "headlines": [
     "Card details stolen in major hack on popular label",
     "Customer card details exposed in cyberattack on popular fashion label",
@@ -1092,7 +1096,9 @@
     "Supr\u00e9 cyber attack exposes credit card details of more than 32,000 shoppers"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "data_breach"
+    ],
     [
      "data_breach"
     ]
@@ -1114,6 +1120,7 @@
      "data_breach"
     ],
     [
+     "strike",
      "data_breach"
     ]
    ],
@@ -1146,6 +1153,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1153,7 +1161,7 @@
   },
   {
    "group": 54,
-   "cardId": "ev_783fe50b337f",
+   "cardId": "ev_e8c507b88bbf",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -1162,9 +1170,9 @@
    ],
    "expectedSharedFields": [
     [
-     "sydney",
-     "roosters",
-     "landed"
+     "reigning",
+     "premiers",
+     "fullback"
     ],
     [
      "sydney",
@@ -1193,13 +1201,11 @@
     "Renshaw to miss Boxing Day Test, replacement locked in"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "train"
-    ],
-    [
-     "australia",
-     "changes",
-     "boxing"
+     "season",
+     "greetings",
+     "welcome"
     ]
    ],
    "links": 14
@@ -1227,7 +1233,7 @@
    "group": 57,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_conflict:action",
    "headlines": [
     "Jess Wilson\u2019s Christmas Eve bail laws defeat a wake-up call",
     "Victorian Coalition fury as One Nation joins with Greens and Labor to thwart bid to rush new bail laws",
@@ -1237,9 +1243,9 @@
    ],
    "expectedSharedFields": [
     [
-     "attorney",
-     "general",
-     "accuses"
+     "adult",
+     "crime",
+     "legislation"
     ],
     [
      "strike"
@@ -1281,14 +1287,14 @@
    ],
    "expectedSharedFields": [
     [
-     "initial",
-     "trailer",
-     "action"
-    ],
-    [
      "neill",
      "final",
      "rhoam"
+    ],
+    [
+     "initial",
+     "trailer",
+     "action"
     ]
    ],
    "links": 2
@@ -1306,14 +1312,14 @@
    ],
    "expectedSharedFields": [
     [
-     "favourite",
-     "revealed",
-     "special"
+     "australian",
+     "tennis",
+     "jelena"
     ],
     [
-     "australia",
-     "known",
-     "former"
+     "aussie",
+     "tennis",
+     "favourite"
     ]
    ],
    "links": 8
@@ -1334,14 +1340,12 @@
    ],
    "expectedSharedFields": [
     [
-     "beijing",
-     "threatens",
-     "retaliation"
+     "ceasefire"
     ],
     [
      "president",
-     "donald",
-     "trump"
+     "congress",
+     "approved"
     ]
    ],
    "links": 7
@@ -1359,9 +1363,9 @@
    "expectedSharedFields": [
     [],
     [
-     "approved",
-     "emergency",
-     "funding"
+     "international",
+     "chiefs",
+     "approved"
     ]
    ],
    "links": 4
@@ -1408,7 +1412,7 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
+     "plane",
      "strike"
     ],
     [
@@ -1434,9 +1438,9 @@
      "series"
     ],
     [
-     "mounting",
-     "speculation",
-     "australia"
+     "smith",
+     "taken",
+     "series"
     ]
    ],
    "links": 3
@@ -1476,12 +1480,14 @@
    ],
    "expectedSharedFields": [
     [
+     "beyond",
+     "valley",
+     "festivalgoers"
+    ],
+    [
      "festivalgoers",
      "outraged",
      "pocket"
-    ],
-    [
-     "fire"
     ]
    ],
    "links": 8
@@ -1572,7 +1578,9 @@
      "ceasefire"
     ],
     [
-     "ceasefire"
+     "missile",
+     "ceasefire",
+     "strike"
     ]
    ],
    "links": 9
@@ -1622,7 +1630,7 @@
    "group": 73,
    "cardId": "",
    "merged": false,
-   "diagnosis": "field_absent_both",
+   "diagnosis": "field_missing_one_side",
    "headlines": [
     "Australia faces spin crisis ahead of India tour after another batting collapse",
     "In a spin: Aussies\u2019 issue again exposed"
@@ -1633,8 +1641,9 @@
      "doctor"
     ],
     [
-     "aussies",
-     "doctor"
+     "australia",
+     "ripped",
+     "apart"
     ]
    ],
    "links": 5
@@ -1670,7 +1679,11 @@
     "OUT COLD! Jake Paul v Cedric Doumbe: Highlights"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "suffered",
+     "stunning",
+     "knockout"
+    ],
     [
      "frenchman",
      "flattens",
@@ -1805,7 +1818,7 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
+     "plane",
      "strike"
     ],
     [
@@ -1841,6 +1854,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1866,9 +1880,9 @@
    ],
    "expectedSharedFields": [
     [
-     "running",
-     "buyer",
-     "collapsed"
+     "retailer",
+     "entered",
+     "voluntary"
     ],
     [
      "sunshine",
@@ -1882,7 +1896,7 @@
    "group": 83,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:locality",
+   "diagnosis": "vetoed:waterway_conflict",
    "headlines": [
     "AFL star Jarman Impey identified as man missing after boat capsizes in Murray River",
     "AFL star feared missing after boat horror in Murray River",
@@ -1911,11 +1925,10 @@
    ],
    "expectedSharedFields": [
     [
-     "remains"
+     "boat"
     ],
     [
-     "boat",
-     "boat_capsize"
+     "remains"
     ]
    ],
    "links": 40
@@ -1936,7 +1949,7 @@
      "plane"
     ],
     [
-     "plane"
+     "flight"
     ]
    ],
    "links": 5
@@ -1961,7 +1974,9 @@
      "ceasefire"
     ],
     [
-     "ceasefire"
+     "missile",
+     "ceasefire",
+     "strike"
     ]
    ],
    "links": 10
@@ -1981,6 +1996,7 @@
      "data_breach"
     ],
     [
+     "strike",
      "data_breach"
     ]
    ],
@@ -1989,15 +2005,19 @@
  ],
  "recallReal84": 24,
  "realGroups": 81,
+ "recall68": 22,
+ "realGroups68": 68,
  "diagnosisCounts": {
-  "field_missing_one_side": 8,
-  "field_absent_both": 18,
+  "field_missing_one_side": 10,
+  "field_absent_both": 10,
   "no_candidate:time_window": 6,
-  "field_conflict:action": 8,
+  "field_conflict:action": 12,
   "vetoed:victim_count": 1,
   "vetoed:piece_live_blog": 7,
-  "vetoed:locality": 2,
-  "vetoed:piece_opinion": 4,
+  "no_candidate:no_shared_identity": 2,
+  "vetoed:waterway_conflict": 2,
+  "vetoed:piece_opinion": 3,
+  "vetoed:locality": 1,
   "no_record": 1,
   "vetoed:event_kind": 2
  }

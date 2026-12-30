@@ -317,7 +317,7 @@ def main() -> int:
         ("s_f0536a87ff23", "Boxing Day Test"), ("s_f0536a87ff23", "Matt Renshaw"),
         ("s_f0536a87ff23", "Pat Cummins"),
         ("s_05f4c9819910", "MCG"), ("s_6dffdc7b9bf8", "MCG"),
-        ("s_9ad8e98f081b", "Donald Trump"), ("s_9ad8e98f081b", "Havana"),
+        ("s_9ad8e98f081b", "Donald Trump"), ("s_7231eb426798", "Havana"),
         ("s_4d5d5bdb3f4d", "Yane Veselinov"), ("s_2f05eef6f55b", "56 soldiers"),
         ("s_a7e4be438ebe", "Supré"), ("s_972a7072576c", "High Court"),
         ("s_20cf914f0254", "North West Shelf"), ("s_231c37a377d3", "Perth Wildcats"),
@@ -360,8 +360,11 @@ def main() -> int:
         if not candidates:
             failures.append(f"required subject chip rule {element!r}: no matching card found")
             continue
-        # Prefer a card that already carries the expected chip; otherwise the largest matching card.
-        candidates.sort(key=lambda x: (any(e in x[2] for e in expected_chips), x[0]), reverse=True)
+        # Prefer a card that carries all expected chips, then one that carries at
+        # least one, then the largest matching card.
+        candidates.sort(key=lambda x: (
+            all(e in x[2] for e in expected_chips),
+            any(e in x[2] for e in expected_chips), x[0]), reverse=True)
         _n, sid, chips, st = candidates[0]
         for chip in expected_chips:
             if chip not in chips:

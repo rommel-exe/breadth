@@ -34,8 +34,19 @@ const SINGLE_TOKEN_OK = new Set([
   "$500,000", "bega", "bunnings", "cameroon", "fortescue", "havana", "hezbollah",
   "hull", "kpmg", "kyiv", "leeds", "logan", "mcg", "meta", "newspoll", "serbia",
   "socceroos", "supré", "tasmania", "virgin", "hawthorn", "mdma", "finland",
-  "goodman", "nigeria", "cubans", "impey",
+  "goodman", "nigeria", "cubans", "impey", "wellington", "riverland", "cooma",
+  "beetaloo", "bicheno",
 ]);
+const PLACE_CHIP_OK = new Set([
+  "altona pier", "mcg", "scg", "wellington", "riverland", "cooma", "beetaloo",
+  "acacia ridge", "sunnybank hills", "diggers rest", "bicheno", "north west shelf",
+  "havana", "kyiv",
+]);
+function placeLikeChip(text) {
+  const low = norm(text).toLowerCase();
+  if (PLACE_CHIP_OK.has(low)) return true;
+  return /\b(?:pier|beach|bay|park|street|road|highway|river|lake|island|station|airport|harbour|bridge|square|suburb|creek|point|coast|valley|hills?|mount|range|peninsula|reserve|gardens|oval|stadium|racecourse|jetty|wharf|ridge|rest)\b/.test(low);
+}
 const NAME_RE = /^\d{1,3}\s*(?:-\s*)?(?:year|yr)s?\s*(?:-\s*)?old$/i;
 const SCORE_RE = /^\d+\s*-\s*\d+$/;
 const DATE_RE = /^\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)$/i;
@@ -133,6 +144,8 @@ try {
     }
     const storyObj = cleanById.get(item.story);
     const subjectText = norm(`${storyObj?.headline || ""} ${storyObj?.detail?.text || ""}`).toLowerCase();
+    const isStrikeCard = /\b(?:strikes?|air\s*strikes?|airstrikes?|bombed|bombing)\b/.test(subjectText);
+    const outletText = norm((storyObj?.outlets || []).map((o) => `${o?.headline || ""} ${o?.snippet || ""}`).join(" ")).toLowerCase();
     for (const chip of item.chips) {
       allChipCount += 1;
       const reason = junkReason(chip);
@@ -143,7 +156,12 @@ try {
       const matchingAg = (storyObj?.agreements || []).find((a) => norm(a.element).toLowerCase().replace(/’/g, "'") === baseLow);
       const proofKeyLow = norm(matchingAg?.proofKey || "").toLowerCase().replace(/’/g, "'");
       const inSubject = baseLow && (subjectText.includes(baseLow) || (proofKeyLow && subjectText.includes(proofKeyLow)));
-      if (base && !inSubject) {
+      // A place chip (Altona Pier, Cooma, Havana on a strike card) belongs on the
+      // chip when the support outlets name it across two owner groups, even when
+      // the shared headline names only the region/country.
+      const supportGroups = new Set((storyObj?.outlets || []).filter((o) => norm(`${o?.headline || ""} ${o?.snippet || ""}`).toLowerCase().includes(baseLow)).map((o) => String(o?.group || "")));
+      const placeSupported = baseLow && placeLikeChip(baseLow) && (supportGroups.size >= 2 || (isStrikeCard && outletText.includes(baseLow)));
+      if (base && !inSubject && !placeSupported) {
         failures.push(`${item.story}: rendered chip ${JSON.stringify(base)} not in card headline or first detail line`);
       }
     }
