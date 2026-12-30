@@ -1,0 +1,623 @@
+{
+ "report": "review25-blocked-route-sample",
+ "createdAt": "2026-12-30",
+ "seed": 20261230,
+ "method": "Python random.Random(seed); 10 links randomly sampled from each News Corp outlet pool (pool sorted by link URL); sample sorted by outlet then link URL.",
+ "frame": {
+  "snapshotCommit": "185df71",
+  "snapshotUpdated": "2026-12-30T15:34:44Z",
+  "storedLinks": 4415,
+  "newsCorpLinks": 2237,
+  "newsCorpOutletCounts": {
+   "advertiser": 340,
+   "courier-mail": 383,
+   "daily-telegraph": 356,
+   "herald-sun": 417,
+   "mercury": 263,
+   "the-australian": 478
+  },
+  "note": "docs/data/outlets.json lists six News Corp outlet ids: the-australian, herald-sun, daily-telegraph, courier-mail, advertiser, mercury. The 2237 News Corp links are the sum of all six; sample covers all six with 10 each."
+ },
+ "links": [
+  {
+   "link": "https://www.adelaidenow.com.au/entertainment/celebrity-life/macaulay-culkin-lost-touch-with-catherine-ohara-before-emotional-reunion/video/0acddb1ce0bfeb9ea25c15f078ca6171",
+   "outlet": "advertiser",
+   "title": "Macaulay Culkin ‘lost touch’ with Catherine O’Hara before emotional reunion",
+   "published": "2026-12-29T08:53:59Z",
+   "section": "Culture",
+   "summary": "",
+   "keyEntity": "Macaulay Culkin",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/entertainment/worrying-new-footage-of-katie-price-goes-viral/news-story/b535c1327b537ced514964376f37a0ab",
+   "outlet": "advertiser",
+   "title": "Worrying new footage of Katie Price goes viral",
+   "published": "2026-12-27T13:04:00Z",
+   "section": "Culture",
+   "summary": "British celebrity and body modification fan Katie Price has shocked fans with her latest appearance on social media, showing off her bum implants on top of two painfully thin legs.",
+   "keyEntity": "Katie Price",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/messenger/barossa-clare-gawler/hyperlocal/heres-what-you-can-expect-with-todays-gawler-weather/news-story/c91fd7435478e4336b668835d08f6ed1",
+   "outlet": "advertiser",
+   "title": "Weather report for Gawler",
+   "published": "2026-12-29T07:29:52Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Gawler",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/messenger/barossa-clare-gawler/hyperlocal/heres-what-you-can-expect-with-todays-gawler-weather/news-story/ce1371c2848bfecdac094f3fc2aa2721",
+   "outlet": "advertiser",
+   "title": "Weather report for Gawler",
+   "published": "2026-12-28T10:56:08Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Gawler",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/messenger/south/hyperlocal/heres-what-you-can-expect-with-todays-noarlunga-weather/news-story/987bb3c46b116b8c6b5109ee0bebfb53",
+   "outlet": "advertiser",
+   "title": "Weather report for Noarlunga",
+   "published": "2026-12-24T19:25:33Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Noarlunga",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/news/victoria/salvaged-mortician-wreck-to-reveal-cause-of-fatal-jarman-impey-murray-river-crash/news-story/e137ff725fbcfb9395e9c1273b9f751f",
+   "outlet": "advertiser",
+   "title": "Salvaged wreck holds key in Jarman Impey fatal boat crash investigation",
+   "published": "2026-12-30T01:13:58Z",
+   "section": "News",
+   "summary": "Expert examination of the salvaged wreck of the Mortician will be a vital factor in working out what caused the crash that claimed AFL star Jarman Impey’s life.",
+   "keyEntity": "Jarman Impey",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/sport/cricket/australian-test-team-on-verge-of-generational-change-as-classy-kiwis-smash-hosts-in-every-facet/news-story/ddeb3a2414daa02833df0afdf6f5c1ec",
+   "outlet": "advertiser",
+   "title": "Cummins’ Khawaja feud blamed for slump as generational change looms",
+   "published": "2026-12-28T13:38:59Z",
+   "section": "Sport",
+   "summary": "",
+   "keyEntity": "Cummins’ Khawaja",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/sport/cricket/crash-craddocks-analysis-after-boxing-day-test-between-australia-and-new-zealand-ends-in-draw/news-story/28c83b433852fa81f5f6e5106b29bce1",
+   "outlet": "advertiser",
+   "title": "Crash Craddock’s analysis after Boxing Day Test between Australia and New Zealand ends in draw",
+   "published": "2026-12-29T20:26:00Z",
+   "section": "Sport",
+   "summary": "There were just 38 balls bowled in New Zealand’s second innings in rainswept Melbourne but it was long enough to wave another red flag in the face of Australia’s Test team.",
+   "keyEntity": "Crash Craddock",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/sport/cricket/jims-had-a-stroke-the-moment-australian-commentator-legend-maxwell-fell-silent/news-story/c0785bca9a4620912186e5d94089c855",
+   "outlet": "advertiser",
+   "title": "‘Jim’s had a stroke’: The moment Australian commentator legend Maxwell fell silent",
+   "published": "2026-12-29T10:00:00Z",
+   "section": "Sport",
+   "summary": "He’s been the soothing voice of Australian cricket summers for 53 years but Jim Maxwell remembers the night that voice fell silent all too well.",
+   "keyEntity": "Jim",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.adelaidenow.com.au/sport/cricket/steve-smith-retirement-rumour-swirls-as-struggling-aussies-fuel-end-of-an-era-claim/news-story/f872412c7258cf292968943ebd5c4fdf",
+   "outlet": "advertiser",
+   "title": "Steve Smith retirement rumour swirls as struggling Aussies fuel ‘end of an era’ claim",
+   "published": "2026-12-27T23:05:00Z",
+   "section": "Sport",
+   "summary": "Smith has taken a series by series approach and at 37 he is not getting any younger. Watch Australia vs NZ Test Series Live ad-break free during play on Kayo Sports | Don’t miss the Summer of the...",
+   "keyEntity": "Steve Smith",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/bureau-of-meteorology-monitors-two-new-tropical-lows-forming-off-northern-australia/news-story/5eac2869f7bafb6a6a7c207eb6fbf53b",
+   "outlet": "courier-mail",
+   "title": "Bureau of Meteorology monitors two new tropical lows forming off northern Australia",
+   "published": "2026-12-28T13:18:00Z",
+   "section": "News",
+   "summary": "Another tropical low could form off the Top End coast later this week and drift south-east into the Gulf of Carpentaria.",
+   "keyEntity": "Bureau of Meteorology",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/ipswich-teen-charged-with-24-offences-after-christmas-crime-spree-and-pharmacy-fire/news-story/1f5641227a953ae6b446792fbefab6c4",
+   "outlet": "courier-mail",
+   "title": "Teen charged after Boxing Day crime spree that ended with inferno",
+   "published": "2026-12-29T05:18:33Z",
+   "section": "News",
+   "summary": "A teen is facing more than 20 charges after a Boxing Day crime spree across Ipswich. The 17-year-old boy was allegedly involved in a series of break-ins and vehicle thefts across Ipswich and...",
+   "keyEntity": "Boxing Day",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/queensland/bundaberg/police-courts/brisbane-driver-charged-after-allegedly-speeding-at-156kmh-while-three-times-legal-alcohol-limit/news-story/435142c10736fb813396349b423bb07b",
+   "outlet": "courier-mail",
+   "title": "Brisbane driver charged after allegedly speeding at 156km/h while three times legal alcohol limit",
+   "published": "2026-12-29T13:30:00Z",
+   "section": "News",
+   "summary": "A Brisbane man has landed himself a court date in the new year after allegedly being busted doing 156km/h on the Bruce Highway while more than three times the legal alcohol limit.",
+   "keyEntity": "Brisbane driver",
+   "keyEntityType": "content_fallback"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/queensland/bundaberg/police-courts/woman-weeps-in-watchhouse-as-bail-denied-over-alleged-bundaberg-park-commotion/news-story/810d24a8259406b7ffe903250970bfdf",
+   "outlet": "courier-mail",
+   "title": "Woman weeps in watchhouse as bail denied over alleged Bundaberg park commotion",
+   "published": "2026-12-29T13:58:00Z",
+   "section": "News",
+   "summary": "A Bundaberg woman has landed in court after she was allegedly busted snapping a tree branch following a commotion at a local NightOwl.",
+   "keyEntity": "Bundaberg",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/queensland/fraser-coast/community/maryborough-community-rallies-after-devoted-mother-of-three-dies-on-christmas-eve/news-story/2e395e3ee9428dac422846e6968f0342",
+   "outlet": "courier-mail",
+   "title": "‘Fought for so long’: Beloved business owner and mum dies on Christmas Eve",
+   "published": "2026-12-29T04:43:35Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Christmas Eve",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/queensland/sunshine-coast/family-reveals-plans-to-open-homegrown-ice-cream-shop-in-noosa-hinterland-town/news-story/441e4e8dcc63536d2f5982454fe7cf6b",
+   "outlet": "courier-mail",
+   "title": "Family reveals plans to open homegrown ice cream shop in Noosa hinterland town",
+   "published": "2026-12-27T17:31:00Z",
+   "section": "News",
+   "summary": "A new dessert offering in a Noosa hinterland town has garnered support from locals as the owners pledge to keep all aspects of the production homegrown.",
+   "keyEntity": "Noosa",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/news/victoria/victorias-horror-death-toll-11-lives-lost-in-states-waterways-in-just-10-days/news-story/2c9413b7d5f230787d33c7c6709530ef",
+   "outlet": "courier-mail",
+   "title": "Victoria’s horror death toll: 11 lives lost in state’s waterways in just 10 days",
+   "published": "2026-12-30T01:13:04Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Victoria horror",
+   "keyEntityType": "content_fallback"
+  },
+  {
+   "link": "https://www.couriermail.com.au/questnews/hyperlocal/heres-what-you-can-expect-with-todays-maryborough-weather/news-story/b05a0e3124efc75d45fb01e58fa59cd5",
+   "outlet": "courier-mail",
+   "title": "Weather report for Maryborough",
+   "published": "2026-12-28T14:30:04Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Maryborough",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/sport/boxing-mma/zerafa-promises-tszyu-title-shot-if-he-wins-world-tittle/video/358d01a5166d0c8ce2f734aac4477c45",
+   "outlet": "courier-mail",
+   "title": "Zerafa promises Tszyu title shot if he wins World Tittle",
+   "published": "2026-12-29T21:44:00Z",
+   "section": "Sport",
+   "summary": "",
+   "keyEntity": "World Tittle",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.couriermail.com.au/truecrimeaustralia/police-courts-qld/logan-gym-reopens-under-new-ownership-months-after-fatal-fight-night-shooting/news-story/dc9e27dbac73c319f09b31609110a3dd",
+   "outlet": "courier-mail",
+   "title": "Revealed: Gym owners’ next move after drive-by shooting tragedy",
+   "published": "2026-12-27T12:00:30Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Gym",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/business/money/scams/emmanuel-macron-accuses-iran-of-cyberattacks-as-australian-government-systems-go-offline/live-coverage/60ed71a5dd086800a45583433b56b952",
+   "outlet": "daily-telegraph",
+   "title": "Emmanuel Macron accuses Iran of cyber attacks as Australian government systems go offline",
+   "published": "2026-12-24T13:19:00Z",
+   "section": "Business",
+   "summary": "As global cyber attacks continue, French President Emmanuel Macron has accused Iran of “hostile acts” against France, after Paris accused Tehran of carrying out large-scale cyberattacks against...",
+   "keyEntity": "Emmanuel Macron",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/news/nsw/chris-bowen-slammed-after-department-spends-1400-on-personalised-cop31-lapel-pins/news-story/13ff2ab9f396842ec1dc39f1ea754f6c",
+   "outlet": "daily-telegraph",
+   "title": "Pinned on the taxpayer: Bowen’s $1358 badge bill",
+   "published": "2026-12-27T18:02:12Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Bowen",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/news/nsw/qantas-sydney-to-las-vegas-direct-flight-touches-down-for-the-first-time/news-story/f1281c6591acc366d46036950af5e64e",
+   "outlet": "daily-telegraph",
+   "title": "Qantas’ Sydney to Las Vegas direct flight touches down for the first time",
+   "published": "2026-12-29T15:28:00Z",
+   "section": "News",
+   "summary": "Sleep all flight, then party all night - that’s the invitation from Qantas as their first ever direct flight from Sydney to Vegas touches down in the world’s sports and entertainment capital.",
+   "keyEntity": "Qantas’ Sydney",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/news/victoria/altona-beach-jet-ski-victim-fulu-pualasi-tonuia-remembered-as-beautiful-angel/news-story/95de32c41822e2162317307d2e12406d",
+   "outlet": "daily-telegraph",
+   "title": "Altona beach jet ski victim Fulu Pualasi Tonuia remembered as ‘beautiful angel’",
+   "published": "2026-12-29T17:00:00Z",
+   "section": "News",
+   "summary": "A 16-year-old girl fatally struck by a jet ski in Altona was in Melbourne for a relative’s wedding, her devastated family has revealed.",
+   "keyEntity": "Fulu Pualasi Tonuia",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/news/world/asia/australian-holidaymakers-face-travel-chaos-as-heavy-snow-grounds-flights-across-japan/news-story/e0262af0c77509f3608d6ec5d9c4ae05",
+   "outlet": "daily-telegraph",
+   "title": "Japan snow sparks Aussie ski holiday fears",
+   "published": "2026-12-27T10:52:30Z",
+   "section": "World",
+   "summary": "",
+   "keyEntity": "Aussie",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/newslocal/fairfield-advance/hyperlocal/heres-what-you-can-expect-with-todays-fairfield-weather/news-story/ebbda3e34667cc6dc67825107b765ca3",
+   "outlet": "daily-telegraph",
+   "title": "Weather report for Fairfield",
+   "published": "2026-12-24T22:52:34Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Fairfield",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/newslocal/hills-shire-times/calls-for-norwest-lake-fishing-crackdown-after-duck-hooked-in-distressing-video/news-story/1714f15c2ea180ec9370c0861b50c61d",
+   "outlet": "daily-telegraph",
+   "title": "‘Confronting’: Duck cruelly hooked on fishing line sparks lake fury",
+   "published": "2026-12-28T05:59:56Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Confronting",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/newslocal/manly-daily/hyperlocal/heres-what-you-can-expect-with-todays-manly-weather/news-story/4f931c45a26c14dcbb6a4b8169b5416e",
+   "outlet": "daily-telegraph",
+   "title": "Weather report for Manly",
+   "published": "2026-12-28T13:40:11Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Manly",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb",
+   "outlet": "daily-telegraph",
+   "title": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+   "published": "2026-12-26T15:01:00Z",
+   "section": "Sport",
+   "summary": "Australia’s biggest sporting couple are officially engaged with Nathan Cleary and Mary Fowler sharing the special news on social media.",
+   "keyEntity": "Nathan Cleary and Mary Fowler",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.dailytelegraph.com.au/technology/innovation/australia-warned-against-adopting-brainmonitoring-devices-on-criminal-suspects-as-debate-over-surveillance-tech-heats-up/news-story/dbab15bf0e72ef7c7d1ce7a495682ee0",
+   "outlet": "daily-telegraph",
+   "title": "Australia warned over nightmare device",
+   "published": "2026-12-24T15:52:35Z",
+   "section": "Tech",
+   "summary": "",
+   "keyEntity": "Australia warned",
+   "keyEntityType": "content_fallback"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/business/stockhead/2027-the-road-ahead-with-black-canyon/news-story/d9663ec61e05d2af5026c2bff18041b7",
+   "outlet": "herald-sun",
+   "title": "2027: The road ahead with Black Canyon",
+   "published": "2026-12-29T14:46:46Z",
+   "section": "Business",
+   "summary": "",
+   "keyEntity": "Black Canyon",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/entertainment/music/frank-ocean-posts-cryptic-message-as-rumours-explode/news-story/75071b35051c863299f4bdd5b2a19ddd",
+   "outlet": "herald-sun",
+   "title": "Frank Ocean posts cryptic message as rumours explode",
+   "published": "2026-12-26T23:01:00Z",
+   "section": "Culture",
+   "summary": "One of the world’s most famous and reclusive musicians has posted a surprising and cryptic message just days after rumours of his return exploded, fuelling speculation that new music could finally…",
+   "keyEntity": "Frank Ocean",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/entertainment/music/music-festivals/beyond-the-valley-revellers-queue-overnight-on-highway-despite-warnings-after-heat-cancellations/news-story/ec4bd990f7e577970d3d39921d60145d",
+   "outlet": "herald-sun",
+   "title": "Beyond the Valley revellers queue overnight on highway despite warnings after heat cancellations",
+   "published": "2026-12-29T13:48:00Z",
+   "section": "Culture",
+   "summary": "Eager festival attendees have queued in their cars overnight despite warnings from police and festival organisers, ahead of late start to popular New Year’s Eve music festival Beyond the Valley (BTV).",
+   "keyEntity": "Beyond the Valley",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/leader/hyperlocal/heres-what-you-can-expect-with-tomorrows-sale-weather/news-story/fab64a310ad4808e6b75589797e0ebea",
+   "outlet": "herald-sun",
+   "title": "Weather report for Sale",
+   "published": "2026-12-29T04:03:07Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Sale",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/leader/melbourne-city/hyperlocal/everybody-appearing-at-victorian-county-crime-and-appeals-court-wednesday-30-december-2026/news-story/db8ff7cf7fbb61b5bb74113b50be53d4",
+   "outlet": "herald-sun",
+   "title": "Everybody appearing at Victorian County Crime and Appeals Court, Wednesday 30 December, 2026",
+   "published": "2026-12-29T13:00:00Z",
+   "section": "News",
+   "summary": "Today's court listings are published as part of News Corporation's commitment to public interest journalism and are compiled from information made publicly available by the courts in each State and...",
+   "keyEntity": "Victorian County Crime and Appeals Court",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/leader/west/hyperlocal/heres-what-you-can-expect-with-todays-wyndham-weather/news-story/a280b3ad482b4e2d2a8d358b80908e39",
+   "outlet": "herald-sun",
+   "title": "Weather report for Wyndham",
+   "published": "2026-12-28T10:57:25Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Wyndham",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/news/breaking-news/consumer-watchdog-issues-urgent-recall-for-five-meta-smart-glasses-models-over-facial-burn-fears/news-story/6657f73dfe9112b26cc8dcdba1a0ed9a",
+   "outlet": "herald-sun",
+   "title": "Consumer watchdog issues urgent recall for five Meta smart glasses models over facial burn fears",
+   "published": "2026-12-28T21:58:00Z",
+   "section": "News",
+   "summary": "Several models of popular smart glasses sold in the lead-up to Christmas have been urgently recalled over fears they may overheat and cause facial burns to users.",
+   "keyEntity": "Meta",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/news/breaking-news/police-track-rider-through-sunnybank-hills-calamvale-and-acacia-ridge-before-tunnel-escape/news-story/9963d56d17c2dcdc9669cee5cda63e61",
+   "outlet": "herald-sun",
+   "title": "Police hunt rider after tunnel escape",
+   "published": "2026-12-27T09:25:12Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Police hunt",
+   "keyEntityType": "content_fallback"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/news/south-australia/driver-fined-after-twocar-crash-damages-traffic-lights-at-busy-torrensville-intersection/news-story/0b7a235807cda66b461eeba53a8bd73e",
+   "outlet": "herald-sun",
+   "title": "Lights out as two-car crash halts busy intersection",
+   "published": "2026-12-28T08:50:37Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Lights two-car",
+   "keyEntityType": "content_fallback"
+  },
+  {
+   "link": "https://www.heraldsun.com.au/news/victoria/victorias-horror-death-toll-11-lives-lost-in-states-waterways-in-just-10-days/news-story/2c9413b7d5f230787d33c7c6709530ef",
+   "outlet": "herald-sun",
+   "title": "Victoria’s horror death toll: 11 lives lost in state’s waterways in just 10 days",
+   "published": "2026-12-29T14:00:00Z",
+   "section": "News",
+   "summary": "Following the drowning of a man in Carrum on Tuesday evening, 11 lives have now been lost in Victorian waterways in the past ten days, with five of those deaths occurring in just the past three.",
+   "keyEntity": "Victoria horror",
+   "keyEntityType": "content_fallback"
+  },
+  {
+   "link": "https://www.themercury.com.au/business/stockhead/multibilliondollar-deals-put-silver-back-on-the-radar/news-story/61ec70e8834f6bd3e0b901c0a50421e9",
+   "outlet": "mercury",
+   "title": "Multibillion-dollar deals put silver back on the radar",
+   "published": "2026-12-29T11:30:00Z",
+   "section": "Business",
+   "summary": "Silver rode into 2026 on a high note, reaching record prices in January after breaking through US$120 per ounce for the first time.",
+   "keyEntity": "Multibillion-dollar deals",
+   "keyEntityType": "content_fallback"
+  },
+  {
+   "link": "https://www.themercury.com.au/entertainment/celebrity-life/joyce-carol-oates-slams-thoroughly-unattractive-seth-rogen-in-scathing-movie-review/news-story/d9ff12c8994aa65a600c77a03a3c9e37",
+   "outlet": "mercury",
+   "title": "Seth Rogen’s mum defends him over Joyce Carol Oates’ ‘thoroughly unattractive’ diss",
+   "published": "2026-12-29T13:37:00Z",
+   "section": "Culture",
+   "summary": "Seth Rogen’s mother has come to his defence after acclaimed author Joyce Carol Oates described him as “thoroughly unattractive” in a scathing review of his film, The Invite.",
+   "keyEntity": "Seth Rogen",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd",
+   "outlet": "mercury",
+   "title": "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+   "published": "2026-12-24T05:00:00Z",
+   "section": "Culture",
+   "summary": "Doomsday and Dune: Part Three, ‘Dunesday’ has officially beaten out ‘Barbenheimer’ at the box office, with fans hitting the cinemas in droves to see the popular double-barrel sequel films.",
+   "keyEntity": "Barbenheimer",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.themercury.com.au/news/nine-suspects-aged-between-13-and-19-were-arrested-after-alleged-incidents-in-berrimah-and-yarrawonga/news-story/83f959d697ba592be22da531946c2756",
+   "outlet": "mercury",
+   "title": "Nine suspects aged between 13 and 19 were arrested after alleged incidents in Berrimah and Yarrawonga",
+   "published": "2026-12-28T20:02:00Z",
+   "section": "News",
+   "summary": "Two 13-year-olds were among nine suspects arrested over back-to-back alleged ram-raids across the Top End, with police alleging a crossbow bolt was fired at an officer during the arrests.",
+   "keyEntity": "Berrimah and Yarrawonga",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.themercury.com.au/news/north-west-coast/hyperlocal/everybody-appearing-at-devonport-magistrates-court-monday-december-28/news-story/ebed2592da04aeb55990932240d040d5",
+   "outlet": "mercury",
+   "title": "Devonport Magistrates Court list, Monday, December 28",
+   "published": "2026-12-28T09:17:02Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Devonport Magistrates Court",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.themercury.com.au/news/north-west-coast/hyperlocal/heres-what-you-can-expect-with-todays-devonport-weather/news-story/d0cc8dba4f434901068c52e509436c7d",
+   "outlet": "mercury",
+   "title": "Weather report for Devonport",
+   "published": "2026-12-29T01:02:36Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Devonport",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.themercury.com.au/news/opinion/brandy-beers-and-tiktok-dads-why-family-festive-rituals-old-and-new-are-worth-saving-in-2026/news-story/6261161cb60988d8deb2423aa8772bde",
+   "outlet": "mercury",
+   "title": "Brandy, beers and TikTok dads: Why family festive rituals, old and new, are worth saving in 2026",
+   "published": "2026-12-24T15:22:00Z",
+   "section": "Opinion",
+   "summary": "How can it be that we are hurtling at breakneck speed to the end of another year, readying again for a visit from the big man in red?",
+   "keyEntity": "TikTok",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.themercury.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be",
+   "outlet": "mercury",
+   "title": "Tributes flow for AFL star Jarman Impey after tragic boating accident on Murray River",
+   "published": "2026-12-28T16:02:00Z",
+   "section": "Sport",
+   "summary": "WARNING: Aboriginal and Torres Strait Islander readers are advised that this story contains the name and image of a deceased Indigenous person.",
+   "keyEntity": "Jarman Impey",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.themercury.com.au/sport/cricket/sydney-sixers-spinner-jafer-chohan-in-ambulance-after-sickening-scg-collision-with-teammate/news-story/fff6588b19a98c3e2c754bc156be6185",
+   "outlet": "mercury",
+   "title": "‘Pretty scary’: Sydney Sixers spinner Jafer Chohan suffers facial fracture after sickening SCG collision with teammate",
+   "published": "2026-12-25T21:33:00Z",
+   "section": "Sport",
+   "summary": "The Sixers have provided an update on Jafer Chohan after the spinner was taken from the SCG in an ambulance after he and teammate Lachlan Shaw crashed into each other while attempting a catch on...",
+   "keyEntity": "Sydney Sixers",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.themercury.com.au/technology/online/hacker-steals-code-for-googles-newest-gemini-ai-models-in-christmas-cyber-attack/news-story/b09d804f1d22ef9e6c6f87bfcb69817d",
+   "outlet": "mercury",
+   "title": "Hacker steals code for Google’s newest Gemini AI models in Christmas cyber attack",
+   "published": "2026-12-29T15:48:00Z",
+   "section": "Tech",
+   "summary": "A hacker has stolen code for two of Google’s newest artificial intelligence models, potentially putting some of the most powerful AI capabilities in the hands of criminals amid a global wave of…",
+   "keyEntity": "Gemini AI",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/breaking-news/adrian-and-andrew-slater-identified-as-brothers-killed-with-three-children-in-tasmania/news-story/b1503e8d4ed419a893e657c37b3a60ab",
+   "outlet": "the-australian",
+   "title": "Brothers named as victims of boat tragedy",
+   "published": "2026-12-27T01:32:05Z",
+   "section": "News",
+   "summary": "",
+   "keyEntity": "Brothers named",
+   "keyEntityType": "content_fallback"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/business/stockhead/content/2027-the-road-ahead-with-black-canyon/news-story/d9663ec61e05d2af5026c2bff18041b7",
+   "outlet": "the-australian",
+   "title": "2027: The road ahead with Black Canyon",
+   "published": "2026-12-28T18:37:00Z",
+   "section": "Business",
+   "summary": "Following a maiden resource and a scoping study outlining a $493m pre-tax NPV at its Wandanya manganese and iron project, Black Canyon (ASX:BCA) is looking to build on its exploration success…",
+   "keyEntity": "Black Canyon",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/business/the-wall-street-journal/trump-is-weighing-military-strikes-in-cuba-as-top-advisers-urge-caution/news-story/27943aa836c200ca4aef57514d148153",
+   "outlet": "the-australian",
+   "title": "Trump is weighing military strikes in Cuba as top advisers urge caution",
+   "published": "2026-12-24T14:05:00Z",
+   "section": "Business",
+   "summary": "President Trump is seeking fresh options to force political change in Cuba, prompting US officials to draft proposals that range from killing or capturing senior regime figures to destroying some…",
+   "keyEntity": "Cuba",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/culture/television/from-blue-lights-to-rivals-these-are-the-best-tv-shows-to-stream-in-2026/news-story/4882ea037e2e8d7433977cbc87f9172b",
+   "outlet": "the-australian",
+   "title": "‘Left me in bits’: Four must-see shows before the end of the year",
+   "published": "2026-12-28T18:33:02Z",
+   "section": "Culture",
+   "summary": "",
+   "keyEntity": "Four",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/nation/politics/labor-warns-of-push-by-stung-china-after-pacific-security-tilt/news-story/27372189ba69d513e9e61fbef61707e1",
+   "outlet": "the-australian",
+   "title": "Labor warns of push by stung China after Pacific security tilt",
+   "published": "2026-12-25T01:20:00Z",
+   "section": "Politics",
+   "summary": "Foreign Minister Penny Wong has warned that China will fight back in the Pacific after Beijing suffered a horror year of strategic setbacks caused by Australia’s success in striking treaty deals…",
+   "keyEntity": "China",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/nation/sydney-shivers-through-coldest-christmas-in-years-as-wild-storms-lash-nsw/news-story/3b1b71821aa309edca3224f8fe2495db",
+   "outlet": "the-australian",
+   "title": "Sydney shivers through coldest Christmas in years as wild storms lash NSW",
+   "published": "2026-12-24T18:39:00Z",
+   "section": "News",
+   "summary": "NSW residents’ plans for a beach Christmas have been cancelled after heavy swells, strong winds, rain and thunderstorms lashed the state’s east coast, prompting multiple severe weather warnings on...",
+   "keyEntity": "NSW",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/news/truck-crash-kills-at-least-41-in-nigeria/video/1e91365ae40fea61af84a07db5c24231",
+   "outlet": "the-australian",
+   "title": "Truck crash kills at least 41 in Nigeria",
+   "published": "2026-12-29T19:52:00Z",
+   "section": "News",
+   "summary": "At least 41 people were killed and more than 70 others injured when a truck crashed in Nigeria's north-central Niger state, the Federal Road Safety Corps said on Tuesday (December 29).",
+   "keyEntity": "Nigeria",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/sport/afl/tributes-flow-for-afl-star-jarman-impey-after-tragic-boating-accident-on-murray-river/news-story/5c9c544e0514f24d0c071afb012b89be",
+   "outlet": "the-australian",
+   "title": "Tributes flow for AFL star Jarman Impey after tragic boating accident on Murray River",
+   "published": "2026-12-28T18:59:00Z",
+   "section": "Sport",
+   "summary": "WARNING: Aboriginal and Torres Strait Islander readers are advised that this story contains the name and image of a deceased Indigenous person.",
+   "keyEntity": "Jarman Impey",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/sport/cricket/starc-weve-shown-glimpses-of-our-best-in-melbourne/video/b82890d5f342815c37043ad2e5f57c81",
+   "outlet": "the-australian",
+   "title": "Starc: “We’ve shown glimpses of our best in Melbourne”",
+   "published": "2026-12-30T07:53:00Z",
+   "section": "Sport",
+   "summary": "",
+   "keyEntity": "We’ve",
+   "keyEntityType": "proper_noun"
+  },
+  {
+   "link": "https://www.theaustralian.com.au/world/trump-says-cuba-was-direct-threat-attack-on-military-history-was-phase-one/live-coverage/143666fd054759ea614bd1686929566e",
+   "outlet": "the-australian",
+   "title": "Trump says Cuba was ‘direct threat,’ attack on military history was ‘phase one’",
+   "published": "2026-12-28T02:01:00Z",
+   "section": "World",
+   "summary": "Donald Trump has said no more attacks are planned unless Cuba retaliates.",
+   "keyEntity": "Cuba",
+   "keyEntityType": "proper_noun"
+  }
+ ]
+}
