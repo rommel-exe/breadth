@@ -40,6 +40,12 @@ jobs:
         run: python tests/adversarial_check.py
       - name: Run offline adversarial checks part 2
         run: python tests/adversarial_check_2.py
+      - name: Review 25 body text fetcher, sidecar and pipeline
+        run: |
+          python tests/fetch_bodytext.py
+          python tests/bodytext_sidecar.py
+          python tests/nine_bodytext.py
+          python tests/bodytext_pipeline_test.py
       - name: Round 24 empty cards and headline-only badges
         run: python tests/round24_empty_cards_check.py
       - name: Round 24 fact distinctness, sentence shape and freshness

@@ -47,9 +47,9 @@ jobs:
           test -s docs/data/index.json
           test -s docs/data/health.json
           test -s docs/data/runs.json
-          git add -A docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json
-          if git diff --cached --quiet -- docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json; then
-            echo "No new articles, run history or health changes."
+          git add -A docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json docs/data/bodytext docs/review25-bodytext-pipeline.md
+          if git diff --cached --quiet -- docs/data/index.json docs/data/stories docs/data/health.json docs/data/runs.json docs/data/bodytext docs/review25-bodytext-pipeline.md; then
+            echo "No new articles, run history, health or body text changes."
             exit 0
           fi
           git config user.name "breadth-bot"

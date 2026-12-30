@@ -17506,6 +17506,25 @@ def repair_same_day_duplicates() -> int:
     return 0
 
 
+def run_bodytext_step(articles: list[dict], run_dt: datetime) -> dict | None:
+    """Fetch body text for fresh links after the stories are stored.
+
+    Never raises: a failure is logged and the already stored articles remain
+    untouched. The site build does not depend on this step succeeding.
+    """
+    try:
+        import bodytext_pipeline
+        return bodytext_pipeline.run_pipeline(
+            articles,
+            now=run_dt,
+            sidecar_dir=DATA_PATH.parent / "bodytext",
+            report_path=DATA_PATH.parent.parent / "review25-bodytext-pipeline.md",
+        )
+    except Exception as exc:  # noqa: BLE001 - body text is best effort
+        print(f"Body text step failed: {type(exc).__name__}: {exc}. Stored articles kept.")
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     args = set(sys.argv[1:] if argv is None else argv)
     if "--check-health" in args:
@@ -17849,6 +17868,10 @@ def main(argv: list[str] | None = None) -> int:
         print("Run history unchanged: stories, health and status did not change.")
     print_health(health)
     write_step_summary(health)
+    # Fetch body text only after the collector has stored the stories. The
+    # helper catches every error so a text failure can never fail the run or
+    # touch the stored articles.
+    run_bodytext_step(articles, run_dt)
     if errors:
         print(f"Feed errors: {len(errors)}")
     return 0
