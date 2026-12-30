@@ -1,0 +1,225 @@
+{
+ "report": "review25-six-group-fetch-counts",
+ "generatedAt": "2026-12-30",
+ "sources": [
+  "docs/data/bodytext/2026-12-30.jsonl.gz (main, 240 rows)",
+  "docs/data/bodytext/2026-12-29.jsonl.gz (fetch/bodytext, 194 rows)",
+  "docs/data/bodytext/2026-12-30.jsonl.gz (fetch/bodytext, 202 rows)",
+  "combined unique sidecar rows: 636"
+ ],
+ "definitions": {
+  "full text": "sidecar status=ok and textKind=full with non-empty text",
+  "standfirst": "textKind=standfirst (paywall standfirst_only, weak)",
+  "blocked": "status=blocked, reason=http_403",
+  "no_article": "status=no_article"
+ },
+ "groups": [
+  {
+   "group": 30,
+   "links": 5,
+   "fullText": 1,
+   "standfirst": 2,
+   "blocked": 2,
+   "noArticle": 0,
+   "stillNoText": [
+    {
+     "kind": "standfirst",
+     "outlet": "smh",
+     "title": "Mother killed as tree falls on holiday home",
+     "link": "https://www.smh.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+     "reason": "paywall / standfirst_only (weak standfirst)"
+    },
+    {
+     "kind": "standfirst",
+     "outlet": "the-age",
+     "title": "Mother killed as tree falls on holiday home",
+     "link": "https://www.theage.com.au/national/mother-killed-as-tree-falls-on-holiday-home-20261228-p61p2n.html",
+     "reason": "paywall / standfirst_only (weak standfirst)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "daily-telegraph",
+     "title": "Mother of two crushed by falling tree while on holiday with family in regional Victoria",
+     "link": "https://www.dailytelegraph.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "advertiser",
+     "title": "Woman crushed by tree in horror accident",
+     "link": "https://www.adelaidenow.com.au/news/breaking-news/mother-of-two-crushed-by-falling-tree-while-on-holiday-with-family-in-regional-victoria/news-story/70aa53f3aafda82de38d55b3dd5ef2d2",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    }
+   ]
+  },
+  {
+   "group": 38,
+   "links": 4,
+   "fullText": 1,
+   "standfirst": 0,
+   "blocked": 3,
+   "noArticle": 0,
+   "stillNoText": [
+    {
+     "kind": "blocked",
+     "outlet": "advertiser",
+     "title": "18yo footy star tragically dies in car crash",
+     "link": "https://www.adelaidenow.com.au/sport/afl/young-footy-player-boyden-george-tragically-dies-in-car-crash-aged-18/news-story/358e151b0d5650e69dab42fe29d21782",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "herald-sun",
+     "title": "Oakleigh Chargers captain and Caulfield Grammar footballer Boyden George dies at age 18",
+     "link": "https://www.heraldsun.com.au/leader/competitions/oakleigh-chargers-captain-and-caulfield-grammar-footballer-boyden-george-dies-at-age-18/news-story/4ed3e14fff43348537bb764c1c058e04",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "mercury",
+     "title": "Young footy player Boyden George tragically dies in car crash aged 18",
+     "link": "https://www.themercury.com.au/sport/afl/young-footy-player-boyden-george-tragically-dies-in-car-crash-aged-18/news-story/358e151b0d5650e69dab42fe29d21782",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    }
+   ]
+  },
+  {
+   "group": 42,
+   "links": 3,
+   "fullText": 1,
+   "standfirst": 0,
+   "blocked": 2,
+   "noArticle": 0,
+   "stillNoText": [
+    {
+     "kind": "blocked",
+     "outlet": "advertiser",
+     "title": "Next Starc: Young gun’s freak first-ball habit",
+     "link": "https://www.adelaidenow.com.au/sport/cricket/rising-aussie-star-joel-davies-builds-firstover-wicket-reputation-to-rival-mitchell-starc/news-story/060d1d348662ae5250d1eef430071138",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "herald-sun",
+     "title": "Rising Aussie star Joel Davies builds first-over wicket reputation to rival Mitchell Starc",
+     "link": "https://www.heraldsun.com.au/sport/cricket/rising-aussie-star-joel-davies-builds-firstover-wicket-reputation-to-rival-mitchell-starc/news-story/060d1d348662ae5250d1eef430071138",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    }
+   ]
+  },
+  {
+   "group": 56,
+   "links": 7,
+   "fullText": 1,
+   "standfirst": 0,
+   "blocked": 6,
+   "noArticle": 0,
+   "stillNoText": [
+    {
+     "kind": "blocked",
+     "outlet": "herald-sun",
+     "title": "Holiday horror as family run over by Jeep",
+     "link": "https://www.heraldsun.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "advertiser",
+     "title": "Holiday horror as family run over by Jeep",
+     "link": "https://www.adelaidenow.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "daily-telegraph",
+     "title": "Holiday horror as family run over by Jeep",
+     "link": "https://www.dailytelegraph.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "courier-mail",
+     "title": "Holiday horror as family run over by Jeep",
+     "link": "https://www.couriermail.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "mercury",
+     "title": "Three injured after Jeep drives over sleeping family on camping trip in South Australia’s Riverland region",
+     "link": "https://www.themercury.com.au/news/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "the-australian",
+     "title": "Three injured after Jeep drives over sleeping family on camping trip in South Australia’s Riverland region",
+     "link": "https://www.theaustralian.com.au/breaking-news/three-injured-after-jeep-drives-over-sleeping-family-on-camping-trip-in-south-australias-riverland-region/news-story/b10978a5a5c057f450ef39d8bd030f48",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    }
+   ]
+  },
+  {
+   "group": 72,
+   "links": 2,
+   "fullText": 1,
+   "standfirst": 1,
+   "blocked": 0,
+   "noArticle": 0,
+   "stillNoText": [
+    {
+     "kind": "standfirst",
+     "outlet": "afr",
+     "title": "Trump trade watchdog urges new tariff hit to Australian lamb",
+     "link": "https://www.afr.com/world/north-america/trump-trade-watchdog-urges-new-tariff-hit-to-australian-lamb-20261224-p61ol2",
+     "reason": "paywall / standfirst_only (weak standfirst)"
+    }
+   ]
+  },
+  {
+   "group": 73,
+   "links": 5,
+   "fullText": 1,
+   "standfirst": 0,
+   "blocked": 4,
+   "noArticle": 0,
+   "stillNoText": [
+    {
+     "kind": "blocked",
+     "outlet": "the-australian",
+     "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+     "link": "https://www.theaustralian.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "courier-mail",
+     "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+     "link": "https://www.couriermail.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "herald-sun",
+     "title": "Australia faces spin crisis ahead of India tour after another batting collapse",
+     "link": "https://www.heraldsun.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    },
+    {
+     "kind": "blocked",
+     "outlet": "advertiser",
+     "title": "In a spin: Aussies’ issue again exposed",
+     "link": "https://www.adelaidenow.com.au/sport/cricket/australia-faces-spin-crisis-ahead-of-india-tour-after-another-batting-collapse/news-story/e404613f82b05162e059baf303e5d9c8",
+     "reason": "http_403 (HTTP 403 bot block; sidecar reason=http_403)"
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "links": 26,
+  "fullText": 6,
+  "standfirst": 3,
+  "blocked": 17,
+  "noArticle": 0
+ }
+}
