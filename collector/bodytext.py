@@ -729,9 +729,14 @@ def make_record(
     if text_kind == 'none':
         text = ''
         chars = 0
-    if not text:
+    if not text.strip():
+        text = ''
         text_kind = 'none'
         chars = 0
+        # An ok row must carry text. Never store ok with an empty body.
+        if status == 'ok':
+            status = 'error'
+            error = error or 'empty'
     elif text and not chars:
         chars = len(text)
     record = {
@@ -982,15 +987,19 @@ SIDECAR_STATUS = {
 def sidecar_row(record: dict) -> dict:
     """Convert a fetcher record to the stored sidecar row schema."""
     status = SIDECAR_STATUS.get(str(record.get('status') or 'error'), 'error')
-    text = record.get('text') or ''
+    text = str(record.get('text') or '')
     text_kind = record.get('text_kind') or ('standfirst' if status == 'paywall' else 'full')
     if status != 'ok' and text_kind != 'standfirst':
         text = ''
-    if not text:
+    if not text.strip():
+        text = ''
         text_kind = 'none'
     elif text_kind not in ('full', 'standfirst'):
         text_kind = 'full' if status == 'ok' else 'standfirst'
     reason = str(record.get('error') or record.get('status') or '')
+    if not text and status == 'ok':
+        status = 'error'
+        reason = str(record.get('error') or 'empty')
     if status == 'no_article':
         reason = 'no_article'
     elif status == 'paywall' and text_kind == 'standfirst' and text:
@@ -1018,10 +1027,16 @@ def normalize_sidecar_row(row: dict) -> dict:
     status = str(out.get('status') or 'error')
     reason = str(out.get('reason') or '')
     kind = str(out.get('textKind') or '')
-    if not text:
+    if not text.strip():
         out['text'] = ''
         out['textChars'] = 0
         out['textKind'] = 'none'
+        # Old ok rows with no body are errors, not valid full-text rows.
+        if status == 'ok':
+            out['status'] = 'error'
+            out['reason'] = 'empty'
+            status = 'error'
+            reason = 'empty'
         if status in ('error', 'empty') and reason in ('empty', 'short_body', ''):
             if is_non_article_page(str(out.get('link') or ''), '', str(out.get('title') or '')):
                 out['status'] = 'no_article'

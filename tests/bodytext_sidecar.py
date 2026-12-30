@@ -35,6 +35,17 @@ def main() -> int:
             fetched_at='2026-12-29T00:00:03Z', outlet='the-age',
         ),
     ]
+    ok_empty_record = B.make_record(
+        'https://example.test/ok-empty', 'ok', http_status=200,
+        fetched_at='2026-12-29T00:00:04Z', chars=0, text='',
+        outlet='guardian-au', title='An empty ok story', text_kind='full',
+    )
+    ok_empty_row = B.sidecar_row(ok_empty_record)
+    legacy_ok_empty = B.normalize_sidecar_row({
+        'link': 'https://example.test/legacy-ok-empty', 'status': 'ok',
+        'reason': '', 'textKind': 'full', 'text': '   ', 'textChars': 0,
+        'title': 'Legacy empty ok story',
+    })
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / '2026-12-29.jsonl.gz'
         rows = B.write_sidecar(records, path)
@@ -64,6 +75,15 @@ def main() -> int:
              and by_link['https://example.test/paywall']['textChars'] == 0),
             ('empty row maps to error', by_link['https://example.test/empty']['status'] == 'error'
              and by_link['https://example.test/empty']['text'] == ''),
+            ('ok with empty text becomes error, never stored as ok',
+             ok_empty_record['status'] == 'error' and ok_empty_record['error'] == 'empty'
+             and ok_empty_row['status'] == 'error' and ok_empty_row['reason'] == 'empty'
+             and ok_empty_row['textKind'] == 'none' and ok_empty_row['textChars'] == 0
+             and ok_empty_row['text'] == ''),
+            ('legacy ok with empty text normalises to error and none',
+             legacy_ok_empty['status'] == 'error' and legacy_ok_empty['reason'] == 'empty'
+             and legacy_ok_empty['textKind'] == 'none' and legacy_ok_empty['textChars'] == 0
+             and legacy_ok_empty['text'] == ''),
             ('old zero-text full row normalises to none and no_article for a gallery',
              B.normalize_sidecar_row({
                  'link': 'https://www.theguardian.com/news/gallery/2026/dec/30/sample',
@@ -91,6 +111,20 @@ def main() -> int:
                  'textChars': 0, 'title': '',
              })['status'] == 'error'),
         ]
+        stored_dir = ROOT / 'docs' / 'data' / 'bodytext'
+        stored_ok_empty = []
+        for stored_path in sorted(stored_dir.glob('*.jsonl.gz')):
+            with gzip.open(stored_path, 'rt', encoding='utf-8') as handle:
+                for line in handle:
+                    if not line.strip():
+                        continue
+                    row = json.loads(line)
+                    if row.get('status') == 'ok' and not str(row.get('text') or '').strip():
+                        stored_ok_empty.append((stored_path.name, row.get('link')))
+        checks.append((
+            'no stored sidecar row claims ok with an empty text body',
+            not stored_ok_empty,
+        ))
         failed = 0
         for index, (name, ok) in enumerate(checks, 1):
             if not ok:

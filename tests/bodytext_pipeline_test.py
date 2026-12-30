@@ -96,12 +96,17 @@ def main() -> int:
             and by_link[fresh2['link']]['textKind'] == 'full',
         ))
 
-        # 2. Per-run cap holds at 120 and the rest drains on a later run.
+        # 2. Per-run cap is raised and the rest drains on a later run.
+        budget = P.MAX_LINKS_PER_RUN
+        checks.append((
+            'per-run fetch budget is raised above the old 120 cap',
+            budget > 120,
+        ))
         cap_dir = root / 'cap' / 'bodytext'
         cap_report = root / 'cap' / 'summary.md'
         cap_articles = [
             article(f'https://www.smh.com.au/national/cap-{i}-20261230-p1.html', 'smh', NOW - timedelta(minutes=i))
-            for i in range(125)
+            for i in range(budget + 5)
         ]
         cap_fetcher = FakeFetcher()
         cap_first = P.run_pipeline(
@@ -116,12 +121,58 @@ def main() -> int:
         )
         cap_rows_second = sidecar_rows(cap_dir / '2026-12-30.jsonl.gz')
         checks.append((
-            'per-run cap holds at 120 and backlog drains next run',
-            cap_first['fetched'] == 120 and len(cap_fetcher.calls) == 120
-            and cap_first['skipped_cap'] == 5 and len(cap_rows_first) == 120
-            and cap_second['fetched'] == 5 and cap_second['already_done'] == 120
-            and len(cap_fetcher2.calls) == 5 and len(cap_rows_second) == 125
-            and len({row['link'] for row in cap_rows_second}) == 125,
+            'per-run cap holds at the raised budget and backlog drains next run',
+            cap_first['fetched'] == budget and len(cap_fetcher.calls) == budget
+            and cap_first['skipped_cap'] == 5 and len(cap_rows_first) == budget
+            and cap_second['fetched'] == 5 and cap_second['already_done'] == budget
+            and len(cap_fetcher2.calls) == 5 and len(cap_rows_second) == budget + 5
+            and len({row['link'] for row in cap_rows_second}) == budget + 5,
+        ))
+
+        # 2b. Backfill walks oldest first, ignores age, skips blocked and
+        # already stored links, and writes one row per link even with duplicates.
+        backfill_dir = root / 'backfill' / 'bodytext'
+        backfill_report = root / 'backfill' / 'summary.md'
+        backfill_dir.mkdir(parents=True)
+        existing_link = 'https://www.smh.com.au/national/already-stored-20261225-p1.html'
+        existing_row = B.sidecar_row(B.make_record(
+            existing_link, 'ok', http_status=200, fetched_at='2026-12-25T00:00:00Z',
+            chars=13, text='Existing body', outlet='smh', title='Already stored',
+            text_kind='full',
+        ))
+        backfill_day = backfill_dir / '2026-12-30.jsonl.gz'
+        with gzip.open(backfill_day, 'wt', encoding='utf-8') as handle:
+            handle.write(json.dumps(existing_row) + '\n')
+            handle.write(json.dumps(existing_row) + '\n')
+        old_oldest = article('https://www.thewest.com.au/news/oldest-20261226', 'the-west-australian', NOW - timedelta(hours=96))
+        old_newer = article('https://www.smh.com.au/national/older-20261227-p1.html', 'smh', NOW - timedelta(hours=72))
+        blocked_old = article('https://www.heraldsun.com.au/news/blocked-20261226/news-story/blocked', 'herald-sun', NOW - timedelta(hours=100))
+        stored_article = article(existing_link, 'smh', NOW - timedelta(hours=120))
+        fresh_bf = article('https://www.smh.com.au/national/fresh-backfill-20261230-p1.html', 'smh', NOW - timedelta(hours=1))
+        backfill_fetcher = FakeFetcher()
+        bf_summary = P.run_pipeline(
+            [fresh_bf, old_newer, old_oldest, blocked_old, stored_article, old_oldest],
+            now=NOW, backfill=True, sidecar_dir=backfill_dir,
+            report_path=backfill_report, fetcher=backfill_fetcher,
+        )
+        bf_rows = sidecar_rows(backfill_day)
+        bf_links = [row['link'] for row in bf_rows]
+        bf_call_links = [link for link, _outlet in backfill_fetcher.calls]
+        bf_text = backfill_report.read_text(encoding='utf-8')
+        checks.append((
+            'backfill walks oldest first, ignores age, skips blocked/already done, one row per link',
+            bf_summary['fetched'] == 3 and bf_summary['skipped_age'] == 0
+            and bf_summary['skipped_blocked'] == 1 and bf_summary['already_done'] == 1
+            and bf_call_links == [old_oldest['link'], old_newer['link'], fresh_bf['link']]
+            and len(bf_rows) == 4 and len(set(bf_links)) == 4
+            and bf_links.count(existing_link) == 1
+            and bf_links.count(old_oldest['link']) == 1
+            and all(not (row.get('status') == 'ok' and not str(row.get('text') or '').strip()) for row in bf_rows)
+            and 'Mode: backfill' in bf_text
+            and 'Backfill mode: yes' in bf_text
+            and 'Age cutoff: disabled (backfill)' in bf_text
+            and 'Skipped blocked domain: 1' in bf_text
+            and 'Skipped by age: 0' in bf_text,
         ))
 
         # 3. Out-of-window links are skipped by age.

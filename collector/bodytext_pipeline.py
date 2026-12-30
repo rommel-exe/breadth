@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SIDECAR_DIR = ROOT / 'docs' / 'data' / 'bodytext'
 DEFAULT_REPORT_PATH = ROOT / 'docs' / 'review25-bodytext-pipeline.md'
 
-MAX_LINKS_PER_RUN = 120
+MAX_LINKS_PER_RUN = 400
 PIPELINE_MAX_SECONDS = 180.0
 
 # News Corp domains that block automated collection at A$0. Do not request
@@ -147,17 +147,31 @@ def load_day_rows(path: str | Path) -> list[dict]:
 def write_day_rows(path: str | Path, rows: list[dict]) -> int:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
+    # One day file holds at most one row per link. A later row for the same
+    # link replaces the earlier one, including after a backfill rerun.
+    merged: dict[str, dict] = {}
+    order: list[str] = []
+    for index, row in enumerate(rows or []):
+        if not isinstance(row, dict):
+            continue
+        clean = B.normalize_sidecar_row(row)
+        link = str(clean.get('link') or '').strip()
+        key = link if link else f'__nolink_{index}'
+        if key not in merged:
+            order.append(key)
+        merged[key] = clean
+    unique_rows = [merged[key] for key in order]
     fd, tmp_name = tempfile.mkstemp(dir=str(target.parent), prefix='.bodytext-', suffix='.gz')
     os.close(fd)
     try:
         with gzip.open(tmp_name, 'wt', encoding='utf-8') as handle:
-            for row in rows:
+            for row in unique_rows:
                 handle.write(json.dumps(row, ensure_ascii=False) + '\n')
         os.replace(tmp_name, target)
     finally:
         if os.path.exists(tmp_name):
             os.unlink(tmp_name)
-    return len(rows)
+    return len(unique_rows)
 
 
 def load_stored_articles(data_dir: str | Path) -> list[dict]:
@@ -192,9 +206,16 @@ def select_candidates(
     now: datetime,
     max_age_hours: float,
     limit: int = MAX_LINKS_PER_RUN,
+    *,
+    backfill: bool = False,
 ) -> dict:
-    """Classify links and choose at most limit fresh links to fetch."""
-    cutoff = now - timedelta(hours=float(max_age_hours))
+    """Classify links and choose at most limit links to fetch.
+
+    Scheduled runs keep the age window and walk newest first. Backfill mode
+    keeps stored links oldest first, ignores the age window, and still skips
+    links already stored and blocked outlet domains.
+    """
+    cutoff = None if backfill else now - timedelta(hours=float(max_age_hours))
     unique: dict[str, dict] = {}
     for article in articles or []:
         if not isinstance(article, dict):
@@ -209,7 +230,7 @@ def select_candidates(
             stamp = datetime.min.replace(tzinfo=timezone.utc)
         return (stamp, str(article.get('link') or ''))
 
-    ordered = sorted(unique.values(), key=sort_key, reverse=True)
+    ordered = sorted(unique.values(), key=sort_key, reverse=not backfill)
     per_outlet: dict[str, dict] = {}
     selected: list[dict] = []
     seen = 0
@@ -227,7 +248,7 @@ def select_candidates(
         if is_blocked_url(link):
             stats['skipped_blocked'] += 1
             continue
-        if stamp is None or stamp < cutoff:
+        if not backfill and (stamp is None or stamp < cutoff):
             stats['skipped_age'] += 1
             continue
         if len(selected) >= int(limit):
@@ -245,6 +266,7 @@ def select_candidates(
         'per_outlet': per_outlet,
         'links_seen': seen,
         'cutoff': cutoff,
+        'backfill': bool(backfill),
     }
 
 
@@ -270,11 +292,12 @@ def write_report(path: str | Path, summary: dict) -> None:
         '# Body text pipeline run summary',
         '',
         f"- Run at: {summary.get('now')}",
-        f"- Mode: {'dry-run' if summary.get('dry_run') else 'collect'}",
+        f"- Mode: {summary.get('mode') or ('dry-run' if summary.get('dry_run') else 'collect')}",
+        f"- Backfill mode: {'yes' if summary.get('backfill') else 'no'}",
         f"- UTC day file: {summary.get('day_file') or '-'}",
         f"- Max links per run: {summary.get('limit')}",
         f"- Max age hours: {summary.get('max_age_hours'):g}",
-        f"- Age cutoff: {summary.get('cutoff')}",
+        f"- Age cutoff: {summary.get('cutoff') or 'disabled (backfill)'}",
         '',
         '## Counts',
         '',
@@ -321,7 +344,9 @@ def write_report(path: str | Path, summary: dict) -> None:
         '- One request per link; no retries on 403 or 429.',
         '- At least 1 second between requests to the same host.',
         '- Any link already stored in a sidecar under docs/data/bodytext/ is skipped.',
-        f'- Only links published in the last {summary.get("max_age_hours"):g} hours are selected.',
+        ('- Backfill mode walks stored links oldest first and ignores the age window; the scheduled run keeps the 48 hour age window.'
+         if summary.get('backfill') else f'- Only links published in the last {summary.get("max_age_hours"):g} hours are selected.'),
+        '- Blocked outlet domains are skipped and counted as skipped blocked domain.',
         '- A standfirst-only page stays status=paywall with textKind=standfirst and keeps the standfirst text.',
         '- No paywall bypass, no login and no archive copies.',
         '- If this step throws, the collector logs it and keeps the stored articles.',
@@ -348,6 +373,7 @@ def run_pipeline(
     report_path: str | Path = DEFAULT_REPORT_PATH,
     fetcher=None,
     max_seconds: float = PIPELINE_MAX_SECONDS,
+    backfill: bool = False,
 ) -> dict:
     """Fetch selected body text and write the daily sidecar and run report."""
     if now is None:
@@ -362,12 +388,16 @@ def run_pipeline(
     day = utc_day(now)
     day_path = Path(sidecar_dir) / f'{day}.jsonl.gz'
     already_links = load_sidecar_links(sidecar_dir)
-    selection = select_candidates(articles, already_links, now, max_age_hours, limit=limit)
+    selection = select_candidates(
+        articles, already_links, now, max_age_hours, limit=limit, backfill=backfill
+    )
     selected = selection['selected']
     per_outlet = selection['per_outlet']
 
     if dry_run:
-        print(f"Dry run: would fetch {len(selected)} link(s) (max {limit}, max age {max_age_hours:g}h)")
+        mode_label = 'Backfill dry run' if backfill else 'Dry run'
+        age_label = 'no age cutoff' if backfill else f'max age {max_age_hours:g}h'
+        print(f"{mode_label}: would fetch {len(selected)} link(s) (max {limit}, {age_label})")
         for candidate in selected:
             print(f"WOULD_FETCH {candidate['outlet']} {candidate['link']}")
     elif selected and fetcher is None:
@@ -429,13 +459,17 @@ def run_pipeline(
         day_display = str(day_path.resolve().relative_to(ROOT))
     except ValueError:
         day_display = str(day_path)
+    mode = 'backfill' if backfill else ('dry-run' if dry_run else 'collect')
+    cutoff_text = None if selection['cutoff'] is None else selection['cutoff'].strftime('%Y-%m-%dT%H:%M:%SZ')
     summary = {
         'now': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
         'dry_run': bool(dry_run),
+        'mode': mode,
+        'backfill': bool(backfill),
         'day_file': day_display,
         'limit': int(limit),
         'max_age_hours': max_age_hours,
-        'cutoff': selection['cutoff'].strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'cutoff': cutoff_text,
         'links_seen': selection['links_seen'],
         'would_fetch': len(selected),
         'fetched': fetched,
@@ -463,9 +497,10 @@ def run_pipeline(
     write_report(report_path, summary)
     if not dry_run:
         print(
-            f"Body text: seen={summary['links_seen']} fetched={summary['fetched']} "
+            f"Body text [{mode}]: seen={summary['links_seen']} fetched={summary['fetched']} "
             f"already_done={summary['already_done']} skipped_age={summary['skipped_age']} "
-            f"skipped_cap={summary['skipped_cap']} file={day_path}"
+            f"skipped_blocked={summary['skipped_blocked']} skipped_cap={summary['skipped_cap']} "
+            f"not_attempted={summary['not_attempted']} file={day_path}"
         )
     return summary
 
@@ -478,6 +513,10 @@ def main(argv: list[str] | None = None) -> int:
         help=f'Only fetch links published in this many hours (default {B.DEFAULT_MAX_AGE_HOURS}).',
     )
     parser.add_argument('--limit', type=int, default=MAX_LINKS_PER_RUN)
+    parser.add_argument('--backfill', action='store_true',
+                        help='One-off backfill: walk stored links oldest first and ignore the age window.')
+    parser.add_argument('--max-seconds', type=float, default=PIPELINE_MAX_SECONDS,
+                        help=f'Wall-clock fetch cap in seconds (default {PIPELINE_MAX_SECONDS:g}).')
     parser.add_argument('--data-dir', default=str(ROOT / 'docs' / 'data'))
     parser.add_argument('--sidecar-dir', default=str(DEFAULT_SIDECAR_DIR))
     parser.add_argument('--report', default=str(DEFAULT_REPORT_PATH))
@@ -490,6 +529,8 @@ def main(argv: list[str] | None = None) -> int:
         dry_run=args.dry_run,
         sidecar_dir=args.sidecar_dir,
         report_path=args.report,
+        max_seconds=args.max_seconds,
+        backfill=args.backfill,
     )
     if args.dry_run:
         print(f"Dry run total: {summary['would_fetch']} link(s) would be fetched")
