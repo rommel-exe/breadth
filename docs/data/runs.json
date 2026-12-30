@@ -1,14 +1,6 @@
 {
   "runs": [
     {
-      "time": "2026-12-29T18:02:21Z",
-      "added": 63,
-      "rejected": 1,
-      "brokenRemoved": 0,
-      "duration": 265.37,
-      "status": "warn"
-    },
-    {
       "time": "2026-12-29T18:31:54Z",
       "added": 39,
       "rejected": 1,
@@ -159,6 +151,14 @@
       "brokenRemoved": 0,
       "duration": 386.54,
       "status": "ok"
+    },
+    {
+      "time": "2026-12-30T03:39:38Z",
+      "added": 12,
+      "rejected": 0,
+      "brokenRemoved": 0,
+      "duration": 254.63,
+      "status": "warn"
     }
   ]
 }
