@@ -1,8 +1,8 @@
 {
   "status": "warn",
-  "healthy": 6,
+  "healthy": 8,
   "total": 12,
-  "flagged": 6,
+  "flagged": 4,
   "rejected": 0,
   "outlets": [
     {
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T02:01:48Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T04:01:47Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T04:01:47Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T04:01:47Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -104,39 +104,33 @@
     {
       "outlet": "the-australian",
       "name": "The Australian",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: HTTPError: HTTP Error 429: Too Many Requests",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T04:01:47Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
-      "backup429": 18,
+      "backup429": 19,
       "backup429Day": "2026-12-30"
     },
     {
       "outlet": "herald-sun",
       "name": "Herald Sun",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: HTTPError: HTTP Error 429: Too Many Requests",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T04:01:47Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
-      "backup429": 18,
+      "backup429": 19,
       "backup429Day": "2026-12-30"
     },
     {
@@ -153,9 +147,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T03:39:38Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
-      "backup429": 20,
+      "backup429": 21,
       "backup429Day": "2026-12-30"
     },
     {
@@ -172,9 +166,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T03:39:38Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
-      "backup429": 20,
+      "backup429": 21,
       "backup429Day": "2026-12-30"
     },
     {
@@ -193,7 +187,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-30T04:01:47Z",
       "noNew24h": false,
-      "backup429": 22,
+      "backup429": 23,
       "backup429Day": "2026-12-30"
     },
     {
@@ -210,9 +204,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T04:01:47Z",
+      "lastNewAt": "2026-12-30T04:31:27Z",
       "noNew24h": false,
-      "backup429": 23,
+      "backup429": 24,
       "backup429Day": "2026-12-30"
     }
   ]
