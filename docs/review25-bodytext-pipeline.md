@@ -1,26 +1,26 @@
 # Body text pipeline run summary
 
-- Run at: 2026-12-31T12:15:50Z
+- Run at: 2026-12-31T12:32:17Z
 - Mode: collect
 - Backfill mode: no
 - UTC day file: docs/data/bodytext/2026-12-31.jsonl.gz
 - Max links per run: 400
 - Max age hours: 48
-- Age cutoff: 2026-12-29T12:15:50Z
+- Age cutoff: 2026-12-29T12:32:17Z
 
 ## Counts
 
-- Links seen: 5289
-- Fetched: 10
-- Would fetch: 10
-- Already done: 1285
+- Links seen: 5295
+- Fetched: 0
+- Would fetch: 0
+- Already done: 1295
 - Skipped by age: 1359
 - Skipped by cap: 0
-- Skipped blocked domain: 2635
+- Skipped blocked domain: 2641
 - Not attempted (time budget): 0
-- Text kinds fetched: full=10, standfirst=0, none=0
+- Text kinds fetched: full=0, standfirst=0, none=0
 - Day file text kinds: full=281, standfirst=55, none=0
-- Results: ok=10, paywall=0, standfirst=0, no_article=0, blocked=0, error=0
+- Results: ok=0, paywall=0, standfirst=0, no_article=0, blocked=0, error=0
 
 ## Per-outlet windows
 
@@ -33,14 +33,14 @@ The window is the published date range of links this run selects to fetch.
 | canberra-times | 88 | 0 | 0 | 29 | 59 | 0 | 0 | - |
 | courier-mail | 453 | 0 | 0 | 0 | 0 | 0 | 453 | - |
 | daily-telegraph | 419 | 0 | 0 | 0 | 0 | 0 | 419 | - |
-| guardian-au | 680 | 7 | 7 | 278 | 395 | 0 | 0 | 2026-12-31T11:00:48Z to 2026-12-31T11:56:23Z |
-| herald-sun | 485 | 0 | 0 | 0 | 0 | 0 | 485 | - |
-| mercury | 315 | 0 | 0 | 0 | 0 | 0 | 315 | - |
+| guardian-au | 680 | 0 | 0 | 285 | 395 | 0 | 0 | - |
+| herald-sun | 486 | 0 | 0 | 0 | 0 | 0 | 486 | - |
+| mercury | 316 | 0 | 0 | 0 | 0 | 0 | 316 | - |
 | smh | 467 | 0 | 0 | 270 | 197 | 0 | 0 | - |
 | the-age | 461 | 0 | 0 | 265 | 196 | 0 | 0 | - |
-| the-australian | 565 | 0 | 0 | 0 | 0 | 0 | 565 | - |
-| the-west-australian | 826 | 3 | 3 | 392 | 431 | 0 | 0 | 2026-12-31T11:33:38Z to 2026-12-31T11:59:39Z |
-| **Total** | **5289** | **10** | **10** | **1285** | **1359** | **0** | **2635** | |
+| the-australian | 569 | 0 | 0 | 0 | 0 | 0 | 569 | - |
+| the-west-australian | 826 | 0 | 0 | 395 | 431 | 0 | 0 | - |
+| **Total** | **5295** | **0** | **0** | **1295** | **1359** | **0** | **2641** | |
 
 ## Rules
 
