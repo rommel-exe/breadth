@@ -1,0 +1,1157 @@
+{
+ "review": 25,
+ "branch": "review25/best-combo",
+ "sweep": [
+  {
+   "minSharedAnchors": 1,
+   "dfCap": 10,
+   "acceptedEdges": 1433,
+   "mergedComponents": 51,
+   "recall": "36/81",
+   "recall81": 36,
+   "recall68": 33,
+   "groups68": 68,
+   "wrongCorrected": 59937,
+   "wrongRaw": 59960,
+   "cards": 369,
+   "mergedPairs": 385508,
+   "largestComponent": 877,
+   "maxOutlet": 263,
+   "cardGateBad": 5,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "largest component > 40",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  },
+  {
+   "minSharedAnchors": 2,
+   "dfCap": 10,
+   "acceptedEdges": 247,
+   "mergedComponents": 62,
+   "recall": "34/81",
+   "recall81": 34,
+   "recall68": 31,
+   "groups68": 68,
+   "wrongCorrected": 60,
+   "wrongRaw": 67,
+   "cards": 478,
+   "mergedPairs": 3038,
+   "largestComponent": 30,
+   "maxOutlet": 13,
+   "cardGateBad": 10,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  },
+  {
+   "minSharedAnchors": 3,
+   "dfCap": 10,
+   "acceptedEdges": 108,
+   "mergedComponents": 32,
+   "recall": "33/81",
+   "recall81": 33,
+   "recall68": 30,
+   "groups68": 68,
+   "wrongCorrected": 30,
+   "wrongRaw": 37,
+   "cards": 467,
+   "mergedPairs": 2556,
+   "largestComponent": 30,
+   "maxOutlet": 13,
+   "cardGateBad": 5,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  },
+  {
+   "minSharedAnchors": 1,
+   "dfCap": 20,
+   "acceptedEdges": 2524,
+   "mergedComponents": 33,
+   "recall": "38/81",
+   "recall81": 38,
+   "recall68": 35,
+   "groups68": 68,
+   "wrongCorrected": 121567,
+   "wrongRaw": 121589,
+   "cards": 319,
+   "mergedPairs": 708346,
+   "largestComponent": 1190,
+   "maxOutlet": 325,
+   "cardGateBad": 2,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "largest component > 40",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  },
+  {
+   "minSharedAnchors": 2,
+   "dfCap": 20,
+   "acceptedEdges": 513,
+   "mergedComponents": 59,
+   "recall": "35/81",
+   "recall81": 35,
+   "recall68": 32,
+   "groups68": 68,
+   "wrongCorrected": 296,
+   "wrongRaw": 315,
+   "cards": 460,
+   "mergedPairs": 5887,
+   "largestComponent": 49,
+   "maxOutlet": 19,
+   "cardGateBad": 16,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "largest component > 40",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  },
+  {
+   "minSharedAnchors": 3,
+   "dfCap": 20,
+   "acceptedEdges": 245,
+   "mergedComponents": 37,
+   "recall": "33/81",
+   "recall81": 33,
+   "recall68": 30,
+   "groups68": 68,
+   "wrongCorrected": 64,
+   "wrongRaw": 83,
+   "cards": 459,
+   "mergedPairs": 3529,
+   "largestComponent": 39,
+   "maxOutlet": 19,
+   "cardGateBad": 7,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  },
+  {
+   "minSharedAnchors": 1,
+   "dfCap": 40,
+   "acceptedEdges": 5544,
+   "mergedComponents": 19,
+   "recall": "43/81",
+   "recall81": 43,
+   "recall68": 38,
+   "groups68": 68,
+   "wrongCorrected": 186197,
+   "wrongRaw": 186219,
+   "cards": 250,
+   "mergedPairs": 1093579,
+   "largestComponent": 1479,
+   "maxOutlet": 372,
+   "cardGateBad": 1,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "largest component > 40",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  },
+  {
+   "minSharedAnchors": 2,
+   "dfCap": 40,
+   "acceptedEdges": 1044,
+   "mergedComponents": 52,
+   "recall": "35/81",
+   "recall81": 35,
+   "recall68": 32,
+   "groups68": 68,
+   "wrongCorrected": 11786,
+   "wrongRaw": 11809,
+   "cards": 426,
+   "mergedPairs": 64796,
+   "largestComponent": 354,
+   "maxOutlet": 127,
+   "cardGateBad": 12,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "largest component > 40",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  },
+  {
+   "minSharedAnchors": 3,
+   "dfCap": 40,
+   "acceptedEdges": 425,
+   "mergedComponents": 37,
+   "recall": "33/81",
+   "recall81": 33,
+   "recall68": 30,
+   "groups68": 68,
+   "wrongCorrected": 332,
+   "wrongRaw": 351,
+   "cards": 444,
+   "mergedPairs": 5005,
+   "largestComponent": 44,
+   "maxOutlet": 20,
+   "cardGateBad": 10,
+   "guardPass": false,
+   "failedLimits": [
+    "wrong corrected > 4",
+    "largest component > 40",
+    "max outlet > 8",
+    "card gate bad > 0"
+   ]
+  }
+ ],
+ "selectedSetting": null,
+ "limits": {
+  "wrongCorrected": 4,
+  "largestComponent": 40,
+  "maxOutlet": 8,
+  "cardGateBad": 0
+ },
+ "selectedAddedPairs": [],
+ "selectedWrongPairsAppeared": [],
+ "selectedLastGuard": null,
+ "anchorSettingConstant": {
+  "minSharedAnchors": 2,
+  "dfCap": 20
+ },
+ "frozenTruthSha256Expected": "05e037893163a8623c45c992d35e0e45561c83c1509dd6dfa8f99329b14e1264",
+ "allSettingsRefused": true,
+ "handReadCandidatePairs": [
+  {
+   "group": 6,
+   "recordA": "https://thewest.com.au/business/bulls-n-bears/chariot-eyes-african-lithium-big-league-with-nigerian-nod-c-23348810",
+   "recordB": "https://www.theaustralian.com.au/business/stockhead/content/ministerial-approval-has-chariot-on-the-path-to-maiden-lithium-drilling/news-story/145cf5ce980d449463d2a4b4a0168627",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "headlineA": "Chariot eyes African lithium big league with Nigerian nod",
+   "headlineB": "Ministerial approval has Chariot on the path to maiden lithium drilling",
+   "sharedAnchors": [
+    {
+     "anchor": "chariot",
+     "df": 4,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "chariot resources",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "summary"
+    },
+    {
+     "anchor": "fonlo",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "summary"
+    },
+    {
+     "anchor": "num:3 mining",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "summary"
+    },
+    {
+     "anchor": "saki",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "summary"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 7,
+   "recordA": "https://thewest.com.au/sport/basketball/hawks-beat-pathetic-breakers-sweat-on-stars-injury-c-23344235",
+   "recordB": "https://www.theage.com.au/sport/basketball/breakers-coach-unloads-on-pathetic-effort-20261228-p61p1d.html",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "headlineA": "Hawks beat 'pathetic' Breakers, sweat on star's injury",
+   "headlineB": "Breakers coach unloads on 'pathetic' effort",
+   "sharedAnchors": [
+    {
+     "anchor": "breakers",
+     "df": 2,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "gordon herbert",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 12,
+   "recordA": "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
+   "recordB": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "headlineA": "Pro-Netanyahu protesters clash with Israeli police",
+   "headlineB": "Large protest against new government in Israel erupts into \u2018severe violence\u2019",
+   "sharedAnchors": [
+    {
+     "anchor": "arab",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "arab led",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "arabs",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "benjamin netanyahu",
+     "df": 14,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "eisenkot",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "gadi eisenkot",
+     "df": 12,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "golan",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "netanyahu",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:1 hand",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "tel aviv",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 18,
+   "recordA": "https://thewest.com.au/sport/wrestling/former-ufc-star-says-he-has-irreversible-brain-damage-c-23338086",
+   "recordB": "https://www.adelaidenow.com.au/sport/boxing-mma/ufcicon-suffers-irreversible-brain-damage-and-reveals-illegal-act-to-blame-for-condition/news-story/020dbbeed2a5868e4359ccb7fcc9c89e",
+   "outletA": "the-west-australian",
+   "outletB": "advertiser",
+   "headlineA": "Former UFC star says he has 'irreversible' brain damage",
+   "headlineB": "UFC icon suffers \u2018irreversible\u2019 brain damage and reveals illegal act to blame for condition",
+   "sharedAnchors": [
+    {
+     "anchor": "dustin poirier",
+     "df": 6,
+     "fieldSourceA": "body",
+     "fieldSourceB": "summary"
+    },
+    {
+     "anchor": "ufc",
+     "df": 7,
+     "fieldSourceA": "body",
+     "fieldSourceB": "title"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 21,
+   "recordA": "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292",
+   "recordB": "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "headlineA": "Harry Potter and the Philosopher\u2019s Stone HBO TV series remake captures the magic of wizarding world",
+   "headlineB": "Harry Potter and the Philosopher\u2019s Stone review \u2013 the most magical TV imaginable",
+   "sharedAnchors": [
+    {
+     "anchor": "aunt petunia",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "bel powley",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "daniel radcliffe",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "daniel rigby",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "diagon alley",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "dominic mclaughlin",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "dumbledore",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "dursleys",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "francesca gardiner",
+     "df": 6,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "hagrid",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "harry",
+     "df": 11,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "harry potter",
+     "df": 13,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "hermione",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "hogwarts",
+     "df": 6,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "janet mcteer",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "john lithgow",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "lox pratt",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "mark mylod",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "mcgonagall",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "nick frost",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:2 episodes",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "paapa essiedu",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "ron",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "rowling",
+     "df": 10,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "snape",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 28,
+   "recordA": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
+   "recordB": "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "headlineA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "headlineB": "Search for missing man after boat capsizes on Murray River on NSW-Victoria border",
+   "sharedAnchors": [
+    {
+     "anchor": "aflpa",
+     "df": 10,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "andrew dillon",
+     "df": 6,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "annabelle",
+     "df": 13,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "ash klein",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "dillon",
+     "df": 7,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "echuca",
+     "df": 9,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "jarman",
+     "df": 16,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "klein",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "moama",
+     "df": 16,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:2 other",
+     "df": 15,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:244 games",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "sam mitchell",
+     "df": 12,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "shepparton",
+     "df": 12,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "torrumbarry",
+     "df": 15,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "yorta yorta",
+     "df": 13,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "zion",
+     "df": 18,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 44,
+   "recordA": "https://thewest.com.au/politics/federal-politics/newspoll-labor-vote-hits-record-low-25-per-cent-as-anthony-albanese-trails-angus-taylor-as-preferred-pm-c-23344651",
+   "recordB": "https://www.theaustralian.com.au/commentary/editorials/so-much-for-labors-political-realignment/news-story/caa34a212031dcd6bce0ea4bc6595860",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "headlineA": "Newspoll: Labor vote hits record low 25 per cent as Anthony Albanese trails Angus Taylor as preferred PM",
+   "headlineB": "Newspoll reveals Labor\u2019s support among women has plunged 10 points to just 25 per cent since May",
+   "sharedAnchors": [
+    {
+     "anchor": "newspoll",
+     "df": 8,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "num:25 just",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "num:25 per",
+     "df": 4,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 45,
+   "recordA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "recordB": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "headlineA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "headlineB": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
+   "sharedAnchors": [
+    {
+     "anchor": "aukus",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "david shoebridge",
+     "df": 11,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:21000 visit",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "pat conroy",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "ted o brien",
+     "df": 6,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "venezuelan",
+     "df": 10,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 51,
+   "recordA": "https://thewest.com.au/business/card-details-stolen-in-major-hack-on-popular-label-c-23340441",
+   "recordB": "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "headlineA": "Card details stolen in major hack on popular label",
+   "headlineB": "Customer card details exposed in cyberattack on popular fashion label",
+   "sharedAnchors": [
+    {
+     "anchor": "num:100 commonwealth",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:32462 impacted",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "supr",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "woolworths",
+     "df": 17,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 55,
+   "recordA": "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+   "recordB": "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "headlineA": "Australia make four changes for Boxing Day Test",
+   "headlineB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+   "sharedAnchors": [
+    {
+     "anchor": "darwin",
+     "df": 16,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "hazlewood",
+     "df": 17,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "jake weatherald",
+     "df": 16,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "josh inglis",
+     "df": 10,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "michael neser",
+     "df": 7,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "mitch swepson",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "mitchell starc",
+     "df": 16,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:34 consecutive",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:4 centuries",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:4 changes",
+     "df": 7,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "num:4 make",
+     "df": 4,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "num:7 played",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:7 tests",
+     "df": 7,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "offspinner todd murphy",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "summary"
+    },
+    {
+     "anchor": "opener matt renshaw",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "sheffield shield",
+     "df": 12,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 58,
+   "recordA": "https://thewest.com.au/entertainment/jk-rowling-backs-harry-potter-shows-snape-casting-c-23343139",
+   "recordB": "https://www.smh.com.au/culture/tv-and-radio/jk-rowling-loves-the-new-harry-potter-should-fans-and-hbo-be-worried-20261227-p61ow9.html",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "headlineA": "JK Rowling backs Harry Potter show's Snape casting",
+   "headlineB": "JK Rowling loves the new Harry Potter. Should fans, and HBO, be worried?",
+   "sharedAnchors": [
+    {
+     "anchor": "alan",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "alan rickman",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "harry potter",
+     "df": 13,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "jk rowling",
+     "df": 6,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "num:2 episodes",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "paapa",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "paapa essiedu",
+     "df": 8,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "rowling",
+     "df": 10,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "severus snape",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 59,
+   "recordA": "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+   "recordB": "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "headlineA": "Trailer confirms Sam Neill's posthumous Zelda role",
+   "headlineB": "First trailer for The Legend of Zelda movie released",
+   "sharedAnchors": [
+    {
+     "anchor": "bo bragason",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "ganondorf",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "hyrule",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "king rhoam",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "nintendo",
+     "df": 5,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "princess zelda",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "sam neill",
+     "df": 3,
+     "fieldSourceA": "title",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "uli latukefu",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "zelda",
+     "df": 4,
+     "fieldSourceA": "title",
+     "fieldSourceB": "title"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 75,
+   "recordA": "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+   "recordB": "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e",
+   "outletA": "the-west-australian",
+   "outletB": "advertiser",
+   "headlineA": "Ex-social media star Paul suffers another brutal defeat",
+   "headlineB": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
+   "sharedAnchors": [
+    {
+     "anchor": "cedric doumbe",
+     "df": 2,
+     "fieldSourceA": "body",
+     "fieldSourceB": "title"
+    },
+    {
+     "anchor": "jake paul",
+     "df": 9,
+     "fieldSourceA": "summary",
+     "fieldSourceB": "title"
+    }
+   ],
+   "verdict": "merge"
+  },
+  {
+   "group": 83,
+   "recordA": "https://thewest.com.au/news/three-in-hospital-and-man-believed-to-be-afl-star-missing-after-boat-capsizes-c-23348098",
+   "recordB": "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "headlineA": "Three in hospital and man believed to be AFL star missing after boat capsizes",
+   "headlineB": "Search for missing man after boat capsizes on Murray River on NSW-Victoria border",
+   "sharedAnchors": [
+    {
+     "anchor": "aflpa",
+     "df": 10,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "andrew dillon",
+     "df": 6,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "annabelle",
+     "df": 13,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "ash klein",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "dillon",
+     "df": 7,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "echuca",
+     "df": 9,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "jarman",
+     "df": 16,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "klein",
+     "df": 3,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "moama",
+     "df": 16,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:2 other",
+     "df": 15,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "num:244 games",
+     "df": 4,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "sam mitchell",
+     "df": 12,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "shepparton",
+     "df": 12,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "torrumbarry",
+     "df": 15,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "yorta yorta",
+     "df": 13,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    },
+    {
+     "anchor": "zion",
+     "df": 18,
+     "fieldSourceA": "body",
+     "fieldSourceB": "body"
+    }
+   ],
+   "verdict": "merge"
+  }
+ ],
+ "wired": false,
+ "note": "All nine settings broke the guard, so no anchor setting is wired. Candidate pairs below are for hand-reading only."
+}

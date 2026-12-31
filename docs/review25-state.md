@@ -29,3 +29,28 @@ Frozen verify run: recall **31/81**, recall68 **28/68**, wrong **4 corrected / 1
 - Decision 3: wire text similarity threshold **0.7** into the default path behind the unchanged guard. Threshold 0.6 and 0.7 gave the same result, so 0.7 is the safer setting.
 - Decision 4: the A4 tie rule stays frozen to the 194-row legacy snapshot. Do not touch it again.
 - Full verify after wiring 0.7: recall **32/81**, recall68 **29/68**, wrong **4 corrected / 14 raw**, cards **469**, mergedPairs **2022**, largest component **7**, max outlet **1**, card gate **PASS**. The actual cards and mergedPairs are 469 and 2022, not the expected 466 and 2016; neither is worse. The 7-record rider group adds 21 pairs in one card.
+
+
+## Decision 5 (anchor round): shared rare anchors refused
+
+`collector/anchors.py` extracts title/body/summary proper-noun anchors and
+number-plus-noun anchors, drops stop anchors and frequent anchors (document
+frequency per run), and stores `{anchor, df, fieldSource}`. `docs/review25-anchor-shared.md|json`
+reports the best cross-outlet pair for all 49 unmerged groups: **14 of 49**
+would merge at min shared 2, df cap 20.
+
+The 3 x 3 sweep (min shared 1/2/3 x df cap 10/20/40) is in
+`docs/review25-anchor-sweep.md|json`. **All nine settings broke the guard**:
+every setting merged large components or too many records from one outlet and
+also created wrong pairs (minimum wrong corrected 30 at min 3, cap 10; card
+gate bad was 1 to 16). No setting passes the guard, so no anchor rule is wired
+into the default path. `ANCHOR_WIRED` stays false. Default metrics stay at the
+0.7 setting: recall 32/81, recall68 29/68, wrong 4 corrected / 14 raw, cards
+469, mergedPairs 2022, largest 7, max outlet 1, card gate PASS.
+
+`tests/review25_anchors.py` passes 33 named-verdict cases.
+
+Stage 2B gate check with `python3 tools/event_2b_measure.py`: **still red**.
+Gate passed false. Failures: real-news audit group recall 0.3333 (28/84) < 0.95,
+full 411-pair audit precision 0.9304 < 0.96, 61 wrong pairs, and link coverage
+0.2994 < 0.6. Stage 2 is not done.

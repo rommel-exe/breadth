@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import bodytext_fields as B  # noqa: E402
 import bodytext_recovery as R  # noqa: E402
 import event as E  # noqa: E402
+import event2b_review10_checker as C  # noqa: E402
 import event2b_review10_verify as V  # noqa: E402
 import review25_field_recovery as FR  # noqa: E402
 import split_mixed_cards as SPLIT  # noqa: E402
@@ -111,11 +112,22 @@ def score_variant(articles, records, variant_cards):
             return cards, []
         E.build_cards = fake_build
         SPLIT.split_cards = fake_split
-        with contextlib.redirect_stdout(debug):
-            try:
-                V.main([])
-            except SystemExit:
-                pass
+        orig_signals = C.signals
+        signal_cache = {}
+        def cached_signals(rec):
+            key = rec.get('articleLink') or id(rec)
+            if key not in signal_cache:
+                signal_cache[key] = orig_signals(rec)
+            return signal_cache[key]
+        C.signals = cached_signals
+        try:
+            with contextlib.redirect_stdout(debug):
+                try:
+                    V.main([])
+                except SystemExit:
+                    pass
+        finally:
+            C.signals = orig_signals
         audit = json.loads((ROOT / 'docs' / 'event-2b-review10-audit.json').read_text())
         cards = captured.get('cards') or variant_cards
         largest = 0
@@ -147,6 +159,8 @@ def score_variant(articles, records, variant_cards):
             'wrongCorrected': audit.get('wrongMergedPairsCorrected'),
             'wrongRaw': audit.get('wrongMergedPairsRaw'),
             'cards': audit.get('cards'),
+            'mergedPairs': audit.get('totalMergedPairs'),
+            'pairs': audit.get('pairs') or [],
             'cardGateBad': bad_gate,
             'largestComponent': largest,
             'maxOutlet': max_outlet,
