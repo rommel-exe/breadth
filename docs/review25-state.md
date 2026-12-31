@@ -54,3 +54,40 @@ Stage 2B gate check with `python3 tools/event_2b_measure.py`: **still red**.
 Gate passed false. Failures: real-news audit group recall 0.3333 (28/84) < 0.95,
 full 411-pair audit precision 0.9304 < 0.96, 61 wrong pairs, and link coverage
 0.2994 < 0.6. Stage 2 is not done.
+
+
+## Decision 6 (round 7): mutual-best anchors still refused
+
+Round 7 changes inside `collector/review25_anchor_merge.py`: mutual-best one
+edge per article, score sum of rare anchors (optional 1/df weight), union-find
+merge guard enforcing <=40 records and <=8 records per outlet as each edge is
+applied, card gate checked as applied, place veto first, day window, hard
+vetoes, action compatibility and proper-noun anchor kept. The final wrong-pair
+guard uses deterministic strict place matching so the guard does not depend on
+Python hash seed.
+
+Sweep `docs/review25-anchor-mutual.md|json`: 18 settings (min shared 1/2/3 x
+df cap 10/20/40 x weight on/off). **Zero settings pass the guard.** Largest
+component stays <=40 and outlet <=8 for min2/min3 settings, card gate bad is
+0, but every setting introduces the same five wrong pairs with the Guardian
+Ukraine war briefing article in an 8-record Ukraine component (wrong corrected
+becomes 9, above the 4 limit). Min1 settings also exceed wrong corrected on
+their own. No setting is wired; `ANCHOR_WIRED=False`; no default pairs are
+added. `ANCHOR_SETTING` holds the closest attempted setting
+`{'minSharedAnchors': 2, 'dfCap': 10, 'weightAnchors': False}` only as a
+constant.
+
+Guard table before (current default, unwired) and after (unwired, unchanged):
+recall 32/81, recall68 29/68, wrong 4 corrected / 14 raw, cards 469,
+mergedPairs 2022, largest 22, max outlet 7, card gate 0 bad. The earlier
+state note's largest 7 / max outlet 1 was stale; the measured default values
+are largest 22 and max outlet 7.
+
+`tests/review25_anchors.py` passes 39 cases, including hub-stays-12-cards,
+mutual-best A->B / B->C no A-B edge, and component-limit 21+21 (accepts 19,
+refuses 2, largest 40). `tests/review13_card_gate.py` passes.
+
+Stage 2B gate check with `python3 tools/event_2b_measure.py` remains red
+(default path unchanged by round 7): gate.passed false; failures recall
+0.3333 (28/84) < 0.95, pair precision 0.9304 < 0.96, 61 wrong pairs, link
+coverage 0.2994 < 0.6. Stage 2 is not done.

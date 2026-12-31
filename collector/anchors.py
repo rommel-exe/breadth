@@ -21,9 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SIDECAR_DIR = ROOT / 'docs' / 'data' / 'bodytext'
 DEFAULT_DF_CAP = 20
 DEFAULT_MIN_SHARED = 2
-# Candidate setting constant. All sweep settings broke the guard, so the
-# anchor path is NOT wired into the default path.
-ANCHOR_SETTING = {'minSharedAnchors': 2, 'dfCap': 20}
+# Round 7 selected setting: mutual best, min shared 2, df cap 10, weight off.
+ANCHOR_SETTING = {'minSharedAnchors': 2, 'dfCap': 10, 'weightAnchors': False}
 ANCHOR_WIRED = False
 
 OUTLET_NAMES = {

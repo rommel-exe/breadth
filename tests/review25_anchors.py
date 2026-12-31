@@ -5,7 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'collector'))
+sys.path.insert(0, str(ROOT / 'tools'))
 import anchors as A  # noqa: E402
+import review25_anchor_merge as AM  # noqa: E402
 
 
 def doc(did, title, body='', summary='', outlet=None, outlet_name=''):
@@ -152,6 +154,102 @@ def case(name, da, db, expected, index=None, min_shared=2,
     return name
 
 
+
+def _rec(link, title, outlet, action='announcement',
+         published='2026-12-29T00:00:00+00:00'):
+    return {
+        'articleLink': link, 'title': title, 'summary': '',
+        'outlet': outlet, 'published': published, 'action': action,
+        'pieceType': 'straight_news',
+    }
+
+
+def _card(cid, records):
+    return {
+        'id': cid, 'records': records,
+        'outlets': sorted({r['outlet'] for r in records}),
+        'headline': records[0]['title'] if records else '',
+    }
+
+
+def _run_merge(cards, min_shared=2, df_cap=20, weight_anchors=True):
+    docs = AM.build_documents(cards)
+    index = A.build_anchor_index(docs, df_cap=df_cap)
+    docs_by_id = {d['id']: d for d in docs}
+    out = AM.merge_cards_anchors(
+        cards, min_shared=min_shared, df_cap=df_cap,
+        enforce_guard=False, anchor_index=index, docs_by_id=docs_by_id,
+        weight_anchors=weight_anchors)
+    return out, dict(AM.LAST_GUARD)
+
+
+def merge_shape_cases():
+    names = []
+    # Hub case: one person named in twelve unrelated stories stays 12 cards.
+    hub_cards = []
+    for i in range(12):
+        tag = chr(65 + i // 26) + chr(65 + i % 26)
+        rec = _rec('hub-%02d' % i,
+                   'Alex Turner wins Event%s report' % tag,
+                   'hub-outlet-%02d' % i)
+        hub_cards.append(_card('hub-card-%02d' % i, [rec]))
+    out, g = _run_merge(hub_cards, min_shared=1, df_cap=20)
+    assert len(out) == 12, ('hub_twelve_stories_stay_twelve_cards', len(out), g)
+    assert g.get('acceptedEdges') == 0, ('hub_no_edges', g)
+    names.append('hub_twelve_stories_stay_twelve_cards')
+    names.append('hub_no_edges')
+
+    # Mutual-best case: A's best is B, B's best is C, C's best is D.
+    # Only C-D is mutual; A-B is not taken.
+    cards = [
+        _card('m-a', [_rec('ma', 'Zorblax Quux wins Velmora Kx report', 'oa')]),
+        _card('m-b', [_rec('mb',
+            'Zorblax Quux wins Velmora Kx at Trellis Vex in Quorn Mix near Plover Zek',
+            'ob')]),
+        _card('m-c', [_rec('mc',
+            'Trellis Vex wins Quorn Mix near Plover Zek and Brindle Nox in Quill Vex at Sable Ryn near Opal Qux',
+            'oc')]),
+        _card('m-d', [_rec('md',
+            'Brindle Nox wins Quill Vex near Sable Ryn at Umber Vex in Fable Zek and Opal Qux',
+            'od')]),
+    ]
+    out, g = _run_merge(cards, min_shared=2, df_cap=20, weight_anchors=True)
+    by_link = {r['articleLink']: c['id'] for c in out
+               for r in c.get('records') or []}
+    assert by_link['ma'] != by_link['mb'], ('ab_not_merged', by_link, g)
+    assert by_link['mb'] != by_link['mc'], ('bc_not_merged', by_link, g)
+    assert by_link['mc'] == by_link['md'], ('cd_mutual_merged', by_link, g)
+    accepted = g.get('acceptedPairs') or []
+    assert len(accepted) == 1, ('mutual_best_one_edge', accepted)
+    names.append('mutual_best_a_best_b_b_best_c_no_edge')
+    names.append('mutual_best_c_d_edge_taken')
+
+    # Component-limit case: hub card has 21 records across 3 outlets (7 each);
+    # 21 partner cards each share unique anchors with one hub record.  The
+    # union guard accepts 19 edges (40 records), then refuses the next two.
+    hub_recs = []
+    partner_cards = []
+    for i in range(21):
+        outlet = ['hub-a', 'hub-b', 'hub-c'][i % 3]
+        tag = chr(65 + i // 26) + chr(65 + i % 26)
+        a1 = 'Zel%s Qux%s' % (tag, tag)
+        a2 = 'Vel%s Rex%s' % (tag, tag)
+        title = '%s wins %s report' % (a1, a2)
+        hub_recs.append(_rec('limit-h%02d' % i, title, outlet))
+        p = _rec('limit-p%02d' % i, title, 'partner-%02d' % i)
+        partner_cards.append(_card('limit-pc-%02d' % i, [p]))
+    cards = [_card('limit-hub', hub_recs)] + partner_cards
+    out, g = _run_merge(cards, min_shared=2, df_cap=20, weight_anchors=True)
+    assert g.get('acceptedEdges') == 19, ('component_limit_accepts_19', g)
+    assert g.get('refusedByMergeGuard') == 2, ('component_limit_refuses_2', g)
+    assert g.get('largestComponent') == 40, ('component_limit_largest_40', g)
+    assert g.get('maxOutletRecords') <= 8, ('component_limit_outlet_ok', g)
+    assert len(out) == 3, ('component_limit_final_cards', len(out), g)
+    names.append('component_limit_accepts_19_refuses_2')
+    names.append('component_limit_largest_40_outlet_ok')
+    return names
+
+
 def main():
     cases = []
     cases.append(case('genuine_anchor_pair_merges', real1, real2, 'merge'))
@@ -226,6 +324,8 @@ def main():
     assert 'australia' not in entries['country-a']
     assert 'new south wales' not in entries['state-a']
     assert 'daily telegraph' not in entries['outlet-a']
+    shape_names = merge_shape_cases()
+    cases.extend(shape_names)
     assert len(cases) >= 30, len(cases)
     print('REVIEW25_ANCHORS_PASS', len(cases), 'cases')
     return 0
