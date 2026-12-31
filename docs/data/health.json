@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-31T13:32:24Z",
+      "lastNewAt": "2026-12-31T14:04:03Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-31T13:05:13Z",
+      "lastNewAt": "2026-12-31T14:04:03Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-31T13:05:13Z",
+      "lastNewAt": "2026-12-31T14:04:03Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -124,11 +124,11 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
-      "sourceNote": "Main feed failed: ParseError: not well-formed (invalid token): line 1, column 41; merged total 20 items (15 or more)",
-      "mainFeedFailed": true,
+      "sourceNote": null,
+      "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-31T13:05:13Z",
+      "lastNewAt": "2026-12-31T14:04:03Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -144,7 +144,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-31T13:32:24Z",
+      "lastNewAt": "2026-12-31T14:04:03Z",
       "noNew24h": false,
       "backup429": 1,
       "backup429Day": "2027-01-01"
@@ -160,7 +160,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-31T13:32:24Z",
+      "lastNewAt": "2026-12-31T14:04:03Z",
       "noNew24h": false,
       "backup429": 1,
       "backup429Day": "2027-01-01"
@@ -176,9 +176,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-31T13:32:24Z",
+      "lastNewAt": "2026-12-31T14:04:03Z",
       "noNew24h": false,
-      "backup429": 1,
+      "backup429": 2,
       "backup429Day": "2027-01-01"
     },
     {
@@ -194,7 +194,7 @@
       "fallback": "google-news",
       "lastNewAt": "2026-12-31T13:32:24Z",
       "noNew24h": false,
-      "backup429": 1,
+      "backup429": 2,
       "backup429Day": "2027-01-01"
     }
   ]
