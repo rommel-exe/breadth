@@ -148,7 +148,7 @@ Card detail of the NextDC card is the Guardian Cuba line, which contradicts its 
 - Checked myself: live site home and `data/index.json` return 200 (data updated 2026-12-31T07:46:34Z, 5,091 articles, 2,887 stories); `/outlet/guardian-au.html` returns 404; no `og:image`; no
 `404.html`; live health is `warn` with 8 of 12 outlets healthy; Actions `Tests` on main failed at 08:03 UTC and `Deployed browser check` on main failed at 07:55 UTC.
 - Verdict in the report: **21 January 2027 is not reachable for the full scope.** Stage 2 gate is the hard blocker (best-combo recall 28/84, 61 wrong pairs, coverage
-0.30; bar is 80/84 recall and 0 wrong pairs), and Stages 3 and 6 site work is not started. Date I think is reachable for full scope: **Thursday 25 February 2027** (estimate). A narrower 21 January launch (feeds + outlet pages + labels + owner map + share images + 404, with no grouped-story claim) is possible and needs an owner decision.
+0.30; bar is 80/86 recall and 0 wrong pairs), and Stages 3 and 6 site work is not started. Date I think is reachable for full scope: **Thursday 25 February 2027** (estimate). A narrower 21 January launch (feeds + outlet pages + labels + owner map + share images + 404, with no grouped-story claim) is possible and needs an owner decision.
 Every step stays A$0.
 - Unmerged work found on branches: `site/review25-audit`, `collector/commit-before-bodytext`, `tester/adversarial-csp`, `bias/mercury-advertiser-evidence`, `review25/facts`, `review25/best-combo`. Actions also lists many active temporary apply/tmp workflows.
 - FOR Grouper: tell me by 11 January 2027 whether a new grouping design can reach recall >= 0.8 with 0 wrong pairs; the current levers are at 28/84 with 61 wrong pairs or 16/84 with 8 wrong pairs.
@@ -172,4 +172,11 @@ Every step stays A$0.
 
 ## School
 
-Nothing yet.
+### 2026-12-31 08:40 UTC — dated US application, test and aid plan to January 2029
+
+- Report: `docs/school-plan.md` on main. Term-by-term plan from December 2026 to May 2029: Victorian 2027 and 2028 term dates, test sittings (SAT/ACT June and October 2028; no English test needed), recommendation timing, Breadth evidence targets, MIT and Stanford international aid forms and deadlines, five risks.
+- Key finding: Stanford REA and MIT EA cannot be combined (Stanford names MIT in its REA rule). Recommended path: MIT EA (1 Nov 2028) + Stanford Regular Decision (5 Jan 2029). MIT is need-blind for internationals; Stanford is need-aware for internationals who request aid.
+- Aid: MIT CSS Profile code 3514 + parent tax returns/translation via IDOC, deadlines 30 Nov (EA) and 15 Feb (RA). Stanford CSS Profile code 4704 + International Student Supplement + tax upload, priority 15 Nov (REA) and 15 Feb (RD); aid request must be on the admission application. Prior-prior tax year for Fall 2029 is the 2027 Australian return (due 31 Oct 2028 if self-lodged).
+- All 2028-29 cycle dates are patterns from the 2026-27 cycle and must be confirmed when published in 2028.
+- FOR Launch and sales: Breadth needs dated evidence by end 2027 (first school pilot, numbers, a written testimonial) for the activity slots. No action needed now.
+- Need from the owner: school and subject confirmation, three recommenders, broad family tax situation (not amounts), and a September 2028 choice of early round.
