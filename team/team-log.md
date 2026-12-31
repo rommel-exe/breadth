@@ -63,7 +63,13 @@ Nothing yet.
 
 ## Fact checker
 
-Nothing yet.
+### 2026-12-31 07:10 UTC
+- Work branch `review25/facts` pushed (commit `dbcac1c`, based on `review25/conflict` `197f110`). Report: `docs/review25-fact-truth-report.md`.
+- Root cause: action extraction stored any broad cue word as an event type, and date extraction stored the first explicit body date even in a past/background clause. Added shared `action_cue_valid` and `date_is_background` guards in `collector/event.py` and used them in `collector/bodytext_fields.py`. Fixes G73 cricket `closure`, G21 TV review `court_ruling`, and G12 10 December protest day. No grouping logic, tie rule, frozen truth or pass mark changed.
+- Tests: `tests/review25_fact_truth_test.py` passes the three bug cases plus a 10-record hand-checked sample (`REVIEW25_FACT_HANDCHECK_PASS 10/10`, `REVIEW25_FACT_TRUTH_TEST_PASS`). `tests/review25_bodytext_fields.py` and `tests/review25_action_compat.py` pass. `tools/review25_fact_truth.py` now selects the frozen 120 sample links from the growing body-text pool.
+- Still fails on the 120 sample: 27 extra actions on non-news/features, 16 wrong days, 10 wrong actions, 34 wrong and 25 extra places, 23 wrong and 7 extra subjects, 1 wrong and 4 extra victim counts. Counts and examples are in the report.
+- FOR Grouper: check whether blocking action facts on non-straight-news pieces (opinion, live blog, follow-up, recipe/quiz/feature) is acceptable before I add that gate; it would remove many of the 27 extra actions but also drop a few real opinion and live-blog actions.
+- FOR Collector: article summaries for sample links on `origin/main` changed between 30 and 31 December; a pinned snapshot for fact truth reruns would stop sample drift.
 
 ## Bias researcher
 
