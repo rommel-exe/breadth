@@ -1,0 +1,1365 @@
+{
+ "sample": "docs/review25-fact-truth-sample.json",
+ "seed": 20261230,
+ "sample_size": 120,
+ "pool_size_at_sample": 529,
+ "pool_size_current": 1101,
+ "definition": {
+  "exact": "stored value equals the hand-labelled body truth",
+  "wrong": "body states a value and stored is a different non-blank value",
+  "extra": "body states none and stored is non-blank",
+  "blank": "body states a value and stored is blank (missed fact)"
+ },
+ "before": {
+  "subject": {
+   "stated": 84,
+   "exact": 69,
+   "wrong": 23,
+   "extra": 7,
+   "blank": 21
+  },
+  "day": {
+   "stated": 59,
+   "exact": 59,
+   "wrong": 18,
+   "extra": 21,
+   "blank": 22
+  },
+  "action": {
+   "stated": 68,
+   "exact": 68,
+   "wrong": 21,
+   "extra": 30,
+   "blank": 1
+  },
+  "place": {
+   "stated": 87,
+   "exact": 60,
+   "wrong": 33,
+   "extra": 25,
+   "blank": 2
+  },
+  "victim_count": {
+   "stated": 11,
+   "exact": 113,
+   "wrong": 1,
+   "extra": 4,
+   "blank": 2
+  }
+ },
+ "after": {
+  "subject": {
+   "stated": 84,
+   "exact": 68,
+   "wrong": 23,
+   "extra": 7,
+   "blank": 22
+  },
+  "day": {
+   "stated": 59,
+   "exact": 66,
+   "wrong": 16,
+   "extra": 17,
+   "blank": 21
+  },
+  "action": {
+   "stated": 68,
+   "exact": 83,
+   "wrong": 10,
+   "extra": 27,
+   "blank": 0
+  },
+  "place": {
+   "stated": 87,
+   "exact": 59,
+   "wrong": 34,
+   "extra": 25,
+   "blank": 2
+  },
+  "victim_count": {
+   "stated": 11,
+   "exact": 113,
+   "wrong": 1,
+   "extra": 4,
+   "blank": 2
+  }
+ },
+ "after_examples": {
+  "subject": [
+   {
+    "record_id": 3,
+    "kind": "wrong",
+    "stored": "person:north_slope",
+    "correct": "organisation:88_energy"
+   },
+   {
+    "record_id": 5,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:cherrie_aviation"
+   },
+   {
+    "record_id": 6,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "person:tanya_plibersek"
+   },
+   {
+    "record_id": 7,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:csbp"
+   },
+   {
+    "record_id": 10,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "place:perth"
+   },
+   {
+    "record_id": 14,
+    "kind": "wrong",
+    "stored": "person:donald_trump",
+    "correct": "country:united_states"
+   },
+   {
+    "record_id": 15,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:dexin_chemical"
+   },
+   {
+    "record_id": 16,
+    "kind": "extra",
+    "stored": "place:jurien_bay",
+    "correct": "none"
+   },
+   {
+    "record_id": 19,
+    "kind": "extra",
+    "stored": "person:lotto_megadraw",
+    "correct": "none"
+   },
+   {
+    "record_id": 20,
+    "kind": "extra",
+    "stored": "place:cooma",
+    "correct": "none"
+   },
+   {
+    "record_id": 21,
+    "kind": "extra",
+    "stored": "person:shelley_beach",
+    "correct": "none"
+   },
+   {
+    "record_id": 22,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "person:melbourne_dental_clinic"
+   },
+   {
+    "record_id": 23,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:queensland_police"
+   },
+   {
+    "record_id": 24,
+    "kind": "wrong",
+    "stored": "person:an_australian",
+    "correct": "person:declan_mcconchie"
+   },
+   {
+    "record_id": 25,
+    "kind": "wrong",
+    "stored": "place:victoria",
+    "correct": "place:sydney"
+   },
+   {
+    "record_id": 26,
+    "kind": "wrong",
+    "stored": "organisation:afl",
+    "correct": "person:jarman_impey"
+   },
+   {
+    "record_id": 30,
+    "kind": "wrong",
+    "stored": "person:malaysia_king_sultan",
+    "correct": "person:sultan_ibrahim"
+   },
+   {
+    "record_id": 31,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:wa_police"
+   },
+   {
+    "record_id": 37,
+    "kind": "wrong",
+    "stored": "person:aiden_markram",
+    "correct": "country:south_africa"
+   },
+   {
+    "record_id": 38,
+    "kind": "wrong",
+    "stored": "person:matthew_gilkes",
+    "correct": "team:sydney_thunder"
+   },
+   {
+    "record_id": 40,
+    "kind": "wrong",
+    "stored": "person:league_men",
+    "correct": "team:perth_glory"
+   },
+   {
+    "record_id": 43,
+    "kind": "wrong",
+    "stored": "person:tony_popovic",
+    "correct": "organisation:football_australia"
+   },
+   {
+    "record_id": 45,
+    "kind": "extra",
+    "stored": "person:donald_trump",
+    "correct": "none"
+   },
+   {
+    "record_id": 49,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:gucci"
+   },
+   {
+    "record_id": 51,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:naga"
+   },
+   {
+    "record_id": 52,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "person:caroline_taylor"
+   },
+   {
+    "record_id": 55,
+    "kind": "wrong",
+    "stored": "person:altona_beach",
+    "correct": "person:latoya_fulupualasi_tonuia"
+   },
+   {
+    "record_id": 56,
+    "kind": "wrong",
+    "stored": "person:mother_nature",
+    "correct": "team:new_zealand"
+   },
+   {
+    "record_id": 58,
+    "kind": "wrong",
+    "stored": "country:new_zealand",
+    "correct": "country:australia"
+   },
+   {
+    "record_id": 64,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:lionmar_holdings"
+   },
+   {
+    "record_id": 66,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "person:jarman_impey"
+   },
+   {
+    "record_id": 67,
+    "kind": "wrong",
+    "stored": "person:altona_beach",
+    "correct": "person:latoya_fulupualasi_tonuia"
+   },
+   {
+    "record_id": 73,
+    "kind": "extra",
+    "stored": "person:sunil_gupta",
+    "correct": "none"
+   },
+   {
+    "record_id": 75,
+    "kind": "wrong",
+    "stored": "person:one_nation",
+    "correct": "organisation:one_nation"
+   },
+   {
+    "record_id": 78,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "country:australia"
+   },
+   {
+    "record_id": 79,
+    "kind": "wrong",
+    "stored": "person:disabled_indigenous",
+    "correct": "person:alice"
+   },
+   {
+    "record_id": 81,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:wikipedia"
+   },
+   {
+    "record_id": 83,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "person:luca_de_meo"
+   },
+   {
+    "record_id": 85,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "country:australia"
+   },
+   {
+    "record_id": 88,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:marvel"
+   },
+   {
+    "record_id": 90,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:aiff"
+   },
+   {
+    "record_id": 95,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:puritans"
+   },
+   {
+    "record_id": 108,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "organisation:emily_in_paris"
+   },
+   {
+    "record_id": 109,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "person:harry_potter"
+   },
+   {
+    "record_id": 110,
+    "kind": "extra",
+    "stored": "country:united_states",
+    "correct": "none"
+   },
+   {
+    "record_id": 112,
+    "kind": "wrong",
+    "stored": "person:gadi_eisenkot",
+    "correct": "person:donald_trump"
+   },
+   {
+    "record_id": 113,
+    "kind": "wrong",
+    "stored": "person:united_arab_emirates",
+    "correct": "person:sheikh_tahnoon_bin_zayed_al_nahyan"
+   },
+   {
+    "record_id": 115,
+    "kind": "wrong",
+    "stored": "person:bangladesh_pm_sheikh_hasina",
+    "correct": "person:sheikh_hasina"
+   },
+   {
+    "record_id": 117,
+    "kind": "wrong",
+    "stored": "person:israeli_arab",
+    "correct": "organisation:joint_list"
+   },
+   {
+    "record_id": 118,
+    "kind": "wrong",
+    "stored": "person:latin_america",
+    "correct": "country:russia"
+   },
+   {
+    "record_id": 119,
+    "kind": "wrong",
+    "stored": "person:delphine_parkes",
+    "correct": "person:david_parkes"
+   },
+   {
+    "record_id": 120,
+    "kind": "wrong",
+    "stored": "person:donald_trump",
+    "correct": "country:united_states"
+   }
+  ],
+  "day": [
+   {
+    "record_id": 4,
+    "kind": "wrong",
+    "stored": "2026-12-30",
+    "correct": "2026-12-28"
+   },
+   {
+    "record_id": 5,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-24"
+   },
+   {
+    "record_id": 8,
+    "kind": "wrong",
+    "stored": "2026-10-03",
+    "correct": "2026-12-23"
+   },
+   {
+    "record_id": 9,
+    "kind": "wrong",
+    "stored": "2026-12-30",
+    "correct": "2026-12-28"
+   },
+   {
+    "record_id": 10,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-31"
+   },
+   {
+    "record_id": 15,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-23"
+   },
+   {
+    "record_id": 16,
+    "kind": "wrong",
+    "stored": "2026-12-28",
+    "correct": "2026-12-27"
+   },
+   {
+    "record_id": 17,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-29"
+   },
+   {
+    "record_id": 18,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-26"
+   },
+   {
+    "record_id": 19,
+    "kind": "wrong",
+    "stored": "2026-12-30",
+    "correct": "2027-01-02"
+   },
+   {
+    "record_id": 20,
+    "kind": "wrong",
+    "stored": "2026-12-28",
+    "correct": "2026-12-27"
+   },
+   {
+    "record_id": 21,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-24"
+   },
+   {
+    "record_id": 22,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-23"
+   },
+   {
+    "record_id": 25,
+    "kind": "wrong",
+    "stored": "2026-12-25",
+    "correct": "2026-12-23"
+   },
+   {
+    "record_id": 27,
+    "kind": "extra",
+    "stored": "2026-12-24",
+    "correct": "none"
+   },
+   {
+    "record_id": 28,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-30"
+   },
+   {
+    "record_id": 30,
+    "kind": "wrong",
+    "stored": "2027-01-09",
+    "correct": "2026-12-24"
+   },
+   {
+    "record_id": 31,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-31"
+   },
+   {
+    "record_id": 35,
+    "kind": "extra",
+    "stored": "2026-12-30",
+    "correct": "none"
+   },
+   {
+    "record_id": 36,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-30"
+   },
+   {
+    "record_id": 38,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-30"
+   },
+   {
+    "record_id": 40,
+    "kind": "extra",
+    "stored": "2026-12-28",
+    "correct": "none"
+   },
+   {
+    "record_id": 42,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-26"
+   },
+   {
+    "record_id": 43,
+    "kind": "extra",
+    "stored": "2026-12-28",
+    "correct": "none"
+   },
+   {
+    "record_id": 44,
+    "kind": "wrong",
+    "stored": "2026-12-27",
+    "correct": "2026-12-28"
+   },
+   {
+    "record_id": 45,
+    "kind": "extra",
+    "stored": "2026-12-24",
+    "correct": "none"
+   },
+   {
+    "record_id": 53,
+    "kind": "extra",
+    "stored": "2026-12-30",
+    "correct": "none"
+   },
+   {
+    "record_id": 55,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-28"
+   },
+   {
+    "record_id": 58,
+    "kind": "extra",
+    "stored": "2026-12-30",
+    "correct": "none"
+   },
+   {
+    "record_id": 59,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-26"
+   },
+   {
+    "record_id": 61,
+    "kind": "wrong",
+    "stored": "2026-12-29",
+    "correct": "2026-12-23"
+   },
+   {
+    "record_id": 65,
+    "kind": "extra",
+    "stored": "2026-12-30",
+    "correct": "none"
+   },
+   {
+    "record_id": 66,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-28"
+   },
+   {
+    "record_id": 67,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-28"
+   },
+   {
+    "record_id": 68,
+    "kind": "wrong",
+    "stored": "2026-12-30",
+    "correct": "2026-12-28"
+   },
+   {
+    "record_id": 70,
+    "kind": "extra",
+    "stored": "2026-12-25",
+    "correct": "none"
+   },
+   {
+    "record_id": 71,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-26"
+   },
+   {
+    "record_id": 72,
+    "kind": "extra",
+    "stored": "2026-12-28",
+    "correct": "none"
+   },
+   {
+    "record_id": 73,
+    "kind": "extra",
+    "stored": "2026-07-11",
+    "correct": "none"
+   },
+   {
+    "record_id": 74,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-24"
+   },
+   {
+    "record_id": 75,
+    "kind": "wrong",
+    "stored": "2027-01-26",
+    "correct": "2026-12-24"
+   },
+   {
+    "record_id": 76,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-28"
+   },
+   {
+    "record_id": 82,
+    "kind": "extra",
+    "stored": "2026-12-17",
+    "correct": "none"
+   },
+   {
+    "record_id": 87,
+    "kind": "extra",
+    "stored": "2026-12-23",
+    "correct": "none"
+   },
+   {
+    "record_id": 91,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-29"
+   },
+   {
+    "record_id": 95,
+    "kind": "extra",
+    "stored": "2026-12-25",
+    "correct": "none"
+   },
+   {
+    "record_id": 102,
+    "kind": "wrong",
+    "stored": "2026-12-24",
+    "correct": "2026-12-25"
+   },
+   {
+    "record_id": 103,
+    "kind": "extra",
+    "stored": "2026-12-28",
+    "correct": "none"
+   },
+   {
+    "record_id": 104,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "2026-12-30"
+   },
+   {
+    "record_id": 107,
+    "kind": "extra",
+    "stored": "2026-12-28",
+    "correct": "none"
+   },
+   {
+    "record_id": 112,
+    "kind": "wrong",
+    "stored": "2026-12-23",
+    "correct": "2026-12-22"
+   },
+   {
+    "record_id": 115,
+    "kind": "wrong",
+    "stored": "2026-12-24",
+    "correct": "2026-12-26"
+   },
+   {
+    "record_id": 119,
+    "kind": "extra",
+    "stored": "2027-04-17",
+    "correct": "none"
+   },
+   {
+    "record_id": 120,
+    "kind": "wrong",
+    "stored": "2026-12-29",
+    "correct": "2026-12-28"
+   }
+  ],
+  "action": [
+   {
+    "record_id": 8,
+    "kind": "wrong",
+    "stored": "sentence",
+    "correct": "announcement"
+   },
+   {
+    "record_id": 11,
+    "kind": "extra",
+    "stored": "match_result",
+    "correct": "none"
+   },
+   {
+    "record_id": 13,
+    "kind": "extra",
+    "stored": "assault_attack",
+    "correct": "none"
+   },
+   {
+    "record_id": 19,
+    "kind": "extra",
+    "stored": "match_result",
+    "correct": "none"
+   },
+   {
+    "record_id": 23,
+    "kind": "wrong",
+    "stored": "arrest",
+    "correct": "announcement"
+   },
+   {
+    "record_id": 24,
+    "kind": "wrong",
+    "stored": "death",
+    "correct": "military_strike"
+   },
+   {
+    "record_id": 25,
+    "kind": "wrong",
+    "stored": "fire",
+    "correct": "weather_event"
+   },
+   {
+    "record_id": 26,
+    "kind": "wrong",
+    "stored": "missing_person",
+    "correct": "death"
+   },
+   {
+    "record_id": 27,
+    "kind": "wrong",
+    "stored": "injury",
+    "correct": "announcement"
+   },
+   {
+    "record_id": 32,
+    "kind": "wrong",
+    "stored": "cyber_breach",
+    "correct": "closure"
+   },
+   {
+    "record_id": 35,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 36,
+    "kind": "wrong",
+    "stored": "match_result",
+    "correct": "announcement"
+   },
+   {
+    "record_id": 43,
+    "kind": "extra",
+    "stored": "resignation_appointment",
+    "correct": "none"
+   },
+   {
+    "record_id": 45,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 48,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 49,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 50,
+    "kind": "extra",
+    "stored": "protest",
+    "correct": "none"
+   },
+   {
+    "record_id": 52,
+    "kind": "extra",
+    "stored": "rescue",
+    "correct": "none"
+   },
+   {
+    "record_id": 53,
+    "kind": "extra",
+    "stored": "rescue",
+    "correct": "none"
+   },
+   {
+    "record_id": 62,
+    "kind": "extra",
+    "stored": "protest",
+    "correct": "none"
+   },
+   {
+    "record_id": 66,
+    "kind": "wrong",
+    "stored": "announcement",
+    "correct": "death"
+   },
+   {
+    "record_id": 72,
+    "kind": "extra",
+    "stored": "military_strike",
+    "correct": "none"
+   },
+   {
+    "record_id": 75,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 78,
+    "kind": "extra",
+    "stored": "resignation_appointment",
+    "correct": "none"
+   },
+   {
+    "record_id": 84,
+    "kind": "extra",
+    "stored": "assault_attack",
+    "correct": "none"
+   },
+   {
+    "record_id": 85,
+    "kind": "extra",
+    "stored": "business_result",
+    "correct": "none"
+   },
+   {
+    "record_id": 87,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 88,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 90,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 93,
+    "kind": "extra",
+    "stored": "announcement",
+    "correct": "none"
+   },
+   {
+    "record_id": 95,
+    "kind": "extra",
+    "stored": "sentence",
+    "correct": "none"
+   },
+   {
+    "record_id": 100,
+    "kind": "extra",
+    "stored": "award",
+    "correct": "none"
+   },
+   {
+    "record_id": 105,
+    "kind": "extra",
+    "stored": "match_result",
+    "correct": "none"
+   },
+   {
+    "record_id": 106,
+    "kind": "extra",
+    "stored": "match_result",
+    "correct": "none"
+   },
+   {
+    "record_id": 110,
+    "kind": "wrong",
+    "stored": "military_strike",
+    "correct": "protest"
+   },
+   {
+    "record_id": 112,
+    "kind": "extra",
+    "stored": "election_vote",
+    "correct": "none"
+   },
+   {
+    "record_id": 118,
+    "kind": "extra",
+    "stored": "business_result",
+    "correct": "none"
+   }
+  ],
+  "place": [
+   {
+    "record_id": 1,
+    "kind": "extra",
+    "stored": "sydney",
+    "correct": "none"
+   },
+   {
+    "record_id": 3,
+    "kind": "wrong",
+    "stored": "united_states",
+    "correct": "alaska"
+   },
+   {
+    "record_id": 4,
+    "kind": "wrong",
+    "stored": "germany",
+    "correct": "leverkusen"
+   },
+   {
+    "record_id": 9,
+    "kind": "extra",
+    "stored": "united_states",
+    "correct": "none"
+   },
+   {
+    "record_id": 14,
+    "kind": "wrong",
+    "stored": "cuba",
+    "correct": "havana"
+   },
+   {
+    "record_id": 16,
+    "kind": "wrong",
+    "stored": "jurien_bay",
+    "correct": "hill_river"
+   },
+   {
+    "record_id": 17,
+    "kind": "wrong",
+    "stored": "germany",
+    "correct": "leverkusen"
+   },
+   {
+    "record_id": 18,
+    "kind": "wrong",
+    "stored": "cameroon",
+    "correct": "yaounde"
+   },
+   {
+    "record_id": 21,
+    "kind": "wrong",
+    "stored": "new_south_wales",
+    "correct": "shelley_beach"
+   },
+   {
+    "record_id": 22,
+    "kind": "wrong",
+    "stored": "melbourne",
+    "correct": "carlton"
+   },
+   {
+    "record_id": 26,
+    "kind": "wrong",
+    "stored": "adelaide",
+    "correct": "murray_river"
+   },
+   {
+    "record_id": 28,
+    "kind": "wrong",
+    "stored": "whitby",
+    "correct": "western_australia"
+   },
+   {
+    "record_id": 34,
+    "kind": "wrong",
+    "stored": "moama",
+    "correct": "torrumbarry"
+   },
+   {
+    "record_id": 35,
+    "kind": "wrong",
+    "stored": "lance_morris",
+    "correct": "sydney"
+   },
+   {
+    "record_id": 39,
+    "kind": "wrong",
+    "stored": "murray_river",
+    "correct": "torrumbarry"
+   },
+   {
+    "record_id": 40,
+    "kind": "wrong",
+    "stored": "perth",
+    "correct": "kayo_stadium"
+   },
+   {
+    "record_id": 42,
+    "kind": "extra",
+    "stored": "saudi",
+    "correct": "none"
+   },
+   {
+    "record_id": 43,
+    "kind": "extra",
+    "stored": "australian_capital_territory",
+    "correct": "none"
+   },
+   {
+    "record_id": 44,
+    "kind": "extra",
+    "stored": "saudi",
+    "correct": "none"
+   },
+   {
+    "record_id": 45,
+    "kind": "extra",
+    "stored": "uae",
+    "correct": "none"
+   },
+   {
+    "record_id": 46,
+    "kind": "extra",
+    "stored": "canberra",
+    "correct": "none"
+   },
+   {
+    "record_id": 47,
+    "kind": "extra",
+    "stored": "canberra",
+    "correct": "none"
+   },
+   {
+    "record_id": 48,
+    "kind": "extra",
+    "stored": "canberra",
+    "correct": "none"
+   },
+   {
+    "record_id": 49,
+    "kind": "extra",
+    "stored": "paris",
+    "correct": "none"
+   },
+   {
+    "record_id": 50,
+    "kind": "extra",
+    "stored": "melbourne",
+    "correct": "none"
+   },
+   {
+    "record_id": 51,
+    "kind": "wrong",
+    "stored": "thailand",
+    "correct": "portside"
+   },
+   {
+    "record_id": 53,
+    "kind": "extra",
+    "stored": "iraq",
+    "correct": "none"
+   },
+   {
+    "record_id": 57,
+    "kind": "wrong",
+    "stored": "perth",
+    "correct": "mcg"
+   },
+   {
+    "record_id": 59,
+    "kind": "wrong",
+    "stored": "cameroon",
+    "correct": "yaounde"
+   },
+   {
+    "record_id": 65,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "shepparton"
+   },
+   {
+    "record_id": 67,
+    "kind": "wrong",
+    "stored": "altona",
+    "correct": "altona_beach"
+   },
+   {
+    "record_id": 68,
+    "kind": "wrong",
+    "stored": "adelaide",
+    "correct": "echuca"
+   },
+   {
+    "record_id": 69,
+    "kind": "extra",
+    "stored": "perth",
+    "correct": "none"
+   },
+   {
+    "record_id": 70,
+    "kind": "extra",
+    "stored": "melbourne",
+    "correct": "none"
+   },
+   {
+    "record_id": 71,
+    "kind": "wrong",
+    "stored": "cameroon",
+    "correct": "yaounde"
+   },
+   {
+    "record_id": 73,
+    "kind": "wrong",
+    "stored": "paris",
+    "correct": "london"
+   },
+   {
+    "record_id": 76,
+    "kind": "wrong",
+    "stored": "melbourne",
+    "correct": "altona_beach"
+   },
+   {
+    "record_id": 80,
+    "kind": "extra",
+    "stored": "denmark",
+    "correct": "none"
+   },
+   {
+    "record_id": 81,
+    "kind": "extra",
+    "stored": "wales",
+    "correct": "none"
+   },
+   {
+    "record_id": 83,
+    "kind": "extra",
+    "stored": "china",
+    "correct": "none"
+   },
+   {
+    "record_id": 84,
+    "kind": "extra",
+    "stored": "australian_capital_territory",
+    "correct": "none"
+   },
+   {
+    "record_id": 85,
+    "kind": "wrong",
+    "stored": "sydney",
+    "correct": "australia"
+   },
+   {
+    "record_id": 86,
+    "kind": "blank",
+    "stored": "none",
+    "correct": "carmel"
+   },
+   {
+    "record_id": 87,
+    "kind": "extra",
+    "stored": "wales",
+    "correct": "none"
+   },
+   {
+    "record_id": 88,
+    "kind": "extra",
+    "stored": "united_kingdom",
+    "correct": "none"
+   },
+   {
+    "record_id": 90,
+    "kind": "wrong",
+    "stored": "malaysia",
+    "correct": "kolkata"
+   },
+   {
+    "record_id": 95,
+    "kind": "wrong",
+    "stored": "europe",
+    "correct": "massachusetts"
+   },
+   {
+    "record_id": 97,
+    "kind": "wrong",
+    "stored": "england",
+    "correct": "west_country"
+   },
+   {
+    "record_id": 99,
+    "kind": "extra",
+    "stored": "europe",
+    "correct": "none"
+   },
+   {
+    "record_id": 101,
+    "kind": "extra",
+    "stored": "adelaide",
+    "correct": "none"
+   },
+   {
+    "record_id": 104,
+    "kind": "wrong",
+    "stored": "sydney",
+    "correct": "mcg"
+   },
+   {
+    "record_id": 105,
+    "kind": "wrong",
+    "stored": "brisbane",
+    "correct": "cape_town"
+   },
+   {
+    "record_id": 106,
+    "kind": "extra",
+    "stored": "wales",
+    "correct": "none"
+   },
+   {
+    "record_id": 107,
+    "kind": "extra",
+    "stored": "jordan",
+    "correct": "none"
+   },
+   {
+    "record_id": 109,
+    "kind": "extra",
+    "stored": "united_kingdom",
+    "correct": "none"
+   },
+   {
+    "record_id": 111,
+    "kind": "wrong",
+    "stored": "united_states",
+    "correct": "new_york"
+   },
+   {
+    "record_id": 112,
+    "kind": "wrong",
+    "stored": "syria",
+    "correct": "mar_a_lago"
+   },
+   {
+    "record_id": 115,
+    "kind": "wrong",
+    "stored": "india",
+    "correct": "bangladesh"
+   },
+   {
+    "record_id": 116,
+    "kind": "wrong",
+    "stored": "havana",
+    "correct": "cuba"
+   },
+   {
+    "record_id": 117,
+    "kind": "wrong",
+    "stored": "beitar_jerusalem",
+    "correct": "jerusalem"
+   },
+   {
+    "record_id": 119,
+    "kind": "wrong",
+    "stored": "england",
+    "correct": "doncaster"
+   }
+  ],
+  "victim_count": [
+   {
+    "record_id": 4,
+    "kind": "blank",
+    "stored": "none",
+    "correct": 8
+   },
+   {
+    "record_id": 12,
+    "kind": "wrong",
+    "stored": 3,
+    "correct": 1
+   },
+   {
+    "record_id": 13,
+    "kind": "extra",
+    "stored": 10,
+    "correct": "none"
+   },
+   {
+    "record_id": 26,
+    "kind": "extra",
+    "stored": 2,
+    "correct": "none"
+   },
+   {
+    "record_id": 33,
+    "kind": "blank",
+    "stored": "none",
+    "correct": 1
+   },
+   {
+    "record_id": 112,
+    "kind": "extra",
+    "stored": 70,
+    "correct": "none"
+   },
+   {
+    "record_id": 115,
+    "kind": "extra",
+    "stored": 26,
+    "correct": "none"
+   }
+  ]
+ }
+}

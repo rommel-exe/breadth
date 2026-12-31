@@ -54,7 +54,7 @@
     "troops",
     "military attack"
    ],
-   "actionRegex": "\\b(?:air ?strikes?|airstrikes?|strikes?\\b(?=[^.]{0,100}\\b(?:cuba|havana|war|missile|missiles|military|troops|air|naval|base|drone|drones|ukraine|russia|israel|iran|gaza|lebanon|syria|yemen|trump|putin|attack|attacks|bomb|bombed|bombing|invasion)\\b)|(?:US|U\\.S\\.|Russian|Ukrainian|Israeli|Iranian|Chinese|American|Turkish|Saudi)\\s+(?:military\\s+)?(?:strikes?|attacks?|bombs?|bombed|bombing|hits?|raids?)|bomb(?:ed|ing|s)?|missiles?|drone (?:attack|strike|incursion)s?|shelling|invasion|military (?:strikes?|operation|attack)|warplanes|troops)",
+   "actionRegex": "\\b(?:air ?strikes?|airstrikes?|strikes?\\b(?=[^.]{0,100}\\b(?:cuba|havana|war|missile|missiles|military|troops|air|naval|base|drone|drones|ukraine|russia|israel|iran|gaza|lebanon|syria|yemen|trump|putin|attack|attacks|bomb|bombed|bombing|invasion)\\b)|(?:US|U\\.S\\.|Russian|Ukrainian|Israeli|Iranian|Chinese|American|Turkish|Saudi)\\s+(?:military\\s+)?(?:strikes?|attacks?|bombs?|bombed|bombing|hits?|raids?)|bomb(?:ed|ing|s)?|missiles?|drone (?:attack|strike|incursion)s?|shelling|invasion|military (?:strikes?|operation|attack)|warplanes|troops|(?:launched|fired|unleashed)\\s+(?:a\\s+)?(?:major\\s+)?barrage)",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:launches?|launched|conducts?|carries? out|ordered|confirms?|hits?|strikes?|kills?)\\s+(?:a\\s+|an\\s+|the\\s+)?(?:air ?strike|strike|missile|attack|drone)?",
     "(?P<subject>(?:US|Russian|Ukrainian|Israeli|Iranian|Afghan|Chadian|Nigerian|US-led)\\s+(?:military|forces|warplanes|troops|jets|aircraft))",
@@ -533,7 +533,7 @@
     "named as",
     "recall"
    ],
-   "actionRegex": "\\b(?:resign(?:ed|s|ation)?|step(?:s|ped)? (?:down|aside)|quit(?:s|ting)?|depart(?:s|ed|ure)?|retire(?:s|d|ment)?|appoint(?:s|ed|ment)?|exit(?:s|ed)?|named (?:new )?(?:coach|ceo|chair|chief|director|president))\\b",
+   "actionRegex": "\\b(?:resign(?:ed|s|ation)?|step(?:s|ped)? (?:down|aside)|quit(?:s|ting)?|depart(?:s|ed|ure)?|retire(?:s|d|ment)?|sack(?:s|ed|ing)?|appoint(?:s|ed|ment)?|exit(?:s|ed)?|named (?:new )?(?:coach|ceo|chair|chief|director|president))\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:resigns?|resigned|steps? down|stepped down|quits?|departs?|departed|retires?|retired|appointed|recalled)",
     "(?:appoints?|appointed|names?|named|recalls?|recalled)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})",
@@ -612,7 +612,7 @@
     "switch",
     "move to"
    ],
-   "actionRegex": "\\b(?:transfer(?:s|red|ring)?|signs? (?:with|for|a|new|deal)|signed (?:with|for|by|a|new|deal)|joins? (?:the|from|as)|joined (?:the|from|as)|move to|switch to|deal worth|lands? [^.]{0,45}deal)\\b",
+   "actionRegex": "\\b(?:transfer(?:s|red|ring)?|signs? (?:with|for|a|new|deal)|signed (?:with|for|by|a|new|deal)|joins? (?:the|from|as)|joined (?:the|from|as)|move to|switch to|deal worth|lands? .{0,90}?deal)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})\\s+(?:signs?|signed|joins?|joined|moves? to|transferred)",
     "(?:signs?|signed|joins?|joined|signing of)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){1,3})"
@@ -686,7 +686,7 @@
     "phishing",
     "scam"
    ],
-   "actionRegex": "\\b(?:cyber ?(?:attacks?|breach(?:es)?|crime)|hack(?:ed|ers|ing)?|data breach|card details|ransomware|phishing|scam(?:s|mers)?)\\b",
+   "actionRegex": "\\b(?:cyber[- ]?(?:attacks?|breach(?:es)?|crime|hacks?)|hack(?:s|ed|ers|ing)?|data breach|card details|ransomware|phishing|scam(?:s|mers)?)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:cyber ?attack|hack|data breach|breach|warns?|apologises?|exposes?)\\b",
     "(?:cyber ?attack|hack|data breach|breach)\\s+(?:on|at|at retailer)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})",
@@ -987,7 +987,7 @@
     "liquidation",
     "administration"
    ],
-   "actionRegex": "\\b(?:profit|loss(?:es)?|revenue|sales|earnings|shares? (?:fall|rise|drop|slump|jump)|market share|box office|turnover|bailout|liquidation|administration)\\b",
+   "actionRegex": "\\b(?:profit|loss(?:es)?|revenue|sales|earnings|shares? (?:fall|rise|drop|slump|jump)|market share|box office|turnover|bailout|liquidation|administration|payday|cash injection|struck a deal|deal worth)\\b",
    "subjectRegexes": [
     "(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})\\s+(?:profit|loss|losses|sales|revenue|earnings|shares|box office|enters?|approves?|bailout|liquidation)\\b",
     "(?:bailout of|liquidation of|administration of|sales at)\\s+(?P<subject>[A-Z][\\w\\'’.-]+(?:\\s+[A-Z][\\w\\'’.-]+){0,3})"

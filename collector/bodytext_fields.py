@@ -189,9 +189,9 @@ def _extract_place(sentences, aliases, weak):
 
 
 def _extract_day(sentences, row, weak):
-    year = str(row.get('published') or row.get('fetchedAt') or '')[:4]
-    if not re.fullmatch(r'\d{4}', year or ''):
-        year = '2026'
+    base = str(row.get('published') or row.get('fetchedAt') or '')[:10]
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', base or ''):
+        base = '2026-12-30'
     title_tokens = {t for t in re.findall(r'[a-z]{4,}', str(row.get('title') or '').lower())
                     if t not in {'with', 'from', 'that', 'this', 'after', 'over', 'says', 'said'}}
     for sent in sentences:
@@ -202,20 +202,24 @@ def _extract_day(sentences, row, weak):
         if m:
             return _field(f'{m.group(1)}-{m.group(2)}-{m.group(3)}', sent, weak)
         m = re.search(r'\b(' + '|'.join(MONTHS) + r')\s+(\d{1,2})(?:st|nd|rd|th)?\b', sent, re.I)
-        if m:
-            return _field(f'{year}-{MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}', sent, weak)
+        if m and not E.date_is_background(sent, m.start()):
+            iso = E._date_near_base(base, MONTHS[m.group(1).lower()], int(m.group(2)))
+            return _field(iso, sent, weak)
         m = re.search(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+(' + '|'.join(MONTHS) + r')\b', sent, re.I)
-        if m:
-            return _field(f'{year}-{MONTHS[m.group(2).lower()]:02d}-{int(m.group(1)):02d}', sent, weak)
+        if m and not E.date_is_background(sent, m.start()):
+            iso = E._date_near_base(base, MONTHS[m.group(2).lower()], int(m.group(1)))
+            return _field(iso, sent, weak)
     return None
 
 
 def _extract_action(sentences, actions, weak):
-    # Use the closed action table on the first three sentences only.
+    # Use the closed action table on the first three sentences only, with the
+    # same context guard as event.py so a stray cue word is not an action.
     for sent in sentences[:3]:
         for act in actions:
             try:
-                if re.search(act['actionRegex'], sent, re.I):
+                m = re.search(act['actionRegex'], sent, re.I)
+                if m and E.action_cue_valid(act['id'], sent, m):
                     return _field(act['id'], sent, weak)
             except re.error:
                 continue

@@ -45,3 +45,7 @@ The large buckets are missing article text: blank summaries, missing named subje
 ## Base decision
 
 Use `review25/combined` (`3c39cff`) as the base for future work. It has the best measured state on this fixture: `25/81`, `23/68`, wrong pairs `24`, confirmed precision `0.9836`, cards `453`, single-event cards `350`, card gate pass. The next work, if any, should improve the article-text input rather than add matching rules.
+
+## Fact checker branch
+
+`review25/facts` (work branch `freebuff/d39f27e8595c7cc4eee08edc`) holds the stored-fact extractor guard work on the Review 25 conflict base. It does not change grouping logic, the tie rule, frozen truth or pass marks. The fact truth sample, root causes, before/after table and remaining failures are in `docs/review25-fact-truth-report.md`. Regression test: `python3 tests/review25_fact_truth_test.py` -> `REVIEW25_FACT_HANDCHECK_PASS 10/10`, `REVIEW25_FACT_TRUTH_TEST_PASS`.

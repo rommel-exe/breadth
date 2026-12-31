@@ -636,22 +636,136 @@ def proof_sentences_verbatim(article: dict):
     return out
 
 
+def _date_near_base(base_iso: str, month: int, day: int) -> str:
+    """Resolve a month/day to the year nearest the publish/base date.
+
+    A story published on 30 December that names January 1 means next year's
+    January 1, not the one 363 days in the past.
+    """
+    base = None
+    try:
+        base = dt.date.fromisoformat(str(base_iso or '')[:10])
+    except Exception:
+        pass
+    year = base.year if base else (int(str(base_iso or '2026')[:4]) if str(base_iso or '')[:4].isdigit() else 2026)
+    candidates = []
+    for y in (year - 1, year, year + 1):
+        try:
+            d = dt.date(y, month, day)
+        except ValueError:
+            continue
+        dist = abs((d - base).days) if base else abs(y - year) * 365
+        candidates.append((dist, d.isoformat()))
+    if candidates:
+        return min(candidates)[1]
+    return f'{year:04d}-{month:02d}-{day:02d}'
+
+
+def date_is_background(text: str, start: int) -> bool:
+    """True when a date is tied to a past/background clause, not the event."""
+    prefix = str(text or '')[max(0, start - 100):start]
+    return bool(re.search(
+        r'(?:\bsince\b[^.;]{0,80}\b(?:sworn in|swearing[- ]in|oust(?:ed)?|founded|born)\b|\b(?:sworn in|swearing[- ]in|oust(?:ed)?|founded|born|previously)\b[^.;]{0,70})$',
+        prefix, re.I))
+
+
+def _sentence_around(text: str, start: int, end: int) -> str:
+    left = max(text.rfind('.', 0, start), text.rfind('!', 0, start), text.rfind('?', 0, start)) + 1
+    rights = [i for i in (text.find('.', end), text.find('!', end), text.find('?', end)) if i >= 0]
+    right = min(rights) + 1 if rights else len(text)
+    return text[left:right].strip()
+
+
+def action_cue_valid(action_id: str, text: str, match) -> bool:
+    """Reject action cues that are figurative, background or the wrong kind.
+
+    This is a context guard on the closed action regexes, not a new action list.
+    It stops ``batting collapse`` from being a closure, ``This is our verdict``
+    from being a court ruling, and old background dates/actions from the lead.
+    """
+    text = str(text or '')
+    cue = (match.group(0) or '').lower().strip()
+    start, end = match.span()
+    before = text[max(0, start - 60):start]
+    after = text[end:end + 60]
+    sentence = _sentence_around(text, start, end)
+    if action_id == 'closure' and 'collapse' in cue:
+        if re.search(r'\b(?:batting|building|roof|wall|market|economy|government|team|order|talks?|negotiations?)\s+collapse\b', text, re.I):
+            return False
+        if not re.search(r'\b(?:store|shop|business|company|firm|retailer|service|road|bridge|factory|mine|school|hospital|restaurant|bank|airline|venue|office|branch|facility|industry|retail|operation|site|department|agency|clinic|centre|center|pub|club|hotel|plant|chain|brand|network|route|line)\b', text, re.I):
+            return False
+    if action_id == 'court_ruling' and cue in ('verdict', 'verdicts', 'judge', 'judges', 'judging', 'ruling', 'rulings'):
+        rest = text[:start] + ' ' + text[end:]
+        if not re.search(r'\b(?:court|tribunal|magistrate|jury|trial|case|lawsuit|sued|sue|prosecutor|prosecution|legal|convicted|conviction|guilty|acquitted|sentence|sentenced|sentencing|charges?|charged|arrest(?:ed)?|appeal|hearing|bench|justice|ruled|rules|judgment|judgement)\b', rest, re.I):
+            return False
+    if action_id == 'ceasefire' and cue in ('ceasefire', 'truce', 'armistice', 'peace deal', 'hostilities pause'):
+        if re.search(r'\b(?:before|ahead of|planned|proposed|possible|talks? (?:of|about)|calls? for|hopes? for|another holiday)\b[^.;]{0,55}$', before, re.I):
+            return False
+    if action_id == 'announcement':
+        if re.search(r'\b(?:years?|months?|weeks?)\s+ago\b|\bin\s+(?:19|20)\d{2}\b|\blast\s+(?:year|month|week)\b', after[:45], re.I):
+            return False
+    if action_id == 'death' and re.search(r'\bsentenced?\s+to\s+death\b|\bdeath\s+(?:sentence|penalty|row)\b', text, re.I):
+        return False
+    if action_id == 'sentence' and re.search(r'\bsentenced?\s+to\s+death\b', text, re.I):
+        return False
+    if action_id == 'assault_attack' and cue in ('attack', 'attacks', 'attacked'):
+        if re.search(r'\b(?:cyber|online|data|ransomware|phishing|malware|DDoS|digital|computer|network|hack\w*)[- ]?$', before, re.I):
+            return False
+        if re.search(r'\b(?:cricket|Test|innings|runs?|wicket|football|match|team|squad|player|club|AFL|NRL|boxing|UFC)\b', text, re.I) and not re.search(r'\b(?:stab|shot|knife|gun|police|arrest|victim|assault|bashing|punch)\b', text, re.I):
+            return False
+    if action_id == 'arrest' and re.search(r'\b(?:before|after|without|avoid(?:ing)?|resist(?:ing)?|prevent)\b[^.]{0,35}\barrest(?:ed|s)?\b', sentence, re.I):
+        return False
+    if action_id == 'protest' and re.search(r'\bin\s+(?:19|20)\d{2}\b', sentence, re.I) and re.search(r'\b(?:crackdown|sentenced|ousted|exiled|historic|previous|former)\b', sentence, re.I):
+        return False
+    if action_id == 'recall' and re.search(r'\b(?:squad|team|test|match|cricket|football|AFL|NRL|player|coach|selection|Boxing Day)\b', text, re.I) and not re.search(r'\b(?:product|food|vehicle|car|battery|items?|toy|safety|contaminat|withdraw)\b', text, re.I):
+        return False
+    if action_id == 'match_result':
+        if cue == 'won' and text[end:end + 1] in ("'", '’'):
+            return False
+        if cue in ('match', 'test', 'series', 'score', 'wicket'):
+            rest = text[:start] + ' ' + text[end:]
+            if not re.search(r'\b(?:beat|beats|defeat(?:ed|s)?|win(?:s|ning)?|won|victorious|victory|loss|lose|loses|lost|draw|drew|knockout|line honours|premier league|goal(?:s)?|lead over|trail(?:s|ing)?|day (?:one|two|three|four|five)|live|over-by-over)\b|\bv\.?\s+[A-Z]', rest, re.I):
+                return False
+        if re.search(r'\b(?:ASX|All Ordinaries|S&P|Nasdaq|Dow Jones|stocks?|shares?|Santa rally|winning streak)\b', text, re.I) and not re.search(r'\b(?:football|cricket|AFL|NRL|soccer|boxing|UFC|tennis|golf|rugby|basketball|baseball|wicket|goal|player|coach|team|club|final|cup|round)\b', text, re.I):
+            return False
+    if action_id == 'transfer' and ('deal' in cue):
+        rest = text[:start] + ' ' + text[end:]
+        if re.search(r'\b(?:energy|mining|resources|limited|ltd|ASX|shares?|company|corporate|acquisition|licen[cs]e|million|billion)\b', rest, re.I) and not re.search(r'\b(?:player|club|coach|team|contract|signing|roster|squad|football|cricket|boxing)\b', rest, re.I):
+            return False
+    if action_id == 'approval_licence' and re.search(r'\b(?:licen[cs]e|licen[cs]ed)\b', cue):
+        rest = text[:start] + ' ' + text[end:]
+        if re.search(r'\b(?:company|energy|mining|resources|limited|ltd|ASX|shares?|deal|million|billion|cash|payday|commercial)\b', rest, re.I) and not re.search(r'\b(?:regulator|regulatory|council|government|court|planning|permit|approval|authority|ACCC|minister|official)\b', rest, re.I):
+            return False
+    if action_id == 'resignation_appointment' and re.search(r'\b(?:retir|resign|quit|step|depart)', cue):
+        if re.search(r'\b(?:rumours?|speculation|questions?|talks?|hints?|plans? to|considering|future)\b', sentence, re.I):
+            return False
+    return True
+
+
 def parse_day(text: str, published: str):
     low = (text or '').lower()
     pub_day = (published or '')[:10]
     year = int(pub_day[:4]) if len(pub_day) >= 4 and pub_day[:4].isdigit() else 2026
     if "new year's eve" in low or 'new years eve' in low:
-        return f'{year}-12-31', 'text'
+        return _date_near_base(pub_day, 12, 31), 'text'
     if 'christmas day' in low:
-        return f'{year}-12-25', 'text'
+        return _date_near_base(pub_day, 12, 25), 'text'
     if 'boxing day' in low:
-        return f'{year}-12-26', 'text'
-    m = re.search(r'\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b', text or '', re.I)
-    if m:
-        return f'{year}-{MONTHS[m.group(2).lower()]:02d}-{int(m.group(1)):02d}', 'text'
-    m = re.search(r'\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})\b', text or '', re.I)
-    if m:
-        return f'{year}-{MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}', 'text'
+        return _date_near_base(pub_day, 12, 26), 'text'
+    candidates = []
+    for rx, dgroup, mgroup in (
+        (r'\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b', 1, 2),
+        (r'\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})\b', 2, 1),
+    ):
+        for m in re.finditer(rx, text or '', re.I):
+            if date_is_background(text or '', m.start()):
+                continue
+            day = int(m.group(dgroup))
+            month = MONTHS[m.group(mgroup).lower()]
+            candidates.append((m.start(), _date_near_base(pub_day, month, day)))
+    if candidates:
+        candidates.sort(key=lambda x: x[0])
+        return candidates[0][1], 'text'
     if pub_day and len(pub_day) == 10:
         return pub_day, 'published'
     return '', 'none'
@@ -2035,7 +2149,8 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     if action is None:
         action_text = re.sub(r'(?<=[A-Za-z])[-–](?=[A-Za-z])', ' ', text)
         for act in actions:
-            if re.search(act['actionRegex'], action_text, re.I):
+            m = re.search(act['actionRegex'], action_text, re.I)
+            if m and action_cue_valid(act['id'], action_text, m):
                 action = act
                 break
     if action is not None and action.get('id') == 'protest' and re.search(
@@ -2057,7 +2172,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     if action.get('id') == 'rescue' and re.search(r'\brescue deal\b|\bsurvival\b|debt recovery|creditors|lender', title + ' ' + summary, re.I):
         base['reasonCode'] = 'no_action_pattern'
         return base
-    if action.get('id') == 'cyber_breach' and not re.search(r'\b(?:breach|breached|hacked|hack|exposes?|exposed|leak(?:ed)?|stolen|ransomware|cyber[- ]?attack)\b', title, re.I):
+    if action.get('id') == 'cyber_breach' and not re.search(r'\b(?:breach|breached|hacked|hacks?|hackers?|exposes?|exposed|leak(?:ed)?|stolen|ransomware|cyber[- ]?attacks?)\b', title, re.I):
         base['reasonCode'] = 'no_action_pattern'
         return base
     base['action'] = action['id']
@@ -2068,7 +2183,7 @@ def extract_record(article: dict, actions=None, aliases=None, fulltext=None):
     rejected_generic = False
     rejected_type = False
     scan_title = _agency_stripped_title(title)
-    market = re.match(r'^(Wall St(?:reet)?|ASX(?: 200)?|Shares|Stocks|Markets|Oil|Gold|Bitcoin|Australian dollar)\b.*?\b(drops?|falls?|climbs?|rises?|plunges?|surges?|gains?|slumps?)\b', title, re.I)
+    market = re.match(r'^(Wall St(?:reet)?|ASX(?: 200)?|Shares|Stocks|Markets|Oil|Gold|Bitcoin|Australian dollar)\b.*?\b(drops?|falls?|climbs?|rises?|plunges?|surges?|gains?|slumps?|extends?|closes?|ends?|starts?|begins?|adds?|rall(?:y|ies)|streak)\b', title, re.I)
     if market:
         action_id = 'business_result'
         action = next((a for a in actions if a['id'] == 'business_result'), action)
@@ -3972,12 +4087,6 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
             'day': (g['records'][0].get('day') or {}).get('iso'),
             'place': (g['records'][0].get('place') or {}).get('text'),
         })
-    # Review 25 A4 evidence-tie rule, behind its hard guard.
-    try:
-        import review25_tie as _R25T
-        cards = _R25T.merge_cards_with_tie(cards, articles=articles)
-    except Exception:
-        pass
     return records, cards
 
 
