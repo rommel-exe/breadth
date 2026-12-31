@@ -1,8 +1,8 @@
 {
   "status": "warn",
-  "healthy": 7,
+  "healthy": 8,
   "total": 12,
-  "flagged": 5,
+  "flagged": 4,
   "rejected": 1,
   "outlets": [
     {
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -80,7 +80,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,28 +112,25 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
-      "backup429": 4,
+      "backup429": 5,
       "backup429Day": "2026-12-31"
     },
     {
       "outlet": "herald-sun",
       "name": "Herald Sun",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
-      "backup429": 5,
+      "backup429": 6,
       "backup429Day": "2026-12-31"
     },
     {
@@ -150,9 +147,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
-      "backup429": 6,
+      "backup429": 7,
       "backup429Day": "2026-12-31"
     },
     {
@@ -169,9 +166,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
-      "backup429": 6,
+      "backup429": 7,
       "backup429Day": "2026-12-31"
     },
     {
@@ -181,16 +178,16 @@
       "healthy": false,
       "rejected": 0,
       "issues": [
-        "Main feed failed: ParseError: not well-formed (invalid token): line 1, column 41",
-        "Merged total 3 items is under 15"
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
       ],
       "sourceNote": null,
-      "mainFeedFailed": true,
+      "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
-      "backup429": 6,
+      "backup429": 7,
       "backup429Day": "2026-12-31"
     },
     {
@@ -207,9 +204,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-30T22:31:07Z",
+      "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
-      "backup429": 6,
+      "backup429": 7,
       "backup429Day": "2026-12-31"
     }
   ]
