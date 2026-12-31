@@ -376,6 +376,10 @@ def run_pipeline(
     backfill: bool = False,
 ) -> dict:
     """Fetch selected body text and write the daily sidecar and run report."""
+    # The collect step sets BREADTH_DEFER_BODYTEXT=1 so it commits the stories
+    # first; the workflow then runs this pipeline in its own step.
+    if str(os.environ.get('BREADTH_DEFER_BODYTEXT') or '') == '1':
+        return {}
     if now is None:
         now = datetime.now(timezone.utc)
     if now.tzinfo is None:

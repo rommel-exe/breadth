@@ -41,9 +41,12 @@ jobs:
           python-version: "3.12"
 
       - name: Collect new headlines and update feed health
+        env:
+          BREADTH_DEFER_BODYTEXT: "1"
         run: python collector/collect.py
 
       - name: Commit updated feed data
+        id: commit-stories
         run: |
           # The collector step above writes the shard index, story shards,
           # health and run history before this step runs.
@@ -79,3 +82,38 @@ jobs:
       - name: Enforce feed health
         if: always()
         run: python collector/collect.py --check-health
+
+      # Body text runs after the story commit, so a slow or failed text fetch
+      # can never delay or lose the stories. Its own budget is 180 seconds.
+      - name: Fetch body text for fresh links
+        if: ${{ !cancelled() && steps.commit-stories.outcome == 'success' }}
+        run: python collector/bodytext_pipeline.py
+
+      - name: Commit body text
+        if: ${{ !cancelled() && steps.commit-stories.outcome == 'success' }}
+        run: |
+          test -s docs/review25-bodytext-pipeline.md
+          git add -A docs/data/bodytext docs/review25-bodytext-pipeline.md
+          if git diff --cached --quiet -- docs/data/bodytext docs/review25-bodytext-pipeline.md; then
+            echo "No body text changes."
+            exit 0
+          fi
+          git config user.name "breadth-bot"
+          git config user.email "breadth-bot@users.noreply.github.com"
+          git commit -m "Update body text sidecar and run summary"
+          attempt=1
+          max_attempts=3
+          while [ "$attempt" -le "$max_attempts" ]; do
+            git pull --rebase origin main
+            if git push; then
+              echo "Push succeeded on attempt $attempt of $max_attempts."
+              exit 0
+            fi
+            if [ "$attempt" -eq "$max_attempts" ]; then
+              echo "Push failed after $max_attempts attempts."
+              exit 1
+            fi
+            echo "Push rejected; pulling and retrying (attempt $((attempt + 1)) of $max_attempts)."
+            sleep "${PUSH_RETRY_SLEEP:-2}"
+            attempt=$((attempt + 1))
+          done
