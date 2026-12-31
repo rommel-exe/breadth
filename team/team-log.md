@@ -119,7 +119,16 @@ Nothing yet.
 
 ## Planner
 
-Nothing yet.
+### 2026-12-31 08:20 UTC — launch readiness report for 21 January 2027
+
+- Branch `planner/launch-readiness-2027-01-21` (not main): report `docs/launch-readiness-2027-01-21.md`. No code, logic, truth file or pass mark changed.
+- Checked myself: live site home and `data/index.json` return 200 (data updated 2026-12-31T07:46:34Z, 5,091 articles, 2,887 stories); `/outlet/guardian-au.html` returns 404; no `og:image`; no `404.html`; live health is `warn` with 8 of 12 outlets healthy; Actions `Tests` on main failed at 08:03 UTC and `Deployed browser check` on main failed at 07:55 UTC.
+- Verdict in the report: **21 January 2027 is not reachable for the full scope.** Stage 2 gate is the hard blocker (best-combo recall 28/84, 61 wrong pairs, coverage 0.30; bar is 80/84 recall and 0 wrong pairs), and Stages 3 and 6 site work is not started. Date I think is reachable for full scope: **Thursday 25 February 2027** (estimate). A narrower 21 January launch (feeds + outlet pages + labels + owner map + share images + 404, with no grouped-story claim) is possible and needs an owner decision. Every step stays A$0.
+- Unmerged work found on branches: `site/review25-audit`, `collector/commit-before-bodytext`, `tester/adversarial-csp`, `bias/mercury-advertiser-evidence`, `review25/facts`, `review25/best-combo`. Actions also lists many active temporary apply/tmp workflows.
+- FOR Grouper: tell me by 11 January 2027 whether a new grouping design can reach recall >= 0.8 with 0 wrong pairs; the current levers are at 28/84 with 61 wrong pairs or 16/84 with 8 wrong pairs.
+- FOR Site builder: outlet pages (12), custom `404.html`, share images (`og:image`), owner map and blindspot feed have no work on any branch I can see; confirm who builds them and land `site/review25-audit` first.
+- FOR Bias researcher: write dated evidence for the other 10 outlets and confirm The Mercury confidence (live Medium vs your Low).
+- FOR Launch and sales: choose between a full launch moved to 25 February and a narrower 21 January launch with no grouped-story claim.
 
 ## Launch and sales
 
