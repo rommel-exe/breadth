@@ -11,11 +11,7 @@
     "Alleged Xmas intruder rescued after chase"
    ],
    "expectedSharedFields": [
-    [
-     "santa",
-     "wannabe",
-     "jumping"
-    ],
+    [],
     []
    ],
    "links": 7
@@ -30,14 +26,14 @@
    ],
    "expectedSharedFields": [
     [
-     "david",
-     "jones",
-     "close"
-    ],
-    [
      "department",
      "store",
      "giant"
+    ],
+    [
+     "david",
+     "jones",
+     "close"
     ]
    ],
    "links": 2
@@ -58,7 +54,11 @@
      "disgraced",
      "bachelor"
     ],
-    []
+    [
+     "markoski",
+     "finally",
+     "broken"
+    ]
    ],
    "links": 3
   },
@@ -75,9 +75,9 @@
    "expectedSharedFields": [
     [],
     [
-     "retailers",
-     "increasingly",
-     "forced"
+     "nation",
+     "economy",
+     "teetering"
     ]
    ],
    "links": 4
@@ -86,7 +86,7 @@
    "group": 5,
    "cardId": "",
    "merged": false,
-   "diagnosis": "vetoed:place_conflict",
+   "diagnosis": "no_candidate:time_window",
    "headlines": [
     "Arrest made after body found in home",
     "Cooma, NSW: Murder charge laid after elderly man\u2019s body found in chest freezer",
@@ -99,6 +99,7 @@
    ],
    "expectedSharedFields": [
     [
+     "freezer",
      "remains"
     ],
     [
@@ -126,7 +127,7 @@
     [
      "chariot",
      "resources",
-     "eyeing"
+     "closer"
     ]
    ],
    "links": 4
@@ -166,7 +167,8 @@
    ],
    "expectedSharedFields": [
     [
-     "bat"
+     "bat",
+     "strike"
     ],
     [
      "bat"
@@ -209,13 +211,13 @@
     [
      "spear_gun",
      "gun",
-     "knife",
-     "jeep"
+     "knife"
     ],
     [
      "spear_gun",
      "gun",
-     "knife"
+     "knife",
+     "jeep"
     ]
    ],
    "links": 8
@@ -234,9 +236,9 @@
    ],
    "expectedSharedFields": [
     [
-     "demonstrators",
-     "clashed",
-     "leader"
+     "israeli",
+     "prime",
+     "minister"
     ],
     [
      "thousands",
@@ -333,9 +335,9 @@
    ],
    "expectedSharedFields": [
     [
-     "legendary",
-     "dustin",
-     "poirier"
+     "retired",
+     "former",
+     "interim"
     ],
     [
      "legendary",
@@ -361,8 +363,8 @@
     ],
     [
      "convicted",
-     "triple",
-     "murderer"
+     "mushroom",
+     "killer"
     ]
    ],
    "links": 3
@@ -377,12 +379,12 @@
     "Customers thrown lifeline after $11m blunder"
    ],
    "expectedSharedFields": [
-    [],
     [
      "customers",
      "camper",
      "trailer"
-    ]
+    ],
+    []
    ],
    "links": 4
   },
@@ -399,7 +401,11 @@
     "Loved the first Harry Potter film? The new show does it better"
    ],
    "expectedSharedFields": [
-    [],
+    [
+     "millions",
+     "spent",
+     "excitement"
+    ],
     [
      "story",
      "wizard",
@@ -423,9 +429,9 @@
      "allegedly"
     ],
     [
-     "queensland",
-     "chain",
-     "events"
+     "officer",
+     "chasing",
+     "allegedly"
     ]
    ],
    "links": 5
@@ -452,7 +458,7 @@
   },
   {
    "group": 25,
-   "cardId": "ev_1e2afe4c8d04",
+   "cardId": "anchor_5",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -485,9 +491,9 @@
      "linkedin"
     ],
     [
-     "photo",
-     "posted",
-     "linkedin"
+     "fined",
+     "bizarre",
+     "stunt"
     ]
    ],
    "links": 4
@@ -544,12 +550,13 @@
    ],
    "expectedSharedFields": [
     [
-     "remains"
-    ],
-    [
      "warning",
      "aboriginal",
      "torres"
+    ],
+    [
+     "boat",
+     "boat_capsize"
     ]
    ],
    "links": 40
@@ -617,15 +624,11 @@
     "\u2018We\u2019re going to take our time\u2019: FA boss reveals Popovic replacement plan"
    ],
    "expectedSharedFields": [
+    [],
     [
-     "coach",
-     "contracted",
-     "until"
-    ],
-    [
-     "great",
-     "surprise",
-     "socceroos"
+     "deputy",
+     "chief",
+     "executive"
     ]
    ],
    "links": 19
@@ -646,9 +649,9 @@
      "quite"
     ],
     [
-     "australian",
-     "prime",
-     "minister"
+     "maxwell",
+     "known",
+     "voice"
     ]
    ],
    "links": 6
@@ -664,14 +667,14 @@
    ],
    "expectedSharedFields": [
     [
-     "nationalist",
-     "views",
-     "president"
-    ],
-    [
      "serbia",
      "radomir",
      "saicic"
+    ],
+    [
+     "nationalist",
+     "views",
+     "president"
     ]
    ],
    "links": 2
@@ -687,13 +690,13 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
-     "strike"
-    ],
-    [
      "certainly",
      "scepticism",
      "american"
+    ],
+    [
+     "missile",
+     "strike"
     ]
    ],
    "links": 2
@@ -710,15 +713,11 @@
     "Thousands without power as wild weather smashes NSW, Victoria on Christmas Eve"
    ],
    "expectedSharedFields": [
+    [],
     [
      "destructive",
      "winds",
      "major"
-    ],
-    [
-     "thousands",
-     "households",
-     "remain"
     ]
    ],
    "links": 4
@@ -732,12 +731,12 @@
     "Dog slashed with machete during wild brawl in Orange, NSW"
    ],
    "expectedSharedFields": [
+    [],
     [
      "lacerations",
      "teenage",
      "allegedly"
-    ],
-    []
+    ]
    ],
    "links": 4
   },
@@ -773,14 +772,12 @@
    ],
    "expectedSharedFields": [
     [
+     "car"
+    ],
+    [
      "football",
      "community",
      "chorus"
-    ],
-    [
-     "oakleigh",
-     "chargers",
-     "captain"
     ]
    ],
    "links": 4
@@ -804,14 +801,14 @@
    ],
    "expectedSharedFields": [
     [
-     "running",
-     "buyer",
-     "collapsed"
+     "monday",
+     "marks",
+     "david"
     ],
     [
-     "everything",
-     "kitchen",
-     "shoppers"
+     "sunshine",
+     "coast",
+     "retail"
     ]
    ],
    "links": 13
@@ -830,14 +827,14 @@
    ],
    "expectedSharedFields": [
     [
-     "marcus",
-     "rashford",
-     "first"
+     "manchester",
+     "united",
+     "moved"
     ],
     [
-     "marcus",
-     "rashford",
-     "first"
+     "premier",
+     "league",
+     "updates"
     ]
    ],
    "links": 6
@@ -862,10 +859,10 @@
    ],
    "expectedSharedFields": [
     [
-     "missile"
+     "strike"
     ],
     [
-     "missile"
+     "strike"
     ]
    ],
    "links": 15
@@ -881,7 +878,9 @@
    ],
    "expectedSharedFields": [
     [
-     "gun"
+     "mitchell",
+     "starc",
+     "striking"
     ],
     [
      "gun"
@@ -962,6 +961,7 @@
    ],
    "expectedSharedFields": [
     [
+     "missile",
      "strike"
     ],
     [
@@ -980,12 +980,12 @@
     "Police track rider through Sunnybank Hills, Calamvale and Acacia Ridge before tunnel escape"
    ],
    "expectedSharedFields": [
-    [],
     [
      "underway",
      "sunday",
      "evening"
-    ]
+    ],
+    []
    ],
    "links": 7
   },
@@ -1027,9 +1027,9 @@
    ],
    "expectedSharedFields": [
     [
-     "updates",
-     "centurion",
-     "start"
+     "south",
+     "africa",
+     "reach"
     ],
     [
      "captain",
@@ -1064,7 +1064,7 @@
   },
   {
    "group": 50,
-   "cardId": "ev_1e2afe4c8d04",
+   "cardId": "anchor_5",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -1095,10 +1095,10 @@
    ],
    "expectedSharedFields": [
     [
-     "strike",
      "data_breach"
     ],
     [
+     "strike",
      "data_breach"
     ]
    ],
@@ -1106,7 +1106,7 @@
   },
   {
    "group": 52,
-   "cardId": "ev_c2cae34a7cf0",
+   "cardId": "anchor_14",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -1119,6 +1119,7 @@
      "data_breach"
     ],
     [
+     "strike",
      "data_breach"
     ]
    ],
@@ -1151,6 +1152,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1172,9 +1174,9 @@
      "landed"
     ],
     [
-     "sydney",
-     "roosters",
-     "landed"
+     "reigning",
+     "premiers",
+     "fullback"
     ]
    ],
    "links": 7
@@ -1199,9 +1201,9 @@
    ],
    "expectedSharedFields": [
     [
-     "brettig",
-     "collins",
-     "analyse"
+     "australia",
+     "changes",
+     "boxing"
     ],
     []
    ],
@@ -1239,12 +1241,12 @@
     "\u2018Got into bed with Labor\u2019: One Nation sinks Jess Wilson\u2019s bail bill on Christmas Eve"
    ],
    "expectedSharedFields": [
-    [],
     [
-     "adult",
-     "crime",
-     "legislation"
-    ]
+     "attorney",
+     "general",
+     "accuses"
+    ],
+    []
    ],
    "links": 5
   },
@@ -1273,23 +1275,23 @@
   },
   {
    "group": 59,
-   "cardId": "",
-   "merged": false,
-   "diagnosis": "field_absent_both",
+   "cardId": "anchor_1",
+   "merged": true,
+   "diagnosis": "merged",
    "headlines": [
     "First trailer for The Legend of Zelda movie released",
     "Trailer confirms Sam Neill's posthumous Zelda role"
    ],
    "expectedSharedFields": [
     [
-     "initial",
-     "trailer",
-     "action"
-    ],
-    [
      "neill",
      "final",
      "rhoam"
+    ],
+    [
+     "initial",
+     "trailer",
+     "action"
     ]
    ],
    "links": 2
@@ -1307,14 +1309,14 @@
    ],
    "expectedSharedFields": [
     [
-     "aussie",
-     "tennis",
-     "favourite"
+     "jelena",
+     "dokic",
+     "announced"
     ],
     [
-     "australian",
-     "tennis",
-     "jelena"
+     "jelena",
+     "dokic",
+     "announced"
     ]
    ],
    "links": 8
@@ -1336,13 +1338,13 @@
    "expectedSharedFields": [
     [
      "president",
-     "trump",
-     "plans"
+     "donald",
+     "trump"
     ],
     [
      "president",
-     "congress",
-     "approved"
+     "trump",
+     "plans"
     ]
    ],
    "links": 7
@@ -1358,11 +1360,15 @@
     "KPMG global chiefs back bailout of scandal-hit Australian offshoot"
    ],
    "expectedSharedFields": [
-    [],
     [
      "approved",
      "emergency",
      "funding"
+    ],
+    [
+     "international",
+     "chiefs",
+     "approved"
     ]
    ],
    "links": 4
@@ -1409,11 +1415,14 @@
    ],
    "expectedSharedFields": [
     [
-     "missile",
-     "strike"
+     "president",
+     "pursuing",
+     "another"
     ],
     [
-     "strike"
+     "prospect",
+     "conflict",
+     "alarmed"
     ]
    ],
    "links": 46
@@ -1434,9 +1443,9 @@
      "series"
     ],
     [
-     "mounting",
-     "speculation",
-     "australia"
+     "smith",
+     "taken",
+     "series"
     ]
    ],
    "links": 3
@@ -1476,9 +1485,9 @@
    ],
    "expectedSharedFields": [
     [
-     "beyond",
-     "valley",
-     "festivalgoers"
+     "festivalgoers",
+     "outraged",
+     "pocket"
     ],
     [
      "beyond",
@@ -1490,7 +1499,7 @@
   },
   {
    "group": 67,
-   "cardId": "ev_4604519b6e5f",
+   "cardId": "anchor_35",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -1549,7 +1558,6 @@
      "fire"
     ],
     [
-     "ute",
      "fire"
     ]
    ],
@@ -1662,9 +1670,9 @@
   },
   {
    "group": 75,
-   "cardId": "",
-   "merged": false,
-   "diagnosis": "field_absent_both",
+   "cardId": "anchor_10",
+   "merged": true,
+   "diagnosis": "merged",
    "headlines": [
     "Ex-social media star Paul suffers another brutal defeat",
     "Jake Paul vows to fight on after \u2018embarrassing\u2019 knockout loss to Doumb\u00e9",
@@ -1673,14 +1681,14 @@
    ],
    "expectedSharedFields": [
     [
-     "suffered",
-     "stunning",
-     "knockout"
-    ],
-    [
      "concussion",
      "protocol",
      "defeat"
+    ],
+    [
+     "suffered",
+     "stunning",
+     "knockout"
     ]
    ],
    "links": 4
@@ -1811,10 +1819,14 @@
    ],
    "expectedSharedFields": [
     [
-     "strike"
+     "president",
+     "pursuing",
+     "another"
     ],
     [
-     "strike"
+     "prospect",
+     "conflict",
+     "alarmed"
     ]
    ],
    "links": 97
@@ -1846,6 +1858,7 @@
     ],
     [
      "jet_ski",
+     "plane",
      "jetski"
     ]
    ],
@@ -1871,14 +1884,14 @@
    ],
    "expectedSharedFields": [
     [
-     "running",
-     "buyer",
-     "collapsed"
+     "monday",
+     "marks",
+     "david"
     ],
     [
-     "everything",
-     "kitchen",
-     "shoppers"
+     "sunshine",
+     "coast",
+     "retail"
     ]
    ],
    "links": 15
@@ -1916,19 +1929,20 @@
    ],
    "expectedSharedFields": [
     [
-     "remains"
-    ],
-    [
      "warning",
      "aboriginal",
      "torres"
+    ],
+    [
+     "boat",
+     "boat_capsize"
     ]
    ],
    "links": 40
   },
   {
    "group": 84,
-   "cardId": "ev_1e2afe4c8d04",
+   "cardId": "anchor_5",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -1974,7 +1988,7 @@
   },
   {
    "group": 86,
-   "cardId": "ev_c2cae34a7cf0",
+   "cardId": "anchor_14",
    "merged": true,
    "diagnosis": "merged",
    "headlines": [
@@ -1987,25 +2001,26 @@
      "data_breach"
     ],
     [
+     "strike",
      "data_breach"
     ]
    ],
    "links": 3
   }
  ],
- "recallReal84": 32,
+ "recallReal84": 34,
  "realGroups": 81,
- "recall68": 29,
+ "recall68": 31,
  "realGroups68": 68,
  "diagnosisCounts": {
   "field_missing_one_side": 8,
-  "field_absent_both": 8,
-  "vetoed:place_conflict": 9,
+  "field_absent_both": 6,
+  "no_candidate:time_window": 4,
   "field_conflict:action": 7,
+  "vetoed:place_conflict": 8,
   "vetoed:piece_live_blog": 6,
   "vetoed:piece_opinion": 5,
   "no_candidate:no_shared_identity": 1,
-  "no_candidate:time_window": 3,
   "vetoed:event_kind": 2
  }
 }

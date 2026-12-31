@@ -21,9 +21,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SIDECAR_DIR = ROOT / 'docs' / 'data' / 'bodytext'
 DEFAULT_DF_CAP = 20
 DEFAULT_MIN_SHARED = 2
-# Round 7 selected setting: mutual best, min shared 2, df cap 10, weight off.
-ANCHOR_SETTING = {'minSharedAnchors': 2, 'dfCap': 10, 'weightAnchors': False}
-ANCHOR_WIRED = False
+# Round 8 selected setting: mutual best, min shared 2, df cap 10, weight off,
+# digest articles excluded from joins, specific-place conflict veto on.
+ANCHOR_SETTING = {'minSharedAnchors': 2, 'dfCap': 10, 'weightAnchors': False,
+                  'excludeDigests': True, 'specificPlaceVeto': True}
+ANCHOR_WIRED = True
 
 OUTLET_NAMES = {
     'advertiser': 'The Advertiser', 'afr': 'Australian Financial Review',

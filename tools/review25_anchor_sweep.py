@@ -61,6 +61,7 @@ def fast_score(articles, records, variant_cards, stories, truth_path):
     multi = [c for c in variant_cards
              if len(c.get('outlets') or []) >= 2]
     raw_wrong = corrected = total_pairs = 0
+    wrong_keys = []
     largest = max_outlet = bad_gate = 0
     def norm_title(r):
         return ' '.join(re.findall(r'[a-z0-9]+',
@@ -102,6 +103,9 @@ def fast_score(articles, records, variant_cards, stories, truth_path):
                     wrong = (verdict == 'wrong') if tv is None else (tv == 'wrong')
                     if wrong:
                         corrected += 1
+                        pkey = tuple(sorted((a['articleLink'], b['articleLink'])))
+                        if pkey not in wrong_keys:
+                            wrong_keys.append(pkey)
     finally:
         C.signals = orig_signals
 
@@ -141,6 +145,7 @@ def fast_score(articles, records, variant_cards, stories, truth_path):
         'recall81': recalled, 'groups81': len(grows),
         'recall68': recalled68, 'groups68': len(grows68),
         'wrongCorrected': corrected, 'wrongRaw': raw_wrong,
+        'wrongPairIds': ['|'.join(k) for k in sorted(wrong_keys)],
         'cards': len(multi), 'mergedPairs': total_pairs,
         'largestComponent': largest, 'maxOutlet': max_outlet,
         'cardGateBad': bad_gate,

@@ -44,9 +44,10 @@ if str(ROOT / 'tools') not in sys.path:
     sys.path.insert(0, str(ROOT / 'tools'))
 
 import anchors as A  # noqa: E402
+import digest as D  # noqa: E402
 import event as E  # noqa: E402
 import split_mixed_cards as SPLIT  # noqa: E402
-from place_hierarchy import normalize_place_key, place_known, places_conflict  # noqa: E402
+from place_hierarchy import normalize_place_key, place_known, places_conflict, PLACE_PARENT  # noqa: E402
 
 TITLE_STOP_WORDS = {
     'the', 'and', 'for', 'with', 'from', 'after', 'before', 'into', 'over',
@@ -68,6 +69,32 @@ def _place_veto(a, b):
         return False
     # Veto only when every known place pair genuinely conflicts (neither
     # ancestor nor equal).  One compatible pair keeps the pair open.
+    return all(places_conflict(ka, kb) for ka in pa for kb in pb)
+
+
+SPECIFIC_BROAD_PLACES = {
+    'africa', 'asia', 'europe', 'north_america', 'south_america',
+    'oceania', 'antarctica', 'caribbean', 'middle_east', 'sea',
+}
+
+
+def _specific_places(rec):
+    """Known country/region/city keys, excluding broad continent parents."""
+    out = []
+    for k in SPLIT.record_place_keys(rec):
+        key = normalize_place_key(k)
+        if not key or key in SPECIFIC_BROAD_PLACES:
+            continue
+        if key in PLACE_PARENT and place_known(key):
+            out.append(key)
+    return sorted(set(out))
+
+
+def _specific_place_conflict(a, b):
+    """True when both sides name specific places and every pair conflicts."""
+    pa, pb = _specific_places(a), _specific_places(b)
+    if not pa or not pb:
+        return False
     return all(places_conflict(ka, kb) for ka in pa for kb in pb)
 
 
@@ -185,7 +212,9 @@ def _stable_wrong_pairs(R25M, cards, truth, hand_map):
 def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
                         df_cap=A.DEFAULT_DF_CAP, enforce_guard=True,
                         anchor_index=None, docs_by_id=None, documents=None,
-                        weight_anchors=True):
+                        weight_anchors=True, exclude_digests=True,
+                        digest_map=None, digest_medians=None,
+                        specific_place_veto=True):
     if not cards:
         return cards
     cards = copy.deepcopy(cards)
@@ -199,6 +228,14 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
         docs_by_id = {d['id']: d for d in documents}
     if anchor_index is None:
         anchor_index = A.build_anchor_index(documents, df_cap=df_cap)
+    if exclude_digests:
+        if digest_map is None:
+            digest_map, _dmeta = D.score_documents(
+                documents, medians=digest_medians)
+        digest_links = {k for k, v in digest_map.items()
+                        if (v.get('isDigest') if isinstance(v, dict) else bool(v))}
+    else:
+        digest_links = set()
 
     # Map article link to card index and record.
     rec_by_link = {}
@@ -252,9 +289,15 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
         ra, rb = rec_by_link.get(la), rec_by_link.get(lb)
         if not ra or not rb:
             continue
-        # Veto rule is applied first.
+        if exclude_digests and (la in digest_links or lb in digest_links):
+            veto_counts['digest_join'] += 1
+            continue
+        # Place veto is applied first, before the day window and other checks.
         if _place_veto(ra, rb):
             veto_counts['place_veto'] += 1
+            continue
+        if specific_place_veto and _specific_place_conflict(ra, rb):
+            veto_counts['specific_place_veto'] += 1
             continue
         if not E.within_event_window(ra, rb):
             veto_counts['day_window'] += 1
@@ -440,6 +483,11 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
         'minSharedAnchors': min_shared,
         'dfCap': df_cap,
         'weightAnchors': bool(weight_anchors),
+        'excludeDigests': bool(exclude_digests),
+        'digestArticleCount': len(digest_links),
+        'specificPlaceVeto': bool(specific_place_veto),
+        'specificPlaceVetoCount': veto_counts.get('specific_place_veto', 0),
+        'digestJoinVetoCount': veto_counts.get('digest_join', 0),
         'candidatePairs': len(candidates),
         'mutualEdges': len(mutual_edges),
         'acceptedEdges': len(accepted_pairs),

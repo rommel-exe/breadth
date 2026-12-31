@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT / 'collector'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import anchors as A  # noqa: E402
 import review25_anchor_merge as AM  # noqa: E402
+import digest as D  # noqa: E402
 
 
 def doc(did, title, body='', summary='', outlet=None, outlet_name=''):
@@ -172,14 +173,16 @@ def _card(cid, records):
     }
 
 
-def _run_merge(cards, min_shared=2, df_cap=20, weight_anchors=True):
+def _run_merge(cards, min_shared=2, df_cap=20, weight_anchors=True,
+               exclude_digests=True, specific_place_veto=True):
     docs = AM.build_documents(cards)
     index = A.build_anchor_index(docs, df_cap=df_cap)
     docs_by_id = {d['id']: d for d in docs}
     out = AM.merge_cards_anchors(
         cards, min_shared=min_shared, df_cap=df_cap,
         enforce_guard=False, anchor_index=index, docs_by_id=docs_by_id,
-        weight_anchors=weight_anchors)
+        weight_anchors=weight_anchors, exclude_digests=exclude_digests,
+        specific_place_veto=specific_place_veto)
     return out, dict(AM.LAST_GUARD)
 
 
@@ -247,6 +250,82 @@ def merge_shape_cases():
     assert len(out) == 3, ('component_limit_final_cards', len(out), g)
     names.append('component_limit_accepts_19_refuses_2')
     names.append('component_limit_largest_40_outlet_ok')
+
+    # Round 8 digest cases.
+    digest_card = _card('digest-d', [_rec(
+        'digest-d',
+        'Zorblax Quux and Velmora Kx briefing: attack killed three, '
+        'arrested in Russia and Ukraine', 'og')])
+    plain_card = _card('plain-a', [_rec(
+        'plain-a', 'Zorblax Quux and Velmora Kx report wins', 'op')])
+    scored, _meta = D.score_documents([
+        {'id': 'digest-d', 'title': digest_card['records'][0]['title'],
+         'summary': '', 'body': '', 'outlet': 'og'},
+        {'id': 'plain-a', 'title': plain_card['records'][0]['title'],
+         'summary': '', 'body': '', 'outlet': 'op'},
+    ])
+    assert scored['digest-d']['isDigest'] is True, scored['digest-d']
+    assert scored['plain-a']['isDigest'] is False, scored['plain-a']
+    out, g = _run_merge([digest_card, plain_card], min_shared=2,
+                        df_cap=20, exclude_digests=True)
+    assert len(out) == 2 and g.get('acceptedEdges') == 0, ('digest_must_not_join', g)
+    assert g.get('digestJoinVetoCount', 0) >= 1, ('digest_veto_count', g)
+    out2, g2 = _run_merge([digest_card, plain_card], min_shared=2,
+                          df_cap=20, exclude_digests=False)
+    assert len(out2) == 1, ('digest_would_join_without_exclusion', g2)
+    names.append('digest_article_must_not_join')
+    names.append('digest_only_bridge_does_not_join_real_stories')
+
+    bridge_a = _card('bridge-a', [_rec(
+        'bridge-a', 'Zorblax Quux and Velmora Kx and Sable Ryn report wins',
+        'oa')])
+    bridge_d = _card('bridge-d', [_rec(
+        'bridge-d',
+        'Zorblax Quux and Velmora Kx and Sable Ryn and Brindle Nox and '
+        'Quill Vex briefing: attack killed three, arrested in Russia and Ukraine',
+        'od')])
+    bridge_c = _card('bridge-c', [_rec(
+        'bridge-c', 'Brindle Nox and Quill Vex report wins', 'oc')])
+    out, g = _run_merge([bridge_a, bridge_d, bridge_c], min_shared=2,
+                        df_cap=20, exclude_digests=True)
+    assert len(out) == 3 and g.get('acceptedEdges') == 0, (
+        'digest_bridge_blocked', g)
+    out_all, g_all = _run_merge([bridge_a, bridge_d, bridge_c], min_shared=2,
+                                df_cap=20, exclude_digests=False)
+    by_link = {r['articleLink']: c['id'] for c in out_all
+               for r in c.get('records') or []}
+    assert by_link['bridge-a'] != by_link['bridge-c'], (
+        'digest_bridge_never_connects_real_stories', by_link, g_all)
+    names.append('digest_bridge_keeps_real_stories_split')
+
+    # Shared parent Europe versus Ukraine: parent contains child, not a conflict.
+    eu = _rec('eu-a', 'Zorblax Quux and Velmora Kx report wins', 'oe')
+    eu['place'] = {'key': 'europe', 'text': 'Europe', 'type': 'place'}
+    ua = _rec('ua-b', 'Zorblax Quux and Velmora Kx report wins', 'ou')
+    ua['place'] = {'key': 'ukraine', 'text': 'Ukraine', 'type': 'country'}
+    out, g = _run_merge([_card('eu-c', [eu]), _card('ua-c', [ua])],
+                        min_shared=2, df_cap=20, specific_place_veto=True)
+    assert len(out) == 1, ('shared_parent_europe_ukraine_allowed', g)
+    names.append('shared_parent_europe_ukraine_allowed')
+
+    # Specific conflict Ukraine versus Russia, with Europe shared as parent.
+    # Old place veto stays open because Europe matches; specific veto closes it.
+    uk = _rec('uk-a', 'Zorblax Quux and Velmora Kx report wins', 'ouk')
+    uk['_eventFields'] = {'placeLocality': 'ukraine', 'placeRegion': 'europe'}
+    ru = _rec('ru-b', 'Zorblax Quux and Velmora Kx report wins', 'oru')
+    ru['_eventFields'] = {'placeLocality': 'russia', 'placeRegion': 'europe'}
+    out, g = _run_merge([_card('uk-c', [uk]), _card('ru-c', [ru])],
+                        min_shared=2, df_cap=20, specific_place_veto=True)
+    assert len(out) == 2, ('specific_country_conflict_veto', g)
+    assert g.get('specificPlaceVetoCount', 0) >= 1, ('specific_veto_count', g)
+    out_open, g_open = _run_merge([_card('uk-c2', [uk]), _card('ru-c2', [ru])],
+                                  min_shared=2, df_cap=20,
+                                  specific_place_veto=False)
+    assert g_open.get('specificPlaceVetoCount', 0) == 0, (
+        'specific_conflict_no_specific_veto_when_off', g_open)
+    assert len(out_open) <= len(out), ('specific_conflict_open_len', g_open)
+    names.append('specific_country_conflict_veto')
+    names.append('shared_parent_europe_does_not_hide_country_conflict')
     return names
 
 

@@ -91,3 +91,50 @@ Stage 2B gate check with `python3 tools/event_2b_measure.py` remains red
 (default path unchanged by round 7): gate.passed false; failures recall
 0.3333 (28/84) < 0.95, pair precision 0.9304 < 0.96, 61 wrong pairs, link
 coverage 0.2994 < 0.6. Stage 2 is not done.
+
+## Decision 7 (round 8): digest articles excluded, specific-place veto
+
+`collector/digest.py` scores each article from a title marker (4), many
+proper-noun anchors vs outlet median (2), many action classes and >1 place
+key (2), and a body item list (2). A digest needs a title marker and score
+>= 6. `docs/review25-digests.md|json` records scores, reasons and counts per
+outlet: **34 digests / 3115 articles**.
+
+Baseline before anchor changes: **12 of 411** audit pairs involve a digest
+(0 with verdict wrong); **6 of 81** audit groups involve a digest (groups
+40, 48, 63, 70, 80, 85); **13 of 660** 81-group link slots involve a digest.
+
+The merge path now: (a) never uses a digest article as an anchor join, and
+(b) has a narrow specific-place conflict veto (exclude broad continent keys
+such as Europe; veto when both sides name specific places and every pair
+conflicts, so a shared parent alone cannot hide Ukraine vs Russia). The event
+hard veto and old place veto stay first/unchanged.
+
+72-setting sweep (18 settings x digest off/on x place veto off/on):
+`docs/review25-anchor-mutual.md|json`. **24 settings pass**: all are digest-on
+settings; every digest-off setting fails the wrong-pair guard because of the
+same 5 Guardian war briefing wrong pairs. The specific-place veto changed no
+row on this snapshot (0 specific vetoes; existing hard/place veto already
+removes those candidates), but its unit cases pass.
+
+Selected and wired: `ANCHOR_SETTING = {'minSharedAnchors': 2, 'dfCap': 10,
+'weightAnchors': False, 'excludeDigests': True, 'specificPlaceVeto': True}`,
+`ANCHOR_WIRED=True`. Verify: recall **34/81**, recall68 **31/68**, wrong
+**4 corrected / 14 raw**, cards **492**, mergedPairs **2189**, largest **23**,
+max outlet **7**, card gate **0 bad**. Digest off at the same setting gives
+accepted edges 43 vs 42 and the same recall/link coverage, but adds 5 wrong
+pairs. Digest exclusion itself costs 0 recall and 0 link coverage; against
+the unwired base, recall rises +2 groups and link coverage falls 206/678 ->
+198/678 (-8 links, -0.0118).
+
+`tests/review25_anchors.py` passes 45 cases (all 39 old + digest no-join,
+digest-only bridge, shared-parent Europe/Ukraine, specific country conflict).
+`tests/review13_card_gate.py` passes.
+
+Stage 2B gate check with `python3 tools/event_2b_measure.py`: **still red**
+(gate.passed false): real-news audit group recall 0.3333 (28/84) < 0.95;
+full 411-pair audit precision 0.9304 (815/876, 61 wrong pairs) < 0.96;
+full audit wrong pairs 61 != 0; link coverage 0.2994 (203/678) < 0.6.
+The 81-group link-slot metric used in the anchor sweep is separate: 206/678
+before -> 198/678 after wiring (-8 links, -0.0118); digest exclusion itself
+costs 0 at the selected setting. Stage 2 is not done.

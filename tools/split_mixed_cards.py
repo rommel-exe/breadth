@@ -759,6 +759,26 @@ def split_cards(cards: list[dict]):
         out = R25A.merge_cards_subject_alias(out)
     except Exception:
         pass
+    # Review 25 round 8 mutual-best anchors, behind the unchanged guard.
+    try:
+        import sys
+        cdir = str(ROOT / 'collector')
+        if cdir not in sys.path:
+            sys.path.insert(0, cdir)
+        import anchors as R25AN
+        import review25_anchor_merge as R25AM
+        if getattr(R25AN, 'ANCHOR_WIRED', False):
+            setting = getattr(R25AN, 'ANCHOR_SETTING', {})
+            out = R25AM.merge_cards_anchors(
+                out,
+                min_shared=setting.get('minSharedAnchors', 2),
+                df_cap=setting.get('dfCap', 10),
+                weight_anchors=setting.get('weightAnchors', False),
+                exclude_digests=setting.get('excludeDigests', True),
+                specific_place_veto=setting.get('specificPlaceVeto', True),
+                enforce_guard=True)
+    except Exception:
+        pass
     return out, splits
 
 
