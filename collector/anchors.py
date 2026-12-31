@@ -21,14 +21,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SIDECAR_DIR = ROOT / 'docs' / 'data' / 'bodytext'
 DEFAULT_DF_CAP = 20
 DEFAULT_MIN_SHARED = 2
-# Round 9 selected setting: mutual best, min shared 3, df cap 10, weight off,
-# prominence title + first 600 body chars, non-event articles excluded from
-# joins, specific-place conflict veto on.  Passes the audit guard and the
-# 163-pair hand-read truth (precision 1.0, 0 wrong, 2 unclear, 13 matched).
+# Round 10 ruling: the round-9 setting matched only 13 of 163 truth pairs and
+# its precision used a shrinking denominator.  Anchors are unwired until a
+# setting meets the fixed round-10 bar.
 ANCHOR_SETTING = {'minSharedAnchors': 3, 'dfCap': 10, 'weightAnchors': False,
                   'excludeDigests': True, 'excludeNonEvents': True,
                   'specificPlaceVeto': True, 'prominenceChars': 600}
-ANCHOR_WIRED = True
+ANCHOR_WIRED = False
 
 OUTLET_NAMES = {
     'advertiser': 'The Advertiser', 'afr': 'Australian Financial Review',
