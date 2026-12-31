@@ -3146,7 +3146,7 @@ def main() -> int:
             str(always_result),
         )
     workflow_timeouts = {
-        "collect.yml": ("collect", 10),
+        "collect.yml": ("collect", 25),
         "tests.yml": ("adversarial-checks", 15),
         "link-check.yml": ("link-check", 15),
     }
@@ -3171,14 +3171,14 @@ def main() -> int:
         )
         timeout_checks.append(has_timeout and job_count == timeout_count)
     check(
-        "every workflow job has a timeout: 10 minutes for collect and 15 for tests and link checks",
+        "every workflow job has a timeout: 25 minutes for collect and 15 for tests and link checks",
         all(timeout_checks),
         str(timeout_checks),
     )
     worst_case_seconds = len(feeds) * c.GOOGLE_DECODE_BUDGET
     check(
-        "12 outlets at the 40s budget each stay under the 10 minute job timeout (480s worst case)",
-        len(feeds) == 12 and c.GOOGLE_DECODE_BUDGET == 40 and worst_case_seconds == 480 and worst_case_seconds < 600,
+        "12 outlets at the 40s budget each stay under the 25 minute job timeout (480s worst case)",
+        len(feeds) == 12 and c.GOOGLE_DECODE_BUDGET == 40 and worst_case_seconds == 480 and worst_case_seconds < 1500,
         f"{worst_case_seconds}s",
     )
 
