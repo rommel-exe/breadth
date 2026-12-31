@@ -1,0 +1,871 @@
+{
+ "review": 25,
+ "round": 13,
+ "truthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+ "truthExpectedSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+ "truthCounts": {
+  "same_event": 119,
+  "wrong": 30,
+  "unclear": 14,
+  "total": 163
+ },
+ "bar": {
+  "coverageTruthMin": 100,
+  "strictPrecisionMin": 0.95,
+  "wrongAcceptedMax": 8,
+  "recall81Min": 34,
+  "recall68Min": 30,
+  "guardWrongMax": 4,
+  "guardComponentMax": 40,
+  "guardOutletMax": 8,
+  "guardCardGateBadMax": 0
+ },
+ "availability": {
+  "truthPairs163": {
+   "both": 69,
+   "one": 82,
+   "neither": 12
+  },
+  "unreachedPairs72": {
+   "both": 34,
+   "one": 35,
+   "neither": 3
+  },
+  "unreachedByClass": {
+   "no_evidence": {
+    "both": 3,
+    "one": 2,
+    "neither": 0
+   },
+   "evidence_conflict": {
+    "both": 19,
+    "one": 21,
+    "neither": 3
+   },
+   "model_shape": {
+    "both": 12,
+    "one": 12,
+    "neither": 0
+   }
+  }
+ },
+ "triad": {
+  "modelShapeTotal": 24,
+  "modelShapeReached": 22,
+  "modelShapeReachedIdx": [
+   19,
+   45,
+   47,
+   69,
+   121,
+   126,
+   127,
+   130,
+   136,
+   137,
+   143,
+   144,
+   147,
+   149,
+   151,
+   152,
+   154,
+   155,
+   156,
+   157,
+   161,
+   162
+  ],
+  "modelShapeUnreachedIdx": [
+   159,
+   160
+  ],
+  "supportedCardPairs": 28124,
+  "triadKeys": 4749,
+  "keysWithThreeOutlets": 585,
+  "repair": {
+   "round12Reported": {
+    "engineWrongPairs": 838,
+    "transitiveFanout": 584,
+    "directEdgeFault": 254,
+    "note": "Round 12 saved the summary and 40-row sample, not the full 584-ID list; the fresh same-process baseline below is the measurable equivalent."
+   },
+   "freshBaselineWrongPairs": 924,
+   "freshBaselineTransitiveFanout": 666,
+   "freshBaselineDirectEdgeFault": 258,
+   "triadRepairedTransitiveFanout": 269,
+   "triadRepairedDirectEdgeFault": 24,
+   "triadStillWrongTransitiveFanout": 397,
+   "triadStillWrongDirectEdgeFault": 234,
+   "triadNewWrongPairs": 878,
+   "triadWrongPairs": 1509,
+   "triadNetWrongChange": 585
+  }
+ },
+ "baselineMeasuredNow": {
+  "truth": {
+   "accepted": 91,
+   "coverage": 0.5583,
+   "strictPrecision": 0.956,
+   "same_event": 87,
+   "wrong": 2,
+   "unclear": 2,
+   "wrongIds": [
+    3,
+    110
+   ],
+   "unclearIds": [
+    16,
+    76
+   ]
+  },
+  "engine": {
+   "recall": "43/81",
+   "recall81": 43,
+   "groups81": 81,
+   "recall68": 39,
+   "groups68": 68,
+   "engineWrongPairs": 924,
+   "wrongRaw": 934,
+   "cards": 352,
+   "mergedPairs": 14174,
+   "largestComponent": 40,
+   "maxOutlet": 8,
+   "cardGateBad": 0
+  }
+ },
+ "rows": {
+  "baseline_round11": {
+   "truth": {
+    "accepted": 91,
+    "coverage": 0.5583,
+    "strictPrecision": 0.956,
+    "same_event": 87,
+    "wrong": 2,
+    "unclear": 2,
+    "wrongIds": [
+     3,
+     110
+    ],
+    "unclearIds": [
+     16,
+     76
+    ]
+   },
+   "engine": {
+    "recall": "43/81",
+    "recall81": 43,
+    "groups81": 81,
+    "recall68": 39,
+    "groups68": 68,
+    "wrongCorrected": 838,
+    "wrongRaw": 848,
+    "cards": 352,
+    "mergedPairs": 14174,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0,
+    "guardPass": false,
+    "engineWrongPairs": 838
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": true,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "source": "docs/review25-round12-manifest.json baseline"
+   },
+   "wired": false
+  },
+  "body_only": {
+   "truth": {
+    "accepted": 99,
+    "coverage": 0.6074,
+    "strictPrecision": 0.9293,
+    "same_event": 92,
+    "wrong": 4,
+    "unclear": 3,
+    "wrongIds": [
+     3,
+     42,
+     110,
+     125
+    ],
+    "unclearIds": [
+     72,
+     73,
+     76
+    ]
+   },
+   "engine": {
+    "recall": "41/81",
+    "recall81": 41,
+    "groups81": 81,
+    "recall68": 37,
+    "groups68": 68,
+    "engineWrongPairs": 1191,
+    "wrongRaw": 1198,
+    "cards": 359,
+    "mergedPairs": 15728,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": false,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "strictPrecisionMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 1414,
+    "mergedComponents": 130,
+    "droppedCards": 856,
+    "refusedByComponentGuard": 2681,
+    "refusedByCardGate": 1380,
+    "useBody": true,
+    "useTriad": false,
+    "useCluster": false,
+    "blockedByBodySplit": 325,
+    "triad": {},
+    "cluster": {},
+    "threshold": 1.792251243959037,
+    "baseEdges": 5475,
+    "totalEdgesPassed": 5475
+   },
+   "wired": false
+  },
+  "triad_only": {
+   "truth": {
+    "accepted": 95,
+    "coverage": 0.5828,
+    "strictPrecision": 0.9368,
+    "same_event": 89,
+    "wrong": 3,
+    "unclear": 3,
+    "wrongIds": [
+     3,
+     39,
+     110
+    ],
+    "unclearIds": [
+     16,
+     49,
+     76
+    ]
+   },
+   "engine": {
+    "recall": "43/81",
+    "recall81": 43,
+    "groups81": 81,
+    "recall68": 39,
+    "groups68": 68,
+    "engineWrongPairs": 1509,
+    "wrongRaw": 1518,
+    "cards": 295,
+    "mergedPairs": 21890,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": false,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "strictPrecisionMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 3149,
+    "mergedComponents": 139,
+    "droppedCards": 1175,
+    "refusedByComponentGuard": 18630,
+    "refusedByCardGate": 7488,
+    "useBody": false,
+    "useTriad": true,
+    "useCluster": false,
+    "blockedByBodySplit": 0,
+    "triad": {
+     "triadKeys": 4749,
+     "keysWithThreeOutlets": 585,
+     "supportedCardPairs": 28124,
+     "addedEdges": 24322,
+     "examples": [
+      {
+       "cardPair": [
+        3,
+        47
+       ],
+       "score": 1.524261,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://www.theguardian.com/australia-news/2026/dec/24/supermoon-australia-time-vantage-point-sunset-moon-rising-sydney-brisbane-melbourne-adelaide-hobart-darwin-perth",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        131
+       ],
+       "score": 2.233544,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://thewest.com.au/sport/cricket/clues-dropped-as-pat-cummins-and-josh-hazlewood-firm-for-boxing-day-return-c-23339010",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        142
+       ],
+       "score": 1.433822,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://www.theaustralian.com.au/travel/destination/australia/among-the-vines-15-best-winery-restaurants-in-australia/news-story/ca4d8a16399553d574811277e4b47272",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        146
+       ],
+       "score": 1.425503,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://www.theguardian.com/australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        273
+       ],
+       "score": 1.764368,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://www.theguardian.com/business/2026/dec/25/property-house-prices-australia-falling-mortgage-interest-rates-sydney-melbourne-brisbane-adelaide-perth-hobart-darwin",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        275
+       ],
+       "score": 1.359159,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://www.theguardian.com/games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        276
+       ],
+       "score": 1.713642,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://www.theguardian.com/society/2026/dec/25/christmas-charity-workers-australia-food-relief-demand-rises",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        325
+       ],
+       "score": 2.23997,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://www.dailytelegraph.com.au/technology/innovation/australia-warned-against-adopting-brainmonitoring-devices-on-criminal-suspects-as-debate-over-surveillance-tech-heats-up/news-story/dbab15bf0e72ef7c7d1ce7a495682ee0",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        327
+       ],
+       "score": 1.700567,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://www.theaustralian.com.au/news/latest-news/australias-sydney-shivers-through-coldest-christmas-in-years/news-story/697e563dbee34df5561c3aa5d8378694",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      },
+      {
+       "cardPair": [
+        3,
+        334
+       ],
+       "score": 1.346319,
+       "key": "place:australia",
+       "linkA": "https://www.heraldsun.com.au/business/thousands-of-hotel-rooms-planned-across-australia-as-global-luxury-brands-expand/news-story/3c4a83ee968f03306a018067f3940954",
+       "linkB": "https://thewest.com.au/lifestyle/unsung-heroes-driving-australias-cruise-obsession-c-23339865",
+       "linkC": "https://www.afr.com/politics/federal/wet-and-chilly-christmas-but-spirit-of-giving-strong-20261225-p61orx",
+       "outletC": "afr"
+      }
+     ]
+    },
+    "cluster": {},
+    "threshold": 1.792251243959037,
+    "baseEdges": 4945,
+    "totalEdgesPassed": 29267
+   },
+   "wired": false
+  },
+  "both": {
+   "truth": {
+    "accepted": 99,
+    "coverage": 0.6074,
+    "strictPrecision": 0.9192,
+    "same_event": 91,
+    "wrong": 4,
+    "unclear": 4,
+    "wrongIds": [
+     3,
+     42,
+     110,
+     125
+    ],
+    "unclearIds": [
+     49,
+     72,
+     73,
+     76
+    ]
+   },
+   "engine": {
+    "recall": "42/81",
+    "recall81": 42,
+    "groups81": 81,
+    "recall68": 38,
+    "groups68": 68,
+    "engineWrongPairs": 1752,
+    "wrongRaw": 1761,
+    "cards": 282,
+    "mergedPairs": 27159,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": false,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "strictPrecisionMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 3364,
+    "mergedComponents": 139,
+    "droppedCards": 1423,
+    "refusedByComponentGuard": 40188,
+    "refusedByCardGate": 8563,
+    "useBody": true,
+    "useTriad": true,
+    "useCluster": false,
+    "blockedByBodySplit": 325,
+    "triad": {
+     "triadKeys": 28570,
+     "keysWithThreeOutlets": 1465,
+     "supportedCardPairs": 121515,
+     "addedEdges": 46640,
+     "examples": [
+      {
+       "cardPair": [
+        0,
+        31
+       ],
+       "score": 2.324915,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413447/two-men-face-act-magistrates-court-over-alleged-police-chase-in-canberra?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        33
+       ],
+       "score": 2.340309,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413672/marist-college-canberra-to-start-new-headmaster-search-in-2027?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        52
+       ],
+       "score": 2.412511,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9412837/building-defects-in-off-the-plan-homes-what-are-your-rights?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        56
+       ],
+       "score": 2.484581,
+       "key": "body:proper:christmas",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+       "linkC": "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        58
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413560/canberra-hospital-specialist-doctors-accused-of-poaching-patients?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        59
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413683/cyber-attacks-could-send-federal-staff-back-to-the-office?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        60
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9410299/canberra-homelessness-services-face-pressure-as-demand-grows?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        61
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9407611/things-to-do-in-braidwood-museum-stays-tours-and-crepes?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        62
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413122/canberras-christmas-spirit-is-a-reminder-to-look-out-for-others?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        63
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413585/canberras-4800-home-lakeside-plan-faces-grassland-concerns?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      }
+     ]
+    },
+    "cluster": {},
+    "threshold": 1.792251243959037,
+    "baseEdges": 5475,
+    "totalEdgesPassed": 52115
+   },
+   "wired": false
+  },
+  "both_cluster_support": {
+   "truth": {
+    "accepted": 98,
+    "coverage": 0.6012,
+    "strictPrecision": 0.9184,
+    "same_event": 90,
+    "wrong": 4,
+    "unclear": 4,
+    "wrongIds": [
+     3,
+     42,
+     110,
+     125
+    ],
+    "unclearIds": [
+     49,
+     72,
+     73,
+     76
+    ]
+   },
+   "engine": {
+    "recall": "40/81",
+    "recall81": 40,
+    "groups81": 81,
+    "recall68": 36,
+    "groups68": 68,
+    "engineWrongPairs": 1764,
+    "wrongRaw": 1773,
+    "cards": 283,
+    "mergedPairs": 27151,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": false,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "strictPrecisionMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 3405,
+    "mergedComponents": 132,
+    "droppedCards": 1394,
+    "refusedByComponentGuard": 40072,
+    "refusedByCardGate": 8518,
+    "useBody": true,
+    "useTriad": true,
+    "useCluster": true,
+    "blockedByBodySplit": 325,
+    "triad": {
+     "triadKeys": 28570,
+     "keysWithThreeOutlets": 1465,
+     "supportedCardPairs": 121515,
+     "addedEdges": 46640,
+     "examples": [
+      {
+       "cardPair": [
+        0,
+        31
+       ],
+       "score": 2.324915,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413447/two-men-face-act-magistrates-court-over-alleged-police-chase-in-canberra?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        33
+       ],
+       "score": 2.340309,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413672/marist-college-canberra-to-start-new-headmaster-search-in-2027?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        52
+       ],
+       "score": 2.412511,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9412837/building-defects-in-off-the-plan-homes-what-are-your-rights?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        56
+       ],
+       "score": 2.484581,
+       "key": "body:proper:christmas",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://thewest.com.au/entertainment/eve-markoski-wood-breaks-silence-after-stepfather-sam-wood-confesses-to-domestic-violence-against-snezana-c-23339140",
+       "linkC": "https://www.smh.com.au/business/companies/customer-card-details-exposed-in-cyberattack-on-popular-fashion-label-20261225-p61ory.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        58
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413560/canberra-hospital-specialist-doctors-accused-of-poaching-patients?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        59
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413683/cyber-attacks-could-send-federal-staff-back-to-the-office?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        60
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9410299/canberra-homelessness-services-face-pressure-as-demand-grows?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        61
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9407611/things-to-do-in-braidwood-museum-stays-tours-and-crepes?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        62
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413122/canberras-christmas-spirit-is-a-reminder-to-look-out-for-others?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      },
+      {
+       "cardPair": [
+        0,
+        63
+       ],
+       "score": 2.428917,
+       "key": "body:proper:also",
+       "linkA": "https://www.theguardian.com/puzzles/2026/dec/15/bring-on-the-parlour-and-party-games-our-writers-share-their-top-picks-for-christmas",
+       "linkB": "https://www.canberratimes.com.au/story/9413585/canberras-4800-home-lakeside-plan-faces-grassland-concerns?src=rss",
+       "linkC": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html",
+       "outletC": "smh"
+      }
+     ]
+    },
+    "cluster": {
+     "edges": 52115,
+     "triangleSupported": 49296,
+     "triadSupported": 46640,
+     "familiesSupported": 11694,
+     "refusedLone": 120
+    },
+    "threshold": 1.792251243959037,
+    "baseEdges": 5475,
+    "totalEdgesPassed": 51995
+   },
+   "wired": false
+  }
+ },
+ "bestRow": "baseline_round11",
+ "allBarsPass": false,
+ "wired": false,
+ "wiredDecision": "Nothing wired: no single setting passes every bar."
+}
