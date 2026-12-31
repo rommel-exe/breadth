@@ -1,9 +1,9 @@
 {
-  "status": "warn",
-  "healthy": 8,
+  "status": "fail",
+  "healthy": 6,
   "total": 12,
-  "flagged": 4,
-  "rejected": 1,
+  "flagged": 6,
+  "rejected": 2,
   "outlets": [
     {
       "outlet": "guardian-au",
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-31T00:00:35Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -32,7 +32,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-30T21:02:47Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-31T00:00:35Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-31T00:00:35Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -74,13 +74,13 @@
       "name": "Australian Financial Review",
       "status": "ok",
       "healthy": true,
-      "rejected": 1,
+      "rejected": 2,
       "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-31T00:00:35Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2026-12-31T00:00:35Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -104,38 +104,6 @@
     {
       "outlet": "the-australian",
       "name": "The Australian",
-      "status": "ok",
-      "healthy": true,
-      "rejected": 0,
-      "issues": [],
-      "sourceNote": null,
-      "mainFeedFailed": false,
-      "primary": "bing",
-      "fallback": "google-news",
-      "lastNewAt": "2026-12-31T00:00:35Z",
-      "noNew24h": false,
-      "backup429": 5,
-      "backup429Day": "2026-12-31"
-    },
-    {
-      "outlet": "herald-sun",
-      "name": "Herald Sun",
-      "status": "ok",
-      "healthy": true,
-      "rejected": 0,
-      "issues": [],
-      "sourceNote": null,
-      "mainFeedFailed": false,
-      "primary": "bing",
-      "fallback": "google-news",
-      "lastNewAt": "2026-12-31T00:00:35Z",
-      "noNew24h": false,
-      "backup429": 6,
-      "backup429Day": "2026-12-31"
-    },
-    {
-      "outlet": "daily-telegraph",
-      "name": "The Daily Telegraph",
       "status": "degraded",
       "healthy": false,
       "rejected": 0,
@@ -147,9 +115,47 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-31T00:00:35Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
+      "noNew24h": false,
+      "backup429": 6,
+      "backup429Day": "2026-12-31"
+    },
+    {
+      "outlet": "herald-sun",
+      "name": "Herald Sun",
+      "status": "degraded",
+      "healthy": false,
+      "rejected": 0,
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
+      "sourceNote": null,
+      "mainFeedFailed": false,
+      "primary": "bing",
+      "fallback": "google-news",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
       "backup429": 7,
+      "backup429Day": "2026-12-31"
+    },
+    {
+      "outlet": "daily-telegraph",
+      "name": "The Daily Telegraph",
+      "status": "degraded",
+      "healthy": false,
+      "rejected": 0,
+      "issues": [
+        "Main feed failed: ParseError: not well-formed (invalid token): line 1, column 41",
+        "Merged total 2 items is under 15"
+      ],
+      "sourceNote": null,
+      "mainFeedFailed": true,
+      "primary": "bing",
+      "fallback": "google-news",
+      "lastNewAt": "2026-12-31T00:35:52Z",
+      "noNew24h": false,
+      "backup429": 8,
       "backup429Day": "2026-12-31"
     },
     {
@@ -166,28 +172,28 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-31T00:00:35Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
-      "backup429": 7,
+      "backup429": 8,
       "backup429Day": "2026-12-31"
     },
     {
       "outlet": "advertiser",
       "name": "The Advertiser",
-      "status": "degraded",
+      "status": "down",
       "healthy": false,
       "rejected": 0,
       "issues": [
-        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
-        "Merged total 14 items is under 15"
+        "Main feed failed: ParseError: not well-formed (invalid token): line 1, column 41",
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run"
       ],
       "sourceNote": null,
-      "mainFeedFailed": false,
+      "mainFeedFailed": true,
       "primary": "bing",
       "fallback": "google-news",
       "lastNewAt": "2026-12-31T00:00:35Z",
       "noNew24h": false,
-      "backup429": 7,
+      "backup429": 8,
       "backup429Day": "2026-12-31"
     },
     {
@@ -204,9 +210,9 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2026-12-31T00:00:35Z",
+      "lastNewAt": "2026-12-31T00:35:52Z",
       "noNew24h": false,
-      "backup429": 7,
+      "backup429": 8,
       "backup429Day": "2026-12-31"
     }
   ]
