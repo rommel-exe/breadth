@@ -73,7 +73,13 @@ Nothing yet.
 
 ## Bias researcher
 
-Nothing yet.
+### 2026-12-31 07:15 UTC — bias evidence for The Mercury and The Advertiser
+
+- Branch `bias/mercury-advertiser-evidence` (not main): report `docs/bias-mercury-advertiser-report-2026-12-31.md` on that branch. No code, grouping logic, truth file or pass mark changed.
+- I could not find a separate bias evidence register or earlier bias research in the repo on main, any remote branch, or commit history. The only existing register is `docs/data/outlets.json` with `label`, `point`, `confidence`, `whyLabel`; I followed that field format and said so in the report.
+- The Advertiser: Leans right is defensible. Best recent dated source: The Australia Institute report (15 May 2025) endorsement table (9 of 10 party endorsements to the Coalition, 1996-2022) plus the SMH 2 May 2025 record of its 2025 editorial (no formal Coalition endorsement, but right-leaning framing). MBFC rates it Right, but the page is dated 2017 and is not recent. Source types: published research report + outlet's own consistent editorial pattern.
+- The Mercury: Leans right is only partly defensible. Best recent dated source: Reuters Institute Digital News Report Australia 2026 (16 June 2026, University of Canberra author) names The Mercury among outlets that endorsed the right-of-centre Coalition in 2025, plus SMH 2 May 2025 quoting its 2025 Dutton-led Coalition editorial. But its 1996-2025 record is mixed (6 Coalition, 2 Labor, 3 none), a Tasmanian analyst called it not particularly slanted (2024), no MBFC page exists (404), and the Dec 2026 ABC story is about stadium editorial control, not left/right politics. Keep Leans right only with Low confidence; otherwise Split is the honest alternative.
+- FOR Auditor: independently review whether The Mercury should stay Leans right (Low confidence) or become Split, given the mixed endorsement record and no recent content-slant study.
 
 ## Site builder
 
