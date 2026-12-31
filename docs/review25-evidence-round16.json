@@ -1,0 +1,209 @@
+{
+ "review": 25,
+ "round": 16,
+ "truth": {
+  "sha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+  "shaFile": "docs/event-2b-anchor-pairs-truth.csv",
+  "jsonSha256": "cf0e3b806328708832b46d3d0ddde62ff4462383e8328c7c1300ca7592240a23",
+  "counts": {
+   "same_event": 119,
+   "wrong": 30,
+   "unclear": 14,
+   "total": 163
+  }
+ },
+ "flag": {
+  "env": "BREADTH_EVENT2B_PAIRWISE_SPLIT",
+  "default": "off",
+  "values": [
+   "off",
+   "clique",
+   "clique_body_split"
+  ],
+  "wired": "default off; collect.yml and live unchanged"
+ },
+ "cache": {
+  "path": "/tmp/round16_gate_pair_cache.pkl",
+  "lives": "local /tmp cache file, not committed to the repo",
+  "contents": "splitter direct-pair results keyed by article links and record fields, plus body-split pair results; atomic replace between runs",
+  "bytes": 451348
+ },
+ "runs": {
+  "off": {
+   "flag": "off",
+   "log": "/tmp/measure_r16_off.log",
+   "frozenTruthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+   "frozenTruthJsonSha256": "cf0e3b806328708832b46d3d0ddde62ff4462383e8328c7c1300ca7592240a23",
+   "frozenTruthUnchanged": true,
+   "realGate": {
+    "recall": {
+     "value": 0.3333,
+     "recalled": 28,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9304,
+     "true": 815,
+     "total": 876
+    },
+    "wrongPairs": 61,
+    "linkCoverage": {
+     "value": 0.2994,
+     "links": 203,
+     "expected": 678
+    },
+    "multiOutletCards": 472,
+    "cards": 2197,
+    "articlePurity": 0.7805,
+    "gatePassed": false,
+    "failures": [
+     "real-news audit group recall 0.3333 (28 / 84) < 0.95 (legacy 0.8721)",
+     "full 411-pair audit precision 0.9304 (815/876, 61 wrong pairs) < 0.96",
+     "full audit wrong pairs 61 != 0",
+     "link coverage 0.2994 (203/678) < 0.6"
+    ]
+   },
+   "proxy": {
+    "source": "docs/review25-evidence-round14.json rows[baseline]",
+    "truthAccepted": 91,
+    "truthCoverage": 0.5583,
+    "strictPrecision": 0.956,
+    "engineWrongPairs": 838,
+    "engineRecall": "43/81",
+    "note": "proxy scoring path, same controls as rounds 13-15; not the real gate cards"
+   }
+  },
+  "clique": {
+   "flag": "clique",
+   "log": "/tmp/measure_r16_clique.log",
+   "frozenTruthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+   "frozenTruthJsonSha256": "cf0e3b806328708832b46d3d0ddde62ff4462383e8328c7c1300ca7592240a23",
+   "frozenTruthUnchanged": true,
+   "realGate": {
+    "recall": {
+     "value": 0.2024,
+     "recalled": 17,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9671,
+     "true": 382,
+     "total": 395
+    },
+    "wrongPairs": 13,
+    "linkCoverage": {
+     "value": 0.2448,
+     "links": 166,
+     "expected": 678
+    },
+    "multiOutletCards": 120,
+    "cards": 2807,
+    "articlePurity": 0.8912,
+    "gatePassed": false,
+    "failures": [
+     "multi-outlet cards 120 < legacy 462",
+     "real-news audit group recall 0.2024 (17 / 84) < 0.95 (legacy 0.8721)",
+     "full audit wrong pairs 13 != 0",
+     "link coverage 0.2448 (166/678) < 0.6"
+    ]
+   },
+   "proxy": {
+    "source": "docs/review25-evidence-round14.json rows[baseline_pairwise]",
+    "truthAccepted": 41,
+    "truthCoverage": 0.2515,
+    "strictPrecision": 0.9512,
+    "engineWrongPairs": 78,
+    "engineRecall": "38/81",
+    "note": "proxy scoring path, same controls as rounds 13-15; not the real gate cards"
+   },
+   "deltaVsOff": {
+    "recallGroups": -11,
+    "recallValue": -0.1309,
+    "pairPrecision": 0.0367,
+    "pairTrue": -433,
+    "pairTotal": -481,
+    "wrongPairs": -48,
+    "linkCoverageLinks": -37,
+    "linkCoverageValue": -0.0546,
+    "multiOutletCards": -352
+   }
+  },
+  "clique_body_split": {
+   "flag": "clique_body_split",
+   "log": "/tmp/measure_r16_body.log",
+   "frozenTruthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+   "frozenTruthJsonSha256": "cf0e3b806328708832b46d3d0ddde62ff4462383e8328c7c1300ca7592240a23",
+   "frozenTruthUnchanged": true,
+   "realGate": {
+    "recall": {
+     "value": 0.1786,
+     "recalled": 15,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9712,
+     "true": 371,
+     "total": 382
+    },
+    "wrongPairs": 11,
+    "linkCoverage": {
+     "value": 0.2419,
+     "links": 164,
+     "expected": 678
+    },
+    "multiOutletCards": 119,
+    "cards": 2819,
+    "articlePurity": 0.8987,
+    "gatePassed": false,
+    "failures": [
+     "multi-outlet cards 119 < legacy 462",
+     "real-news audit group recall 0.1786 (15 / 84) < 0.95 (legacy 0.8721)",
+     "full audit wrong pairs 11 != 0",
+     "link coverage 0.2419 (164/678) < 0.6"
+    ]
+   },
+   "proxy": {
+    "source": "docs/review25-evidence-round14.json rows[baseline_pairwise_body_split]",
+    "truthAccepted": 60,
+    "truthCoverage": 0.3681,
+    "strictPrecision": 0.9667,
+    "engineWrongPairs": 167,
+    "engineRecall": "37/81",
+    "note": "proxy scoring path, same controls as rounds 13-15; not the real gate cards"
+   },
+   "deltaVsOff": {
+    "recallGroups": -13,
+    "recallValue": -0.1547,
+    "pairPrecision": 0.0408,
+    "pairTrue": -444,
+    "pairTotal": -494,
+    "wrongPairs": -50,
+    "linkCoverageLinks": -39,
+    "linkCoverageValue": -0.0575,
+    "multiOutletCards": -353
+   },
+   "deltaVsClique": {
+    "recallGroups": -2,
+    "recallValue": -0.0238,
+    "pairPrecision": 0.0041,
+    "pairTrue": -11,
+    "pairTotal": -13,
+    "wrongPairs": -2,
+    "linkCoverageLinks": -2,
+    "linkCoverageValue": -0.0029,
+    "multiOutletCards": -1
+   }
+  }
+ },
+ "gateBlocker": {
+  "singleNumber": "real-news audit group recall 0.3333 (28 / 84); bar is >=0.95, which needs 80 / 84, so 52 groups are missing",
+  "mergeRuleCause": "collector/event.py group_records runs in anchor mode: a record joins only if it has groupable typed subject + action and widened_compatible(rec, earliest_record) grants direct identity proof; anchor mode forbids transitive chains and has no title/body fallback, so untyped or field-conflicting expected links stay single-outlet. Splitting cards cannot add links, and both splitter modes make recall lower (17/84 and 15/84) as well as lowering link coverage and multi-outlet cards."
+ },
+ "tests": [
+  "test_flag_off_reproduces_today_real_gate_numbers_exactly",
+  "test_splitter_cannot_join_two_base_cards_through_middle_article",
+  "test_frozen_truth_file_unchanged_by_all_three_runs",
+  "test_flag_on_writes_same_card_fields_and_passes_card_gate"
+ ],
+ "testFile": "tests/review25_round16_gate_pairwise.py"
+}

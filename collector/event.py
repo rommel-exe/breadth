@@ -3986,6 +3986,10 @@ def build_cards(articles: list[dict], actions=None, aliases=None, outlet_groups=
         cards = _R25T.merge_cards_with_tie(cards, articles=articles)
     except Exception:
         pass
+    # Review 25 round 16 pairwise clique splitter on the real merge path.
+    # Flag defaults to off; live behavior is unchanged unless explicitly set.
+    import review25_gate_pairwise as _R25G
+    cards = _R25G.apply_flag(cards, records=records, articles=articles)
     return records, cards
 
 

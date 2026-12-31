@@ -639,3 +639,43 @@ on this head; gate **passed false**: real-news audit group recall
 (815/876, 61 wrong pairs)** < 0.96; full audit wrong pairs **61** != 0;
 link coverage **0.2994 (203/678)** < 0.6. Same four numbers as round
 10/11/12/13/14 because nothing was wired.
+
+## Round 16: pairwise splitter on the real gate path
+
+`collector/event.py` `build_cards` now calls `collector/review25_gate_pairwise.py`
+after the existing tie step, behind one flag `BREADTH_EVENT2B_PAIRWISE_SPLIT`
+defaulting to `off` (`off`, `clique`, `clique_body_split`). `collect.yml`,
+live behavior, `collector/review25_tie.py`, tie sidecar, pass marks, truth and
+guard limits are untouched. The splitter only splits existing real cards into
+a direct clique using `event.widened_compatible` and keeps the card gate at 0
+bad; it never joins base cards. Splitter pair-test cache lives at
+`/tmp/round16_gate_pair_cache.pkl` (local, not committed).
+
+Three real gate runs (`python3 tools/event_2b_measure.py`, exit 0 each):
+
+| Run | Recall /84 | Pair precision (true/total) | Wrong pairs | Link coverage /678 | Multi-outlet cards | Gate |
+|---|---:|---:|---:|---:|---:|---|
+| flag off | 0.3333 (28/84) | 0.9304 (815/876) | 61 | 0.2994 (203/678) | 472 | false |
+| clique split | 0.2024 (17/84) | 0.9671 (382/395) | 13 | 0.2448 (166/678) | 120 | false |
+| clique + body-split | 0.1786 (15/84) | 0.9712 (371/382) | 11 | 0.2419 (164/678) | 119 | false |
+
+Clique and body-split improve pair precision (pass the 0.96 bar) and cut
+wrong pairs, but worsen recall and link coverage and drop multi-outlet cards
+below the 462 legacy bar. vs off: clique recall -11 groups / -0.1309,
+coverage -37 links / -0.0546; body-split recall -13 groups / -0.1547,
+coverage -39 links / -0.0575. Body-split vs clique: precision +0.0041,
+wrong -2, recall -2 groups, coverage -2 links.
+
+Proxy rows (Round 14 same controls): off 91/163 strict 0.9560 engine wrong
+838; clique 41/163 strict 0.9512 wrong 78; body-split 60/163 strict 0.9667
+wrong 167. Official truth sha
+`a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b` unchanged.
+Gate blocker remains real-news group recall 0.3333 (28/84; needs 80/84, 52
+groups missing), caused by `group_records` anchor rule requiring typed
+subject/action plus direct `widened_compatible` proof to the earliest record
+with no transitive chain or title/body fallback.
+
+Tests: `tests/review25_round16_gate_pairwise.py` passes 4 named cases (flag
+off reproduces gate numbers; splitter cannot join two base cards through a
+middle article; frozen truth unchanged; flag on same card fields/card gate).
+Reports: `docs/review25-evidence-round16.md|json`.
