@@ -303,3 +303,101 @@ claim Stage 2 completion.
    - full audit wrong pairs **61** != 0;
    - link coverage **0.2994 (203/678)** < 0.6.
    Stage 2 remains not done.
+
+## Round 11: one evidence score; fixed bar fails, nothing wired
+
+1. Truth frozen. `docs/event-2b-anchor-pairs-truth-frozen.md` records the
+   frozen labels 119 same_event / 30 wrong / 14 unclear, idx85 wrong, and
+   SHA-256 `a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b`.
+   No label changed in round 11. The frozen note carries the rule that a
+   later round reports a suspected label error and stops instead of editing.
+
+2. Built `collector/review25_evidence_score.py` and
+   `tools/review25_evidence_round11.py` (report:
+   `docs/review25-evidence-round11.json|md`). One linear score per
+   cross-outlet candidate pair uses: anchor in headline, anchor in lede
+   subject, anchor repeated in first three paragraphs, best text similarity
+   from `collector/text_similarity.py` (max of title, summary and combined
+   TF-IDF cosine), shared specific place, shared named person, shared
+   organisation, day gap in days, and action compatibility one-hot (same,
+   compatible, incompatible, unknown). Non-event on either card/article and
+   specific place conflict are hard vetoes, never scored and never joined.
+   Candidate universe: 2,730,501 cross-outlet pairs inside 72 hours scanned;
+   134,563 candidate pairs after vetoes. Truth hard veto: non-event card veto
+   excludes 29/163 truth pairs (3 same_event, 20 wrong, 6 unclear); specific
+   place conflict excludes 0. Eligible cross-outlet training rows: 125 (107
+   same_event, 10 wrong, 8 unclear); 9 same-outlet truth pairs excluded.
+
+3. Final all-truth logistic weights (raw scale, deterministic L2=0.05):
+   anchor_headline 0.855478, anchor_lede_subject 0.908834, anchor_repeated
+   0.846292, text_similarity 1.132010, shared_specific_place 0.572806,
+   shared_named_person 0.908168, shared_organisation -1.988724, day_gap_days
+   0.157491, action_same 0.458525, action_compatible -0.514536,
+   action_incompatible 0.000000, action_unknown -0.398223; intercept
+   0.638882; selected threshold 1.792251243959037. Max zero-content score at
+   text floor 1.210608, below the threshold. Weights and threshold are stored
+   in the module as `ROUND11_*`; `EVIDENCE_SCORE_WIRED=False`.
+
+4. Parity split and bar result (threshold tuned on train half only to maximize
+   accepted truth pairs with strict precision >= 0.95; ties pick higher
+   threshold; held-out half scored once):
+
+   | Model | Train rows | Threshold | Whole truth accepted / strict / wrong / unclear | Held-out half accepted / strict / wrong / unclear | Engine recall /81 | Recall /68 | Wrong corrected | Guard fail |
+   |---|---:|---:|---|---|---|---:|---:|---:|---|
+   | even parity train | 61 (55 same, 6 other) | 1.625565 | 87 / 0.9655 / 2 / 1 | odd: 40 / 0.9750 / 1 / 0 | 41/81 | 38/68 | 1153 | wrong > 4 |
+   | odd parity train | 64 (52 same, 12 other) | 1.585779 | 95 / 0.9368 / 4 / 2 | even: 51 / 0.9216 / 2 / 2 | 46/81 | 42/68 | 1145 | wrong > 4 |
+   | all truth (in-sample) | 125 (107 same, 18 other) | 1.792251 | 91 / 0.9560 / 2 / 2 | even 48 / 0.9375; odd 43 / 0.9767 | 43/81 | 39/68 | 923 | wrong > 4 |
+
+   Every row has component <= 40, max outlet <= 8 and card gate 0 bad.
+   Fixed bar fails on all:
+   - even-train model: whole coverage 87 < 100; held-out odd coverage 40 < 50;
+     wrong corrected 1153 > 4; whole/held-out bars also fail guard wrong.
+   - odd-train model: whole coverage 95 < 100, whole strict 0.9368 < 0.95;
+     held-out even strict 0.9216 < 0.95; wrong corrected 1145 > 4; held-out
+     coverage 51 clears 50 but strict and guard fail.
+   - all-truth model: whole coverage 91 < 100 (55.8%); strict 0.9560 passes;
+     wrong truth pairs joined 2 <= 8 passes; recall 43/81 >= 34 and recall68
+     39/68 >= 30 pass; component 40, outlet 8, card gate 0 pass; guard wrong
+     923 > 4 fails.
+   Best achievable edge-guarded whole coverage with strict >= 0.95 is 91/163
+   (same as selected all-truth threshold); even relaxing strict, maximum
+   edge-guarded coverage is 97/163 (strict 0.9278, 4 wrong, 3 unclear), still
+   below the 100 coverage bar. Guard wrong corrected is 1153/1145/923 at the
+   selected thresholds, far above 4. No special case for any pair was added.
+   **Nothing wired.**
+
+5. Feature contributions on the 125 eligible training rows (weight; mean
+   score contribution same_event vs wrong/unclear; active counts same/non):
+   anchor_headline 0.855478 (0.49570 vs 0.23763; 62/5);
+   anchor_lede_subject 0.908834 (0.07644 vs 0.00000; 9/0);
+   anchor_repeated 0.846292 (0.15028 vs 0.04702; 19/1);
+   text_similarity 1.132010 (0.27493 vs 0.20279; 105/15);
+   shared_specific_place 0.572806 (0.16060 vs 0.06365; 30/2);
+   shared_named_person 0.908168 (0.41589 vs 0.10091; 49/2);
+   shared_organisation -1.988724 (-0.13010 vs -0.77339; 7/7);
+   day_gap_days 0.157491 (0.07093 vs 0.08570; 107/18);
+   action_same 0.458525 (0.38139 vs 0.33116; 89/13);
+   action_compatible -0.514536 (-0.01443 vs -0.05717; 3/2);
+   action_incompatible 0.000000 (0.00000 vs 0.00000; 0/0);
+   action_unknown -0.398223 (-0.05583 vs -0.06637; 15/3);
+   intercept 0.638882. Shared organisation has the strongest weight and is
+   the main wrong-pair penalty; anchors, person and place are positive but
+   coverage still stops at 91 because many same-event pairs lack direct
+   eligible features and hard vetoes remove 29 truth pairs.
+
+6. Tests: `tests/review25_evidence_score.py` passes 4 cases (list articles
+   "10 things"/"time capsule"/quiz never join a report; box office story vs
+   film review mentioning same studio never joins; same prominent name with
+   different specific places never joins due to conflict veto; weak-anchor
+   same-event pair with strong text and same specific place joins).
+   `tests/review25_anchors.py` passes 55 cases. py_compile passes for the
+   module, tool and tests.
+7. Real gate at end: `python3 tools/event_2b_measure.py` completed (exit 0)
+   on this head; gate **passed false**:
+   - real-news audit group recall **0.3333 (28/84)** < 0.95;
+   - full 411-pair audit precision **0.9304 (815/876, 61 wrong pairs)** < 0.96;
+   - full audit wrong pairs **61** != 0;
+   - link coverage **0.2994 (203/678)** < 0.6.
+   These are the same four numbers as round 10 because nothing was wired.
+   Stage 2 remains not done.
+

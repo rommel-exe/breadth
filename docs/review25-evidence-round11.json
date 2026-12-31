@@ -1,0 +1,1381 @@
+{
+ "review": 25,
+ "round": 11,
+ "branch": "review25/best-combo",
+ "truth": {
+  "path": "docs/event-2b-anchor-pairs-truth.csv",
+  "sha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+  "expectedSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+  "shaMatches": true,
+  "counts": {
+   "same_event": 119,
+   "wrong": 30,
+   "unclear": 14,
+   "total": 163
+  },
+  "frozenNote": "docs/event-2b-anchor-pairs-truth-frozen.md",
+  "labelsChangedThisRound": false
+ },
+ "bar": {
+  "coverageTruthMin": 100,
+  "strictPrecisionMin": 0.95,
+  "wrongAcceptedMax": 8,
+  "recall81Min": 34,
+  "recall68Min": 30,
+  "guardWrongMax": 4,
+  "guardComponentMax": 40,
+  "guardOutletMax": 8,
+  "guardCardGateBadMax": 0
+ },
+ "halfBar": {
+  "coverageMin": 50,
+  "strictPrecisionMin": 0.95,
+  "wrongMax": 4
+ },
+ "candidateStats": {
+  "afterAnchorPairs": 8863,
+  "afterperson_map": 13512,
+  "afterorg_map": 14622,
+  "afterPlacePairs": 296027,
+  "textScanPairs": 2730501,
+  "textOnlyPairsAdded": 24824,
+  "beforeFinalVetoPairs": 320851,
+  "candidatePairs": 134563
+ },
+ "truthVetoCounts": {
+  "allTruthPairs": 163,
+  "nonEventVeto": {
+   "wrong": 20,
+   "same_event": 3,
+   "unclear": 6
+  },
+  "cardNonEventVeto": {
+   "wrong": 20,
+   "same_event": 3,
+   "unclear": 6
+  },
+  "specificPlaceConflictVeto": {},
+  "hardVetoAny": {
+   "wrong": 20,
+   "same_event": 3,
+   "unclear": 6
+  },
+  "nonEventCardPairsVeto": 29
+ },
+ "eligibleTrainingRows": {
+  "total": 125,
+  "verdicts": {
+   "same_event": 107,
+   "wrong": 10,
+   "unclear": 8
+  },
+  "excludedSameOutlet": 9
+ },
+ "method": {
+  "features": [
+   "anchor_headline",
+   "anchor_lede_subject",
+   "anchor_repeated",
+   "text_similarity",
+   "shared_specific_place",
+   "shared_named_person",
+   "shared_organisation",
+   "day_gap_days",
+   "action_same",
+   "action_compatible",
+   "action_incompatible",
+   "action_unknown"
+  ],
+  "hardVetoes": [
+   "nonEventCardOrArticle",
+   "specificPlaceConflict"
+  ],
+  "textSimilarity": "max of normalized title, summary, and title+summary TF-IDF cosine from collector/text_similarity.py",
+  "anchors": "shared anchor prominent as subject in both articles via headline, lede subject, or repeated in first three paragraphs; full anchor extraction without a rare-df cap",
+  "sharedNamedPerson": "intersection of event.named_person_keys",
+  "sharedOrganisation": "intersection of event.record_entities organisation/team keys",
+  "sharedSpecificPlace": "any known specific place pair that does not conflict in place_hierarchy",
+  "dayGap": "absolute published time gap in days (window <= 3 days)",
+  "actionCompatibility": "one-hot of event action result: same, compatible, incompatible, unknown",
+  "candidatePairs": "cross-outlet article pairs from different base cards, within 72h, non-event card veto and specific-conflict veto, sharing anchor/person/org/place or text similarity >= 0.10",
+  "training": "deterministic L2 logistic regression on eligible cross-outlet truth pairs (same_event=1; wrong/unclear=0); no pair special case",
+  "threshold": "tuned on train half to maximize accepted truth pairs with strict precision >= 0.95; ties pick higher threshold; held-out half is scored once"
+ },
+ "models": {
+  "evenTrain": {
+   "trainParity": 0,
+   "trainRows": 61,
+   "trainVerdicts": {
+    "same_event": 52,
+    "unclear": 4,
+    "wrong": 5
+   },
+   "weights": {
+    "anchor_headline": 0.831781,
+    "anchor_lede_subject": 1.193642,
+    "anchor_repeated": 0.357106,
+    "text_similarity": 1.137349,
+    "shared_specific_place": 0.582258,
+    "shared_named_person": 1.043062,
+    "shared_organisation": -1.67546,
+    "day_gap_days": 0.155619,
+    "action_same": 0.656979,
+    "action_compatible": -0.195176,
+    "action_incompatible": 0.0,
+    "action_unknown": -0.772118
+   },
+   "bias": 0.355117,
+   "maxZeroContentScoreAtTextFloor": 1.125831,
+   "selectedThreshold": 1.6255647104849351,
+   "thresholdAboveZeroContentBound": true,
+   "cardPairsScored": 64068,
+   "edgeSweepTimeSeconds": 19.94,
+   "edgeSweepAcceptedEdgesAtFloor": 1236,
+   "bestStrict95": {
+    "whole": {
+     "accepted": 88,
+     "same_event": 84,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.9545,
+     "threshold": 1.6117301641685726
+    },
+    "0": {
+     "accepted": 47,
+     "same_event": 45,
+     "wrong": 1,
+     "unclear": 1,
+     "strictPrecision": 0.9574,
+     "threshold": 1.6255647104849351
+    },
+    "1": {
+     "accepted": 41,
+     "same_event": 39,
+     "wrong": 1,
+     "unclear": 1,
+     "strictPrecision": 0.9512,
+     "threshold": 1.6117301641685726
+    }
+   },
+   "bestUnfiltered": {
+    "whole": {
+     "accepted": 92,
+     "same_event": 84,
+     "wrong": 4,
+     "unclear": 4,
+     "strictPrecision": 0.913,
+     "threshold": 1.3690144219668872
+    },
+    "0": {
+     "accepted": 49,
+     "same_event": 45,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.9184,
+     "threshold": 1.4101564991339128
+    },
+    "1": {
+     "accepted": 43,
+     "same_event": 39,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.907,
+     "threshold": 1.3690144219668872
+    }
+   },
+   "selected": {
+    "threshold": 1.6255647104849351,
+    "truthWhole": {
+     "accepted": 87,
+     "same_event": 84,
+     "wrong": 2,
+     "unclear": 1,
+     "strictPrecision": 0.9655,
+     "wholeSetStrict": 0.5153,
+     "wrongIds": [
+      3,
+      110
+     ],
+     "unclearIds": [
+      76
+     ]
+    },
+    "truthEven": {
+     "accepted": 47,
+     "same_event": 45,
+     "wrong": 1,
+     "unclear": 1,
+     "strictPrecision": 0.9574,
+     "wholeSetStrict": 0.2761,
+     "wrongIds": [
+      110
+     ],
+     "unclearIds": [
+      76
+     ]
+    },
+    "truthOdd": {
+     "accepted": 40,
+     "same_event": 39,
+     "wrong": 1,
+     "unclear": 0,
+     "strictPrecision": 0.975,
+     "wholeSetStrict": 0.2393,
+     "wrongIds": [
+      3
+     ],
+     "unclearIds": []
+    },
+    "truthTrainHalf": {
+     "accepted": 47,
+     "same_event": 45,
+     "wrong": 1,
+     "unclear": 1,
+     "strictPrecision": 0.9574,
+     "wholeSetStrict": 0.2761,
+     "wrongIds": [
+      110
+     ],
+     "unclearIds": [
+      76
+     ]
+    },
+    "truthHeldOutHalf": {
+     "accepted": 40,
+     "same_event": 39,
+     "wrong": 1,
+     "unclear": 0,
+     "strictPrecision": 0.975,
+     "wholeSetStrict": 0.2393,
+     "wrongIds": [
+      3
+     ],
+     "unclearIds": []
+    },
+    "engine": {
+     "recall": "41/81",
+     "recall81": 41,
+     "groups81": 81,
+     "recall68": 38,
+     "groups68": 68,
+     "wrongCorrected": 1153,
+     "wrongRaw": 1165,
+     "cards": 362,
+     "mergedPairs": 13158,
+     "largestComponent": 40,
+     "maxOutlet": 8,
+     "cardGateBad": 0,
+     "guardPass": false
+    },
+    "barWhole": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": true,
+      "wrongAcceptedMax": true,
+      "recall81Min": true,
+      "recall68Min": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "guardWrongMax"
+     ]
+    },
+    "barTrainHalf": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": true,
+      "wrongAcceptedMax": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "guardWrongMax"
+     ]
+    },
+    "barHeldOutHalf": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": true,
+      "wrongAcceptedMax": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "guardWrongMax"
+     ]
+    },
+    "lastGuard": {
+     "acceptedEdges": 1323,
+     "mergedComponents": 121,
+     "droppedCards": 715,
+     "refusedByComponentGuard": 2256,
+     "refusedByCardGate": 1062,
+     "threshold": 1.6255647104849351,
+     "candidatePairs": 134563,
+     "cardPairsScored": 64068,
+     "cardPairsAboveThreshold": 4641,
+     "ok": true,
+     "largestComponent": 40,
+     "maxOutletRecords": 8,
+     "cardGateBad": 0
+    }
+   },
+   "bestWholeEvaluation": {
+    "threshold": 1.6117301641685726,
+    "truthWhole": {
+     "accepted": 88,
+     "same_event": 84,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.9545,
+     "wholeSetStrict": 0.5153,
+     "wrongIds": [
+      3,
+      110
+     ],
+     "unclearIds": [
+      43,
+      76
+     ]
+    },
+    "sweepWhole": {
+     "accepted": 88,
+     "same_event": 84,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.9545,
+     "threshold": 1.6117301641685726
+    },
+    "engine": {
+     "recall": "41/81",
+     "recall81": 41,
+     "groups81": 81,
+     "recall68": 38,
+     "groups68": 68,
+     "wrongCorrected": 1167,
+     "wrongRaw": 1179,
+     "cards": 362,
+     "mergedPairs": 13371,
+     "largestComponent": 40,
+     "maxOutlet": 8,
+     "cardGateBad": 0,
+     "guardPass": false
+    },
+    "barWhole": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": true,
+      "wrongAcceptedMax": true,
+      "recall81Min": true,
+      "recall68Min": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "guardWrongMax"
+     ]
+    }
+   },
+   "featureContributions": {
+    "intercept": {
+     "weight": 0.355117,
+     "meanContributionSameEvent": 0.355117,
+     "meanContributionWrongUnclear": 0.355117
+    },
+    "features": [
+     {
+      "feature": "anchor_headline",
+      "weight": 0.831781,
+      "activeSameEvent": 32,
+      "activeWrongUnclear": 3,
+      "meanValueSameEvent": 0.61538,
+      "meanValueWrongUnclear": 0.33333,
+      "meanContributionSameEvent": 0.51187,
+      "meanContributionWrongUnclear": 0.27726,
+      "contributionGapSameMinusNon": 0.2346
+     },
+     {
+      "feature": "anchor_lede_subject",
+      "weight": 1.193642,
+      "activeSameEvent": 5,
+      "activeWrongUnclear": 0,
+      "meanValueSameEvent": 0.09615,
+      "meanValueWrongUnclear": 0.0,
+      "meanContributionSameEvent": 0.11477,
+      "meanContributionWrongUnclear": 0.0,
+      "contributionGapSameMinusNon": 0.11477
+     },
+     {
+      "feature": "anchor_repeated",
+      "weight": 0.357106,
+      "activeSameEvent": 9,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.17308,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": 0.06181,
+      "meanContributionWrongUnclear": 0.03968,
+      "contributionGapSameMinusNon": 0.02213
+     },
+     {
+      "feature": "text_similarity",
+      "weight": 1.137349,
+      "activeSameEvent": 51,
+      "activeWrongUnclear": 8,
+      "meanValueSameEvent": 0.26103,
+      "meanValueWrongUnclear": 0.18965,
+      "meanContributionSameEvent": 0.29688,
+      "meanContributionWrongUnclear": 0.21569,
+      "contributionGapSameMinusNon": 0.08119
+     },
+     {
+      "feature": "shared_specific_place",
+      "weight": 0.582258,
+      "activeSameEvent": 17,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.32692,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": 0.19035,
+      "meanContributionWrongUnclear": 0.0647,
+      "contributionGapSameMinusNon": 0.12566
+     },
+     {
+      "feature": "shared_named_person",
+      "weight": 1.043062,
+      "activeSameEvent": 25,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.48077,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": 0.50147,
+      "meanContributionWrongUnclear": 0.1159,
+      "contributionGapSameMinusNon": 0.38558
+     },
+     {
+      "feature": "shared_organisation",
+      "weight": -1.67546,
+      "activeSameEvent": 4,
+      "activeWrongUnclear": 3,
+      "meanValueSameEvent": 0.07692,
+      "meanValueWrongUnclear": 0.33333,
+      "meanContributionSameEvent": -0.12888,
+      "meanContributionWrongUnclear": -0.55849,
+      "contributionGapSameMinusNon": 0.42961
+     },
+     {
+      "feature": "day_gap_days",
+      "weight": 0.155619,
+      "activeSameEvent": 52,
+      "activeWrongUnclear": 9,
+      "meanValueSameEvent": 0.51457,
+      "meanValueWrongUnclear": 0.56294,
+      "meanContributionSameEvent": 0.08008,
+      "meanContributionWrongUnclear": 0.0876,
+      "contributionGapSameMinusNon": -0.00753
+     },
+     {
+      "feature": "action_same",
+      "weight": 0.656979,
+      "activeSameEvent": 44,
+      "activeWrongUnclear": 6,
+      "meanValueSameEvent": 0.84615,
+      "meanValueWrongUnclear": 0.66667,
+      "meanContributionSameEvent": 0.55591,
+      "meanContributionWrongUnclear": 0.43799,
+      "contributionGapSameMinusNon": 0.11792
+     },
+     {
+      "feature": "action_compatible",
+      "weight": -0.195176,
+      "activeSameEvent": 2,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.03846,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": -0.00751,
+      "meanContributionWrongUnclear": -0.02169,
+      "contributionGapSameMinusNon": 0.01418
+     },
+     {
+      "feature": "action_incompatible",
+      "weight": 0.0,
+      "activeSameEvent": 0,
+      "activeWrongUnclear": 0,
+      "meanValueSameEvent": 0.0,
+      "meanValueWrongUnclear": 0.0,
+      "meanContributionSameEvent": 0.0,
+      "meanContributionWrongUnclear": 0.0,
+      "contributionGapSameMinusNon": 0.0
+     },
+     {
+      "feature": "action_unknown",
+      "weight": -0.772118,
+      "activeSameEvent": 6,
+      "activeWrongUnclear": 2,
+      "meanValueSameEvent": 0.11538,
+      "meanValueWrongUnclear": 0.22222,
+      "meanContributionSameEvent": -0.08909,
+      "meanContributionWrongUnclear": -0.17158,
+      "contributionGapSameMinusNon": 0.08249
+     }
+    ]
+   }
+  },
+  "oddTrain": {
+   "trainParity": 1,
+   "trainRows": 64,
+   "trainVerdicts": {
+    "wrong": 5,
+    "same_event": 55,
+    "unclear": 4
+   },
+   "weights": {
+    "anchor_headline": 0.943634,
+    "anchor_lede_subject": 0.644016,
+    "anchor_repeated": 1.434601,
+    "text_similarity": 1.178888,
+    "shared_specific_place": 0.600699,
+    "shared_named_person": 0.742248,
+    "shared_organisation": -2.205707,
+    "day_gap_days": 0.113099,
+    "action_same": 0.285029,
+    "action_compatible": -1.119689,
+    "action_incompatible": 0.0,
+    "action_unknown": -0.072253
+   },
+   "bias": 0.888476,
+   "maxZeroContentScoreAtTextFloor": 1.291393,
+   "selectedThreshold": 1.585779168195932,
+   "thresholdAboveZeroContentBound": true,
+   "cardPairsScored": 64068,
+   "edgeSweepTimeSeconds": 36.69,
+   "edgeSweepAcceptedEdgesAtFloor": 1644,
+   "bestStrict95": {
+    "whole": {
+     "accepted": 91,
+     "same_event": 87,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.956,
+     "threshold": 1.8797641540886363
+    },
+    "0": {
+     "accepted": 46,
+     "same_event": 44,
+     "wrong": 1,
+     "unclear": 1,
+     "strictPrecision": 0.9565,
+     "threshold": 2.6457613235241584
+    },
+    "1": {
+     "accepted": 44,
+     "same_event": 42,
+     "wrong": 2,
+     "unclear": 0,
+     "strictPrecision": 0.9545,
+     "threshold": 1.585779168195932
+    }
+   },
+   "bestUnfiltered": {
+    "whole": {
+     "accepted": 97,
+     "same_event": 90,
+     "wrong": 4,
+     "unclear": 3,
+     "strictPrecision": 0.9278,
+     "threshold": 1.3339002244541969
+    },
+    "0": {
+     "accepted": 51,
+     "same_event": 47,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.9216,
+     "threshold": 1.5915372694359275
+    },
+    "1": {
+     "accepted": 46,
+     "same_event": 43,
+     "wrong": 2,
+     "unclear": 1,
+     "strictPrecision": 0.9348,
+     "threshold": 1.3339002244541969
+    }
+   },
+   "selected": {
+    "threshold": 1.585779168195932,
+    "truthWhole": {
+     "accepted": 95,
+     "same_event": 89,
+     "wrong": 4,
+     "unclear": 2,
+     "strictPrecision": 0.9368,
+     "wholeSetStrict": 0.546,
+     "wrongIds": [
+      3,
+      39,
+      48,
+      110
+     ],
+     "unclearIds": [
+      16,
+      76
+     ]
+    },
+    "truthEven": {
+     "accepted": 51,
+     "same_event": 47,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.9216,
+     "wholeSetStrict": 0.2883,
+     "wrongIds": [
+      48,
+      110
+     ],
+     "unclearIds": [
+      16,
+      76
+     ]
+    },
+    "truthOdd": {
+     "accepted": 44,
+     "same_event": 42,
+     "wrong": 2,
+     "unclear": 0,
+     "strictPrecision": 0.9545,
+     "wholeSetStrict": 0.2577,
+     "wrongIds": [
+      3,
+      39
+     ],
+     "unclearIds": []
+    },
+    "truthTrainHalf": {
+     "accepted": 44,
+     "same_event": 42,
+     "wrong": 2,
+     "unclear": 0,
+     "strictPrecision": 0.9545,
+     "wholeSetStrict": 0.2577,
+     "wrongIds": [
+      3,
+      39
+     ],
+     "unclearIds": []
+    },
+    "truthHeldOutHalf": {
+     "accepted": 51,
+     "same_event": 47,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.9216,
+     "wholeSetStrict": 0.2883,
+     "wrongIds": [
+      48,
+      110
+     ],
+     "unclearIds": [
+      16,
+      76
+     ]
+    },
+    "engine": {
+     "recall": "46/81",
+     "recall81": 46,
+     "groups81": 81,
+     "recall68": 42,
+     "groups68": 68,
+     "wrongCorrected": 1145,
+     "wrongRaw": 1152,
+     "cards": 302,
+     "mergedPairs": 22937,
+     "largestComponent": 40,
+     "maxOutlet": 8,
+     "cardGateBad": 0,
+     "guardPass": false
+    },
+    "barWhole": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": false,
+      "wrongAcceptedMax": true,
+      "recall81Min": true,
+      "recall68Min": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "strictPrecisionMin",
+      "guardWrongMax"
+     ]
+    },
+    "barTrainHalf": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": true,
+      "wrongAcceptedMax": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "guardWrongMax"
+     ]
+    },
+    "barHeldOutHalf": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": true,
+      "strictPrecisionMin": false,
+      "wrongAcceptedMax": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "strictPrecisionMin",
+      "guardWrongMax"
+     ]
+    },
+    "lastGuard": {
+     "acceptedEdges": 2413,
+     "mergedComponents": 153,
+     "droppedCards": 1189,
+     "refusedByComponentGuard": 21113,
+     "refusedByCardGate": 4705,
+     "threshold": 1.585779168195932,
+     "candidatePairs": 134563,
+     "cardPairsScored": 64068,
+     "cardPairsAboveThreshold": 28231,
+     "ok": true,
+     "largestComponent": 40,
+     "maxOutletRecords": 8,
+     "cardGateBad": 0
+    }
+   },
+   "bestWholeEvaluation": {
+    "threshold": 1.8797641540886363,
+    "truthWhole": {
+     "accepted": 91,
+     "same_event": 87,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.956,
+     "wholeSetStrict": 0.5337,
+     "wrongIds": [
+      3,
+      110
+     ],
+     "unclearIds": [
+      16,
+      76
+     ]
+    },
+    "sweepWhole": {
+     "accepted": 91,
+     "same_event": 87,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.956,
+     "threshold": 1.8797641540886363
+    },
+    "engine": {
+     "recall": "45/81",
+     "recall81": 45,
+     "groups81": 81,
+     "recall68": 41,
+     "groups68": 68,
+     "wrongCorrected": 777,
+     "wrongRaw": 784,
+     "cards": 346,
+     "mergedPairs": 15237,
+     "largestComponent": 40,
+     "maxOutlet": 8,
+     "cardGateBad": 0,
+     "guardPass": false
+    },
+    "barWhole": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": true,
+      "wrongAcceptedMax": true,
+      "recall81Min": true,
+      "recall68Min": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "guardWrongMax"
+     ]
+    }
+   },
+   "featureContributions": {
+    "intercept": {
+     "weight": 0.888476,
+     "meanContributionSameEvent": 0.888476,
+     "meanContributionWrongUnclear": 0.888476
+    },
+    "features": [
+     {
+      "feature": "anchor_headline",
+      "weight": 0.943634,
+      "activeSameEvent": 30,
+      "activeWrongUnclear": 2,
+      "meanValueSameEvent": 0.54545,
+      "meanValueWrongUnclear": 0.22222,
+      "meanContributionSameEvent": 0.51471,
+      "meanContributionWrongUnclear": 0.2097,
+      "contributionGapSameMinusNon": 0.30501
+     },
+     {
+      "feature": "anchor_lede_subject",
+      "weight": 0.644016,
+      "activeSameEvent": 4,
+      "activeWrongUnclear": 0,
+      "meanValueSameEvent": 0.07273,
+      "meanValueWrongUnclear": 0.0,
+      "meanContributionSameEvent": 0.04684,
+      "meanContributionWrongUnclear": 0.0,
+      "contributionGapSameMinusNon": 0.04684
+     },
+     {
+      "feature": "anchor_repeated",
+      "weight": 1.434601,
+      "activeSameEvent": 10,
+      "activeWrongUnclear": 0,
+      "meanValueSameEvent": 0.18182,
+      "meanValueWrongUnclear": 0.0,
+      "meanContributionSameEvent": 0.26084,
+      "meanContributionWrongUnclear": 0.0,
+      "contributionGapSameMinusNon": 0.26084
+     },
+     {
+      "feature": "text_similarity",
+      "weight": 1.178888,
+      "activeSameEvent": 54,
+      "activeWrongUnclear": 7,
+      "meanValueSameEvent": 0.22569,
+      "meanValueWrongUnclear": 0.16864,
+      "meanContributionSameEvent": 0.26606,
+      "meanContributionWrongUnclear": 0.19881,
+      "contributionGapSameMinusNon": 0.06725
+     },
+     {
+      "feature": "shared_specific_place",
+      "weight": 0.600699,
+      "activeSameEvent": 13,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.23636,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": 0.14198,
+      "meanContributionWrongUnclear": 0.06674,
+      "contributionGapSameMinusNon": 0.07524
+     },
+     {
+      "feature": "shared_named_person",
+      "weight": 0.742248,
+      "activeSameEvent": 24,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.43636,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": 0.32389,
+      "meanContributionWrongUnclear": 0.08247,
+      "contributionGapSameMinusNon": 0.24142
+     },
+     {
+      "feature": "shared_organisation",
+      "weight": -2.205707,
+      "activeSameEvent": 3,
+      "activeWrongUnclear": 4,
+      "meanValueSameEvent": 0.05455,
+      "meanValueWrongUnclear": 0.44444,
+      "meanContributionSameEvent": -0.12031,
+      "meanContributionWrongUnclear": -0.98031,
+      "contributionGapSameMinusNon": 0.86
+     },
+     {
+      "feature": "day_gap_days",
+      "weight": 0.113099,
+      "activeSameEvent": 55,
+      "activeWrongUnclear": 9,
+      "meanValueSameEvent": 0.38972,
+      "meanValueWrongUnclear": 0.52542,
+      "meanContributionSameEvent": 0.04408,
+      "meanContributionWrongUnclear": 0.05942,
+      "contributionGapSameMinusNon": -0.01535
+     },
+     {
+      "feature": "action_same",
+      "weight": 0.285029,
+      "activeSameEvent": 45,
+      "activeWrongUnclear": 7,
+      "meanValueSameEvent": 0.81818,
+      "meanValueWrongUnclear": 0.77778,
+      "meanContributionSameEvent": 0.23321,
+      "meanContributionWrongUnclear": 0.22169,
+      "contributionGapSameMinusNon": 0.01152
+     },
+     {
+      "feature": "action_compatible",
+      "weight": -1.119689,
+      "activeSameEvent": 1,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.01818,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": -0.02036,
+      "meanContributionWrongUnclear": -0.12441,
+      "contributionGapSameMinusNon": 0.10405
+     },
+     {
+      "feature": "action_incompatible",
+      "weight": 0.0,
+      "activeSameEvent": 0,
+      "activeWrongUnclear": 0,
+      "meanValueSameEvent": 0.0,
+      "meanValueWrongUnclear": 0.0,
+      "meanContributionSameEvent": 0.0,
+      "meanContributionWrongUnclear": 0.0,
+      "contributionGapSameMinusNon": 0.0
+     },
+     {
+      "feature": "action_unknown",
+      "weight": -0.072253,
+      "activeSameEvent": 9,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.16364,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": -0.01182,
+      "meanContributionWrongUnclear": -0.00803,
+      "contributionGapSameMinusNon": -0.0038
+     }
+    ]
+   }
+  },
+  "allTruth": {
+   "trainParity": null,
+   "trainRows": 125,
+   "trainVerdicts": {
+    "same_event": 107,
+    "wrong": 10,
+    "unclear": 8
+   },
+   "weights": {
+    "anchor_headline": 0.855478,
+    "anchor_lede_subject": 0.908834,
+    "anchor_repeated": 0.846292,
+    "text_similarity": 1.13201,
+    "shared_specific_place": 0.572806,
+    "shared_named_person": 0.908168,
+    "shared_organisation": -1.988724,
+    "day_gap_days": 0.157491,
+    "action_same": 0.458525,
+    "action_compatible": -0.514536,
+    "action_incompatible": 0.0,
+    "action_unknown": -0.398223
+   },
+   "bias": 0.638882,
+   "maxZeroContentScoreAtTextFloor": 1.210608,
+   "selectedThreshold": 1.792251243959037,
+   "thresholdAboveZeroContentBound": true,
+   "cardPairsScored": 64068,
+   "edgeSweepTimeSeconds": 36.07,
+   "edgeSweepAcceptedEdgesAtFloor": 1627,
+   "bestStrict95": {
+    "whole": {
+     "accepted": 91,
+     "same_event": 87,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.956,
+     "threshold": 1.792251243959037
+    },
+    "0": {
+     "accepted": 46,
+     "same_event": 44,
+     "wrong": 1,
+     "unclear": 1,
+     "strictPrecision": 0.9565,
+     "threshold": 2.285541690342943
+    },
+    "1": {
+     "accepted": 44,
+     "same_event": 42,
+     "wrong": 2,
+     "unclear": 0,
+     "strictPrecision": 0.9545,
+     "threshold": 1.5905560671070011
+    }
+   },
+   "bestUnfiltered": {
+    "whole": {
+     "accepted": 95,
+     "same_event": 88,
+     "wrong": 4,
+     "unclear": 3,
+     "strictPrecision": 0.9263,
+     "threshold": 1.4527177819008474
+    },
+    "0": {
+     "accepted": 50,
+     "same_event": 46,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.92,
+     "threshold": 1.5720997244880226
+    },
+    "1": {
+     "accepted": 45,
+     "same_event": 42,
+     "wrong": 2,
+     "unclear": 1,
+     "strictPrecision": 0.9333,
+     "threshold": 1.4527177819008474
+    }
+   },
+   "selected": {
+    "threshold": 1.792251243959037,
+    "truthWhole": {
+     "accepted": 91,
+     "same_event": 87,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.956,
+     "wholeSetStrict": 0.5337,
+     "wrongIds": [
+      3,
+      110
+     ],
+     "unclearIds": [
+      16,
+      76
+     ]
+    },
+    "truthEven": {
+     "accepted": 48,
+     "same_event": 45,
+     "wrong": 1,
+     "unclear": 2,
+     "strictPrecision": 0.9375,
+     "wholeSetStrict": 0.2761,
+     "wrongIds": [
+      110
+     ],
+     "unclearIds": [
+      16,
+      76
+     ]
+    },
+    "truthOdd": {
+     "accepted": 43,
+     "same_event": 42,
+     "wrong": 1,
+     "unclear": 0,
+     "strictPrecision": 0.9767,
+     "wholeSetStrict": 0.2577,
+     "wrongIds": [
+      3
+     ],
+     "unclearIds": []
+    },
+    "truthTrainHalf": {
+     "accepted": 91,
+     "same_event": 87,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.956,
+     "wholeSetStrict": 0.5337,
+     "wrongIds": [
+      3,
+      110
+     ],
+     "unclearIds": [
+      16,
+      76
+     ]
+    },
+    "truthHeldOutHalf": null,
+    "engine": {
+     "recall": "43/81",
+     "recall81": 43,
+     "groups81": 81,
+     "recall68": 39,
+     "groups68": 68,
+     "wrongCorrected": 923,
+     "wrongRaw": 934,
+     "cards": 352,
+     "mergedPairs": 14174,
+     "largestComponent": 40,
+     "maxOutlet": 8,
+     "cardGateBad": 0,
+     "guardPass": false
+    },
+    "barWhole": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": true,
+      "wrongAcceptedMax": true,
+      "recall81Min": true,
+      "recall68Min": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "guardWrongMax"
+     ]
+    },
+    "barTrainHalf": null,
+    "barHeldOutHalf": null,
+    "lastGuard": {
+     "acceptedEdges": 1347,
+     "mergedComponents": 117,
+     "droppedCards": 754,
+     "refusedByComponentGuard": 2290,
+     "refusedByCardGate": 1308,
+     "threshold": 1.792251243959037,
+     "candidatePairs": 134563,
+     "cardPairsScored": 64068,
+     "cardPairsAboveThreshold": 4945,
+     "ok": true,
+     "largestComponent": 40,
+     "maxOutletRecords": 8,
+     "cardGateBad": 0
+    }
+   },
+   "bestWholeEvaluation": {
+    "threshold": 1.792251243959037,
+    "truthWhole": {
+     "accepted": 91,
+     "same_event": 87,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.956,
+     "wholeSetStrict": 0.5337,
+     "wrongIds": [
+      3,
+      110
+     ],
+     "unclearIds": [
+      16,
+      76
+     ]
+    },
+    "sweepWhole": {
+     "accepted": 91,
+     "same_event": 87,
+     "wrong": 2,
+     "unclear": 2,
+     "strictPrecision": 0.956,
+     "threshold": 1.792251243959037
+    },
+    "engine": {
+     "recall": "43/81",
+     "recall81": 43,
+     "groups81": 81,
+     "recall68": 39,
+     "groups68": 68,
+     "wrongCorrected": 923,
+     "wrongRaw": 934,
+     "cards": 352,
+     "mergedPairs": 14174,
+     "largestComponent": 40,
+     "maxOutlet": 8,
+     "cardGateBad": 0,
+     "guardPass": false
+    },
+    "barWhole": {
+     "pass": false,
+     "checks": {
+      "coverageTruthMin": false,
+      "strictPrecisionMin": true,
+      "wrongAcceptedMax": true,
+      "recall81Min": true,
+      "recall68Min": true,
+      "guardWrongMax": false,
+      "guardComponentMax": true,
+      "guardOutletMax": true,
+      "guardCardGateBadMax": true
+     },
+     "failed": [
+      "coverageTruthMin",
+      "guardWrongMax"
+     ]
+    }
+   },
+   "featureContributions": {
+    "intercept": {
+     "weight": 0.638882,
+     "meanContributionSameEvent": 0.638882,
+     "meanContributionWrongUnclear": 0.638882
+    },
+    "features": [
+     {
+      "feature": "anchor_headline",
+      "weight": 0.855478,
+      "activeSameEvent": 62,
+      "activeWrongUnclear": 5,
+      "meanValueSameEvent": 0.57944,
+      "meanValueWrongUnclear": 0.27778,
+      "meanContributionSameEvent": 0.4957,
+      "meanContributionWrongUnclear": 0.23763,
+      "contributionGapSameMinusNon": 0.25806
+     },
+     {
+      "feature": "anchor_lede_subject",
+      "weight": 0.908834,
+      "activeSameEvent": 9,
+      "activeWrongUnclear": 0,
+      "meanValueSameEvent": 0.08411,
+      "meanValueWrongUnclear": 0.0,
+      "meanContributionSameEvent": 0.07644,
+      "meanContributionWrongUnclear": 0.0,
+      "contributionGapSameMinusNon": 0.07644
+     },
+     {
+      "feature": "anchor_repeated",
+      "weight": 0.846292,
+      "activeSameEvent": 19,
+      "activeWrongUnclear": 1,
+      "meanValueSameEvent": 0.17757,
+      "meanValueWrongUnclear": 0.05556,
+      "meanContributionSameEvent": 0.15028,
+      "meanContributionWrongUnclear": 0.04702,
+      "contributionGapSameMinusNon": 0.10326
+     },
+     {
+      "feature": "text_similarity",
+      "weight": 1.13201,
+      "activeSameEvent": 105,
+      "activeWrongUnclear": 15,
+      "meanValueSameEvent": 0.24286,
+      "meanValueWrongUnclear": 0.17914,
+      "meanContributionSameEvent": 0.27493,
+      "meanContributionWrongUnclear": 0.20279,
+      "contributionGapSameMinusNon": 0.07213
+     },
+     {
+      "feature": "shared_specific_place",
+      "weight": 0.572806,
+      "activeSameEvent": 30,
+      "activeWrongUnclear": 2,
+      "meanValueSameEvent": 0.28037,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": 0.1606,
+      "meanContributionWrongUnclear": 0.06365,
+      "contributionGapSameMinusNon": 0.09695
+     },
+     {
+      "feature": "shared_named_person",
+      "weight": 0.908168,
+      "activeSameEvent": 49,
+      "activeWrongUnclear": 2,
+      "meanValueSameEvent": 0.45794,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": 0.41589,
+      "meanContributionWrongUnclear": 0.10091,
+      "contributionGapSameMinusNon": 0.31498
+     },
+     {
+      "feature": "shared_organisation",
+      "weight": -1.988724,
+      "activeSameEvent": 7,
+      "activeWrongUnclear": 7,
+      "meanValueSameEvent": 0.06542,
+      "meanValueWrongUnclear": 0.38889,
+      "meanContributionSameEvent": -0.1301,
+      "meanContributionWrongUnclear": -0.77339,
+      "contributionGapSameMinusNon": 0.64329
+     },
+     {
+      "feature": "day_gap_days",
+      "weight": 0.157491,
+      "activeSameEvent": 107,
+      "activeWrongUnclear": 18,
+      "meanValueSameEvent": 0.45039,
+      "meanValueWrongUnclear": 0.54418,
+      "meanContributionSameEvent": 0.07093,
+      "meanContributionWrongUnclear": 0.0857,
+      "contributionGapSameMinusNon": -0.01477
+     },
+     {
+      "feature": "action_same",
+      "weight": 0.458525,
+      "activeSameEvent": 89,
+      "activeWrongUnclear": 13,
+      "meanValueSameEvent": 0.83178,
+      "meanValueWrongUnclear": 0.72222,
+      "meanContributionSameEvent": 0.38139,
+      "meanContributionWrongUnclear": 0.33116,
+      "contributionGapSameMinusNon": 0.05023
+     },
+     {
+      "feature": "action_compatible",
+      "weight": -0.514536,
+      "activeSameEvent": 3,
+      "activeWrongUnclear": 2,
+      "meanValueSameEvent": 0.02804,
+      "meanValueWrongUnclear": 0.11111,
+      "meanContributionSameEvent": -0.01443,
+      "meanContributionWrongUnclear": -0.05717,
+      "contributionGapSameMinusNon": 0.04274
+     },
+     {
+      "feature": "action_incompatible",
+      "weight": 0.0,
+      "activeSameEvent": 0,
+      "activeWrongUnclear": 0,
+      "meanValueSameEvent": 0.0,
+      "meanValueWrongUnclear": 0.0,
+      "meanContributionSameEvent": 0.0,
+      "meanContributionWrongUnclear": 0.0,
+      "contributionGapSameMinusNon": 0.0
+     },
+     {
+      "feature": "action_unknown",
+      "weight": -0.398223,
+      "activeSameEvent": 15,
+      "activeWrongUnclear": 3,
+      "meanValueSameEvent": 0.14019,
+      "meanValueWrongUnclear": 0.16667,
+      "meanContributionSameEvent": -0.05583,
+      "meanContributionWrongUnclear": -0.06637,
+      "contributionGapSameMinusNon": 0.01054
+     }
+    ]
+   }
+  }
+ },
+ "allHeldOutAndWholeBarsPass": false,
+ "wired": false,
+ "wiredDecision": "Nothing wired: the fixed bar does not pass on the whole set and both held-out halves."
+}
