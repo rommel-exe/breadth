@@ -1,0 +1,2526 @@
+{
+ "review": 25,
+ "round": 14,
+ "truthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+ "truthExpectedSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+ "truthCounts": {
+  "same_event": 119,
+  "wrong": 30,
+  "unclear": 14,
+  "total": 163
+ },
+ "bar": {
+  "coverageTruthMin": 100,
+  "strictPrecisionMin": 0.95,
+  "wrongAcceptedMax": 8,
+  "recall81Min": 34,
+  "recall68Min": 30,
+  "guardWrongMax": 4,
+  "guardComponentMax": 40,
+  "guardOutletMax": 8,
+  "guardCardGateBadMax": 0
+ },
+ "pairwiseRule": {
+  "members": "base cards in provisional union-find components",
+  "seed": "lowest-id member of the component",
+  "memberStaysIf": "passes direct pair test against every kept member (clique), or directly passes the seed with its own independent evidence (>=2 independent signal families)",
+  "split": "members surviving only through a middle article are split out; original base cards are restored",
+  "bodyModes": {
+   "unused": "no body features or veto",
+   "split": "body topic disagreement veto only; score unchanged",
+   "full": "additive body features plus split veto"
+  }
+ },
+ "fanoutBreakdown": {
+  "baselineWrongPairs": 858,
+  "baselineTransitiveFanout": 600,
+  "baselineDirectEdgeFault": 258,
+  "checkRemovedTransitiveFanout": 582,
+  "checkStillWrongTransitiveFanout": 18,
+  "checkRemovedDirectEdgeFault": 198,
+  "checkStillWrongDirectEdgeFault": 60,
+  "newWrongPairsFromSplits": 0,
+  "newWrongTransitiveFanout": 0,
+  "newWrongDirectEdgeFault": 0,
+  "pairwiseWrongPairs": 78,
+  "netWrongChange": -780
+ },
+ "baselineMeasuredNow": {
+  "truth": {
+   "accepted": 91,
+   "coverage": 0.5583,
+   "strictPrecision": 0.956,
+   "same_event": 87,
+   "wrong": 2,
+   "unclear": 2,
+   "wrongIds": [
+    3,
+    110
+   ],
+   "unclearIds": [
+    16,
+    76
+   ]
+  },
+  "engine": {
+   "recall": "43/81",
+   "recall81": 43,
+   "groups81": 81,
+   "recall68": 39,
+   "groups68": 68,
+   "engineWrongPairs": 858,
+   "wrongRaw": 868,
+   "cards": 352,
+   "mergedPairs": 14174,
+   "largestComponent": 40,
+   "maxOutlet": 8,
+   "cardGateBad": 0
+  },
+  "info": {
+   "pairwise": false,
+   "bodyMode": "none",
+   "componentsSplit": 0,
+   "membersSplit": 0,
+   "componentsSplitList": []
+  }
+ },
+ "rows": {
+  "baseline": {
+   "truth": {
+    "accepted": 91,
+    "coverage": 0.5583,
+    "strictPrecision": 0.956,
+    "same_event": 87,
+    "wrong": 2,
+    "unclear": 2,
+    "wrongIds": [
+     3,
+     110
+    ],
+    "unclearIds": [
+     16,
+     76
+    ]
+   },
+   "engine": {
+    "recall": "43/81",
+    "recall81": 43,
+    "groups81": 81,
+    "recall68": 39,
+    "groups68": 68,
+    "wrongCorrected": 838,
+    "wrongRaw": 848,
+    "cards": 352,
+    "mergedPairs": 14174,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0,
+    "guardPass": false,
+    "engineWrongPairs": 838
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": true,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "source": "docs/review25-round12-manifest.json baseline"
+   },
+   "componentsSplit": 0,
+   "wired": false
+  },
+  "baseline_pairwise": {
+   "truth": {
+    "accepted": 41,
+    "coverage": 0.2515,
+    "strictPrecision": 0.9512,
+    "same_event": 39,
+    "wrong": 2,
+    "unclear": 0,
+    "wrongIds": [
+     3,
+     110
+    ],
+    "unclearIds": []
+   },
+   "engine": {
+    "recall": "38/81",
+    "recall81": 38,
+    "groups81": 81,
+    "recall68": 35,
+    "groups68": 68,
+    "engineWrongPairs": 78,
+    "wrongRaw": 89,
+    "cards": 465,
+    "mergedPairs": 3747,
+    "largestComponent": 35,
+    "maxOutlet": 8,
+    "cardGateBad": 0
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": true,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 1347,
+    "mergedComponents": 117,
+    "droppedCards": 321,
+    "refusedByComponentGuard": 2290,
+    "refusedByCardGate": 1308,
+    "pairwise": true,
+    "bodyMode": "none",
+    "componentsSplit": 64,
+    "membersSplit": 433,
+    "componentsSplitList": [
+     {
+      "componentBaseCards": [
+       904,
+       1340,
+       1377,
+       1426,
+       1626,
+       1667,
+       1710,
+       1890,
+       1899,
+       2000,
+       2008,
+       2029,
+       2085,
+       2171
+      ],
+      "seed": 904,
+      "kept": [
+       904,
+       1340,
+       1377,
+       1426,
+       1626,
+       1667,
+       2000,
+       2085,
+       2171
+      ],
+      "split": [
+       1710,
+       1890,
+       1899,
+       2008,
+       2029
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       208,
+       209,
+       749,
+       1071
+      ],
+      "seed": 208,
+      "kept": [
+       208,
+       209,
+       1071
+      ],
+      "split": [
+       749
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       314,
+       407,
+       472,
+       507,
+       517,
+       534,
+       557,
+       609,
+       666,
+       731,
+       741,
+       799,
+       937,
+       965,
+       1082,
+       1084,
+       1163,
+       1353,
+       1399,
+       1411,
+       1505,
+       1621,
+       2150
+      ],
+      "seed": 314,
+      "kept": [
+       314,
+       407,
+       731,
+       741,
+       799,
+       965,
+       1163
+      ],
+      "split": [
+       472,
+       507,
+       517,
+       534,
+       557,
+       609,
+       666,
+       937,
+       1082,
+       1084,
+       1353,
+       1399,
+       1411,
+       1505,
+       1621,
+       2150
+      ],
+      "seedAttached": [
+       407,
+       741
+      ]
+     },
+     {
+      "componentBaseCards": [
+       1416,
+       1593,
+       1600,
+       1773,
+       1845,
+       1905,
+       1932,
+       2018
+      ],
+      "seed": 1416,
+      "kept": [
+       1416,
+       1593,
+       1600,
+       1773,
+       1845,
+       1905,
+       1932
+      ],
+      "split": [
+       2018
+      ],
+      "seedAttached": [
+       1773,
+       1932
+      ]
+     },
+     {
+      "componentBaseCards": [
+       285,
+       347,
+       719,
+       830,
+       848,
+       1175,
+       1332,
+       1378,
+       1582,
+       1592,
+       1602,
+       1615,
+       1745,
+       1875,
+       1878,
+       1987,
+       2009,
+       2069,
+       2079,
+       2108
+      ],
+      "seed": 285,
+      "kept": [
+       285,
+       347,
+       719,
+       830,
+       1175
+      ],
+      "split": [
+       848,
+       1332,
+       1378,
+       1582,
+       1592,
+       1602,
+       1615,
+       1745,
+       1875,
+       1878,
+       1987,
+       2009,
+       2069,
+       2079,
+       2108
+      ],
+      "seedAttached": [
+       347,
+       830,
+       1175
+      ]
+     },
+     {
+      "componentBaseCards": [
+       442,
+       1447,
+       1461,
+       1573,
+       1580,
+       1581,
+       1704
+      ],
+      "seed": 442,
+      "kept": [
+       442,
+       1461,
+       1704
+      ],
+      "split": [
+       1447,
+       1573,
+       1580,
+       1581
+      ],
+      "seedAttached": [
+       1461
+      ]
+     },
+     {
+      "componentBaseCards": [
+       836,
+       1033,
+       1779,
+       1802,
+       1816,
+       1829,
+       1897,
+       2054,
+       2063,
+       2105,
+       2168,
+       2169
+      ],
+      "seed": 836,
+      "kept": [
+       836,
+       1802,
+       2054
+      ],
+      "split": [
+       1033,
+       1779,
+       1816,
+       1829,
+       1897,
+       2063,
+       2105,
+       2168,
+       2169
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       434,
+       458,
+       464,
+       498,
+       501,
+       533,
+       578,
+       696,
+       891,
+       909,
+       929,
+       960,
+       990,
+       1003,
+       1023,
+       1030,
+       1034,
+       1062,
+       1351,
+       1594,
+       1617,
+       1635,
+       1883,
+       2158
+      ],
+      "seed": 434,
+      "kept": [
+       434,
+       464
+      ],
+      "split": [
+       458,
+       498,
+       501,
+       533,
+       578,
+       696,
+       891,
+       909,
+       929,
+       960,
+       990,
+       1003,
+       1023,
+       1030,
+       1034,
+       1062,
+       1351,
+       1594,
+       1617,
+       1635,
+       1883,
+       2158
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       477,
+       740,
+       932,
+       1355,
+       1513,
+       1596,
+       1772,
+       1868,
+       2121
+      ],
+      "seed": 477,
+      "kept": [
+       477,
+       932
+      ],
+      "split": [
+       740,
+       1355,
+       1513,
+       1596,
+       1772,
+       1868,
+       2121
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       263,
+       527,
+       667,
+       683,
+       730,
+       859,
+       972,
+       977,
+       978,
+       1004,
+       1019,
+       1025,
+       1142,
+       1239,
+       1383,
+       1698,
+       1763,
+       2019
+      ],
+      "seed": 263,
+      "kept": [
+       263,
+       667,
+       683,
+       730,
+       972,
+       1025
+      ],
+      "split": [
+       527,
+       859,
+       977,
+       978,
+       1004,
+       1019,
+       1142,
+       1239,
+       1383,
+       1698,
+       1763,
+       2019
+      ],
+      "seedAttached": [
+       667,
+       683,
+       1025
+      ]
+     },
+     {
+      "componentBaseCards": [
+       1248,
+       1572,
+       1869,
+       2010,
+       2042,
+       2076,
+       2176
+      ],
+      "seed": 1248,
+      "kept": [
+       1248,
+       1572,
+       1869,
+       2010,
+       2042,
+       2176
+      ],
+      "split": [
+       2076
+      ],
+      "seedAttached": [
+       2176
+      ]
+     },
+     {
+      "componentBaseCards": [
+       323,
+       847,
+       868,
+       1724,
+       1836,
+       1923,
+       2050,
+       2052,
+       2068,
+       2149
+      ],
+      "seed": 323,
+      "kept": [
+       323,
+       847,
+       1724,
+       1923,
+       2052,
+       2068,
+       2149
+      ],
+      "split": [
+       868,
+       1836,
+       2050
+      ],
+      "seedAttached": [
+       1923,
+       2068
+      ]
+     },
+     {
+      "componentBaseCards": [
+       705,
+       727,
+       822,
+       1306,
+       1379,
+       1612,
+       1731
+      ],
+      "seed": 705,
+      "kept": [
+       705,
+       1612
+      ],
+      "split": [
+       727,
+       822,
+       1306,
+       1379,
+       1731
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       21,
+       575,
+       576,
+       577,
+       597,
+       608
+      ],
+      "seed": 21,
+      "kept": [
+       21,
+       575,
+       576,
+       577,
+       597
+      ],
+      "split": [
+       608
+      ],
+      "seedAttached": [
+       577
+      ]
+     },
+     {
+      "componentBaseCards": [
+       164,
+       496,
+       511,
+       593,
+       827,
+       1285
+      ],
+      "seed": 164,
+      "kept": [
+       164,
+       496,
+       511,
+       827
+      ],
+      "split": [
+       593,
+       1285
+      ],
+      "seedAttached": [
+       496
+      ]
+     },
+     {
+      "componentBaseCards": [
+       630,
+       662,
+       675,
+       865,
+       974
+      ],
+      "seed": 630,
+      "kept": [
+       630,
+       662,
+       675,
+       865
+      ],
+      "split": [
+       974
+      ],
+      "seedAttached": [
+       662
+      ]
+     },
+     {
+      "componentBaseCards": [
+       3,
+       47,
+       68,
+       128,
+       131,
+       165,
+       170,
+       190,
+       213,
+       231,
+       325,
+       340,
+       360,
+       414,
+       435,
+       551,
+       750,
+       764,
+       886,
+       910,
+       919,
+       927,
+       1476,
+       1494
+      ],
+      "seed": 3,
+      "kept": [
+       3,
+       128,
+       340,
+       551,
+       764
+      ],
+      "split": [
+       47,
+       68,
+       131,
+       165,
+       170,
+       190,
+       213,
+       231,
+       325,
+       360,
+       414,
+       435,
+       750,
+       886,
+       910,
+       919,
+       927,
+       1476,
+       1494
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       665,
+       1015,
+       1050,
+       1262,
+       1389,
+       1507,
+       1940
+      ],
+      "seed": 665,
+      "kept": [
+       665,
+       1940
+      ],
+      "split": [
+       1015,
+       1050,
+       1262,
+       1389,
+       1507
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       118,
+       196,
+       275,
+       304,
+       453,
+       483,
+       502,
+       513,
+       567,
+       686,
+       738,
+       989,
+       993,
+       998,
+       1158,
+       1160,
+       1167,
+       1280,
+       1339,
+       1358,
+       1417,
+       1482,
+       1538,
+       1782,
+       1825,
+       1850,
+       1866,
+       2133,
+       2183
+      ],
+      "seed": 118,
+      "kept": [
+       118,
+       513
+      ],
+      "split": [
+       196,
+       275,
+       304,
+       453,
+       483,
+       502,
+       567,
+       686,
+       738,
+       989,
+       993,
+       998,
+       1158,
+       1160,
+       1167,
+       1280,
+       1339,
+       1358,
+       1417,
+       1482,
+       1538,
+       1782,
+       1825,
+       1850,
+       1866,
+       2133,
+       2183
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       286,
+       348,
+       581,
+       601,
+       603,
+       606,
+       777,
+       1035,
+       1218,
+       1219,
+       1444,
+       1445,
+       1641,
+       1655,
+       1867
+      ],
+      "seed": 286,
+      "kept": [
+       286,
+       777
+      ],
+      "split": [
+       348,
+       581,
+       601,
+       603,
+       606,
+       1035,
+       1218,
+       1219,
+       1444,
+       1445,
+       1641,
+       1655,
+       1867
+      ],
+      "seedAttached": []
+     }
+    ],
+    "skippedSplitCardPairs": 0,
+    "threshold": 1.792251243959037
+   },
+   "componentsSplit": 64,
+   "wired": false
+  },
+  "baseline_pairwise_body_split": {
+   "truth": {
+    "accepted": 60,
+    "coverage": 0.3681,
+    "strictPrecision": 0.9667,
+    "same_event": 58,
+    "wrong": 2,
+    "unclear": 0,
+    "wrongIds": [
+     3,
+     110
+    ],
+    "unclearIds": []
+   },
+   "engine": {
+    "recall": "37/81",
+    "recall81": 37,
+    "groups81": 81,
+    "recall68": 34,
+    "groups68": 68,
+    "engineWrongPairs": 167,
+    "wrongRaw": 180,
+    "cards": 462,
+    "mergedPairs": 3961,
+    "largestComponent": 38,
+    "maxOutlet": 8,
+    "cardGateBad": 0
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": true,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 1283,
+    "mergedComponents": 118,
+    "droppedCards": 337,
+    "refusedByComponentGuard": 2136,
+    "refusedByCardGate": 1252,
+    "pairwise": true,
+    "bodyMode": "split",
+    "componentsSplit": 63,
+    "membersSplit": 394,
+    "componentsSplitList": [
+     {
+      "componentBaseCards": [
+       830,
+       1340,
+       1377,
+       1426,
+       1626,
+       1667,
+       1710,
+       1890,
+       1899,
+       2000,
+       2008,
+       2029,
+       2085,
+       2171
+      ],
+      "seed": 830,
+      "kept": [
+       830,
+       1340,
+       1377,
+       1426,
+       1667,
+       1890,
+       1899,
+       2000,
+       2008,
+       2029,
+       2085,
+       2171
+      ],
+      "split": [
+       1626,
+       1710
+      ],
+      "seedAttached": [
+       1890,
+       1899,
+       2029
+      ]
+     },
+     {
+      "componentBaseCards": [
+       208,
+       209,
+       749,
+       1071
+      ],
+      "seed": 208,
+      "kept": [
+       208,
+       209,
+       1071
+      ],
+      "split": [
+       749
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       263,
+       314,
+       472,
+       507,
+       527,
+       534,
+       667,
+       683,
+       730,
+       731,
+       741,
+       799,
+       965,
+       978,
+       1025,
+       1082,
+       1163,
+       1353,
+       1383,
+       1411,
+       1505,
+       1621,
+       1698,
+       2019
+      ],
+      "seed": 263,
+      "kept": [
+       263,
+       667,
+       683,
+       730,
+       1025,
+       1082
+      ],
+      "split": [
+       314,
+       472,
+       507,
+       527,
+       534,
+       731,
+       741,
+       799,
+       965,
+       978,
+       1163,
+       1353,
+       1383,
+       1411,
+       1505,
+       1621,
+       1698,
+       2019
+      ],
+      "seedAttached": [
+       683,
+       730,
+       1025
+      ]
+     },
+     {
+      "componentBaseCards": [
+       1416,
+       1593,
+       1600,
+       1773,
+       1845,
+       1905,
+       1932,
+       2018
+      ],
+      "seed": 1416,
+      "kept": [
+       1416,
+       1593,
+       1600,
+       1845,
+       1905,
+       1932
+      ],
+      "split": [
+       1773,
+       2018
+      ],
+      "seedAttached": [
+       1932
+      ]
+     },
+     {
+      "componentBaseCards": [
+       719,
+       848,
+       904,
+       1332,
+       1378,
+       1582,
+       1592,
+       1602,
+       1615,
+       1745,
+       1875,
+       1878,
+       1971,
+       1987,
+       2009,
+       2069,
+       2079,
+       2108
+      ],
+      "seed": 719,
+      "kept": [
+       719,
+       904,
+       1332,
+       1378,
+       1582,
+       1592,
+       1602,
+       1615,
+       1745,
+       1875,
+       1878,
+       1971,
+       2009,
+       2069,
+       2079
+      ],
+      "split": [
+       848,
+       1987,
+       2108
+      ],
+      "seedAttached": [
+       904,
+       1592,
+       1602,
+       1615,
+       1875,
+       1878,
+       1971,
+       2009,
+       2079
+      ]
+     },
+     {
+      "componentBaseCards": [
+       442,
+       1447,
+       1461,
+       1573,
+       1580,
+       1581,
+       1704
+      ],
+      "seed": 442,
+      "kept": [
+       442,
+       1461,
+       1704
+      ],
+      "split": [
+       1447,
+       1573,
+       1580,
+       1581
+      ],
+      "seedAttached": [
+       1461
+      ]
+     },
+     {
+      "componentBaseCards": [
+       836,
+       1033,
+       1779,
+       1802,
+       1816,
+       1829,
+       1897,
+       2054,
+       2063,
+       2105,
+       2168,
+       2169
+      ],
+      "seed": 836,
+      "kept": [
+       836,
+       1802,
+       2054
+      ],
+      "split": [
+       1033,
+       1779,
+       1816,
+       1829,
+       1897,
+       2063,
+       2105,
+       2168,
+       2169
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       434,
+       458,
+       464,
+       498,
+       501,
+       533,
+       578,
+       696,
+       891,
+       909,
+       929,
+       960,
+       990,
+       1003,
+       1023,
+       1030,
+       1034,
+       1062,
+       1351,
+       1594,
+       1617,
+       1635,
+       1669,
+       2158
+      ],
+      "seed": 434,
+      "kept": [
+       434,
+       464
+      ],
+      "split": [
+       458,
+       498,
+       501,
+       533,
+       578,
+       696,
+       891,
+       909,
+       929,
+       960,
+       990,
+       1003,
+       1023,
+       1030,
+       1034,
+       1062,
+       1351,
+       1594,
+       1617,
+       1635,
+       1669,
+       2158
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       1248,
+       1572,
+       1869,
+       2010,
+       2042,
+       2076,
+       2176
+      ],
+      "seed": 1248,
+      "kept": [
+       1248,
+       1572,
+       1869,
+       2010,
+       2042,
+       2176
+      ],
+      "split": [
+       2076
+      ],
+      "seedAttached": [
+       2176
+      ]
+     },
+     {
+      "componentBaseCards": [
+       323,
+       847,
+       868,
+       1724,
+       1836,
+       1923,
+       2050,
+       2052,
+       2068,
+       2149
+      ],
+      "seed": 323,
+      "kept": [
+       323,
+       847,
+       1724,
+       1923,
+       2052,
+       2149
+      ],
+      "split": [
+       868,
+       1836,
+       2050,
+       2068
+      ],
+      "seedAttached": [
+       1923
+      ]
+     },
+     {
+      "componentBaseCards": [
+       75,
+       130,
+       204,
+       219,
+       468,
+       589,
+       666,
+       850,
+       937,
+       1084,
+       1113,
+       1232,
+       1294,
+       1390,
+       1399,
+       1482,
+       1735,
+       2104,
+       2133
+      ],
+      "seed": 75,
+      "kept": [
+       75,
+       468
+      ],
+      "split": [
+       130,
+       204,
+       219,
+       589,
+       666,
+       850,
+       937,
+       1084,
+       1113,
+       1232,
+       1294,
+       1390,
+       1399,
+       1482,
+       1735,
+       2104,
+       2133
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       21,
+       575,
+       576,
+       577,
+       597,
+       608
+      ],
+      "seed": 21,
+      "kept": [
+       21,
+       575,
+       576,
+       577,
+       597
+      ],
+      "split": [
+       608
+      ],
+      "seedAttached": [
+       577
+      ]
+     },
+     {
+      "componentBaseCards": [
+       164,
+       496,
+       511,
+       593,
+       827,
+       1285
+      ],
+      "seed": 164,
+      "kept": [
+       164,
+       496,
+       511,
+       827
+      ],
+      "split": [
+       593,
+       1285
+      ],
+      "seedAttached": [
+       496
+      ]
+     },
+     {
+      "componentBaseCards": [
+       630,
+       662,
+       675,
+       865,
+       974
+      ],
+      "seed": 630,
+      "kept": [
+       630,
+       662,
+       675,
+       865
+      ],
+      "split": [
+       974
+      ],
+      "seedAttached": [
+       662
+      ]
+     },
+     {
+      "componentBaseCards": [
+       3,
+       47,
+       68,
+       128,
+       131,
+       165,
+       170,
+       190,
+       213,
+       231,
+       325,
+       340,
+       360,
+       414,
+       435,
+       551,
+       750,
+       764,
+       886,
+       910,
+       919,
+       927,
+       1476,
+       1494
+      ],
+      "seed": 3,
+      "kept": [
+       3,
+       128,
+       340,
+       551,
+       764
+      ],
+      "split": [
+       47,
+       68,
+       131,
+       165,
+       170,
+       190,
+       213,
+       231,
+       325,
+       360,
+       414,
+       435,
+       750,
+       886,
+       910,
+       919,
+       927,
+       1476,
+       1494
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       665,
+       1262,
+       1389,
+       1507,
+       1940
+      ],
+      "seed": 665,
+      "kept": [
+       665,
+       1940
+      ],
+      "split": [
+       1262,
+       1389,
+       1507
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       832,
+       859,
+       961,
+       972,
+       977,
+       1004,
+       1019,
+       1086,
+       1142,
+       1239,
+       1436,
+       1443,
+       1463,
+       1598,
+       1625,
+       1763,
+       1774,
+       1883,
+       2012,
+       2073,
+       2156,
+       2175
+      ],
+      "seed": 832,
+      "kept": [
+       832,
+       1443,
+       1774,
+       2156,
+       2175
+      ],
+      "split": [
+       859,
+       961,
+       972,
+       977,
+       1004,
+       1019,
+       1086,
+       1142,
+       1239,
+       1436,
+       1463,
+       1598,
+       1625,
+       1763,
+       1883,
+       2012,
+       2073
+      ],
+      "seedAttached": [
+       2175
+      ]
+     },
+     {
+      "componentBaseCards": [
+       247,
+       460,
+       467,
+       609
+      ],
+      "seed": 247,
+      "kept": [
+       247,
+       460,
+       467
+      ],
+      "split": [
+       609
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       196,
+       275,
+       304,
+       398,
+       453,
+       483,
+       502,
+       686,
+       738,
+       989,
+       993,
+       998,
+       1158,
+       1160,
+       1167,
+       1218,
+       1219,
+       1221,
+       1280,
+       1339,
+       1358,
+       1417,
+       1538,
+       1782,
+       1825,
+       1850,
+       2183
+      ],
+      "seed": 196,
+      "kept": [
+       196,
+       989
+      ],
+      "split": [
+       275,
+       304,
+       398,
+       453,
+       483,
+       502,
+       686,
+       738,
+       993,
+       998,
+       1158,
+       1160,
+       1167,
+       1218,
+       1219,
+       1221,
+       1280,
+       1339,
+       1358,
+       1417,
+       1538,
+       1782,
+       1825,
+       1850,
+       2183
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       286,
+       348,
+       581,
+       601,
+       603,
+       606,
+       777,
+       1035,
+       1444,
+       1445,
+       1641,
+       1655,
+       1867
+      ],
+      "seed": 286,
+      "kept": [
+       286,
+       777
+      ],
+      "split": [
+       348,
+       581,
+       601,
+       603,
+       606,
+       1035,
+       1444,
+       1445,
+       1641,
+       1655,
+       1867
+      ],
+      "seedAttached": []
+     }
+    ],
+    "skippedSplitCardPairs": 5176,
+    "threshold": 1.792251243959037
+   },
+   "componentsSplit": 63,
+   "wired": false
+  },
+  "baseline_pairwise_body_full": {
+   "truth": {
+    "accepted": 35,
+    "coverage": 0.2147,
+    "strictPrecision": 1.0,
+    "same_event": 35,
+    "wrong": 0,
+    "unclear": 0,
+    "wrongIds": [],
+    "unclearIds": []
+   },
+   "engine": {
+    "recall": "36/81",
+    "recall81": 36,
+    "groups81": 81,
+    "recall68": 32,
+    "groups68": 68,
+    "engineWrongPairs": 69,
+    "wrongRaw": 78,
+    "cards": 495,
+    "mergedPairs": 3578,
+    "largestComponent": 36,
+    "maxOutlet": 8,
+    "cardGateBad": 0
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": true,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 1444,
+    "mergedComponents": 133,
+    "droppedCards": 348,
+    "refusedByComponentGuard": 2691,
+    "refusedByCardGate": 1394,
+    "pairwise": true,
+    "bodyMode": "full",
+    "componentsSplit": 73,
+    "membersSplit": 503,
+    "componentsSplitList": [
+     {
+      "componentBaseCards": [
+       848,
+       904,
+       1340,
+       1377,
+       1378,
+       1426,
+       1626,
+       1667,
+       1890,
+       1899,
+       1987,
+       2000,
+       2079,
+       2085
+      ],
+      "seed": 848,
+      "kept": [
+       848,
+       1377,
+       1378,
+       1426,
+       1626,
+       1667,
+       1987,
+       2000,
+       2079,
+       2085
+      ],
+      "split": [
+       904,
+       1340,
+       1890,
+       1899
+      ],
+      "seedAttached": [
+       2079
+      ]
+     },
+     {
+      "componentBaseCards": [
+       263,
+       314,
+       472,
+       501,
+       507,
+       527,
+       534,
+       667,
+       683,
+       730,
+       731,
+       741,
+       799,
+       965,
+       978,
+       1082,
+       1163,
+       1240,
+       1353,
+       1383,
+       1411,
+       1505,
+       1621
+      ],
+      "seed": 263,
+      "kept": [
+       263,
+       501,
+       667,
+       683,
+       730,
+       1082
+      ],
+      "split": [
+       314,
+       472,
+       507,
+       527,
+       534,
+       731,
+       741,
+       799,
+       965,
+       978,
+       1163,
+       1240,
+       1353,
+       1383,
+       1411,
+       1505,
+       1621
+      ],
+      "seedAttached": [
+       683,
+       730
+      ]
+     },
+     {
+      "componentBaseCards": [
+       275,
+       458,
+       464,
+       533,
+       578,
+       696,
+       772,
+       891,
+       909,
+       929,
+       990,
+       1003,
+       1023,
+       1025,
+       1030,
+       1034,
+       1062,
+       1351,
+       1417,
+       1598,
+       1617,
+       1625,
+       1669,
+       2158
+      ],
+      "seed": 275,
+      "kept": [
+       275,
+       1025
+      ],
+      "split": [
+       458,
+       464,
+       533,
+       578,
+       696,
+       772,
+       891,
+       909,
+       929,
+       990,
+       1003,
+       1023,
+       1030,
+       1034,
+       1062,
+       1351,
+       1417,
+       1598,
+       1617,
+       1625,
+       1669,
+       2158
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       208,
+       209,
+       749,
+       1071,
+       1644,
+       1812,
+       2025
+      ],
+      "seed": 208,
+      "kept": [
+       208,
+       209,
+       1071
+      ],
+      "split": [
+       749,
+       1644,
+       1812,
+       2025
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       335,
+       695,
+       733,
+       845,
+       889,
+       1029,
+       1063,
+       1512,
+       1681,
+       1963
+      ],
+      "seed": 335,
+      "kept": [
+       335,
+       845
+      ],
+      "split": [
+       695,
+       733,
+       889,
+       1029,
+       1063,
+       1512,
+       1681,
+       1963
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       148,
+       396,
+       613,
+       735,
+       938,
+       1079,
+       1080,
+       1161,
+       1206,
+       1211,
+       1257,
+       1567,
+       1616,
+       1729,
+       1766,
+       2124
+      ],
+      "seed": 148,
+      "kept": [
+       148,
+       396,
+       613
+      ],
+      "split": [
+       735,
+       938,
+       1079,
+       1080,
+       1161,
+       1206,
+       1211,
+       1257,
+       1567,
+       1616,
+       1729,
+       1766,
+       2124
+      ],
+      "seedAttached": [
+       613
+      ]
+     },
+     {
+      "componentBaseCards": [
+       673,
+       1226,
+       1416,
+       1449,
+       1593,
+       1600,
+       1773,
+       1845,
+       1905,
+       1932,
+       2018,
+       2087
+      ],
+      "seed": 673,
+      "kept": [
+       673,
+       1416,
+       1449,
+       1593,
+       1600,
+       2018,
+       2087
+      ],
+      "split": [
+       1226,
+       1773,
+       1845,
+       1905,
+       1932
+      ],
+      "seedAttached": [
+       1449,
+       2018,
+       2087
+      ]
+     },
+     {
+      "componentBaseCards": [
+       1033,
+       1779,
+       1816,
+       1829,
+       1897,
+       2010,
+       2054,
+       2063,
+       2105,
+       2106,
+       2168,
+       2169,
+       2189
+      ],
+      "seed": 1033,
+      "kept": [
+       1033,
+       2105
+      ],
+      "split": [
+       1779,
+       1816,
+       1829,
+       1897,
+       2010,
+       2054,
+       2063,
+       2106,
+       2168,
+       2169,
+       2189
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       108,
+       144,
+       301,
+       450,
+       493,
+       510,
+       516,
+       631,
+       880,
+       914,
+       1190,
+       1301,
+       1442,
+       1466,
+       1542
+      ],
+      "seed": 108,
+      "kept": [
+       108,
+       516
+      ],
+      "split": [
+       144,
+       301,
+       450,
+       493,
+       510,
+       631,
+       880,
+       914,
+       1190,
+       1301,
+       1442,
+       1466,
+       1542
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       102,
+       113,
+       316,
+       411,
+       542,
+       1395,
+       1410,
+       1423
+      ],
+      "seed": 102,
+      "kept": [
+       102,
+       316,
+       411
+      ],
+      "split": [
+       113,
+       542,
+       1395,
+       1410,
+       1423
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       442,
+       1447,
+       1461,
+       1573,
+       1580,
+       1581,
+       1704
+      ],
+      "seed": 442,
+      "kept": [
+       442,
+       1461,
+       1704
+      ],
+      "split": [
+       1447,
+       1573,
+       1580,
+       1581
+      ],
+      "seedAttached": [
+       1461
+      ]
+     },
+     {
+      "componentBaseCards": [
+       725,
+       732,
+       1192,
+       1233,
+       1241,
+       1873
+      ],
+      "seed": 725,
+      "kept": [
+       725,
+       732,
+       1192,
+       1241
+      ],
+      "split": [
+       1233,
+       1873
+      ],
+      "seedAttached": [
+       732
+      ]
+     },
+     {
+      "componentBaseCards": [
+       844,
+       976,
+       1185,
+       1244
+      ],
+      "seed": 844,
+      "kept": [
+       844,
+       1185
+      ],
+      "split": [
+       976,
+       1244
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       469,
+       485,
+       488,
+       520,
+       568,
+       569,
+       590,
+       1059,
+       1369,
+       1629,
+       1646,
+       1879,
+       1992,
+       2097
+      ],
+      "seed": 469,
+      "kept": [
+       469,
+       488,
+       569,
+       1059,
+       1369
+      ],
+      "split": [
+       485,
+       520,
+       568,
+       590,
+       1629,
+       1646,
+       1879,
+       1992,
+       2097
+      ],
+      "seedAttached": [
+       569
+      ]
+     },
+     {
+      "componentBaseCards": [
+       44,
+       194,
+       197,
+       500,
+       504,
+       514,
+       521,
+       687,
+       944,
+       1088,
+       1421
+      ],
+      "seed": 44,
+      "kept": [
+       44,
+       194,
+       197,
+       504,
+       521
+      ],
+      "split": [
+       500,
+       514,
+       687,
+       944,
+       1088,
+       1421
+      ],
+      "seedAttached": [
+       197
+      ]
+     },
+     {
+      "componentBaseCards": [
+       285,
+       347,
+       719,
+       830,
+       1175,
+       1332,
+       1432,
+       1498,
+       1582,
+       1602,
+       1615,
+       1710,
+       1745,
+       1875,
+       1878,
+       1970,
+       2008,
+       2009,
+       2029,
+       2069,
+       2108,
+       2157,
+       2171
+      ],
+      "seed": 285,
+      "kept": [
+       285,
+       347,
+       719,
+       830,
+       1175
+      ],
+      "split": [
+       1332,
+       1432,
+       1498,
+       1582,
+       1602,
+       1615,
+       1710,
+       1745,
+       1875,
+       1878,
+       1970,
+       2008,
+       2009,
+       2029,
+       2069,
+       2108,
+       2157,
+       2171
+      ],
+      "seedAttached": [
+       347,
+       830,
+       1175
+      ]
+     },
+     {
+      "componentBaseCards": [
+       1248,
+       1572,
+       1869,
+       2042,
+       2076,
+       2176
+      ],
+      "seed": 1248,
+      "kept": [
+       1248,
+       1572,
+       1869,
+       2042,
+       2176
+      ],
+      "split": [
+       2076
+      ],
+      "seedAttached": [
+       1869
+      ]
+     },
+     {
+      "componentBaseCards": [
+       323,
+       847,
+       868,
+       1724,
+       1836,
+       1923,
+       2050,
+       2052,
+       2068,
+       2149
+      ],
+      "seed": 323,
+      "kept": [
+       323,
+       847,
+       1724,
+       1923,
+       2052,
+       2149
+      ],
+      "split": [
+       868,
+       1836,
+       2050,
+       2068
+      ],
+      "seedAttached": [
+       1923
+      ]
+     },
+     {
+      "componentBaseCards": [
+       305,
+       1513,
+       2060,
+       2121
+      ],
+      "seed": 305,
+      "kept": [
+       305,
+       1513
+      ],
+      "split": [
+       2060,
+       2121
+      ],
+      "seedAttached": []
+     },
+     {
+      "componentBaseCards": [
+       21,
+       575,
+       576,
+       577,
+       597,
+       608,
+       793
+      ],
+      "seed": 21,
+      "kept": [
+       21,
+       575,
+       576,
+       577,
+       597
+      ],
+      "split": [
+       608,
+       793
+      ],
+      "seedAttached": [
+       577
+      ]
+     }
+    ],
+    "skippedSplitCardPairs": 5176,
+    "threshold": 1.792251243959037
+   },
+   "componentsSplit": 73,
+   "wired": false
+  }
+ },
+ "bestRow": "baseline",
+ "bestNewRow": "baseline_pairwise_body_split",
+ "allBarsPass": false,
+ "wired": false,
+ "wiredDecision": "Nothing wired: no single setting passes every bar."
+}
