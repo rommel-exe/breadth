@@ -717,3 +717,48 @@ Tests: `tests/review25_round17_recall.py` passes 4 named cases (proof to
 non-earliest member; contradictory place/person blocks headline fallback;
 body never needed; splitter default off and off gate numbers unchanged).
 Reports: `docs/review25-evidence-round17.md|json`.
+
+
+## Round 18: group-level formation on the real gate
+
+Regression cause (report only; no special-case fix): any-member widening added
+the-west-australian records to the AFL missing card (`ev_79f0a6c4d608` ->
+`ev_0307fd968f2d`), raising that outlet count from 6 to 10. The
+`review25_tie.merge_cards_with_tie` hard guard checks `max_outlet > 8` over all
+components, not only accepted tie pairs, so it returned the original cards and
+dropped all 22 accepted tie joins, including previously recalled #27 and #49.
+#27: the-australian `Extremely hot...` (`ev_6c5cf6ba71a2`) stopped joining
+the-west `Christmas Day retirement home fire...` (`ev_7868698d8896`);
+#49: the-west `Tobacco crackdown...` (`ev_8347fa16ef24`) stopped joining
+herald-sun `Massive Victoria Police...` (`ev_a2fdeba19f04`). Tie rule and
+sidecar were not touched.
+
+New flag `BREADTH_EVENT2B_GROUP_MODE`, default `off`, in
+`collector/review25_group18.py` hooked from `collector/event.py`
+`group_records`. Union-find over eligible records sharing same day/event
+window and headline identity (proper noun + action class), typed subject+action
+pair, or a shared named entity in the headline. Keep a component only with
+>=2 outlets, no place/person/action-class contradiction, and no digest/non-event
+member; run the round 16 clique split on kept components (splitter flag stays
+default `off` on its own); failed components stay single cards. Headline
+fallback from round 17 is optional (`BREADTH_EVENT2B_RECALL_MODE=any_headline`).
+
+Four real gate runs (`python3 tools/event_2b_measure.py`, exit 0 each):
+
+| Run | Recall /84 | Pair precision (true/total) | Wrong pairs | Coverage /678 | Multi-outlet | Purity | Gate | Engine wrong pairs |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| a off | 0.3333 (28/84) | 0.9304 (815/876) | 61 | 0.2994 (203/678) | 472 | 0.7805 | false | 4 |
+| b group on | 0.1905 (16/84) | 0.9695 (254/262) | 8 | 0.2950 (200/678) | 491 | 0.9606 | false | 0 |
+| c group + clique | 0.1071 (9/84) | 1.0000 (126/126) | 0 | 0.2286 (155/678) | 136 | 0.9775 | false | 0 |
+| d group + headline | 0.1905 (16/84) | 0.9689 (249/257) | 8 | 0.2920 (198/678) | 491 | 0.9587 | false | 0 |
+
+Engine wrong pairs = `review25_anchor_sweep.fast_score` `wrongCorrected` on
+`docs/event-2b-pair-truth-frozen-2026-12-31.json`. No row passes all gates, so
+nothing is wired and the flag stays off. Closest row is `b_group` (3 of 6 gate
+checks passed), blocked by real-news recall 0.1905 (16/84; needs 80/84), wrong
+pairs 8 != 0, and coverage 0.295 (200/678) < 0.6. `c_group_clique` reaches
+wrong 0 and 1.0 precision but fails multi-outlet 136 < 462 plus recall and
+coverage. Tests: `tests/review25_round18_groups.py` passes 4 named cases
+(group never keeps one outlet; place contradiction splits a group; clique split
+still runs inside group mode; group mode off equals today's output on a
+fixture). Reports: `docs/review25-evidence-round18.md|json`.

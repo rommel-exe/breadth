@@ -1,0 +1,207 @@
+{
+ "review": 25,
+ "round": 18,
+ "truth": {
+  "path": "docs/event-2b-anchor-pairs-truth.csv",
+  "sha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+  "counts": {
+   "same_event": 119,
+   "wrong": 30,
+   "unclear": 14
+  }
+ },
+ "flag": {
+  "name": "BREADTH_EVENT2B_GROUP_MODE",
+  "default": "off",
+  "values": [
+   "off",
+   "on"
+  ]
+ },
+ "runs": {
+  "a_off": {
+   "label": "a: off",
+   "flags": "off",
+   "log": "/tmp/measure_r18_a_off.log",
+   "realGate": {
+    "recall": {
+     "value": 0.3333,
+     "recalled": 28,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9304,
+     "true": 815,
+     "total": 876
+    },
+    "wrongPairs": 61,
+    "linkCoverage": {
+     "value": 0.2994,
+     "links": 203,
+     "expected": 678
+    },
+    "multiOutletCards": 472,
+    "cards": 2197,
+    "articlePurity": 0.7805,
+    "gatePassed": false,
+    "failures": [
+     "real-news audit group recall 0.3333 (28 / 84) < 0.95 (legacy 0.8721)",
+     "full 411-pair audit precision 0.9304 (815/876, 61 wrong pairs) < 0.96",
+     "full audit wrong pairs 61 != 0",
+     "link coverage 0.2994 (203/678) < 0.6"
+    ]
+   },
+   "engineWrongPairs": 4
+  },
+  "b_group": {
+   "label": "b: group mode on",
+   "flags": "BREADTH_EVENT2B_GROUP_MODE=on",
+   "log": "/tmp/measure_r18_b_group.log",
+   "realGate": {
+    "recall": {
+     "value": 0.1905,
+     "recalled": 16,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9695,
+     "true": 254,
+     "total": 262
+    },
+    "wrongPairs": 8,
+    "linkCoverage": {
+     "value": 0.295,
+     "links": 200,
+     "expected": 678
+    },
+    "multiOutletCards": 491,
+    "cards": 2351,
+    "articlePurity": 0.9606,
+    "gatePassed": false,
+    "failures": [
+     "real-news audit group recall 0.1905 (16 / 84) < 0.95 (legacy 0.8721)",
+     "full audit wrong pairs 8 != 0",
+     "link coverage 0.295 (200/678) < 0.6"
+    ]
+   },
+   "engineWrongPairs": 0
+  },
+  "c_group_clique": {
+   "label": "c: group mode + clique split",
+   "flags": "BREADTH_EVENT2B_GROUP_MODE=on, BREADTH_EVENT2B_PAIRWISE_SPLIT=clique",
+   "log": "/tmp/measure_r18_c_group_clique.log",
+   "realGate": {
+    "recall": {
+     "value": 0.1071,
+     "recalled": 9,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 1.0,
+     "true": 126,
+     "total": 126
+    },
+    "wrongPairs": 0,
+    "linkCoverage": {
+     "value": 0.2286,
+     "links": 155,
+     "expected": 678
+    },
+    "multiOutletCards": 136,
+    "cards": 2894,
+    "articlePurity": 0.9775,
+    "gatePassed": false,
+    "failures": [
+     "multi-outlet cards 136 < legacy 462",
+     "real-news audit group recall 0.1071 (9 / 84) < 0.95 (legacy 0.8721)",
+     "link coverage 0.2286 (155/678) < 0.6"
+    ]
+   },
+   "engineWrongPairs": 0
+  },
+  "d_group_headline": {
+   "label": "d: group mode + round17 headline fallback",
+   "flags": "BREADTH_EVENT2B_GROUP_MODE=on, BREADTH_EVENT2B_RECALL_MODE=any_headline",
+   "log": "/tmp/measure_r18_d_group_headline.log",
+   "realGate": {
+    "recall": {
+     "value": 0.1905,
+     "recalled": 16,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9689,
+     "true": 249,
+     "total": 257
+    },
+    "wrongPairs": 8,
+    "linkCoverage": {
+     "value": 0.292,
+     "links": 198,
+     "expected": 678
+    },
+    "multiOutletCards": 491,
+    "cards": 2352,
+    "articlePurity": 0.9587,
+    "gatePassed": false,
+    "failures": [
+     "real-news audit group recall 0.1905 (16 / 84) < 0.95 (legacy 0.8721)",
+     "full audit wrong pairs 8 != 0",
+     "link coverage 0.292 (198/678) < 0.6"
+    ]
+   },
+   "engineWrongPairs": 0
+  }
+ },
+ "regressionCause": {
+  "triggerCardOff": "ev_79f0a6c4d608",
+  "triggerCardOffLinks": 22,
+  "triggerCardOffWest": 6,
+  "triggerCardAnyMember": "ev_0307fd968f2d",
+  "triggerCardAnyMemberLinks": 36,
+  "triggerCardAnyMemberWest": 10,
+  "guardCheck": "review25_tie.merge_cards_with_tie guard: wrong_new > 0 or max_comp > 40 or max_outlet > 8",
+  "guardValues": {
+   "wrong_new": 0,
+   "max_comp": 36,
+   "max_outlet": 10,
+   "limit_max_outlet": 8
+  },
+  "acceptedTiePairsDropped": 22,
+  "lost27": {
+   "group": 27,
+   "baseCard": "ev_7868698d8896",
+   "baseLink": "https://thewest.com.au/news/disaster-and-emergency/christmas-day-retirement-home-fire-kills-14-in-brazil-c-23342993",
+   "joiningCard": "ev_6c5cf6ba71a2",
+   "joiningRecordLink": "https://www.theaustralian.com.au/news/extremely-hot-deadly-christmas-fire-razes-brazil-retirement-home/video/ba1b9f2758589d2b90cffdb50aa5b427",
+   "check": "whole tie pass returned original cards at max_outlet > 8"
+  },
+  "lost49": {
+   "group": 49,
+   "baseCard": "ev_a2fdeba19f04",
+   "baseLink": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/massive-victoria-police-crackdown-shuts-211-black-market-tobacco-stores-across-50-suburbs/news-story/044721aabcc548e4b1651144ffce5a90",
+   "joiningCard": "ev_8347fa16ef24",
+   "joiningRecordLink": "https://thewest.com.au/politics/law-and-order/tobacco-crackdown-busts-hundreds-of-black-market-stores-c-23345585",
+   "check": "whole tie pass returned original cards at max_outlet > 8"
+  },
+  "summary": "any-member widening added the-west-australian records to the AFL missing card ev_79f0a6c4d608 -> ev_0307fd968f2d, raising that outlet count from 6 to 10. The tie guard checks max_outlet > 8 over all components, not only accepted tie pairs, so it returned the original cards and dropped all 22 accepted tie joins, including #27 and #49."
+ },
+ "closestRow": {
+  "run": "b_group",
+  "label": "b: group mode on",
+  "failedChecks": [
+   "real-news audit group recall >= 0.95",
+   "full audit wrong pairs == 0",
+   "link coverage >= 0.6"
+  ],
+  "blockingRecall": "real-news audit group recall 0.1905 (16 / 84) < 0.95; needs 80 / 84",
+  "note": "b_group and c_group_clique each fail 3 of 6 gate checks; b_group has the highest recall (16/84), coverage (0.295, 200/678) and clears multi-outlet (491 >= 462), while c_group_clique clears wrong pairs 0 but drops multi-outlet to 136 < 462. d_group_headline is below b_group on coverage, precision and purity."
+ },
+ "tests": [
+  "test_group_never_keeps_one_outlet",
+  "test_place_contradiction_splits_a_group",
+  "test_clique_split_still_runs_inside_group_mode",
+  "test_group_mode_off_equals_today_output_on_fixture"
+ ],
+ "testFile": "tests/review25_round18_groups.py"
+}

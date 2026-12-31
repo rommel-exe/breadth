@@ -3333,6 +3333,14 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
         for ent in ents:
             counts[ent] += 1
     _ENTITY_COUNTS = counts
+    try:
+        import review25_group18 as _G18
+        if _G18.get_mode() == 'on':
+            return _G18.form_groups(records, enforce_piece_type=enforce_piece_type,
+                                    include_all=include_all, anchor=anchor,
+                                    aliases=aliases)
+    except ImportError:
+        pass
     groups = []
     grouped_ids = set()
     if anchor:
