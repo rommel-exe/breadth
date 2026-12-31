@@ -3318,6 +3318,11 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
     record of the card directly; there is no transitive chain.
     """
     global _ENTITY_COUNTS
+    import review25_recall17 as _R17
+    _recall_mode = _R17.get_mode()
+    _any_member = _recall_mode in ('any_member', 'any_headline', 'any_headline_body')
+    _headline_fallback = _recall_mode in ('any_headline', 'any_headline_body')
+    _body_mode = _recall_mode == 'any_headline_body'
     aliases = _default_aliases()
     counts = collections.Counter()
     for rec in records:
@@ -3355,7 +3360,7 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
             # Piece type is a hard gate before identity matching.
             if enforce_piece_type and rec.get('pieceType') != g[0].get('pieceType'):
                 continue
-            if anchor:
+            if anchor and not _any_member:
                 ok = widened_compatible(rec, g[0], enforce_piece_type)
             else:
                 ok = any(widened_compatible(rec, other, enforce_piece_type) for other in g)
@@ -3429,6 +3434,12 @@ def group_records(records: list[dict], enforce_piece_type: bool = True, include_
             for i, g in enumerate(groups):
                 ng.setdefault(sf(i), []).extend(g)
             groups = list(ng.values())
+    if _headline_fallback:
+        _fb_stats = _R17.attach_headline_groups(
+            records, groups, grouped_ids, enforce_piece_type, aliases,
+            body_mode=_body_mode)
+        _R17.LAST_STATS.clear()
+        _R17.LAST_STATS.update({'mode': _recall_mode, **_fb_stats})
     clusters = [list(g) for g in groups]
     if include_all:
         for rec in records:

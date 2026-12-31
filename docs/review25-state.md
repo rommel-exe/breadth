@@ -679,3 +679,41 @@ Tests: `tests/review25_round16_gate_pairwise.py` passes 4 named cases (flag
 off reproduces gate numbers; splitter cannot join two base cards through a
 middle article; frozen truth unchanged; flag on same card fields/card gate).
 Reports: `docs/review25-evidence-round16.md|json`.
+
+## Round 17: any-member proof and headline fallback on the real gate
+
+`collector/event.py` `group_records` and `collector/review25_recall17.py`
+add flag `BREADTH_EVENT2B_RECALL_MODE`, default `off`: `off`, `any_member`,
+`any_headline`, `any_headline_body`. Any-member accepts proof to any member
+already in the group. Headline fallback handles a record with a missing typed
+subject or action: proper noun from the headline, action class from the
+headline verb, same day required, place/person/action contradiction blocked.
+Body text is an optional extra signal only, never required. Splitter flag
+stays default `off`. `collect.yml`, tie code/sidecar, pass marks, truth and
+guard limits untouched. No row is wired because all four break bars (control
+`off` is closest overall, 2 of 6 gate checks passed).
+
+| Run | Recall /84 | Pair precision (true/total) | Wrong pairs | Link coverage /678 | Multi-outlet | Purity | Gate |
+|---|---:|---:|---:|---:|---:|---:|---|
+| off | 0.3333 (28/84) | 0.9304 (815/876) | 61 | 0.2994 (203/678) | 472 | 0.7805 | false |
+| any_member | 0.3095 (26/84) | 0.9417 (1034/1098) | 64 | 0.2832 (192/678) | 451 | 0.7430 | false |
+| any_headline | 0.3214 (27/84) | 0.9432 (1063/1127) | 64 | 0.2817 (191/678) | 456 | 0.7129 | false |
+| any_headline_body | 0.3214 (27/84) | 0.8966 (1067/1190) | 123 | 0.2478 (168/678) | 470 | 0.6323 | false |
+
+Any-member alone recovers 0 of the 56 missing groups, loses previously recalled
+#27 and #49, and adds 3 new wrong pairs (61 -> 64, removed 0; one Boxing Day
+Test article vs three cricket articles). Headline fallback reaches 1 of 56
+(#68), loses the same #27/#49 through any-member, and adds 0 new wrong pairs
+beyond any-member (true 1034 -> 1063, total 1098 -> 1127). Body reaches the
+same #68 and adds no group; its loose body signal adds wrong pairs (64 -> 123)
+and fails purity. 55 of 56 missing stay unreachable after headline fallback:
+9 all links typed split, 20 no headline identity, 4 cross-day, 1 place/person
+contradiction, 1 action-class contradiction, 20 some headline identity but
+another link cannot join. Closest row overall is `off`, blocked by recall
+0.3333 (28/84; needs 80/84, 52 missing); closest fallback is `any_headline`,
+blocked by recall 0.3214 (27/84; 53 missing).
+
+Tests: `tests/review25_round17_recall.py` passes 4 named cases (proof to
+non-earliest member; contradictory place/person blocks headline fallback;
+body never needed; splitter default off and off gate numbers unchanged).
+Reports: `docs/review25-evidence-round17.md|json`.

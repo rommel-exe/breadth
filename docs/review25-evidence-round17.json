@@ -1,0 +1,244 @@
+{
+ "review": 25,
+ "round": 17,
+ "truth": {
+  "sha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+  "shaFile": "docs/event-2b-anchor-pairs-truth.csv",
+  "jsonSha256": "cf0e3b806328708832b46d3d0ddde62ff4462383e8328c7c1300ca7592240a23",
+  "counts": {
+   "same_event": 119,
+   "wrong": 30,
+   "unclear": 14,
+   "total": 163
+  }
+ },
+ "flag": {
+  "env": "BREADTH_EVENT2B_RECALL_MODE",
+  "default": "off",
+  "values": [
+   "off",
+   "any_member",
+   "any_headline",
+   "any_headline_body"
+  ],
+  "splitterFlag": "BREADTH_EVENT2B_PAIRWISE_SPLIT",
+  "splitterDefault": "off",
+  "wired": "none; all four rows break at least one gate bar; default stays off"
+ },
+ "runs": {
+  "off": {
+   "flag": "off",
+   "log": "/tmp/measure_r17_off.log",
+   "frozenTruthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+   "realGate": {
+    "recall": {
+     "value": 0.3333,
+     "recalled": 28,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9304,
+     "true": 815,
+     "total": 876
+    },
+    "wrongPairs": 61,
+    "linkCoverage": {
+     "value": 0.2994,
+     "links": 203,
+     "expected": 678
+    },
+    "multiOutletCards": 472,
+    "cards": 2197,
+    "articlePurity": 0.7805,
+    "gatePassed": false,
+    "failures": [
+     "real-news audit group recall 0.3333 (28 / 84) < 0.95 (legacy 0.8721)",
+     "full 411-pair audit precision 0.9304 (815/876, 61 wrong pairs) < 0.96",
+     "full audit wrong pairs 61 != 0",
+     "link coverage 0.2994 (203/678) < 0.6"
+    ]
+   }
+  },
+  "any_member": {
+   "flag": "any_member",
+   "log": "/tmp/measure_r17_any_member.log",
+   "frozenTruthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+   "realGate": {
+    "recall": {
+     "value": 0.3095,
+     "recalled": 26,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9417,
+     "true": 1034,
+     "total": 1098
+    },
+    "wrongPairs": 64,
+    "linkCoverage": {
+     "value": 0.2832,
+     "links": 192,
+     "expected": 678
+    },
+    "multiOutletCards": 451,
+    "cards": 2204,
+    "articlePurity": 0.743,
+    "gatePassed": false,
+    "failures": [
+     "multi-outlet cards 451 < legacy 462",
+     "real-news audit group recall 0.3095 (26 / 84) < 0.95 (legacy 0.8721)",
+     "full 411-pair audit precision 0.9417 (1034/1098, 64 wrong pairs) < 0.96",
+     "full audit wrong pairs 64 != 0",
+     "link coverage 0.2832 (192/678) < 0.6"
+    ]
+   }
+  },
+  "any_headline": {
+   "flag": "any_headline",
+   "log": "/tmp/measure_r17_any_headline.log",
+   "frozenTruthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+   "realGate": {
+    "recall": {
+     "value": 0.3214,
+     "recalled": 27,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.9432,
+     "true": 1063,
+     "total": 1127
+    },
+    "wrongPairs": 64,
+    "linkCoverage": {
+     "value": 0.2817,
+     "links": 191,
+     "expected": 678
+    },
+    "multiOutletCards": 456,
+    "cards": 2148,
+    "articlePurity": 0.7129,
+    "gatePassed": false,
+    "failures": [
+     "multi-outlet cards 456 < legacy 462",
+     "real-news audit group recall 0.3214 (27 / 84) < 0.95 (legacy 0.8721)",
+     "full 411-pair audit precision 0.9432 (1063/1127, 64 wrong pairs) < 0.96",
+     "full audit wrong pairs 64 != 0",
+     "link coverage 0.2817 (191/678) < 0.6"
+    ]
+   }
+  },
+  "any_headline_body": {
+   "flag": "any_headline_body",
+   "log": "/tmp/measure_r17_any_headline_body.log",
+   "frozenTruthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+   "realGate": {
+    "recall": {
+     "value": 0.3214,
+     "recalled": 27,
+     "groups": 84
+    },
+    "pairPrecision": {
+     "value": 0.8966,
+     "true": 1067,
+     "total": 1190
+    },
+    "wrongPairs": 123,
+    "linkCoverage": {
+     "value": 0.2478,
+     "links": 168,
+     "expected": 678
+    },
+    "multiOutletCards": 470,
+    "cards": 2024,
+    "articlePurity": 0.6323,
+    "gatePassed": false,
+    "failures": [
+     "real-news audit group recall 0.3214 (27 / 84) < 0.95 (legacy 0.8721)",
+     "article purity 0.6323 < legacy 0.6904",
+     "full 411-pair audit precision 0.8966 (1067/1190, 123 wrong pairs) < 0.96",
+     "full audit wrong pairs 123 != 0",
+     "link coverage 0.2478 (168/678) < 0.6"
+    ]
+   }
+  }
+ },
+ "anyMemberAlone": {
+  "recoversMissingGroups": 0,
+  "recoveredGroupIds": [],
+  "lostPreviouslyRecalledGroupIds": [
+   27,
+   49
+  ],
+  "wrongPairsBefore": 61,
+  "wrongPairsAfter": 64,
+  "newWrongPairsIn411Audit": 3,
+  "removedWrongPairs": 0,
+  "note": "All three new wrong pairs join one The West Australian Boxing Day Test article to three other cricket articles; any-member proof recovers none of the 56 baseline missing groups and loses two previously recalled groups."
+ },
+ "headlineFallback": {
+  "reachesMissingGroups": 1,
+  "reachedGroupIds": [
+   68
+  ],
+  "lostPreviouslyRecalledGroupIds": [
+   27,
+   49
+  ],
+  "newWrongPairsBeyondAnyMember": 0,
+  "note": "Any-headline recall 27/84 = baseline 28 minus lost #27/#49 plus recovered #68. Body mode reaches the same one group (#68) and adds no additional recovered group; it adds wrong pairs (64 -> 123)."
+ },
+ "unreachableKindsAmong56": {
+  "totalMissingBaseline": 56,
+  "removedByAnyMemberAlone": 0,
+  "reachedByHeadline": 1,
+  "stillUnreachableAfterHeadline": 55,
+  "counts": {
+   "all_links_typed_but_split_fallback_not_applicable": 9,
+   "no_headline_proper_noun_or_headline_verb_for_a_needed_link": 20,
+   "needed_link_on_different_day_same_day_rule_blocks": 4,
+   "place_or_person_contradiction_blocks": 1,
+   "action_class_contradiction_blocks": 1,
+   "headline_identity_available_for_some_links_but_another_link_not_joinable": 20
+  },
+  "examples": {
+   "all_links_typed": [
+    11,
+    13,
+    24,
+    40,
+    45,
+    48,
+    62,
+    64,
+    84
+   ],
+   "cross_day": [
+    3,
+    6,
+    7,
+    59
+   ],
+   "contradiction_place_or_person": [
+    12
+   ],
+   "action_class": [
+    29
+   ]
+  },
+  "note": "Counts are over the 56 real-news groups missing at flag off; the reached group #68 is removed from the headline-identity category (21 -> 20). Any_member loses previously recalled groups 27 and 49."
+ },
+ "closestRow": {
+  "row": "off",
+  "reason": "control off passes 2 of 6 gate checks (article purity 0.7805 >= legacy 0.6904 and multi-outlet cards 472 >= legacy 462) and fails 4; each fallback row passes only 1 of 6 checks and fails 5",
+  "singleNumber": "real-news audit group recall 0.3333 (28 / 84); needs >= 0.95 = 80 / 84, so 52 groups are missing",
+  "closestFallbackRow": "any_headline",
+  "closestFallbackSingleNumber": "real-news audit group recall 0.3214 (27 / 84); needs >= 0.95 = 80 / 84, so 53 groups are missing"
+ },
+ "tests": [
+  "test_proof_to_non_earliest_member_keeps_same_group_when_only_proof",
+  "test_contradictory_place_or_person_still_blocks_headline_fallback",
+  "test_body_text_is_never_needed_to_reach_a_group",
+  "test_splitter_default_stays_off_and_gate_numbers_with_it_off_are_unchanged"
+ ],
+ "testFile": "tests/review25_round17_recall.py"
+}
