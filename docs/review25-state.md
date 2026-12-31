@@ -401,3 +401,78 @@ claim Stage 2 completion.
    These are the same four numbers as round 10 because nothing was wired.
    Stage 2 remains not done.
 
+## Round 12: unreached audit, guard root cause and model-shape candidates
+
+Truth unchanged and frozen: SHA-256
+`a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b`,
+119 same_event / 30 wrong / 14 unclear. Bar, guard, card gate and truth
+file did not move.
+
+1. Unreached-pair audit (`docs/review25-unreached-pairs.json|md`). Best
+   round-11 model accepts 91/163; the 72 unreached rows are all present in
+   the file with idx, label, headlines, article fields, full feature
+   vector, score and class. Counts: **no_evidence 5, evidence_conflict 43,
+   model_shape 24**. By label: no_evidence 1 same / 2 wrong / 2 unclear;
+   evidence_conflict 9 same / 25 wrong / 9 unclear; model_shape 22 same /
+   1 wrong / 1 unclear. The 5 no_evidence rows: 3 have full body in the
+   repo for both sides, 2 have body on one side only; needed fields are
+   full-body entity/place extraction and full-text similarity. The 24
+   model_shape rows are 22 component-guard refusals of a high-scoring
+   pair plus 2 same-outlet pairs that need a third-outlet group article.
+   The 43 evidence_conflict rows are 27 non-event hard vetoes, 10 shared
+   organisation penalties (-1.988724 each), 4 action-unknown penalties
+   (-0.398223), and 2 pairs outside the 72h day-gap window. Answer:
+   **coverage 100 is not reachable from these two articles alone** under
+   the fixed vetoes/guards; 29 pairs need another field or a group shape,
+   and 43 are held down by a veto/negative feature.
+
+2. Guard blow-up root cause (`docs/review25-guard-wrong-pairs.json|md`).
+   Fresh deterministic engine-scale rerun on this head gives **838 wrong
+   corrected pairs** (round 11 report recorded 923; the audit uses the
+   fresh run). Of 838: **584 transitive fan-out** (73 same-outlet
+   transitive, 511 other transitive; 171 in 40-article components) and
+   254 direct edges above threshold. Shared place appears in 473 wrong
+   pairs, shared person in 166, shared organisation in 26. Direct edges:
+   place 236, person 137, anchor 129, organisation 2, text>=0.25 44,
+   text>=0.5 12, day gap>=1.5 40; high-text+large-day-gap wire copy 0;
+   organisation-only wrong pairs 0. Dominant cause is transitive
+   fan-out inside large components built from place/person/anchor hubs,
+   not near-duplicate wire copy and not organisation-only pairs. No wrong
+   pair is organisation-only because the organisation weight is negative
+   (-1.988724), so organisation alone cannot clear threshold.
+
+3. Model shapes (`docs/review25-model-shape-round12.json|md`), same
+   round-11 weights and threshold (no threshold tuning), all guard limits
+   enforced:
+
+   | Model | Truth accepted /163 | Coverage | Strict | same/wrong/unclear | Recall /81 | Recall /68 | Engine wrong | Component/outlet/card gate | Bar |
+   |---|---:|---:|---:|---|---:|---:|---:|---|---|
+   | baseline round 11 | 91 | 0.5583 | 0.9560 | 87/2/2 | 43/81 | 39/68 | 838 | 40/8/0 | fail: coverage, guard wrong |
+   | cluster support triangles only | 66 | 0.4049 | 0.9697 | 64/2/0 | 38/81 | 34/68 | 615 | 40/8/0 | fail: coverage, guard wrong |
+   | cluster support triangles or two families | 70 | 0.4294 | 0.9571 | 67/2/1 | 41/81 | 37/68 | 628 | 40/8/0 | fail: coverage, guard wrong |
+   | group scoring (permissive floor 1.0, bonus 0.20) | 93 | 0.5706 | 0.9355 | 87/4/2 | 46/81 | 42/68 | 1332 | 40/8/0 | fail: coverage, strict, guard wrong |
+
+   Cluster support: 4,945 threshold edges; triangles supported 4,504,
+   two families 2,770; refused lone edges 441 (triangles-only) or 296
+   (triangles-or-families). It reduces engine wrong pairs (615/628 vs
+   838) but drops truth coverage to 66/70; it does not reach the bar.
+   Group scoring keeps 122 groups (sizes 2-28), splits 34,346 conflicts
+   at group boundaries and 1,158 guard refusals; it slightly raises truth
+   coverage to 93 and recall to 46/81, 42/68, but strict precision falls
+   to 0.9355 and engine wrong rises to 1,332. Both shapes fail; **nothing
+   wired** (`wired=False`), no bar/guard/card-gate/truth changes.
+
+4. Tests: `tests/review25_model_shapes.py` passes 4 cases (cluster support
+   refuses a lone edge; group scoring splits a group with one conflicting
+   place; organisation-only pair refused; unreached no_evidence idx40
+   reported with denominator 163/72). `tests/review25_evidence_score.py`
+   passes 4 and `tests/review25_anchors.py` passes 55. py_compile passes.
+5. Real gate at end: `python3 tools/event_2b_measure.py` completed (exit 0)
+   on this head; gate **passed false**:
+   - real-news audit group recall **0.3333 (28/84)** < 0.95;
+   - full 411-pair audit precision **0.9304 (815/876, 61 wrong pairs)** < 0.96;
+   - full audit wrong pairs **61** != 0;
+   - link coverage **0.2994 (203/678)** < 0.6.
+   These are the same four numbers as round 10/11 because nothing was
+   wired. Stage 2 remains not done.
+

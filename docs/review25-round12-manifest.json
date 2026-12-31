@@ -1,0 +1,530 @@
+{
+ "truthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
+ "truthCounts": {
+  "same_event": 119,
+  "wrong": 30,
+  "unclear": 14,
+  "total": 163
+ },
+ "candidateStats": {
+  "afterAnchorPairs": 8863,
+  "afterperson_map": 13512,
+  "afterorg_map": 14622,
+  "afterPlacePairs": 296027,
+  "textScanPairs": 2730501,
+  "textOnlyPairsAdded": 24824,
+  "beforeFinalVetoPairs": 320851,
+  "candidatePairs": 134563
+ },
+ "baseline": {
+  "truth": {
+   "accepted": 91,
+   "same_event": 87,
+   "wrong": 2,
+   "unclear": 2,
+   "strictPrecision": 0.956,
+   "wholeSetStrict": 0.5337,
+   "wrongIds": [
+    3,
+    110
+   ],
+   "unclearIds": [
+    16,
+    76
+   ]
+  },
+  "engine": {
+   "recall": "43/81",
+   "recall81": 43,
+   "groups81": 81,
+   "recall68": 39,
+   "groups68": 68,
+   "wrongCorrected": 838,
+   "wrongRaw": 848,
+   "cards": 352,
+   "mergedPairs": 14174,
+   "largestComponent": 40,
+   "maxOutlet": 8,
+   "cardGateBad": 0,
+   "guardPass": false
+  }
+ },
+ "unreachedClassCounts": {
+  "no_evidence": 5,
+  "evidence_conflict": 43,
+  "model_shape": 24
+ },
+ "unreachedByLabel": {
+  "no_evidence": {
+   "wrong": 2,
+   "same_event": 1,
+   "unclear": 2
+  },
+  "evidence_conflict": {
+   "same_event": 9,
+   "wrong": 25,
+   "unclear": 9
+  },
+  "model_shape": {
+   "same_event": 22,
+   "unclear": 1,
+   "wrong": 1
+  }
+ },
+ "wrongSummary": {
+  "wrongCorrected": 838,
+  "auditedTotal": 838,
+  "sampleRows": 40,
+  "transitiveFanout": 584,
+  "directEdgeFault": 254,
+  "sameOutletPairs": 98,
+  "transitiveSameOutlet": 73,
+  "transitiveInComponent40": 171,
+  "directSharedPlace": 236,
+  "directSharedPerson": 137,
+  "directSharedOrganisation": 2,
+  "directAnchorSignal": 129,
+  "directTextGe025": 44,
+  "directTextGe05": 12,
+  "directDayGe15": 40,
+  "directWireCopyHighTextLargeGap": 0,
+  "directOrgOnly": 0,
+  "sharedOrgAny": 26,
+  "sharedPersonAny": 166,
+  "sharedPlaceAny": 473,
+  "causeCounts": {
+   "direct_edge_fault": 254,
+   "transitive_fanout_same_outlet": 73,
+   "transitive_fanout": 511
+  },
+  "topCause": "transitive_fanout",
+  "orgHeavyExample": {
+   "pairId": "https://thewest.com.au/news/disaster-and-emergency/man-missing-after-murray-river-boat-capsize-c-23347807|https://thewest.com.au/sport/hawthorn-hawks/jarman-impey-police-reportedly-pull-afl-stars-body-from-murray-river-in-tragic-end-to-search--c-23348635",
+   "titleA": "Man missing after Murray River boat capsize",
+   "titleB": "Jarman Impey: AFL star\u2019s body found in tragic end to police search following boat accident on Murray River",
+   "outletA": "the-west-australian",
+   "outletB": "the-west-australian",
+   "sameOutlet": true,
+   "candidateFeaturePresent": false,
+   "featureVector": {
+    "anchor_headline": 1.0,
+    "anchor_lede_subject": 1.0,
+    "anchor_repeated": 1.0,
+    "text_similarity": 0.38397,
+    "shared_specific_place": 1.0,
+    "shared_named_person": 1.0,
+    "shared_organisation": 1.0,
+    "day_gap_days": 0.36951,
+    "action_same": 1.0,
+    "action_compatible": 0.0,
+    "action_incompatible": 0.0,
+    "action_unknown": 0.0
+   },
+   "score": 3.693114,
+   "threshold": 1.792251243959037,
+   "directEdgeClearsThreshold": true,
+   "mergedComponentArticles": 29,
+   "sharedPersons": [
+    "jarman_impey"
+   ],
+   "sharedOrganisations": [
+    "afl"
+   ],
+   "personFrequencyMax": 59,
+   "organisationFrequencyMax": 71,
+   "sharedPlace": true,
+   "anchorSignal": true,
+   "textSimilarity": 0.38397,
+   "dayGapDays": 0.36951,
+   "cause": "direct_edge_fault",
+   "causeReason": "pair score 3.6931 >= threshold 1.7923; direct edge signals: shared_specific_place,shared_named_person,shared_organisation,anchor,text>=0.25"
+  },
+  "sampleMethod": "deterministic stratified sample: 20 transitive, 10 direct, plus shared-organisation, same-outlet and high-text rows, filled to 40",
+  "round11ReportedWrongCorrected": 923,
+  "freshRerunNote": "Round 11 recorded 923 wrong corrected pairs; a fresh deterministic rerun on this head gives 838. This audit uses the fresh engine-scale list."
+ },
+ "models": {
+  "baseline_round11": {
+   "truth": {
+    "accepted": 91,
+    "same_event": 87,
+    "wrong": 2,
+    "unclear": 2,
+    "strictPrecision": 0.956,
+    "wholeSetStrict": 0.5337,
+    "wrongIds": [
+     3,
+     110
+    ],
+    "unclearIds": [
+     16,
+     76
+    ]
+   },
+   "engine": {
+    "recall": "43/81",
+    "recall81": 43,
+    "groups81": 81,
+    "recall68": 39,
+    "groups68": 68,
+    "wrongCorrected": 838,
+    "wrongRaw": 848,
+    "cards": 352,
+    "mergedPairs": 14174,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0,
+    "guardPass": false
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": true,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "note": "round-11 pairwise rule"
+   }
+  },
+  "cluster_triangles_only": {
+   "truth": {
+    "accepted": 66,
+    "same_event": 64,
+    "wrong": 2,
+    "unclear": 0,
+    "strictPrecision": 0.9697,
+    "wholeSetStrict": 0.3926,
+    "wrongIds": [
+     3,
+     110
+    ],
+    "unclearIds": []
+   },
+   "engine": {
+    "recall": "38/81",
+    "recall81": 38,
+    "groups81": 81,
+    "recall68": 34,
+    "groups68": 68,
+    "wrongCorrected": 615,
+    "wrongRaw": 625,
+    "cards": 349,
+    "mergedPairs": 11717,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0,
+    "guardPass": false
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": true,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 1196,
+    "mergedComponents": 74,
+    "droppedCards": 548,
+    "refusedByComponentGuard": 2134,
+    "refusedByCardGate": 1174,
+    "mode": "triangles_only",
+    "clusterSupport": {
+     "thresholdEdges": 4945,
+     "trianglesSupported": 4504,
+     "familiesSupported": 2770,
+     "bothSupported": 2625,
+     "refusedLone": 441
+    },
+    "threshold": 1.792251243959037
+   }
+  },
+  "cluster_triangles_or_families": {
+   "truth": {
+    "accepted": 70,
+    "same_event": 67,
+    "wrong": 2,
+    "unclear": 1,
+    "strictPrecision": 0.9571,
+    "wholeSetStrict": 0.411,
+    "wrongIds": [
+     3,
+     110
+    ],
+    "unclearIds": [
+     76
+    ]
+   },
+   "engine": {
+    "recall": "41/81",
+    "recall81": 41,
+    "groups81": 81,
+    "recall68": 37,
+    "groups68": 68,
+    "wrongCorrected": 628,
+    "wrongRaw": 638,
+    "cards": 359,
+    "mergedPairs": 12147,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0,
+    "guardPass": false
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": true,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "acceptedEdges": 1257,
+    "mergedComponents": 100,
+    "droppedCards": 638,
+    "refusedByComponentGuard": 2136,
+    "refusedByCardGate": 1256,
+    "mode": "triangles_or_families",
+    "clusterSupport": {
+     "thresholdEdges": 4945,
+     "trianglesSupported": 4504,
+     "familiesSupported": 2770,
+     "bothSupported": 2625,
+     "refusedLone": 296
+    },
+    "threshold": 1.792251243959037
+   }
+  },
+  "group_scoring": {
+   "truth": {
+    "accepted": 93,
+    "same_event": 87,
+    "wrong": 4,
+    "unclear": 2,
+    "strictPrecision": 0.9355,
+    "wholeSetStrict": 0.5337,
+    "wrongIds": [
+     3,
+     39,
+     48,
+     110
+    ],
+    "unclearIds": [
+     76,
+     83
+    ]
+   },
+   "engine": {
+    "recall": "46/81",
+    "recall81": 46,
+    "groups81": 81,
+    "recall68": 42,
+    "groups68": 68,
+    "wrongCorrected": 1332,
+    "wrongRaw": 1339,
+    "cards": 263,
+    "mergedPairs": 22315,
+    "largestComponent": 40,
+    "maxOutlet": 8,
+    "cardGateBad": 0,
+    "guardPass": false
+   },
+   "bar": {
+    "pass": false,
+    "checks": {
+     "coverageTruthMin": false,
+     "strictPrecisionMin": false,
+     "wrongAcceptedMax": true,
+     "recall81Min": true,
+     "recall68Min": true,
+     "guardWrongMax": false,
+     "guardComponentMax": true,
+     "guardOutletMax": true,
+     "guardCardGateBadMax": true
+    },
+    "failed": [
+     "coverageTruthMin",
+     "strictPrecisionMin",
+     "guardWrongMax"
+    ]
+   },
+   "info": {
+    "keptGroups": 122,
+    "keptGroupSizes": [
+     7,
+     24,
+     8,
+     14,
+     13,
+     6,
+     4,
+     6,
+     3,
+     3,
+     13,
+     7,
+     2,
+     6,
+     9,
+     4,
+     16,
+     6,
+     23,
+     6,
+     22,
+     26,
+     7,
+     12,
+     11,
+     6,
+     15,
+     5,
+     7,
+     16,
+     10,
+     5,
+     9,
+     18,
+     7,
+     10,
+     6,
+     6,
+     6,
+     26,
+     8,
+     7,
+     6,
+     10,
+     18,
+     13,
+     20,
+     7,
+     21,
+     25,
+     5,
+     2,
+     20,
+     22,
+     15,
+     4,
+     24,
+     4,
+     6,
+     12,
+     11,
+     26,
+     3,
+     9,
+     16,
+     23,
+     22,
+     7,
+     24,
+     4,
+     23,
+     13,
+     15,
+     4,
+     12,
+     8,
+     8,
+     7,
+     12,
+     12,
+     8,
+     6,
+     17,
+     2,
+     5,
+     11,
+     3,
+     8,
+     5,
+     3,
+     9,
+     2,
+     14,
+     3,
+     5,
+     3,
+     16,
+     8,
+     28,
+     4,
+     5,
+     17,
+     5,
+     10,
+     23,
+     17,
+     8,
+     3,
+     13,
+     7,
+     3,
+     10,
+     11,
+     7,
+     4,
+     4,
+     4,
+     2,
+     2,
+     13,
+     2,
+     11
+    ],
+    "permissiveThreshold": 1.0,
+    "supportBonus": 0.2,
+    "groupScoring": {
+     "permissiveEdges": 38288,
+     "candidateGroups": 177,
+     "groupsWithConflict": 34346,
+     "splitByConflict": 34346,
+     "splitByScore": 64,
+     "splitByGuard": 1158,
+     "refusedByConflictAtGroup": 34346,
+     "refusedByGuardAtGroup": 1158,
+     "keptGroups": 122,
+     "singletonsFromSplit": 119
+    },
+    "threshold": 1.792251243959037
+   }
+  }
+ },
+ "allBarsPass": false,
+ "wired": false
+}
