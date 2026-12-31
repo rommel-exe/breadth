@@ -1,16 +1,16 @@
 {
  "review": 25,
  "round": 9,
- "truthSha256": "fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2",
+ "truthSha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
  "counts": {
   "same_event": 119,
-  "wrong": 29,
-  "unclear": 15,
+  "wrong": 30,
+  "unclear": 14,
   "total": 163
  },
  "detector": {
   "digestCount": 34,
-  "nonEventCount": 235,
+  "nonEventCount": 234,
   "totalArticles": 3109,
   "rules": [
    "quiz",
@@ -41,19 +41,18 @@
    ]
   },
   "listicle": {
-   "wrongCount": 4,
+   "wrongCount": 5,
    "wrongIdx": [
     2,
     17,
     82,
+    85,
     98
    ],
    "sameEventCount": 0,
    "sameEventIdx": [],
-   "unclearCount": 1,
-   "unclearIdx": [
-    85
-   ],
+   "unclearCount": 0,
+   "unclearIdx": [],
    "wrongPairs": [
     {
      "idx": 2,
@@ -77,6 +76,14 @@
      "titleB": "Jello, leeks and 9 more food trends set to define 2027, according to top chefs and experts in the US",
      "ruleLinks": [
       "https://www.theguardian.com/food/2026/dec/27/top-chefs-predictions"
+     ]
+    },
+    {
+     "idx": 85,
+     "titleA": "Man City, Brighton keep Prem League pressure on Arsenal",
+     "titleB": "Premier League: 10 things to look out for this weekend",
+     "ruleLinks": [
+      "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend"
      ]
     },
     {
@@ -107,10 +114,8 @@
     146,
     160
    ],
-   "sameEventCount": 1,
-   "sameEventIdx": [
-    15
-   ],
+   "sameEventCount": 0,
+   "sameEventIdx": [],
    "unclearCount": 6,
    "unclearIdx": [
     86,
@@ -245,7 +250,7 @@
    "wrongPairs": []
   }
  },
- "wrongCoveredByAnyRule": 19,
+ "wrongCoveredByAnyRule": 20,
  "wrongCoveredIdx": [
   1,
   2,
@@ -253,6 +258,7 @@
   52,
   75,
   82,
+  85,
   98,
   101,
   102,
@@ -279,10 +285,8 @@
   135,
   142
  ],
- "sameEventCoveredByAnyRule": 1,
- "sameEventCoveredIdx": [
-  15
- ],
+ "sameEventCoveredByAnyRule": 0,
+ "sameEventCoveredIdx": [],
  "perWrongPair": [
   {
    "idx": 1,
@@ -372,6 +376,16 @@
    "outletB": "guardian-au",
    "titleA": "Shorter PSL season, family time lured Marsh out of IPL",
    "titleB": "Jello, leeks and 9 more food trends set to define 2027, according to top chefs and experts in the US",
+   "rules": [
+    "listicle:B"
+   ]
+  },
+  {
+   "idx": 85,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Man City, Brighton keep Prem League pressure on Arsenal",
+   "titleB": "Premier League: 10 things to look out for this weekend",
    "rules": [
     "listicle:B"
    ]

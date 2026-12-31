@@ -4,11 +4,11 @@
  "source": "user hand-read review25-anchor-handread.csv",
  "counts": {
   "same_event": 119,
-  "wrong": 29,
-  "unclear": 15,
+  "wrong": 30,
+  "unclear": 14,
   "total": 163
  },
- "sha256": "fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2",
+ "sha256": "a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b",
  "pairs": [
   {
    "idx": 0,
@@ -1613,7 +1613,7 @@
   },
   {
    "idx": 85,
-   "verdict": "unclear",
+   "verdict": "wrong",
    "outletA": "the-west-australian",
    "outletB": "guardian-au",
    "titleA": "Man City, Brighton keep Prem League pressure on Arsenal",
@@ -3112,5 +3112,7 @@
    "linkA": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
    "linkB": "https://www.themercury.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6"
   }
- ]
+ ],
+ "attachment_sha256": "fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2",
+ "label_reconciliation": "Round 10: idx 85 relabelled unclear -> wrong per user instruction; attachment line 85 reads unclear."
 }

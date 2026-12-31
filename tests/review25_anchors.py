@@ -175,17 +175,21 @@ def _card(cid, records):
 
 def _run_merge(cards, min_shared=2, df_cap=20, weight_anchors=True,
                exclude_digests=True, specific_place_veto=True,
-               prominence_chars=300, body_rows=None):
+               prominence_chars=300, body_rows=None, subject_mode='off'):
     docs = AM.build_documents(cards, body_rows)
     docs_by_id = {d['id']: d for d in docs}
-    anchor_docs = A.documents_with_prominence(docs, prominence_chars)
-    index = A.build_anchor_index(anchor_docs, df_cap=df_cap)
+    if subject_mode and subject_mode != 'off':
+        index = A.build_subject_anchor_index(
+            docs, df_cap=df_cap, mode=subject_mode)
+    else:
+        anchor_docs = A.documents_with_prominence(docs, prominence_chars)
+        index = A.build_anchor_index(anchor_docs, df_cap=df_cap)
     out = AM.merge_cards_anchors(
         cards, min_shared=min_shared, df_cap=df_cap,
         enforce_guard=False, anchor_index=index, docs_by_id=docs_by_id,
         weight_anchors=weight_anchors, exclude_digests=exclude_digests,
         specific_place_veto=specific_place_veto,
-        prominence_chars=prominence_chars)
+        prominence_chars=prominence_chars, subject_mode=subject_mode)
     return out, dict(AM.LAST_GUARD)
 
 
@@ -466,6 +470,120 @@ def round9_cases():
     return names
 
 
+
+def round10_cases():
+    """Round 10: idx 85, Qantas/VietJet, idx 15 and body-mention at one end."""
+    names = []
+
+    # idx 85: list article versus a match report must never take an anchor join.
+    m85a = _rec('r10-85-match',
+                'Man City, Brighton keep Prem League pressure on Arsenal',
+                'the-west-australian', action='match_result')
+    m85b = _rec('r10-85-list',
+                'Premier League: 10 things to look out for this weekend',
+                'guardian-au', action='match_result')
+    bodies85 = {
+        'r10-85-match': {'text': 'Manchester City and Brighton lead the '
+                         'Premier League, with Everton, Fulham, Leeds, '
+                         'Liverpool and Sunderland chasing.'},
+        'r10-85-list': {'text': 'Manchester City and Brighton top the '
+                        'Premier League, while Everton, Fulham, Leeds, '
+                        'Liverpool and Sunderland chase.'},
+    }
+    docs85 = AM.build_documents([_card('r10-85-a', [m85a]),
+                                 _card('r10-85-b', [m85b])], bodies85)
+    scored85, _ = D.score_documents(docs85)
+    assert 'listicle' in scored85['r10-85-list']['nonEventRules'], scored85
+    out, g = _run_merge([_card('r10-85-a', [m85a]),
+                         _card('r10-85-b', [m85b])],
+                        min_shared=2, df_cap=20, exclude_digests=True,
+                        body_rows=bodies85, subject_mode='subject_any')
+    assert len(out) == 2 and g.get('acceptedEdges') == 0, (
+        'r10_idx85_list_article_must_not_join', g)
+    names.append('round10_idx85_list_article_match_report_split')
+
+    # idx 135/142: Qantas Las Vegas vs VietJet.  Shared airline/fleet anchors
+    # are not subject anchors on both sides, so subject prominence rejects it.
+    qa = _rec('r10-qantas',
+              'Qantas launches first non-stop Las Vegas flight from Australia',
+              'smh', action='announcement')
+    vb = _rec('r10-vietjet',
+              'VietJet puts Qantas and Virgin on notice as it seeks to '
+              '‘shake up’ domestic flights in Australia',
+              'guardian-au', action='announcement')
+    bodies_qv = {
+        'r10-qantas': {'text': 'Qantas launched its new Las Vegas service '
+                       'with a Boeing 787. Jetstar and VietJet also fly '
+                       'the route.'},
+        'r10-vietjet': {'text': 'VietJet’s first Boeing 787 arrived as '
+                        'it took on Qantas and Jetstar in Australia.'},
+    }
+    out, g = _run_merge([_card('r10-q-a', [qa]), _card('r10-v-a', [vb])],
+                        min_shared=2, df_cap=20, exclude_digests=True,
+                        body_rows=bodies_qv, subject_mode='subject_any')
+    assert len(out) == 2 and g.get('acceptedEdges') == 0, (
+        'r10_qantas_vietjet_subject_blocked', g)
+    names.append('round10_qantas_vietjet_subject_split')
+
+    # idx 15: same_event pair the round-9 non-event detector wrongly removed
+    # because its summary ended "This is our verdict."
+    hpa = _rec('r10-hp-a',
+               'Harry Potter and the Philosopher’s Stone HBO TV series '
+               'remake captures the magic of wizarding world',
+               'the-west-australian', action='announcement')
+    hpb = _rec('r10-hp-b',
+               'Harry Potter and the Philosopher’s Stone review – '
+               'the most magical TV imaginable', 'guardian-au',
+               action='announcement')
+    hp_docs = [
+        {'id': 'r10-hp-a', 'title': hpa['title'],
+         'summary': 'Millions and millions have been spent, the excitement '
+                    'has been building, as has the controversy. Finally, '
+                    'the new Harry Potter series is here. This is our verdict.',
+         'body': '', 'outlet': 'the-west-australian'},
+        {'id': 'r10-hp-b', 'title': hpb['title'],
+         'summary': 'Bigger, better and far more fun than the films, the '
+                    'new series about The Boy Who Lived casts a spell.',
+         'body': '', 'outlet': 'guardian-au'},
+    ]
+    scored_hp, _ = D.score_documents(hp_docs)
+    assert not scored_hp['r10-hp-a']['nonEventRules'], scored_hp['r10-hp-a']
+    assert not scored_hp['r10-hp-b']['nonEventRules'], scored_hp['r10-hp-b']
+    hp_bodies = {
+        'r10-hp-a': {'text': 'Daniel Radcliffe, Dumbledore and Hagrid return '
+                     'to Hogwarts. Dumbledore and Hagrid lead the remake.'},
+        'r10-hp-b': {'text': 'Daniel Radcliffe, Dumbledore and Hagrid return '
+                     'to Hogwarts. Dumbledore and Hagrid lead the series.'},
+    }
+    out, g = _run_merge([_card('r10-hp-ca', [hpa]),
+                         _card('r10-hp-cb', [hpb])],
+                        min_shared=2, df_cap=20, exclude_digests=True,
+                        body_rows=hp_bodies, prominence_chars=10000)
+    assert len(out) == 1, ('r10_idx15_same_event_not_removed_by_non_event', g)
+    names.append('round10_idx15_same_event_not_non_event')
+
+    # Anchor is headline subject in one article and only a body mention in
+    # the other: subject prominence at both ends rejects the join.
+    ba = _rec('r10-one-headline',
+              'Zorblax Quux leads regional talks in Havana',
+              'smh', action='announcement')
+    bb = _rec('r10-one-body',
+              'Officials meet in Havana on regional trade',
+              'the-age', action='announcement')
+    bodies_one = {
+        'r10-one-body': {'text': 'Officials met in Havana on Monday. '
+                         'Delegates included Zorblax Quux and Velmora Kx.'},
+    }
+    out, g = _run_merge([_card('r10-one-a', [ba]),
+                         _card('r10-one-b', [bb])],
+                        min_shared=2, df_cap=20, exclude_digests=True,
+                        body_rows=bodies_one, subject_mode='subject_any')
+    assert len(out) == 2 and g.get('acceptedEdges') == 0, (
+        'r10_headline_vs_body_mention_must_split', g)
+    names.append('round10_headline_one_side_body_other_splits')
+    return names
+
+
 def main():
     cases = []
     cases.append(case('genuine_anchor_pair_merges', real1, real2, 'merge'))
@@ -544,6 +662,8 @@ def main():
     cases.extend(shape_names)
     r9_names = round9_cases()
     cases.extend(r9_names)
+    r10_names = round10_cases()
+    cases.extend(r10_names)
     assert len(cases) >= 30, len(cases)
     print('REVIEW25_ANCHORS_PASS', len(cases), 'cases')
     return 0

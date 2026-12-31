@@ -229,3 +229,77 @@ anchor rejection); `tests/review13_card_gate.py` passes.
 
 Stage 2 stays not done. The earlier Stage 2B measure remains red; do not
 claim Stage 2 completion.
+
+## Round 10: anchor switch off; subject prominence, honest truth labels and fixed bar
+
+1. `ANCHOR_WIRED=False` at commit `47392a4` (pushed first). The round-9
+   setting is not active.
+
+2. Truth reconciliation. The attachment bytes are SHA-256
+   `fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2`.
+   That attachment line 85 reads `85,unclear,...`, not `wrong`. Per the
+   explicit round-10 instruction I relabelled idx 85 to `wrong`; all other
+   rows already match the attachment. The scoring file therefore has SHA-256
+   `a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b`
+   and counts 119 same_event, 30 wrong, 14 unclear (not the stated 29/15,
+   because no other label was changed without evidence). I did not force the
+   counts. If another row is meant to be unclear, send the row or corrected
+   attachment.
+
+3. Subject prominence (`collector/anchors.py`): an anchor counts only when it
+   is the subject of both articles: (a) appears in the headline, (b) is in
+   the head phrase of the main-verb clause in the lede, or (c) recurs at
+   least twice as a noun phrase in the first three paragraphs. Lede falls
+   back to the summary only when stored body text is empty. Place veto and
+   non-event exclusion stay on.
+
+   Component scoring at the round-8 candidate setting (minSh 2, dfCap 10,
+   weight off; place/non-event on):
+
+   | Component | Accepted /163 | Coverage | same | wrong | unclear | Strict precision | Whole-set strict | Wrong refused | same cost | Recall /81 |
+   |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+   | headline | 1 | 0.0061 | 0 | 0 | 1 | 0.0000 | 0.0000 | 30 | 119 | 32/81 |
+   | lede_head | 0 | 0.0000 | 0 | 0 | 0 | 0.0000 | 0.0000 | 30 | 119 | 32/81 |
+   | repeated | 1 | 0.0061 | 1 | 0 | 0 | 1.0000 | 0.0061 | 30 | 118 | 33/81 |
+   | subject_any | 5 | 0.0307 | 4 | 0 | 1 | 0.8000 | 0.0245 | 30 | 115 | 33/81 |
+
+   Best coverage row per component (all guard pass; strict = same / accepted,
+   unclear not proven; wrong refused out of 30 where 29 was the original
+   wrong list plus relabelled idx 85):
+
+   | Component | Setting | Accepted /163 | Strict | Whole-set strict | same | wrong | unclear | Wrong refused | same cost | Recall /81 | Recall /68 |
+   |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+   | headline | min1 cap40 weight on | 29 | 0.8621 | 0.1534 | 25 | 2 (135,142) | 2 | 28 | 94 | 34/81 | 31/68 |
+   | lede_head | min1 cap20 weight on | 10 | 1.0000 | 0.0613 | 10 | 0 | 0 | 30 | 109 | 32/81 | 29/68 |
+   | repeated | min1 cap40 weight off | 43 | 0.8837 | 0.2331 | 38 | 4 (3,110,135,142) | 1 | 26 | 81 | 33/81 | 30/68 |
+   | subject_any | min1 cap10 weight on | 43 | 0.8605 | 0.2270 | 37 | 2 (135,142) | 4 | 28 | 82 | 33/81 | 30/68 |
+
+   Of the original 29 wrong rows (excluding idx85), headline refuses 27,
+   lede_head 29, repeated 25, subject_any 27. Same-event cost is the 119
+   same_event truth pairs refused. Non-event refuses idx85 itself.
+
+4. 72-row subject sweep (`docs/review25-anchor-round10.md|json`):
+   3 minSh x 3 dfCap x 2 weight x 4 subject modes; place veto and non-event
+   exclusion fixed on. Guard pass 72 rows; truth bar pass 0; recall bar pass
+   2; coverage bar pass 0; **all-bar pass 0**. Maximum coverage is 43/163
+   (26.4%) with strict precision 0.8837 (repeated) or 0.8605 (subject_any).
+   No setting reaches coverage >= 100/163, so the fixed bar is not met and
+   **nothing is wired** (`ANCHOR_WIRED=False`). Best guard numbers remain
+   wrong corrected 4, component <= 24, outlet 7, card gate 0 bad, but truth
+   coverage and strict precision fail.
+
+5. Non-event correction and tests: removed the `verdict` summary cue that
+   wrongly flagged idx 15; per-rule wrong removal is now quiz 1 (75),
+   listicle 5 (2,17,82,85,98), opinion/analysis 14 (1,52,101,102,118,119,
+   120,124,129,133,140,145,146,160), digest 0; union 20/30, same_event cost
+   0. `tests/review25_anchors.py` passes **55 cases** (45 old + 4 round-9 +
+   idx85 list/match, Qantas/VietJet 135/142, idx15 same_event, headline vs
+   body-only mention).
+
+6. `tools/event_2b_measure.py` completed (exit 0) on the current head with
+   the real gate report, gate **passed false**:
+   - real-news audit group recall **0.3333 (28/84)** < 0.95;
+   - full 411-pair audit precision **0.9304 (815/876, 61 wrong pairs)** < 0.96;
+   - full audit wrong pairs **61** != 0;
+   - link coverage **0.2994 (203/678)** < 0.6.
+   Stage 2 remains not done.

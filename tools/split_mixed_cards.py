@@ -778,6 +778,7 @@ def split_cards(cards: list[dict]):
                     'excludeNonEvents', setting.get('excludeDigests', True)),
                 specific_place_veto=setting.get('specificPlaceVeto', True),
                 prominence_chars=setting.get('prominenceChars', 300),
+                subject_mode=setting.get('subjectMode', 'off'),
                 enforce_guard=True)
     except Exception:
         pass

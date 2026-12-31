@@ -214,7 +214,8 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
                         anchor_index=None, docs_by_id=None, documents=None,
                         weight_anchors=True, exclude_digests=True,
                         digest_map=None, digest_medians=None,
-                        specific_place_veto=True, prominence_chars=300):
+                        specific_place_veto=True, prominence_chars=300,
+                        subject_mode='off'):
     if not cards:
         return cards
     cards = copy.deepcopy(cards)
@@ -227,8 +228,13 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
     if docs_by_id is None:
         docs_by_id = {d['id']: d for d in documents}
     if anchor_index is None:
-        anchor_docs = A.documents_with_prominence(documents, prominence_chars)
-        anchor_index = A.build_anchor_index(anchor_docs, df_cap=df_cap)
+        if subject_mode and subject_mode != 'off':
+            anchor_index = A.build_subject_anchor_index(
+                documents, df_cap=df_cap, mode=subject_mode)
+        else:
+            anchor_docs = A.documents_with_prominence(documents,
+                                                       prominence_chars)
+            anchor_index = A.build_anchor_index(anchor_docs, df_cap=df_cap)
     if exclude_digests:
         if digest_map is None:
             digest_map, _dmeta = D.score_documents(
@@ -502,6 +508,7 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
         'nonEventJoinVetoCount': veto_counts.get('non_event_join', 0),
         'specificPlaceVeto': bool(specific_place_veto),
         'prominenceChars': int(prominence_chars or 0),
+        'subjectMode': subject_mode or 'off',
         'specificPlaceVetoCount': veto_counts.get('specific_place_veto', 0),
         'digestJoinVetoCount': veto_counts.get('digest_join', 0),
         'candidatePairs': len(candidates),

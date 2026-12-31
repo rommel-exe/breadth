@@ -1,17 +1,17 @@
 # Review 25 round 9: non-event detector report
 
-Truth: `docs/event-2b-anchor-pairs-truth.csv` sha256 `fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2` (119 same_event, 29 wrong, 15 unclear).
+Truth: `docs/event-2b-anchor-pairs-truth.csv` sha256 `a7a7ea3e9833c436b76fe9acb540da9a1e2a20379fd9086eccde1cdba862571b` (119 same_event, 29 wrong, 15 unclear).
 
-Detector flags **235** of **3109** articles as non-event (34 digests from the old detector).
+Detector flags **234** of **3109** articles as non-event (34 digests from the old detector).
 
 | Rule | Wrong pairs removed (of 29) | Wrong idx | same_event pairs lost (of 119) | same_event idx | unclear pairs affected |
 |---|---:|---|---:|---|---:|
 | quiz | 1 | 75 | 0 | - | 0 |
-| listicle | 4 | 2, 17, 82, 98 | 0 | - | 1 |
-| opinion_analysis | 14 | 1, 52, 101, 102, 118, 119, 120, 124, 129, 133, 140, 145, 146, 160 | 1 | 15 | 6 |
+| listicle | 5 | 2, 17, 82, 85, 98 | 0 | - | 0 |
+| opinion_analysis | 14 | 1, 52, 101, 102, 118, 119, 120, 124, 129, 133, 140, 145, 146, 160 | 0 | - | 6 |
 | digest | 0 | - | 0 | - | 0 |
 
-Wrong pairs covered by at least one rule: **19/29**.
+Wrong pairs covered by at least one rule: **20/29**.
 
 Wrong idx not covered: 3, 39, 42, 48, 99, 100, 110, 125, 135, 142
 
@@ -29,6 +29,7 @@ Per wrong pair:
 | 52 | opinion_analysis:B | Trump to allow China AI chip export bill to become law | Cash for cachet: tech bros are buying their way into fashion and film |
 | 75 | quiz:B | Bulls complete Miami revenge mission, Hawks bounce back | Around the world in 50 cities: the big Christmas travel quiz |
 | 82 | listicle:B | Shorter PSL season, family time lured Marsh out of IPL | Jello, leeks and 9 more food trends set to define 2027, according to top chefs a |
+| 85 | listicle:B | Man City, Brighton keep Prem League pressure on Arsenal | Premier League: 10 things to look out for this weekend |
 | 98 | listicle:B | Barty trait tennis great believes can help Demon | The 2026 sports time capsule: 20 stories we want to remember |
 | 99 | - | Rising star just getting started after breakout year | Aryna Sabalenka arrives at Brisbane International Airport |
 | 100 | - | Rising star just getting started after breakout year | Superstars Aryna Sabalenka and Iga Swiatek arrive ahead of Brisbane Internationa |

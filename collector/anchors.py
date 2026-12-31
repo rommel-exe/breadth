@@ -376,6 +376,175 @@ def build_anchor_index(documents, df_cap=DEFAULT_DF_CAP, outlet_names=None):
     return index
 
 
+
+# Round 10 subject prominence.  An anchor counts only when it is the subject
+# of both articles: in the headline, as the head of the subject phrase that
+# carries the main verb in the lede, or repeated at least twice as a noun
+# phrase in the first three paragraphs.
+SUBJECT_MODES = ('headline', 'lede_head', 'repeated', 'subject_any')
+LEDE_VERBS = {
+    'is', 'are', 'was', 'were', 'be', 'been', 'being', 'has', 'have', 'had',
+    'will', 'would', 'can', 'could', 'may', 'might', 'must', 'should',
+    'said', 'says', 'told', 'tells', 'announced', 'announces', 'launched',
+    'launches', 'won', 'wins', 'beat', 'beats', 'faces', 'faced', 'plans',
+    'planned', 'seeks', 'seeking', 'urges', 'urged', 'warns', 'warned',
+    'calls', 'called', 'asks', 'asked', 'confirms', 'confirmed', 'rejects',
+    'rejected', 'denies', 'denied', 'signs', 'signed', 'agrees', 'agreed',
+    'backs', 'backed', 'fights', 'fought', 'dies', 'died', 'kills',
+    'killed', 'arrests', 'arrested', 'charges', 'charged', 'claims',
+    'claimed', 'expects', 'expected', 'reports', 'reported', 'shows',
+    'showed', 'finds', 'found', 'holds', 'held', 'keeps', 'kept', 'makes',
+    'made', 'takes', 'took', 'gets', 'got', 'goes', 'went', 'comes',
+    'came', 'rises', 'rose', 'falls', 'fell', 'opens', 'opened', 'closes',
+    'closed', 'returns', 'returned', 'joins', 'joined', 'leaves', 'left',
+    'names', 'named', 'chooses', 'chose', 'picks', 'picked', 'hits', 'hit',
+    'strikes', 'struck', 'attacks', 'attacked', 'stuns', 'stunned',
+    'defeats', 'defeated', 'loses', 'lost', 'draws', 'drew', 'becomes',
+    'became', 'remains', 'remained', 'looks', 'looked', 'sets', 'puts',
+    'runs', 'ran', 'leads', 'led', 'meets', 'met', 'returns', 'returned',
+    'captures', 'captured', 'remake', 'remakes', 'stars', 'starred',
+    'passes', 'passed', 'tops', 'topped', 'urge', 'warn', 'plan', 'seek',
+    'call', 'ask', 'confirm', 'deny', 'agree', 'back', 'fight', 'die',
+    'kill', 'arrest', 'charge', 'claim', 'expect', 'report', 'show',
+    'find', 'hold', 'keep', 'make', 'take', 'get', 'go', 'come', 'rise',
+    'fall', 'open', 'close', 'join', 'leave', 'name', 'choose', 'pick',
+    'attack', 'defeat', 'lose', 'become', 'remain', 'look', 'set', 'put',
+    'run', 'lead', 'meet', 'hate', 'hates', 'love', 'loves', 'want',
+    'wants', 'need', 'needs', 'allow', 'allows', 'approved', 'approves',
+    'blocked', 'blocks', 'released', 'releases', 'sold', 'sells', 'buys',
+    'bought', 'cuts', 'cut', 'raises', 'raised', 'drops', 'dropped',
+}
+_NUM_WORDS = {
+    '0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four',
+    '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine',
+    '10': 'ten', '11': 'eleven', '12': 'twelve', '13': 'thirteen',
+    '14': 'fourteen', '15': 'fifteen', '16': 'sixteen', '17': 'seventeen',
+    '18': 'eighteen', '19': 'nineteen', '20': 'twenty', '21': 'twenty-one',
+    '22': 'twenty-two', '23': 'twenty-three', '24': 'twenty-four',
+    '25': 'twenty-five', '30': 'thirty', '40': 'forty', '50': 'fifty',
+    '100': 'hundred', '1000': 'thousand',
+}
+
+
+def _norm_subject_text(text):
+    return re.sub(r'\s+', ' ',
+                  str(text or '').lower().replace('’', "'")).strip()
+
+
+def _anchor_phrase_re(anchor):
+    anchor = _norm_subject_text(anchor)
+    if anchor.startswith('num:'):
+        rest = anchor[4:].strip()
+        parts = rest.split(' ', 1)
+        if len(parts) != 2:
+            return None
+        num, noun = parts
+        choices = [re.escape(num)]
+        if num in _NUM_WORDS:
+            choices.append(re.escape(_NUM_WORDS[num]))
+        noun_toks = [re.escape(t) for t in noun.split() if t]
+        if not noun_toks:
+            return None
+        return re.compile(
+            r'(?<![a-z0-9])(?:' + '|'.join(choices) + r')[\s-]+'
+            + r'[\s-]+'.join(noun_toks) + r'(?![a-z0-9])', re.I)
+    toks = [re.escape(t) for t in anchor.split() if t]
+    if not toks:
+        return None
+    return re.compile(r'(?<![a-z0-9])' + r'[\s-]+'.join(toks)
+                      + r'(?![a-z0-9])', re.I)
+
+
+def _contains_anchor(text, anchor):
+    rx = _anchor_phrase_re(anchor)
+    if not rx:
+        return False
+    return bool(rx.search(_norm_subject_text(text)))
+
+
+def _count_anchor(text, anchor):
+    rx = _anchor_phrase_re(anchor)
+    if not rx:
+        return 0
+    return len(rx.findall(_norm_subject_text(text)))
+
+
+def _subject_context(doc):
+    body = str(doc.get('body') or '')
+    paras = [p.strip() for p in re.split(r'\n\s*\n+', body) if p.strip()]
+    if not paras:
+        paras = [p.strip() for p in body.splitlines() if p.strip()]
+    if not paras and doc.get('summary'):
+        paras = [str(doc.get('summary')).strip()]
+    lede = paras[0] if paras else ''
+    # First sentence of the lede: stop at sentence punctuation followed by space
+    # or end, while keeping abbreviations like Mr/Dr/No.
+    m = re.split(r'(?<=[.!?])\s+', lede, maxsplit=1)
+    first_sentence = m[0] if m else lede
+    words = re.findall(r"[a-zA-Z]+(?:'[a-zA-Z]+)?", first_sentence)
+    verb_index = None
+    for i, w in enumerate(words):
+        lw = w.lower()
+        if i >= 1 and lw in LEDE_VERBS:
+            verb_index = i
+            break
+    if verb_index is None:
+        subject_text = ' '.join(words[:min(12, len(words))])
+    else:
+        subject_text = ' '.join(words[:verb_index])
+    first_three = '\n\n'.join(paras[:3])
+    return {
+        'title': str(doc.get('title') or ''),
+        'lede_subject': subject_text,
+        'first_three': first_three,
+    }
+
+
+def subject_prominence_components(doc, anchor, ctx=None):
+    ctx = ctx or _subject_context(doc)
+    headline = _contains_anchor(ctx['title'], anchor)
+    lede_head = _contains_anchor(ctx['lede_subject'], anchor)
+    repeated = _count_anchor(ctx['first_three'], anchor) >= 2
+    return {
+        'headline': bool(headline),
+        'lede_head': bool(lede_head),
+        'repeated': bool(repeated),
+        'subject_any': bool(headline or lede_head or repeated),
+    }
+
+
+def filter_subject_anchor_index(documents, base_index, mode='subject_any'):
+    if mode not in SUBJECT_MODES:
+        raise ValueError('unknown subject mode: %r' % (mode,))
+    out = {}
+    for doc in documents or []:
+        ctx = _subject_context(doc)
+        kept = []
+        for entry in base_index.get(doc.get('id'), []):
+            comps = subject_prominence_components(doc, entry['anchor'], ctx)
+            if not comps.get(mode):
+                continue
+            ne = dict(entry)
+            ne['subjectReasons'] = sorted(
+                k for k in ('headline', 'lede_head', 'repeated')
+                if comps.get(k))
+            kept.append(ne)
+        out[doc.get('id')] = kept
+    return out
+
+
+def build_subject_anchor_index(documents, df_cap=DEFAULT_DF_CAP,
+                               mode='subject_any'):
+    """Filter full anchor entries to anchors that are the subject of the doc.
+
+    mode is one of SUBJECT_MODES: headline, lede_head, repeated, subject_any.
+    The anchor must pass in both articles because merge posts only matching
+    anchors from both documents.
+    """
+    base = build_anchor_index(documents, df_cap=df_cap)
+    return filter_subject_anchor_index(documents, base, mode=mode)
+
+
 def anchor_entries_to_map(entries):
     return {e['anchor']: e for e in entries}
 

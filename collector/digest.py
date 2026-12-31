@@ -47,7 +47,7 @@ OPINION_TEXT_RE = re.compile(
     r'postcode\s+lottery\s+behind|behind\s+the\s+[^.!?]{0,50}\b(?:bills?|costs?|numbers?|prices?)|'
     r'how\s+[^.!?]{0,70}\bwon\b|why\s+[^.!?]{0,70}\b(?:is|are|should|will|would|can|matters?)\b|'
     r'taking\s+[^.!?]{0,60}\s+for\s+granted|what\s+it\s+means|explainer|'
-    r'explained|the\s+big\s+picture|verdict|i\s+learned|in\s+my\s+view)\b', re.I)
+    r'explained|the\s+big\s+picture|i\s+learned|in\s+my\s+view)\b', re.I)
 OPINION_SECTION_RE = re.compile(
     r'\b(?:opinion|analysis|comment|commentary|editorial|column|review|'
     r'explainer|inquirer)\b', re.I)
