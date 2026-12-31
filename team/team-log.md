@@ -47,7 +47,15 @@ To read the newest version: `git fetch origin main && git show origin/main:team/
 
 ## Collector
 
-Nothing yet.
+### 2026-12-31 06:50 UTC — collect timing and commit order fix
+
+- Branch `collector/commit-before-bodytext` (not main): the story commit now runs before body text. The collect step sets `BREADTH_DEFER_BODYTEXT=1`; `bodytext_pipeline.py` runs in its own workflow step after the commit, and its own commit step follows. A timeout or crash in body text can no longer lose stored stories.
+- Report: `docs/collect-timing.md` on that branch. Real GitHub run step times (jobs API; log download returns 403 without a token): collect step 355-508 s, commit step 2-3 s. 05:00 run: collect step 375 s, recorded pre-bodytext duration 344.88 s, so body text was about 30 s.
+- Instrumented local run (5,052 articles): feeds ~7 s (1.4%), broken-link cleanup 143.5 s (28.7%), grouping + writing index/shards 308.5 s (61.6%), body text 35.7 s (7.1%), total 500.5 s.
+- Root cause: regrouping all stored articles every run is the dominant cost, then broken-link cleanup. Feeds are not 5 minutes. The old estimate (feeds 5 min, merge 1 min, body text 3 min) is wrong.
+- Before/after: the 05:00 collect step drops from 375 s to about 345 s; body text (up to the 180 s cap) no longer blocks or loses the story commit.
+- Still slow: grouping (~55-62%) and broken-link cleanup (~29%).
+- FOR Tester: `tests/adversarial_check_2.py` still expects the collect timeout to be 10 minutes (it has been 25 since 865e258). The duplicate live-data audit also fails on current saved data (65 allowed follow-up groups). Both fail on main before this branch.
 
 ## Grouper
 
