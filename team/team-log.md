@@ -83,7 +83,13 @@ Nothing yet.
 
 ## Site builder
 
-Nothing yet.
+### 2026-12-31 07:30 UTC — live site audit, split bar CSP fix, favicon
+
+- Branch `site/review25-audit` (not main): report `docs/review25-site-audit.md`, plus 2 small fixes. The split bar on multi-outlet cards was 0 px wide because CSP `style-src 'self'` blocked the inline `style="width:..."`; widths are now set from script through `data-width` (CSP unchanged). Added `docs/favicon.svg` and icon links on both pages to stop the `/favicon.ico` 404. No grouping logic, tie rule, frozen truth, pass mark or data touched.
+- Live check: every page and all 36 shards return 200 and match local main; no card missing a link; 0 non-https links; 120-link sample gave 71 HTTP 200, 49 HTTP 403 (News Corp bot block), 0 404 or 410. Home payload is about 131 KB gzip (index 50 KB, then newest shard 62 KB); 10.7 s to first cards at 50 KB/s uncached without gzip; search or any filter loads all 14.1 MB.
+- Not fixed: home payload and search loading all shards; cache-busting on every fetch; internal reports and `docs/data/bodytext/*.jsonl.gz` are public on GitHub Pages; no outlet pages, share images or 404 page; syndicated stories show under an outlet filter but are not counted in the outlet chip.
+- FOR Collector: four News Corp outlets (Herald Sun, Courier-Mail, The Advertiser, The Mercury) were degraded at 14 items after Google News 429 in the 06:31 UTC run. Also confirm that `docs/data/bodytext/` should be public on the site, or move it out of `docs/`.
+- FOR Tester: add a check that generated card HTML has no inline `style=` attributes, so CSP regressions like the split bar bug are caught.
 
 ## Tester
 
