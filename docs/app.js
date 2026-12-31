@@ -629,7 +629,7 @@ function renderMultiStoryCard(story) {
   const split = story.split && typeof story.split === "object" ? story.split : {};
   const splitParts = [["left", Number(split.left) || 0], ["split", Number(split.split) || 0], ["right", Number(split.right) || 0], ["centre", Number(split.centre) || 0], ["unrated", Number(split.unrated) || 0]];
   const splitTotal = splitParts.reduce((sum, part) => sum + part[1], 0) || outletCount;
-  const segmentHtml = splitParts.filter((part) => part[1] > 0).map((part) => `<span class="split-seg split-${part[0]}" style="width:${(part[1] / splitTotal * 100).toFixed(2)}%"></span>`).join("");
+  const segmentHtml = splitParts.filter((part) => part[1] > 0).map((part) => `<span class="split-seg split-${part[0]}" data-width="${(part[1] / splitTotal * 100).toFixed(2)}%"></span>`).join("");
   const splitLegend = splitParts.filter((part) => part[1] > 0 || ["left", "split", "right"].includes(part[0])).map((part) => `${part[1]} ${part[0]}`).join(", ");
   const splitMarkup = `<div class="split-bar" role="img" aria-label="Split by label: ${escapeHtml(splitLegend)}">${segmentHtml}</div><p class="split-legend">Split: ${escapeHtml(splitLegend)}</p>`;
   const facts = Array.isArray(story.sharedFacts) ? story.sharedFacts.filter((fact) => String(fact || "").trim()) : [];
@@ -836,6 +836,14 @@ function renderStoryCard(story, index) {
   return renderMultiStoryCard(story);
 }
 
+// The CSP blocks inline style attributes, so set segment widths from script.
+// Browsers allow CSSOM style changes under style-src 'self'.
+function applySplitWidths() {
+  document.querySelectorAll(".split-seg[data-width]").forEach((segment) => {
+    segment.style.width = segment.dataset.width;
+  });
+}
+
 function renderFeed() {
   const matches = filteredArticles();
   const trimmed = matches.length > WORST_CASE_STORY_LIMIT;
@@ -879,6 +887,7 @@ function renderFeed() {
   }
   if (allErrorNote) html += allErrorNote;
   $("feed").innerHTML = html;
+  applySplitWidths();
   document.querySelectorAll(".why-link").forEach((button) => {
     button.addEventListener("click", () => {
       const card = button.closest(".article");
