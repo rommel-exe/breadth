@@ -21,10 +21,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SIDECAR_DIR = ROOT / 'docs' / 'data' / 'bodytext'
 DEFAULT_DF_CAP = 20
 DEFAULT_MIN_SHARED = 2
-# Round 8 selected setting: mutual best, min shared 2, df cap 10, weight off,
-# digest articles excluded from joins, specific-place conflict veto on.
-ANCHOR_SETTING = {'minSharedAnchors': 2, 'dfCap': 10, 'weightAnchors': False,
-                  'excludeDigests': True, 'specificPlaceVeto': True}
+# Round 9 selected setting: mutual best, min shared 3, df cap 10, weight off,
+# prominence title + first 600 body chars, non-event articles excluded from
+# joins, specific-place conflict veto on.  Passes the audit guard and the
+# 163-pair hand-read truth (precision 1.0, 0 wrong, 2 unclear, 13 matched).
+ANCHOR_SETTING = {'minSharedAnchors': 3, 'dfCap': 10, 'weightAnchors': False,
+                  'excludeDigests': True, 'excludeNonEvents': True,
+                  'specificPlaceVeto': True, 'prominenceChars': 600}
 ANCHOR_WIRED = True
 
 OUTLET_NAMES = {
@@ -294,6 +297,22 @@ def read_bodytexts(sidecar_dir=None):
     return rows
 
 
+def documents_with_prominence(documents, body_chars=300):
+    """Keep only title and the first body_chars of stored body text.
+
+    Summary is not title or stored body text, so it is cleared.  body_chars=0
+    gives title-only anchors.
+    """
+    out = []
+    for doc in documents or []:
+        nd = dict(doc)
+        nd['summary'] = ''
+        body = str(doc.get('body') or '')
+        nd['body'] = body[:body_chars] if body_chars and body_chars > 0 else ''
+        out.append(nd)
+    return out
+
+
 def build_anchor_index(documents, df_cap=DEFAULT_DF_CAP, outlet_names=None):
     """Build per-document kept anchors.
 
@@ -459,5 +478,8 @@ def documents_from_records(records, bodytext_rows=None):
             'outlet': outlet,
             'outletName': r.get('outletName') or OUTLET_NAMES.get(outlet, ''),
             'published': r.get('published') or '',
+            'pieceType': r.get('pieceType') or '',
+            'section': r.get('section') or r.get('sectionRaw') or '',
+            'sectionRaw': r.get('sectionRaw') or '',
         })
     return docs

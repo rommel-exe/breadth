@@ -774,8 +774,10 @@ def split_cards(cards: list[dict]):
                 min_shared=setting.get('minSharedAnchors', 2),
                 df_cap=setting.get('dfCap', 10),
                 weight_anchors=setting.get('weightAnchors', False),
-                exclude_digests=setting.get('excludeDigests', True),
+                exclude_digests=setting.get(
+                    'excludeNonEvents', setting.get('excludeDigests', True)),
                 specific_place_veto=setting.get('specificPlaceVeto', True),
+                prominence_chars=setting.get('prominenceChars', 300),
                 enforce_guard=True)
     except Exception:
         pass

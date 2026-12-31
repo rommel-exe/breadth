@@ -138,3 +138,94 @@ full audit wrong pairs 61 != 0; link coverage 0.2994 (203/678) < 0.6.
 The 81-group link-slot metric used in the anchor sweep is separate: 206/678
 before -> 198/678 after wiring (-8 links, -0.0118); digest exclusion itself
 costs 0 at the selected setting. Stage 2 is not done.
+
+## Decision 8 (round 9): anchor hand-read truth frozen, anchors unwired
+
+Ruling from hand-read: the round-8 setting passed the old guard but 29 of 163
+added pairs are wrong because the used anchor was a body mention, not the
+topic. `ANCHOR_WIRED=False` again; the place veto stays in code.
+
+Frozen truth: `docs/event-2b-anchor-pairs-truth.csv` (same bytes as the
+hand-read attachment) plus `docs/event-2b-anchor-pairs-truth.json`.
+SHA-256: `fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2`.
+Labels: same_event 119, wrong 29, unclear 15 (total 163).
+
+## Round 9 result: prominence + non-event detector, new setting wired
+
+Frozen truth scored for the anchor path too:
+
+- `docs/event-2b-anchor-pairs-truth.csv` sha256
+  `fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2`
+  (same bytes as the hand-read attachment), and
+  `docs/event-2b-anchor-pairs-truth.json` with verdicts, URLs and anchors.
+  Labels as given: same_event 119, wrong 29, unclear 15. The CSV byte match
+  confirms the attachment order and labels. One wording note: the Man
+  City/Brighton vs "10 things" pair is idx 85 and the CSV labels it
+  `unclear`, while the message names it as a wrong example; labels were not
+  changed.
+
+Prominence at the round-8 candidate setting (minSh 2, dfCap 10, weight off,
+specific-place veto on; truth precision = same_event / (same_event + wrong),
+wrong = matched truth pairs labelled wrong; recall is the 81-group sweep):
+
+| Prominence | Non-event exclusion | Recall /81 | Truth matched | same_event | wrong | unclear | Truth precision | Truth wrong idx |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| title only | off | 32/81 | 6 | 3 | 2 | 1 | 0.6000 | 135, 142 |
+| title + 300 | off | 32/81 | 29 | 16 | 8 | 5 | 0.6667 | 118, 119, 120, 133, 135, 140, 142, 145 |
+| title + 600 | off | 33/81 | 37 | 18 | 12 | 7 | 0.6000 | 1, 118, 119, 120, 124, 129, 133, 135, 140, 142, 145, 146 |
+| title only | on | 32/81 | 6 | 3 | 2 | 1 | 0.6000 | 135, 142 |
+| title + 300 | on | 32/81 | 16 | 13 | 2 | 1 | 0.8667 | 135, 142 |
+| title + 600 | on | 33/81 | 20 | 15 | 2 | 3 | 0.8824 | 135, 142 |
+
+Prominence kills the body-mention majority (title+300 removes 21 of 29 wrong
+pairs with non-event off; title+600 removes 17; title only removes 27) but
+costs most of the 119 same_event pairs (matched same_event 16/18/3). The
+remaining wrong pairs under prominence + non-event exclusion are the Qantas
+Las Vegas vs VietJet pair (135, 142).
+
+Non-event detector (`collector/digest.py`, full report in
+`docs/review25-non-events.md|json`): 235 of 3115 articles flagged, including
+the 34 old digests. Wrong pairs removed per rule (either article flagged):
+quiz 1 (idx 75); listicle 4 (idx 2, 17, 82, 98); opinion/analysis 14
+(idx 1, 52, 101, 102, 118, 119, 120, 124, 129, 133, 140, 145, 146, 160);
+existing digest 0. Union 19 of 29 wrong pairs; same_event cost 1 pair (idx 15)
+from the opinion/analysis rule. Non-event articles and cards holding them
+cannot take an anchor edge.
+
+108-row round-9 sweep (`docs/review25-anchor-round9.md|json`):
+18 settings x 3 prominence variants x non-event exclusion off/on, place veto
+fixed on. Guard passed 78 rows; truth passed 7 rows; both tests passed 4
+rows (all minSh 3, dfCap 10, non-event exclusion on, place veto on):
+
+| Weight | Prominence | Accepted edges | Recall /81 | Recall /68 | Truth matched | same_event | wrong | unclear | Truth precision | Guard wrong/comp/outlet/card |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| on | title+300 | 1 | 32/81 | 29/68 | 1 | 1 | 0 | 0 | 1.0000 | 4 / 22 / 7 / 0 |
+| off | title+300 | 1 | 32/81 | 29/68 | 1 | 1 | 0 | 0 | 1.0000 | 4 / 22 / 7 / 0 |
+| on | title+600 | 9 | 33/81 | 30/68 | 14 | 12 | 0 | 2 | 1.0000 | 4 / 22 / 7 / 0 |
+| off | title+600 | 8 | 33/81 | 30/68 | 13 | 11 | 0 | 2 | 1.0000 | 4 / 22 / 7 / 0 |
+
+Selected and wired (`ANCHOR_WIRED=True`):
+`ANCHOR_SETTING = {'minSharedAnchors': 3, 'dfCap': 10,
+'weightAnchors': False, 'excludeDigests': True, 'excludeNonEvents': True,
+'specificPlaceVeto': True, 'prominenceChars': 600}`.
+The `split_mixed_cards` default path passes prominence 600 and non-event
+exclusion. The place veto stays wired in code.
+
+Truth before round 9 (round-8 setting, full anchors): all 163 added pairs
+matched, 119 same_event / 29 wrong / 15 unclear; precision 0.8039
+(119/148), strict precision 0.7301 (119/163), wrong 29/163.
+Truth after (wired setting): 13 of 163 matched, 11 same_event / 0 wrong /
+2 unclear; precision 1.0000 (11/11), strict precision 0.8462 (11/13), wrong
+0/163; recall 33/81 (recall68 30/68).
+
+Verify with the wired default path (`python3
+tools/event2b_review10_verify.py`): cards **474**, mergedPairs **2040**,
+recall **33/81**, recall68 **30/68**, wrong **4 corrected / 14 raw**, largest
+**22**, max outlet **7**, card gate **0 bad**. The four guard gate numbers:
+wrong corrected **4 <= 4**, largest component **22 <= 40**, max outlet
+**7 <= 8**, card gate bad **0**. `tests/review25_anchors.py` passes **51
+cases** (45 existing + 4 wrong examples + titled anchor join + body-only
+anchor rejection); `tests/review13_card_gate.py` passes.
+
+Stage 2 stays not done. The earlier Stage 2B measure remains red; do not
+claim Stage 2 completion.

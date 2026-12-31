@@ -214,7 +214,7 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
                         anchor_index=None, docs_by_id=None, documents=None,
                         weight_anchors=True, exclude_digests=True,
                         digest_map=None, digest_medians=None,
-                        specific_place_veto=True):
+                        specific_place_veto=True, prominence_chars=300):
     if not cards:
         return cards
     cards = copy.deepcopy(cards)
@@ -227,13 +227,15 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
     if docs_by_id is None:
         docs_by_id = {d['id']: d for d in documents}
     if anchor_index is None:
-        anchor_index = A.build_anchor_index(documents, df_cap=df_cap)
+        anchor_docs = A.documents_with_prominence(documents, prominence_chars)
+        anchor_index = A.build_anchor_index(anchor_docs, df_cap=df_cap)
     if exclude_digests:
         if digest_map is None:
             digest_map, _dmeta = D.score_documents(
                 documents, medians=digest_medians)
         digest_links = {k for k, v in digest_map.items()
-                        if (v.get('isDigest') if isinstance(v, dict) else bool(v))}
+                        if (v.get('isNonEvent', v.get('isDigest'))
+                            if isinstance(v, dict) else bool(v))}
     else:
         digest_links = set()
 
@@ -246,6 +248,15 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
             if link:
                 rec_by_link[link] = rec
                 card_of_link[link] = ci
+
+    # A card that already holds a non-event article must not take an anchor
+    # edge either: the non-event article would ride along into the merge.
+    non_event_cards = {card_of_link[l] for l in digest_links
+                       if l in card_of_link}
+    if exclude_digests and non_event_cards:
+        veto_counts_nonevent = len(non_event_cards)
+    else:
+        veto_counts_nonevent = 0
 
     # Collect shared anchors per article pair from rare-anchor postings.
     postings = {}
@@ -289,8 +300,10 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
         ra, rb = rec_by_link.get(la), rec_by_link.get(lb)
         if not ra or not rb:
             continue
-        if exclude_digests and (la in digest_links or lb in digest_links):
+        if exclude_digests and (card_of_link.get(la) in non_event_cards
+                                or card_of_link.get(lb) in non_event_cards):
             veto_counts['digest_join'] += 1
+            veto_counts['non_event_join'] += 1
             continue
         # Place veto is applied first, before the day window and other checks.
         if _place_veto(ra, rb):
@@ -485,7 +498,10 @@ def merge_cards_anchors(cards, min_shared=A.DEFAULT_MIN_SHARED,
         'weightAnchors': bool(weight_anchors),
         'excludeDigests': bool(exclude_digests),
         'digestArticleCount': len(digest_links),
+        'nonEventArticleCount': len(digest_links),
+        'nonEventJoinVetoCount': veto_counts.get('non_event_join', 0),
         'specificPlaceVeto': bool(specific_place_veto),
+        'prominenceChars': int(prominence_chars or 0),
         'specificPlaceVetoCount': veto_counts.get('specific_place_veto', 0),
         'digestJoinVetoCount': veto_counts.get('digest_join', 0),
         'candidatePairs': len(candidates),

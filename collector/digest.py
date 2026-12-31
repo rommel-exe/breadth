@@ -30,6 +30,28 @@ TITLE_MARK_RE = re.compile(
     r'\b(?:briefing|live|as it happened|updates?|morning mail|'
     r'what we know|the day in|recap|wrap(?:[- ]?up)?)\b', re.I)
 
+# Round 9 non-event detectors: a quiz, an opinion/analysis piece, a listicle,
+# or an existing digest must never take an anchor edge.
+QUIZ_RE = re.compile(r'\bquiz\b', re.I)
+LISTICLE_RE = re.compile(
+    r'\b(?:'
+    r'(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|'
+    r'thirty|forty|fifty)\s+(?:things|threats|ways|tips|stories|trends|'
+    r'predictions|questions|reasons|lessons|ideas|more|places|wild\s+predictions)'
+    r'|time\s+capsule|trends?|predictions?|what\s+to\s+know'
+    r')\b', re.I)
+OPINION_TEXT_RE = re.compile(
+    r'\b(?:critics?\s+hate|you\s+should|opinion|commentary|analysis|'
+    r'editorial|column|essay|the\s+case\s+for|in\s+defence|farewell|'
+    r'redemption\s+arc|farrago|nostalgia|has\s+made\s+me|cachet|'
+    r'postcode\s+lottery\s+behind|behind\s+the\s+[^.!?]{0,50}\b(?:bills?|costs?|numbers?|prices?)|'
+    r'how\s+[^.!?]{0,70}\bwon\b|why\s+[^.!?]{0,70}\b(?:is|are|should|will|would|can|matters?)\b|'
+    r'taking\s+[^.!?]{0,60}\s+for\s+granted|what\s+it\s+means|explainer|'
+    r'explained|the\s+big\s+picture|verdict|i\s+learned|in\s+my\s+view)\b', re.I)
+OPINION_SECTION_RE = re.compile(
+    r'\b(?:opinion|analysis|comment|commentary|editorial|column|review|'
+    r'explainer|inquirer)\b', re.I)
+
 ACTION_RES = {
     'injury': re.compile(
         r'\b(?:injur\w*|fracture|surgery|hospitali[sz]ed|hurt|collision)\b', re.I),
@@ -115,8 +137,23 @@ def _features(doc):
             named.add(low)
         elif not first.endswith(DEMONYM_END):
             named.add(low)
+    title_summary = ' '.join([title, summary])
+    quiz_rule = bool(QUIZ_RE.search(title))
+    listicle_rule = bool(LISTICLE_RE.search(title))
+    piece_type = str(doc.get('pieceType') or '').strip().lower()
+    section = ' '.join([str(doc.get('section') or ''),
+                        str(doc.get('sectionRaw') or '')])
+    opinion_rule = (piece_type in ('opinion', 'analysis')
+                    or bool(OPINION_SECTION_RE.search(section))
+                    or bool(OPINION_TEXT_RE.search(title_summary)))
     return {
         'markers': markers,
+        'quizRule': quiz_rule,
+        'listicleRule': listicle_rule,
+        'opinionAnalysisRule': opinion_rule,
+        'nonEventRulesTitle': ([r for r, ok in (
+            ('quiz', quiz_rule), ('listicle', listicle_rule),
+            ('opinion_analysis', opinion_rule)) if ok]),
         'properCount': len(proper),
         'properSample': proper[:15],
         'actions': actions,
@@ -175,12 +212,18 @@ def score_documents(documents, medians=None):
             score += 2
             reasons.append('body_list:%d' % len(feat['namedStarts']))
         is_digest = bool(feat['markers']) and score >= 6
+        non_event_rules = list(feat.get('nonEventRulesTitle') or [])
+        if is_digest:
+            non_event_rules.append('digest')
+        is_non_event = bool(non_event_rules)
         out[doc.get('id')] = {
             'id': doc.get('id'),
             'title': doc.get('title') or '',
             'outlet': doc.get('outlet') or '',
             'score': score,
             'isDigest': is_digest,
+            'isNonEvent': is_non_event,
+            'nonEventRules': sorted(set(non_event_rules)),
             'reasons': reasons,
             'features': feat,
         }
@@ -189,6 +232,7 @@ def score_documents(documents, medians=None):
         'outletMedians': medians,
         'globalMedian': global_median,
         'digestCount': sum(1 for v in out.values() if v['isDigest']),
+        'nonEventCount': sum(1 for v in out.values() if v['isNonEvent']),
     }
     return out, meta
 

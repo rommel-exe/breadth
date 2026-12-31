@@ -1,0 +1,3116 @@
+{
+ "review": 25,
+ "round": 9,
+ "source": "user hand-read review25-anchor-handread.csv",
+ "counts": {
+  "same_event": 119,
+  "wrong": 29,
+  "unclear": 15,
+  "total": 163
+ },
+ "sha256": "fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2",
+ "pairs": [
+  {
+   "idx": 0,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "Data centre giant NEXTDC rejects Goodman Group and Digital Realty proposal, tells them to make a proper bid",
+   "titleB": "NextDC won’t give board seats to Greg Goodman, Digital Realty CEO, rejects asset fold-in deal",
+   "anchors": [
+    "digital realty",
+    "digital realty ceo",
+    "goodman group",
+    "greg goodman"
+   ],
+   "linkA": "https://thewest.com.au/business/artificial-intelligence/data-centre-giant-nextdc-rejects-goodman-group-and-digital-realty-proposal-tells-them-to-make-a-proper-bid-c-23349050",
+   "linkB": "https://www.theaustralian.com.au/business/technology/nextdc-wont-give-board-seats-to-greg-goodman-digital-realty-ceo-rejects-asset-foldin-deal/news-story/16751ca3d9f4179a5e95c90160c68211"
+  },
+  {
+   "idx": 1,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+   "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+   "anchors": [
+    "avengers",
+    "denis villeneuve",
+    "dune",
+    "num:3 part"
+   ],
+   "linkA": "https://thewest.com.au/business/australian-box-office-passes-1bn-for-first-time-since-2019-after-blockbuster-year-c-23349219",
+   "linkB": "https://www.theaustralian.com.au/nation/critics-hate-dune-part-three-you-should-see-it-anyway/audio/4b097aa736896cbc27afebed8e449873"
+  },
+  {
+   "idx": 2,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+   "titleB": "How snacks are attempting a healthy makeover with a protein injection",
+   "anchors": [
+    "glp",
+    "switzerland"
+   ],
+   "linkA": "https://thewest.com.au/business/cnbc/an-ai-attack-on-a-central-bank-and-ubs-in-miami-one-banks-10-wild-predictions-for-2027-c-23345587",
+   "linkB": "https://www.theguardian.com/food/2026/dec/27/how-snacks-are-attempting-a-healthy-makeover-with-a-protein-injection"
+  },
+  {
+   "idx": 3,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "afr",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings warns of suspected cyberattack; Melbourne to Hobart yacht race cancelled",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://thewest.com.au/business/credit-card-details-of-more-than-18000-electrolux-customers-stolen-c-23345331",
+   "linkB": "https://www.afr.com/politics/federal/boxing-day-sales-australia-v-new-zealand-cricket-test-at-the-mcg-and-the-sydney-to-hobart-starts-after-wild-weather-20261226-p61ot5"
+  },
+  {
+   "idx": 4,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Credit card details leaked in Electrolux hack, Bunnings buyers warned",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://thewest.com.au/business/credit-card-details-of-more-than-18000-electrolux-customers-stolen-c-23345331",
+   "linkB": "https://www.smh.com.au/politics/federal/credit-card-details-leaked-in-electrolux-hack-bunnings-buyers-warned-20261227-p61oxu.html"
+  },
+  {
+   "idx": 5,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Credit card details leaked in Electrolux hack, Bunnings buyers warned",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://thewest.com.au/business/credit-card-details-of-more-than-18000-electrolux-customers-stolen-c-23345331",
+   "linkB": "https://www.theage.com.au/politics/federal/credit-card-details-leaked-in-electrolux-hack-bunnings-buyers-warned-20261227-p61oxu.html"
+  },
+  {
+   "idx": 6,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings can’t confirm full scale of hack weeks after 70,000 customer records were stolen",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://thewest.com.au/business/credit-card-details-of-more-than-18000-electrolux-customers-stolen-c-23345331",
+   "linkB": "https://www.theaustralian.com.au/nation/bunnings-warns-online-shoppers-data-breach-could-be-worse-than-first-thought/news-story/bc8d6230a3c80179ee3d0ac769cb3eb1"
+  },
+  {
+   "idx": 7,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings warns online shoppers data breach could be worse than first thought",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://thewest.com.au/business/credit-card-details-of-more-than-18000-electrolux-customers-stolen-c-23345331",
+   "linkB": "https://www.theaustralian.com.au/news/bunnings-warns-online-shoppers-data-breach-could-be-worse-than-first-thought/news-story/bc8d6230a3c80179ee3d0ac769cb3eb1"
+  },
+  {
+   "idx": 8,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings warns all online customers they may have been affected in cyber-attack",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://thewest.com.au/business/credit-card-details-of-more-than-18000-electrolux-customers-stolen-c-23345331",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack"
+  },
+  {
+   "idx": 9,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Vietjet Australia to chase Qantas and Virgin’s corporate customers with plans for at least 10 jets",
+   "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+   "anchors": [
+    "boeing",
+    "jetstar",
+    "num:737 boeing",
+    "num:737 max",
+    "simon westaway",
+    "vietjet",
+    "vietnamese"
+   ],
+   "linkA": "https://thewest.com.au/business/vietjet-australia-to-chase-qantas-and-virgins-corporate-customers-with-plans-for-at-least-10-jets-c-23340675",
+   "linkB": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights"
+  },
+  {
+   "idx": 10,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Vietjet lands first plane in Brisbane as new domestic carrier eyes 2027 launch to rival Qantas",
+   "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+   "anchors": [
+    "boeing",
+    "jetstar",
+    "num:737 boeing",
+    "num:737 max",
+    "simon westaway",
+    "vietjet",
+    "vietnamese"
+   ],
+   "linkA": "https://thewest.com.au/business/vietjet-lands-first-plane-in-brisbane-as-new-domestic-carrier-eyes-2027-launch-to-rival-qantas-c-23339564",
+   "linkB": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights"
+  },
+  {
+   "idx": 11,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-west-australian",
+   "titleA": "Mary Fowler, Nathan Cleary engagement: Aussie sporting power couple announce happy news",
+   "titleB": "Sports royalty Cleary and Fowler announce engagement",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://thewest.com.au/entertainment/mary-fowler-nathan-cleary-engagement-aussie-sporting-power-couple-announce-happy-news-c-23343657",
+   "linkB": "https://thewest.com.au/sport/soccer/sports-royalty-cleary-and-fowler-announce-engagement-c-23343461"
+  },
+  {
+   "idx": 12,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "afr",
+   "titleA": "Mary Fowler, Nathan Cleary engagement: Aussie sporting power couple announce happy news",
+   "titleB": "Australian sport royalty Cleary and Fowler announce engagement",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://thewest.com.au/entertainment/mary-fowler-nathan-cleary-engagement-aussie-sporting-power-couple-announce-happy-news-c-23343657",
+   "linkB": "https://www.afr.com/life-and-luxury/arts-and-culture/australian-sport-royalty-cleary-and-fowler-announce-engagement-20261227-p61ovz"
+  },
+  {
+   "idx": 13,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Mary Fowler, Nathan Cleary engagement: Aussie sporting power couple announce happy news",
+   "titleB": "Australian sport power couple Mary Fowler and Nathan Cleary announce engagement",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://thewest.com.au/entertainment/mary-fowler-nathan-cleary-engagement-aussie-sporting-power-couple-announce-happy-news-c-23343657",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/australian-sport-power-couple-mary-fowler-and-nathan-cleary-announce-engagement"
+  },
+  {
+   "idx": 14,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Trailer confirms Sam Neill's posthumous Zelda role",
+   "titleB": "First trailer for The Legend of Zelda movie released",
+   "anchors": [
+    "bo bragason",
+    "ganondorf",
+    "hyrule",
+    "king rhoam",
+    "nintendo",
+    "princess zelda",
+    "sam neill",
+    "uli latukefu",
+    "zelda"
+   ],
+   "linkA": "https://thewest.com.au/entertainment/trailer-confirms-sam-neills-posthumous-zelda-role-c-23340427",
+   "linkB": "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released"
+  },
+  {
+   "idx": 15,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Harry Potter and the Philosopher’s Stone HBO TV series remake captures the magic of wizarding world",
+   "titleB": "Harry Potter and the Philosopher’s Stone review – the most magical TV imaginable",
+   "anchors": [
+    "aunt petunia",
+    "bel powley",
+    "daniel radcliffe",
+    "daniel rigby",
+    "diagon alley",
+    "dominic mclaughlin",
+    "dumbledore",
+    "dursleys",
+    "francesca gardiner",
+    "hagrid",
+    "hermione",
+    "hogwarts",
+    "janet mcteer",
+    "john lithgow",
+    "lox pratt",
+    "mark mylod",
+    "mcgonagall",
+    "nick frost",
+    "num:2 episodes",
+    "paapa essiedu",
+    "ron",
+    "rowling",
+    "snape"
+   ],
+   "linkA": "https://thewest.com.au/entertainment/tv/harry-potter-and-the-philosophers-stone-hbo-tv-series-remake-captures-the-magic-of-wizarding-world-c-23338292",
+   "linkB": "https://www.theguardian.com/tv-and-radio/2026/dec/25/harry-potter-and-philosophers-stone-hbo-series-review"
+  },
+  {
+   "idx": 16,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "At least 12 dead in Middle East as conflicts rage on",
+   "titleB": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+   "anchors": [
+    "houthis",
+    "riyadh",
+    "taiz"
+   ],
+   "linkA": "https://thewest.com.au/news/conflict/at-least-six-dead-in-gaza-yemen-as-conflicts-rage-on-c-23342817",
+   "linkB": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
+  },
+  {
+   "idx": 17,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "European Union urges de-escalation on Cuba",
+   "titleB": "From AI crash to El Niño: five threats to the global economy in 2027",
+   "anchors": [
+    "leyen",
+    "ursula"
+   ],
+   "linkA": "https://thewest.com.au/news/conflict/european-union-urges-de-escalation-on-cuba-c-23348708",
+   "linkB": "https://www.theguardian.com/business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027"
+  },
+  {
+   "idx": 18,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-west-australian",
+   "titleA": "Trump defiant as protests against Cuba strike grow",
+   "titleB": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/news/conflict/trump-defiant-as-protests-against-cuba-strike-grow-c-23348197",
+   "linkB": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289"
+  },
+  {
+   "idx": 19,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Trump defiant as protests against Cuba strike grow",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/news/conflict/trump-defiant-as-protests-against-cuba-strike-grow-c-23348197",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 20,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-west-australian",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://thewest.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier-c-23347282"
+  },
+  {
+   "idx": 21,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "advertiser",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Tributes for ‘humble’ man killed along with child after out-of-control jet ski ploughs into Altona swimmers",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.adelaidenow.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c"
+  },
+  {
+   "idx": 22,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "advertiser",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Man, child killed by jetski while swimming",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.adelaidenow.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1"
+  },
+  {
+   "idx": 23,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "courier-mail",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Two swimmers killed after being hit by a jet ski next to Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.couriermail.com.au/news/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c"
+  },
+  {
+   "idx": 24,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "courier-mail",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Man, child killed by jetski while swimming",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.couriermail.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1"
+  },
+  {
+   "idx": 25,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "daily-telegraph",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Man, child killed by jetski while swimming",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.dailytelegraph.com.au/news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1"
+  },
+  {
+   "idx": 26,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "herald-sun",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Man and child killed after jetski hits swimmers near Melbourne’s Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.heraldsun.com.au/news/breaking-news/man-and-child-killed-after-jetski-hits-swimmers-near-melbournes-altona-pier/news-story/48c558fafe1417bccf2bbc87b3e266c1"
+  },
+  {
+   "idx": 27,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "herald-sun",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Two swimmers killed after being hit by a jet ski at Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.heraldsun.com.au/truecrimeaustralia/police-courts-victoria/major-emergency-operation-unfolding-after-multiple-people-hit-by-jetskis-at-altona/news-story/b262c2ed6d23a52333a0c2f735550b9c"
+  },
+  {
+   "idx": 28,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Moments after jet-ski crash at Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.smh.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html"
+  },
+  {
+   "idx": 29,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Two killed in jetski crash",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.smh.com.au/national/two-killed-in-jetski-crash-20261229-p61p40.html"
+  },
+  {
+   "idx": 30,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "‘He is loved by everyone’: Altona jet-ski victim remembered as humble and down-to-earth",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.smh.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html"
+  },
+  {
+   "idx": 31,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Two killed when struck by jet-ski at Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.smh.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html"
+  },
+  {
+   "idx": 32,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Moments after jet-ski crash at Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.theage.com.au/national/moments-after-jet-ski-crash-at-altona-pier-20261229-p61p6d.html"
+  },
+  {
+   "idx": 33,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Two killed in jetski crash",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.theage.com.au/national/two-killed-in-jetski-crash-20261229-p61p40.html"
+  },
+  {
+   "idx": 34,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "‘He is loved by everyone’: Altona jet-ski victim remembered as humble and down-to-earth",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.theage.com.au/national/victoria/he-is-loved-by-everyone-altona-jet-ski-victim-remembered-as-humble-and-down-to-earth-20261229-p61p52.html"
+  },
+  {
+   "idx": 35,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Two killed when struck by jet-ski at Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.theage.com.au/national/victoria/two-killed-when-struck-by-jet-ski-at-altona-pier-20261228-p61p3a.html"
+  },
+  {
+   "idx": 36,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Man and young girl die after being struck by jetski off Melbourne’s Altona Pier",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.theaustralian.com.au/nation/man-and-young-girl-die-after-being-struck-by-jetski-off-melbournes-altona-pier/news-story/283fd351a59304762746269b6d66a7db"
+  },
+  {
+   "idx": 37,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "Arrest made as man and girl die after being hit by jetski at Melbourne beach, police say",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb"
+  },
+  {
+   "idx": 38,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Double fatal tragedy sparks pleas for jet ski ban",
+   "titleB": "‘Loved by everyone’: man and girl killed by jetski at Melbourne beach mourned as police investigate deaths",
+   "anchors": [
+    "akoumi",
+    "corio",
+    "islamic",
+    "jacob laughlin",
+    "john",
+    "melton",
+    "port phillip bay"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/double-fatal-tragedy-sparks-pleas-for-jet-ski-ban-c-23348181",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb"
+  },
+  {
+   "idx": 39,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "herald-sun",
+   "titleA": "Police appeals after homicide, second suspicious death",
+   "titleB": "Townsville police launch investigation after man found dead with neck wound",
+   "anchors": [
+    "cranbrook",
+    "vincent"
+   ],
+   "linkA": "https://thewest.com.au/news/crime/police-appeals-after-homicide-second-suspicious-death-c-23348403",
+   "linkB": "https://www.heraldsun.com.au/news/townsville-police-launch-investigation-after-man-found-dead-with-neck-wound/news-story/aff02022f942a3531fa39f50d21454b3"
+  },
+  {
+   "idx": 40,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Death toll rises after family boating tragedy",
+   "titleB": "Two men found dead after bodies of three children located in search for missing boat off Tasmania",
+   "anchors": [
+    "bicheno",
+    "commander jason elmer",
+    "elmer",
+    "num:3 including",
+    "num:4 mile",
+    "num:5 all"
+   ],
+   "linkA": "https://thewest.com.au/news/death-toll-rises-after-family-boating-tragedy-c-23340459",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/25/brothers-dead-bodies-of-three-children-located-search-missing-boat-bicheno-tasmania-ntwnfb"
+  },
+  {
+   "idx": 41,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Several die in stampede before rap concert in Cameroon",
+   "titleB": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+   "anchors": [
+    "abidjan",
+    "bondy",
+    "congolese",
+    "keus",
+    "num:1 should",
+    "num:21 least",
+    "tiakola",
+    "william mundala",
+    "yaound"
+   ],
+   "linkA": "https://thewest.com.au/news/disaster-and-emergency/several-die-in-stampede-before-rap-concert-in-cameroon-c-23344688",
+   "linkB": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon"
+  },
+  {
+   "idx": 42,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+   "titleB": "Extreme heat and catastrophic fire danger forecast in parts of Australia with Melbourne to hit 40C",
+   "anchors": [
+    "barunah plains",
+    "gippsland",
+    "mallee",
+    "murraylands",
+    "num:10 drove",
+    "num:10 hours",
+    "riverland",
+    "wimmera"
+   ],
+   "linkA": "https://thewest.com.au/news/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria-c-23345241",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia"
+  },
+  {
+   "idx": 43,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Newman death in custody: CCTV captures moment wanted driver in stolen car hits Pilbara police officer",
+   "titleB": "Two Indigenous people die in custody on the same day in Western Australia",
+   "anchors": [
+    "newman",
+    "pilbara"
+   ],
+   "linkA": "https://thewest.com.au/news/police/newman-death-in-custody-cctv-captures-moment-wanted-driver-in-stolen-car-hits-pilbara-police-officer-c-23339173",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/24/two-indigenous-people-died-in-custody-on-same-day-western-australia-ntwnfb"
+  },
+  {
+   "idx": 44,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-west-australian",
+   "titleA": "‘We do not want to see another war’: Anthony Albanese breaks with Donald Trump on Cuba strikes",
+   "titleB": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/news/we-do-not-want-to-see-another-war-anthony-albanese-breaks-with-donald-trump-on-cuba-strikes-c-23348259",
+   "linkB": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289"
+  },
+  {
+   "idx": 45,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "‘We do not want to see another war’: Anthony Albanese breaks with Donald Trump on Cuba strikes",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/news/we-do-not-want-to-see-another-war-anthony-albanese-breaks-with-donald-trump-on-cuba-strikes-c-23348259",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 46,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-west-australian",
+   "titleA": "Democrats to seek limits on Trump's war powers",
+   "titleB": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/democrats-to-seek-limits-on-trumps-war-powers-c-23348223",
+   "linkB": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289"
+  },
+  {
+   "idx": 47,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Democrats to seek limits on Trump's war powers",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/democrats-to-seek-limits-on-trumps-war-powers-c-23348223",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 48,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "herald-sun",
+   "titleA": "Crossbow near-miss for police officer during arrests",
+   "titleB": "Nine suspects aged between 13 and 19 were arrested after alleged incidents in Berrimah and Yarrawonga",
+   "anchors": [
+    "berrimah",
+    "yarrawonga"
+   ],
+   "linkA": "https://thewest.com.au/politics/law-and-order/crossbow-near-miss-for-police-officer-during-arrests-c-23350277",
+   "linkB": "https://www.heraldsun.com.au/news/nine-suspects-aged-between-13-and-19-were-arrested-after-alleged-incidents-in-berrimah-and-yarrawonga/news-story/83f959d697ba592be22da531946c2756"
+  },
+  {
+   "idx": 49,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "NDIS fraud crackdown has its best year yet, sees record nine in ten offenders jailed",
+   "titleB": "Courts impose ‘record year’ jail terms on syndicates in federal NDIS fraud crackdown",
+   "anchors": [
+    "ndis",
+    "num:10 offenders"
+   ],
+   "linkA": "https://thewest.com.au/politics/ndis-fraud-crackdown-has-its-best-year-yet-sees-record-nine-in-ten-offenders-jailed-c-23343535",
+   "linkB": "https://www.theaustralian.com.au/nation/courts-impose-record-year-jail-terms-on-syndicates-in-federal-ndis-fraud-crackdown/news-story/5bdfcbcf9377b3eeb639949b9d0ce1d4"
+  },
+  {
+   "idx": 50,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Pro-Netanyahu protesters clash with Israeli police",
+   "titleB": "Large protest against new government in Israel erupts into ‘severe violence’",
+   "anchors": [
+    "arab",
+    "arab led",
+    "arabs",
+    "eisenkot",
+    "golan",
+    "netanyahu",
+    "num:1 hand",
+    "tel aviv"
+   ],
+   "linkA": "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
+   "linkB": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent"
+  },
+  {
+   "idx": 51,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "The online services going on ice to dodge cyber hacks",
+   "titleB": "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis",
+   "anchors": [
+    "grantconnect",
+    "securities",
+    "signals directorate"
+   ],
+   "linkA": "https://thewest.com.au/politics/the-online-services-going-on-ice-to-dodge-cyber-hacks-c-23338941",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis"
+  },
+  {
+   "idx": 52,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Trump to allow China AI chip export bill to become law",
+   "titleB": "Cash for cachet: tech bros are buying their way into fashion and film",
+   "anchors": [
+    "alice huang",
+    "jensen huang"
+   ],
+   "linkA": "https://thewest.com.au/politics/trump-to-allow-china-ai-chip-export-bill-to-become-law-c-23345458",
+   "linkB": "https://www.theguardian.com/technology/2026/dec/26/tech-bros-buying-their-way-into-fashion-film-silicon-valley"
+  },
+  {
+   "idx": 53,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "afr",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Trump hails ‘flawless strikes, says he’s pushing for ‘free Cuba’",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q"
+  },
+  {
+   "idx": 54,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "courier-mail",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "‘We do not want to see another war’: Anthony Albanese breaks with Donald Trump on Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.couriermail.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6"
+  },
+  {
+   "idx": 55,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "daily-telegraph",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Trump threatens mores strikes against Cuba",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.dailytelegraph.com.au/news/world/trump-threatens-mores-strikes-against-cuba/video/7da822b38f6a5fe557b221571207e080"
+  },
+  {
+   "idx": 56,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "herald-sun",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "‘We do not want to see another war’: Anthony Albanese breaks with Donald Trump on Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.heraldsun.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6"
+  },
+  {
+   "idx": 57,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Trump claims Cuba was a ‘direct threat’",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.smh.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html"
+  },
+  {
+   "idx": 58,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "'We're not finished': Trump says after strike on Cuba",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html"
+  },
+  {
+   "idx": 59,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Trump claims Cuba was a ‘direct threat’",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theage.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html"
+  },
+  {
+   "idx": 60,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "'We're not finished': Trump says after strike on Cuba",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html"
+  },
+  {
+   "idx": 61,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theaustralian.com.au/nation/politics/anthony-albanese-breaks-with-trump-on-cuba-in-biggest-foreign-policy-split-in-years/news-story/74b376a7236f5cc481f8b177d50f157c"
+  },
+  {
+   "idx": 62,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Rubio Praises Trump for Strike on Cuba",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theaustralian.com.au/news/rubio-praises-trump-for-strike-on-cuba/video/124312853584a7b99feb62869bfe5c4c"
+  },
+  {
+   "idx": 63,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Trump hails long-threatened attack on Cuban military targets a success",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815"
+  },
+  {
+   "idx": 64,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Trump: U.S. Knew About Weapons in Cuba Two Months Ago",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theaustralian.com.au/news/trump-us-knew-about-weapons-in-cuba-two-months-ago/video/0bc2386f802de18e9778555da1b85484"
+  },
+  {
+   "idx": 65,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Donald Trump says US has launched a ‘precision strike against Cuba’",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a"
+  },
+  {
+   "idx": 66,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Donald Trump’s Cuba rumble as US jets strike Havana shipyard",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theaustralian.com.au/world/donald-trumps-cuba-rumble-as-us-jets-strike-havana-shipyard/news-story/0bc4ce256ee4bdaf94bdc0e988fb4658"
+  },
+  {
+   "idx": 67,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "US allies and adversaries unite in condemnation of Donald Trump’s strike on Cuba",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theaustralian.com.au/world/us-allies-and-adversaries-unite-in-condemnation-of-donald-trumps-strike-on-cuba/news-story/1907c8da9aa4e3a5b123daf24641a005"
+  },
+  {
+   "idx": 68,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "‘We do not want to see another war’: Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says"
+  },
+  {
+   "idx": 69,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 70,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond"
+  },
+  {
+   "idx": 71,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "mercury",
+   "titleA": "'Difficult to argue': Anthony Albanese joins chorus of leaders condemning Cuba strikes, questions US motivation",
+   "titleB": "‘We do not want to see another war’: Anthony Albanese breaks with Donald Trump on Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://thewest.com.au/politics/world-politics/australia-joins-condemnation-of-us-attack-on-cuba-c-23348289",
+   "linkB": "https://www.themercury.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6"
+  },
+  {
+   "idx": 72,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Jarman Impey: Inside Hawthorn star’s life with wife Annabelle and son Zion, from AFL milestone to house sale",
+   "titleB": "Search for missing man after boat capsizes on Murray River on NSW-Victoria border",
+   "anchors": [
+    "aflpa",
+    "andrew dillon",
+    "andy gowers",
+    "ash klein",
+    "dillon",
+    "hawthorn dingley",
+    "laura kane",
+    "murray",
+    "tom harley"
+   ],
+   "linkA": "https://thewest.com.au/sport/afl/jarman-impey-inside-hawthorn-stars-life-with-wife-annabelle-and-son-zion-from-afl-milestone-to-house-sale-c-23349091",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb"
+  },
+  {
+   "idx": 73,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "'Our hearts are broken': Hawks mourn Jarman Impey",
+   "titleB": "Search for missing man after boat capsizes on Murray River on NSW-Victoria border",
+   "anchors": [
+    "aflpa",
+    "andrew dillon",
+    "andy gowers",
+    "ash klein",
+    "dillon",
+    "hawthorn dingley",
+    "laura kane",
+    "murray",
+    "tom harley"
+   ],
+   "linkA": "https://thewest.com.au/sport/afl/our-hearts-are-broken-hawks-mourn-jarman-impey-c-23350241",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb"
+  },
+  {
+   "idx": 74,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "advertiser",
+   "titleA": "Brisbane bigs star as Bullets ride out Taipans wave",
+   "titleB": "Injury concern to Hawk star sours win, Bullets down top-four Taipans",
+   "anchors": [
+    "bullets",
+    "taipans"
+   ],
+   "linkA": "https://thewest.com.au/sport/basketball/brisbane-bigs-star-as-bullets-ride-taipans-wave-c-23344446",
+   "linkB": "https://www.adelaidenow.com.au/sport/basketball/nbl-round-14-melbourne-uniteds-top-spot-hopes-take-hit-as-taipans-claim-impressive-win/news-story/9953af167ecc18fcf6361d94a97a2e3a"
+  },
+  {
+   "idx": 75,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Bulls complete Miami revenge mission, Hawks bounce back",
+   "titleB": "Around the world in 50 cities: the big Christmas travel quiz",
+   "anchors": [
+    "atlanta",
+    "houston",
+    "sacramento"
+   ],
+   "linkA": "https://thewest.com.au/sport/basketball/bulls-complete-miami-revenge-mission-hawks-bounce-back-c-23338900",
+   "linkB": "https://www.theguardian.com/travel/2026/dec/24/christmas-travel-quiz-world-cities"
+  },
+  {
+   "idx": 76,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "mercury",
+   "titleA": "Sobey enjoys milestone game as Phoenix down JackJumpers",
+   "titleB": "Scott Roth rips JackJumpers after fourth straight loss",
+   "anchors": [
+    "jackjumpers",
+    "scott roth"
+   ],
+   "linkA": "https://thewest.com.au/sport/basketball/sobey-enjoys-milestone-game-as-phoenix-down-jackjumpers-c-23342757",
+   "linkB": "https://www.themercury.com.au/sport/nbl-news-scott-roth-warns-jackjumpers-could-miss-finals-after-phoenix-loss/news-story/7984012e913c45ccac84f59de5e5d3db"
+  },
+  {
+   "idx": 77,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "advertiser",
+   "titleA": "Ex-social media star Paul suffers another brutal defeat",
+   "titleB": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
+   "anchors": [
+    "cedric doumbe",
+    "jake paul"
+   ],
+   "linkA": "https://thewest.com.au/sport/boxing/ex-social-media-star-paul-suffers-another-brutal-defeat-c-23340395",
+   "linkB": "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e"
+  },
+  {
+   "idx": 78,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "Australia make four changes for Boxing Day Test",
+   "titleB": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+   "linkB": "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html"
+  },
+  {
+   "idx": 79,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "Australia make four changes for Boxing Day Test",
+   "titleB": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+   "linkB": "https://www.theage.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html"
+  },
+  {
+   "idx": 80,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Australia make four changes for Boxing Day Test",
+   "titleB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://thewest.com.au/sport/cricket/clearer-selection-picture-to-emerge-for-boxing-day-test-c-23339925",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain"
+  },
+  {
+   "idx": 81,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "NZ openers dig in after Cummins heroics with bat",
+   "titleB": "Australia’s bowlers fight back against New Zealand to leave Boxing Day Test up for grabs",
+   "anchors": [
+    "conway",
+    "curiously",
+    "devon conway",
+    "jamieson",
+    "josh inglis",
+    "matt henry",
+    "michael rae",
+    "num:1 already",
+    "num:13 gone",
+    "num:14 making",
+    "num:2 abruptly",
+    "num:200 mark",
+    "num:200 psychological",
+    "num:23 not",
+    "num:4 batter",
+    "num:45 overs",
+    "num:6 combined",
+    "num:73 just",
+    "num:73 runs",
+    "travis head or bust",
+    "zealanders"
+   ],
+   "linkA": "https://thewest.com.au/sport/cricket/kiwis-ram-home-advantage-over-flailing-aussies-at-mcg-c-23343740",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/australia-new-zealand-third-test-boxing-day-two-report"
+  },
+  {
+   "idx": 82,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Shorter PSL season, family time lured Marsh out of IPL",
+   "titleB": "Jello, leeks and 9 more food trends set to define 2027, according to top chefs and experts in the US",
+   "anchors": [
+    "lankan",
+    "pakistani"
+   ],
+   "linkA": "https://thewest.com.au/sport/cricket/shorter-psl-season-family-time-lured-marsh-out-of-ipl-c-23341096",
+   "linkB": "https://www.theguardian.com/food/2026/dec/27/top-chefs-predictions"
+  },
+  {
+   "idx": 83,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Ravens swoop late to snap record-tying winless streak",
+   "titleB": "NFL roundup: Chiefs spoil Purdy’s party and beat 49ers; Jaguars survive Cowboys",
+   "anchors": [
+    "atlanta",
+    "baltimore",
+    "brock purdy",
+    "cleveland",
+    "drue tranquill",
+    "geno smith",
+    "jacoby brissett",
+    "kansas city",
+    "kenneth walker",
+    "kyle shanahan",
+    "mahomes",
+    "num:0 against",
+    "num:102 yards",
+    "num:196 yards",
+    "num:2 crucial",
+    "num:2 made",
+    "num:2 touchdowns",
+    "num:20 finished",
+    "num:206 yards",
+    "num:3 touchdown",
+    "num:50 left",
+    "num:65 yards",
+    "patrick mahomes",
+    "patriots",
+    "purdy",
+    "ravens",
+    "tennessee",
+    "trevor lawrence",
+    "tyler loop"
+   ],
+   "linkA": "https://thewest.com.au/sport/nfl/ravens-swoop-late-to-snap-record-tying-winless-streak-c-23345774",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/nfl-roundup-sunday-football-scores"
+  },
+  {
+   "idx": 84,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "'Anyone's game' ahead of tricky Sydney to Hobart finish",
+   "titleB": "Sydney to Hobart is ‘anyone’s game’ as crews deal with broken gear ahead of tricky finish",
+   "anchors": [
+    "beck",
+    "christian beck",
+    "david jacobs",
+    "hobarts",
+    "infotrack tony mutter",
+    "karl stefanovic",
+    "ldv comanche",
+    "like infotrack",
+    "mako",
+    "mark richards palm beach",
+    "master lock comanche",
+    "num:10 nautical",
+    "num:100 suffered",
+    "num:100 thing",
+    "num:2 incidents",
+    "num:2 pulled",
+    "num:2 successive",
+    "num:20 done",
+    "num:24 seconds",
+    "num:9 hours",
+    "palm beach xi",
+    "river derwent",
+    "urm group"
+   ],
+   "linkA": "https://thewest.com.au/sport/sailing/supermaxis-duel-for-lead-as-sydney-to-hobart-picks-up-c-23343035",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/26/sydney-to-hobart-yacht-race-tribeca-loyal-wild-thing-infotrack"
+  },
+  {
+   "idx": 85,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Man City, Brighton keep Prem League pressure on Arsenal",
+   "titleB": "Premier League: 10 things to look out for this weekend",
+   "anchors": [
+    "andoni iraola",
+    "bournemouth",
+    "brighton",
+    "everton",
+    "fulham",
+    "leeds",
+    "liverpool",
+    "num:4 points",
+    "sunderland"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/man-city-brighton-keep-prem-league-pressure-on-arsenal-c-23343496",
+   "linkB": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend"
+  },
+  {
+   "idx": 86,
+   "verdict": "unclear",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Man Utd off the bottom as Rashford ends goal drought",
+   "titleB": "Rashford raising United from the depths would be a fine redemption arc",
+   "anchors": [
+    "argentinian",
+    "barcelona",
+    "marcus rashford",
+    "mauricio pochettino",
+    "num:0 win",
+    "pochettino",
+    "trafford",
+    "youri tielemans"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/man-utd-off-the-bottom-as-rashford-ends-goal-drought-c-23344939",
+   "linkB": "https://www.theguardian.com/football/2026/dec/28/marcus-rashford-manchester-united-redemption-arc"
+  },
+  {
+   "idx": 87,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-west-australian",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "Tony Popovic: Football Australia’s next appointment as Socceroos coach should define who they want to be",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://thewest.com.au/sport/soccer/tony-popovic-football-australias-next-appointment-as-socceroos-coach-should-define-who-they-want-to-be-c-23346266"
+  },
+  {
+   "idx": 88,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-west-australian",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "Tony Popovic steps down as Socceroos coach: ‘Proud of progress’",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://thewest.com.au/sport/tony-popovic-steps-down-as-socceroos-coach-proud-of-progress-c-23345537"
+  },
+  {
+   "idx": 89,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "advertiser",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "Tony Popovic departs from Socceroos top job",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://www.adelaidenow.com.au/sport/football/tony-popovic-departs-from-socceroos-top-job/video/b9ce78a3a02916545a6cbaebf14344f2"
+  },
+  {
+   "idx": 90,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "courier-mail",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "Tony Popovic departs as Socceroos head coach role after two years in charge",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://www.couriermail.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3"
+  },
+  {
+   "idx": 91,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "daily-telegraph",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "Tony Popovic departs as Socceroos head coach role after two years in charge",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://www.dailytelegraph.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3"
+  },
+  {
+   "idx": 92,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "smh",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "‘Hindsight’s a beautiful thing’: Popovic’s Socceroos exit leaves Football Australia at the altar",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://www.smh.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html"
+  },
+  {
+   "idx": 93,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "the-age",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "‘Hindsight’s a beautiful thing’: Popovic’s Socceroos exit leaves Football Australia at the altar",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://www.theage.com.au/sport/soccer/tony-popovic-departs-as-socceroos-coach-to-take-up-club-role-20261228-p61oyy.html"
+  },
+  {
+   "idx": 94,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "Tony Popovic steps down to leave FA scrambling to find new Socceroos coach",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://www.theguardian.com/football/2026/dec/28/tony-popovic-socceroos-coach-successor-search-begins-football"
+  },
+  {
+   "idx": 95,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "mercury",
+   "titleA": "FA says Popovic wait didn't cost Socceroos next coach",
+   "titleB": "Tony Popovic departs as Socceroos head coach role after two years in charge",
+   "anchors": [
+    "chengdu",
+    "graham arnold",
+    "heather garriock",
+    "john aloisi",
+    "kevin muscat",
+    "num:1 tough",
+    "num:12 wins",
+    "num:7 draws",
+    "num:7 losses",
+    "shanghai port",
+    "socceroo",
+    "tony"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/popovic-steps-down-as-socceroos-coach-c-23345375",
+   "linkB": "https://www.themercury.com.au/sport/football/tony-popovic-set-to-depart-socceroos-head-coach-role-after-two-years-in-charge/news-story/4b2fa2a22692dd666d2b4ed3e80ffea3"
+  },
+  {
+   "idx": 96,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "advertiser",
+   "titleA": "Sports royalty Cleary and Fowler announce engagement",
+   "titleB": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/sports-royalty-cleary-and-fowler-announce-engagement-c-23343461",
+   "linkB": "https://www.adelaidenow.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb"
+  },
+  {
+   "idx": 97,
+   "verdict": "same_event",
+   "outletA": "the-west-australian",
+   "outletB": "daily-telegraph",
+   "titleA": "Sports royalty Cleary and Fowler announce engagement",
+   "titleB": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://thewest.com.au/sport/soccer/sports-royalty-cleary-and-fowler-announce-engagement-c-23343461",
+   "linkB": "https://www.dailytelegraph.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb"
+  },
+  {
+   "idx": 98,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Barty trait tennis great believes can help Demon",
+   "titleB": "The 2026 sports time capsule: 20 stories we want to remember",
+   "anchors": [
+    "because i",
+    "wimbledon"
+   ],
+   "linkA": "https://thewest.com.au/sport/tennis/barty-trait-tennis-great-believes-can-help-demon-c-23343798",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/24/the-2026-sports-time-capsule-20-stories-we-want-to-remember"
+  },
+  {
+   "idx": 99,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "courier-mail",
+   "titleA": "Rising star just getting started after breakout year",
+   "titleB": "Aryna Sabalenka arrives at Brisbane International Airport",
+   "anchors": [
+    "jasmine paolini",
+    "naomi osaka"
+   ],
+   "linkA": "https://thewest.com.au/sport/tennis/rising-star-just-getting-started-after-breakout-year-c-23348364",
+   "linkB": "https://www.couriermail.com.au/news/queensland/aryna-sabalenka-arrives-at-brisbane-international-airport/video/8dd7b53df560fe1f61dc5b9711bf1e69"
+  },
+  {
+   "idx": 100,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "courier-mail",
+   "titleA": "Rising star just getting started after breakout year",
+   "titleB": "Superstars Aryna Sabalenka and Iga Swiatek arrive ahead of Brisbane International",
+   "anchors": [
+    "jasmine paolini",
+    "naomi osaka"
+   ],
+   "linkA": "https://thewest.com.au/sport/tennis/rising-star-just-getting-started-after-breakout-year-c-23348364",
+   "linkB": "https://www.couriermail.com.au/news/queensland/superstars-aryna-sabalenka-and-iga-swiatek-arrive-ahead-of-brisbane-international/news-story/f201b409bd2d3f42e8bf04a04e5a7b85"
+  },
+  {
+   "idx": 101,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "United Cup: Ben Shelton, Coco Gauff, Flavio Cobolli and the matches to watch in Perth",
+   "titleB": "Nostalgia is in – but constantly hankering for the past has made me miserable",
+   "anchors": [
+    "num:5 top",
+    "swiss"
+   ],
+   "linkA": "https://thewest.com.au/sport/tennis/united-cup-ben-shelton-coco-gauff-flavio-cobolli-and-the-matches-to-watch-in-perth-c-23343858",
+   "linkB": "https://www.theguardian.com/lifeandstyle/2026/dec/27/nostalgia-is-in-but-constantly-hankering-for-the-past-has-made-me-miserable"
+  },
+  {
+   "idx": 102,
+   "verdict": "wrong",
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "United Cup: Coco Gauff lands in Perth with tournament win and Australian Open preparation on her mind",
+   "titleB": "Nostalgia is in – but constantly hankering for the past has made me miserable",
+   "anchors": [
+    "num:5 top",
+    "swiss"
+   ],
+   "linkA": "https://thewest.com.au/sport/tennis/united-cup-coco-gauff-lands-in-perth-with-tournament-win-and-australian-open-preparation-on-her-mind-c-23344370",
+   "linkB": "https://www.theguardian.com/lifeandstyle/2026/dec/27/nostalgia-is-in-but-constantly-hankering-for-the-past-has-made-me-miserable"
+  },
+  {
+   "idx": 103,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "guardian-au",
+   "titleA": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+   "titleB": "Extreme heat and catastrophic fire danger forecast in parts of Australia with Melbourne to hit 40C",
+   "anchors": [
+    "barunah plains",
+    "gippsland",
+    "mallee",
+    "murraylands",
+    "num:10 drove",
+    "num:10 hours",
+    "riverland",
+    "wimmera"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/entertainment/music/music-festivals/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria/news-story/c7a95f1bc3ab0b08047c17b07972c66d",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia"
+  },
+  {
+   "idx": 104,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "courier-mail",
+   "titleA": "Yellowstone actor Marlin ‘Boots’ Southerland dead at 80",
+   "titleB": "Star of hit streaming show dead",
+   "anchors": [
+    "marlin",
+    "southerland",
+    "yellowstone"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/entertainment/yellowstone-actor-marlin-boots-southerland-dead-at-80/news-story/80422292e819e6d77fe17a6bfabe45cd",
+   "linkB": "https://www.couriermail.com.au/entertainment/yellowstone-actor-marlin-boots-southerland-dead-at-80/news-story/80422292e819e6d77fe17a6bfabe45cd"
+  },
+  {
+   "idx": 105,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "guardian-au",
+   "titleA": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
+   "titleB": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
+   "anchors": [
+    "cedric doumbe",
+    "jake paul"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement"
+  },
+  {
+   "idx": 106,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "guardian-au",
+   "titleA": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
+   "titleB": "Jake Paul vows to fight on after ‘embarrassing’ knockout loss to Doumbé",
+   "anchors": [
+    "cedric doumbe",
+    "jake paul"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/25/jake-paul-retirement-cedric-doumbe-knockout-ksi-boxing"
+  },
+  {
+   "idx": 107,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "guardian-au",
+   "titleA": "OUT COLD! Jake Paul v Cedric Doumbe: Highlights",
+   "titleB": "Jake Paul’s Christmas Day knockout nightmare in Dubai – in pictures",
+   "anchors": [
+    "cedric doumbe",
+    "jake paul"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/sport/boxing-mma/out-cold-jake-paul-v-cedric-doumbe-highlights/video/490f70e9f4a6a4649005a18e6c37117e",
+   "linkB": "https://www.theguardian.com/sport/gallery/2026/dec/24/jake-paul-cedric-doumbe-christmas-day-knockout-dubai-boxing-in-pictures"
+  },
+  {
+   "idx": 108,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "afr",
+   "titleA": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+   "titleB": "Australian sport royalty Cleary and Fowler announce engagement",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb",
+   "linkB": "https://www.afr.com/life-and-luxury/arts-and-culture/australian-sport-royalty-cleary-and-fowler-announce-engagement-20261227-p61ovz"
+  },
+  {
+   "idx": 109,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "guardian-au",
+   "titleA": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+   "titleB": "Australian sport power couple Mary Fowler and Nathan Cleary announce engagement",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/australian-sport-power-couple-mary-fowler-and-nathan-cleary-announce-engagement"
+  },
+  {
+   "idx": 110,
+   "verdict": "wrong",
+   "outletA": "advertiser",
+   "outletB": "afr",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings warns of suspected cyberattack; Melbourne to Hobart yacht race cancelled",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/technology/online/credit-card-details-of-more-than-18000-electrolux-customers-stolen/news-story/4bb952e2a4b09505c5778c7227a2603c",
+   "linkB": "https://www.afr.com/politics/federal/boxing-day-sales-australia-v-new-zealand-cricket-test-at-the-mcg-and-the-sydney-to-hobart-starts-after-wild-weather-20261226-p61ot5"
+  },
+  {
+   "idx": 111,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "smh",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Credit card details leaked in Electrolux hack, Bunnings buyers warned",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/technology/online/credit-card-details-of-more-than-18000-electrolux-customers-stolen/news-story/4bb952e2a4b09505c5778c7227a2603c",
+   "linkB": "https://www.smh.com.au/politics/federal/credit-card-details-leaked-in-electrolux-hack-bunnings-buyers-warned-20261227-p61oxu.html"
+  },
+  {
+   "idx": 112,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "the-age",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Credit card details leaked in Electrolux hack, Bunnings buyers warned",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/technology/online/credit-card-details-of-more-than-18000-electrolux-customers-stolen/news-story/4bb952e2a4b09505c5778c7227a2603c",
+   "linkB": "https://www.theage.com.au/politics/federal/credit-card-details-leaked-in-electrolux-hack-bunnings-buyers-warned-20261227-p61oxu.html"
+  },
+  {
+   "idx": 113,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "the-australian",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings can’t confirm full scale of hack weeks after 70,000 customer records were stolen",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/technology/online/credit-card-details-of-more-than-18000-electrolux-customers-stolen/news-story/4bb952e2a4b09505c5778c7227a2603c",
+   "linkB": "https://www.theaustralian.com.au/nation/bunnings-warns-online-shoppers-data-breach-could-be-worse-than-first-thought/news-story/bc8d6230a3c80179ee3d0ac769cb3eb1"
+  },
+  {
+   "idx": 114,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "the-australian",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings warns online shoppers data breach could be worse than first thought",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/technology/online/credit-card-details-of-more-than-18000-electrolux-customers-stolen/news-story/4bb952e2a4b09505c5778c7227a2603c",
+   "linkB": "https://www.theaustralian.com.au/news/bunnings-warns-online-shoppers-data-breach-could-be-worse-than-first-thought/news-story/bc8d6230a3c80179ee3d0ac769cb3eb1"
+  },
+  {
+   "idx": 115,
+   "verdict": "same_event",
+   "outletA": "advertiser",
+   "outletB": "guardian-au",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings warns all online customers they may have been affected in cyber-attack",
+   "anchors": [
+    "aeg",
+    "beefeater",
+    "electrolux",
+    "westinghouse"
+   ],
+   "linkA": "https://www.adelaidenow.com.au/technology/online/credit-card-details-of-more-than-18000-electrolux-customers-stolen/news-story/4bb952e2a4b09505c5778c7227a2603c",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack"
+  },
+  {
+   "idx": 116,
+   "verdict": "same_event",
+   "outletA": "afr",
+   "outletB": "guardian-au",
+   "titleA": "VietJet Australia’s first plane arrives to take on Qantas and Virgin",
+   "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+   "anchors": [
+    "boeing",
+    "jetstar",
+    "num:737 boeing",
+    "num:737 max",
+    "simon westaway",
+    "vietjet",
+    "vietnamese"
+   ],
+   "linkA": "https://www.afr.com/companies/transport/vietjet-australia-s-first-plane-arrives-to-take-on-qantas-and-virgin-20261224-p61om9",
+   "linkB": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights"
+  },
+  {
+   "idx": 117,
+   "verdict": "same_event",
+   "outletA": "afr",
+   "outletB": "daily-telegraph",
+   "titleA": "Australian sport royalty Cleary and Fowler announce engagement",
+   "titleB": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://www.afr.com/life-and-luxury/arts-and-culture/australian-sport-royalty-cleary-and-fowler-announce-engagement-20261227-p61ovz",
+   "linkB": "https://www.dailytelegraph.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb"
+  },
+  {
+   "idx": 118,
+   "verdict": "wrong",
+   "outletA": "afr",
+   "outletB": "smh",
+   "titleA": "The postcode lottery behind Australia’s summer power bills",
+   "titleB": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4",
+   "linkB": "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html"
+  },
+  {
+   "idx": 119,
+   "verdict": "wrong",
+   "outletA": "afr",
+   "outletB": "the-age",
+   "titleA": "The postcode lottery behind Australia’s summer power bills",
+   "titleB": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4",
+   "linkB": "https://www.theage.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html"
+  },
+  {
+   "idx": 120,
+   "verdict": "wrong",
+   "outletA": "afr",
+   "outletB": "guardian-au",
+   "titleA": "The postcode lottery behind Australia’s summer power bills",
+   "titleB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain"
+  },
+  {
+   "idx": 121,
+   "verdict": "same_event",
+   "outletA": "afr",
+   "outletB": "guardian-au",
+   "titleA": "Trump hails ‘flawless strikes, says he’s pushing for ‘free Cuba’",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.afr.com/politics/federal/us-cuba-strike-live-cuba-denies-having-weapons-to-attack-us-20261229-p61p3q",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 122,
+   "verdict": "same_event",
+   "outletA": "afr",
+   "outletB": "guardian-au",
+   "titleA": "Eisenkot stands ground as Israel protests turn violent again",
+   "titleB": "Large protest against new government in Israel erupts into ‘severe violence’",
+   "anchors": [
+    "arab",
+    "arab led",
+    "arabs",
+    "eisenkot",
+    "golan",
+    "netanyahu",
+    "num:1 hand",
+    "tel aviv"
+   ],
+   "linkA": "https://www.afr.com/world/middle-east/eisenkot-stands-ground-as-israel-protests-turns-violent-again-20261227-p61ow4",
+   "linkB": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent"
+  },
+  {
+   "idx": 123,
+   "verdict": "unclear",
+   "outletA": "courier-mail",
+   "outletB": "guardian-au",
+   "titleA": "‘Dunesday’ smashes ‘Barbenheimer’ record",
+   "titleB": "The Avengers: Doomsday post-credits farrago shows that Marvel is taking its fans for granted. Bad idea",
+   "anchors": [
+    "avengers",
+    "num:3 part"
+   ],
+   "linkA": "https://www.couriermail.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd",
+   "linkB": "https://www.theguardian.com/film/2026/dec/24/avengers-doomsday-post-credits-marvel-taking-fans-granted"
+  },
+  {
+   "idx": 124,
+   "verdict": "wrong",
+   "outletA": "courier-mail",
+   "outletB": "the-australian",
+   "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+   "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+   "anchors": [
+    "avengers",
+    "denis villeneuve",
+    "dune",
+    "num:3 part"
+   ],
+   "linkA": "https://www.couriermail.com.au/entertainment/movies/australian-box-office-passes-1bn-for-first-time-since-2019-after-blockbuster-year/news-story/82a07507f06e49e6fe056ce9572e9612",
+   "linkB": "https://www.theaustralian.com.au/nation/critics-hate-dune-part-three-you-should-see-it-anyway/audio/4b097aa736896cbc27afebed8e449873"
+  },
+  {
+   "idx": 125,
+   "verdict": "wrong",
+   "outletA": "courier-mail",
+   "outletB": "guardian-au",
+   "titleA": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+   "titleB": "Extreme heat and catastrophic fire danger forecast in parts of Australia with Melbourne to hit 40C",
+   "anchors": [
+    "barunah plains",
+    "gippsland",
+    "mallee",
+    "murraylands",
+    "num:10 drove",
+    "num:10 hours",
+    "riverland",
+    "wimmera"
+   ],
+   "linkA": "https://www.couriermail.com.au/entertainment/music/music-festivals/extreme-heat-forces-beyond-the-valley-festival-to-scrap-first-two-days-in-victoria/news-story/c7a95f1bc3ab0b08047c17b07972c66d",
+   "linkB": "https://www.theguardian.com/australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia"
+  },
+  {
+   "idx": 126,
+   "verdict": "same_event",
+   "outletA": "courier-mail",
+   "outletB": "guardian-au",
+   "titleA": "‘We do not want to see another war’: Anthony Albanese breaks with Donald Trump on Cuba strikes",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.couriermail.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 127,
+   "verdict": "same_event",
+   "outletA": "daily-telegraph",
+   "outletB": "guardian-au",
+   "titleA": "Trump threatens mores strikes against Cuba",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.dailytelegraph.com.au/news/world/trump-threatens-mores-strikes-against-cuba/video/7da822b38f6a5fe557b221571207e080",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 128,
+   "verdict": "same_event",
+   "outletA": "daily-telegraph",
+   "outletB": "guardian-au",
+   "titleA": "‘Hi, this is my fiance’: Nathan Cleary and Mary Fowler announce engagement with snowy European photos",
+   "titleB": "Australian sport power couple Mary Fowler and Nathan Cleary announce engagement",
+   "anchors": [
+    "cleary",
+    "fowler",
+    "nath"
+   ],
+   "linkA": "https://www.dailytelegraph.com.au/sport/nrl/nathan-cleary-and-mary-fowler-announce-engagement-with-snowy-european-photos/news-story/d2d2490fc4365199f09701d6c27e64eb",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/australian-sport-power-couple-mary-fowler-and-nathan-cleary-announce-engagement"
+  },
+  {
+   "idx": 129,
+   "verdict": "wrong",
+   "outletA": "herald-sun",
+   "outletB": "the-australian",
+   "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+   "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+   "anchors": [
+    "avengers",
+    "denis villeneuve",
+    "dune",
+    "num:3 part"
+   ],
+   "linkA": "https://www.heraldsun.com.au/entertainment/movies/australian-box-office-passes-1bn-for-first-time-since-2019-after-blockbuster-year/news-story/82a07507f06e49e6fe056ce9572e9612",
+   "linkB": "https://www.theaustralian.com.au/nation/critics-hate-dune-part-three-you-should-see-it-anyway/audio/4b097aa736896cbc27afebed8e449873"
+  },
+  {
+   "idx": 130,
+   "verdict": "same_event",
+   "outletA": "herald-sun",
+   "outletB": "guardian-au",
+   "titleA": "‘We do not want to see another war’: Anthony Albanese breaks with Donald Trump on Cuba strikes",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.heraldsun.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 131,
+   "verdict": "same_event",
+   "outletA": "smh",
+   "outletB": "guardian-au",
+   "titleA": "Cummins finally breaks through as Green takes excellent catch",
+   "titleB": "Australia’s bowlers fight back against New Zealand to leave Boxing Day Test up for grabs",
+   "anchors": [
+    "conway",
+    "curiously",
+    "devon conway",
+    "jamieson",
+    "josh inglis",
+    "matt henry",
+    "michael rae",
+    "num:1 already",
+    "num:13 gone",
+    "num:14 making",
+    "num:2 abruptly",
+    "num:200 mark",
+    "num:200 psychological",
+    "num:23 not",
+    "num:4 batter",
+    "num:45 overs",
+    "num:6 combined",
+    "num:73 just",
+    "num:73 runs",
+    "travis head or bust",
+    "zealanders"
+   ],
+   "linkA": "https://www.smh.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/australia-new-zealand-third-test-boxing-day-two-report"
+  },
+  {
+   "idx": 132,
+   "verdict": "same_event",
+   "outletA": "smh",
+   "outletB": "guardian-au",
+   "titleA": "MCG Boxing Day Test: Cummins, Hazlewood strike as Aussies take late wickets; NZ lead passes 50",
+   "titleB": "Australia’s bowlers fight back against New Zealand to leave Boxing Day Test up for grabs",
+   "anchors": [
+    "conway",
+    "curiously",
+    "devon conway",
+    "jamieson",
+    "josh inglis",
+    "matt henry",
+    "michael rae",
+    "num:1 already",
+    "num:13 gone",
+    "num:14 making",
+    "num:2 abruptly",
+    "num:200 mark",
+    "num:200 psychological",
+    "num:23 not",
+    "num:4 batter",
+    "num:45 overs",
+    "num:6 combined",
+    "num:73 just",
+    "num:73 runs",
+    "travis head or bust",
+    "zealanders"
+   ],
+   "linkA": "https://www.smh.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/australia-new-zealand-third-test-boxing-day-two-report"
+  },
+  {
+   "idx": 133,
+   "verdict": "wrong",
+   "outletA": "smh",
+   "outletB": "the-australian",
+   "titleA": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "titleB": "How Australia won the Pacific Islands contest – for now",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+   "linkB": "https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486"
+  },
+  {
+   "idx": 134,
+   "verdict": "unclear",
+   "outletA": "smh",
+   "outletB": "guardian-au",
+   "titleA": "Rashford snaps goal drought to lift Man United",
+   "titleB": "Rashford raising United from the depths would be a fine redemption arc",
+   "anchors": [
+    "argentinian",
+    "barcelona",
+    "marcus rashford",
+    "mauricio pochettino",
+    "num:0 win",
+    "pochettino",
+    "trafford",
+    "youri tielemans"
+   ],
+   "linkA": "https://www.smh.com.au/sport/soccer/rashford-snaps-goal-drought-to-lift-man-united-20261228-p61oy2.html",
+   "linkB": "https://www.theguardian.com/football/2026/dec/28/marcus-rashford-manchester-united-redemption-arc"
+  },
+  {
+   "idx": 135,
+   "verdict": "wrong",
+   "outletA": "smh",
+   "outletB": "guardian-au",
+   "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+   "anchors": [
+    "boeing",
+    "jetstar",
+    "num:737 boeing",
+    "num:737 max",
+    "simon westaway",
+    "vietjet",
+    "vietnamese"
+   ],
+   "linkA": "https://www.smh.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "linkB": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights"
+  },
+  {
+   "idx": 136,
+   "verdict": "same_event",
+   "outletA": "smh",
+   "outletB": "guardian-au",
+   "titleA": "Trump claims Cuba was a ‘direct threat’",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.smh.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 137,
+   "verdict": "same_event",
+   "outletA": "smh",
+   "outletB": "guardian-au",
+   "titleA": "'We're not finished': Trump says after strike on Cuba",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.smh.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 138,
+   "verdict": "same_event",
+   "outletA": "the-age",
+   "outletB": "guardian-au",
+   "titleA": "Cummins finally breaks through as Green takes excellent catch",
+   "titleB": "Australia’s bowlers fight back against New Zealand to leave Boxing Day Test up for grabs",
+   "anchors": [
+    "conway",
+    "curiously",
+    "devon conway",
+    "jamieson",
+    "josh inglis",
+    "matt henry",
+    "michael rae",
+    "num:1 already",
+    "num:13 gone",
+    "num:14 making",
+    "num:2 abruptly",
+    "num:200 mark",
+    "num:200 psychological",
+    "num:23 not",
+    "num:4 batter",
+    "num:45 overs",
+    "num:6 combined",
+    "num:73 just",
+    "num:73 runs",
+    "travis head or bust",
+    "zealanders"
+   ],
+   "linkA": "https://www.theage.com.au/national/cummins-finally-breaks-through-as-green-takes-excellent-catch-20261228-p61p2k.html",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/australia-new-zealand-third-test-boxing-day-two-report"
+  },
+  {
+   "idx": 139,
+   "verdict": "same_event",
+   "outletA": "the-age",
+   "outletB": "guardian-au",
+   "titleA": "MCG Boxing Day Test: Cummins, Hazlewood strike as Aussies take late wickets; NZ lead passes 50",
+   "titleB": "Australia’s bowlers fight back against New Zealand to leave Boxing Day Test up for grabs",
+   "anchors": [
+    "conway",
+    "curiously",
+    "devon conway",
+    "jamieson",
+    "josh inglis",
+    "matt henry",
+    "michael rae",
+    "num:1 already",
+    "num:13 gone",
+    "num:14 making",
+    "num:2 abruptly",
+    "num:200 mark",
+    "num:200 psychological",
+    "num:23 not",
+    "num:4 batter",
+    "num:45 overs",
+    "num:6 combined",
+    "num:73 just",
+    "num:73 runs",
+    "travis head or bust",
+    "zealanders"
+   ],
+   "linkA": "https://www.theage.com.au/sport/cricket/mcg-boxing-day-test-australia-fight-to-keep-trans-tasman-series-alive-as-new-zealand-bat-on-sweltering-day-three-20261228-p61ox0.html",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/27/australia-new-zealand-third-test-boxing-day-two-report"
+  },
+  {
+   "idx": 140,
+   "verdict": "wrong",
+   "outletA": "the-age",
+   "outletB": "the-australian",
+   "titleA": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "titleB": "How Australia won the Pacific Islands contest – for now",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://www.theage.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html",
+   "linkB": "https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486"
+  },
+  {
+   "idx": 141,
+   "verdict": "unclear",
+   "outletA": "the-age",
+   "outletB": "guardian-au",
+   "titleA": "Rashford snaps goal drought to lift Man United",
+   "titleB": "Rashford raising United from the depths would be a fine redemption arc",
+   "anchors": [
+    "argentinian",
+    "barcelona",
+    "marcus rashford",
+    "mauricio pochettino",
+    "num:0 win",
+    "pochettino",
+    "trafford",
+    "youri tielemans"
+   ],
+   "linkA": "https://www.theage.com.au/sport/soccer/rashford-snaps-goal-drought-to-lift-man-united-20261228-p61oy2.html",
+   "linkB": "https://www.theguardian.com/football/2026/dec/28/marcus-rashford-manchester-united-redemption-arc"
+  },
+  {
+   "idx": 142,
+   "verdict": "wrong",
+   "outletA": "the-age",
+   "outletB": "guardian-au",
+   "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+   "anchors": [
+    "boeing",
+    "jetstar",
+    "num:737 boeing",
+    "num:737 max",
+    "simon westaway",
+    "vietjet",
+    "vietnamese"
+   ],
+   "linkA": "https://www.theage.com.au/traveller/travel-news/qantas-launches-first-non-stop-las-vegas-flight-from-australia-20261229-p61p1s.html",
+   "linkB": "https://www.theguardian.com/business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights"
+  },
+  {
+   "idx": 143,
+   "verdict": "same_event",
+   "outletA": "the-age",
+   "outletB": "guardian-au",
+   "titleA": "Trump claims Cuba was a ‘direct threat’",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theage.com.au/world/north-america/trump-claims-cuba-was-a-direct-threat-20261229-p61p46.html",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 144,
+   "verdict": "same_event",
+   "outletA": "the-age",
+   "outletB": "guardian-au",
+   "titleA": "'We're not finished': Trump says after strike on Cuba",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theage.com.au/world/were-not-finished-trump-says-after-strike-on-cuba-20261229-p61p4n.html",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 145,
+   "verdict": "wrong",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "How Australia won the Pacific Islands contest – for now",
+   "titleB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+   "anchors": [
+    "josh inglis",
+    "michael neser",
+    "mitch swepson",
+    "num:34 consecutive",
+    "num:4 centuries",
+    "num:4 changes",
+    "num:4 make",
+    "num:7 played",
+    "num:7 tests",
+    "offspinner todd murphy",
+    "opener matt renshaw"
+   ],
+   "linkA": "https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486",
+   "linkB": "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain"
+  },
+  {
+   "idx": 146,
+   "verdict": "wrong",
+   "outletA": "the-australian",
+   "outletB": "mercury",
+   "titleA": "Critics hate Dune: Part Three. You should see it anyway",
+   "titleB": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+   "anchors": [
+    "avengers",
+    "denis villeneuve",
+    "dune",
+    "num:3 part"
+   ],
+   "linkA": "https://www.theaustralian.com.au/nation/critics-hate-dune-part-three-you-should-see-it-anyway/audio/4b097aa736896cbc27afebed8e449873",
+   "linkB": "https://www.themercury.com.au/entertainment/movies/australian-box-office-passes-1bn-for-first-time-since-2019-after-blockbuster-year/news-story/82a07507f06e49e6fe056ce9572e9612"
+  },
+  {
+   "idx": 147,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Anthony Albanese breaks with Trump on Cuba in biggest foreign policy split in years",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theaustralian.com.au/nation/politics/anthony-albanese-breaks-with-trump-on-cuba-in-biggest-foreign-policy-split-in-years/news-story/74b376a7236f5cc481f8b177d50f157c",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 148,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Ousted Bangladesh PM Hasina vows return despite death sentence",
+   "titleB": "Ousted prime minister Sheikh Hasina denied entry into Bangladesh",
+   "anchors": [
+    "bangladeshi",
+    "gopalganj",
+    "hasina",
+    "sheikh hasina"
+   ],
+   "linkA": "https://www.theaustralian.com.au/news/ousted-bangladesh-pm-hasina-vows-return-despite-death-sentence/video/d8f7b50fdb8bf9e4edd98f0ef47bfba2",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh"
+  },
+  {
+   "idx": 149,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Rubio Praises Trump for Strike on Cuba",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theaustralian.com.au/news/rubio-praises-trump-for-strike-on-cuba/video/124312853584a7b99feb62869bfe5c4c",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 150,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Several killed in Bangladesh in violent dispersal of Hasina supporters",
+   "titleB": "Ousted prime minister Sheikh Hasina denied entry into Bangladesh",
+   "anchors": [
+    "bangladeshi",
+    "gopalganj",
+    "hasina",
+    "sheikh hasina"
+   ],
+   "linkA": "https://www.theaustralian.com.au/news/several-killed-in-bangladesh-in-violent-dispersal-of-hasina-supporters/video/87f7cc2858c11a1c12176ae784256ce0",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh"
+  },
+  {
+   "idx": 151,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Trump hails long-threatened attack on Cuban military targets a success",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theaustralian.com.au/news/trump-hails-longthreatened-attack-on-cuban-military-targets-a-success/video/5ea8caacc5d1997ccc4eec7d99861815",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 152,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Trump: U.S. Knew About Weapons in Cuba Two Months Ago",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theaustralian.com.au/news/trump-us-knew-about-weapons-in-cuba-two-months-ago/video/0bc2386f802de18e9778555da1b85484",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 153,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Water cannon is fired at pro-Netanyahu protesters amid clashes with police",
+   "titleB": "Large protest against new government in Israel erupts into ‘severe violence’",
+   "anchors": [
+    "arab",
+    "arab led",
+    "arabs",
+    "eisenkot",
+    "golan",
+    "netanyahu",
+    "num:1 hand",
+    "tel aviv"
+   ],
+   "linkA": "https://www.theaustralian.com.au/news/water-cannon-is-fired-at-pronetanyahu-protesters-amid-clashes-with-police/video/13069b5b77c6beca3981942637f13164",
+   "linkB": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent"
+  },
+  {
+   "idx": 154,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Donald Trump says US has launched a ‘precision strike against Cuba’",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theaustralian.com.au/world/donald-trump-says-us-has-launched-a-precision-strike-against-cuba/live-coverage/b66ff7952a36c7b62861e48d89e0513a",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 155,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "Donald Trump’s Cuba rumble as US jets strike Havana shipyard",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theaustralian.com.au/world/donald-trumps-cuba-rumble-as-us-jets-strike-havana-shipyard/news-story/0bc4ce256ee4bdaf94bdc0e988fb4658",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 156,
+   "verdict": "same_event",
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "US allies and adversaries unite in condemnation of Donald Trump’s strike on Cuba",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theaustralian.com.au/world/us-allies-and-adversaries-unite-in-condemnation-of-donald-trumps-strike-on-cuba/news-story/1907c8da9aa4e3a5b123daf24641a005",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 157,
+   "verdict": "same_event",
+   "outletA": "guardian-au",
+   "outletB": "guardian-au",
+   "titleA": "‘We do not want to see another war’: Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba",
+   "titleB": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction"
+  },
+  {
+   "idx": 158,
+   "verdict": "unclear",
+   "outletA": "guardian-au",
+   "outletB": "mercury",
+   "titleA": "The Avengers: Doomsday post-credits farrago shows that Marvel is taking its fans for granted. Bad idea",
+   "titleB": "Dunesday box office debut crushes Barbenheimer as critics pan new Avengers movie",
+   "anchors": [
+    "avengers",
+    "num:3 part"
+   ],
+   "linkA": "https://www.theguardian.com/film/2026/dec/24/avengers-doomsday-post-credits-marvel-taking-fans-granted",
+   "linkB": "https://www.themercury.com.au/entertainment/dunesday-box-office-debut-crushes-barbenheimer-as-critics-pan-new-avengers-movie/news-story/55ebedd96efce50bbb0c0254158b2afd"
+  },
+  {
+   "idx": 159,
+   "verdict": "unclear",
+   "outletA": "guardian-au",
+   "outletB": "guardian-au",
+   "titleA": "Manchester United off the bottom after Tielemans and Rashford floor Nottingham Forest",
+   "titleB": "Rashford raising United from the depths would be a fine redemption arc",
+   "anchors": [
+    "argentinian",
+    "barcelona",
+    "marcus rashford",
+    "mauricio pochettino",
+    "num:0 win",
+    "pochettino",
+    "trafford",
+    "youri tielemans"
+   ],
+   "linkA": "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report",
+   "linkB": "https://www.theguardian.com/football/2026/dec/28/marcus-rashford-manchester-united-redemption-arc"
+  },
+  {
+   "idx": 160,
+   "verdict": "wrong",
+   "outletA": "guardian-au",
+   "outletB": "guardian-au",
+   "titleA": "Cash for cachet: tech bros are buying their way into fashion and film",
+   "titleB": "Trump says he will not veto bill to toughen controls on AI chip exports",
+   "anchors": [
+    "alice huang",
+    "jensen huang"
+   ],
+   "linkA": "https://www.theguardian.com/technology/2026/dec/26/tech-bros-buying-their-way-into-fashion-film-silicon-valley",
+   "linkB": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation"
+  },
+  {
+   "idx": 161,
+   "verdict": "same_event",
+   "outletA": "guardian-au",
+   "outletB": "guardian-au",
+   "titleA": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "titleB": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
+   "linkB": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond"
+  },
+  {
+   "idx": 162,
+   "verdict": "same_event",
+   "outletA": "guardian-au",
+   "outletB": "mercury",
+   "titleA": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+   "titleB": "‘We do not want to see another war’: Anthony Albanese breaks with Donald Trump on Cuba strikes",
+   "anchors": [
+    "aukus",
+    "chris coons",
+    "chuck schumer",
+    "num:21000 visit",
+    "pat conroy",
+    "ted o brien",
+    "venezuelan"
+   ],
+   "linkA": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
+   "linkB": "https://www.themercury.com.au/news/breaking-news/australia-does-not-support-us-strike-on-cuba-minister/news-story/912b8190e334b2e237798517febe9fe6"
+  }
+ ]
+}

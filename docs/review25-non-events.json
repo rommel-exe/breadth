@@ -1,0 +1,558 @@
+{
+ "review": 25,
+ "round": 9,
+ "truthSha256": "fd6d728aaa3e1526a150137e465796bf8fcebf62d74dad83744534c8da262ff2",
+ "counts": {
+  "same_event": 119,
+  "wrong": 29,
+  "unclear": 15,
+  "total": 163
+ },
+ "detector": {
+  "digestCount": 34,
+  "nonEventCount": 235,
+  "totalArticles": 3109,
+  "rules": [
+   "quiz",
+   "listicle",
+   "opinion_analysis",
+   "digest"
+  ]
+ },
+ "perRule": {
+  "quiz": {
+   "wrongCount": 1,
+   "wrongIdx": [
+    75
+   ],
+   "sameEventCount": 0,
+   "sameEventIdx": [],
+   "unclearCount": 0,
+   "unclearIdx": [],
+   "wrongPairs": [
+    {
+     "idx": 75,
+     "titleA": "Bulls complete Miami revenge mission, Hawks bounce back",
+     "titleB": "Around the world in 50 cities: the big Christmas travel quiz",
+     "ruleLinks": [
+      "https://www.theguardian.com/travel/2026/dec/24/christmas-travel-quiz-world-cities"
+     ]
+    }
+   ]
+  },
+  "listicle": {
+   "wrongCount": 4,
+   "wrongIdx": [
+    2,
+    17,
+    82,
+    98
+   ],
+   "sameEventCount": 0,
+   "sameEventIdx": [],
+   "unclearCount": 1,
+   "unclearIdx": [
+    85
+   ],
+   "wrongPairs": [
+    {
+     "idx": 2,
+     "titleA": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+     "titleB": "How snacks are attempting a healthy makeover with a protein injection",
+     "ruleLinks": [
+      "https://thewest.com.au/business/cnbc/an-ai-attack-on-a-central-bank-and-ubs-in-miami-one-banks-10-wild-predictions-for-2027-c-23345587"
+     ]
+    },
+    {
+     "idx": 17,
+     "titleA": "European Union urges de-escalation on Cuba",
+     "titleB": "From AI crash to El Niño: five threats to the global economy in 2027",
+     "ruleLinks": [
+      "https://www.theguardian.com/business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027"
+     ]
+    },
+    {
+     "idx": 82,
+     "titleA": "Shorter PSL season, family time lured Marsh out of IPL",
+     "titleB": "Jello, leeks and 9 more food trends set to define 2027, according to top chefs and experts in the US",
+     "ruleLinks": [
+      "https://www.theguardian.com/food/2026/dec/27/top-chefs-predictions"
+     ]
+    },
+    {
+     "idx": 98,
+     "titleA": "Barty trait tennis great believes can help Demon",
+     "titleB": "The 2026 sports time capsule: 20 stories we want to remember",
+     "ruleLinks": [
+      "https://www.theguardian.com/sport/2026/dec/24/the-2026-sports-time-capsule-20-stories-we-want-to-remember"
+     ]
+    }
+   ]
+  },
+  "opinion_analysis": {
+   "wrongCount": 14,
+   "wrongIdx": [
+    1,
+    52,
+    101,
+    102,
+    118,
+    119,
+    120,
+    124,
+    129,
+    133,
+    140,
+    145,
+    146,
+    160
+   ],
+   "sameEventCount": 1,
+   "sameEventIdx": [
+    15
+   ],
+   "unclearCount": 6,
+   "unclearIdx": [
+    86,
+    123,
+    134,
+    141,
+    158,
+    159
+   ],
+   "wrongPairs": [
+    {
+     "idx": 1,
+     "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+     "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+     "ruleLinks": [
+      "https://www.theaustralian.com.au/nation/critics-hate-dune-part-three-you-should-see-it-anyway/audio/4b097aa736896cbc27afebed8e449873"
+     ]
+    },
+    {
+     "idx": 52,
+     "titleA": "Trump to allow China AI chip export bill to become law",
+     "titleB": "Cash for cachet: tech bros are buying their way into fashion and film",
+     "ruleLinks": [
+      "https://www.theguardian.com/technology/2026/dec/26/tech-bros-buying-their-way-into-fashion-film-silicon-valley"
+     ]
+    },
+    {
+     "idx": 101,
+     "titleA": "United Cup: Ben Shelton, Coco Gauff, Flavio Cobolli and the matches to watch in Perth",
+     "titleB": "Nostalgia is in – but constantly hankering for the past has made me miserable",
+     "ruleLinks": [
+      "https://www.theguardian.com/lifeandstyle/2026/dec/27/nostalgia-is-in-but-constantly-hankering-for-the-past-has-made-me-miserable"
+     ]
+    },
+    {
+     "idx": 102,
+     "titleA": "United Cup: Coco Gauff lands in Perth with tournament win and Australian Open preparation on her mind",
+     "titleB": "Nostalgia is in – but constantly hankering for the past has made me miserable",
+     "ruleLinks": [
+      "https://www.theguardian.com/lifeandstyle/2026/dec/27/nostalgia-is-in-but-constantly-hankering-for-the-past-has-made-me-miserable"
+     ]
+    },
+    {
+     "idx": 118,
+     "titleA": "The postcode lottery behind Australia’s summer power bills",
+     "titleB": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+     "ruleLinks": [
+      "https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4"
+     ]
+    },
+    {
+     "idx": 119,
+     "titleA": "The postcode lottery behind Australia’s summer power bills",
+     "titleB": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+     "ruleLinks": [
+      "https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4"
+     ]
+    },
+    {
+     "idx": 120,
+     "titleA": "The postcode lottery behind Australia’s summer power bills",
+     "titleB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+     "ruleLinks": [
+      "https://www.afr.com/policy/energy-and-climate/the-postcode-lottery-behind-australia-s-summer-power-bills-20261228-p61mu4"
+     ]
+    },
+    {
+     "idx": 124,
+     "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+     "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+     "ruleLinks": [
+      "https://www.theaustralian.com.au/nation/critics-hate-dune-part-three-you-should-see-it-anyway/audio/4b097aa736896cbc27afebed8e449873"
+     ]
+    },
+    {
+     "idx": 129,
+     "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+     "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+     "ruleLinks": [
+      "https://www.theaustralian.com.au/nation/critics-hate-dune-part-three-you-should-see-it-anyway/audio/4b097aa736896cbc27afebed8e449873"
+     ]
+    },
+    {
+     "idx": 133,
+     "titleA": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+     "titleB": "How Australia won the Pacific Islands contest – for now",
+     "ruleLinks": [
+      "https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486"
+     ]
+    },
+    {
+     "idx": 140,
+     "titleA": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+     "titleB": "How Australia won the Pacific Islands contest – for now",
+     "ruleLinks": [
+      "https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486"
+     ]
+    },
+    {
+     "idx": 145,
+     "titleA": "How Australia won the Pacific Islands contest – for now",
+     "titleB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+     "ruleLinks": [
+      "https://www.theaustralian.com.au/inquirer/how-australia-won-the-pacific-islands-contest-for-now/news-story/83b412b9c3a71e3d421347e512ccb486"
+     ]
+    },
+    {
+     "idx": 146,
+     "titleA": "Critics hate Dune: Part Three. You should see it anyway",
+     "titleB": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+     "ruleLinks": [
+      "https://www.theaustralian.com.au/nation/critics-hate-dune-part-three-you-should-see-it-anyway/audio/4b097aa736896cbc27afebed8e449873"
+     ]
+    },
+    {
+     "idx": 160,
+     "titleA": "Cash for cachet: tech bros are buying their way into fashion and film",
+     "titleB": "Trump says he will not veto bill to toughen controls on AI chip exports",
+     "ruleLinks": [
+      "https://www.theguardian.com/technology/2026/dec/26/tech-bros-buying-their-way-into-fashion-film-silicon-valley"
+     ]
+    }
+   ]
+  },
+  "digest": {
+   "wrongCount": 0,
+   "wrongIdx": [],
+   "sameEventCount": 0,
+   "sameEventIdx": [],
+   "unclearCount": 0,
+   "unclearIdx": [],
+   "wrongPairs": []
+  }
+ },
+ "wrongCoveredByAnyRule": 19,
+ "wrongCoveredIdx": [
+  1,
+  2,
+  17,
+  52,
+  75,
+  82,
+  98,
+  101,
+  102,
+  118,
+  119,
+  120,
+  124,
+  129,
+  133,
+  140,
+  145,
+  146,
+  160
+ ],
+ "wrongNotCoveredIdx": [
+  3,
+  39,
+  42,
+  48,
+  99,
+  100,
+  110,
+  125,
+  135,
+  142
+ ],
+ "sameEventCoveredByAnyRule": 1,
+ "sameEventCoveredIdx": [
+  15
+ ],
+ "perWrongPair": [
+  {
+   "idx": 1,
+   "outletA": "the-west-australian",
+   "outletB": "the-australian",
+   "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+   "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+   "rules": [
+    "opinion_analysis:B"
+   ]
+  },
+  {
+   "idx": 2,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+   "titleB": "How snacks are attempting a healthy makeover with a protein injection",
+   "rules": [
+    "listicle:A"
+   ]
+  },
+  {
+   "idx": 3,
+   "outletA": "the-west-australian",
+   "outletB": "afr",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings warns of suspected cyberattack; Melbourne to Hobart yacht race cancelled",
+   "rules": []
+  },
+  {
+   "idx": 17,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "European Union urges de-escalation on Cuba",
+   "titleB": "From AI crash to El Niño: five threats to the global economy in 2027",
+   "rules": [
+    "listicle:B"
+   ]
+  },
+  {
+   "idx": 39,
+   "outletA": "the-west-australian",
+   "outletB": "herald-sun",
+   "titleA": "Police appeals after homicide, second suspicious death",
+   "titleB": "Townsville police launch investigation after man found dead with neck wound",
+   "rules": []
+  },
+  {
+   "idx": 42,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+   "titleB": "Extreme heat and catastrophic fire danger forecast in parts of Australia with Melbourne to hit 40C",
+   "rules": []
+  },
+  {
+   "idx": 48,
+   "outletA": "the-west-australian",
+   "outletB": "herald-sun",
+   "titleA": "Crossbow near-miss for police officer during arrests",
+   "titleB": "Nine suspects aged between 13 and 19 were arrested after alleged incidents in Berrimah and Yarrawonga",
+   "rules": []
+  },
+  {
+   "idx": 52,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Trump to allow China AI chip export bill to become law",
+   "titleB": "Cash for cachet: tech bros are buying their way into fashion and film",
+   "rules": [
+    "opinion_analysis:B"
+   ]
+  },
+  {
+   "idx": 75,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Bulls complete Miami revenge mission, Hawks bounce back",
+   "titleB": "Around the world in 50 cities: the big Christmas travel quiz",
+   "rules": [
+    "quiz:B"
+   ]
+  },
+  {
+   "idx": 82,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Shorter PSL season, family time lured Marsh out of IPL",
+   "titleB": "Jello, leeks and 9 more food trends set to define 2027, according to top chefs and experts in the US",
+   "rules": [
+    "listicle:B"
+   ]
+  },
+  {
+   "idx": 98,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "Barty trait tennis great believes can help Demon",
+   "titleB": "The 2026 sports time capsule: 20 stories we want to remember",
+   "rules": [
+    "listicle:B"
+   ]
+  },
+  {
+   "idx": 99,
+   "outletA": "the-west-australian",
+   "outletB": "courier-mail",
+   "titleA": "Rising star just getting started after breakout year",
+   "titleB": "Aryna Sabalenka arrives at Brisbane International Airport",
+   "rules": []
+  },
+  {
+   "idx": 100,
+   "outletA": "the-west-australian",
+   "outletB": "courier-mail",
+   "titleA": "Rising star just getting started after breakout year",
+   "titleB": "Superstars Aryna Sabalenka and Iga Swiatek arrive ahead of Brisbane International",
+   "rules": []
+  },
+  {
+   "idx": 101,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "United Cup: Ben Shelton, Coco Gauff, Flavio Cobolli and the matches to watch in Perth",
+   "titleB": "Nostalgia is in – but constantly hankering for the past has made me miserable",
+   "rules": [
+    "opinion_analysis:B"
+   ]
+  },
+  {
+   "idx": 102,
+   "outletA": "the-west-australian",
+   "outletB": "guardian-au",
+   "titleA": "United Cup: Coco Gauff lands in Perth with tournament win and Australian Open preparation on her mind",
+   "titleB": "Nostalgia is in – but constantly hankering for the past has made me miserable",
+   "rules": [
+    "opinion_analysis:B"
+   ]
+  },
+  {
+   "idx": 110,
+   "outletA": "advertiser",
+   "outletB": "afr",
+   "titleA": "Credit card details of more than 18,000 Electrolux customers stolen",
+   "titleB": "Bunnings warns of suspected cyberattack; Melbourne to Hobart yacht race cancelled",
+   "rules": []
+  },
+  {
+   "idx": 118,
+   "outletA": "afr",
+   "outletB": "smh",
+   "titleA": "The postcode lottery behind Australia’s summer power bills",
+   "titleB": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "rules": [
+    "opinion_analysis:A"
+   ]
+  },
+  {
+   "idx": 119,
+   "outletA": "afr",
+   "outletB": "the-age",
+   "titleA": "The postcode lottery behind Australia’s summer power bills",
+   "titleB": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "rules": [
+    "opinion_analysis:A"
+   ]
+  },
+  {
+   "idx": 120,
+   "outletA": "afr",
+   "outletB": "guardian-au",
+   "titleA": "The postcode lottery behind Australia’s summer power bills",
+   "titleB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+   "rules": [
+    "opinion_analysis:A"
+   ]
+  },
+  {
+   "idx": 124,
+   "outletA": "courier-mail",
+   "outletB": "the-australian",
+   "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+   "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+   "rules": [
+    "opinion_analysis:B"
+   ]
+  },
+  {
+   "idx": 125,
+   "outletA": "courier-mail",
+   "outletB": "guardian-au",
+   "titleA": "‘Insane’: Furious music fans stranded after Beyond The Valley issues late cancellation over extreme heat",
+   "titleB": "Extreme heat and catastrophic fire danger forecast in parts of Australia with Melbourne to hit 40C",
+   "rules": []
+  },
+  {
+   "idx": 129,
+   "outletA": "herald-sun",
+   "outletB": "the-australian",
+   "titleA": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+   "titleB": "Critics hate Dune: Part Three. You should see it anyway",
+   "rules": [
+    "opinion_analysis:B"
+   ]
+  },
+  {
+   "idx": 133,
+   "outletA": "smh",
+   "outletB": "the-australian",
+   "titleA": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "titleB": "How Australia won the Pacific Islands contest – for now",
+   "rules": [
+    "opinion_analysis:B"
+   ]
+  },
+  {
+   "idx": 135,
+   "outletA": "smh",
+   "outletB": "guardian-au",
+   "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+   "rules": []
+  },
+  {
+   "idx": 140,
+   "outletA": "the-age",
+   "outletB": "the-australian",
+   "titleA": "Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes",
+   "titleB": "How Australia won the Pacific Islands contest – for now",
+   "rules": [
+    "opinion_analysis:B"
+   ]
+  },
+  {
+   "idx": 142,
+   "outletA": "the-age",
+   "outletB": "guardian-au",
+   "titleA": "Qantas launches first non-stop Las Vegas flight from Australia",
+   "titleB": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+   "rules": []
+  },
+  {
+   "idx": 145,
+   "outletA": "the-australian",
+   "outletB": "guardian-au",
+   "titleA": "How Australia won the Pacific Islands contest – for now",
+   "titleB": "Australia make four changes for Boxing Day Test, with Pat Cummins back as captain",
+   "rules": [
+    "opinion_analysis:A"
+   ]
+  },
+  {
+   "idx": 146,
+   "outletA": "the-australian",
+   "outletB": "mercury",
+   "titleA": "Critics hate Dune: Part Three. You should see it anyway",
+   "titleB": "Australian box office passes $1bn for first time since 2019 after blockbuster year",
+   "rules": [
+    "opinion_analysis:A"
+   ]
+  },
+  {
+   "idx": 160,
+   "outletA": "guardian-au",
+   "outletB": "guardian-au",
+   "titleA": "Cash for cachet: tech bros are buying their way into fashion and film",
+   "titleB": "Trump says he will not veto bill to toughen controls on AI chip exports",
+   "rules": [
+    "opinion_analysis:A"
+   ]
+  }
+ ]
+}

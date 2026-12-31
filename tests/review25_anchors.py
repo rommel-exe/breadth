@@ -174,15 +174,18 @@ def _card(cid, records):
 
 
 def _run_merge(cards, min_shared=2, df_cap=20, weight_anchors=True,
-               exclude_digests=True, specific_place_veto=True):
-    docs = AM.build_documents(cards)
-    index = A.build_anchor_index(docs, df_cap=df_cap)
+               exclude_digests=True, specific_place_veto=True,
+               prominence_chars=300, body_rows=None):
+    docs = AM.build_documents(cards, body_rows)
     docs_by_id = {d['id']: d for d in docs}
+    anchor_docs = A.documents_with_prominence(docs, prominence_chars)
+    index = A.build_anchor_index(anchor_docs, df_cap=df_cap)
     out = AM.merge_cards_anchors(
         cards, min_shared=min_shared, df_cap=df_cap,
         enforce_guard=False, anchor_index=index, docs_by_id=docs_by_id,
         weight_anchors=weight_anchors, exclude_digests=exclude_digests,
-        specific_place_veto=specific_place_veto)
+        specific_place_veto=specific_place_veto,
+        prominence_chars=prominence_chars)
     return out, dict(AM.LAST_GUARD)
 
 
@@ -329,6 +332,140 @@ def merge_shape_cases():
     return names
 
 
+
+def round9_cases():
+    """Round 9: prominence and non-event cases for hand-read wrong pairs."""
+    names = []
+
+    # A titled anchor (both titles carry the event anchors) must join.
+    ta = _rec('r9-titled-a',
+              'Zorblax Quux and Velmora Kx recall ordered for Trellis Vex',
+              'smh', action='business_result')
+    tb = _rec('r9-titled-b',
+              'Trellis Vex recall: Zorblax Quux and Velmora Kx respond',
+              'the-age', action='business_result')
+    out, g = _run_merge([_card('r9-titled-ca', [ta]),
+                         _card('r9-titled-cb', [tb])],
+                        min_shared=2, df_cap=20, prominence_chars=300)
+    assert len(out) == 1 and g.get('acceptedEdges') == 1, (
+        'r9_titled_anchor_must_join', g)
+    names.append('round9_titled_anchor_must_join')
+
+    # A body-only anchor past the first 300 body chars must not join.
+    filler = ('Local authorities said the matter remained under review while '
+              'residents were asked to stay calm. ') * 4
+    body_only = {
+        'r9-body-a': {'text': filler + ' Zorblax Quux met Velmora Kx near '
+                      'Trellis Vex at Plover Zek.'},
+        'r9-body-b': {'text': filler + ' Velmora Kx and Zorblax Quux met at '
+                      'Plover Zek near Trellis Vex.'},
+    }
+    ba = _rec('r9-body-a', 'Police issue statement after early incident',
+              'smh', action='announcement')
+    bb = _rec('r9-body-b', 'Officers confirm inquiry into local matter',
+              'the-age', action='announcement')
+    out, g = _run_merge([_card('r9-body-ca', [ba]),
+                         _card('r9-body-cb', [bb])],
+                        min_shared=2, df_cap=20, prominence_chars=300,
+                        body_rows=body_only)
+    assert len(out) == 2 and g.get('acceptedEdges') == 0, (
+        'r9_body_only_anchor_must_not_join', g)
+    names.append('round9_body_only_anchor_must_not_join')
+
+    def wrong_pair_case(name, ca_rec, cb_rec, body_rows, flagged_link,
+                        expected_rule):
+        docs = AM.build_documents([_card('r9a', [ca_rec]),
+                                   _card('r9b', [cb_rec])], body_rows)
+        scored, _m = D.score_documents(docs)
+        assert expected_rule in (
+            scored[flagged_link].get('nonEventRules') or []), (
+            name + '_rule', scored[flagged_link])
+        cards = [_card('r9-wa', [ca_rec]), _card('r9-wb', [cb_rec])]
+        out, g = _run_merge(cards, min_shared=2, df_cap=20,
+                            exclude_digests=True, prominence_chars=300,
+                            body_rows=body_rows)
+        assert len(out) == 2 and g.get('acceptedEdges') == 0, (
+            name + '_blocked', g)
+        out_open, g_open = _run_merge(cards, min_shared=2, df_cap=20,
+                                      exclude_digests=False,
+                                      prominence_chars=300,
+                                      body_rows=body_rows)
+        assert len(out_open) == 1, (name + '_anchors_would_join', g_open)
+        names.append(name)
+
+    # Wrong example 1: box office vs Dune: Part Three opinion piece.
+    da = _rec('r9-dune-box',
+              'Australian box office passes $1bn for first time since 2019 '
+              'after blockbuster year', 'smh', action='business_result')
+    db = _rec('r9-dune-critics',
+              'Critics hate Dune: Part Three. You should see it anyway',
+              'the-age', action='business_result')
+    dune_bodies = {
+        'r9-dune-box': {'text': 'Australian cinemas passed $1bn as '
+                        'Avengers: Doomsday and Dune: Part Three by Denis '
+                        'Villeneuve led the rush.'},
+        'r9-dune-critics': {'text': 'Critics hate Dune: Part Three. You '
+                            'should see it anyway. Denis Villeneuve returns '
+                            'while Avengers: Doomsday stays in cinemas.'},
+    }
+    wrong_pair_case('round9_wrong_box_office_dune_blocked',
+                    da, db, dune_bodies, 'r9-dune-critics',
+                    'opinion_analysis')
+
+    # Wrong example 2: EU Cuba vs five threats to global economy listicle.
+    ea = _rec('r9-cuba-eu', 'European Union urges de-escalation on Cuba',
+              'the-west-australian', action='announcement')
+    eb = _rec('r9-five-threats',
+              'From AI crash to El Nino: five threats to the global economy '
+              'in 2027', 'guardian-au', action='announcement')
+    cuba_bodies = {
+        'r9-cuba-eu': {'text': 'Ursula von der Leyen urged calm on Cuba and '
+                       'spoke about Leyen after the meeting.'},
+        'r9-five-threats': {'text': 'Ursula and Leyen feature in the global '
+                            'economy outlook for 2027.'},
+    }
+    wrong_pair_case('round9_wrong_cuba_five_threats_blocked',
+                    ea, eb, cuba_bodies, 'r9-five-threats', 'listicle')
+
+    # Wrong example 3: Man City/Brighton vs Premier League 10 things listicle.
+    # (The attached hand-read CSV labels this pair idx 85 unclear, not wrong;
+    # the user's message names it as a wrong example.  Labels stay unchanged.)
+    ma = _rec('r9-man-city',
+              'Man City, Brighton keep Prem League pressure on Arsenal',
+              'the-west-australian', action='match_result')
+    mb = _rec('r9-ten-things',
+              'Premier League: 10 things to look out for this weekend',
+              'guardian-au', action='match_result')
+    premier_bodies = {
+        'r9-man-city': {'text': 'Manchester City and Brighton lead, with '
+                        'Everton, Fulham, Leeds, Liverpool and Sunderland in '
+                        'the Premier League race.'},
+        'r9-ten-things': {'text': 'Manchester City and Brighton top the '
+                          'Premier League, while Everton, Fulham, Leeds, '
+                          'Liverpool and Sunderland chase.'},
+    }
+    wrong_pair_case('round9_wrong_man_city_ten_things_blocked',
+                    ma, mb, premier_bodies, 'r9-ten-things', 'listicle')
+
+    # Wrong example 4: postcode power bills vs Todd Murphy Boxing Day recall.
+    pa = _rec('r9-postcode',
+              'The postcode lottery behind Australia’s summer power bills',
+              'afr', action='match_result')
+    pb = _rec('r9-todd-murphy',
+              'Home-town expertise helps Todd Murphy earn Boxing Day recall '
+              'as Australia confirm four changes', 'smh', action='match_result')
+    postcode_bodies = {
+        'r9-postcode': {'text': 'Josh Inglis, Michael Neser and Mitch '
+                        'Swepson were named as power bills rose.'},
+        'r9-todd-murphy': {'text': 'Josh Inglis, Michael Neser and Mitch '
+                           'Swepson joined Todd Murphy in the squad.'},
+    }
+    wrong_pair_case('round9_wrong_postcode_todd_murphy_blocked',
+                    pa, pb, postcode_bodies, 'r9-postcode',
+                    'opinion_analysis')
+    return names
+
+
 def main():
     cases = []
     cases.append(case('genuine_anchor_pair_merges', real1, real2, 'merge'))
@@ -405,6 +542,8 @@ def main():
     assert 'daily telegraph' not in entries['outlet-a']
     shape_names = merge_shape_cases()
     cases.extend(shape_names)
+    r9_names = round9_cases()
+    cases.extend(r9_names)
     assert len(cases) >= 30, len(cases)
     print('REVIEW25_ANCHORS_PASS', len(cases), 'cases')
     return 0
