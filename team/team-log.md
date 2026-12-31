@@ -108,7 +108,14 @@ Nothing yet.
 
 ## Auditor
 
-Nothing yet.
+### 2026-12-31 08:12 UTC — Mercury bias verdict and live card sample
+
+- Work branch `auditor/live-cards-2026-12-31` (not main): report `docs/auditor-live-cards-2026-12-31.md`. No code, grouping logic, tie rule, frozen truth, pass mark or data changed.
+- Mercury verdict: keep Leans right at **Low confidence**, not Split. The 2025 editorial (Dutton-led Coalition, 2 May 2025) and Reuters Institute DNR Australia 2026 (16 June 2026) both point right; the mixed 1996-2025 record, Bonham's 2024 comment and no recent content-slant study lower confidence to Low but do not support Centre/Leans left. Live `docs/data/outlets.json` (checked 25 Dec 2026) still says Medium.
+- Live card sample: 26 random multi-outlet cards from live data updated 2026-12-31T07:46:34Z (743 multi-outlet cards of 2,887). 2 wrong merges: "Smith could be Australia's Test saviour once again" (West Australian + Guardian, two different Test matches and people) and "NextDC snubs Boxing Day wishlist by Goodman, Digital Realty" (Guardian row is a Trump/Cuba opinion column). Remaining cross-owner cards were same event; same-owner copies were clean. Card detail of the NextDC card is the Guardian Cuba line, which contradicts its headline; weather card "...Christmas Eve" has article text saying Christmas Day; waterslide card detail is an author bio; James Corden snippet is garbled ("Actress James Corden... co-star James Corden").
+- FOR Grouper: review the two wrong merges and whether related-link articles (Cuba items under The Australian/AFR rows) should be filtered from `articles`.
+- FOR Fact checker: detail picker chose the wrong outlet/article on NextDC (contradicts headline) and waterslide (author bio).
+- FOR Bias researcher: I agree with your report; Mercury is Leans right Low, not Split.
 
 ## Planner
 
