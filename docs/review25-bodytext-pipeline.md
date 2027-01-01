@@ -1,26 +1,26 @@
 # Body text pipeline run summary
 
-- Run at: 2027-01-01T10:32:20Z
+- Run at: 2027-01-01T11:03:32Z
 - Mode: collect
 - Backfill mode: no
 - UTC day file: docs/data/bodytext/2027-01-01.jsonl.gz
 - Max links per run: 400
 - Max age hours: 48
-- Age cutoff: 2026-12-30T10:32:20Z
+- Age cutoff: 2026-12-30T11:03:32Z
 
 ## Counts
 
-- Links seen: 6350
-- Fetched: 7
-- Would fetch: 7
-- Already done: 1747
+- Links seen: 6369
+- Fetched: 9
+- Would fetch: 9
+- Already done: 1754
 - Skipped by age: 1357
 - Skipped by cap: 0
-- Skipped blocked domain: 3239
+- Skipped blocked domain: 3249
 - Not attempted (time budget): 0
-- Text kinds fetched: full=7, standfirst=0, none=0
-- Day file text kinds: full=210, standfirst=44, none=7
-- Results: ok=7, paywall=0, standfirst=0, no_article=0, blocked=0, error=0
+- Text kinds fetched: full=3, standfirst=6, none=0
+- Day file text kinds: full=213, standfirst=50, none=7
+- Results: ok=3, paywall=6, standfirst=6, no_article=0, blocked=0, error=0
 
 ## Per-outlet windows
 
@@ -31,16 +31,16 @@ The window is the published date range of links this run selects to fetch.
 | advertiser | 495 | 0 | 0 | 0 | 0 | 0 | 495 | - |
 | afr | 155 | 0 | 0 | 74 | 81 | 0 | 0 | - |
 | canberra-times | 103 | 0 | 0 | 44 | 59 | 0 | 0 | - |
-| courier-mail | 554 | 0 | 0 | 0 | 0 | 0 | 554 | - |
+| courier-mail | 555 | 0 | 0 | 0 | 0 | 0 | 555 | - |
 | daily-telegraph | 506 | 0 | 0 | 0 | 0 | 0 | 506 | - |
-| guardian-au | 778 | 5 | 5 | 380 | 393 | 0 | 0 | 2027-01-01T09:59:43Z to 2027-01-01T10:23:37Z |
-| herald-sun | 604 | 0 | 0 | 0 | 0 | 0 | 604 | - |
-| mercury | 376 | 0 | 0 | 0 | 0 | 0 | 376 | - |
-| smh | 564 | 0 | 0 | 367 | 197 | 0 | 0 | - |
-| the-age | 556 | 0 | 0 | 360 | 196 | 0 | 0 | - |
-| the-australian | 704 | 0 | 0 | 0 | 0 | 0 | 704 | - |
-| the-west-australian | 955 | 2 | 2 | 522 | 431 | 0 | 0 | 2027-01-01T10:02:04Z to 2027-01-01T10:24:27Z |
-| **Total** | **6350** | **7** | **7** | **1747** | **1357** | **0** | **3239** | |
+| guardian-au | 778 | 0 | 0 | 385 | 393 | 0 | 0 | - |
+| herald-sun | 606 | 0 | 0 | 0 | 0 | 0 | 606 | - |
+| mercury | 378 | 0 | 0 | 0 | 0 | 0 | 378 | - |
+| smh | 567 | 3 | 3 | 367 | 197 | 0 | 0 | 2027-01-01T10:33:17Z to 2027-01-01T10:52:10Z |
+| the-age | 559 | 3 | 3 | 360 | 196 | 0 | 0 | 2027-01-01T10:33:17Z to 2027-01-01T10:52:10Z |
+| the-australian | 709 | 0 | 0 | 0 | 0 | 0 | 709 | - |
+| the-west-australian | 958 | 3 | 3 | 524 | 431 | 0 | 0 | 2027-01-01T10:33:00Z to 2027-01-01T10:52:33Z |
+| **Total** | **6369** | **9** | **9** | **1754** | **1357** | **0** | **3249** | |
 
 ## Rules
 
