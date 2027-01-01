@@ -1,8 +1,8 @@
 {
-  "status": "ok",
-  "healthy": 12,
+  "status": "warn",
+  "healthy": 6,
   "total": 12,
-  "flagged": 0,
+  "flagged": 6,
   "rejected": 0,
   "outlets": [
     {
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T08:02:45Z",
+      "lastNewAt": "2027-01-01T08:32:23Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -32,7 +32,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T04:33:02Z",
+      "lastNewAt": "2027-01-01T08:32:23Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T08:02:45Z",
+      "lastNewAt": "2027-01-01T08:32:23Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T08:02:45Z",
+      "lastNewAt": "2027-01-01T08:32:23Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T08:02:45Z",
+      "lastNewAt": "2027-01-01T08:32:23Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -104,15 +104,18 @@
     {
       "outlet": "the-australian",
       "name": "The Australian",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: HTTPError: HTTP Error 503: Service Unavailable",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T08:02:45Z",
+      "lastNewAt": "2027-01-01T08:32:23Z",
       "noNew24h": false,
       "backup429": 7,
       "backup429Day": "2027-01-01"
@@ -120,10 +123,13 @@
     {
       "outlet": "herald-sun",
       "name": "Herald Sun",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: HTTPError: HTTP Error 503: Service Unavailable",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
@@ -136,10 +142,13 @@
     {
       "outlet": "daily-telegraph",
       "name": "The Daily Telegraph",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: HTTPError: HTTP Error 503: Service Unavailable",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
@@ -152,15 +161,18 @@
     {
       "outlet": "courier-mail",
       "name": "The Courier-Mail",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: HTTPError: HTTP Error 503: Service Unavailable",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T08:02:45Z",
+      "lastNewAt": "2027-01-01T08:32:23Z",
       "noNew24h": false,
       "backup429": 9,
       "backup429Day": "2027-01-01"
@@ -168,10 +180,13 @@
     {
       "outlet": "advertiser",
       "name": "The Advertiser",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: HTTPError: HTTP Error 503: Service Unavailable",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
@@ -184,15 +199,18 @@
     {
       "outlet": "mercury",
       "name": "The Mercury",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: HTTPError: HTTP Error 503: Service Unavailable",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T08:02:45Z",
+      "lastNewAt": "2027-01-01T08:32:23Z",
       "noNew24h": false,
       "backup429": 13,
       "backup429Day": "2027-01-01"
