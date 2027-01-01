@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T12:32:54Z",
+      "lastNewAt": "2027-01-01T13:04:12Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T11:03:32Z",
+      "lastNewAt": "2027-01-01T13:04:12Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T11:03:32Z",
+      "lastNewAt": "2027-01-01T13:04:12Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T12:32:54Z",
+      "lastNewAt": "2027-01-01T13:04:12Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,10 +112,10 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T12:03:35Z",
+      "lastNewAt": "2027-01-01T13:04:12Z",
       "noNew24h": false,
-      "backup429": 8,
-      "backup429Day": "2027-01-01"
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "herald-sun",
@@ -130,8 +130,8 @@
       "fallback": "google-news",
       "lastNewAt": "2027-01-01T12:32:54Z",
       "noNew24h": false,
-      "backup429": 6,
-      "backup429Day": "2027-01-01"
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "daily-telegraph",
@@ -144,10 +144,10 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T12:32:54Z",
+      "lastNewAt": "2027-01-01T13:04:12Z",
       "noNew24h": false,
-      "backup429": 11,
-      "backup429Day": "2027-01-01"
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "courier-mail",
@@ -162,8 +162,8 @@
       "fallback": "google-news",
       "lastNewAt": "2027-01-01T12:03:35Z",
       "noNew24h": false,
-      "backup429": 10,
-      "backup429Day": "2027-01-01"
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "advertiser",
@@ -178,8 +178,8 @@
       "fallback": "google-news",
       "lastNewAt": "2027-01-01T12:03:35Z",
       "noNew24h": false,
-      "backup429": 15,
-      "backup429Day": "2027-01-01"
+      "backup429": 0,
+      "backup429Day": null
     },
     {
       "outlet": "mercury",
@@ -194,8 +194,8 @@
       "fallback": "google-news",
       "lastNewAt": "2027-01-01T12:03:35Z",
       "noNew24h": false,
-      "backup429": 15,
-      "backup429Day": "2027-01-01"
+      "backup429": 0,
+      "backup429Day": null
     }
   ]
 }
