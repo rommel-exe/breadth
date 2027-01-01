@@ -1,26 +1,26 @@
 # Body text pipeline run summary
 
-- Run at: 2027-01-01T00:02:31Z
+- Run at: 2027-01-01T00:32:32Z
 - Mode: collect
 - Backfill mode: no
 - UTC day file: docs/data/bodytext/2027-01-01.jsonl.gz
 - Max links per run: 400
 - Max age hours: 48
-- Age cutoff: 2026-12-30T00:02:31Z
+- Age cutoff: 2026-12-30T00:32:32Z
 
 ## Counts
 
-- Links seen: 5785
-- Fetched: 4
-- Would fetch: 4
-- Already done: 1501
+- Links seen: 5811
+- Fetched: 7
+- Would fetch: 7
+- Already done: 1505
 - Skipped by age: 1359
 - Skipped by cap: 0
-- Skipped blocked domain: 2921
+- Skipped blocked domain: 2940
 - Not attempted (time budget): 0
-- Text kinds fetched: full=3, standfirst=1, none=0
-- Day file text kinds: full=3, standfirst=1, none=0
-- Results: ok=3, paywall=1, standfirst=1, no_article=0, blocked=0, error=0
+- Text kinds fetched: full=7, standfirst=0, none=0
+- Day file text kinds: full=10, standfirst=1, none=0
+- Results: ok=7, paywall=0, standfirst=0, no_article=0, blocked=0, error=0
 
 ## Per-outlet windows
 
@@ -28,19 +28,19 @@ The window is the published date range of links this run selects to fetch.
 
 | Outlet | Links seen | Fetched | Would fetch | Already done | Skipped by age | Skipped by cap | Skipped blocked | Window (published) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| advertiser | 452 | 0 | 0 | 0 | 0 | 0 | 452 | - |
-| afr | 148 | 1 | 1 | 66 | 81 | 0 | 0 | 2026-12-31T23:34:09Z to 2026-12-31T23:34:09Z |
+| advertiser | 456 | 0 | 0 | 0 | 0 | 0 | 456 | - |
+| afr | 148 | 0 | 0 | 67 | 81 | 0 | 0 | - |
 | canberra-times | 96 | 0 | 0 | 37 | 59 | 0 | 0 | - |
-| courier-mail | 497 | 0 | 0 | 0 | 0 | 0 | 497 | - |
-| daily-telegraph | 464 | 0 | 0 | 0 | 0 | 0 | 464 | - |
-| guardian-au | 730 | 0 | 0 | 335 | 395 | 0 | 0 | - |
-| herald-sun | 542 | 0 | 0 | 0 | 0 | 0 | 542 | - |
-| mercury | 342 | 0 | 0 | 0 | 0 | 0 | 342 | - |
+| courier-mail | 498 | 0 | 0 | 0 | 0 | 0 | 498 | - |
+| daily-telegraph | 468 | 0 | 0 | 0 | 0 | 0 | 468 | - |
+| guardian-au | 735 | 5 | 5 | 335 | 395 | 0 | 0 | 2026-12-31T23:20:27Z to 2027-01-01T00:07:01Z |
+| herald-sun | 547 | 0 | 0 | 0 | 0 | 0 | 547 | - |
+| mercury | 344 | 0 | 0 | 0 | 0 | 0 | 344 | - |
 | smh | 515 | 0 | 0 | 318 | 197 | 0 | 0 | - |
 | the-age | 508 | 0 | 0 | 312 | 196 | 0 | 0 | - |
-| the-australian | 624 | 0 | 0 | 0 | 0 | 0 | 624 | - |
-| the-west-australian | 867 | 3 | 3 | 433 | 431 | 0 | 0 | 2026-12-31T23:56:32Z to 2026-12-31T23:58:30Z |
-| **Total** | **5785** | **4** | **4** | **1501** | **1359** | **0** | **2921** | |
+| the-australian | 627 | 0 | 0 | 0 | 0 | 0 | 627 | - |
+| the-west-australian | 869 | 2 | 2 | 436 | 431 | 0 | 0 | 2027-01-01T00:09:09Z to 2027-01-01T00:20:36Z |
+| **Total** | **5811** | **7** | **7** | **1505** | **1359** | **0** | **2940** | |
 
 ## Rules
 
