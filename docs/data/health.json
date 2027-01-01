@@ -1,8 +1,8 @@
 {
-  "status": "warn",
-  "healthy": 10,
+  "status": "ok",
+  "healthy": 12,
   "total": 12,
-  "flagged": 2,
+  "flagged": 0,
   "rejected": 0,
   "outlets": [
     {
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T10:32:20Z",
+      "lastNewAt": "2027-01-01T11:32:50Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T11:03:32Z",
+      "lastNewAt": "2027-01-01T11:32:50Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,7 +112,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T11:03:32Z",
+      "lastNewAt": "2027-01-01T11:32:50Z",
       "noNew24h": false,
       "backup429": 8,
       "backup429Day": "2027-01-01"
@@ -168,18 +168,15 @@
     {
       "outlet": "advertiser",
       "name": "The Advertiser",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T10:32:20Z",
+      "lastNewAt": "2027-01-01T11:32:50Z",
       "noNew24h": false,
       "backup429": 14,
       "backup429Day": "2027-01-01"
@@ -187,18 +184,15 @@
     {
       "outlet": "mercury",
       "name": "The Mercury",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T11:03:32Z",
+      "lastNewAt": "2027-01-01T11:32:50Z",
       "noNew24h": false,
       "backup429": 14,
       "backup429Day": "2027-01-01"
