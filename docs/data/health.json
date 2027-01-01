@@ -1,8 +1,8 @@
 {
   "status": "warn",
-  "healthy": 12,
+  "healthy": 11,
   "total": 12,
-  "flagged": 0,
+  "flagged": 1,
   "rejected": 0,
   "outlets": [
     {
@@ -32,7 +32,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T03:02:02Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T03:32:44Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T03:32:44Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -80,7 +80,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T02:02:58Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T03:32:44Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,7 +112,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T03:32:44Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 6,
       "backup429Day": "2027-01-01"
@@ -128,7 +128,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T03:32:44Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 5,
       "backup429Day": "2027-01-01"
@@ -136,17 +136,20 @@
     {
       "outlet": "daily-telegraph",
       "name": "The Daily Telegraph",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: HTTPError: HTTP Error 429: Too Many Requests",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T03:32:44Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
-      "backup429": 8,
+      "backup429": 9,
       "backup429Day": "2027-01-01"
     },
     {
@@ -160,7 +163,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T03:32:44Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 8,
       "backup429Day": "2027-01-01"
@@ -172,11 +175,11 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
-      "sourceNote": "Main feed failed: ParseError: not well-formed (invalid token): line 1, column 41; merged total 20 items (15 or more)",
-      "mainFeedFailed": true,
+      "sourceNote": null,
+      "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T03:32:44Z",
+      "lastNewAt": "2027-01-01T04:03:35Z",
       "noNew24h": false,
       "backup429": 11,
       "backup429Day": "2027-01-01"
