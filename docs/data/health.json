@@ -1,8 +1,8 @@
 {
-  "status": "warn",
-  "healthy": 11,
+  "status": "ok",
+  "healthy": 12,
   "total": 12,
-  "flagged": 1,
+  "flagged": 0,
   "rejected": 0,
   "outlets": [
     {
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T09:32:24Z",
+      "lastNewAt": "2027-01-01T10:32:20Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T10:01:59Z",
+      "lastNewAt": "2027-01-01T10:32:20Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -104,18 +104,15 @@
     {
       "outlet": "the-australian",
       "name": "The Australian",
-      "status": "degraded",
-      "healthy": false,
+      "status": "ok",
+      "healthy": true,
       "rejected": 0,
-      "issues": [
-        "Google News backup failed: HTTPError: HTTP Error 429: Too Many Requests",
-        "Merged total 14 items is under 15"
-      ],
+      "issues": [],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T10:01:59Z",
+      "lastNewAt": "2027-01-01T10:32:20Z",
       "noNew24h": false,
       "backup429": 8,
       "backup429Day": "2027-01-01"
@@ -131,7 +128,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T10:01:59Z",
+      "lastNewAt": "2027-01-01T10:32:20Z",
       "noNew24h": false,
       "backup429": 6,
       "backup429Day": "2027-01-01"
@@ -147,7 +144,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T10:01:59Z",
+      "lastNewAt": "2027-01-01T10:32:20Z",
       "noNew24h": false,
       "backup429": 10,
       "backup429Day": "2027-01-01"
@@ -179,7 +176,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T10:01:59Z",
+      "lastNewAt": "2027-01-01T10:32:20Z",
       "noNew24h": false,
       "backup429": 13,
       "backup429Day": "2027-01-01"
