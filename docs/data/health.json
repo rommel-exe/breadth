@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T15:04:09Z",
+      "lastNewAt": "2027-01-01T16:02:53Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -80,7 +80,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T05:32:44Z",
+      "lastNewAt": "2027-01-01T16:02:53Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-01T15:32:52Z",
+      "lastNewAt": "2027-01-01T16:02:53Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,7 +112,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-01T15:32:52Z",
+      "lastNewAt": "2027-01-01T16:02:53Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
