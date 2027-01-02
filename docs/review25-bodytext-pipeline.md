@@ -1,26 +1,26 @@
 # Body text pipeline run summary
 
-- Run at: 2027-01-02T06:33:00Z
+- Run at: 2027-01-02T07:03:56Z
 - Mode: collect
 - Backfill mode: no
 - UTC day file: docs/data/bodytext/2027-01-02.jsonl.gz
 - Max links per run: 400
 - Max age hours: 48
-- Age cutoff: 2026-12-31T06:33:00Z
+- Age cutoff: 2026-12-31T07:03:56Z
 
 ## Counts
 
-- Links seen: 7099
-- Fetched: 11
-- Would fetch: 11
-- Already done: 2069
+- Links seen: 7114
+- Fetched: 9
+- Would fetch: 9
+- Already done: 2078
 - Skipped by age: 1357
 - Skipped by cap: 0
-- Skipped blocked domain: 3662
+- Skipped blocked domain: 3670
 - Not attempted (time budget): 0
-- Text kinds fetched: full=11, standfirst=0, none=0
-- Day file text kinds: full=100, standfirst=25, none=0
-- Results: ok=11, paywall=0, standfirst=0, no_article=0, blocked=0, error=0
+- Text kinds fetched: full=7, standfirst=2, none=0
+- Day file text kinds: full=107, standfirst=27, none=0
+- Results: ok=7, paywall=2, standfirst=2, no_article=0, blocked=0, error=0
 
 ## Per-outlet windows
 
@@ -28,19 +28,19 @@ The window is the published date range of links this run selects to fetch.
 
 | Outlet | Links seen | Fetched | Would fetch | Already done | Skipped by age | Skipped by cap | Skipped blocked | Window (published) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| advertiser | 548 | 0 | 0 | 0 | 0 | 0 | 548 | - |
+| advertiser | 549 | 0 | 0 | 0 | 0 | 0 | 549 | - |
 | afr | 162 | 0 | 0 | 81 | 81 | 0 | 0 | - |
-| canberra-times | 111 | 1 | 1 | 51 | 59 | 0 | 0 | 2027-01-02T06:00:00Z to 2027-01-02T06:00:00Z |
+| canberra-times | 111 | 0 | 0 | 52 | 59 | 0 | 0 | - |
 | courier-mail | 616 | 0 | 0 | 0 | 0 | 0 | 616 | - |
-| daily-telegraph | 573 | 0 | 0 | 0 | 0 | 0 | 573 | - |
-| guardian-au | 857 | 3 | 3 | 461 | 393 | 0 | 0 | 2027-01-02T06:00:43Z to 2027-01-02T06:02:31Z |
-| herald-sun | 688 | 0 | 0 | 0 | 0 | 0 | 688 | - |
+| daily-telegraph | 574 | 0 | 0 | 0 | 0 | 0 | 574 | - |
+| guardian-au | 859 | 2 | 2 | 464 | 393 | 0 | 0 | 2027-01-02T06:00:42Z to 2027-01-02T06:00:43Z |
+| herald-sun | 691 | 0 | 0 | 0 | 0 | 0 | 691 | - |
 | mercury | 422 | 0 | 0 | 0 | 0 | 0 | 422 | - |
-| smh | 633 | 1 | 1 | 435 | 197 | 0 | 0 | 2027-01-02T06:21:27Z to 2027-01-02T06:21:27Z |
-| the-age | 626 | 1 | 1 | 429 | 196 | 0 | 0 | 2027-01-02T06:21:27Z to 2027-01-02T06:21:27Z |
-| the-australian | 815 | 0 | 0 | 0 | 0 | 0 | 815 | - |
-| the-west-australian | 1048 | 5 | 5 | 612 | 431 | 0 | 0 | 2027-01-02T06:02:50Z to 2027-01-02T06:32:00Z |
-| **Total** | **7099** | **11** | **11** | **2069** | **1357** | **0** | **3662** | |
+| smh | 633 | 1 | 1 | 435 | 197 | 0 | 0 | 2027-01-02T06:45:20Z to 2027-01-02T06:45:20Z |
+| the-age | 626 | 1 | 1 | 429 | 196 | 0 | 0 | 2027-01-02T06:45:20Z to 2027-01-02T06:45:20Z |
+| the-australian | 818 | 0 | 0 | 0 | 0 | 0 | 818 | - |
+| the-west-australian | 1053 | 5 | 5 | 617 | 431 | 0 | 0 | 2027-01-02T06:36:04Z to 2027-01-02T07:00:00Z |
+| **Total** | **7114** | **9** | **9** | **2078** | **1357** | **0** | **3670** | |
 
 ## Rules
 
