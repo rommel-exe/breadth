@@ -1,8 +1,8 @@
 {
-  "status": "ok",
-  "healthy": 12,
+  "status": "warn",
+  "healthy": 8,
   "total": 12,
-  "flagged": 0,
+  "flagged": 4,
   "rejected": 0,
   "outlets": [
     {
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-02T12:33:33Z",
+      "lastNewAt": "2027-01-02T13:31:22Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -48,7 +48,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-02T13:05:19Z",
+      "lastNewAt": "2027-01-02T13:31:22Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -64,7 +64,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-02T13:05:19Z",
+      "lastNewAt": "2027-01-02T13:31:22Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-02T12:33:33Z",
+      "lastNewAt": "2027-01-02T13:31:22Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -114,8 +114,8 @@
       "fallback": "google-news",
       "lastNewAt": "2027-01-02T13:05:19Z",
       "noNew24h": false,
-      "backup429": 0,
-      "backup429Day": null
+      "backup429": 1,
+      "backup429Day": "2027-01-03"
     },
     {
       "outlet": "herald-sun",
@@ -130,72 +130,84 @@
       "fallback": "google-news",
       "lastNewAt": "2027-01-02T12:33:33Z",
       "noNew24h": false,
-      "backup429": 0,
-      "backup429Day": null
+      "backup429": 1,
+      "backup429Day": "2027-01-03"
     },
     {
       "outlet": "daily-telegraph",
       "name": "The Daily Telegraph",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-02T13:05:19Z",
+      "lastNewAt": "2027-01-02T13:31:22Z",
       "noNew24h": false,
-      "backup429": 0,
-      "backup429Day": null
+      "backup429": 1,
+      "backup429Day": "2027-01-03"
     },
     {
       "outlet": "courier-mail",
       "name": "The Courier-Mail",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
       "lastNewAt": "2027-01-02T13:05:19Z",
       "noNew24h": false,
-      "backup429": 0,
-      "backup429Day": null
+      "backup429": 1,
+      "backup429Day": "2027-01-03"
     },
     {
       "outlet": "advertiser",
       "name": "The Advertiser",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-02T13:05:19Z",
+      "lastNewAt": "2027-01-02T13:31:22Z",
       "noNew24h": false,
-      "backup429": 0,
-      "backup429Day": null
+      "backup429": 1,
+      "backup429Day": "2027-01-03"
     },
     {
       "outlet": "mercury",
       "name": "The Mercury",
-      "status": "ok",
-      "healthy": true,
+      "status": "degraded",
+      "healthy": false,
       "rejected": 0,
-      "issues": [],
+      "issues": [
+        "Google News backup failed: Google refused decode requests (HTTP 429); stopped for this run",
+        "Merged total 14 items is under 15"
+      ],
       "sourceNote": null,
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
       "lastNewAt": "2027-01-02T12:33:33Z",
       "noNew24h": false,
-      "backup429": 0,
-      "backup429Day": null
+      "backup429": 1,
+      "backup429Day": "2027-01-03"
     }
   ]
 }
