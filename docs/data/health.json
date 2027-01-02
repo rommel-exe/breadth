@@ -1,5 +1,5 @@
 {
-  "status": "ok",
+  "status": "warn",
   "healthy": 12,
   "total": 12,
   "flagged": 0,
@@ -16,7 +16,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-02T00:32:10Z",
+      "lastNewAt": "2027-01-02T01:32:12Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -96,7 +96,7 @@
       "mainFeedFailed": false,
       "primary": "direct",
       "fallback": null,
-      "lastNewAt": "2027-01-02T01:02:56Z",
+      "lastNewAt": "2027-01-02T01:32:12Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -112,7 +112,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-02T01:02:56Z",
+      "lastNewAt": "2027-01-02T01:32:12Z",
       "noNew24h": false,
       "backup429": 0,
       "backup429Day": null
@@ -128,7 +128,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-02T01:02:56Z",
+      "lastNewAt": "2027-01-02T01:32:12Z",
       "noNew24h": false,
       "backup429": 1,
       "backup429Day": "2027-01-02"
@@ -140,11 +140,11 @@
       "healthy": true,
       "rejected": 0,
       "issues": [],
-      "sourceNote": null,
-      "mainFeedFailed": false,
+      "sourceNote": "Main feed failed: ParseError: not well-formed (invalid token): line 1, column 41; merged total 20 items (15 or more)",
+      "mainFeedFailed": true,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-02T00:32:10Z",
+      "lastNewAt": "2027-01-02T01:32:12Z",
       "noNew24h": false,
       "backup429": 2,
       "backup429Day": "2027-01-02"
@@ -160,7 +160,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-02T01:02:56Z",
+      "lastNewAt": "2027-01-02T01:32:12Z",
       "noNew24h": false,
       "backup429": 1,
       "backup429Day": "2027-01-02"
@@ -176,7 +176,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-02T00:32:10Z",
+      "lastNewAt": "2027-01-02T01:32:12Z",
       "noNew24h": false,
       "backup429": 3,
       "backup429Day": "2027-01-02"
@@ -192,7 +192,7 @@
       "mainFeedFailed": false,
       "primary": "bing",
       "fallback": "google-news",
-      "lastNewAt": "2027-01-02T01:02:56Z",
+      "lastNewAt": "2027-01-02T01:32:12Z",
       "noNew24h": false,
       "backup429": 3,
       "backup429Day": "2027-01-02"
