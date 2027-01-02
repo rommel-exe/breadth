@@ -1,26 +1,26 @@
 # Body text pipeline run summary
 
-- Run at: 2027-01-02T11:04:20Z
+- Run at: 2027-01-02T11:33:27Z
 - Mode: collect
 - Backfill mode: no
 - UTC day file: docs/data/bodytext/2027-01-02.jsonl.gz
 - Max links per run: 400
 - Max age hours: 48
-- Age cutoff: 2026-12-31T11:04:20Z
+- Age cutoff: 2026-12-31T11:33:27Z
 
 ## Counts
 
-- Links seen: 7290
-- Fetched: 8
-- Would fetch: 8
-- Already done: 2175
+- Links seen: 7306
+- Fetched: 6
+- Would fetch: 6
+- Already done: 2183
 - Skipped by age: 1357
 - Skipped by cap: 0
-- Skipped blocked domain: 3750
+- Skipped blocked domain: 3760
 - Not attempted (time budget): 0
-- Text kinds fetched: full=2, standfirst=4, none=2
-- Day file text kinds: full=171, standfirst=53, none=6
-- Results: ok=2, paywall=4, standfirst=4, no_article=0, blocked=0, error=0
+- Text kinds fetched: full=4, standfirst=0, none=2
+- Day file text kinds: full=175, standfirst=53, none=8
+- Results: ok=4, paywall=0, standfirst=0, no_article=0, blocked=0, error=0
 
 ## Per-outlet windows
 
@@ -31,16 +31,16 @@ The window is the published date range of links this run selects to fetch.
 | advertiser | 560 | 0 | 0 | 0 | 0 | 0 | 560 | - |
 | afr | 162 | 0 | 0 | 81 | 81 | 0 | 0 | - |
 | canberra-times | 111 | 0 | 0 | 52 | 59 | 0 | 0 | - |
-| courier-mail | 630 | 0 | 0 | 0 | 0 | 0 | 630 | - |
-| daily-telegraph | 593 | 0 | 0 | 0 | 0 | 0 | 593 | - |
+| courier-mail | 633 | 0 | 0 | 0 | 0 | 0 | 633 | - |
+| daily-telegraph | 594 | 0 | 0 | 0 | 0 | 0 | 594 | - |
 | guardian-au | 873 | 0 | 0 | 480 | 393 | 0 | 0 | - |
-| herald-sun | 704 | 0 | 0 | 0 | 0 | 0 | 704 | - |
-| mercury | 426 | 0 | 0 | 0 | 0 | 0 | 426 | - |
-| smh | 658 | 3 | 3 | 458 | 197 | 0 | 0 | 2027-01-02T10:35:17Z to 2027-01-02T11:01:35Z |
-| the-age | 651 | 3 | 3 | 452 | 196 | 0 | 0 | 2027-01-02T10:35:17Z to 2027-01-02T11:01:35Z |
-| the-australian | 837 | 0 | 0 | 0 | 0 | 0 | 837 | - |
-| the-west-australian | 1085 | 2 | 2 | 652 | 431 | 0 | 0 | 2027-01-02T10:39:44Z to 2027-01-02T10:47:47Z |
-| **Total** | **7290** | **8** | **8** | **2175** | **1357** | **0** | **3750** | |
+| herald-sun | 706 | 0 | 0 | 0 | 0 | 0 | 706 | - |
+| mercury | 427 | 0 | 0 | 0 | 0 | 0 | 427 | - |
+| smh | 659 | 1 | 1 | 461 | 197 | 0 | 0 | 2027-01-02T11:11:57Z to 2027-01-02T11:11:57Z |
+| the-age | 652 | 1 | 1 | 455 | 196 | 0 | 0 | 2027-01-02T11:11:57Z to 2027-01-02T11:11:57Z |
+| the-australian | 840 | 0 | 0 | 0 | 0 | 0 | 840 | - |
+| the-west-australian | 1089 | 4 | 4 | 654 | 431 | 0 | 0 | 2027-01-02T11:05:53Z to 2027-01-02T11:21:59Z |
+| **Total** | **7306** | **6** | **6** | **2183** | **1357** | **0** | **3760** | |
 
 ## Rules
 
